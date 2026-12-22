@@ -1,0 +1,5 @@
+{
+  "name": "Aysen Abbey",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add {W}.\n{2}, {T}: Add {G} or {U}."
+}

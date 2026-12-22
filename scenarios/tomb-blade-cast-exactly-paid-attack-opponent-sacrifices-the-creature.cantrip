@@ -1,0 +1,55 @@
+# Tomb Blade: cast for {4}{B}{B} (CR 601.2h) with Mox Sapphire, Mox Jet, Mox Ruby and Black Lotus (BBB) on turn 1, exactly six mana.
+# On turn 3 it attacks in the air past Bot2's Phyrexian Walker; Bot2 sacrifices the Walker to the combat damage trigger, so Bot2 loses
+# no life beyond the 5 combat damage (20 to 15).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Tomb Blade
+Island x19
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tomb Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Tomb Blade > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Tomb Blade.Power = 5
+Bot1.Battlefield.Tomb Blade.Toughness = 4
+Bot1.Battlefield.Tomb Blade.Keywords = Flying

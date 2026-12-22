@@ -1,0 +1,53 @@
+# Village Pillagers (CR 603.2, 120.2, 122.1): Bot2 casts Llanowar Elves on turn 2 (Mox Emerald). On turn 3 Bot1 casts Pillagers with
+# Black Lotus (red) and two Mountains; its enters trigger deals 1 damage to Llanowar Elves, which dies with a -1/-1 counter on it
+# (wither, CR 702.80). That is a creature an opponent controls with a counter on it dying, so Bot1 gets one tapped Treasure token.
+
+[Bot1 Deck]
+Black Lotus
+Village Pillagers
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Village Pillagers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Village Pillagers.Power = 5
+Bot1.Battlefield.Village Pillagers.Toughness = 5
+Bot1.Battlefield.Village Pillagers.Keywords = Wither
+Bot1.Battlefield.Treasure Token.Tapped = true

@@ -1,0 +1,78 @@
+# Kestia, the Cultivator costs {1}{G}{W}{U}: {B}{G}{R}{W} does not pay it. Wearing Holy Strength on turn 3 she is an enchanted
+# creature and an enchantment creature, and attacking draws one card, not two (the ruling). On turn 4 Bot2's own Memnite,
+# enchanted by Bot2's Holy Strength, attacks: Bot1 does not control it, so nothing triggers.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Kestia, the Cultivator
+Holy Strength
+Forest x15
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Kestia, the Cultivator.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kestia, the Cultivator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Kestia, the Cultivator)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kestia, the Cultivator > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand = Forest; Forest
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest
+Bot1.Life = 18
+Bot2.Life = 15

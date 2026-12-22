@@ -1,0 +1,8 @@
+{
+  "name": "Malakir Blood-Priest",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each opponent loses X life and you gain X life, where X is the number of creatures in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)"
+}

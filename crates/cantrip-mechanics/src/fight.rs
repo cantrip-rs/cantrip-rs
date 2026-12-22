@@ -154,6 +154,18 @@ pub fn first_target_bites_second(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature"
+/// (CR 120.3, 608.2c, 608.2h): `bite` each way, one after the other, so the target's power is read after the first damage. A
+/// source that has left the battlefield still deals its damage, with the power it last had (CR 113.7a), and an illegal target neither
+/// deals nor is dealt any (CR 608.2b; the rulings of 2004-10-04). Karplusan Yeti, Gargantuan Gorilla and Stalking Yeti print it.
+pub fn this_and_first_target_bite_each_other(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
+    bite(g, item.object, target);
+    g.end_sentence();
+    bite(g, target, item.object);
+    Ok(())
+}
+
 /// "One or two target creatures you control each deal damage equal to their power to target creature an opponent controls"
 /// (CR 120.2, 120.3, 120.4b, 608.2b): the targets before the last are the sources, the last the recipient. The powers are read as
 /// this resolves and all the damage is dealt together; a source that is no longer a legal target deals none, and with the

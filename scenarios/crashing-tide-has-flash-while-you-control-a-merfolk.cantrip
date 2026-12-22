@@ -1,0 +1,64 @@
+# Crashing Tide: "This spell has flash as long as you control a Merfolk. Return target creature to its owner's hand. Draw a card."
+# Turn 1 Bot1 casts Coral Merfolk and leaves three mana up. On Bot2's turn 4 it casts Crashing Tide at instant speed (CR 702.8a) on
+# Bot2's Grizzly Bears: the Bears go back to Bot2's hand and Bot1 draws (CR 400.3, 121.1). Bot1's library goes from 17 to 16 (25 cards, 7 in the opening hand, one drawn on turn 3).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Coral Merfolk
+Crashing Tide
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crashing Tide.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Graveyard = Crashing Tide
+Bot2.Battlefield = Forest; Mox Emerald

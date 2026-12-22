@@ -1,0 +1,47 @@
+# "Whenever a Sliver deals damage, its controller gains that much life" (CR 119.1, 120.2, 603.2): Bot1's Winged Sliver
+# (1/1, cast on turn 3) attacks Bot2 on turn 5 and is unblocked, dealing 1 damage to Bot2 (20 to 19). Bot1 is the
+# controller of the Winged Sliver, so Bot1 gains 1 (20 to 21); Bot2, the controller of this Essence Sliver, gains nothing.
+# A break that gives the life to this Essence Sliver's controller leaves Bot1 at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Winged Sliver
+Island x20
+[Bot2 Deck]
+Black Lotus
+Plains
+Essence Sliver
+Plains x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Essence Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Winged Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Winged Sliver > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19

@@ -1,0 +1,46 @@
+# Sweet Oblivion escapes for {3}{U} and exiles four *other* cards (CR 702.138a). Turn 1: Island and Sol Ring. Turn 3:
+# Mountain, then Sweet Oblivion is cast from hand targeting its own controller, milling four Islands; it goes to the
+# graveyard, so four others are there. Turn 5: one Island, the Mountain and Sol Ring pay exactly {3}{U}; the four milled
+# cards are exiled. Sweet Oblivion's own mill (on resolution) then puts four more cards in the graveyard, so five are there
+# when it is done.
+
+[Bot1 Deck]
+Sweet Oblivion
+Island
+Island
+Island
+Mountain
+Sol Ring
+Faithless Looting
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sweet Oblivion.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 5
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Sweet Oblivion.Cast(Bot1; Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 4
+Bot1.Graveyard.Count = 5

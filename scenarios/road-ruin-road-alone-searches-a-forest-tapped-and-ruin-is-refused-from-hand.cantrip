@@ -1,0 +1,42 @@
+# Road (Instant, {2}{G}, CR 701.19): "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+# Ruin (Sorcery, aftermath, {1}{R}{R}, CR 702.127a): cast only from the graveyard, then exiled. Before Road is cast, Ruin is refused from
+# Bot1's hand with five mana in the pool, Mountain and Ruby supplying the two red, aimed at Bot1's own Ornithopter. Road then resolves,
+# and Bot1 searches out the Forest, which enters tapped. The split card goes to the graveyard whole.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mountain
+Road // Ruin
+Ornithopter
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Road // Ruin.Cast(Bot1.Battlefield.Ornithopter; Ability: Ruin)
+Bot1.Hand.Road // Ruin.Cast(Ability: Road)
+? Stack.Road.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Road // Ruin

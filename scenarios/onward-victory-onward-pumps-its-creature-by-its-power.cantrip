@@ -1,0 +1,56 @@
+# Onward // Victory, Onward half (CR 608.2h): "Target creature gets +X/+0 until end of turn, where X is its power." Bot1's Grizzly Bears
+# (2/2) is a 4/2 after Onward resolves on T3: X is the Bears' power, 2. Onward costs {2}{R}: Mountain for the red, Forest and Mox Emerald
+# for the generic. Bot2's Grizzly Bears is not the target and stays 2/2 (its power is not borrowed).
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Onward // Victory
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Onward // Victory.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Onward)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Onward // Victory

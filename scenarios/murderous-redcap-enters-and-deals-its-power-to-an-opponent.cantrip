@@ -1,0 +1,28 @@
+# The Redcap's enters trigger deals damage equal to its power (2) to the chosen opponent (CR 603.2, 608.2h); it stays a 2/2 with no counter.
+[Bot1 Deck]
+Murderous Redcap
+Black Lotus
+Mox Pearl
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Murderous Redcap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Murderous Redcap.Power = 2
+Bot1.Battlefield.Murderous Redcap.Counters.MinusOneMinusOne = (absent)

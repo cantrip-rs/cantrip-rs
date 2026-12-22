@@ -1,0 +1,46 @@
+# Agent of Erebos: "Whenever this creature or another enchantment you control enters, exile target player's graveyard." Both
+# players have cards in their graveyards. The Agent's own entering targets Bot2: both of Bot2's cards are exiled, whatever they
+# are, and Bot1's stay. Exploration entering triggers it again, on Bot1, and Bot1's three spent Lotuses are exiled too.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Agent of Erebos
+Exploration
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Agent of Erebos.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+? Bot1.Graveyard = Black Lotus; Black Lotus
+? Exile = Black Lotus; Lightning Bolt
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Exile.Count = 5

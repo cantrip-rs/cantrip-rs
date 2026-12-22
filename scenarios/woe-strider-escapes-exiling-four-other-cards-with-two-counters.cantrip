@@ -1,0 +1,62 @@
+# Woe Strider escapes for {3}{B}{B} and exiles four *other* cards (CR 702.138a), then "escapes with two +1/+1 counters on
+# it" (CR 702.138c). Turn 1: Black Lotus makes red for Faithless Looting, which discards Woe Strider and an Island, and for
+# Lightning Bolt. The graveyard then holds Woe Strider and exactly four others: Lotus, Looting, Island, Bolt. Turn 5: Swamp
+# and Mox Jet with two Islands and Mox Sapphire pay {3}{B}{B}; the escape exiles all four, and Woe Strider returns as a 5/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Faithless Looting
+Lightning Bolt
+Woe Strider
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Woe Strider; Island)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 5
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Woe Strider.Cast(Ability: Escape)
+Bot1.Choose(Black Lotus; Faithless Looting; Island; Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woe Strider.Power = 5
+? Bot1.Battlefield.Woe Strider.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Woe Strider.Power = 5
+Bot1.Battlefield.Woe Strider.Toughness = 4
+Bot1.Battlefield.Woe Strider.Counters.PlusOnePlusOne = 2
+Bot1.Graveyard.Count = 0
+Exile.Count = 4
+Bot2.Life = 17

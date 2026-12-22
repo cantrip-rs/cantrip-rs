@@ -1,0 +1,5 @@
+{
+  "name": "Tarnished Citadel",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add one mana of any color. This land deals 3 damage to you."
+}

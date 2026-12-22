@@ -1,0 +1,53 @@
+# Moonrager's Slash: "This spell costs {2} less to cast if it's night." Weaver of Blossoms makes it day on turn 1; Bot2 casts no spell on turn 2,
+# so turn 3 is night (CR 732.2a, 732.1). On turn 3 Bot1 taps one Mountain and casts Moonrager's Slash for {R} alone (CR 601.2f), dealing 3 to Bot2.
+# Bot2's Lightning Bolt is not cast, so Bot1's life stays at 20; Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Weaver of Blossoms
+Mountain
+Moonrager's Slash
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moonrager's Slash.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20
+? Bot1.Graveyard = Moonrager's Slash; Black Lotus
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Graveyard = Moonrager's Slash; Black Lotus

@@ -1,0 +1,55 @@
+# Priest of Forgotten Gods: "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of
+# their choice. You add {B}{B} and draw a card." The Priest itself can't be one of the two. Bot1 sacrifices Ornithopter and Memnite and targets both players: each loses 2 life; Bot1
+# chooses between the Priest and Hill Giant, and Bot2 between its Grizzly Bears and Walking Corpse. The ability uses the stack (its ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Priest of Forgotten Gods
+Ornithopter
+Memnite
+Hill Giant
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Walking Corpse
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Priest of Forgotten Gods.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Priest of Forgotten Gods.Activate(Sacrifice: Ornithopter; Sacrifice: Memnite)
+Bot1.Target(Bot1; Bot2)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot2.Choose(Grizzly Bears)
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield = Priest of Forgotten Gods
+Bot2.Battlefield = Walking Corpse
+Bot1.Hand.Count = 3

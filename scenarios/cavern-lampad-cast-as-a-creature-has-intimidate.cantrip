@@ -1,0 +1,34 @@
+# Cavern Lampad cast for {3}{B} as a creature (turn 3: Black Lotus for three Black and a Swamp for the fourth) is a 2/2 with intimidate printed
+# on it (CR 702.13). Its own static (+2/+2 and intimidate to an enchanted creature) does nothing to itself as a creature, since it is attached to nothing.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Cavern Lampad
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cavern Lampad.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cavern Lampad.Power = 2
+
+[Expect]
+Bot1.Battlefield.Cavern Lampad.Power = 2
+Bot1.Battlefield.Cavern Lampad.Toughness = 2
+Bot1.Battlefield.Cavern Lampad.Keywords = Intimidate

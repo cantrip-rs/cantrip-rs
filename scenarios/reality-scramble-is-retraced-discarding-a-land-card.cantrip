@@ -1,0 +1,59 @@
+# Reality Scramble puts a Mountain on the bottom of the library: Memnite and Lightning Bolt are passed over and the Island
+# enters, untapped. On turn 3 it is cast again from the graveyard for {2}{R}{R} and a discarded land card (CR 702.81a), the
+# Swamp, with that Island as its target: Storm Crow is passed over and the Plains enters.
+
+[Bot1 Deck]
+Reality Scramble
+Mountain
+Black Lotus
+Sol Ring
+Mox Ruby
+Mox Ruby
+Swamp
+Memnite
+Lightning Bolt
+Island
+Grizzly Bears
+Storm Crow
+Plains
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reality Scramble.Cast(Bot1.Battlefield.Mountain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Mox Ruby; Mox Ruby; Sol Ring
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Library.Count = 7
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Graveyard.Reality Scramble.Cast(Bot1.Battlefield.Island)
+Bot1.Choose(Swamp)
+? Bot1.Mana =
+? Bot1.Hand = Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Ruby; Plains; Sol Ring
+Bot1.Graveyard = Reality Scramble; Swamp; Black Lotus
+Bot1.Library.Count = 6

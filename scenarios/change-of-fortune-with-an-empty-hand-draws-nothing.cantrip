@@ -1,0 +1,34 @@
+# Change of Fortune cast when it is the only card in hand: casting removes it from hand, so the hand is empty when it resolves. No card is
+# discarded this turn, so "a card for each card you've discarded this turn" draws nothing. Mox Ruby and Black Lotus (Red) pay {3}{R}.
+# The graveyard holds Change of Fortune and Black Lotus; the Moxen stay on the battlefield.
+
+[Bot1 Deck]
+Change of Fortune
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Hand.Count = 1
+Bot1.Hand.Change of Fortune.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 2

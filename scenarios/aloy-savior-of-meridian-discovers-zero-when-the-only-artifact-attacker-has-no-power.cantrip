@@ -1,0 +1,36 @@
+# Aloy, Savior of Meridian attacks with an Ornithopter, whose power is 0. Only artifact creatures count, so X is 0 and not Aloy's 3:
+# Llanowar Elves (mana value 1) is passed over and put on the bottom, and the Memnite under it (mana value 0) is cast free.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Aloy, Savior of Meridian
+Ornithopter
+Forest x2
+Forest
+Llanowar Elves
+Memnite
+Island
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aloy, Savior of Meridian.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aloy, Savior of Meridian; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Aloy, Savior of Meridian; Forest; Memnite; Mox Emerald; Ornithopter
+Bot1.Library = Island; Llanowar Elves

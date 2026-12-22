@@ -1,0 +1,39 @@
+# Chill to the Bone: "Destroy target nonsnow creature" (CR 115.1, 205.4g). Bot2's Icehide Golem is snow and no target; Memnite is destroyed.
+
+[Bot1 Deck]
+Mox Jet
+Mana Vault
+Swamp
+Chill to the Bone
+Swamp x20
+
+[Bot2 Deck]
+Snow-Covered Forest
+Icehide Golem
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Mox Jet.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Forest.Play
+Bot2.Battlefield.Snow-Covered Forest.Activate
+Bot2.Hand.Icehide Golem.Cast
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Chill to the Bone.Cast(Icehide Golem)
+Bot1.Hand.Chill to the Bone.Cast(Memnite)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Icehide Golem; Snow-Covered Forest
+Bot1.Graveyard = Chill to the Bone

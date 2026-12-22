@@ -1,24 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, select, targets};
+use cantrip_mechanics::{graveyards, select, targets};
 use cantrip_oracle as oracle;
 
 /// "As Mimeoplasm enters, exile up to X creature cards from your graveyard. It enters with three +1/+1 counters on it for each
 /// creature card exiled this way" (CR 614.12, 614.1c, 122.6): the cards are linked to the permanent the spell becomes
 /// (CR 607.2a, 607.2q), so its own ability finds them.
 fn as_enters_exile_x_creature_cards(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let asker = g.enters_asker(entering, entering.controller);
-    let cards = g.state().zone(Zone::graveyard(entering.controller)).iter().rev().copied()
-        .filter(|&id| targets::card_in_your_graveyard(g, &asker, Target::Object(id), &[]))
-        .collect();
-    let selected = choose::select(
-        g,
-        entering.controller,
-        entering.object,
-        Purpose::Exile,
-        cards,
-        select::creature_cards(select::up_to(entering.x)),
-    )?;
-    let exiled = g.exile_with(&selected, g.text_linked(entering.object), false);
+    let exiled = graveyards::as_this_enters_exile_creature_cards(g, entering, select::up_to(entering.x))?;
     entering.counters[CounterKind::PlusOne as usize] += 3 * exiled.len() as i32;
     Ok(())
 }

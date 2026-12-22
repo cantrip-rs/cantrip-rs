@@ -1,0 +1,41 @@
+# Gorgon Recluse (CR 603.7): its trigger is for nonblack creatures only. Bot2's black Disowned Ancestor (0/4) is blocked by Gorgon
+# Recluse; it takes 2 damage, survives, and stays on the battlefield after combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Gorgon Recluse
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Disowned Ancestor
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorgon Recluse.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Disowned Ancestor.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Disowned Ancestor > Bot1)
+Bot1.Block(Gorgon Recluse > Disowned Ancestor)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Disowned Ancestor
+Bot1.Battlefield.Gorgon Recluse.Damage = 0

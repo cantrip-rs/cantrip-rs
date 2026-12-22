@@ -1,0 +1,58 @@
+# On Alert (CR 716.3b, 611.2a, 701.26b): "Target creature gets +2/+2 until end of turn. Untap it." On turn 3 Bot1 attacks with its
+# Savannah Lions, which is tapped, and then in the second main phase casts the Adventure on the tapped Lions: it is untapped and is
+# 4/3. The Adventure is exiled (CR 716.3d), and on turn 5 Bot1 casts Silverflame Squire from exile for its own cost {1}{W}.
+
+[Bot1 Deck]
+Silverflame Squire
+Savannah Lions
+Mox Pearl
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Savannah Lions > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silverflame Squire.Cast(Bot1.Battlefield.Savannah Lions; Ability: On Alert)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Silverflame Squire
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Silverflame Squire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Silverflame Squire.Power = 2
+Bot1.Battlefield.Silverflame Squire.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Power = 2

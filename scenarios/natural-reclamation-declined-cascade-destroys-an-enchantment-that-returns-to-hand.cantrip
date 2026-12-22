@@ -1,0 +1,63 @@
+# Natural Reclamation's cascade (CR 702.85a) finds Lightning Bolt but Bot1 declines to cast it, so it goes to the bottom of the
+# library. The spell's destroy mode takes Bot2's Rancor (an enchantment) off Grizzly Bears: Rancor's own trigger returns it to
+# Bot2's hand, the Bears are back to power 2, and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Natural Reclamation
+Forest
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest
+Rancor
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Rancor.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Natural Reclamation.Cast(Bot2.Battlefield.Rancor)
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand = Island; Island; Island; Rancor
+Bot1.Graveyard = Natural Reclamation
+Bot1.Library.Count = 12

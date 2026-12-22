@@ -1,0 +1,53 @@
+# Spawning Bed: "{6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token:
+# Add {C}."" (CR 111.1, 111.4, 605.1a). Bot1 taps six Islands on turn 13 for six U to pay the {6}; the Bed is sacrificed and three Scions appear.
+# One Scion is then sacrificed for {C}. On turn 11 five mana is refused.
+[Bot1 Deck]
+Spawning Bed
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spawning Bed.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Spawning Bed.Activate(Ability: #2; Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}{U}{U}{U}{U}
+Bot1.Battlefield.Spawning Bed.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spawning Bed = (absent)
+? Bot1.Battlefield.Eldrazi Scion Token#1.Power = 1
+? Bot1.Battlefield.Eldrazi Scion Token#1.Toughness = 1
+? Bot1.Battlefield.Eldrazi Scion Token#2.Power = 1
+? Bot1.Battlefield.Eldrazi Scion Token#3.Power = 1
+? Bot1.Battlefield.Eldrazi Scion Token#4 = (absent)
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate(Ability: #1)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Spawning Bed = (absent)
+Bot1.Graveyard = Spawning Bed

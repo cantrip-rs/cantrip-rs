@@ -1,0 +1,52 @@
+# Triton Waverider: "this creature gains flying until end of turn." Turn 3: Exploration enters and the 3/3 flies, so Grizzly
+# Bears can't block it; Ornithopter could, and does not. On turn 5 it does not fly and the Bears block it.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Triton Waverider
+Exploration
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Triton Waverider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Triton Waverider.Keywords = Flying
+Bot1.Attack(Triton Waverider > Bot2)
+! Bot2.Block(Grizzly Bears > Triton Waverider)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Triton Waverider > Bot2)
+Bot2.Block(Grizzly Bears > Triton Waverider)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Triton Waverider.Keywords = (absent)

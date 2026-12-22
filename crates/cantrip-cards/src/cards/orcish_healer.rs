@@ -22,12 +22,6 @@ fn target_creature_cant_be_regenerated(
     Ok(())
 }
 
-/// Regenerate the legal target (CR 701.19a).
-fn regenerate_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    regenerate::target(g, item, 0);
-    Ok(())
-}
-
 const BLACK_OR_GREEN_CREATURE: TargetSpec = targets::creature_of_either_color::<{ Color::Black as u8 }, { Color::Green as u8 }>();
 
 pub static CARD: CardDef = CardDef {
@@ -40,13 +34,13 @@ pub static CARD: CardDef = CardDef {
             .targets(&[targets::CREATURE]),
         ability(
                 cost("{B}{B}{R}").and(TAP),
-                regenerate_creature,
+                regenerate::target_effect,
                 "{B}{B}{R}, {T}: Regenerate target black or green creature.",
             )
             .targets(&[BLACK_OR_GREEN_CREATURE]),
         ability(
                 cost("{R}{G}{G}").and(TAP),
-                regenerate_creature,
+                regenerate::target_effect,
                 "{R}{G}{G}, {T}: Regenerate target black or green creature.",
             )
             .targets(&[BLACK_OR_GREEN_CREATURE]),

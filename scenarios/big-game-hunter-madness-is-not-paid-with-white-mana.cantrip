@@ -1,0 +1,36 @@
+# Big Game Hunter's madness cost is {B} (CR 702.35a): Mox Pearl's {W} is left in the pool after Faithless Looting is paid with Mox Ruby.
+# No black mana, so the madness cast is cancelled and Big Game Hunter goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Faithless Looting
+Big Game Hunter
+Island x16
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Big Game Hunter; Island)
+Bot1.Accept
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Big Game Hunter; Faithless Looting; Island
+Bot1.Battlefield = Mox Pearl; Mox Ruby
+Exile.Count = 0

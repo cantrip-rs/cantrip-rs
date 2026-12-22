@@ -1,0 +1,48 @@
+# Sweet Oblivion cannot escape with three *other* cards (CR 702.138a). Turn 1: Island and Sol Ring. Turn 3: Mountain, then
+# Sweet Oblivion is cast from hand targeting the opponent, who mills four (and discards two to hand size in its cleanup
+# steps, so six are in its graveyard by turn 5); Sweet Oblivion alone goes to the graveyard. Turn 5: a second Island, then
+# Faithless Looting (paid with the Mountain) discards two Islands, so the graveyard holds Sweet Oblivion, the Looting and
+# two Islands: three others. Four are needed, so the escape ({3}{U}, which the remaining mana could pay) is refused. Nothing
+# is exiled.
+
+[Bot1 Deck]
+Sweet Oblivion
+Island
+Island
+Island
+Mountain
+Sol Ring
+Faithless Looting
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sweet Oblivion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 1
+? Bot2.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+! Bot1.Graveyard.Sweet Oblivion.Cast(Bot2; Ability: Escape; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Exile.Count = 0

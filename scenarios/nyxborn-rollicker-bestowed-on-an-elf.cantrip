@@ -1,0 +1,43 @@
+# Nyxborn Rollicker bestowed for {1}{R} on Llanowar Elves (CR 702.103): paid exactly by a Mountain (R) and a Forest on turn 3, so a
+# different bestow cost is not payable. The Aura is attached to the Elves and is not a creature: the Elves are 2/2 with no keyword.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Mountain
+Swamp
+Nyxborn Rollicker
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Nyxborn Rollicker.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Battlefield.Nyxborn Rollicker.Types = Enchantment
+Bot1.Battlefield.Nyxborn Rollicker.AttachedTo = Llanowar Elves

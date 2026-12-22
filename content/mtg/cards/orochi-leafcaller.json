@@ -1,0 +1,8 @@
+{
+  "name": "Orochi Leafcaller",
+  "manaCost": "{G}",
+  "type": "Creature — Snake Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}: Add one mana of any color."
+}

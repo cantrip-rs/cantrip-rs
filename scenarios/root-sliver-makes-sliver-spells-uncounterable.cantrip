@@ -1,0 +1,81 @@
+# Root Sliver: "Sliver spells can't be countered." Bot1's Root Sliver resolves on turn 1. On turn 3 Bot2's Counterspell is cast at
+# Bot1's Ornithopter and resolves it (positive control, not a Sliver). Bot1 then casts Quick Sliver, a Sliver spell, and Bot2's second
+# Counterspell is cast at it: it is accepted as a legal target but does nothing, so Quick Sliver resolves (CR 101.2).
+
+[Bot1 Deck]
+Root Sliver
+Quick Sliver
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Counterspell
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Root Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Ornithopter)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Quick Sliver)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Quick Sliver.Power = 1
+Bot1.Battlefield.Root Sliver.Power = 2
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Counterspell; Counterspell

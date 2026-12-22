@@ -1,0 +1,39 @@
+# Pegasus Stampede costs {1}{W}. Cast without buyback, so no land is sacrificed: Plains stays on the battlefield, a 1/1 white Pegasus
+# with flying is created (CR 111.1), and the card goes to the graveyard (CR 608.2n) rather than to hand.
+
+[Bot1 Deck]
+Pegasus Stampede
+Plains
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pegasus Stampede.Cast
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Pegasus Stampede
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Pegasus Token.Power = 1
+Bot1.Battlefield.Pegasus Token.Keywords = Flying

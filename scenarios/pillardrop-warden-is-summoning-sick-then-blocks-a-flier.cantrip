@@ -1,0 +1,52 @@
+# Pillardrop Warden's ability needs {T}: the turn it arrives it can't be activated (CR 302.6), with Sol Ring untapped for the
+# {2} and instants in the graveyard. On turn 4 its reach lets it block Bot2's Ornithopter, a creature with flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Mox Ruby
+Shock
+Pillardrop Warden
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Ornithopter x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pillardrop Warden.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Pillardrop Warden.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Pillardrop Warden > Ornithopter)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter.Damage = 1
+
+[Expect]
+Bot1.Life = 20

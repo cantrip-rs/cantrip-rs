@@ -1,0 +1,47 @@
+# Dodgy Jalopy's scavenge {2}{G} (CR 702.97a, 109.5): on turn 1 Golgari Decoy (mana value 4) comes down. On turn 3 Faithless
+# Looting makes Bot1 discard the Jalopy. In the graveyard its power is read from its owner's creatures (CR 109.5), the Decoy,
+# so it is 4. Scavenge paid exactly ({2}{G}: Mox Emerald's G, Mana Crypt's CC) puts 4 +1/+1 counters on Memnite (1/1, so 5/5),
+# and the Jalopy is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Mox Jet
+Golgari Decoy
+Faithless Looting
+Dodgy Jalopy
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Golgari Decoy.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dodgy Jalopy; Island)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Graveyard.Dodgy Jalopy.Activate(Ability: Scavenge; Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+
+[Expect]
+Exile = Dodgy Jalopy
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Battlefield.Golgari Decoy.Power = 2

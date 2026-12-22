@@ -1,0 +1,43 @@
+# Thunderblust (CR 702.10): Haste lets it attack the turn it comes in. Bot1 pays {2}{R}{R}{R} on turn 1 with two Mox Ruby (RR) and
+# Black Lotus for three red (RRR); Bot2 has no creature, so all seven damage goes through and Bot2 is at 13.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Thunderblust
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thunderblust.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Thunderblust > Bot2)
+[T1 Bot1.CombatDamage]
+? Bot2.Life = 13
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 13
+Bot1.Battlefield.Thunderblust.Power = 7
+Bot1.Battlefield.Thunderblust.Toughness = 2
+Bot1.Battlefield.Thunderblust.Keywords = Haste

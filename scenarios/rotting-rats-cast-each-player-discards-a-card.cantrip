@@ -1,0 +1,46 @@
+# Rotting Rats (CR 603.6a, 701.9b): when it enters, each player discards a card. Bot1 (the active player, so first) discards its
+# Swamp and Bot2 discards its Memnite, keeping Islands in hand. The Swamp is still in Bot1's hand while Bot2 chooses:
+# both cards are discarded together (CR 101.4). Bot1 goes from five cards in hand to four. The Rats stay as a 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Rotting Rats
+Island
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rotting Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Choose(Swamp)
+? Bot1.Hand.Count = 5
+? Bot1.Graveyard.Count = 0
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield.Rotting Rats.Power = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Swamp
+Bot2.Graveyard = Memnite; Island
+Bot2.Hand.Count = 6

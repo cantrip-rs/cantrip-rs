@@ -1,15 +1,6 @@
 use cantrip_api::*;
 use cantrip_oracle as oracle;
-use cantrip_mechanics::{choose_color, triggers};
-
-/// "As this enchantment enters, choose a color. At the beginning of each opponent's upkeep, this enchantment deals X damage to that player, where X is the number of nontoken permanents of the chosen color they control. At the beginning of your upkeep, destroy this enchantment unless you sacrifice two Islands." (CR 614.1c).
-fn as_enchantment_enters_choose_color_enters(
-    g: &mut dyn Game,
-    entering: &mut Entering,
-) -> Result<(), Suspend> {
-    entering.chosen_color = Some(choose_color(g, entering.controller, entering.object)?);
-    Ok(())
-}
+use cantrip_mechanics::{effects, triggers};
 
 /// "At the beginning of each opponent's upkeep, this enchantment deals X damage to that player, where X is the number of nontoken permanents of the chosen color they control." (CR 608.2, 120.3).
 fn enchantment_deals_x_damage_player(
@@ -64,6 +55,6 @@ pub static CARD: CardDef = CardDef {
             "At the beginning of your upkeep, destroy this enchantment unless you sacrifice two Islands.",
         ),
     ],
-    enters: Some(as_enchantment_enters_choose_color_enters),
+    enters: Some(effects::enters_choosing_a_color),
     ..oracle::PSYCHIC_ALLERGY
 };

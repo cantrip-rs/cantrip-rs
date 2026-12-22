@@ -1,0 +1,8 @@
+{
+  "name": "Riders of Rohan",
+  "manaCost": "{3}{R}{W}",
+  "type": "Creature — Human Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, create two 2/2 red Human Knight creature tokens with trample and haste.\nDash {4}{R}{W} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+}

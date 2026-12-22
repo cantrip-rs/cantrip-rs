@@ -1,0 +1,54 @@
+# Zagras, Thief of Heartbeats watches combat damage from creatures its controller controls. On turn 4 Bot2's Memnite attacks Bot1's
+# Narset, Parter of Veils: 5 loyalty becomes 4 and Narset stays. On turn 5 Bot1's Prodigal Sorcerer deals 1 damage to Bot2's own
+# Narset, which is not combat damage, and Ornithopter (0/2) attacks her, which is no damage at all (CR 120.8): she is at 4 and stays too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zagras, Thief of Heartbeats
+Black Lotus
+Black Lotus
+Narset, Parter of Veils
+Prodigal Sorcerer
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Narset, Parter of Veils
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Zagras, Thief of Heartbeats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Narset, Parter of Veils.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1.Battlefield.Narset, Parter of Veils)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2.Battlefield.Narset, Parter of Veils)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2.Battlefield.Narset, Parter of Veils)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 4
+Bot2.Battlefield.Narset, Parter of Veils.Counters.Loyalty = 4

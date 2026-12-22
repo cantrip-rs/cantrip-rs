@@ -1,0 +1,40 @@
+# Dunland Crebain's amass Orcs 2 on turn 3 puts its two counters on the Zombie Army Lazotep Reaver made on turn 1: the Army keeps
+# Zombie and gains Orc (no second token), so it is a 3/3 with three counters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lazotep Reaver
+Dunland Crebain
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lazotep Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dunland Crebain.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Zombie Army Token.Power = 3
+Bot1.Battlefield.Zombie Army Token.Toughness = 3
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Orc; Zombie
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 3

@@ -1,0 +1,32 @@
+# Llanowar Envoy: "{1}{G}: Add one mana of any color." The colour is the one Bot1 names as the ability resolves: on turn 3 Bot1 names blue, so the pool
+# holds {U} and no green, and the Envoy's {G} came from Mox Emerald, not from the colour it made.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Envoy
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Llanowar Envoy.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Llanowar Envoy.Activate(Ability: {1}{G}: Add one mana of any color; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Island.Tapped = true

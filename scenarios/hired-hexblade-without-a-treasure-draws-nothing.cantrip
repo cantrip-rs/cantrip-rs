@@ -1,0 +1,29 @@
+# Hired Hexblade {1}{B} 2/2: "When this creature enters, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life" (CR 603.4, 601.2h). Bot1 pays {1}{B} from Mox Jet and Mox Emerald, with no Treasure in play, so the intervening if is false: no trigger, Bot1 stays at 20 and draws nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Hired Hexblade
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hired Hexblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand.Count = 4

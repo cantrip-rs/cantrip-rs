@@ -1,0 +1,6 @@
+{
+  "name": "Baku Altar",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this artifact.\n{2}, {T}, Remove a ki counter from this artifact: Create a 1/1 colorless Spirit creature token."
+}

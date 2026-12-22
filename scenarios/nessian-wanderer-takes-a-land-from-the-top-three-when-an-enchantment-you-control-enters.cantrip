@@ -1,0 +1,55 @@
+# Nessian Wanderer: "Constellation — Whenever an enchantment you control enters, look at the top three cards of your library.
+# You may reveal a land card from among them and put that card into your hand. Put the rest on the bottom of your library in a
+# random order." Turn 1: Black Lotus gives GGG; Nessian Wanderer ({1}{G}) is cast from it, and the Forest is played. Turn 3: Bot1
+# draws the Island that is first in its library, plays it, and casts Flood (an enchantment, {U}) on the Island's mana. Flood
+# enters under Bot1's control and the trigger looks at the top three: Grizzly Bears, Forest, Ornithopter. Forest goes to the
+# hand; Bears and Ornithopter go to the bottom, so the library's top is the Island that was after them in the deck list.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Nessian Wanderer
+Flood
+Island
+Island
+Island
+Island
+Grizzly Bears
+Forest
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nessian Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 14
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Grizzly Bears; Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Forest
+Bot1.Library.Count = 12
+Bot1.Library.Top = Island
+Bot1.Battlefield.Flood.Types = Enchantment

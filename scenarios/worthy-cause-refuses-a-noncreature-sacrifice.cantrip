@@ -1,0 +1,24 @@
+# The additional cost is "sacrifice a creature" (CR 118.8): with only Mox Pearl in play, an artifact that is not a creature, Worthy
+# Cause is refused even though W is available from Plains. Nothing is sacrificed and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Worthy Cause
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Worthy Cause.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains
+Bot1.Life = 20
+Bot1.Hand = Plains; Plains; Plains; Plains; Worthy Cause

@@ -1,0 +1,55 @@
+# Stern Mentor pairs with Memnite, and has its tap ability. On turn 2 Bot2 gains control of Memnite with Act of Treason: the pair is
+# broken (CR 702.95e), so Stern Mentor loses the ability (CR 613.1f). Control of Memnite returns to Bot1 in cleanup, and on turn 3
+# Stern Mentor is refused while the unpaired Memnite is on the battlefield, because the ability needs the pair.
+
+[Bot1 Deck]
+Memnite
+Stern Mentor
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stern Mentor.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Stern Mentor.PairedWith = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.PairedWith = (absent)
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.PairedWith = (absent)
+? Bot1.Battlefield.Stern Mentor.PairedWith = (absent)
+! Bot1.Battlefield.Stern Mentor.Activate(Bot2)
+! Bot1.Battlefield.Memnite.Activate(Bot2)
+
+[Expect]
+Bot1.Battlefield.Stern Mentor.PairedWith = (absent)
+Bot1.Battlefield.Memnite.PairedWith = (absent)

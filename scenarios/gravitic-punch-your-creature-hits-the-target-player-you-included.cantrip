@@ -1,0 +1,62 @@
+# Savannah Lions (2/1) deals 2 damage to Bot2 (18). On turn 5 Gravitic Punch is jump-started with Bot1 itself as the
+# target player (18). A creature the opponent controls can't be the one that deals the damage.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Black Lotus
+Mox Jet
+Gravitic Punch
+Mox Ruby
+Mox Sapphire
+Memnite
+Forest
+Island x12
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 20
+? Bot1.Graveyard = Gravitic Punch; Black Lotus
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Gravitic Punch.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Target(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Exile = Gravitic Punch
+Bot1.Graveyard = Forest; Black Lotus

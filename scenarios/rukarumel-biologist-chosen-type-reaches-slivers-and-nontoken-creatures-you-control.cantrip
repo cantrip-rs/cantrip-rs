@@ -1,0 +1,60 @@
+# Rukarumel, Biologist: "Slivers you control and nontoken creatures you control are the chosen type in addition to their other
+# creature types." The chosen type is Vampire. Bot1's Grizzly Bears, Rukarumel itself and both Sliver tokens are Vampires and
+# keep their own types (CR 205.1b); Bot1's Goblin tokens are neither Slivers nor nontoken, and Bot2's Bears are not Bot1's. On
+# turn 3 Control Magic gives Bot1 Bot2's Bears, which are a Vampire from then on.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Rukarumel, Biologist
+Hive Stirrings
+Dragon Fodder
+Grizzly Bears
+Control Magic
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hive Stirrings.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dragon Fodder.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sliver Token#1.Subtypes = Sliver
+Bot1.Hand.Rukarumel, Biologist.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+? Bot2.Battlefield.Grizzly Bears.Subtypes = Bear
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+[T3 Bot1.Main1]
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grizzly Bears#1.Subtypes = Bear; Vampire
+Bot1.Battlefield.Grizzly Bears#2.Subtypes = Bear; Vampire
+Bot1.Battlefield.Rukarumel, Biologist.Subtypes = Human; Vampire; Wizard
+Bot1.Battlefield.Sliver Token#1.Subtypes = Sliver; Vampire
+Bot1.Battlefield.Sliver Token#2.Subtypes = Sliver; Vampire
+Bot1.Battlefield.Goblin Token#1.Subtypes = Goblin
+Bot1.Battlefield.Goblin Token#2.Subtypes = Goblin

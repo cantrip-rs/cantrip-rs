@@ -1,0 +1,15 @@
+{
+  "name": "Chromanticore",
+  "manaCost": "{W}{U}{B}{R}{G}",
+  "type": "Enchantment Creature — Manticore",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Bestow {2}{W}{U}{B}{R}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nFlying, first strike, vigilance, trample, lifelink\nEnchanted creature gets +4/+4 and has flying, first strike, vigilance, trample, and lifelink.",
+  "keywords": [
+    "Flying",
+    "FirstStrike",
+    "Vigilance",
+    "Trample",
+    "Lifelink"
+  ]
+}

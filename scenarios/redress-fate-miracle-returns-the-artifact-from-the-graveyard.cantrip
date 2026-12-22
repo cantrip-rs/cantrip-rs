@@ -1,0 +1,51 @@
+# Bot2's Lightning Bolt kills Bot1's Ornithopter on turn 2, so it is in Bot1's graveyard. Redress Fate is the first card Bot1 draws
+# on turn 5, and its miracle {3}{W} is paid with Mox Pearl (W), Mox Jet and two Islands (one from turn 1, one from turn 3). It
+# returns the artifact card from the graveyard to the battlefield (CR 400.7, 110.2a): the Ornithopter is back, a 0/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Redress Fate
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Redress Fate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Redress Fate

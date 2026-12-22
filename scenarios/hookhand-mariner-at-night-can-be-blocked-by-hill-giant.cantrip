@@ -1,0 +1,65 @@
+# Riphook Raider's "can't be blocked by creatures with power 2 or less" (CR 509.1b, 702.145c) allows a blocker of power 3: at night on
+# turn 5 Bot2's Hill Giant (3/3, cast on turn 2 with Black Lotus for red and a Forest) blocks Riphook Raider (6/4), which survives with 3
+# damage, and the Giant dies. Turn 2 casts two spells, but it is already day then, so day holds through turn 3; Bot1 casts no spell on turn 3,
+# so turn 4 is night and the Mariner turns over.
+
+[Bot1 Deck]
+Black Lotus
+Hookhand Mariner
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hookhand Mariner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Riphook Raider.Power = 6
+? Bot1.Battlefield.Riphook Raider.Toughness = 4
+? Bot1.Battlefield.Hookhand Mariner = (absent)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Riphook Raider > Bot2)
+[T5 Bot1.Blockers]
+Bot2.Block(Hill Giant > Riphook Raider)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+DayNight = Night
+Bot1.Battlefield.Riphook Raider.Power = 6
+Bot1.Battlefield.Riphook Raider.Toughness = 4
+Bot1.Battlefield.Riphook Raider.Transformed = true
+Bot2.Life = 20
+Bot2.Graveyard = Hill Giant; Black Lotus

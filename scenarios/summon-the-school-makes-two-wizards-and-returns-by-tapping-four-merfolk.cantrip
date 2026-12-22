@@ -1,0 +1,57 @@
+# Summon the School: "Create two 1/1 blue Merfolk Wizard creature tokens" and "Tap four untapped Merfolk you control: Return
+# this card from your graveyard to your hand." On turn 1 Bot1 has three Merfolk, the two tokens and Merrow Commerce, a Kindred
+# Enchantment (CR 308.2): one too few (CR 118.3). A fourth on turn 3 pays for it, though it came that turn (CR 302.6 is about
+# {T}); all four are tapped, the Memnite is not.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Summon the School
+Mox Sapphire
+Mox Jet
+Merrow Commerce
+Memnite
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Summon the School.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Merrow Commerce.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Merfolk Wizard Token; Merfolk Wizard Token; Merrow Commerce; Mox Jet; Mox Pearl; Mox Sapphire
+? Bot1.Battlefield.Merfolk Wizard Token#1.Power = 1
+? Bot1.Battlefield.Merfolk Wizard Token#1.Toughness = 1
+? Bot1.Battlefield.Merfolk Wizard Token#1.Colors = Blue
+? Bot1.Battlefield.Merfolk Wizard Token#1.Subtypes = Merfolk; Wizard
+! Bot1.Graveyard.Summon the School.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Summon the School.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Summon the School
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Merfolk Wizard Token#1.Tapped = true
+Bot1.Battlefield.Merfolk Wizard Token#2.Tapped = true
+Bot1.Battlefield.Merrow Commerce.Tapped = true
+Bot1.Battlefield.Merfolk of the Pearl Trident.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false

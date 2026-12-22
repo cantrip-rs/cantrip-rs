@@ -1,0 +1,42 @@
+# Spirespine (an Enchantment Creature) cast for {2}{G} is a creature: 4/1 with no bonus, and it is not an Aura (CR 702.103a).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Spirespine
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spirespine.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirespine.Types = Enchantment; Creature
+Bot1.Battlefield.Spirespine.Power = 4
+Bot1.Battlefield.Spirespine.Toughness = 1

@@ -1,0 +1,47 @@
+# Obsessive Astronomer: Bot1 discards one card and draws one as night falls on turn 3, then casts two spells, so day
+# breaks on turn 4 (CR 732.2b), when it discards none and so draws none (the card's ruling).
+
+[Bot1 Deck]
+Black Lotus
+Obsessive Astronomer
+Mox Jet
+Mox Pearl
+Island
+Island
+Swamp
+Plains
+Forest
+Mountain x16
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Obsessive Astronomer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Bot1.Graveyard = Swamp; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+? Bot1.Hand = Forest; Island; Island; Plains
+[T4 Bot2.Upkeep]
+? DayNight = Day
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Plains
+Bot1.Graveyard = Swamp; Black Lotus

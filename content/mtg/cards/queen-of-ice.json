@@ -1,0 +1,14 @@
+{
+  "name": "Queen of Ice",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Noble Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to a creature, tap that creature. It doesn't untap during its controller's next untap step.",
+  "adventure": {
+    "name": "Rage of Winter",
+    "manaCost": "{1}{U}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Tap target creature. It doesn't untap during its controller's next untap step. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

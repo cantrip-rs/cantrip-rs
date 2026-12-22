@@ -1,0 +1,36 @@
+# Trusted Forcemage enters with no other creature, so it is unpaired and 2/2 (CR 702.95a). When Memnite enters after it,
+# the Forcemage's second soulbond ability pairs the two (CR 702.95a, "whenever another creature enters"). Both get +1/+1
+# from that moment (CR 702.95b): Trusted Forcemage 3/3, Memnite 2/2.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Trusted Forcemage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trusted Forcemage.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Trusted Forcemage.PairedWith = (absent)
+? Bot1.Battlefield.Trusted Forcemage.Power = 2
+? Bot1.Battlefield.Trusted Forcemage.Toughness = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Trusted Forcemage.PairedWith = Memnite
+? Bot1.Battlefield.Trusted Forcemage.Power = 3
+? Bot1.Battlefield.Memnite.Power = 2
+
+[Expect]
+Bot1.Battlefield.Trusted Forcemage.PairedWith = Memnite
+Bot1.Battlefield.Trusted Forcemage.Power = 3
+Bot1.Battlefield.Trusted Forcemage.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

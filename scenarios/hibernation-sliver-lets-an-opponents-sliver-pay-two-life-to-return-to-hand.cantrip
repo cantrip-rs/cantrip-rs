@@ -1,0 +1,49 @@
+# Hibernation Sliver's "Pay 2 life: Return this permanent to its owner's hand." is granted to every Sliver, Bot2's Metallic Sliver
+# included (CR 613.1f). Bot2 pays 2 life (CR 118.3, 119.4) on turn 4 for its own Metallic, which goes to its owner's hand (CR 400.3):
+# Bot2's life drops from 20 to 18. Bot1's Hibernation is the source, but its controller pays nothing.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Hibernation Sliver
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hibernation Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Metallic Sliver.Power = 1
+Bot2.Battlefield.Metallic Sliver.Activate
+? Bot2.Life = 18
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Life = 18
+? Bot2.Graveyard.Count = 1
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Battlefield.Metallic Sliver = (absent)
+Bot2.Life = 18
+Bot2.Graveyard.Count = 1
+Bot1.Life = 20

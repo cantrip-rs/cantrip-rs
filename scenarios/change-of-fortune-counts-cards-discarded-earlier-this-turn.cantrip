@@ -1,0 +1,42 @@
+# Dangerous Wager discards the Island in hand and draws Change of Fortune and a Swamp. Change of Fortune then discards the Swamp and
+# draws one card for each card discarded this turn: the Island from Dangerous Wager and the Swamp, so two (Plains and Forest).
+# Mana: Mox Ruby and Mox Jet pay {1}{R} for Dangerous Wager; after it resolves, Black Lotus (Red) and Mox Sapphire pay {3}{R}.
+
+[Bot1 Deck]
+Dangerous Wager
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Change of Fortune
+Swamp
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dangerous Wager.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Change of Fortune; Swamp
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Change of Fortune.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Hand = Forest; Plains
+Bot1.Graveyard.Count = 5

@@ -1,0 +1,46 @@
+# Splice onto Arcane (CR 702.47): Bot1 casts We Say Thee Nay! (Arcane) against Bot2's Lightning Bolt and splices Vital Surge. The
+# total {2}{U}{G} is paid exactly: Black Lotus (Blue) gives three mana, the Forest one green, and the pool is empty afterwards. Bot2
+# has no mana to pay the {2}, so the Bolt is countered and Bot1 stays at 20; Vital Surge gains 3 (20 -> 23). The spliced card stays
+# in hand, so on turn 3 it is cast alone for {1}{G} and gains 3 more (23 -> 26).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+We Say Thee Nay!
+Vital Surge
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Vital Surge)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Vital Surge.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 26
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Vital Surge; We Say Thee Nay!; Black Lotus

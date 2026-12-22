@@ -1,0 +1,41 @@
+# Avacyn's Judgment's madness cost {X}{R} (CR 702.35a, 601.2d): with Mana Crypt's {C}{C}, Mox Pearl's {W} and a Mountain's {R}, X is
+# 3, and 3 damage instead of 2 is divided: 1 to Bot1's own Memnite and 2 to Bot2. The pool is empty.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Avacyn's Judgment
+Mana Crypt
+Mox Pearl
+Mountain
+Memnite
+Forest x16
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Avacyn's Judgment; Forest)
+Bot1.Accept(X: 3)
+! Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot2: 1)
+Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot2: 2)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Memnite.Colors = 
+Bot1.Graveyard.Avacyn's Judgment.Colors = Red
+Exile.Count = 0

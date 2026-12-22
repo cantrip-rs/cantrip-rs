@@ -1,0 +1,63 @@
+# The Destined Thief (Rogue) with Triton Shorethief (Rogue, 1/2) as the attacker: one combat damage to Bot2. The trigger batches "one or
+# more" combat damage, so one point still fires it: Bot1 draws, then discards Forest (chosen). Bot2 goes 20 to 19. Party size is one.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Triton Shorethief
+The Destined Thief
+Island
+Forest
+Forest
+Lightning Bolt
+Mox Pearl
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Shorethief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Destined Thief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Triton Shorethief > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Forest

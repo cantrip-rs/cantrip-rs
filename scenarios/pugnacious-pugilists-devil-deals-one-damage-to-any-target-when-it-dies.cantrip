@@ -1,0 +1,50 @@
+# Pugnacious Pugilist cast for {3}{R}{R} has no haste and stays. On turn 3 it and its Devil deal 5. Bot1 then Shocks the
+# Devil, whose death trigger may hit anything: Bot2, for 1. The Pugilist's own creature trigger is not blitz's, so no card
+# is drawn.
+
+[Bot1 Deck]
+Pugnacious Pugilist
+Gleemox x5
+Shock
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Pugnacious Pugilist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pugnacious Pugilist.Keywords = (absent)
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Pugnacious Pugilist > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Devil Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Pugnacious Pugilist.Power = 4
+Bot1.Battlefield.Pugnacious Pugilist.Toughness = 4
+Bot1.Hand.Count = 1

@@ -1,0 +1,53 @@
+# The Bastion's trigger is for combat damage to a creature only (CR 510.2). Attacking as a 2/3 Construct, Frostwalk Bastion is unblocked
+# and deals 2 combat damage to Bot2 (Life 18), and Bot2's Fortified Rampart stays untapped with no damage: nothing is tapped and no
+# lock is placed.
+
+[Bot1 Deck]
+Frostwalk Bastion
+Snow-Covered Forest
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Fortified Rampart
+Island x20
+
+[Actions]
+Bot1.Hand.Frostwalk Bastion.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Fortified Rampart.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Frostwalk Bastion.Activate(Ability: {1}{S})
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Frostwalk Bastion > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield.Fortified Rampart.Tapped = false
+Bot2.Battlefield.Fortified Rampart.Damage = 0

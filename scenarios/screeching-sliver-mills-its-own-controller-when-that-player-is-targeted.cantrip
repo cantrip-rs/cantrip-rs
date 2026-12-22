@@ -1,0 +1,30 @@
+# Screeching Sliver: "{T}: Target player mills a card." (its own ability, CR 701.17a). Bot1's Screeching targets Bot1 itself on turn 3
+# and mills the top card of Bot1's library: "target player" includes the controller. Bot2 has no Sliver, so nothing else is milled.
+
+[Bot1 Deck]
+Island
+Screeching Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Screeching Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Screeching Sliver.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island
+Bot1.Battlefield.Screeching Sliver.Tapped = true

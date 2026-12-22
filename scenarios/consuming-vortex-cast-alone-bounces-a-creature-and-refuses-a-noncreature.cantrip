@@ -1,0 +1,38 @@
+# Consuming Vortex cast alone ({1}{U}, paid exactly by Mox Sapphire and the Forest): returns target creature to its owner's hand. Bot2's
+# Mox Ruby is an artifact, not a creature, so it is refused as the target before the cast. Bot2's Ornithopter is bounced; its Mox Ruby stays.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Consuming Vortex
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Consuming Vortex.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Consuming Vortex.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Mox Ruby
+Bot1.Graveyard = Consuming Vortex

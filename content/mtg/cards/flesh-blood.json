@@ -1,0 +1,18 @@
+{
+  "name": "Flesh // Blood",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Flesh",
+      "manaCost": "{3}{B}{G}",
+      "type": "Sorcery",
+      "oracleText": "Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of the card you exiled.\nFuse (You may cast one or both halves of this card from your hand.)"
+    },
+    {
+      "name": "Blood",
+      "manaCost": "{R}{G}",
+      "type": "Sorcery",
+      "oracleText": "Target creature you control deals damage equal to its power to any target.\nFuse (You may cast one or both halves of this card from your hand.)"
+    }
+  ]
+}

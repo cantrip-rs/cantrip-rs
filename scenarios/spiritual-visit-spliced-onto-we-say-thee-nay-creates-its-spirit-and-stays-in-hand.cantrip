@@ -1,0 +1,52 @@
+# Splice onto Arcane (CR 702.47c): Bot1 casts We Say Thee Nay! against Bot2's Lightning Bolt and splices Spiritual Visit. The total
+# {1}{U}{W} is paid exactly by Mox Sapphire (U), Mox Jet (generic) and the Plains (W); the pool is empty afterwards. Bot2 cannot pay
+# {2}, so the Bolt is countered and Bot1 stays at 20. The spliced Spirit is created once (one token), and Spiritual Visit stays in
+# hand: on turn 3 it is cast alone for {W} and makes a second Spirit.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Jet
+We Say Thee Nay!
+Spiritual Visit
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Spiritual Visit)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Spiritual Visit.Cast
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Spiritual Visit; We Say Thee Nay!
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Plains; Spirit Token; Spirit Token

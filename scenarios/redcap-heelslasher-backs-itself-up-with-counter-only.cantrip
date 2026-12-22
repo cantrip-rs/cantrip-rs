@@ -1,0 +1,45 @@
+# Backup 1 (CR 702.165a) targeting itself: Redcap Heelslasher gets the counter (2/3 -> 3/4); its printed first strike stays.
+# Mother of Runes (1/1) is unblocked, so Bot2 takes one and gains nothing from the backup.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Redcap Heelslasher
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Redcap Heelslasher.Cast
+Bot1.Target(Redcap Heelslasher)
+Bot1.Attack(Mother of Runes > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Redcap Heelslasher.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Redcap Heelslasher.Power = 3
+Bot1.Battlefield.Redcap Heelslasher.Toughness = 4

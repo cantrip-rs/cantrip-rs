@@ -1,0 +1,47 @@
+# Kaya's Onslaught cast from hand on turn 3 for its printed cost {2}{W} (CR 601.2f), paid by three Moxen (Pearl W, Emerald G,
+# Sapphire U), on Bot2's Llanowar Elves (1/1): it becomes 2/2 with double strike until the cleanup step of turn 3. Turn 4 it is 1/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Kaya's Onslaught
+Plains x3
+Plains x15
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kaya's Onslaught.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Toughness = 2
+? Bot2.Battlefield.Llanowar Elves.Keywords = DoubleStrike
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Graveyard = Kaya's Onslaught
+Bot1.Hand.Count = 4

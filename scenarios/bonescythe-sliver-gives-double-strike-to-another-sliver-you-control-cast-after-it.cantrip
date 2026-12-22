@@ -1,0 +1,42 @@
+# Bonescythe Sliver's double strike reaches another Sliver Bot1 controls: Metallic Sliver, cast on turn 5 for three Plains, has it from
+# the moment it enters (CR 613.1f, 702.4). The Bonescythe is cast on turn 1 with Black Lotus and one Plains; a Plains is played on each
+# of Bot1's three turns, so Metallic Sliver's {3} is paid by the three lands on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Bonescythe Sliver
+Metallic Sliver
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bonescythe Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Metallic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Metallic Sliver.Keywords = DoubleStrike
+? Bot1.Battlefield.Bonescythe Sliver.Keywords = DoubleStrike
+
+[Expect]
+Bot1.Battlefield.Metallic Sliver.Keywords = DoubleStrike
+Bot1.Battlefield.Bonescythe Sliver.Keywords = DoubleStrike

@@ -1,0 +1,18 @@
+{
+  "name": "Protect // Serve",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Protect",
+      "manaCost": "{2}{W}",
+      "type": "Instant",
+      "oracleText": "Target creature gets +2/+4 until end of turn.\nFuse (You may cast one or both halves of this card from your hand.)"
+    },
+    {
+      "name": "Serve",
+      "manaCost": "{1}{U}",
+      "type": "Instant",
+      "oracleText": "Target creature gets -6/-0 until end of turn.\nFuse (You may cast one or both halves of this card from your hand.)"
+    }
+  ]
+}

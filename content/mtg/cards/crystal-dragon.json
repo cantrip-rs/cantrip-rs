@@ -1,0 +1,18 @@
+{
+  "name": "Crystal Dragon",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, vigilance",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ],
+  "adventure": {
+    "name": "Rob the Hoard",
+    "manaCost": "{1}{W}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Return target artifact, enchantment, or legendary card from your graveyard to your hand. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

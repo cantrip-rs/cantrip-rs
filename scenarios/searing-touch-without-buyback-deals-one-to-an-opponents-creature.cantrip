@@ -1,0 +1,37 @@
+# Searing Touch cast for {R} alone, with no buyback: the card goes to the graveyard as it resolves (CR 608.2n). Bot2's Ornithopter
+# (0/2) is a legal "any target" and takes 1 damage, so it survives with 1 damage marked. Bot2's life total does not change.
+
+[Bot1 Deck]
+Searing Touch
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Searing Touch.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot1.Graveyard = Searing Touch
+Bot1.Battlefield = Mox Ruby
+Bot2.Battlefield = Ornithopter
+Bot2.Life = 20
+Stack.Count = 0

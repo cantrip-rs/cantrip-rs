@@ -1,0 +1,12 @@
+{
+  "name": "Celestial Archon",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment Creature — Archon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Bestow {5}{W}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nFlying, first strike\nEnchanted creature gets +4/+4 and has flying and first strike.",
+  "keywords": [
+    "Flying",
+    "FirstStrike"
+  ]
+}

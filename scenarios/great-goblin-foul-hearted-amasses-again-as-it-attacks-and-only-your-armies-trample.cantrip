@@ -1,0 +1,49 @@
+# Great Goblin, Foul-Hearted {3}{B}{R}: "Whenever Great Goblin enters or attacks, amass Goblins 3. Armies you control have
+# trample." Its enters trigger makes a 3/3 Goblin Army and its attack on turn 3 puts three more counters there. The Army has
+# trample; Bot1's Memnite, Great Goblin itself and Bot2's Universal Automaton (a changeling, an Army) don't.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Swamp
+Memnite
+Great Goblin, Foul-Hearted
+Island x20
+
+[Bot2 Deck]
+Island
+Universal Automaton
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Great Goblin, Foul-Hearted.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Army Token.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Goblin Army Token.Keywords = Trample
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Universal Automaton.Keywords = Changeling
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Great Goblin, Foul-Hearted > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Great Goblin, Foul-Hearted.Keywords = (absent)
+Bot1.Battlefield.Goblin Army Token.Counters.PlusOnePlusOne = 6

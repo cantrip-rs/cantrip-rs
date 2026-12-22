@@ -1,0 +1,55 @@
+# Change of Heart costs {W}; buyback needs four mana, and Mox Pearl, Mox Jet and Mox Sapphire give three (Mox Ruby is held in hand).
+# The kicked cast is refused (Mana: short) and cast plainly on Bot2's Savannah Lions, which then cannot attack this turn. Without
+# buyback the card goes to the graveyard (CR 608.2n). Bot2's Ornithopter can still attack.
+
+[Bot1 Deck]
+Change of Heart
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Change of Heart.Cast(Bot2.Battlefield.Savannah Lions; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Change of Heart.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+
+[Expect]
+Bot1.Graveyard = Change of Heart
+Bot1.Life = 20

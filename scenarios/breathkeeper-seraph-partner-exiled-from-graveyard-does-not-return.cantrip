@@ -1,0 +1,66 @@
+# Memnite is paired with Breathkeeper Seraph and dies to Bot2's Murder on turn 2, so its granted ability sets up the return at
+# Bot1's next upkeep (CR 603.7). Bot2 then plays Bojuka Bog after the Murder and exiles
+# Bot1's graveyard, so Memnite is a new object in exile (CR 400.7). At Bot1's turn-3 upkeep the delayed ability resolves, finds
+# no card it can return and asks nothing (CR 603.7c): Memnite stays in exile.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Breathkeeper Seraph
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Bojuka Bog
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breathkeeper Seraph.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Breathkeeper Seraph.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Hand.Bojuka Bog.Play
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Exile.Count = 2
+Bot1.Exile.Memnite.Colors.Count = 0
+Bot1.Battlefield.Breathkeeper Seraph.PairedWith = (absent)

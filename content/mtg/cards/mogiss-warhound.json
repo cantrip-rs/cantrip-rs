@@ -1,0 +1,8 @@
+{
+  "name": "Mogis's Warhound",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bestow {2}{R} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature attacks each combat if able.\nEnchanted creature gets +2/+2 and attacks each combat if able."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Raph's Bravado",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "During your turn, attacking creatures get +1/+0."
+}

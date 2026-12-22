@@ -1,0 +1,39 @@
+# Seething Anger cast for {R} alone, with no buyback: the card goes to the graveyard as it resolves (CR 608.2n). Bot2's Ornithopter is
+# a creature the spell may target, so it becomes 3/2 until end of turn. Bot1 has no other permanent to target except its Mox Ruby,
+# which is refused.
+
+[Bot1 Deck]
+Seething Anger
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Seething Anger.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Seething Anger.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Power = 3
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot1.Graveyard = Seething Anger
+Bot1.Battlefield = Mox Ruby
+Bot2.Battlefield = Ornithopter
+Stack.Count = 0

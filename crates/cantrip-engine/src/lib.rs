@@ -604,7 +604,7 @@ mod tests {
                     assert!(a.cost.crafts().is_none() || a.cost.exiles_self(), "{}: craft exiles its source with its materials", def.name);
                 }
             }
-            let spell_costs = def.ways.iter().map(|w| w.cost).chain(def.additional_cost).chain(def.optional_cost.map(|o| o.cost));
+            let spell_costs = def.ways.iter().map(|w| w.cost).chain(def.additional_cost).chain(def.optional_cost.map(|o| o.cost)).chain(def.splice.map(|s| s.cost));
             for cost in spell_costs.chain(def.additional_choice.iter().map(|c| c.cost)) {
                 assert!(cost.crafts().is_none(), "{}: a spell's cost can't exile craft materials", def.name);
             }
@@ -623,8 +623,8 @@ mod tests {
             for way in def.ways {
                 assert!(bends_nothing(&way.cost), "{}: an alternative cost's waterbend would not be paid as one", def.name);
             }
-            for cost in def.optional_cost.map(|o| o.cost).into_iter().chain(def.additional_choice.iter().map(|c| c.cost)) {
-                assert!(bends_nothing(&cost), "{}: an optional or chosen cost's waterbend would not be paid as one", def.name);
+            for cost in def.optional_cost.map(|o| o.cost).into_iter().chain(def.additional_choice.iter().map(|c| c.cost)).chain(def.splice.map(|s| s.cost)) {
+                assert!(bends_nothing(&cost), "{}: an optional, chosen or splice cost's waterbend would not be paid as one", def.name);
             }
             for ability in def.abilities.iter().chain(def.delayed.iter()) {
                 if let AbilityDef::Activated(a) = ability {
@@ -655,7 +655,8 @@ mod tests {
     /// A measured cost (`measured`, a part whose X measures what it takes, `PayPart::measures_x`: "Exile X creature cards from
     /// your graveyard", "Sacrifice a creature with mana value X") is announced with an activated ability's own cost (CR 107.3a,
     /// 601.2b by way of 602.2b), or a spell's additional or optional cost ("Sacrifice X creatures", Immoral Bargain; casualty X)
-    /// with the spell's X (`cast`), up to what could pay it (`PayRule::most`), and "collect evidence X", as any other part with X
+    /// or an alternative cost ("exile a blue card with mana value X from your hand", Disrupting Shoal: the only part of X an
+    /// alternative cost has) with the spell's X (`cast`), up to what could pay it (`PayRule::most`), and "collect evidence X", as any other part with X
     /// as its number (`PayParts::one_x`), is chosen only as a resolving payment is paid (CR 107.3f).
     ///
     /// A measured cost is one part of X an activated ability's cost has. Another is a "−X" loyalty cost (`pay::source::LOYALTY_DOWN` with X as its
@@ -670,14 +671,20 @@ mod tests {
     /// is a spell's additional cost (Soul Immolation), its X announced with the spell's (CR 601.2b) and paid at it. "Waterbend
     /// {X}" (`Cost::waterbend`, `pay::for_mana::WATERBEND` with X as its number) is one too (Crashing Wave): its {X} is mana of
     /// the cost itself (`ForMana::own`), the spell's X, announced with it and paid with the mana (CR 701.67a-b).
+    ///
+    /// A splice cost has no X: the X announced is the spell's, and none printed asks for one of its own.
     #[test]
     fn a_part_of_x_is_announced_or_only_a_resolution_payment() {
         let x_life = |p: cantrip_api::pay::PayPart| p.rule.does.draws == Some(cantrip_api::pay::Draws::Life);
         let x_blight = |p: cantrip_api::pay::PayPart| std::ptr::eq(p.rule, &cantrip_api::pay::chosen::BLIGHT);
         let x_bent = |p: cantrip_api::pay::PayPart| p.rule.for_mana.is_some_and(|f| f.own);
         for def in &cards().cards {
+            assert!(def.splice.is_none_or(|s| s.cost.mana.x == 0 && !s.cost.parts.has_x()), "{}: a splice cost has an X", def.name);
             for cost in def.additional_cost.iter().chain(def.optional_cost.iter().map(|o| &o.cost)) {
                 assert!(cost.parts.iter().all(|p| !p.x || p.measures_x() || x_life(p) || x_blight(p) || x_bent(p)), "{}: a spell's cost has a part of X that is no measured cost, X life, blight X or waterbend X", def.name);
+            }
+            for way in def.ways {
+                assert!(way.cost.parts.iter().all(|p| !p.x || p.measures_x()), "{}: an alternative cost has a part of X that is no measured cost", def.name);
             }
             for ability in def.abilities.iter().chain(def.delayed.iter()) {
                 if let AbilityDef::Activated(a) = ability {

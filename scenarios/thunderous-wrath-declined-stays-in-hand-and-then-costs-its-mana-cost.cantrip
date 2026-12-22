@@ -1,0 +1,25 @@
+# Bot1 draws Thunderous Wrath first on turn 3 and reveals it, but doesn't cast it as the miracle ability resolves: it stays in hand
+# (CR 702.94a). In the main phase the miracle cost is no longer there to pay: with only Mountain's {R} it can't be cast.
+
+[Bot1 Deck]
+Mountain
+Plains x6
+Thunderous Wrath
+Plains x12
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Thunderous Wrath
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {R}
+! Bot1.Hand.Thunderous Wrath.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Plains; Thunderous Wrath

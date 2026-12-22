@@ -91,7 +91,10 @@ struct Casting<'s> {
     /// The state's journal at the same moment: what restricted the mana that left the pool after it is read back from the
     /// journal (`pool_spends`).
     began_mark: Mark,
-    /// Whether an X or a kicker count has been announced from the plan.
+    /// The `X:` and `Kicked:` numbers of the line still to be announced, each taken by its own question: a spell with {X}
+    /// in its mana cost and a kicker without one asks for both (CR 601.2b).
+    numbers: Vec<(&'static str, u32)>,
+    /// Whether an X or a kicker count has been announced, by the line's number or by the question's own.
     announced: bool,
     /// Whether its player took the cast or activation back (CR 734.1: `Bot1.Cancel`): over, though no priority has come yet.
     cancelled: bool,
@@ -110,6 +113,7 @@ impl<'s> Casting<'s> {
             mana_lines: Vec::new(),
             began: 0,
             began_mark: Mark(0),
+            numbers: Vec::new(),
             announced: false,
             cancelled: false,
         }
@@ -119,7 +123,19 @@ impl<'s> Casting<'s> {
     /// `began_mark`.
     fn of(step: &'s ActionStep, player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>, (began, began_mark): (usize, Mark)) -> Self {
         let named = spend.iter().map(|unit| (step, unit.clone())).collect();
-        Casting { step: Some(step), named, began, began_mark, ..Casting::new(player, x, spend) }
+        // A line whose number is no announcement's (`PayCost(X: 2)`, a helper's share) gives none.
+        let numbers = x.and_then(|_| numbers_of(step).ok()).unwrap_or_default();
+        Casting { step: Some(step), named, began, began_mark, numbers, ..Casting::new(player, x, spend) }
+    }
+
+    /// The key of the line's that answers an announcement (CR 601.2b), where the line gives numbers: the one named for what
+    /// is asked, `Kicked:` for `kicks` and `X:` for X; else the line's only number, which may be written under either key
+    /// where the spell asks but one of them. `other` says the spell asks for the other one too - its X after its kicks, its
+    /// kicks before its X - so that a number written for that one is not taken for this one.
+    fn number_for(&self, kicks: bool, other: bool) -> Option<(&'static str, u32)> {
+        let (own, else_) = if kicks { ("Kicked", "X") } else { ("X", "Kicked") };
+        let of = |key: &str| self.numbers.iter().copied().find(|(k, _)| *k == key);
+        of(own).or_else(|| if other { None } else { of(else_) })
     }
 
     /// A mana ability of `source` its line activates while this payment is under way (CR 601.2g), and the `Spend:` units the
@@ -142,8 +158,7 @@ impl<'s> Casting<'s> {
         }
         let step = self.step?;
         let (line, text) = (step.line, &step.text);
-        if self.plan.x.is_some() && !self.announced {
-            let key = if step.named("X").is_some() { "X" } else { "Kicked" };
+        if let Some(&(key, _)) = self.numbers.first() {
             return Some(format!(
                 "line {line}: {text} names {key}: {}, but no {} was announced",
                 step.named(key).unwrap_or_default(),
@@ -888,18 +903,22 @@ impl<'s> Run<'s> {
             // refusal proves nothing.
             if let Some(ScriptStep::Refused { action, line, text }) = self.current()
                 && matches!(action.verb, ScriptVerb::Cast | ScriptVerb::Activate)
-                && let Some(wanted) = action.named("X").or_else(|| action.named("Kicked"))
+                && let [(first, only), rest @ ..] = &numbers_of(action)?[..]
                 && request.player == player_of(action.bot)
-                && let RequestKind::PayCosts { announcing: true, source, most, least, x_cost, loyalty, governs, .. } = &request.kind
+                && let kicks = asks_kicks(&request.kind)
+                // A spell that asks for its kicks and then for X is asked of the one the line names: a line that names X
+                // alone waits for X's question. One naming both is of the number each question asks for.
+                && !(kicks && *first == "X" && rest.is_empty() && x_to_come(&request.kind))
+                && let RequestKind::PayCosts { announcing: true, source, most, least, .. } = &request.kind
             {
-                let Ok(wanted) = wanted.trim().parse::<u32>() else { return fail(format!("line {line}: {wanted} is not a number")) };
+                let wanted = rest.first().filter(|_| kicks).map_or(*only, |&(_, n)| n);
                 if !action.card.as_deref().is_some_and(|card| self.game.known_name(*source).eq_ignore_ascii_case(card)) {
                     return fail(format!("line {line}: {text} proves nothing: {} is the one announcing X", self.game.known_name(*source)));
                 }
                 if check_answer(&self.game, &request, &Answer::Announce(wanted)).is_ok() {
                     // An X paid in mana, a loyalty cost's or one that governs something else; else how many times a kicker
                     // (multikicker, replicate) cost is paid (`announce_x`).
-                    let counted = if x_cost.is_some() || *loyalty || !governs.is_empty() { "X" } else { "the number of times its kicker or replicate cost is paid" };
+                    let counted = if kicks { "the number of times its kicker or replicate cost is paid" } else { "X" };
                     return fail(format!("line {line} says {text} must not be allowed, but {counted} could be announced from {least} to {most}"));
                 }
                 self.next();
@@ -1846,8 +1865,22 @@ impl<'s> Run<'s> {
             return Ok(Some(tap));
         }
         let mut none = PayPlan::default();
+        // Which of the line's numbers this question takes, `X:` or `Kicked:`.
+        let mut taken = None;
         let plan = match self.casting.as_mut() {
-            Some(casting) => &mut casting.plan,
+            Some(casting) => {
+                if let RequestKind::PayCosts { announcing: true, assist: AssistStep::None, .. } = &request.kind
+                    && casting.step.is_some_and(|step| step.named("X").or_else(|| step.named("Kicked")).is_some())
+                {
+                    let kicks = asks_kicks(&request.kind);
+                    // The kicks are announced before X (`cast`): X is still to come where the total they are asked for has
+                    // it, and the kicks were asked for where something was announced already.
+                    let other = if kicks { x_to_come(&request.kind) } else { casting.announced };
+                    taken = casting.number_for(kicks, other);
+                    casting.plan.x = taken.map(|(_, n)| n);
+                }
+                &mut casting.plan
+            }
             None => &mut none,
         };
         let answer = cantrip_engine::pay::auto_pay(&self.game, request, plan).map_err(Fail)?;
@@ -1856,6 +1889,7 @@ impl<'s> Run<'s> {
             && casting.player == request.player
         {
             casting.announced = true;
+            casting.numbers.retain(|(key, _)| taken.is_none_or(|(took, _)| took != *key));
         }
         Ok(answer)
     }
@@ -4041,14 +4075,32 @@ fn same_cast(a: &ActionStep, b: &ActionStep) -> bool {
     a.verb == b.verb && a.zone == b.zone && a.copy == b.copy && same(a.card.as_deref(), b.card.as_deref()) && same(a.named("Ability"), b.named("Ability"))
 }
 
+/// The number a line announces: its `X:`, else its `Kicked:`.
 fn x_of(step: &ActionStep) -> R<Option<u32>> {
-    match step.named("X").or_else(|| step.named("Kicked")) {
-        None => Ok(None),
-        Some(text) => match text.trim().parse::<u32>() {
-            Ok(n) => Ok(Some(n)),
-            Err(_) => fail(format!("line {}: {text} is not a number", step.line)),
-        },
+    Ok(numbers_of(step)?.first().map(|&(_, n)| n))
+}
+
+/// The numbers a line announces, `X:` first.
+fn numbers_of(step: &ActionStep) -> R<Vec<(&'static str, u32)>> {
+    let mut numbers = Vec::new();
+    for key in ["X", "Kicked"] {
+        if let Some(text) = step.named(key) {
+            let Ok(n) = text.trim().parse::<u32>() else { return fail(format!("line {}: {text} is not a number", step.line)) };
+            numbers.push((key, n));
+        }
     }
+    Ok(numbers)
+}
+
+/// Whether an announcement asks how many times a kicker (multikicker, replicate, buyback) cost is paid, rather than for an X
+/// (CR 601.2b): not an X paid in mana, a loyalty cost's, nor one that governs something else (`announce_x`).
+fn asks_kicks(kind: &RequestKind) -> bool {
+    matches!(kind, RequestKind::PayCosts { announcing: true, assist: AssistStep::None, x_cost: None, loyalty: false, governs, .. } if governs.is_empty())
+}
+
+/// Whether X is still to be announced after the kicks `kind` asks for: the total cost still has its {X} (CR 601.2f).
+fn x_to_come(kind: &RequestKind) -> bool {
+    asks_kicks(kind) && matches!(kind, RequestKind::PayCosts { total, .. } if total.x > 0)
 }
 
 /// Whether the payment's actual picker can reach this X (regardless of whether the pool could then pay it). No picker

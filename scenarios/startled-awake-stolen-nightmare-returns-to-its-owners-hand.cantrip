@@ -1,0 +1,56 @@
+# Persistent Nightmare returns "to its owner's hand" (CR 108.3): Bot2 takes it with Control Magic on turn 4 and hits Bot1 with it on
+# turn 6. The card goes to Bot1's hand, and Control Magic to Bot2's graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Startled Awake
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Island x60
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Startled Awake.Cast(Bot2)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Startled Awake.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Persistent Nightmare)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Persistent Nightmare.Power = 1
+[T6 Bot2.Attackers]
+Bot2.Attack(Persistent Nightmare > Bot1)
+[T6 Bot2.CombatDamage]
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Startled Awake.Colors = Blue
+Bot2.Hand.Startled Awake = (absent)
+Bot2.Battlefield.Persistent Nightmare = (absent)
+Bot2.Graveyard.Control Magic.Colors = Blue

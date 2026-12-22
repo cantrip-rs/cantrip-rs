@@ -1,0 +1,54 @@
+# Flayer of the Hatebound watches its controller's graveyard only: Bot2 Reanimates its own Memnite from Bot2's graveyard, and Bot1's Flayer
+# does not trigger (CR 603.2).
+[Bot1 Deck]
+Flayer of the Hatebound
+Black Lotus
+Black Lotus
+Island x20
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Reanimate
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flayer of the Hatebound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Reanimate.Cast(Bot2.Graveyard.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+! Bot1.Target
+? Stack.Count = 0
+[T2 Bot2.Main2]
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Flayer of the Hatebound.Damage = 0

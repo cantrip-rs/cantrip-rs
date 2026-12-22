@@ -1,0 +1,39 @@
+# Wizards' School, the other colour of "{2}, {T}: Add {W} or {B}.": the main scenario's turns, but on turn 5 the ability names white
+# and adds {W}. The colour named is the one that is added, whichever of the two is listed first. With one mana the {2}
+# ability is refused, and with two so is {G}, which it does not list.
+
+[Bot1 Deck]
+Wizards' School
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wizards' School.Play
+! Bot1.Battlefield.Wizards' School.Activate(Ability: {1}, {T}; Mana: short)
+Bot1.Battlefield.Wizards' School.Activate(Ability: {T}: Add {C})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Wizards' School.Activate(Ability: {2}, {T}; Color: White; Mana: short)
+Bot1.Battlefield.Wizards' School.Activate(Ability: {1}, {T})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Wizards' School.Activate(Ability: {2}, {T}; Color: Green)
+Bot1.Battlefield.Wizards' School.Activate(Ability: {2}, {T}; Color: White)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Wizards' School.Tapped = true

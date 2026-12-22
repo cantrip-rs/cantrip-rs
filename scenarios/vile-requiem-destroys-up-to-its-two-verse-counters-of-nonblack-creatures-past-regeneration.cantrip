@@ -1,0 +1,87 @@
+# Vile Requiem gets a verse counter at each of Bot1's upkeeps, none at Bot2's. With two of them its ability takes up
+# to two targets (CR 107.3i): refused are the black Muck Rats and the Mox (not creatures it may name) and three
+# nonblack creatures at once. White mana alone does not pay {1}{B}. Bot1 names its own Memnite and Bot2's Drowned, a
+# blue creature Bot2 regenerates in response: it is destroyed all the same (CR 701.19c), and the Phyrexian Walker not
+# named stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Vile Requiem
+Memnite
+Mox Jet
+Plains
+Plains
+Plains x25
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Drowned
+Phyrexian Walker
+Muck Rats
+Mox Ruby
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vile Requiem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Drowned.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Vile Requiem.Counters.Verse = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Vile Requiem.Counters.Verse = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Vile Requiem.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vile Requiem.Activate
+! Bot1.Target(Muck Rats; Bot2.Battlefield.Mox Sapphire)
+! Bot1.Target(Memnite; Drowned; Phyrexian Walker)
+Bot1.Target(Memnite; Drowned)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drowned.Activate
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite; Vile Requiem; Black Lotus
+Bot2.Graveyard = Drowned
+Bot2.Battlefield = Island; Mox Jet; Mox Sapphire; Muck Rats; Phyrexian Walker

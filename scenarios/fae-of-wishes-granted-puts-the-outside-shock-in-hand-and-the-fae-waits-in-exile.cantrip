@@ -1,0 +1,52 @@
+# Fae of Wishes // Granted (CR 716): "You may reveal a noncreature card you own from outside the game and put it into your hand."
+# Bot1 casts Granted for {3}{U} on turn 3. Its sideboard holds Shock, Lightning Bolt and Grizzly Bears. The Bears, a creature card,
+# cannot be chosen, nor two cards at once. Bot1 chooses Shock, and the Fae is exiled.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Fae of Wishes
+Island
+Island
+Island
+Island x4
+
+[Bot1 Sideboard]
+Shock
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fae of Wishes.Cast(Ability: Granted)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Shock; Lightning Bolt)
+Bot1.Choose(Shock)
+? Bot1.Sideboard = Lightning Bolt; Grizzly Bears
+? Bot1.Hand.Shock.Colors = Red
+? Exile = Fae of Wishes
+
+[Expect]
+Bot1.Sideboard = Lightning Bolt; Grizzly Bears
+Exile = Fae of Wishes

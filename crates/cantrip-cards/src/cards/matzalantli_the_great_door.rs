@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// counted once however many cards have it, a card with several types giving each of them; an instant, sorcery or kindred
 /// type is not one.
 fn four_permanent_types_in_your_graveyard(q: &dyn Query, asker: &Asker) -> bool {
-    let graveyard = q.state().zone(Zone::graveyard(asker.controller));
+    let graveyard: Vec<ObjectId> = q.state().graveyard_cards(asker.controller).collect();
     targets::PERMANENT_CARD_TYPES.iter().filter(|&&t| graveyard.iter().any(|&card| q.chars(card).is(t))).count() >= 4
 }
 

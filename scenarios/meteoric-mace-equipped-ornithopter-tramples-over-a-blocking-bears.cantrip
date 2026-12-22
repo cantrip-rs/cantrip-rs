@@ -1,0 +1,72 @@
+# Meteoric Mace's cascade (turn 3) casts Ornithopter (0/2). On turn 5 Bot1 equips the Mace for {4} from four Moxen: Ornithopter is 4/2 with
+# trample (CR 702.19). It flies, so only a flier can block it: Bot2's own Ornithopter (0/2 flying, cast on turn 4) blocks. Trample assigns
+# lethal damage (2) to that blocker and the other 2 to Bot2: Bot2 goes from 20 to 18. Without trample all 4 would go to the blocker and Bot2 stays at 20.
+
+[Bot1 Deck]
+Meteoric Mace
+Mox Ruby
+Mountain
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Forest
+Forest
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Meteoric Mace.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Meteoric Mace.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter)
+Bot2.Block(Ornithopter > Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot2.Life = 18
+Bot2.Battlefield.Ornithopter = (absent)

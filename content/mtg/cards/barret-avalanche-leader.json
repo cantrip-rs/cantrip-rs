@@ -1,0 +1,11 @@
+{
+  "name": "Barret, Avalanche Leader",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Human Rebel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Reach\nAvalanche! — Whenever an Equipment you control enters, create a 2/2 red Rebel creature token.\nAt the beginning of combat on your turn, attach up to one target Equipment you control to target Rebel you control.",
+  "keywords": [
+    "Reach"
+  ]
+}

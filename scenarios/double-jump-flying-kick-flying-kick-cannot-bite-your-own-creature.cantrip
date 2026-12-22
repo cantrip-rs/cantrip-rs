@@ -1,0 +1,56 @@
+# Flying Kick (CR 120.3, 608.2b): {1}{R}, "Target creature you control deals damage equal to its power to target creature an opponent
+# controls." On T5 the refused cast names Bot1's own Ornithopter as the second target, which is illegal (positive control: the same
+# Kick with Bot2's Ornithopter resolves). Bot1's Grizzly Bears (2 power) deals 2 to Bot2's Ornithopter, which dies; Bot1's Ornithopter is untouched.
+
+[Bot1 Deck]
+Forest
+Mountain
+Grizzly Bears
+Double Jump // Flying Kick
+Ornithopter
+Island
+Forest
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Double Jump // Flying Kick.Cast(Ability: Flying Kick; Bot1.Battlefield.Grizzly Bears; Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Double Jump // Flying Kick.Cast(Ability: Flying Kick)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Double Jump // Flying Kick

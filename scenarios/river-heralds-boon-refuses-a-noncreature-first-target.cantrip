@@ -1,0 +1,54 @@
+# River Heralds' Boon: "Put a +1/+1 counter on target creature and a +1/+1 counter on up to one target Merfolk." The first slot is a
+# creature only, so Bot1's Island is refused there (CR 115.1). Bot1's Mindspring Merfolk takes a counter in both slots and is 3/3; Bot2's
+# Mindspring Merfolk, a Merfolk Bot1 does not control, is not targeted and stays 1/1; Bot1's Llanowar Elves stays 1/1. The
+# Merfolk slot takes one target, not two: with two Merfolk to choose from, `! Bot1.Target(Count: 2)` is refused there.
+
+[Bot1 Deck]
+Mox Emerald
+Island
+Mindspring Merfolk
+Llanowar Elves
+River Heralds' Boon
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mindspring Merfolk
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.River Heralds' Boon.Cast
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Mindspring Merfolk)
+! Bot1.Target(Count: 2)
+Bot1.Target(Bot1.Battlefield.Mindspring Merfolk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mindspring Merfolk.Power = 3
+Bot1.Battlefield.Mindspring Merfolk.Toughness = 3
+Bot2.Battlefield.Mindspring Merfolk.Power = 1
+Bot2.Battlefield.Mindspring Merfolk.Toughness = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1

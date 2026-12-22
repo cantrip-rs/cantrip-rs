@@ -1,0 +1,11 @@
+{
+  "name": "Goblin Assault Team",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "Haste\nWhen this creature dies, put a +1/+1 counter on target creature you control.",
+  "keywords": [
+    "Haste"
+  ]
+}

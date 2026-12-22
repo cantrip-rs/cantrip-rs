@@ -1,0 +1,60 @@
+# Buried Alive puts Vampire Nighthawk (flying, deathtouch, lifelink) and Knight of Malice (first strike, hexproof from white) into Bot1's graveyard.
+# On turn 3 Memnite gains all five abilities for the turn and none that no card there has. "Hexproof" includes hexproof from white (the
+# ruling): Bot2's Swords to Plowshares is refused and its Shock is not. The attack for 1 with lifelink gains Bot1 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Memnite
+Black Lotus
+Mox Jet
+Bleeding Effect
+Island x8
+Vampire Nighthawk
+Knight of Malice
+Island x4
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Swords to Plowshares
+Shock
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Vampire Nighthawk; Knight of Malice)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bleeding Effect.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; FirstStrike; Flying; Lifelink
+? Bot1.Battlefield.Memnite.HexproofFrom = White
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 19
+Bot2.Battlefield.Plains.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Bleeding Effect.Types = Enchantment

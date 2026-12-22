@@ -1,0 +1,51 @@
+# Whitewater Naiads: "target creature can't be blocked this turn." Turn 3: the Naiads entering target Memnite, which attacks
+# with Savannah Lions. Phyrexian Walker may not block Memnite, though it could block the Lions; it blocks neither and Bot2 loses
+# 3. Exploration after combat may target Bot2's creature. On turn 5 Memnite attacks again and the Walker blocks it.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Memnite
+Savannah Lions
+Whitewater Naiads
+Mox Emerald
+Exploration
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Whitewater Naiads.Cast
+Bot1.Target(Memnite)
+Bot1.Attack(Memnite; Savannah Lions > Bot2)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

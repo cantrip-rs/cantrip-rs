@@ -1,0 +1,53 @@
+# Protection from green (CR 702.16b): Zombie Outlander can't be the target of a green spell. Bot2's Giant Growth ({G}) is
+# refused as it targets the Outlander, and then it targets Bot2's own green Llanowar Elves, which is allowed.
+
+[Bot1 Deck]
+Zombie Outlander
+Island
+Swamp
+Island
+Swamp
+Island
+Swamp
+Island x7
+Swamp x7
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Giant Growth
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Zombie Outlander.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Giant Growth.Cast(Zombie Outlander)
+Bot2.Hand.Giant Growth.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard = Giant Growth
+Bot1.Battlefield.Zombie Outlander.Power = 2

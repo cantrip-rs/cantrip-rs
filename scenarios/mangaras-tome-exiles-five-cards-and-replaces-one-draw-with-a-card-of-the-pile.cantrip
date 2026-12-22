@@ -1,0 +1,70 @@
+# Mangara's Tome: "search your library for five cards, exile them in a face-down pile": four are refused (CR 701.23d), five are
+# exiled face down and the library is shuffled. On turn 3 "{2}: The next time you would draw a card this turn, instead put the top
+# card of the exiled pile into its owner's hand" is paid with Sol Ring alone. Of Ancestral Recall's three draws the first is
+# replaced: the pile's top card is Serra Angel (the die says the third of five), and the other two are drawn.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Sapphire
+Mangara's Tome
+Island
+Ancestral Recall
+Plains
+Lightning Bolt
+Grizzly Bears
+Serra Angel
+Mountain
+Shivan Dragon
+Forest
+Swamp
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mangara's Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Lightning Bolt; Grizzly Bears; Serra Angel; Mountain)
+Bot1.Search(Lightning Bolt; Grizzly Bears; Serra Angel; Mountain; Shivan Dragon)
+? Exile = (face down); (face down); (face down); (face down); (face down)
+? Bot1.Shuffles = 1
+[T3 Bot1.Main1]
+? Bot1.Hand = Ancestral Recall; Plains; Forest
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Forest; Serra Angel; Swamp; Island
+Exile.Count = 4
+Bot1.Library.Count = 7

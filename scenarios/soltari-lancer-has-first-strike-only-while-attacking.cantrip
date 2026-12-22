@@ -1,0 +1,28 @@
+# Soltari Lancer: "This creature has first strike as long as it's attacking" (CR 508.1k, 604.1, 613.1f). Before the attack on turn 3 it
+# has shadow alone; while it attacks it has first strike too (CR 702.7); after combat it has shadow alone again. Bot2 has no creature,
+# so the attack deals 2 (Bot2 life 18).
+
+[Bot1 Deck]
+Black Lotus
+Soltari Lancer
+Plains x21
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soltari Lancer.Cast
+Bot1.Pass
+[T3 Bot1.Attackers]
+? Bot1.Battlefield.Soltari Lancer.Keywords = Shadow
+Bot1.Attack(Soltari Lancer > Bot2)
+? Bot1.Battlefield.Soltari Lancer.Keywords = FirstStrike; Shadow
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Soltari Lancer.Keywords = Shadow
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Soltari Lancer.Keywords = Shadow

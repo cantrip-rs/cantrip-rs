@@ -1,0 +1,43 @@
+# Scrying Sheets' {1}{S}, {T} look (CR 701.20a): on turn 5 the top card (line 10 of the deck, after the turn-3 and turn-5 draws) is a
+# Snow-Covered Island, and Bot1's yes reveals it into hand. The {1} is paid by the Island and the {S} by the Snow-Covered Island played
+# on turn 1; the Sheets taps as the cost.
+
+[Bot1 Deck]
+Scrying Sheets
+Snow-Covered Island
+Island
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Snow-Covered Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Scrying Sheets.Play
+Bot1.Battlefield.Scrying Sheets.Activate(Ability: {1}{S}, {T})
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Snow-Covered Island
+Bot1.Accept
+? Bot1.Revealed = Snow-Covered Island
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Scrying Sheets.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Mana =

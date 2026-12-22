@@ -1,0 +1,11 @@
+{
+  "name": "Cloud Pirates",
+  "manaCost": "{U}",
+  "type": "Creature — Human Pirate",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,51 @@
+# Lonesome Unicorn cast from hand for {4}{W}: a 3/3 with vigilance, and no Knight token (the Adventure was not cast). Before that,
+# on turn 1, Rider in Need ({2}{W}) is refused with only blue, black and red mana: no white source is in the pool.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Plains
+Lonesome Unicorn
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Lonesome Unicorn.Cast(Ability: Rider in Need)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lonesome Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Lonesome Unicorn.Power = 3
+? Bot1.Battlefield.Lonesome Unicorn.Toughness = 3
+? Bot1.Battlefield.Lonesome Unicorn.Keywords = Vigilance
+? Bot1.Battlefield.Knight Token = (absent)
+? Exile.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lonesome Unicorn.Power = 3
+Bot1.Battlefield.Knight Token = (absent)

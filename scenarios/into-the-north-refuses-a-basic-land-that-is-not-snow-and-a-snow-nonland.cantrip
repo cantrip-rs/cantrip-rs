@@ -1,0 +1,36 @@
+# Into the North, same turn-1 cast (the Forest pays G, Mox Pearl the generic): the search refuses an Island (a land card without
+# the snow supertype, "snow") and a Lightning Bolt (a nonland card, "land"), then takes the Snow-Covered Forest, which enters
+# tapped. Library 12 to 11; hand 4.
+[Bot1 Deck]
+Mox Pearl
+Forest
+Into the North
+Mountain
+Plains
+Island
+Mountain
+Snow-Covered Forest
+Lightning Bolt
+Snow-Covered Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Into the North.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Snow-Covered Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Forest.Tapped = true
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 4

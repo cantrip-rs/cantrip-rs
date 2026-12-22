@@ -1,0 +1,48 @@
+# Yixlid Jailer's rulings: an ability that triggers when its card is put into a graveyard from the library triggers from the
+# graveyard, so a milled Narcomoeba stays there and Bot1 is asked nothing. "When this creature dies" triggers from the
+# battlefield (CR 603.10a), so Doomed Traveler still leaves its Spirit.
+
+[Bot1 Deck]
+Black Lotus
+Yixlid Jailer
+Mox Pearl
+Doomed Traveler
+Mox Sapphire
+Thought Scour
+Fatal Push
+Narcomoeba
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doomed Traveler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Thought Scour; Island; Narcomoeba; Black Lotus
+! Bot1.Accept
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Doomed Traveler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Spirit Token; Yixlid Jailer
+Bot1.Graveyard = Fatal Push; Doomed Traveler; Thought Scour; Island; Narcomoeba; Black Lotus

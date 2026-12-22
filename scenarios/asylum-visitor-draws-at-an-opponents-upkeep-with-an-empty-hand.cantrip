@@ -1,0 +1,52 @@
+# Asylum Visitor watches each player's upkeep and that player's hand (CR 603.4): Bot2 begins turn 4 with no cards in hand, so Bot1, who
+# holds four, draws a card and loses 1 life. At Bot1's own turn-3 upkeep Bot1 held cards, and nothing happened.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Asylum Visitor
+Ancestral Recall
+Island x18
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Asylum Visitor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+? Bot2.Hand.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Hand.Count = 4
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

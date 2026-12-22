@@ -1,0 +1,53 @@
+# Shard of the Nightbringer: "You gain life equal to the life lost this way" (CR 608.2h). Bloodletter of Aclazotz makes an
+# opponent lose twice that much during Bot1's turn: half of Bot3's 20 is 10, Bot3 loses 20 and is out of the game (CR
+# 704.5a), and Bot1 gains 20, not 10.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Pearl
+Mox Emerald
+Bloodletter of Aclazotz
+Shard of the Nightbringer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodletter of Aclazotz.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shard of the Nightbringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 40
+Bot2.Life = 20

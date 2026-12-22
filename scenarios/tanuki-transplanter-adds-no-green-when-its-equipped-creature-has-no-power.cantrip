@@ -1,0 +1,54 @@
+# Tanuki Transplanter, Reconfigure {3}: "Whenever ... equipped creature attacks, add an amount of {G} equal to its power." On
+# turn 1 Bot1 casts Ornithopter (0/2, costs nothing) and the Tanuki with four Moxen. On turn 3 the Tanuki reconfigures onto
+# Ornithopter (exactly {3}) and Ornithopter attacks Bot2 alone. It has no power, so the attack trigger adds {G} zero times: the
+# pool stays empty, and Bot2 takes no damage (20 stays 20).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Tanuki Transplanter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tanuki Transplanter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tanuki Transplanter.Activate(Bot1.Battlefield.Ornithopter; Ability: Attach)
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+? Bot1.Mana =
+[T3 Bot1.DeclareBlockers]
+? Bot1.Mana =
+[T3 Bot1.Main2]
+? Bot1.Mana =
+? Bot2.Life = 20
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Mana =

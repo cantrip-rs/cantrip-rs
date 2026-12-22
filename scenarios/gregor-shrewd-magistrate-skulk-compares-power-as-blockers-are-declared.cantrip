@@ -1,0 +1,63 @@
+# Skulk compares powers only as blockers are declared (CR 702.118b, 509.1b). Gregor, Shrewd Magistrate has power 1. With Gregor attacking,
+# Giant Growth makes Bot2's Memnite 4/4, so it is refused; Weakness has made Grizzly Bears 0/1, so it may block. Bot2 then grows the
+# Bears to 3/4: Gregor stays blocked and dies, Bot2 takes no damage and Bot1 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Gregor, Shrewd Magistrate
+Mox Jet
+Mox Emerald
+Weakness
+Giant Growth
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Giant Growth
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gregor, Shrewd Magistrate.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Gregor, Shrewd Magistrate > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+! Bot2.Block(Memnite > Gregor, Shrewd Magistrate)
+Bot2.Block(Grizzly Bears > Gregor, Shrewd Magistrate)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Gregor, Shrewd Magistrate = (absent)
+Bot1.Hand = Swamp

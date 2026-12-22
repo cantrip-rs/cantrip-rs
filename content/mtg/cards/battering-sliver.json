@@ -1,0 +1,8 @@
+{
+  "name": "Battering Sliver",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Sliver",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "All Sliver creatures have trample."
+}

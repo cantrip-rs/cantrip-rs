@@ -1,0 +1,84 @@
+# Cabal Surgeon: "{2}{B}{B}, {T}, Exile two cards from your graveyard: Return target creature card from your graveyard to your
+# hand." Breaking // Entering fills each player's graveyard. On turn 3 Shock (not a creature card) and Serra Angel (in Bot2's
+# graveyard) are refused as targets; Shock and Duress are exiled, the whole pool of four is spent, the Surgeon is tapped, and
+# Grizzly Bears comes back.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus
+Mox Pearl
+Cabal Surgeon
+Swamp
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Duress
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cabal Surgeon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Cabal Surgeon.Activate(Bot1.Graveyard.Shock)
+! Bot1.Battlefield.Cabal Surgeon.Activate(Bot2.Graveyard.Serra Angel)
+Bot1.Battlefield.Cabal Surgeon.Activate(Bot1.Graveyard.Grizzly Bears)
+Bot1.Choose(Shock; Duress)
+? Bot1.Mana =
+? Bot1.Battlefield.Cabal Surgeon.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Duress; Shock
+Bot1.Graveyard.Count = 7
+Bot1.Hand = Grizzly Bears; Swamp

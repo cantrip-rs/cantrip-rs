@@ -1,0 +1,62 @@
+# A stunned permanent that would become untapped has a stun counter removed instead (CR 122.1d), and a cost whose payment is
+# replaced is still paid (CR 118.11). Freeze in Place puts three on Safehold Sentry; the untap step of turn 3 removes one. {Q}
+# removes another: the Sentry stays tapped, gets +0/+2, and, still tapped, can pay again.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Safehold Sentry
+Sol Ring
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Freeze in Place
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Safehold Sentry.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Freeze in Place.Cast(Safehold Sentry)
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island; Island | )
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Safehold Sentry.Counters.Stun = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Safehold Sentry.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Safehold Sentry.Tapped = true
+? Bot1.Battlefield.Safehold Sentry.Counters.Stun = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Safehold Sentry.Toughness = 4
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Safehold Sentry.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Safehold Sentry.Toughness = 6
+Bot1.Battlefield.Safehold Sentry.Tapped = true
+Bot1.Battlefield.Safehold Sentry.Counters.Stun = (absent)

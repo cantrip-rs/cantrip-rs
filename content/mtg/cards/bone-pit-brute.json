@@ -1,0 +1,11 @@
+{
+  "name": "Bone Pit Brute",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Cyclops",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, target creature gets +4/+0 until end of turn.",
+  "keywords": [
+    "Menace"
+  ]
+}

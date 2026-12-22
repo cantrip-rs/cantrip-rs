@@ -1,0 +1,38 @@
+# Vodalian Hexcatcher: "Other Merfolk you control get +1/+1." A Merfolk cast after the Hexcatcher is 2/2 (CR 611.3a); Bot2's
+# Merfolk is 1/1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Vodalian Hexcatcher
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vodalian Hexcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 2
+Bot1.Battlefield.Merfolk of the Pearl Trident.Toughness = 2
+Bot2.Battlefield.Merfolk of the Pearl Trident.Power = 1

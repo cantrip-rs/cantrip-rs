@@ -1,0 +1,102 @@
+# Village Pillagers damages and watches only opponents' creatures. Bot1's own Noxious Hatchling (2/2, four -1/-1 counters) takes no damage
+# from the enters trigger, and its death by Bot2's first Lightning Bolt makes no Treasure. Then Bot2's Ornithopter dies to the second with
+# only a +1/+1 counter on it: a counter of any kind will do (CR 122.1), and Bot1 gets one tapped Treasure.
+[Bot1 Deck]
+Village Pillagers
+Black Lotus
+Mox Jet
+Noxious Hatchling
+Black Lotus
+Mox Ruby
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Ornithopter
+Dominion Supervisor
+Mox Emerald
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mox Ruby
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Village Pillagers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Dominion Supervisor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Noxious Hatchling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Noxious Hatchling = (absent)
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)

@@ -1,0 +1,43 @@
+# Dodgy Jalopy (crew 3): on turn 3 Bot1 has two Memnites on the battlefield (total power 2), one short of the crew 3 cost, so
+# crewing is refused. A third Memnite is cast and then the crew (total power 3) goes through, and the Jalopy is a creature with
+# power 3 (its own mana value, as no other creature is greater).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Dodgy Jalopy
+Memnite
+Memnite
+Island
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Dodgy Jalopy.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+? Stack.Count = 1
+Bot1.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dodgy Jalopy.Activate(Ability: Crew; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Dodgy Jalopy.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dodgy Jalopy.Types = Artifact; Creature
+
+[Expect]
+Bot1.Battlefield.Dodgy Jalopy.Power = 3
+Bot1.Battlefield.Dodgy Jalopy.Toughness = 5
+Bot1.Battlefield.Memnite#3.Tapped = true

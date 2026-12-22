@@ -1,0 +1,38 @@
+# Giant Growth makes the Specter a 4/4 for the turn, so its combat damage is 4 and Bot2 discards that many (four) cards (CR 510.2,
+# 701.9a). Bot2 first discards to hand size at T2 cleanup (8 cards down to 7), so the combat discard leaves 3, and Bot2 is at 16.
+[Bot1 Deck]
+Needle Specter
+Black Lotus
+Giant Growth
+Forest
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Needle Specter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Needle Specter.Keywords = Flying; Wither
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Needle Specter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Needle Specter.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Needle Specter > Bot2)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 3
+Bot2.Graveyard = Island; Island; Island; Island; Island

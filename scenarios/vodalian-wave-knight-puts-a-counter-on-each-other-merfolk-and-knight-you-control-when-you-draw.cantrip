@@ -1,0 +1,50 @@
+# Vodalian Wave-Knight: "Whenever you draw a card, put a +1/+1 counter on each other Merfolk and/or Knight you control" (CR 603.2,
+# 122.1). On turn 5 Bot1 draws: Mindspring Merfolk (a Merfolk) and Dauntless Bodyguard (a Knight) each get a counter; the
+# Ornithopter (neither) and the Wave-Knight itself (excluded by "other") do not. The Bodyguard's enters choice takes the Mindspring.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Vodalian Wave-Knight
+Plains
+Mindspring Merfolk
+Ornithopter
+Dauntless Bodyguard
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vodalian Wave-Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dauntless Bodyguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mindspring Merfolk)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mindspring Merfolk.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Dauntless Bodyguard.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Vodalian Wave-Knight.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Mindspring Merfolk.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dauntless Bodyguard.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vodalian Wave-Knight.Counters.PlusOnePlusOne = (absent)

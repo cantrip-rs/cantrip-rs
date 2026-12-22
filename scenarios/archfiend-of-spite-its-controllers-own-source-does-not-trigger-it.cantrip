@@ -1,0 +1,42 @@
+# Archfiend of Spite triggers on a source an opponent controls (CR 603.2): Bot1's own Lightning Bolt deals it 3 damage on turn 3 and nothing
+# goes on the stack.
+
+[Bot1 Deck]
+Mana Crypt
+Black Lotus
+Mox Jet
+Mox Pearl
+Archfiend of Spite
+Forest
+Lightning Bolt
+Mountain
+Forest x16
+
+[Bot2 Deck]
+Island
+Island x17
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archfiend of Spite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archfiend of Spite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Archfiend of Spite.Damage = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Life = 20

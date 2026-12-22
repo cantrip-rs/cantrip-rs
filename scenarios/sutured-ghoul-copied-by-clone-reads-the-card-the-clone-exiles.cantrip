@@ -1,0 +1,52 @@
+# Sutured Ghoul copied by Clone (CR 707.2, 614.12, 607.2b): Clone enters as a copy of the Ghoul, so the "as this creature enters, exile
+# any number of creature cards" it applies and the ability that defines its power and toughness are both the copied text's, and linked.
+# Turn 3 Bot1 reanimates a Sutured Ghoul that exiles Grizzly Bears (a 2/2), then casts Clone copying it and exiles Hill Giant: the
+# Clone is a 3/3 by its own exiled card alone, and the first Ghoul stays a 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mox Pearl
+Black Lotus
+Reanimate
+Clone
+Sutured Ghoul
+Grizzly Bears
+Hill Giant
+Swamp x25
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Sutured Ghoul)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sutured Ghoul)
+Bot1.Choose(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sutured Ghoul#1.Power = 2
+Bot1.Battlefield.Sutured Ghoul#1.Toughness = 2
+Bot1.Battlefield.Sutured Ghoul#2.Power = 3
+Bot1.Battlefield.Sutured Ghoul#2.Toughness = 3
+Exile = Grizzly Bears; Hill Giant

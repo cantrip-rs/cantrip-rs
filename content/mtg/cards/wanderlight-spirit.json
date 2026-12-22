@@ -1,0 +1,11 @@
+{
+  "name": "Wanderlight Spirit",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

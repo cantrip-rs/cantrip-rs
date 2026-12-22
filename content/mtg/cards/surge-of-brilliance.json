@@ -1,0 +1,6 @@
+{
+  "name": "Surge of Brilliance",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Paradox — Draw a card for each spell you've cast this turn from anywhere other than your hand.\nForetell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}

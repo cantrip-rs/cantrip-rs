@@ -1,0 +1,43 @@
+# Wingcrafter pairs with Memnite as it enters, both with flying (CR 702.95b). On turn 2 Bot2 gains control of Memnite with
+# Act of Treason: the pair is broken (CR 702.95e) and neither creature has flying (CR 702.95b). Act of Treason also gives
+# Memnite haste until end of turn, and control returns in cleanup, so the checks after turn 2 show it back under Bot1 and unpaired.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Wingcrafter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wingcrafter.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Wingcrafter.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.PairedWith = (absent)
+? Bot2.Battlefield.Memnite.Keywords = Haste
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite.PairedWith = (absent)
+? Bot1.Battlefield.Wingcrafter.PairedWith = (absent)
+? Bot1.Battlefield.Wingcrafter.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Wingcrafter.Keywords = (absent)

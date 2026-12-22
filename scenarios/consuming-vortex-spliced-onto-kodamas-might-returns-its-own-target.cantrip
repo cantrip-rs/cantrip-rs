@@ -1,0 +1,46 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Kodama's Might ({G}) is aimed at Bot2's Ornithopter and Consuming Vortex
+# (splice {3}{U}, not its {1}{U} mana cost) at Bot1's own Memnite: {G}{3}{U}, five mana, in all. Memnite returns to Bot1's
+# hand, where the Vortex still is; the Ornithopter stays, 2/4.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Memnite
+Kodama's Might
+Consuming Vortex
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Consuming Vortex)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot1.Graveyard = Kodama's Might
+Bot1.Hand = Consuming Vortex; Memnite

@@ -1,0 +1,43 @@
+# Wharf Infiltrator's pay ability is for "you discard a creature card" (CR 701.9a, 603.2): on turn 3 Faithless Looting discards two Islands,
+# neither a creature card, so no trigger goes on the stack (`Stack.Count = 0`) and no 3/2 Eldrazi Horror token is made. Mox Pearl and
+# Mox Jet stay untapped, so a payment would have been possible.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Wharf Infiltrator
+Faithless Looting
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wharf Infiltrator.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Horror Token = (absent)
+Bot1.Hand.Count = 2

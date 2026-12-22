@@ -1,0 +1,57 @@
+# Disturbed Burial costs {1}{B}; buyback {3} needs five mana, and four Moxen give four (Mox Emerald is left in hand). The kicked
+# cast is refused (Mana: short) and cast plainly, returning Bot1's Ornithopter from its graveyard to hand (CR 115.1). The Burial
+# goes to the graveyard, not to hand, since buyback was not paid.
+
+[Bot1 Deck]
+Disturbed Burial
+Ornithopter
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disturbed Burial.Cast(Bot1.Graveyard.Ornithopter; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Disturbed Burial.Cast(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Mox Emerald; Ornithopter
+Bot1.Graveyard = Disturbed Burial
+Bot2.Graveyard = Lightning Bolt

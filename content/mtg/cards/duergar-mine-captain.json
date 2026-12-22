@@ -1,0 +1,8 @@
+{
+  "name": "Duergar Mine-Captain",
+  "manaCost": "{2}{R/W}",
+  "type": "Creature — Dwarf Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn. ({Q} is the untap symbol.)"
+}

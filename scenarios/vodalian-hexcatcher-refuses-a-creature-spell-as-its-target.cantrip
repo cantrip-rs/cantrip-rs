@@ -1,0 +1,47 @@
+# Vodalian Hexcatcher's counter targets a noncreature spell (CR 115.1). On turn four Bot2 casts Ornithopter, a 0-cost creature spell,
+# and Bot1's Hexcatcher cannot target it: the activation is refused. The Ornithopter resolves and stays on Bot2's battlefield as a 0/2.
+
+[Bot1 Deck]
+Island
+Island
+Mindspring Merfolk
+Vodalian Hexcatcher
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp
+Ornithopter
+Swamp x5
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Vodalian Hexcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Vodalian Hexcatcher.Activate(Sacrifice: Mindspring Merfolk; Stack.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Vodalian Hexcatcher.Power = 1

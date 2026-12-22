@@ -1,0 +1,75 @@
+# Ramosian Captain has first strike (2/2, cast on turn 5 for {1}{W}{W}). On turn 7 Bot2 blocks it with a Balduvian Bears (2/2). The
+# Captain deals its 2 first-strike damage in the first-strike damage step, so the Bears die before dealing damage: the Bears go to Bot2's
+# graveyard and the Captain stays on the battlefield undamaged. Without first strike both would die together.
+
+[Bot1 Deck]
+Ramosian Captain
+Plains
+Plains
+Plains
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Forest
+Swamp
+Balduvian Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Captain.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ramosian Captain > Bot2)
+Bot2.Block(Balduvian Bears > Ramosian Captain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = EndCombat
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ramosian Captain.Tapped = true
+Bot1.Battlefield.Ramosian Captain.Power = 2
+Bot2.Graveyard = Balduvian Bears
+Bot2.Battlefield.Balduvian Bears = (absent)

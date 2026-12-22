@@ -1,0 +1,65 @@
+# Midnight Banshee: "At the beginning of your upkeep, put a -1/-1 counter on each nonblack creature." (CR 603.2, 122.1, 608.2).
+# Bot1 casts the 6-mana Banshee on turn 1 (Swamp, two Mox Jet, Black Lotus, all black). Bot1 and Bot2 each have a green
+# Llanowar Elves (1/1), nonblack, so both get a -1/-1 counter at Bot1's turn-3 upkeep and die. The black Banshee itself is
+# not a nonblack creature: it stays 5/5 with no counter.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Mox Emerald
+Black Lotus
+Midnight Banshee
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Midnight Banshee.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Midnight Banshee.Keywords = Wither
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Midnight Banshee.Power = 5
+Bot1.Battlefield.Midnight Banshee.Toughness = 5
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Llanowar Elves = (absent)

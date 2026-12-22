@@ -1,0 +1,59 @@
+# A cost that can't be carried out can't be paid (CR 118.3): Blossombind taps the first Safehold Sentry and says it can't become
+# untapped, so its {Q} ability looks unpayable and, tried, is taken back (CR 734.1), while the second Sentry, tapped by
+# attacking, pays with the same Moxen.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Safehold Sentry
+Safehold Sentry
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Blossombind
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Safehold Sentry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Safehold Sentry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blossombind.Cast(Bot1.Battlefield.Safehold Sentry#1)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Safehold Sentry#1.Tapped = true
+Bot1.Attack(Safehold Sentry#2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Safehold Sentry#1.Activate(Cost: short)
+Bot1.Battlefield.Safehold Sentry#1.Activate(Cost: short)
+? Stack.Count = 0
+? Bot1.Mana = {W}{U}{B}
+Bot1.Battlefield.Safehold Sentry#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Safehold Sentry#1.Tapped = true
+Bot1.Battlefield.Safehold Sentry#1.Toughness = 2
+Bot1.Battlefield.Safehold Sentry#2.Tapped = false
+Bot1.Battlefield.Safehold Sentry#2.Toughness = 4

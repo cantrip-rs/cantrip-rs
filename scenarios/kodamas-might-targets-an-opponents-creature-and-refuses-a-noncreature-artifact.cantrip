@@ -1,0 +1,36 @@
+# Kodama's Might: "target creature". Bot2's Ornithopter (0/2) is a creature and is a legal target, so it becomes 2/4; Bot2's Mox Jet
+# is an artifact that is not a creature, so it is refused although Bot1 has the {G} for it. Bot1 has no creature of its own here, so
+# the only creature in play is the opponent's.
+
+[Bot1 Deck]
+Forest
+Kodama's Might
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield = Mox Jet; Ornithopter

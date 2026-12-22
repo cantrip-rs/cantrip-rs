@@ -1,0 +1,59 @@
+# Kemba's Banner (For Mirrodin!): cast on turn seven with four Plains (empty pool after, so {3}{W} is paid exactly). The trigger
+# makes a 2/2 Rebel and attaches the Banner to it. Bot1 controls two creatures then (the Ornithopter and the Rebel), so the Rebel is
+# +2/+2 and a 4/4. Bot2's Grizzly Bears is a creature but not one Bot1 controls and is not counted: it stays a 2/2 and the Rebel is
+# not 5/5 (CR 613.4c, CR 109.5). Mox Pearl, an artifact that is not a creature, is not counted either (it would make 5/5).
+# The unequipped Ornithopter (0/2) keeps its printed stats.
+
+[Bot1 Deck]
+Kemba's Banner
+Ornithopter
+Mox Pearl
+Plains x11
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Swamp x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Kemba's Banner.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+[T8 Bot2.Upkeep]
+? Bot1.Battlefield.Rebel Token.Power = 4
+? Bot1.Battlefield.Rebel Token.Toughness = 4
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Kemba's Banner.AttachedTo = Rebel Token
+Bot1.Battlefield.Rebel Token.Power = 4
+Bot1.Battlefield.Rebel Token.Toughness = 4
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

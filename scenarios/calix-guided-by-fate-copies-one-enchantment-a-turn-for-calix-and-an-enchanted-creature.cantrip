@@ -1,0 +1,69 @@
+# Calix, Guided by Fate: turn 3, Calix and Memnite, enchanted by Holy Strength, both deal combat damage to Bot2: two triggers.
+# The first is accepted: the choice offers Bot1's nonlegendary enchantments, so not Calix (legendary), not Memnite and not
+# Bot2's Fastbond. The token copy of Exploration entering is another enchantment for the constellation ability. The second
+# trigger does nothing (only once each turn, CR 603.2h). On turn 5 Memnite alone connects and a second token may be made.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Calix, Guided by Fate
+Memnite
+Exploration
+Holy Strength
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Fastbond
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Calix, Guided by Fate.Cast
+Bot1.Target(Memnite)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Fastbond.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Target(Calix, Guided by Fate)
+Bot1.Attack(Calix, Guided by Fate; Memnite > Bot2)
+Bot1.Accept
+! Bot1.Choose(Calix, Guided by Fate)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Bot2.Battlefield.Fastbond)
+Bot1.Choose(Exploration)
+Bot1.Target(Calix, Guided by Fate)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Battlefield = Calix, Guided by Fate; Exploration; Exploration; Holy Strength; Memnite
+? Bot1.Battlefield.Calix, Guided by Fate.Counters.PlusOnePlusOne = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Accept
+Bot1.Choose(Exploration)
+Bot1.Target(Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Calix, Guided by Fate; Exploration; Exploration; Exploration; Holy Strength; Memnite
+Bot1.Battlefield.Exploration#2.Token = true
+Bot1.Battlefield.Exploration#3.Token = true

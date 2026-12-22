@@ -1,0 +1,48 @@
+# Ashaya's Enduring Bond under Bot1's own Thalia, Guardian of Thraben (a legendary creature, CR 205.4e) costs {1} more: {2}{R}{G} is
+# spent, so X is 4, not the mana value 3 (CR 601.2f-h). The discover passes Durkwood Boars (mana value 5) and casts Hill Giant (mana
+# value 4).
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Thalia, Guardian of Thraben
+Ashaya's Enduring Bond
+Island
+Island
+Durkwood Boars
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ashaya's Enduring Bond.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Mox Pearl; Mox Ruby; Mox Emerald; Thalia, Guardian of Thraben; Hill Giant
+Bot1.Graveyard = Ashaya's Enduring Bond

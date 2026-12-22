@@ -1,0 +1,68 @@
+# Massacre Girl {3}{B}{B}: the entering sweep gives each other creature -1/-1 (CR 611.2c). Bot1's Elvish Mystic (1/1) dies to it, which is one
+# death this turn, so the delayed trigger gives Dour Port-Mage (1/3) one more -1/-1 (CR 603.7b): the Port-Mage ends turn 3 at -1/1 (power 1 - 1 - 1,
+# toughness 3 - 1 - 1), alive, and not a 0/2 or a -1/2 (exact counts). On turn 4 it is 1/3 again: both sweeps were until end of turn (CR 514.2).
+# Massacre Girl is 4/4 throughout (she is never swept).
+
+[Bot1 Deck]
+Massacre Girl
+Black Lotus
+Mox Jet
+Mox Pearl
+Forest
+Elvish Mystic
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Dour Port-Mage
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dour Port-Mage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Massacre Girl.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Massacre Girl.Power = 4
+? Bot1.Battlefield.Massacre Girl.Toughness = 4
+? Bot1.Battlefield.Elvish Mystic = (absent)
+? Bot2.Battlefield.Dour Port-Mage.Power = -1
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Dour Port-Mage.Power = 1
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Massacre Girl.Power = 4
+Bot1.Battlefield.Massacre Girl.Toughness = 4
+Bot2.Battlefield.Dour Port-Mage.Power = 1
+Bot2.Battlefield.Dour Port-Mage.Toughness = 3

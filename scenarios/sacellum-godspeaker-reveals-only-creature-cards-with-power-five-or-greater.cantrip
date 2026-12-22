@@ -1,0 +1,30 @@
+# Sacellum Godspeaker: "{T}: Reveal any number of creature cards with power 5 or greater from your hand. Add {G} for each card revealed
+# this way." Bot1 holds Serra Angel (power 4), The Belligerent (a Vehicle with power 5, no creature card in hand), Juggernaut (power 5) and Colossal
+# Dreadmaw (power 6): only the last two can be revealed, for {G}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Sacellum Godspeaker
+Serra Angel
+The Belligerent
+Juggernaut
+Colossal Dreadmaw
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sacellum Godspeaker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sacellum Godspeaker.Activate
+! Bot1.Choose(Serra Angel)
+! Bot1.Choose(The Belligerent)
+Bot1.Choose(Juggernaut; Colossal Dreadmaw)
+? Bot1.Mana = {G}{G}
+? Bot1.Revealed = Colossal Dreadmaw; Juggernaut
+
+[Expect]
+Bot1.Hand.Count = 6

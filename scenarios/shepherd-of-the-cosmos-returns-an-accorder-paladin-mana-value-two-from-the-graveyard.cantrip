@@ -1,0 +1,68 @@
+# Shepherd of the Cosmos, foretold on turn 1 for {2} (Mox Pearl and Mox Jet), cast from exile on turn 5 for {3}{W}. Bot1's Accorder Paladin
+# (mana value 2, a creature card, killed by Bot2's Lightning Bolt on turn 4) is the only permanent card in Bot1's graveyard, and its mana
+# value of 2 is within "2 or less", so Shepherd's enters trigger returns it to the battlefield (CR 115.1, 202.3).
+
+[Bot1 Deck]
+Shepherd of the Cosmos
+Accorder Paladin
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shepherd of the Cosmos.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Accorder Paladin)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Shepherd of the Cosmos.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Accorder Paladin.Power = 3
+Bot1.Battlefield.Accorder Paladin.Toughness = 1
+Bot1.Battlefield.Shepherd of the Cosmos.Power = 3
+Exile =

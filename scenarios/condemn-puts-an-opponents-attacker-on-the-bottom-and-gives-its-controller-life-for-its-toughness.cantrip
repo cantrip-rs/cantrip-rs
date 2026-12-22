@@ -1,0 +1,46 @@
+# Condemn, instant {W}: "Put target attacking creature on the bottom of its owner's library. Its controller gains life equal to its
+# toughness." Bot2 attacks with its Hill Giant (3/3); Bot1 first tries Bot2's Mox Ruby, which is not a creature and not attacking (refused),
+# then Condemns the Giant. Bot2 gains 3 life (Bot2 Life 23) and the Giant is the bottom card of Bot2's library (CR 400.3). The Giant's
+# controller is Bot2, and so is its owner. Bot1 pays {W} with a Plains.
+
+[Bot1 Deck]
+Plains
+Condemn
+Plains x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Forest
+Forest
+Mountain
+Mountain
+Island x3
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+! Bot1.Hand.Condemn.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Condemn.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 23
+Bot2.Library = Island; Hill Giant
+Bot1.Graveyard = Condemn

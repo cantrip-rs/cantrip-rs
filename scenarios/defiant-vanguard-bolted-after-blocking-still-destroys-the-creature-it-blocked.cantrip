@@ -1,0 +1,69 @@
+# Defiant Vanguard {2}{W} (2/2): "When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn"
+# (CR 603.7, 701.8a). The Vanguard blocks Armored Armadillo#1 (0/4) on Bot2's turn 4, and Bot1 then kills its own Vanguard with
+# Lightning Bolt during the declare blockers step. The delayed trigger was made when the Vanguard blocked, so at end of combat it
+# still destroys the Armadillo the Vanguard blocked, with the Vanguard already gone (CR 603.7a); Armored Armadillo#2, unblocked,
+# survives.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Defiant Vanguard
+Mox Ruby
+Lightning Bolt
+Island
+Island x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Armored Armadillo
+Armored Armadillo
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defiant Vanguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Armored Armadillo.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Armored Armadillo.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 4
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Armored Armadillo#1 > Bot1; Armored Armadillo#2 > Bot1)
+Bot1.Block(Defiant Vanguard > Armored Armadillo#1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Defiant Vanguard)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Defiant Vanguard = (absent)
+? Bot1.Graveyard = Defiant Vanguard; Lightning Bolt
+? Bot2.Graveyard =
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Graveyard = Armored Armadillo
+Bot2.Battlefield.Armored Armadillo.Tapped = true
+Bot2.Battlefield.Count = 3

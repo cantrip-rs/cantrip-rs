@@ -1,0 +1,26 @@
+# Breakthrough with X = 0: Bot1 draws four, keeps no card, and discards all nine without being asked
+# anything.
+
+[Bot1 Deck]
+Breakthrough
+Mox Sapphire
+Forest x5
+Plains x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breakthrough.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 10
+Bot1.Library.Count = 10

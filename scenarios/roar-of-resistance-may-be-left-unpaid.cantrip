@@ -1,0 +1,40 @@
+# "You may pay {1}{R}": Bot1 declines with the mana ready, and the Goblins hit for 1 each.
+
+[Bot1 Deck]
+Black Lotus
+Roar of Resistance
+Mox Ruby
+Dragon Fodder
+Mountain
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roar of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Token#1 > Bot2; Goblin Token#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Goblin Token#1.Power = 1
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Mountain.Tapped = false

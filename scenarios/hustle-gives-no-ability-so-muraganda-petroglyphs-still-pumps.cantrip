@@ -1,0 +1,41 @@
+# Hustle on Memnite under Muraganda Petroglyphs ("Creatures with no abilities get +2/+2"): Hustle says the creature attacks or blocks
+# this turn if able, not that it gains an ability (CR 613.11, 113.1a), so Memnite stays 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Muraganda Petroglyphs
+Mox Emerald
+Mox Ruby
+Hustle // Bustle
+Mox Sapphire
+Turn to Frog
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Muraganda Petroglyphs.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hustle // Bustle.Cast(Ability: Hustle; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3

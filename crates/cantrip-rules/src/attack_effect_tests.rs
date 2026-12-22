@@ -1,6 +1,8 @@
 //! Goad (CR 701.15) and "attacks that player this combat if able" (CR 508.1d) are effects, not abilities: a creature under
 //! one that then loses all its abilities (CR 613.1f, a later timestamp) still attacks each combat if able. A gained "this
-//! creature attacks each combat if able" (`EffectKind::MustAttack`, Carnage's) is an ability, and is lost. Over test cards.
+//! creature attacks each combat if able" (`EffectKind::MustAttack`, Carnage's) is an ability, and is lost. Another permanent's static
+//! "enchanted creature attacks each combat if able" (`CardDef::attack_requirements`) is a rule of that permanent's, and no
+//! ability of the creature's (CR 613.11). Over test cards.
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -57,6 +59,69 @@ fn a_creature_that_must_attack_a_player_and_loses_its_abilities_still_must() {
 #[test]
 fn a_gained_attacks_each_combat_ability_is_lost_with_the_others() {
     assert_eq!(required_after_losing_abilities(EffectKind::MustAttack), 0);
+}
+
+/// "Enchanted creature attacks each combat if able", as an Aura prints it.
+static MUST_ATTACK_AURA: CardDef = CardDef {
+    name: "Attack Effect Test Aura",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    subtypes: SubtypeSet::of(&[Subtype::Aura]),
+    enchant: Some(target(|_, _, t| matches!(t, Target::Object(_)))),
+    attack_requirements: &[|q, asker, creature| q.obj(asker.source).attached_to == Some(creature)],
+    ..CardDef::BLANK
+};
+
+/// P0 with two Bears, `auras` Auras on the first, and the first Bear or the Auras having lost all abilities: the requirements
+/// of P0's declaration, each on the first Bear.
+fn required_by_auras(auras: usize, bear_loses: bool, auras_lose: bool) -> usize {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &MUST_ATTACK_AURA])));
+    let deck = vec![table.id_of(&FILLER); 30];
+    let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
+    g.verify = true;
+    let put = |g: &mut Game, def: &'static CardDef, on: Option<ObjectId>| {
+        let mut obj = Obj::new(table.id_of(def), P0, Zone::BATTLEFIELD);
+        obj.attached_to = on;
+        let id = g.state.push_obj(obj);
+        g.state.zone_push(Zone::BATTLEFIELD, id);
+        id
+    };
+    let bear = put(&mut g, &BEAR, None);
+    put(&mut g, &BEAR, None);
+    let on_it: Vec<ObjectId> = (0..auras).map(|_| put(&mut g, &MUST_ATTACK_AURA, Some(bear))).collect();
+    let losing = on_it.into_iter().filter(|_| auras_lose).chain(bear_loses.then_some(bear));
+    for affected in losing {
+        let timestamp = g.state.timestamp();
+        let kind = EffectKind::LoseAllAbilities;
+        g.state.effect_push(ContinuousEffect { source: affected, controller: P1, timestamp, affected, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+    }
+    for _ in 0..200 {
+        g.run();
+        let request = g.pending().cloned().expect("a question");
+        if let RequestKind::DeclareAttackers { requirements, .. } = &request.kind {
+            assert!(requirements.required.iter().all(|r| r.attacker == bear && r.aim == AttackAim::Anything), "only the enchanted creature");
+            assert_eq!(requirements.most as usize, requirements.required.len(), "attacking obeys them all");
+            return requirements.required.len();
+        }
+        let answer = match &request.kind {
+            RequestKind::Priority { .. } => Answer::Pass,
+            other => panic!("unexpected question {other:?}"),
+        };
+        g.answer(request.id, request.player, answer).unwrap();
+    }
+    panic!("no declaration of attackers");
+}
+
+#[test]
+fn each_aura_that_says_its_creature_attacks_is_one_requirement_on_that_creature_alone() {
+    assert_eq!(required_by_auras(0, false, false), 0);
+    assert_eq!(required_by_auras(1, false, false), 1);
+    assert_eq!(required_by_auras(2, false, false), 2);
+}
+
+#[test]
+fn an_enchanted_creature_that_loses_its_abilities_must_still_attack_and_an_aura_that_loses_its_own_requires_nothing() {
+    assert_eq!(required_by_auras(1, true, false), 1);
+    assert_eq!(required_by_auras(1, false, true), 0);
 }
 
 const P2: PlayerId = PlayerId(2);

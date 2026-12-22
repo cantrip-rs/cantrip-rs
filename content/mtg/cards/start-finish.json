@@ -1,0 +1,19 @@
+{
+  "name": "Start // Finish",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Start",
+      "manaCost": "{2}{W}",
+      "type": "Instant",
+      "oracleText": "Create two 1/1 white Warrior creature tokens with vigilance."
+    },
+    {
+      "name": "Finish",
+      "manaCost": "{2}{B}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nAs an additional cost to cast this spell, sacrifice a creature.\nDestroy target creature.",
+      "aftermath": true
+    }
+  ]
+}

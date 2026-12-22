@@ -1,0 +1,65 @@
+# Vexing Scuttler: "Emerge {6}{U}" (CR 702.119a) sacrificing Grizzly Bears (mana value 2) makes the total {4}{U}: five
+# mana, one blue. Turn 5 Giant Growth is cast on the Bears (it goes to the graveyard). On turn 7 Bot1 has four lands, one
+# short, so emerge is refused. On turn 9 it has five and emerges. The cast trigger may return Giant Growth, the only
+# instant or sorcery in the graveyard, to hand. Accept: Giant Growth returns to Bot1's hand. The trigger resolves while
+# Vexing Scuttler is still on the stack (CR 601.2i, 603.3).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Island
+Island
+Grizzly Bears
+Giant Growth
+Vexing Scuttler
+Forest
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Vexing Scuttler.Cast(Ability: Emerge; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Vexing Scuttler.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Vexing Scuttler = (absent)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Vexing Scuttler.Power = 4
+Bot1.Hand = Forest; Island; Island; Giant Growth
+Bot1.Mana =
+Stack.Count = 0

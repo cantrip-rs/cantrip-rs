@@ -606,3 +606,38 @@ fn no_assignment_does_not_erase_first_strike_and_ends_with_its_effect() {
     g.state.update_turn(|t|t.set_step(Step::CombatDamage));
     crate::turn::begin_step(&mut cx(&mut g)).unwrap();assert_eq!(g.state.player(THEM).life,18);
 }
+
+/// CR 510.1, 101.4b: the active player announces how their attackers assign combat damage first, and the defending player, whose
+/// blocker blocks two of them, knows it as they divide its own.
+#[test]
+fn the_defending_player_knows_how_the_attackers_damage_is_divided() {
+    let mut game = gaining_game();
+    let [one, two] = [ME, ME].map(|p| enter(&mut game, &PLAIN, p));
+    let [both, other] = [THEM, THEM].map(|p| enter(&mut game, &PLAIN, p));
+    for id in [one, both] {
+        effect(&mut game, id, EffectKind::Pump(2, 0));
+    }
+    game.state.set_attackers([one, two].map(|id| Attacker { blocked: true, ..Attacker::new(id, Target::Player(THEM), THEM, TypeSet::NONE) }).to_vec());
+    game.state.set_blocks([(both, one), (other, one), (both, two)].map(|(blocker, attacker)| Block { blocker, attacker, first_strike: false }).to_vec());
+    game.state.update_turn(|t| t.set_step(Step::CombatDamage));
+    let frame = game.state.agenda.len();
+    game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::BeginStep));
+    let ask = |game: &mut Game| {
+        let mut cx = cx(game);
+        cx.frame = frame;
+        assert!(matches!(crate::turn::begin_step(&mut cx), Err(crate::Stop::Suspend)));
+        let chose: Vec<_> = game.log.iter().filter_map(|r| match r.event { Event::Chose { player, source, choice, .. } => Some((player, source, choice)), _ => None }).collect();
+        (game.state.agenda[frame].pending.clone().expect("a combat assignment"), chose)
+    };
+    let mut first = game.clone();
+    let (request, chose) = ask(&mut first);
+    assert_eq!((request.player, &chose[..]), (ME, &[][..]));
+    let total = crate::static_rules::combat_damage_of(&cx(&mut game), one);
+    let answer = Answer::Shares(vec![(one, Some(both), 1), (one, Some(other), total - 1)]);
+    crate::check_answer(&first, &request, &answer).expect("a legal division");
+    game.state.update_frame(frame, |f| f.answers.push((Some(ME), answer)));
+    let (request, chose) = ask(&mut game);
+    assert_eq!(request.player, THEM);
+    let share = |to, n| [(ME, one, ChoiceMade::Object(to)), (ME, one, ChoiceMade::Number(n))];
+    assert_eq!(chose, [share(both, 1), share(other, total - 1)].concat());
+}

@@ -1,0 +1,53 @@
+# Kabira Outrider with Cabal Evangel (Cleric) on the battlefield: Kabira is the Warrior, so the party is two and X is 2. Two legal
+# targets, so Bot1 chooses Cabal Evangel: 2/2 becomes 4/4. Kabira keeps its 3/3 (not the target).
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Jet
+Mox Pearl
+Cabal Evangel
+Kabira Outrider
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kabira Outrider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Cabal Evangel)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cabal Evangel.Power = 4
+Bot1.Battlefield.Kabira Outrider.Power = 3

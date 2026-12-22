@@ -1,0 +1,42 @@
+# Plague Sliver: "All Slivers have 'At the beginning of your upkeep, this permanent deals 1 damage to you.'" Bot1's Quick
+# Sliver is enchanted by Bot1's Spirit Link ("Whenever enchanted creature deals damage, you gain that much life."). In Bot1's
+# turn 3 upkeep Plague Sliver and Quick Sliver each deal Bot1 1, and Quick Sliver's 1 is gained back: 20 - 2 + 1 = 19.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Plague Sliver
+Quick Sliver
+Spirit Link
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Forest)
+Bot1.Hand.Plague Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Quick Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spirit Link.Cast(Bot1.Battlefield.Quick Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Life = 20

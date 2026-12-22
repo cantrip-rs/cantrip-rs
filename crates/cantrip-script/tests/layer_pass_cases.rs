@@ -479,6 +479,30 @@ const INERT: &[(&str, &str)] = &[
         "Koh, the Face Stealer",
         "its effect grants the activated and triggered abilities of the last card chosen among those exiled with it, a chosen-object record and exile links no synthetic state holds; its scenarios show the tap ability and tapped trigger of the chosen card, a granted linked pair kept apart from Koh's own, the replacement by a later choice, and the loss when the card leaves exile",
     ),
+    (
+        "Hold the Gates",
+        "its toughness effect counts the Gates its controller controls, and the synthetic boards hold none; its scenarios show +0/+1 for each Gate it controls, none for an opponent's, and vigilance with no Gate",
+    ),
+    (
+        "Knowledge Is Power",
+        "its effect counts the cards its controller has drawn this turn, and the synthetic histories hold no draw; its scenarios show +X/+X for its controller's draws, none of the opponent's, and nothing again on the next turn",
+    ),
+    (
+        "Lashwrithe",
+        "its effect counts the Swamps its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Swamp, basic or not, none for an opponent's, and the land type its text is changed to",
+    ),
+    (
+        "Molten Disaster",
+        "its effect gives split second only to a kicked spell, and no synthetic object is kicked; its scenarios show the kicked spell unanswerable and the unkicked one answered",
+    ),
+    (
+        "Ravager's Mace",
+        "its power effect counts the party of its controller, and the synthetic boards hold no Cleric, Rogue, Warrior or Wizard; its scenarios show +1/+0 for each creature in the party",
+    ),
+    (
+        "Tangleweave Armor",
+        "its effect reads the mana values of its controller's commanders, and no synthetic object is a commander; its scenarios show the greatest among them in any zone, none of an opponent's, not a phased-out one, and +0/+0 with none",
+    ),
 ];
 
 /// The contract of every static ability's effect (`StaticApply`), across the whole card table: applied to synthetic objects

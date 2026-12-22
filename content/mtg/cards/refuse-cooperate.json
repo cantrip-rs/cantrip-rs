@@ -1,0 +1,19 @@
+{
+  "name": "Refuse // Cooperate",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Refuse",
+      "manaCost": "{3}{R}",
+      "type": "Instant",
+      "oracleText": "Refuse deals damage to target spell's controller equal to that spell's mana value."
+    },
+    {
+      "name": "Cooperate",
+      "manaCost": "{2}{U}",
+      "type": "Instant",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+      "aftermath": true
+    }
+  ]
+}

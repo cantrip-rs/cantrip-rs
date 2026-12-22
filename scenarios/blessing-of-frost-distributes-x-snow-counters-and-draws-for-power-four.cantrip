@@ -1,0 +1,61 @@
+# Blessing of Frost (CR 601.2h, 107.3, 122.1, 608.2d): paid on turn 5 by Snow-Covered Forest, Snow-Covered Island and Snow-Covered
+# Plains plus Mox Pearl, so three {S} were spent and X is 3. Bot1 chooses where each counter goes as the spell resolves: two go on
+# Icehide Golem (2/2 to 4/4) and one on Memnite (1/1 to 2/2). Afterwards Icehide Golem has power 4 and Memnite does not, so one card
+# is drawn. The pool is empty after the cast.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Mox Pearl
+Icehide Golem
+Memnite
+Snow-Covered Island
+Snow-Covered Plains
+Blessing of Frost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blessing of Frost.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Icehide Golem)
+Bot1.Choose(Icehide Golem)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Icehide Golem.Power = 4
+Bot1.Battlefield.Icehide Golem.Toughness = 4
+Bot1.Battlefield.Icehide Golem.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

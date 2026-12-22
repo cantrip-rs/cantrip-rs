@@ -1,0 +1,52 @@
+# Rebel Informer {2}{B}: "Rebel Informer can't be the target of white spells or abilities from white sources." The color word
+# is text (CR 612.2), so Sleight of Mind may change it. Before the change Bot2's white Swords to Plowshares is refused. After
+# Sleight of Mind turns "white" into "red", Bot2's red Lightning Bolt is refused instead and the white Swords exiles the
+# Informer (CR 115.1); Bot1 gains 1, the Informer's power. Reading the color as printed would still refuse the Swords after
+# the change, so the last cast would fail.
+
+[Bot1 Deck]
+Mox Jet x3
+Rebel Informer
+Island x19
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Sleight of Mind
+Swords to Plowshares
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Rebel Informer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rebel Informer.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Rebel Informer)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Rebel Informer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(White)
+Bot2.Colors(Red)
+? Bot2.Graveyard = Sleight of Mind
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rebel Informer)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Rebel Informer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Rebel Informer = (absent)
+Exile = Rebel Informer
+Bot1.Life = 21

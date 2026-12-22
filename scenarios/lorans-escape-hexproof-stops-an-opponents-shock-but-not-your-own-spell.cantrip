@@ -1,0 +1,51 @@
+# Loran's Escape gives Bot1's Ornithopter hexproof until end of turn, cast on Bot2's turn in response to a Mox Ruby. Bot2 is then refused
+# its Shock on the Ornithopter (CR 702.11b), while Bot1 may still target it: in response to Bot2's own Ornithopter, Sheltering Light is
+# allowed. On turn 3 both keywords are gone (CR 514.2).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Loran's Escape
+Sheltering Light
+Plains x16
+
+[Bot2 Deck]
+Mountain
+Shock
+Ornithopter
+Mox Ruby
+Mountain x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loran's Escape.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains |)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sheltering Light.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains |)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof; Indestructible
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard = Sheltering Light; Loran's Escape
+Bot2.Hand = Mountain; Mountain; Mountain; Mountain; Shock

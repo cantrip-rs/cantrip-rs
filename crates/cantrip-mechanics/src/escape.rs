@@ -91,3 +91,14 @@ fn sacrifice_unless_escaped_effect(g: &mut dyn Game, item: &StackItem) -> Result
 pub const fn sacrifice_unless_escaped(text: &'static str) -> AbilityDef {
     triggered(THIS_ENTERS, sacrifice_unless_escaped_effect, text)
 }
+
+/// "This creature escapes with N +1/+1 counters on it" (CR 702.138c, 614.1c, 122.1a): if it escaped (`escaped`, CR 702.138b),
+/// it enters with `N` +1/+1 counters on it. A replacement of how it enters, so the counters are there as it arrives: no
+/// trigger, nothing on the stack. It enters bare when it was cast any other way. Ox of Agonas (one), Woe Strider (two),
+/// Voracious Typhon (three) and Chainweb Aracnir (three) print it, and `N` is what each prints.
+pub fn escapes_with<const N: i32>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    if escaped(g, entering.object) {
+        entering.counters[CounterKind::PlusOne as usize] += N;
+    }
+    Ok(())
+}

@@ -1,0 +1,44 @@
+# Kaya's Onslaught targets creatures only (CR 115.1, 601.2c): with three Moxen paying for it, Mox Emerald (a noncreature artifact) is no
+# legal target and the cast is refused. The positive control on Bot2's Llanowar Elves, with the same mana, is accepted.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Kaya's Onslaught
+Plains x3
+Plains x15
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Kaya's Onslaught.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Hand.Kaya's Onslaught.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Kaya's Onslaught

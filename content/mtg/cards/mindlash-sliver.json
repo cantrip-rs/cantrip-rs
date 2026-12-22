@@ -1,0 +1,8 @@
+{
+  "name": "Mindlash Sliver",
+  "manaCost": "{B}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Slivers have \"{1}, Sacrifice this permanent: Each player discards a card.\""
+}

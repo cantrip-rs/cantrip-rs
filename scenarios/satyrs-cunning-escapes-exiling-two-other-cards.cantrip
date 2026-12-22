@@ -1,0 +1,44 @@
+# Satyr's Cunning escapes for {2}{R} and exiles two *other* cards (CR 702.138a). Turn 1: a Mountain pays one Faithless
+# Looting, which discards Satyr's Cunning and Lightning Bolt, so the graveyard holds the Looting and the Bolt: two others.
+# Turn 3: a second Mountain and Sol Ring pay {2}{R}; with exactly two others in the graveyard the engine exiles both without
+# asking, and Satyr's Cunning resolves to make a 1/1 Satyr token.
+
+[Bot1 Deck]
+Satyr's Cunning
+Faithless Looting
+Mountain
+Mountain
+Sol Ring
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Satyr's Cunning; Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Satyr's Cunning.Cast(Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Satyr Token.Power = 1
+Bot1.Battlefield.Satyr Token.Toughness = 1
+Bot1.Battlefield.Satyr Token.Colors = Red
+Bot1.Battlefield.Satyr Token.Keywords = CantBlock
+Bot1.Graveyard.Count = 1
+Exile.Count = 2
+Bot2.Life = 20

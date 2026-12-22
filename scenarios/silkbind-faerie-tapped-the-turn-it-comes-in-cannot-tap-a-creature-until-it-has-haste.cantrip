@@ -1,0 +1,52 @@
+# Summoning sickness bars {Q} (CR 302.6): Springleaf Drum taps the fresh Silkbind Faerie, whose ability is refused with mana ready;
+# with Concordant Crossroads giving all creatures haste (CR 702.10c) it is allowed and taps Bot2's Memnite. No artifact is a target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Silkbind Faerie
+Springleaf Drum
+Concordant Crossroads
+Mox Jet
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Springleaf Drum.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Silkbind Faerie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Springleaf Drum.Activate(Tap: Silkbind Faerie; Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Silkbind Faerie.Activate(Memnite; Cost: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{U}
+! Bot1.Battlefield.Silkbind Faerie.Activate(Mox Pearl)
+Bot1.Battlefield.Silkbind Faerie.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Silkbind Faerie.Tapped = false

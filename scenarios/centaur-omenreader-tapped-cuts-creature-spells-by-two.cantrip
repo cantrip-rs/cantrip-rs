@@ -1,0 +1,48 @@
+# Centaur Omenreader attacks and is tapped; in the second main phase Craw Wurm ({4}{G}{G}) costs {2}{G}{G} while it is tapped.
+# A Forest and three moxen make exactly four mana, two of them green, and the pool is empty after the Wurm resolves (CR 604.1,
+# 601.2f, 118.7a).
+
+[Bot1 Deck]
+Centaur Omenreader
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Craw Wurm
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Centaur Omenreader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Centaur Omenreader > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Centaur Omenreader.Tapped = true
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Craw Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot1.Battlefield.Centaur Omenreader.Tapped = true
+Bot1.Mana =

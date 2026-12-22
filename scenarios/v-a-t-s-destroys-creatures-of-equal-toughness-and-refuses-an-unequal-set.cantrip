@@ -1,0 +1,55 @@
+# "Choose any number of target creatures with equal toughness. Destroy the chosen creatures." (CR 601.2c, 208.1): Memnite and
+# Ornithopter (toughness 1 and 2) can't be chosen together, nor can Mox Jet, no creature. Bot1 chooses its own Memnite and Bot2's
+# Memnite and Llanowar Elves, all of toughness 1, and all three are destroyed. Bot2's Lightning Bolt is refused while V.A.T.S. is
+# on the stack (CR 702.61a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Memnite
+V.A.T.S.
+Swamp x15
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Memnite
+Ornithopter
+Llanowar Elves
+Lightning Bolt
+Forest x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.V.A.T.S..Cast
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Forest; Mox Ruby; Ornithopter
+Bot2.Graveyard = Llanowar Elves; Memnite
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Mox Pearl
+Bot1.Graveyard = V.A.T.S.; Memnite

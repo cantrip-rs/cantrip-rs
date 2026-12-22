@@ -1,0 +1,6 @@
+{
+  "name": "Aura Flux",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Other enchantments have \"At the beginning of your upkeep, sacrifice this enchantment unless you pay {2}.\""
+}

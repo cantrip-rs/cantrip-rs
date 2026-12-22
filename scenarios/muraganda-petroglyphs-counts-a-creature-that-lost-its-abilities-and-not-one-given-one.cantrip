@@ -1,0 +1,69 @@
+# Whether a creature has no abilities is judged after layer 6 (CR 613.1f, 613.4c). Suntail Hawk has flying and is a 1/1; Turn to Frog
+# takes its abilities away and it is a 1/1 Frog with +2/+2 until the turn ends. Flight gives Bot1's Memnite flying, so it drops from 3/3 to
+# 1/1 while Bot2's Memnite stays a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Muraganda Petroglyphs
+Memnite
+Mox Sapphire
+Island
+Flight
+Turn to Frog
+Island x10
+
+[Bot2 Deck]
+Plains
+Suntail Hawk
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Muraganda Petroglyphs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flight.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot2.Battlefield.Suntail Hawk.Power = 1
+Bot1.Hand.Turn to Frog.Cast(Bot2.Battlefield.Suntail Hawk)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Suntail Hawk.Keywords = (absent)
+? Bot2.Battlefield.Suntail Hawk.Power = 3
+? Bot2.Battlefield.Suntail Hawk.Toughness = 3
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Suntail Hawk.Keywords = Flying
+Bot2.Battlefield.Suntail Hawk.Power = 1
+Bot2.Battlefield.Suntail Hawk.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1

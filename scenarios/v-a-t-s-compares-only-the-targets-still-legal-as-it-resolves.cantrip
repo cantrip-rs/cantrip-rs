@@ -1,0 +1,54 @@
+# The 2024-03-08 ruling: V.A.T.S. compares the toughness of its legal targets (CR 608.2b). Bot1 targets its Monastery Swiftspear (1/2)
+# and Bot2's Ornithopter (0/2); prowess makes the Swiftspear 2/3, then Bot1 sacrifices it to Ashnod's Altar, a mana ability split
+# second allows. The Ornithopter is the only legal target left and is destroyed, whatever the Swiftspear's toughness was.
+
+[Bot1 Deck]
+Mountain
+Swamp
+Mox Jet
+Mox Pearl
+Monastery Swiftspear
+V.A.T.S.
+Ashnod's Altar
+Sol Ring
+Swamp x14
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.V.A.T.S..Cast
+Bot1.Target(Monastery Swiftspear; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack = V.A.T.S.
+? Bot1.Battlefield.Monastery Swiftspear.Toughness = 3
+Bot1.Battlefield.Ashnod's Altar.Activate
+? Bot1.Graveyard = Monastery Swiftspear
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter

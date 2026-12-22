@@ -1,0 +1,11 @@
+{
+  "name": "Fearless Skald",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Dwarf Berserker",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nDouble strike",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

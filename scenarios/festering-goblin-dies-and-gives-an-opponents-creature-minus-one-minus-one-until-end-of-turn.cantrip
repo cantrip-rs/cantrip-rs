@@ -1,0 +1,49 @@
+# Festering Goblin {B} dies to Bot2's Lightning Bolt: "When this creature dies, target creature gets -1/-1 until end of turn."
+# Bot1 targets Bot2's Phyrexian Walker (0/3, a plain colourless creature), a legal target next to Bot1's Ornithopter and Bot2's
+# Mox Ruby, which is no creature and is refused first. The Walker is -1/2 for the rest of turn 2 and back to 0/3 on turn 3.
+
+[Bot1 Deck]
+Swamp
+Festering Goblin
+Ornithopter
+Swamp x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Mountain x16
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Festering Goblin.Cast
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Festering Goblin)
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = -1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Bot1.Graveyard = Festering Goblin
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

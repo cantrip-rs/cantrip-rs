@@ -5,8 +5,8 @@ use cantrip_oracle as oracle;
 /// "II \u{2014} You may put a Hero creature card with mana value 3 or less from your hand onto the battlefield. If you don't,
 /// draw a card." The eligible cards are read as the chapter resolves (CR 608.2d): creature cards in hand with the creature
 /// type Hero as this Saga's text says it (CR 205.3m, 612) and mana value 3 or less (CR 202.3). If none is eligible, or none is
-/// chosen, you didn't, and you draw a card (CR 608.2c, 121.1); nor did you if a replacement sent the card elsewhere instead
-/// (Containment Priest's exile): the event it replaced never happened (CR 614.6).
+/// chosen, you didn't, and you draw a card (CR 608.2c, 121.1). "If you don't" asks what you chose, not what then happened (CR
+/// 118.12): a Hero you chose that a replacement sent elsewhere (Containment Priest's exile) draws nothing.
 fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let hero = g.words(item.object).subtype(Subtype::Hero);
@@ -19,7 +19,7 @@ fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .map(|id| g.chars(id).card)
         .collect();
     let put = hand::may_put_onto_battlefield(g, you, item.object, |c| eligible.contains(&c.card))?;
-    if !put.is_some_and(|hero| g.is_on_battlefield(hero)) {
+    if put.is_none_or(|hero| g.obj(hero).zone.is(ZoneKind::Hand)) {
         g.draw(you, 1);
     }
     Ok(())

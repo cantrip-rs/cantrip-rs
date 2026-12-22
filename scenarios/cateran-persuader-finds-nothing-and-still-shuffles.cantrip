@@ -1,0 +1,51 @@
+# Cateran Persuader's search is for a Mercenary permanent card with mana value 1 or less (CR 701.23b, the card's ruling: the
+# searcher need not find one). This library holds only Llanowar Elves (mana value 1, not a Mercenary) and June, Bounty Hunter
+# (a Mercenary of mana value 2): neither is on offer, so the search finds nothing, nothing enters the battlefield, and the
+# library is still shuffled (CR 701.24a). The ability was paid as usual by a Swamp, and the Persuader is tapped afterward.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Cateran Persuader
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Llanowar Elves
+June, Bounty Hunter
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Persuader.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Cateran Persuader.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Llanowar Elves)
+! Bot1.Search(June, Bounty Hunter)
+Bot1.Search()
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cateran Persuader.Tapped = true
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.June, Bounty Hunter = (absent)
+Bot1.Shuffles = 1
+Bot1.Library.Count = 12

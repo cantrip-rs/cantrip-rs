@@ -11,7 +11,7 @@ fn landfall_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if lands_you_control(g, item.controller) >= 6 {
         copy::create_token_copy_of_it(g, item, |_, values| values)?;
     } else {
-        tokens::create(g, item.controller, &tokens::INSECT, 1)?;
+        tokens::create_insects::<1>(g, item)?;
     }
     Ok(())
 }

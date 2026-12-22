@@ -1,0 +1,37 @@
+# Sudden Shock: "any target" (CR 115.4) takes a player and a creature, not an artifact. Bot1 can't target Bot2's Mox Emerald
+# (it has the mana, Mountain and Mox Ruby, and a legal target, Bot2 itself), and Bot2 goes 20 -> 18 when it targets Bot2.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sudden Shock
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Sudden Shock.Cast(Bot2.Battlefield.Mox Emerald)
+Bot1.Hand.Sudden Shock.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack = Sudden Shock
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot1.Life = 20
+? Bot1.Graveyard = Sudden Shock

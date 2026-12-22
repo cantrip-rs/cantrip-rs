@@ -1,0 +1,76 @@
+# Throw a Line (CR 601.2d, 122.1) can be cast with a single creature on the battlefield, which gets both counters. The card is then
+# in exile, and on turn 7 Ondu Knotmaster is cast from there as a 2/2 with lifelink.
+
+[Bot1 Deck]
+Forest
+Plains
+Swamp
+Plains
+Grizzly Bears
+Ondu Knotmaster
+Giant Killer
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ondu Knotmaster.Cast(Ability: Throw a Line)
+Bot1.Divide(Bot1.Battlefield.Grizzly Bears: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Ondu Knotmaster
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Exile.Ondu Knotmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ondu Knotmaster.Keywords = Lifelink
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Ondu Knotmaster.Power = 2
+Bot1.Battlefield.Ondu Knotmaster.Toughness = 2

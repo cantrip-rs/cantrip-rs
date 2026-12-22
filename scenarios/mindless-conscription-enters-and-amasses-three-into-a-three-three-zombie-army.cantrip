@@ -1,0 +1,27 @@
+# Mindless Conscription {2}{B}, enchantment: "When this enters and whenever you draw your third card each turn, amass Zombies 3." Black Lotus
+# (BBB) pays for it on turn 1. The enter trigger makes a 0/0 black Zombie Army with three counters: a 3/3 Zombie Army.
+
+[Bot1 Deck]
+Black Lotus
+Mindless Conscription
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindless Conscription.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Zombie Army Token.Power = 3
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie

@@ -1,0 +1,45 @@
+# Surrounded by Orcs with Solemnity ("Counters can't be put on artifacts, creatures, enchantments, or lands."): the new Orc Army
+# is the amassed Army without its counters (CR 701.47c), a 0/0, so Bot2 mills no card. The Army then dies (CR 704.5f).
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Jet
+Solemnity
+Island
+Surrounded by Orcs
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Surrounded by Orcs.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Surrounded by Orcs
+Bot1.Battlefield = Plains; Island; Mox Sapphire; Mox Jet; Solemnity
+Bot2.Graveyard.Count = 0

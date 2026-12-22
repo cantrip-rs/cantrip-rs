@@ -1,0 +1,11 @@
+{
+  "name": "Skirge Familiar",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Phyrexian Imp",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nDiscard a card: Add {B}.",
+  "keywords": [
+    "Flying"
+  ]
+}

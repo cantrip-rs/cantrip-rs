@@ -1,0 +1,42 @@
+# Earthshape earthbends the Plains (CR 701.66a): "When it dies or is exiled, return it to the battlefield tapped." On the next turn, no longer
+# hexproof or indestructible, the 3/3 Plains is killed by Lightning Bolt and comes back tapped, a plain land again.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Earthshape
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Earthshape.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Plains)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Earthshape
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Plains.Types = Land
+Bot2.Graveyard = Lightning Bolt

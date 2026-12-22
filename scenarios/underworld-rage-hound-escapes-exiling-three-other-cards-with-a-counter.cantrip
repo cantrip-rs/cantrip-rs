@@ -1,0 +1,51 @@
+# Underworld Rage-Hound escapes for {3}{R} and exiles three *other* cards (CR 702.138a), then "escapes with a +1/+1 counter"
+# (CR 702.138c). The graveyard is filled as in the Loathsome Chimera scenario; two Mountains and Sol Ring pay the four mana,
+# and the Rage-Hound returns as a 4/2 with one counter.
+
+[Bot1 Deck]
+Underworld Rage-Hound
+Faithless Looting
+Faithless Looting
+Mountain
+Mountain
+Sol Ring
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Underworld Rage-Hound; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Underworld Rage-Hound.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting#1; Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Underworld Rage-Hound.Power = 4
+Bot1.Battlefield.Underworld Rage-Hound.Toughness = 2
+Bot1.Battlefield.Underworld Rage-Hound.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard.Count = 2
+Exile.Count = 3
+Bot2.Life = 20

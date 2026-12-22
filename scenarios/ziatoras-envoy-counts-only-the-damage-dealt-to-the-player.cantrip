@@ -1,0 +1,46 @@
+# Ziatora's Envoy cast for {1}{B}{R}{G} has no haste and is not sacrificed. On turn 3 an Ornithopter blocks it: 2 of its
+# trample damage stay on the blocker and 3 reach Bot2, so the Hill Giant on top, mana value 4, is looked at, cannot be cast
+# even when Bot1 says it would, and goes to hand. (The question is asked as the other player has not seen the card.)
+
+[Bot1 Deck]
+Ziatora's Envoy
+Gleemox x4
+Island x2
+Fugitive Wizard
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ziatora's Envoy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ziatora's Envoy.Keywords = Trample
+? Bot1.Battlefield.Ziatora's Envoy.Toughness = 4
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ziatora's Envoy > Bot2)
+Bot2.Block(Ornithopter > Ziatora's Envoy)
+Bot1.AssignDamage(Ziatora's Envoy > Ornithopter: 2; Ziatora's Envoy > Bot2: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Looked = Hill Giant
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Fugitive Wizard; Hill Giant; Island; Island

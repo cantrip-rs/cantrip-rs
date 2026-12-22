@@ -1,0 +1,14 @@
+{
+  "name": "Curious Pair",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Peasant",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "",
+  "adventure": {
+    "name": "Treats to Share",
+    "manaCost": "{G}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Create a Food token. (Then exile this card. You may cast the creature later from exile. A Food token is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")"
+  }
+}

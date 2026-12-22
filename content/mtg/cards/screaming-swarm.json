@@ -1,0 +1,11 @@
+{
+  "name": "Screaming Swarm",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Bird Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you attack with one or more creatures, target player mills that many cards. (To mill a card, a player puts the top card of their library into their graveyard.)\n{2}{U}: Put this card from your graveyard into your library second from the top.",
+  "keywords": [
+    "Flying"
+  ]
+}

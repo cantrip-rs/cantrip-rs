@@ -1,0 +1,11 @@
+{
+  "name": "Parasitic Strix",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, if you control a black permanent, target player loses 2 life and you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

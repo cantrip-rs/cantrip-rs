@@ -1,0 +1,31 @@
+# Treetop Ambusher's dash {1}{G} (CR 702.109a) needs a green source. With a Mountain and Mox Pearl (red and white, no green) the dash
+# cast is refused (Mana: short): the white and red could pay generic and a {W} or {R} in place of the {G}, so this pins the colour.
+# Nothing is cast, so the Treetop Ambusher stays in hand and Bot2 takes no damage.
+
+[Bot1 Deck]
+Treetop Ambusher
+Mountain
+Mox Pearl
+Island x4
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Treetop Ambusher.Cast(Ability: Dash; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Mox Pearl
+Bot1.Hand = Treetop Ambusher; Island; Island; Island; Island

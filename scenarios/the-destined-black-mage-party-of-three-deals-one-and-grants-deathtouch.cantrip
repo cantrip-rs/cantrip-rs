@@ -1,0 +1,69 @@
+# The Destined Black Mage (Wizard) with Triton Shorethief (Rogue) and Cabal Evangel (Cleric) is a party of three, not full. Mox Ruby, a
+# noncreature spell cast after the Mage, deals 1 damage to Bot2. On Bot1's next turn the Mage's {B}, {T} ability gives Triton deathtouch.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Triton Shorethief
+Cabal Evangel
+The Destined Black Mage
+Mox Ruby
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Destined Black Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.The Destined Black Mage.Activate(Bot1.Battlefield.The Destined Black Mage)
+Bot1.Battlefield.The Destined Black Mage.Activate(Bot1.Battlefield.Triton Shorethief)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.The Destined Black Mage.Keywords = Deathtouch
+Bot1.Battlefield.Triton Shorethief.Keywords = Deathtouch

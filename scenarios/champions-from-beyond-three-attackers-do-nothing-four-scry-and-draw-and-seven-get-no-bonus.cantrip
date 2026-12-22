@@ -1,0 +1,56 @@
+# Champions from Beyond with X = 7 makes seven 1/1 Heroes. Three attack on turn 3: nothing triggers. Four attack on turn 5: only
+# "four or more" does, so Bot1 scries 2 and then draws. Seven attack on turn 7: again only that one, one short of "eight or more",
+# so the Heroes stay 1/1 and Bot2 has taken 3 + 4 + 7 = 14.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Champions from Beyond
+Swamp
+Swamp
+Swamp
+Island
+Island
+Mountain
+Forest
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Champions from Beyond.Cast(X: 7)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Attack(Hero Token#1 > Bot2; Hero Token#2 > Bot2; Hero Token#3 > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+Bot1.Attack(Hero Token#1 > Bot2; Hero Token#2 > Bot2; Hero Token#3 > Bot2; Hero Token#4 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Mountain)
+[T5 Bot1.Main2]
+? Bot1.Hand = Swamp; Swamp; Swamp; Island; Island; Forest
+[T7 Bot1.Main1]
+Bot1.Attack(Hero Token#1 > Bot2; Hero Token#2 > Bot2; Hero Token#3 > Bot2; Hero Token#4 > Bot2; Hero Token#5 > Bot2; Hero Token#6 > Bot2; Hero Token#7 > Bot2)
+? Stack.Count = 1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Battlefield.Hero Token#1.Power = 1

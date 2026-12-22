@@ -1,0 +1,39 @@
+# Wizards' School: "{T}: Add {C}." is free; "{1}, {T}: Add {U}." needs one more mana and adds {U} alone; "{2}, {T}: Add {W} or {B}." needs two
+# more mana and adds the one colour named. Turn 1 the land is the only one, so the {1} ability is refused and {C} is added;
+# turn 3 an Island pays the {1}; turn 5 two Islands pay the {2}, and the land adds the colour named. With one mana the {2}
+# ability is refused, and with two so is {G}, which it does not list.
+[Bot1 Deck]
+Wizards' School
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wizards' School.Play
+! Bot1.Battlefield.Wizards' School.Activate(Ability: {1}, {T}; Mana: short)
+Bot1.Battlefield.Wizards' School.Activate(Ability: {T}: Add {C})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Wizards' School.Activate(Ability: {2}, {T}; Color: White; Mana: short)
+Bot1.Battlefield.Wizards' School.Activate(Ability: {1}, {T})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Wizards' School.Activate(Ability: {2}, {T}; Color: Green)
+Bot1.Battlefield.Wizards' School.Activate(Ability: {2}, {T}; Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Wizards' School.Tapped = true

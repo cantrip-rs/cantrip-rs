@@ -1,0 +1,6 @@
+{
+  "name": "Goblin Lore",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Draw four cards, then discard three cards at random."
+}

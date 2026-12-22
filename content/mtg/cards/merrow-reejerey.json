@@ -1,0 +1,8 @@
+{
+  "name": "Merrow Reejerey",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Merfolk creatures you control get +1/+1.\nWhenever you cast a Merfolk spell, you may tap or untap target permanent."
+}

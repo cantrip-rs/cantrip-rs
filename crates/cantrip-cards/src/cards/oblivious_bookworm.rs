@@ -19,17 +19,18 @@ fn face_down_or_turned_up_this_turn(q: &dyn Query, player: PlayerId) -> bool {
     })
 }
 
-/// "You may draw a card. If you do, discard a card unless ..." (CR 608.2c): "if you do" is whether a card was drawn, so an
-/// empty library discards nothing, and a player who can't draw is not asked (CR 121.3); the condition is read as the ability resolves (the ruling: too late to manifest or
-/// turn a permanent face up once it has begun to resolve). The question says whether the discard will follow.
+/// "You may draw a card. If you do, discard a card unless ..." (CR 118.12, 608.2c): "if you do" is whether the player chose to
+/// draw, whatever became of the draw (a replacement, an empty library), and a player who can't draw is not asked (CR 121.3);
+/// the condition is read as the ability resolves (the ruling: too late to manifest or turn a permanent face up once it has
+/// begun to resolve). The question says whether the discard will follow.
 fn end_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
     let ask = if face_down_or_turned_up_this_turn(g, player) { &ASK_DRAW } else { &ASK_LOOT };
-    let before = g.history().drawn(player);
     if !may_draw(g, player, item.object, 1, ask)? {
         return Ok(());
     }
-    if g.history().drawn(player) > before && !face_down_or_turned_up_this_turn(g, player) {
+    if !face_down_or_turned_up_this_turn(g, player) {
+        g.end_sentence();
         discard_chosen(g, player, item.object, 1)?;
     }
     Ok(())

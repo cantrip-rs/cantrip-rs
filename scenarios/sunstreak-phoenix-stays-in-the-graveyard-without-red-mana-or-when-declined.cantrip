@@ -1,0 +1,57 @@
+# Sunstreak Phoenix in the graveyard as day breaks on turn 5: {1}{R} can't be paid with the two blue mana of Bot1's
+# Islands, so it stays there. Bot2 casts nothing on turn 6, Bot1 having cast one spell on turn 5, so night falls on turn
+# 7 and the Phoenix triggers again: Bot1 has the red mana this time and declines to pay.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sunstreak Phoenix
+Island
+Island
+Mox Ruby
+Island
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sunstreak Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sunstreak Phoenix)
+[T5 Bot1.Upkeep]
+? DayNight = Day
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Sunstreak Phoenix; Black Lotus; Black Lotus
+Bot1.Hand.Mox Ruby.Cast
+[T7 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {U}{R}
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Sunstreak Phoenix; Black Lotus; Black Lotus

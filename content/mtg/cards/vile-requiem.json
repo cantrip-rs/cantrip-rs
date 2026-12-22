@@ -1,0 +1,6 @@
+{
+  "name": "Vile Requiem",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{1}{B}, Sacrifice this enchantment: Destroy up to X target nonblack creatures, where X is the number of verse counters on this enchantment. They can't be regenerated."
+}

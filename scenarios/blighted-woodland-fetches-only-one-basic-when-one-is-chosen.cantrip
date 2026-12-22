@@ -1,0 +1,48 @@
+# Blighted Woodland: "up to two" allows one. Same lands as the two-basics scenario; only a Mountain is chosen, so the battlefield gets one
+# found basic. Tundra stays refused.
+
+[Bot1 Deck]
+Blighted Woodland
+Forest
+Plains
+Island
+Plains
+Mountain
+Mountain
+Swamp x4
+Tundra
+Forest
+Mountain
+Island x6
+Plains x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blighted Woodland.Play
+Bot1.Battlefield.Blighted Woodland.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Blighted Woodland.Activate(Ability: {3}{G}, {T}, Sacrifice this land)
+! Bot1.Search(Tundra)
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Graveyard = Blighted Woodland
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Shuffles = 1

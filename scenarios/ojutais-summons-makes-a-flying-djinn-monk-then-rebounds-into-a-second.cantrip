@@ -1,0 +1,50 @@
+# Ojutai's Summons (CR 111.1, 111.4, 702.88a): "Create a 2/2 blue Djinn Monk creature token with flying. Rebound." Turn 1: Bot1 pays
+# {3}{U}{U} with four Mox Sapphires and an Island and makes one token. Turn 3's upkeep: the free cast from exile makes a second, and the
+# Summons goes to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island
+Ojutai's Summons
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ojutai's Summons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+? Bot1.Battlefield.Djinn Monk Token.Token = true
+? Bot1.Battlefield.Djinn Monk Token.Power = 2
+? Bot1.Battlefield.Djinn Monk Token.Toughness = 2
+? Bot1.Battlefield.Djinn Monk Token.Colors = Blue
+? Bot1.Battlefield.Djinn Monk Token.Subtypes = Djinn; Monk
+? Bot1.Battlefield.Djinn Monk Token.Keywords = Flying
+? Exile = Ojutai's Summons
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Djinn Monk Token#2.Keywords = Flying
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Ojutai's Summons
+Exile.Count = 0

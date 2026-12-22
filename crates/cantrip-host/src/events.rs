@@ -24,6 +24,7 @@
 //! | an ability item gone from the stack               | `AbilityResolvedEvent`                              |
 //! | a player's `lost`, the outcome                    | `PlayerLostEvent`, `GameEndedEvent`                 |
 //! | monarch, extra turns                              | `MonarchBecameEvent`, `ExtraTurnAddedEvent`         |
+//! | the game's day or night (first gained or changed) | `DayNightBecameEvent`                               |
 //! | `DieRolled` (the result, modifiers applied)        | `DieRolledEvent`                                    |
 //! | `CoinFlipped`                                     | `CoinFlippedEvent`                                  |
 //! | `TurnEnded` (an effect ended the turn, CR 725.1)   | `TurnEndedEvent`                                    |
@@ -33,7 +34,7 @@
 //!
 //! Not told, because the engine has no event or state for it: untaps, shuffles (`LibraryShuffledEvent`), where a scry
 //! put the cards (`LibraryArrangedEvent`; a surveil's arrive as moves), cycling and discard-as-cost as such (they arrive as moves), extra phases,
-//! day and night, a random player chosen (`ChosenAtRandom` is a bare index; the effect that chose says what), fizzling (`SpellFizzledEvent`), retractions (a cast given up is never
+//! a random player chosen (`ChosenAtRandom` is a bare index; the effect that chose says what), fizzling (`SpellFizzledEvent`), retractions (a cast given up is never
 //! published), counters other than lore, damage to players as such (life covers it), mana abilities, combat
 //! declarations as log lines (combat is in the view).
 //!
@@ -76,6 +77,8 @@ pub enum Proto {
     Lost { player: PlayerId, reason: LossReasonView },
     Ended { outcome: GameOutcomeView, winning_team: i32, draw_reason: DrawReasonView },
     Monarch { player: PlayerId },
+    /// The game became day or night (CR 732.1), from neither or from the other.
+    DayNight { now: DayNight },
     ExtraTurn { player: PlayerId, count: i32 },
     /// Entries told earlier that no longer stand: a mana ability taken back, and with it what it was told to have done.
     Retracted { sequences: Vec<u64> },
@@ -119,6 +122,7 @@ pub struct Tracker {
     lost: Vec<bool>,
     ended: bool,
     monarch: Option<PlayerId>,
+    day_night: DayNight,
     extra_turns: usize,
     /// What made the latest log record, and the sequence the first entry it made was or will be given: a resolution
     /// that stopped to ask a question carries on in a later collection.
@@ -157,6 +161,7 @@ impl Tracker {
             last_step: None,
             active: game.state.turn.active,
             life: game.state.players.iter().map(|p| p.life).collect(),
+            day_night: game.state.turn.day_night,
             lost: vec![false; game.state.players.len()],
             ..Default::default()
         }
@@ -260,7 +265,11 @@ impl Tracker {
             Event::Chose { player, source, choice, to } => {
                 // The records of one answer come one after another: an object, player or option chosen joins the line of the
                 // one before it from the same question; a number or a payment is a line of its own.
-                let joins = matches!(choice, ChoiceMade::Object(_) | ChoiceMade::Player(_) | ChoiceMade::Option(..))
+                // The number an effect's hint names is of that effect's line, and the combat damage assigned of what it is assigned to.
+                let own_line = matches!(to, ChosenTo::ApplyFirst | ChosenTo::AssignDamage);
+                let of_line = matches!(choice, ChoiceMade::Number(_)) && own_line;
+                let several = matches!(choice, ChoiceMade::Object(_) | ChoiceMade::Player(_) | ChoiceMade::Option(..) | ChoiceMade::Color(_) | ChoiceMade::Name(_) | ChoiceMade::Subtype(_));
+                let joins = (of_line || several && !own_line)
                     && matches!(out.last(), Some(Proto::Chose { player: p, source: s, to: t, objects, players, options, number: None, paid: None, may: None })
                         if *p == player && *s == source && *t == to && !(objects.is_empty() && players.is_empty() && options.is_empty()));
                 if !joins {
@@ -276,12 +285,37 @@ impl Tracker {
                     }
                     ChoiceMade::Number(n) => *number = Some(n),
                     ChoiceMade::Paid(made) => *paid = Some(made),
-                    ChoiceMade::May(yes) => *may = Some(yes),
+                    ChoiceMade::May(yes, about) => {
+                        *may = Some(yes);
+                        match about {
+                            Target::Object(object) => objects.push(object),
+                            Target::Player(p) => players.push(p),
+                            Target::Ability(_) | Target::None => {}
+                        }
+                    }
+                    ChoiceMade::Color(color) => options.push(color.name().to_string()),
+                    ChoiceMade::Name(card) => options.push(game.cards.get(card).name.to_string()),
+                    ChoiceMade::Subtype(subtype) => options.push(subtype.name().to_string()),
+                    ChoiceMade::Effect { of, hint, card, words } => {
+                        objects.push(of);
+                        options.push(crate::text::changed_text(hint, game.cards.get(card), game.cards, words.words()));
+                    }
+                    ChoiceMade::Life(amount) if amount > 0 => options.push(format!("gain {amount} life")),
+                    ChoiceMade::Life(amount) => options.push(format!("lose {} life", amount.unsigned_abs())),
                     ChoiceMade::Nothing => {}
                 }
             }
             _ => {}
         }
+    }
+
+    /// The choices in `records` (`Event::Chose`), told ahead of the entries around them.
+    pub fn choices(&mut self, game: &Game, records: &[Record]) -> Vec<Proto> {
+        let mut out = Vec::new();
+        for record in records {
+            self.proto_of(game, record, &mut out);
+        }
+        out
     }
 
     /// Everything the game did since the last collection: the log entries in `records`, then what the position says
@@ -368,6 +402,10 @@ impl Tracker {
                 out.push(Proto::Monarch { player: p });
             }
         }
+        if state.turn.day_night != self.day_night {
+            self.day_night = state.turn.day_night;
+            out.push(Proto::DayNight { now: self.day_night });
+        }
         if state.extra_turns.len() > self.extra_turns {
             for t in &state.extra_turns[self.extra_turns..] {
                 out.push(Proto::ExtraTurn { player: t.player, count: 1 });
@@ -441,6 +479,8 @@ fn chosen_to_view(to: ChosenTo) -> CardChoicePurposeView {
         ChosenTo::Untap => V::Untap,
         ChosenTo::Reveal => V::Reveal,
         ChosenTo::Vote => V::Vote,
+        ChosenTo::ApplyFirst => V::OrderSimultaneous,
+        ChosenTo::AssignDamage => V::Choose,
     }
 }
 
@@ -696,6 +736,7 @@ impl Teller<'_> {
                 sequences: sequences.iter().map(|&s| s as i64).collect(),
             })),
             Proto::Monarch { player } => Some(GameEventView::MonarchBecameEvent(MonarchBecameEvent { player: seat(*player) })),
+            Proto::DayNight { now } => Some(GameEventView::DayNightBecameEvent(DayNightBecameEvent { designation: day_night_view(*now) })),
             Proto::ExtraTurn { player, count } => {
                 Some(GameEventView::ExtraTurnAddedEvent(ExtraTurnAddedEvent { player: seat(*player), count: *count }))
             }
@@ -723,15 +764,18 @@ impl Teller<'_> {
             // Told to every seat (CR 101.4b), a chosen card each seat may not look at as none: that a card was chosen, and
             // nothing of which (CR 101.4a).
             Proto::Chose { player, source, to, objects, players, options, number, paid, may } => {
-                let source = self.handle_for(*source);
-                let objects = objects.iter().map(|&o| self.handle_for(o)).collect();
+                let source = if *source == ObjectId::NONE { ViewHandle::NONE } else { self.handle_for(*source) };
+                let objects: Vec<ViewHandle> = objects.iter().map(|&o| self.handle_for(o)).collect();
+                // What an effect of a card the seat may not look at does would say which card it is: one put onto the
+                // battlefield from a hand, with what it enters with.
+                let hidden_effect = *to == ChosenTo::ApplyFirst && objects.iter().any(|h| h.is_none());
                 Some(GameEventView::ChoiceMadeEvent(ChoiceMadeEvent {
                     player: seat(*player),
                     source,
                     objects,
                     players: players.iter().map(|&p| seat(p)).collect(),
-                    options: options.clone(),
-                    number: number.map(crate::prompt::wire),
+                    options: if hidden_effect { Vec::new() } else { options.clone() },
+                    number: number.filter(|_| !hidden_effect).map(crate::prompt::wire),
                     paid: *paid,
                     may: *may,
                     purpose: chosen_to_view(*to),
@@ -799,10 +843,10 @@ mod tests {
             ..Default::default()
         });
         let source = *game.state.zone(Zone::COMMAND).iter().find(|&&id| game.state.obj(id).owner == PlayerId(1)).expect("seat two commander");
-        let mut old_object = *game.state.obj(source);
+        let mut old_object = game.state.obj(source).clone();
         old_object.zone = Zone::graveyard(PlayerId(1));
         let old = game.state.push_obj(old_object);
-        let new = game.state.push_obj(*game.state.obj(source));
+        let new = game.state.push_obj(game.state.obj(source).clone());
         let mut handles = HandleSpace::new();
         let mut teller = Teller {
             game: &game,
@@ -834,7 +878,7 @@ mod tests {
         let mut game = deal(&[deck.clone(), deck], 1, false, None).expect("a game");
         let (p1, p2) = (PlayerId(0), PlayerId(1));
         let in_hand = game.state.zone(Zone::hand(p1))[0];
-        let mut forest = *game.state.obj(in_hand);
+        let mut forest = game.state.obj(in_hand).clone();
         forest.zone = Zone::BATTLEFIELD;
         let permanent = game.state.push_obj(forest);
         game.state.zone_push(Zone::BATTLEFIELD, permanent);
@@ -846,14 +890,25 @@ mod tests {
             cause: Cause::Turn,
             event: Event::Chose { player: p1, source: permanent, choice, to },
         };
+        let effect = |of: ObjectId| ChoiceMade::Effect { of, hint: "exile it instead", card: game.state.obj(permanent).card, words: WordsKey::PRINTED };
         let records = [
             record(0, ChoiceMade::Object(permanent), ChosenTo::Sacrifice),
             record(1, ChoiceMade::Object(in_hand), ChosenTo::Sacrifice),
-            record(2, ChoiceMade::May(false), ChosenTo::Choose),
+            record(2, ChoiceMade::May(false, Target::None), ChosenTo::Choose),
             record(3, ChoiceMade::Paid(true), ChosenTo::Choose),
+            // Before an event (CR 616.1): the effect applied first, with the number it names; one of a card still in a hand,
+            // whose words would say which it is; a gain the effects apply to first; an optional effect, about the other player.
+            record(4, effect(permanent), ChosenTo::ApplyFirst),
+            record(5, ChoiceMade::Number(3), ChosenTo::ApplyFirst),
+            record(6, effect(in_hand), ChosenTo::ApplyFirst),
+            record(7, ChoiceMade::Life(-2), ChosenTo::ApplyFirst),
+            record(8, ChoiceMade::May(true, Target::Player(p2)), ChosenTo::Choose),
+            // The colors of one answer.
+            record(9, ChoiceMade::Color(Color::Blue), ChosenTo::Choose),
+            record(10, ChoiceMade::Color(Color::Red), ChosenTo::Choose),
         ];
         let protos = Tracker::new(&game).collect(&game, &records, 0);
-        assert_eq!(protos.len(), 3, "the two objects of one answer together, the may and the payment apart: {protos:?}");
+        assert_eq!(protos.len(), 8, "the two objects of one answer together, the may and the payment apart: {protos:?}");
 
         let told = |viewer: PlayerId| {
             let mut handles = HandleSpace::new();
@@ -871,6 +926,13 @@ mod tests {
         assert!(theirs[0].objects[1].is_none(), "the card in a hand is a card, face down");
         assert_eq!((theirs[1].may, theirs[1].paid), (Some(false), None));
         assert_eq!((theirs[2].may, theirs[2].paid), (None, Some(true)));
+        assert_eq!((theirs[3].purpose, &theirs[3].options[..], theirs[3].number), (CardChoicePurposeView::OrderSimultaneous, &["exile it instead".to_string()][..], Some(3)));
+        assert!(!theirs[3].objects[0].is_none());
+        assert!(theirs[4].objects[0].is_none() && theirs[4].options.is_empty(), "an effect of a hidden card is not described");
+        assert_eq!(mine[4].options, ["exile it instead"]);
+        assert_eq!(theirs[5].options, ["lose 2 life"]);
+        assert_eq!((theirs[6].may, &theirs[6].players[..]), (Some(true), &[2][..]));
+        assert_eq!(theirs[7].options, ["Blue", "Red"]);
     }
 
     static FILLER: CardDef = CardDef { name: "Choice Told Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
@@ -988,7 +1050,7 @@ mod tests {
         let hand = game.state.zone(Zone::hand(p1)).to_vec();
         let library = Zone::library(p1);
         let arrived = |game: &mut Game, old: ObjectId| {
-            let mut card = *game.state.obj(old);
+            let mut card = game.state.obj(old).clone();
             card.zone = library;
             let new = game.state.push_obj(card);
             game.state.zone_insert(library, 0, new);

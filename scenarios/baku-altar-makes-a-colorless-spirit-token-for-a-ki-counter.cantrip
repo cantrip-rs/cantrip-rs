@@ -1,0 +1,65 @@
+# Bot2's Spirit spell gives no ki counter, and without one the ability can't be paid. Bot1's Spirit spell gives one;
+# {2}, {T} and the counter make a 1/1 colorless Spirit, a token that is not cast and gives no counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Baku Altar
+Plains
+Mox Pearl
+Wandering Ones
+Plains x25
+
+[Bot2 Deck]
+Island
+Wandering Ones
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Baku Altar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Battlefield.Baku Altar.Counters.Ki = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Baku Altar.Activate(Cost: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baku Altar.Counters.Ki = 1
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Baku Altar.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = (absent)
+Bot1.Battlefield.Spirit Token.Subtypes = Spirit
+Bot1.Battlefield.Baku Altar.Tapped = true
+Bot1.Battlefield.Baku Altar.Counters.Ki = (absent)

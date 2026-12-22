@@ -1,0 +1,14 @@
+{
+  "name": "Oakhame Ranger",
+  "manaCost": "{G/W}{G/W}{G/W}{G/W}",
+  "type": "Creature — Elf Knight Ranger",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Creatures you control get +1/+1 until end of turn.",
+  "adventure": {
+    "name": "Bring Back",
+    "manaCost": "{G/W}{G/W}{G/W}{G/W}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Create two 1/1 white Human creature tokens. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

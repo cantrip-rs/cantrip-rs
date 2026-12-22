@@ -1,0 +1,11 @@
+{
+  "name": "Faceless Devourer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Nightmare Horror",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhen this creature enters, exile another target creature with shadow.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+  "keywords": [
+    "Shadow"
+  ]
+}

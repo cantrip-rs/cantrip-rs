@@ -1,0 +1,49 @@
+# Hell's Thunder, unearthed for {4}{R} (CR 702.84a) from two Black Lotuses and a Mountain: with five mana but no red it is refused.
+# Turn to Frog then takes away all its abilities until end of turn, "At the beginning of the end step, sacrifice this creature"
+# included. The exile at the end step belongs to the unearth ability that returned it and not to the creature, so it happens anyway.
+
+[Bot1 Deck]
+Black Lotus x2
+Entomb
+Mox Sapphire
+Mountain
+Turn to Frog
+Island
+Hell's Thunder
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hell's Thunder)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Graveyard.Hell's Thunder.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Hell's Thunder.Activate(Ability: Unearth)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hell's Thunder.Keywords = Flying; Haste
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Hell's Thunder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hell's Thunder.Keywords = (absent)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hell's Thunder.Power = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Hell's Thunder
+Bot1.Battlefield = Mountain; Mox Sapphire

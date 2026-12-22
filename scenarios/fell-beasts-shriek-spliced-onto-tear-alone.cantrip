@@ -1,0 +1,58 @@
+# Splice onto instant or sorcery (CR 702.47a) onto one half of a split card (CR 709.3b): Tear ({W}) with Fell Beast's
+# Shriek spliced for {2}{U}{R}, five mana in all. Tear destroys Bot2's Weaponize the Monsters, then Bot2 chooses its
+# Memnite and not its Mox Ruby, no creature; Memnite is tapped and goaded, the Ornithopter is untouched and Wear does
+# nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island
+Wear // Tear
+Fell Beast's Shriek
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Ornithopter
+Weaponize the Monsters
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Weaponize the Monsters.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wear // Tear.Cast(Bot2.Battlefield.Weaponize the Monsters; Ability: Tear)
+Bot1.Choose(Fell Beast's Shriek)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Mox Ruby)
+Bot2.Choose(Memnite)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Memnite; Mox Ruby; Ornithopter
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
+Bot2.Graveyard = Weaponize the Monsters
+Bot1.Hand = Fell Beast's Shriek; Island
+Bot1.Graveyard = Wear // Tear

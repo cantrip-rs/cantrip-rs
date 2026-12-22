@@ -1,0 +1,48 @@
+# Eidolon of Countless Battles bestowed on Bot2's Ornithopter (CR 702.103). "You" is the Eidolon's controller, Bot1, who has one
+# creature and one Aura: the 0/2 Ornithopter is 2/4, whatever Bot2, who has three creatures, controls.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Eidolon of Countless Battles
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eidolon of Countless Battles.Cast(Bot2.Battlefield.Ornithopter; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Eidolon of Countless Battles.AttachedTo = Ornithopter

@@ -1,0 +1,48 @@
+# Dodgy Jalopy (Trample; crew 3): cast on turn 1 with Mox Emerald and Mana Crypt, crewed on turn 3 by three Memnites (total power 3,
+# its power 3 from its own mana value), it attacks Bot2. Bot2's Ornithopter (0/2 flying) blocks it; trample assigns lethal
+# damage (2) to the Ornithopter and the one excess to Bot2 (20 to 19), and the Ornithopter dies. Without trample the whole
+# 3 would be assigned to the blocker and Bot2 would stay on 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Dodgy Jalopy
+Memnite
+Memnite
+Memnite
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Dodgy Jalopy.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+? Stack.Count = 1
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dodgy Jalopy.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dodgy Jalopy.Types = Artifact; Creature
+Bot1.Attack(Dodgy Jalopy > Bot2)
+Bot2.Block(Ornithopter > Dodgy Jalopy)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Dodgy Jalopy.Power = 3

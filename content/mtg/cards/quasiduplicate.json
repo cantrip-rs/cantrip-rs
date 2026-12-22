@@ -1,0 +1,6 @@
+{
+  "name": "Quasiduplicate",
+  "manaCost": "{1}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Create a token that's a copy of target creature you control.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+}

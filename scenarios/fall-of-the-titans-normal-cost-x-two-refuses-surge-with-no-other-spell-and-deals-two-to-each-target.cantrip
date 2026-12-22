@@ -1,0 +1,64 @@
+# Fall of the Titans cast for its mana cost {X}{X}{R} with X = 2, so {2}{2}{R}: 5 mana. On turn 4, Bot1 has cast no other spell
+# (the three Moxen were cast on turn 1), so surge {X}{R} is refused though Mountain, Mox Jet, Mox Pearl and Mox Ruby are all
+# untapped. The normal cost is paid exactly with Mountain for R and Mox Jet, Mox Pearl, Mox Ruby and Island for the rest; the pool
+# ends empty. It deals 2 damage to each of Bot2 and Bot3.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Fall of the Titans
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Fall of the Titans.Cast(Ability: Surge; X: 2)
+Bot1.Hand.Island.Play
+Bot1.Hand.Fall of the Titans.Cast(X: 2)
+! Bot1.Target(Bot2; Bot3; Bot1)
+Bot1.Target(Bot2; Bot3)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 8
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 1

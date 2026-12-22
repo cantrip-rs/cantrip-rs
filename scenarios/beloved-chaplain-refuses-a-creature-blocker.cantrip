@@ -1,0 +1,39 @@
+# Protection from creatures (CR 702.16f): Beloved Chaplain can't be blocked by a creature, so Bot2's Ornithopter (a flying creature) may not block it, and Bot2 takes its 1 damage (20 -> 19).
+
+[Bot1 Deck]
+Beloved Chaplain
+Mox Pearl
+Mox Jet
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Beloved Chaplain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Beloved Chaplain > Bot2)
+! Bot2.Block(Ornithopter > Beloved Chaplain)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Beloved Chaplain.Power = 1

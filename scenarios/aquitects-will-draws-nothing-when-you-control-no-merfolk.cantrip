@@ -1,0 +1,56 @@
+# Aquitect's Will: "If you control a Merfolk, draw a card." Bot1 controls no Merfolk permanent: the Aquitect's Will on the stack is a Merfolk
+# card, not a permanent, so it does not count. Turn 1 casts only the two Moxes and plays an Island. On turn 3 Bot1 plays the Forest and casts
+# Aquitect's Will on it with Mox Sapphire: the Forest gets its flood counter and no card is drawn, so the Lightning Bolt stays on top.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Island
+Aquitect's Will
+Island
+Forest
+Island
+Forest
+Lightning Bolt
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aquitect's Will.Cast(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Forest.Counters.Flood = 1
+Bot1.Battlefield.Count = 4
+Bot1.Hand = Forest; Island; Island
+Bot1.Library.Top = Lightning Bolt
+Bot1.Library.Count = 12

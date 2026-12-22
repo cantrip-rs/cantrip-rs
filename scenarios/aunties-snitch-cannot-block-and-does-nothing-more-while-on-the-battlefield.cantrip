@@ -1,0 +1,47 @@
+# Auntie's Snitch cast for {2}{B}: with no combat damage dealt its prowl is not open. It cannot block Bot2's Raging Goblin,
+# while Bot1's Memnite can. When it deals combat damage itself, no trigger happens, as the card is not in the graveyard (CR
+# 603.4).
+
+[Bot1 Deck]
+Auntie's Snitch
+Gleemox x3
+Memnite
+Island x2
+Island x12
+
+[Bot2 Deck]
+Raging Goblin
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Auntie's Snitch.Cast(Ability: Prowl)
+Bot1.Hand.Auntie's Snitch.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+! Bot1.Block(Auntie's Snitch > Raging Goblin)
+Bot1.Block(Memnite > Raging Goblin)
+[T3 Bot1.Main1]
+Bot1.Attack(Auntie's Snitch > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Auntie's Snitch.Power = 3
+Bot1.Battlefield.Auntie's Snitch.Toughness = 1

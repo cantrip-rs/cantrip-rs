@@ -65,6 +65,8 @@ pub(crate) fn can_pay_other_as(cx: &Cx, asker: &Asker, cost: &Cost, judged: Judg
 fn permanent_costs_payable(cx: &Cx, asker: &Asker, costs: &[&Cost], judged: Judged, paid: Option<CostFor>) -> bool {
     let Asker { source, controller, .. } = *asker;
     let source_tapped = costs.iter().any(|c| c.taps());
+    // The source {Q} untaps is no tapped permanent for another part to untap (CR 118.3).
+    let source_untapped = costs.iter().any(|c| c.untaps());
     let source_moved = costs.iter().any(|c| c.sacrifices_self() || c.returns_self() || c.exiles_self());
     // The permanent that gave the ability, where a part takes it away, pays nothing else (CR 118.3).
     let granter_taken = costs.iter().any(|c| c.parts.iter().any(|p| p.rule.does.what == What::Giver && p.rule.does.act == Act::Remove));
@@ -79,9 +81,10 @@ fn permanent_costs_payable(cx: &Cx, asker: &Asker, costs: &[&Cost], judged: Judg
         for p in permanent_parts(c).map(|p| if p.x { PayPart { n: p.rule.least, x: false, ..p } } else { p }).filter(|p| p.n > 0) {
             if p.n as usize > objects.len() { return false; }
             let eligible: Vec<ObjectId> = objects.iter().copied().filter(|&id| {
-                pays_permanents(cx, effective, &p, asker, id, paid)
+                !(source_untapped && p.rule.does.act == Act::Untap && id == source)
+                && (pays_permanents(cx, effective, &p, asker, id, paid)
                 || p.rule.does.tapped && (judged == Judged::Nested || tappable.contains(&id))
-                    && permanent_allowed(cx, effective, &p, asker, id, paid)
+                    && permanent_allowed(cx, effective, &p, asker, id, paid))
             }).collect();
             if eligible.is_empty() { return false; }
             // A rule of the group (CR 601.2h): some of the permanents that could pay are a set it allows.
@@ -337,6 +340,18 @@ fn can_pay_other_judged(cx: &Cx, asker: &Asker, cost: &Cost, judged: Judged, pai
     {
         return false;
     }
+    // So does its {Q} (CR 107.6, 302.6), which also needs it tapped, with nothing keeping it from becoming untapped: tapped
+    // now, or by then, where the mana abilities activated first to pay the cost's mana could tap it (CR 601.2g-h: Llanowar
+    // Elves with Umbral Mantle's "{3}, {Q}"). The payment, after them, takes the activation back where none did.
+    if cost.untaps() {
+        let mana_first = || feeds && judged != Judged::Nested && !(cost.mana.is_zero() && cost.mana.x == 0);
+        if summoning_sick(cx.cards(), cx.s(), &cx.g.log, source) && !static_rules::activates_as_though_haste(cx, controller, source)
+            || static_rules::cant_become_untapped(cx, cx.cards(), source)
+            || !obj.tapped && !(mana_first() && tappable_for_mana(cx, controller).contains(&source))
+        {
+            return false;
+        }
+    }
     // A loyalty cost's minus with too few counters, and counters put on its source where they can't be (CR 101.2, 118.3:
     // Solemnity's ruling), are parts, judged with the others (`parts_payable`).
     // Energy is paid from the payer's counters (CR 107.14, 118.3): payable only with at least that many. Both are judged
@@ -377,9 +392,9 @@ fn can_pay_other_judged(cx: &Cx, asker: &Asker, cost: &Cost, judged: Judged, pai
     if cost.parts.chooses_permanents() && !permanent_costs_payable(cx, asker, &[cost], judged, paid) {
         return false;
     }
-    // {T} alone was judged above, the parts that take permanents chosen with each other (`permanent_costs_payable`), and life
+    // {T} and {Q} were judged above, the parts that take permanents chosen with each other (`permanent_costs_payable`), and life
     // and energy, which the mana abilities may feed, as the cost's total of each.
-    let others = cost.parts.retain(|p| !p.rule.does.chooses_permanents() && p.rule.does.draws.is_none());
+    let others = cost.parts.retain(|p| !p.rule.does.chooses_permanents() && !p.rule.does.untaps_source() && p.rule.does.draws.is_none());
     if !others.is_at_most_source_tap() && !parts_payable(cx, asker, &others, paid, &fed, &discarded_for_graveyard) {
         return false;
     }
@@ -402,10 +417,10 @@ fn parts_payable(cx: &Cx, asker: &Asker, parts: &PayParts, paid: Option<CostFor>
         }
         // One whose X measures what it takes ("Sacrifice a creature with mana value X") is announced with the activation (CR 107.3a,
         // 601.2b by way of 602.2b): payable where some X is (`PayRule::most`), a count's X = 0 always; one of a hand where a mana
-        // ability could put a card there.
+        // ability could put a card there. "One or more" needs an X that is not 0 (`PayRule::least`).
         if part.measures_x() {
             let one = Payment::of(*asker, None, &part, &[]).given_by(giver_of(asker));
-            return measured_most_now(cx, paid, &one, part.rule).is_some() || part.rule.does.from.meets(Zones::HAND) && fed().hand_may_grow();
+            return measured_most_now(cx, paid, &one, part.rule).is_some_and(|most| most >= part.rule.least) || part.rule.does.from.meets(Zones::HAND) && fed().hand_may_grow();
         }
         // Two parts of one rule take their objects apart (CR 118.3), and so do two that take objects of one zone away: judged
         // once, for what they ask between them.
@@ -483,7 +498,7 @@ fn payable_between(cx: &Cx, asker: &Asker, paid: Option<CostFor>, each: &[PayPar
     if !each.iter().all(|p| bans::payable(cx, paid, &one(p), p.rule)) {
         return false;
     }
-    if each.len() == 1 || !matches!(each[0].rule.does.act, Act::Tap | Act::Remove) {
+    if each.len() == 1 || !matches!(each[0].rule.does.act, Act::Tap | Act::Untap | Act::Remove) {
         return true;
     }
     let takes: Vec<Take> = each.iter().map(|p| bans::takes(cx, paid, &one(p), p.rule)).collect();
@@ -678,7 +693,7 @@ fn mana_feed_here(cx: &Cx, player: PlayerId) -> (ManaFeed, FedCards, FedCards) {
         feed.leaves |= activation_takes_a_permanent(def);
         if cost.life() > 0 {
             // One limited by nothing but life can be activated as often as its controller can pay it (CR 605.3a).
-            let repeatable = !cost.taps() && !cost.sacrifices_self() && !cost.parts.chooses_permanents() && cost.removes_counters().is_none();
+            let repeatable = !cost.taps() && !cost.untaps() && !cost.sacrifices_self() && !cost.parts.chooses_permanents() && cost.removes_counters().is_none();
             feed.life = if repeatable || feed.life == u32::MAX { u32::MAX } else { feed.life + cost.life() };
         }
         if cost.sacrifices_self() && cx.s().obj(source).zone.is(ZoneKind::Battlefield) {
@@ -907,7 +922,8 @@ pub(crate) fn mana_ability_payable(cx: &Cx, asker: &Asker, def: &ActivatedDef, c
 /// The largest X a source-counter payment can take (CR 118.3), shared by Tetravus's resolving payment and the
 /// storage lands' activations. Fixed removals consume their counters first; repeated variable parts share X.
 /// A departed incarnation or phased-out source supplies no counters. No mana-X picker limit applies to this count.
-/// `None` when the fixed removals alone take more counters than the source has: no X at all is payable (CR 118.3).
+/// `None` when the fixed removals alone take more counters than the source has, or leave fewer than the least X ("one or more",
+/// `PayRule::least`): no X at all is payable (CR 118.3).
 pub(crate) fn source_counter_x_limit(cx: &Cx, source: ObjectId, kind: CounterKind, cost: &Cost) -> Option<u32> {
     let obj = cx.s().obj(source);
     // A count of counters is never below none (`Obj::remove_counters` stops there; the put path adds no negative count).
@@ -926,7 +942,8 @@ pub(crate) fn source_counter_x_limit(cx: &Cx, source: ObjectId, kind: CounterKin
     }
     // A cost made of parts whose removal of X is only the whole's still removes X once.
     let copies = if copies == 0 { 1 } else { copies };
-    Some((available - fixed) / copies)
+    let most = (available - fixed) / copies;
+    (most >= cost.parts.least_x()).then_some(most)
 }
 
 /// `source_counter_x_limit` for a cost with a part that removes X counters from its source (`Cost::removes_x_counters`,
@@ -943,8 +960,9 @@ pub(crate) fn source_counter_x_cost(cx: &Cx, source: ObjectId, cost: &Cost) -> O
 /// one permanent can't be tapped to pay both, CR 118.3, 602.2b). Where it takes tapped permanents and the cost has {T}, the
 /// source is one: the parts of a cost are paid in any order (CR 601.2h by way of 602.2b), so {T} may tap it first ("{T}, Return
 /// a tapped creature you control" may return itself). And the rules let the payer take it for the cost (`bans`: a sacrifice a
-/// ban reaches, a beaming up Marooned forbids), the cost paid for `paid`. Whether it is untapped, for a part that taps, is
-/// asked apart: the mana abilities activated first may tap it (CR 601.2g).
+/// ban reaches, a beaming up Marooned forbids), the cost paid for `paid`; nor may one that can't become untapped be untapped
+/// for it (CR 101.2). Whether it is untapped, for a part that taps, is asked apart: the mana abilities activated first may tap it
+/// (CR 601.2g).
 pub(crate) fn pays_permanents(cx: &Cx, taps: bool, part: &pay::PayPart, asker: &Asker, id: ObjectId, paid: Option<CostFor>) -> bool {
     let by_tap = taps && id == asker.source;
     (!part.rule.does.tapped || cx.s().obj(id).tapped || by_tap) && permanent_allowed(cx, taps, part, asker, id, paid)
@@ -955,6 +973,7 @@ pub(crate) fn pays_permanents(cx: &Cx, taps: bool, part: &pay::PayPart, asker: &
 pub(crate) fn permanent_allowed(cx: &Cx, taps: bool, part: &pay::PayPart, asker: &Asker, id: ObjectId, paid: Option<CostFor>) -> bool {
     let paying = pay::Payment::of(*asker, None, part, &[]);
     !(part.rule.does.act == pay::Act::Tap && taps && id == asker.source)
+        && !(part.rule.does.act == pay::Act::Untap && static_rules::cant_become_untapped(cx, cx.cards(), id))
         && paying.passes(cx, id)
         && bans::may_take_for(cx, paid, &paying, part.rule, id)
 }

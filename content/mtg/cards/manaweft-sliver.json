@@ -1,0 +1,8 @@
+{
+  "name": "Manaweft Sliver",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sliver creatures you control have \"{T}: Add one mana of any color.\""
+}

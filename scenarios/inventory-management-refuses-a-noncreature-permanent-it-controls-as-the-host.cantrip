@@ -1,0 +1,71 @@
+# Inventory Management (split second, CR 702.61a; CR 701.3a, 701.3b): for each Aura you control, you may attach it to a creature you
+# control. Bot1's Take Possession (enchant permanent, CR 303.4a) is attached to Bot2's Mox Emerald, which Bot1 now controls, and Bot1's
+# Memnite is its only creature. Mox Emerald and Mox Ruby are legal hosts for Take Possession but not creatures, so Bot1 is refused
+# choosing either; it chooses Memnite and Take Possession moves onto it. Bot1 pays Inventory's {R}{W} with Mox Ruby and Mox Pearl on turn 7.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Take Possession
+Mox Ruby
+Mox Pearl
+Inventory Management
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Take Possession.Cast(Bot2.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Take Possession.AttachedTo = Mox Emerald
+[T7 Bot1.Main1]
+Bot1.Hand.Inventory Management.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Mox Emerald)
+! Bot1.Choose(Mox Ruby)
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+? Bot1.Battlefield.Take Possession.AttachedTo = Memnite

@@ -1,0 +1,50 @@
+# Persistent Constrictor: "At the beginning of each opponent's upkeep, they lose 1 life and you put a -1/-1 counter on up to one
+# target creature they control." (CR 603.2, 119.3, 122.1). Bot1 casts the Constrictor on turn 1 (five mana: four Moxes and a Swamp).
+# On Bot2's turn-2 upkeep Bot2 has no creature, so the "up to one" target slot is empty, and the ability still makes Bot2 lose 1
+# life (20 -> 19): an empty optional slot does not stop the rest of the ability.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Persistent Constrictor
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Persistent Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Persistent Constrictor.Power = 5
+Bot1.Battlefield.Persistent Constrictor.Toughness = 3

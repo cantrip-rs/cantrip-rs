@@ -1,10 +1,11 @@
 //! Mana spendable only on a legendary spell (CR 106.6), over test cards, since no card in the engine prints it alone yet:
 //! it casts a legendary spell, is no help to any other, and does nothing to the spell it pays for. Delighted Halfling's
 //! is the same limit, with an effect, and is mana of its own kind.
+//! Boseiju, Who Shelters All's, no limit and an effect on instant and sorcery spells alone, is cast with beside them.
 
 use crate::{Game, Setup};
 use cantrip_api::*;
-use cantrip_state::{Frame, FrameKind};
+use cantrip_state::{Frame, FrameKind, MANA_MAKES_UNCOUNTERABLE, ManaPayment, SubtypeSet};
 
 const YOU: PlayerId = PlayerId(0);
 
@@ -43,11 +44,14 @@ fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
+/// An instant for {G} that does nothing.
+static CANTRIP: CardDef = CardDef { name: "Legendary Mana Test Cantrip", cost: mana("{G}"), types: TypeSet::of(&[CardType::Instant]), spell: spell(&[], nothing), ..CardDef::BLANK };
+
 /// A creature with "{G}: Nothing happens."
 static TINKERER: CardDef = CardDef { name: "Legendary Mana Test Tinkerer", supertypes: Supertypes { basic: false, legendary: false, snow: false, world: false }, abilities: &[ability(cost("{G}"), nothing, "{G}: Nothing happens.")], ..LEGEND };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &LEGEND, &COMMONER, &TWO_GREEN, &GRUUL, &HYBRID, &GENERIC, &CONVOKER, &TINKERER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &LEGEND, &COMMONER, &TWO_GREEN, &GRUUL, &HYBRID, &GENERIC, &CONVOKER, &CANTRIP, &TINKERER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -82,12 +86,12 @@ fn cast_option(g: &mut Game, card: ObjectId) -> Option<ActionOption> {
 }
 
 /// Casts the card with the restricted {G} in the pool, and hands back the spell.
-fn cast_with(restriction: ManaRestriction) -> (Game, ObjectId) {
+fn cast_with(def: &'static CardDef, restriction: ManaRestriction) -> (Game, ObjectId) {
     let mut g = game();
-    let card = in_hand(&mut g, &LEGEND);
+    let card = in_hand(&mut g, def);
     let source = g.state.zone(Zone::library(YOU))[0];
     g.state.add_mana(YOU, Mana::G, 1, source, Some(restriction), ManaLasts::Step, false);
-    let option = cast_option(&mut g, card).expect("the mana casts a legendary spell");
+    let option = cast_option(&mut g, card).expect("the mana casts it");
     let r = next(&mut g);
     g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
     loop {
@@ -104,15 +108,65 @@ fn cast_with(restriction: ManaRestriction) -> (Game, ObjectId) {
 /// CR 106.6: "spend this mana only to cast a legendary spell", and that is all it says: the spell can be countered.
 #[test]
 fn it_casts_a_legendary_spell_and_does_nothing_to_it() {
-    let (g, spell) = cast_with(ManaRestriction::LegendarySpells);
+    let (g, spell) = cast_with(&LEGEND, ManaRestriction::LegendarySpells);
     assert!(!g.state.obj(spell).marks.cant_be_countered && !g.state.effects.iter().any(|e| e.affected == spell));
 }
 
 /// The positive control: the same payment with Delighted Halfling's mana is what makes a spell uncounterable.
 #[test]
 fn the_mana_that_also_says_it_cant_be_countered_does_that() {
-    let (g, spell) = cast_with(ManaRestriction::LegendaryUncounterable);
+    let (g, spell) = cast_with(&LEGEND, ManaRestriction::LegendaryUncounterable);
     assert!(g.state.obj(spell).marks.cant_be_countered);
+}
+
+/// CR 106.6: "if that mana is spent on an instant or sorcery spell, that spell can't be countered" pays for an instant and does that
+/// to it, and pays for a creature spell, which can still be countered.
+#[test]
+fn mana_that_shelters_an_instant_does_nothing_to_a_creature_spell() {
+    for (def, sheltered) in [(&CANTRIP, true), (&COMMONER, false)] {
+        let (g, spell) = cast_with(def, ManaRestriction::InstantOrSorceryUncounterable);
+        assert_eq!(g.state.obj(spell).marks.cant_be_countered, sheltered, "{}", def.name);
+    }
+}
+
+/// "If that mana is spent on an instant or sorcery spell, that spell can't be countered" (CR 106.6; Boseiju, Who Shelters All):
+/// it pays for anything, and does that only to an instant or sorcery spell, whatever else the spell is.
+#[test]
+fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
+    let spell = |types: &[CardType]| ManaPayment::Spell {
+        types: TypeSet::of(types),
+        subtypes: SubtypeSet::NONE,
+        colors: ColorSet::NONE,
+        legendary: false,
+        mana_value: 3,
+        x: false,
+        from: ZoneKind::Hand,
+        commander: false,
+        card: ObjectId::NONE,
+        face_down: false,
+        x_cost: false,
+    };
+    let ability = ManaPayment::Ability {
+        source: TypeSet::of(&[CardType::Instant]),
+        subtypes: SubtypeSet::NONE,
+        colors: ColorSet::NONE,
+        on_battlefield: false,
+        equip: false,
+        x_cost: false,
+    };
+    let restriction = ManaRestriction::InstantOrSorceryUncounterable;
+    for sheltered in [spell(&[CardType::Instant]), spell(&[CardType::Sorcery]), spell(&[CardType::Kindred, CardType::Instant])] {
+        assert!(restriction.may_pay(&sheltered));
+        assert_eq!(restriction.effects_on(&sheltered), MANA_MAKES_UNCOUNTERABLE);
+    }
+    for other in [spell(&[CardType::Creature]), ability, ManaPayment::PlayerAbility { x_cost: false }, ManaPayment::OTHER] {
+        assert!(restriction.may_pay(&other));
+        assert_eq!(restriction.effects_on(&other), 0);
+    }
+    assert_eq!(restriction.effects(), MANA_MAKES_UNCOUNTERABLE);
+    assert!(restriction.is_known() && restriction.effects_ask_payment() && !restriction.limits() && !restriction.reads_subtypes_or_colors());
+    assert_eq!(ManaRestriction::parse(restriction.name().split_whitespace()), Some(restriction));
+    assert_ne!(restriction, ManaRestriction::INSTANT_OR_SORCERY_SPELLS);
 }
 
 /// CR 106.6: it is no help to a spell that is not legendary, so with nothing else that spell is not offered.

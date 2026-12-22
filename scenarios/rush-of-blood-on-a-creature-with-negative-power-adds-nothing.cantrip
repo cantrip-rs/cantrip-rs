@@ -1,0 +1,35 @@
+# Rush of Blood, {2}{R} instant (CR 107.1b): Phyrexian Walker, a 0/3 enchanted with Weakness (-2/-1), has a power of -2. X can't be less than
+# 0, so the Walker stays a -2/2; it does not become a -4/2.
+
+[Bot1 Deck]
+Phyrexian Walker
+Weakness
+Mox Ruby
+Mox Jet
+Rush of Blood
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rush of Blood.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Rush of Blood
+Bot1.Battlefield.Phyrexian Walker.Power = -2
+Bot1.Battlefield.Phyrexian Walker.Toughness = 2

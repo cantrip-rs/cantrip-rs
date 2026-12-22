@@ -1,0 +1,13 @@
+{
+  "name": "Boon-Bringer Valkyrie",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)\nFlying, first strike, lifelink",
+  "keywords": [
+    "Flying",
+    "FirstStrike",
+    "Lifelink"
+  ]
+}

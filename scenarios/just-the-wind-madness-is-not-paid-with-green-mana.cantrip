@@ -1,0 +1,35 @@
+# Just the Wind's madness cost is {U} (CR 702.35a): discarded to Faithless Looting (paid with a Mox Ruby) with Mox
+# Emerald's {G} in the pool, as much mana as the cost but no blue, it can't be paid for: the cast is cancelled and the
+# card goes to its owner's graveyard. Memnite is a legal target.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Just the Wind
+Memnite
+Mox Emerald
+Forest x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Just the Wind; Forest)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Cancel
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Ruby
+Bot1.Graveyard = Just the Wind; Faithless Looting; Forest
+Exile.Count = 0

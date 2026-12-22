@@ -1,0 +1,47 @@
+# Tempered Sliver: negative control. Bot2's Ornithopter blocks Tempered Sliver on turn 3. Tempered Sliver deals combat damage to a
+# creature, not a player, so it gets no counter (stays 2/2). Bot2 stays at 20 and the Ornithopter dies to 2 damage.
+
+[Bot1 Deck]
+Tempered Sliver
+Mox Emerald
+Mox Jet
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tempered Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Tempered Sliver > Bot2)
+Bot2.Block(Ornithopter > Tempered Sliver)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Tempered Sliver.Power = 2
+Bot1.Battlefield.Tempered Sliver.Toughness = 2
+Bot2.Battlefield.Ornithopter = (absent)

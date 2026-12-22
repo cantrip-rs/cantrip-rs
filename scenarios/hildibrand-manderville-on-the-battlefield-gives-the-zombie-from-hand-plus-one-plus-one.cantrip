@@ -1,0 +1,58 @@
+# Hildibrand Manderville: "Creature tokens you control get +1/+1." Bot1 has one Hildibrand on the battlefield (a 2/2) and casts the
+# second copy's Adventure, Gentleman's Rise, from hand on turn 3: the Zombie token it makes is 3/3 while Hildibrand is out. The
+# second copy then waits in exile (it is not cast, because the legend rule would apply). Bot2's Human token, made by Heart's Desire
+# on turn 2, stays 1/1.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Hildibrand Manderville
+Swamp
+Hildibrand Manderville
+Island x10
+
+[Bot2 Deck]
+Forest
+Lovestruck Beast
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hildibrand Manderville.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Lovestruck Beast.Cast(Ability: Heart's Desire)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hildibrand Manderville.Cast(Ability: Gentleman's Rise)
+Bot1.Pass
+Bot2.Pass
+? Exile = Hildibrand Manderville; Lovestruck Beast
+? Bot1.Battlefield.Zombie Token.Power = 3
+? Bot1.Battlefield.Zombie Token.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Hildibrand Manderville.Power = 2
+Bot1.Battlefield.Zombie Token.Power = 3
+Bot1.Battlefield.Zombie Token.Toughness = 3
+Exile = Hildibrand Manderville; Lovestruck Beast
+Bot2.Battlefield.Human Token.Power = 1

@@ -1,0 +1,48 @@
+# Lovestruck Beast (CR 508.1c): a 1/1 creature is one with power 1 and toughness 1. Neither Courier Hawk (1/2) nor Savannah Lions
+# (2/1) is one, so the Beast, cast on turn 3, cannot attack on turn 5; the Hawk can.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Courier Hawk
+Lovestruck Beast
+Savannah Lions
+Forest x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Courier Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lovestruck Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack(Lovestruck Beast > Bot2)
+Bot1.Attack(Courier Hawk > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

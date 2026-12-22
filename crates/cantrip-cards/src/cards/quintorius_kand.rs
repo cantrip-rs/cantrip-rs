@@ -3,15 +3,6 @@ use cantrip_mechanics::triggers::YOU_CAST_A_SPELL_FROM_EXILE;
 use cantrip_mechanics::{discover, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// The 3/2 red and white Spirit creature token its +1 makes.
-pub static SPIRIT: CardDef = CardDef {
-    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::White).0)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(3),
-    toughness: Some(2),
-    ..token!(Spirit)
-};
-
 /// "Whenever you cast a spell from exile, Quintorius Kand deals 2 damage to each opponent and you gain 2 life." Both happen
 /// even if Quintorius has left the battlefield by the time it resolves (CR 113.7a, 608.2h).
 fn ping_and_gain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -20,13 +11,7 @@ fn ping_and_gain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 /// "+1: Create a 3/2 red and white Spirit creature token."
 fn spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &SPIRIT, 1)?;
-    Ok(())
-}
-
-/// "-3: Discover 4" (CR 701.57a).
-fn discover_four(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    discover::discover(g, item.controller, 4)?;
+    tokens::create(g, item.controller, &tokens::SPIRIT_3_2_RED_WHITE, 1)?;
     Ok(())
 }
 
@@ -47,11 +32,11 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(YOU_CAST_A_SPELL_FROM_EXILE, ping_and_gain, "Whenever you cast a spell from exile, Quintorius Kand deals 2 damage to each opponent and you gain 2 life."),
         ability(loyalty(1), spirit, "+1: Create a 3/2 red and white Spirit creature token."),
-        ability(loyalty(-3), discover_four, "\u{2212}3: Discover 4."),
+        ability(loyalty(-3), discover::discover_n::<4>, "\u{2212}3: Discover 4."),
         ability(loyalty(-6), exile_and_play, "\u{2212}6: Exile any number of target cards from your graveyard. Add {R} for each card exiled this way. You may play those cards this turn.").produces_mana()
             .targets(&[up_to(TargetSpec::ANY_NUMBER, targets::any_card_in_your_graveyard)]),
     ],
     ..oracle::QUINTORIUS_KAND
 };
 
-pub static EXTRA: &[&CardDef] = &[&SPIRIT];
+pub static EXTRA: &[&CardDef] = &[&tokens::SPIRIT_3_2_RED_WHITE];

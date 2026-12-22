@@ -1,0 +1,48 @@
+# Child of the Pack turns into Savage Packmate at night (CR 702.145c): on turn 2 Bot2 casts no spell, so turn 3 is night.
+# The back face is 5/5 with trample and nightbound, and it gives the OTHER creatures you control +1/+0, so Llanowar Elves cast on
+# turn 3 is 2/1; Savage Packmate itself stays 5/5. The front face is gone (CR 702.145c: the permanent is transformed).
+
+[Bot1 Deck]
+Black Lotus x2
+Child of the Pack
+Llanowar Elves
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Child of the Pack.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Child of the Pack = (absent)
+? Bot1.Battlefield.Savage Packmate.Power = 5
+? Bot1.Battlefield.Savage Packmate.Toughness = 5
+? Bot1.Battlefield.Savage Packmate.Keywords = Nightbound; Trample
+? Bot1.Battlefield.Savage Packmate.Transformed = true
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Savage Packmate.Power = 5
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Savage Packmate.Power = 5
+Bot1.Battlefield.Savage Packmate.Toughness = 5
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

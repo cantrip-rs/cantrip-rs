@@ -1,0 +1,59 @@
+# Felix Five-Boots needs a creature and a triggered ability's permanent that are both yours (CR 603.2d). Backfire: "Whenever enchanted
+# creature deals damage to you, this Aura deals that much damage to that creature's controller." Turn 3: Bot1's Memnite (1/1) hits Bot2,
+# whose own Backfire is on it: Bot1 is dealt 1 once. Turn 4: Bot2's Savannah Lions (2/1) hit Bot1, whose Backfire is on them: Bot2 is
+# dealt 2 once.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Felix Five-Boots
+Memnite
+Backfire
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Backfire
+Plains x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Felix Five-Boots.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Backfire.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Backfire.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Life = 19
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17

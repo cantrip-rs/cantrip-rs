@@ -13,6 +13,16 @@ pub fn this_enters(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fir
     }
 }
 
+/// "When this creature enters from a graveyard" (CR 603.6a, 400.7): its own zone change onto the battlefield, as the move says where it
+/// came from. Unearthed, returned by a spell or played as a land from there counts; cast from the graveyard does not, for it then
+/// enters from the stack. Triarch Praetorian and Oscorp Industries print this trigger.
+pub fn this_enters_from_a_graveyard(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { from, .. } if from.is(ZoneKind::Graveyard) => this_enters(q, source, event),
+        _ => None,
+    }
+}
+
 /// "When this land enters untapped" (CR 603.6a, 603.6d): the land's own zone change to the battlefield, provided its
 /// entering replacement effects left it untapped. Dwarven Mine, Gingerbread Cabin, Idyllic Grange and Federation Outpost
 /// print this trigger.
@@ -36,6 +46,18 @@ pub fn subtype_an_opponent_controls_becomes_tapped<const SUBTYPE: u16>(q: &dyn Q
     let Event::Tapped { permanent, .. } = event else { return None };
     let id = *permanent;
     if q.chars(id).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) && q.state().opponents(me.controller).any(|p| p == q.controller(id)) {
+        return Fired::about(Target::Object(id));
+    }
+    None
+}
+
+/// "Whenever a [subtype] you control becomes tapped" (CR 701.26a, 603.2), by any means, attacking and a cost included; the permanent
+/// is the subject. One that enters tapped does not become tapped (CR 603.2e). `SUBTYPE` is a `Subtype` as `u16` (`lands::sub`), read
+/// through the words of the source's text (CR 612.2). Judge of Currents (Merfolk) and Magda, Brazen Outlaw (Dwarf) print it.
+pub fn subtype_you_control_becomes_tapped<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Tapped { permanent, .. } = event else { return None };
+    let id = *permanent;
+    if q.controller(id) == me.controller && q.chars(id).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) {
         return Fired::about(Target::Object(id));
     }
     None
@@ -176,6 +198,14 @@ pub fn this_is_tapped(q: &dyn Query, asker: &Asker) -> bool {
     q.obj(asker.source).tapped
 }
 
+/// An intervening "if it had [one or more] counters on it" (CR 603.4), counters of any kind: checked as the ability triggers and
+/// again as it resolves, a permanent that has left the battlefield judged as it last was there (CR 603.10a, 608.2h), so with none
+/// there is no trigger and no target is asked. Iron Apprentice, Scolding Administrator, Ambitious Augmenter and The Ozolith
+/// ("if The Ozolith has counters on it") print it.
+pub fn this_has_counters(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).has_counters()
+}
+
 /// "Survival \u{2014} At the beginning of your second main phase, if this creature is tapped, [effect]" (an ability word, CR 207.2c:
 /// it has no rules meaning). The condition is an intervening "if" (CR 603.4), checked as it triggers and again as it resolves.
 /// Kona, Rescue Beastie, Cautious Survivor and Defiant Survivor print it.
@@ -212,6 +242,15 @@ pub fn token_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Opt
         {
             Fired::about(Target::Object(*new))
         }
+        _ => None,
+    }
+}
+
+/// "Whenever a creature token you control enters" (CR 603.6a): `token_you_control_enters` for a token that entered as a creature
+/// (CR 111.1, 205.2a). The event's subject is the token. Anointer Priest and Securitron Squadron print it.
+pub fn creature_token_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, .. } if q.chars(*new).is(CardType::Creature) => token_you_control_enters(q, me, event),
         _ => None,
     }
 }
@@ -285,6 +324,24 @@ pub fn cards_leave_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> O
 
 /// "Whenever a card leaves your graveyard": add `.once_per_batch()` only for "one or more".
 pub const CARDS_LEAVE_YOUR_GRAVEYARD: Trigger = when_asked(EventMask::ZONE_CHANGE, cards_leave_your_graveyard);
+
+/// "When[ever] a creature is put into your graveyard from the battlefield" (CR 603.10a, 404.1): a permanent that was a creature
+/// as it left, a token too, going to the graveyard of the ability's controller, who is its owner whoever controlled it. The
+/// subject is that permanent. Every card with recover (CR 702.59a, `recover::ability`) has it, and Enduring Renewal prints the same
+/// words.
+pub const CREATURE_PUT_INTO_YOUR_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, creature_put_into_your_graveyard_from_the_battlefield);
+
+fn creature_put_into_your_graveyard_from_the_battlefield(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if from.is(ZoneKind::Battlefield) && *to == Zone::graveyard(me.controller) && q.chars(*old).is(CardType::Creature) =>
+        {
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
+}
 
 /// "Whenever [one or more] [type] cards are put into your graveyard from anywhere" (CR 603.2c): each object that
 /// arrives in the ability's controller's graveyard, from any zone, that is a card of that type there - a card, so not a
@@ -739,11 +796,24 @@ fn to_you(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
     dealt.target == Target::Player(me.controller)
 }
 
+/// "Whenever an opponent is dealt noncombat damage" (CR 120.2, 603.2c): damage that is not combat damage, from any source,
+/// whoever controls it, to an opponent of the ability's controller as a player, who is the trigger's subject. What several sources
+/// deal one opponent at once is one trigger; two opponents dealt damage at once are two (`when_dealt_damage`), unless the text says
+/// "one or more opponents" and the ability is `once_per_batch`. "A source you control deals" it is another event, one for each source
+/// (`source_you_control_deals_noncombat_damage_to_an_opponent`). Chandra's Spitfire and Massacre Girl, Most Wanted print it, and
+/// Master of Barbs with "one or more opponents".
+pub const AN_OPPONENT_IS_DEALT_NONCOMBAT_DAMAGE: Trigger = when_dealt_damage(noncombat_to_an_opponent);
+
+fn noncombat_to_an_opponent(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    !dealt.combat && matches!(dealt.target, Target::Player(player) if q.state().opponents(me.controller).any(|o| o == player))
+}
+
 /// "Whenever a source you control deals noncombat damage to an opponent" (CR 120.3, 603.2): any source its controller controls as it
 /// dealt the damage (a spell, an ability's source or a permanent, even one that has since left; `Event::Damage::controller`), to an
 /// opponent as a player and not a permanent they control, and of more than zero (damage prevented to nothing is not dealt). Each
 /// source's damage is its own trigger (CR 603.2c), and `damage_amount` keeps that source's amount for "that many". The opponent is the
-/// trigger's subject ("that player"). Niv-Mizzet, Visionary, Virtue of Courage and Fear of Burning Alive print it. The `listens` mask is `EventMask::DAMAGE`.
+/// trigger's subject ("that player"). Niv-Mizzet, Visionary, Virtue of Courage, Fear of Burning Alive and Chandra's
+/// Pyreling print it. The `listens` mask is `EventMask::DAMAGE`.
 pub fn source_you_control_deals_noncombat_damage_to_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { target: Target::Player(p), amount, kind, controller, .. }
@@ -887,6 +957,17 @@ pub fn this_deals_damage_to_a_player(_: &dyn Query, source: ObjectId, event: &Ev
     }
 }
 
+/// "Whenever this creature deals damage" (CR 603.2, 120.2, 120.8), to anything and in combat or not: damage of more than 0 dealt by
+/// `source`, how much in the trigger's data. The ability adds `sums_per_subject()` to trigger once for all the damage dealt at the same
+/// time (CR 510.2), or `sums_at_least(n)` for "deals n or more damage". Cecil, Dark Knight, The Foretold Soldier and Spinneret and
+/// Spiderling (4 or more) print it.
+pub fn this_deals_damage(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: from, amount, .. } if *from == source && *amount > 0 => Some(Fired { subject: Target::None, data: [*amount as u32, 0] }),
+        _ => None,
+    }
+}
+
 /// "Whenever this creature deals damage to an opponent" (CR 603.2, 120.2): damage of more than 0 dealt by `asker.source` to one of its
 /// controller's opponents, the player the subject. Hypnotic Specter and Nicol Bolas print it.
 pub fn this_deals_damage_to_opponent(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
@@ -998,6 +1079,29 @@ pub fn attached_creature_attacks_subject(q: &dyn Query, source: ObjectId, event:
 /// The original Equipment-specific name has the same attached-creature subject contract.
 pub use attached_creature_attacks_subject as equipped_creature_attacks_subject;
 
+/// "Whenever this creature or equipped creature attacks" on an Equipment with reconfigure (CR 508.1m, 603.2, 702.151b): its own
+/// attack while it is a creature, or that of the creature it is attached to. The attacking creature is the trigger's subject
+/// ("it"). An attached Equipment isn't a creature, so one attack never matches both ways. Chainflail Centipede, Razorfield
+/// Ripper and Tanuki Transplanter print it.
+pub fn this_or_equipped_creature_attacks(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    this_attacks_subject(q, source, event).or_else(|| attached_creature_attacks_subject(q, source, event))
+}
+
+/// "Whenever this creature or equipped creature deals combat damage to a player" on an Equipment with reconfigure (CR 510.2,
+/// 603.2c, 702.151b): more than 0 combat damage dealt by the Equipment itself while it is a creature, or by the creature it is
+/// attached to. The creature that dealt it is the trigger's subject ("it"), not the Equipment and not the player. Acquisition
+/// Octopus and Ogre-Head Helm print it.
+pub fn this_or_equipped_creature_deals_combat_damage_to_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: dealer, target: Target::Player(_), amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && (*dealer == source || q.attached_to(source) == Some(*dealer)) =>
+        {
+            Fired::about(Target::Object(*dealer))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever equipped creature deals combat damage" (CR 510.2, 603.2c): the creature this Equipment is attached to dealing more
 /// than 0 combat damage, to anything. Damage dealt together is one event, so the ability is `.once_per_batch()`: however many
 /// recipients, it triggers once. Umezawa's Jitte and Lost Jitte print it.
@@ -1065,6 +1169,15 @@ pub fn enchanted_player_attacked(q: &dyn Query, source: ObjectId, event: &Event)
 pub fn you_attack(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::AttackersDeclared { player, .. } if *player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// "Whenever one or more creatures attack" (CR 508.1m, 603.2c): one declaration, whatever the number of attackers and whichever
+/// player declares them, is one trigger; a declaration of no attackers is none. Duelist's Heritage and Roar of Resistance print it.
+pub fn one_or_more_creatures_attack(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::AttackersDeclared { .. } => Fired::PLAIN,
         _ => None,
     }
 }
@@ -1161,6 +1274,24 @@ pub const ANNIHILATOR: Trigger = when(EventMask::ATTACKS, this_attacks_defender)
 /// card that costs less. You may cast it without paying its mana cost. Put all cards exiled this way that weren't cast
 /// on the bottom of your library in a random order." Bloodbraid Challenger and Bloodbraid Elf print it.
 pub const CASCADE: AbilityDef = triggered(CAST_THIS_SPELL, cascade_resolves, "Cascade");
+
+/// "When a spell or ability an opponent controls causes you to discard this card" (CR 701.9a, 609.1): the discard of this card,
+/// wherever it ends (`WHERE_A_DISCARD_ENDS`, the zones an ability with this condition functions in, CR 113.6k), by an effect of a
+/// spell or ability of an opponent of the player discarding it; a discard paid as a cost, or the cleanup step's, has no
+/// effect causing it (`Query::effect_controller`). The subject is the controller of that spell or ability, Psychic Purge's "that
+/// player"; Quagnoth, which returns to its owner's hand, prints it without one.
+pub fn an_opponent_makes_you_discard_this(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Discarded { player, card, .. } if *card == source => {
+            let by = q.effect_controller()?;
+            q.state().opponents(*player).any(|opponent| opponent == by).then(|| Fired::about(Target::Player(by))).flatten()
+        }
+        _ => None,
+    }
+}
+
+/// `an_opponent_makes_you_discard_this` as a trigger condition.
+pub const AN_OPPONENT_MAKES_YOU_DISCARD_THIS: Trigger = when(EventMask::DISCARDED, an_opponent_makes_you_discard_this);
 
 /// "When you cycle this card" (CR 702.29c): "When you discard this card to pay an activation cost of a cycling ability",
 /// typecycling's included (CR 702.29f), from whatever zone the card winds up in (`WHERE_A_DISCARD_ENDS`). `Event::Cycled`
@@ -1261,8 +1392,14 @@ pub fn creature_you_control_attacks_a_player_alone(q: &dyn Query, source: Object
 /// "That creature gets +1/+1 until end of turn" (CR 611.2a): the creature the trigger is about, as it resolves. Exalted and
 /// Agents of S.H.I.E.L.D. print it.
 pub fn subject_gets_plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    subject_gets::<1, 1>(g, item)
+}
+
+/// "It gets +`P`/+`T` until end of turn" (CR 611.2a): the creature the trigger is about, if it is still on the battlefield. Chainflail
+/// Centipede and Tattered Ratter (+2/+0) print it.
+pub fn subject_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(creature) = item.subject {
-        crate::pump(g, item.object, creature, 1, 1);
+        crate::pump(g, item.object, creature, P, T);
     }
     Ok(())
 }
@@ -2075,6 +2212,15 @@ pub fn you_cast_an_instant_or_sorcery_from_your_hand(q: &dyn Query, me: &Asker, 
     }
 }
 
+/// "[When you next] cast an instant or sorcery spell with mana value `MAX` or less" (CR 202.3, 603.2): `you_cast_instant_or_sorcery`,
+/// the spell's mana value read as it stands on the stack once cast, so an X is what was chosen for it (CR 202.3e). Gadwick's First Duel
+/// (3) and Dual Strike (4) print it.
+pub fn you_cast_an_instant_or_sorcery_with_mana_value_at_most<const MAX: u32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_cast_instant_or_sorcery(q, me, event)?;
+    let Event::SpellCast { spell, .. } = event else { return None };
+    (q.mana_value(*spell) <= MAX).then_some(fired)
+}
+
 /// "Whenever an opponent casts an instant or sorcery spell" (CR 603.2, 601.2i): a spell cast, not one copied (CR 707.10), by a
 /// player other than the ability's controller, read as it stands on the stack. The spell rides along as the trigger's subject.
 /// Arasta of the Endless Web and Wandering Archaic print it.
@@ -2263,6 +2409,15 @@ fn your_step(q: &dyn Query, me: &Asker, event: &Event, step: Step) -> Option<Fir
 pub fn you_draw_your_second_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Drew { player, .. } if *player == me.controller && crate::history::drawn_this_turn(q, *player) == 1 => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// "Whenever you draw your third card each turn" (CR 121.2, 603.2c): as `you_draw_your_second_card`, with two cards drawn by the
+/// controller earlier this turn. Mindless Conscription and Tamiyo, Inquisitive Student print it.
+pub fn you_draw_your_third_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Drew { player, .. } if *player == me.controller && crate::history::drawn_this_turn(q, *player) == 2 => Fired::PLAIN,
         _ => None,
     }
 }
@@ -2703,6 +2858,17 @@ pub fn another_artifact_you_control_enters(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever a creature enters" (CR 603.6a): a creature under any player's control, a token as much as a card, this permanent
+/// itself included if it enters as one. Beck (of Beck // Call), Blasting Station and Intruder Alarm print it.
+pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever another creature enters" (CR 603.6a): a creature other than this permanent, under any player's control, a
 /// token as much as a card, the ones entering together with this permanent included. The entering creature is the
 /// trigger's subject. Rampaging Ferocidon and Selvala, Heart of the Wilds print it.
@@ -2788,6 +2954,17 @@ pub fn dying(q: &dyn Query, source: ObjectId, which: Which, event: &Event, of_ki
         {
             Some(*old)
         }
+        _ => None,
+    }
+}
+
+/// `dying` for "put into your graveyard from the battlefield" (CR 603.10a, 400.3): the permanent as it last was on the battlefield, when
+/// it went to the graveyard of the ability's controller. A permanent goes to its owner's graveyard, so one the controller only had
+/// control of is not put into theirs, and one of theirs an opponent controlled is. Enduring Renewal, Guan Yu, Sainted Warrior and
+/// Nether Traitor print it.
+pub fn dying_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event, of_kind: impl FnOnce(&dyn Query, ObjectId) -> bool) -> Option<ObjectId> {
+    match event {
+        Event::ZoneChange { to, .. } if *to == Zone::graveyard(me.controller) => dying(q, me.source, Which::A, event, of_kind),
         _ => None,
     }
 }
@@ -2895,7 +3072,7 @@ pub fn this_or_another_creature_you_control_dies(q: &dyn Query, me: &Asker, even
 pub fn this_or_another_creature_you_control_with_counters_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     this_or_another_creature_you_control_dies(q, me, event)?;
     match event {
-        Event::ZoneChange { old, .. } if q.obj(*old).counter_array().iter().any(|&n| n != 0) => Fired::about(Target::Object(*old)),
+        Event::ZoneChange { old, .. } if q.obj(*old).has_counters() => Fired::about(Target::Object(*old)),
         _ => None,
     }
 }
@@ -2952,8 +3129,8 @@ fn of_subtype_you_control_dying<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, w
 /// has the subtype, `SUBTYPE` a `Subtype` as `u16` (`lands::sub`), read through the words of the source's text (CR 612). The
 /// attackers declared together are one batch, so with `once_per_batch` the ability triggers once however many attack; each is
 /// the subject. Hired Claw (Lizards) and Choco, Seeker of Paradise (Birds) print it. Without `once_per_batch` it is "whenever a
-/// [subtype] you control attacks", once for each such attacker: Zoraline, Cosmos Caller (Bats) and Tolsimir, Midnight's Light
-/// (Wolves) print that.
+/// [subtype] you control attacks", once for each such attacker: Zoraline, Cosmos Caller (Bats), Tolsimir, Midnight's Light
+/// (Wolves) and Leeching Sliver print that.
 pub fn you_attack_with_a_creature_of_subtype<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Attacks { attacker, .. }
@@ -3069,6 +3246,21 @@ pub fn subtype_spell_you_cast<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, eve
     match event {
         Event::SpellCast { spell, player, .. }
             if *player == me.controller && q.chars(*spell).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you cast a Spirit or Arcane spell" (CR 603.2, 601.2i, 205.3): a spell its controller casts, never a copy (CR 707.10),
+/// with the creature type Spirit or the spell type Arcane as it is on the stack, both words read through the source's text
+/// (CR 612.2). A spell that is both triggers it once. The Bakus (Waxmane, Skullmane and the rest) and Baku Altar print it.
+pub fn spirit_or_arcane_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let printed = |word| crate::lands::word(q, me.source, crate::lands::sub(word));
+    match event {
+        Event::SpellCast { spell, player, .. }
+            if *player == me.controller && [Subtype::Spirit, Subtype::Arcane].into_iter().any(|word| q.chars(*spell).has_subtype(printed(word))) =>
         {
             Fired::PLAIN
         }
@@ -3290,6 +3482,22 @@ pub fn you_discard(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 
 pub const YOU_DISCARD: Trigger = when_asked(EventMask::DISCARDED, you_discard);
 
+/// "Whenever you discard a creature card" (CR 701.9a, 701.9c, 603.2): each card of a discard is its own event, and the card is a creature
+/// card as it is where it went (a madness card in exile, a card in the graveyard); one a replacement put into a hidden zone unrevealed
+/// has no characteristics, so no type (`hand::discarded_card`). The trigger is about that card (`StackItem::subject`). Hashaton,
+/// Scarab's Fist and Wharf Infiltrator print it.
+pub fn you_discard_a_creature_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match (event, crate::hand::discarded_card(q, event)) {
+        (Event::Discarded { player, card, .. }, Some((_, Some(chars)))) if *player == me.controller && chars.is(CardType::Creature) => {
+            Fired::about(Target::Object(*card))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you discard a creature card" as a trigger condition: `triggered(YOU_DISCARD_A_CREATURE_CARD, ..)`.
+pub const YOU_DISCARD_A_CREATURE_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_creature_card);
+
 /// "Whenever this creature saddles a Mount or crews a Vehicle during your main phase" (CR 702.171, 702.122, 603.2): the
 /// source itself is the creature that tapped to saddle or crew (`Event::Saddled`, `Event::Crewed`), in a main phase of a turn of
 /// its controller's; the trigger is about the Mount or Vehicle (`StackItem::subject`). Reckless Velocitaur prints it.
@@ -3479,6 +3687,19 @@ pub const PLUS_ONE_COUNTERS_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plu
 /// which print it; "one or more +1/+1 counters" is `PLUS_ONE_COUNTERS_PUT_ON_THIS`, once per event.
 pub const PLUS_ONE_COUNTER_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plus_one_counters_put_on_this).each_counter();
 
+/// "Whenever day becomes night or night becomes day" (CR 732.1a): once for each change, however many permanents it turned
+/// over and whatever made it, and never as the game first becomes day or night, when it was neither (their rulings). Firmament
+/// Sage and Brimstone Vandal print it; Sunstreak Phoenix has it function in the graveyard (`Trigger::functions_in` of the ability).
+pub const DAY_BECOMES_NIGHT_OR_NIGHT_BECOMES_DAY: Trigger = when(EventMask::DAY_NIGHT_CHANGED, day_becomes_night_or_night_becomes_day);
+
+/// The game went from day to night or from night to day (`DAY_BECOMES_NIGHT_OR_NIGHT_BECOMES_DAY`).
+fn day_becomes_night_or_night_becomes_day(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::DayNightChanged { .. } => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever a time counter is removed from this card while it's exiled" (CR 122.1, 603.2c, 113.6): once for each time
 /// counter taken off it in exile, by suspend's upkeep ability or anything else, several at once triggering it that many times
 /// (`Trigger::each_counter`). It functions in exile, which is where "while it's exiled" asks the card to be. Aeon Chronicler,
@@ -3494,6 +3715,7 @@ fn time_counters_removed_from_this(_: &dyn Query, source: ObjectId, event: &Even
     }
 }
 pub const THIS_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, this_enters);
+pub const THIS_ENTERS_FROM_A_GRAVEYARD: Trigger = when(EventMask::ZONE_CHANGE, this_enters_from_a_graveyard);
 pub const THIS_ENTERS_UNTAPPED: Trigger = when(EventMask::ZONE_CHANGE, this_enters_untapped);
 pub const THIS_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, this_becomes_tapped);
 pub const ATTACHED_PERMANENT_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, attached_permanent_becomes_tapped);
@@ -3624,6 +3846,9 @@ pub const THIS_ATTACKS_DEFENDER: Trigger = when(EventMask::ATTACKS, this_attacks
 pub const EQUIPPED_CREATURE_ATTACKS: Trigger = when(EventMask::ATTACKS, equipped_creature_attacks);
 pub const ATTACHED_CREATURE_ATTACKS_SUBJECT: Trigger = when(EventMask::ATTACKS, attached_creature_attacks_subject);
 pub const EQUIPPED_CREATURE_ATTACKS_SUBJECT: Trigger = ATTACHED_CREATURE_ATTACKS_SUBJECT;
+pub const THIS_OR_EQUIPPED_CREATURE_ATTACKS: Trigger = when(EventMask::ATTACKS, this_or_equipped_creature_attacks);
+pub const THIS_OR_EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger =
+    when(EventMask::DAMAGE, this_or_equipped_creature_deals_combat_damage_to_player);
 pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT: Trigger =
     when(EventMask::DAMAGE, equipped_creature_deals_combat_damage_to_player_event);
 pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger = EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT;
@@ -3663,6 +3888,7 @@ pub const YOU_LOSE_CONTROL_OF_THIS: Trigger =
     when_asked(EventMask(EventMask::CONTROL_CHANGED.0 | EventMask::ZONE_CHANGE.0), you_lose_control_of_this);
 pub const AN_OPPONENT_DRAWS_THEIR_SECOND_CARD: Trigger = when_asked(EventMask::DREW, an_opponent_draws_their_second_card);
 pub const YOU_DRAW_YOUR_SECOND_CARD: Trigger = when_asked(EventMask::DREW, you_draw_your_second_card);
+pub const YOU_DRAW_YOUR_THIRD_CARD: Trigger = when_asked(EventMask::DREW, you_draw_your_third_card);
 pub const CHOSEN_PLAYERS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, chosen_players_upkeep);
 pub const YOUR_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_upkeep);
 pub const THIS_ENTERS_OR_YOUR_UPKEEP: Trigger = when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::STEP_BEGAN.0), this_enters_or_your_upkeep);
@@ -3743,6 +3969,7 @@ pub const ARTIFACT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHAN
 pub const NONTOKEN_ARTIFACT_YOU_CONTROL_ENTERS: Trigger =
     when_asked(EventMask::ZONE_CHANGE, nontoken_you_control_enters::<ARTIFACT_TYPE>);
 pub const ANOTHER_ARTIFACT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_artifact_you_control_enters);
+pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enters);
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_with_flying_enters);
@@ -3804,6 +4031,7 @@ pub fn you_cast_an_enchantment(q: &dyn Query, me: &Asker, event: &Event) -> Opti
 pub const ENCHANTMENT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_an_enchantment);
 
 pub const ARTIFACT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, artifact_spell_you_cast);
+pub const SPIRIT_OR_ARCANE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, spirit_or_arcane_spell_you_cast);
 pub const LEGENDARY_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, legendary_spell_you_cast);
 pub const CREATURE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, creature_spell_you_cast);
 pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_player_event);
@@ -3897,6 +4125,24 @@ pub fn deals_combat_damage_to_player_or_planeswalker(q: &dyn Query, source: Obje
 pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_OR_PLANESWALKER: Trigger =
     when(EventMask::DAMAGE, deals_combat_damage_to_player_or_planeswalker);
 
+/// "Whenever this creature deals combat damage to a player or battle" (CR 510.2, 603.2c): one triggering for each player or
+/// battle it dealt damage to, the one damaged as the trigger's subject with the amount it was dealt in bounded `data[0]`, so
+/// `.damage_amount()` gives "that many" for that one alone. Doomskar Warrior and Archpriest of Shadows print it. A creature
+/// dealing damage to a battle removes defense counters from it (CR 310.6), so it counts like a player; the planeswalker
+/// trigger above does not match battles.
+pub fn deals_combat_damage_to_player_or_battle_event(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: dealer, target, amount, kind, .. } if kind.is_combat() && *dealer == source && *amount > 0 => match target {
+            Target::Player(_) => Some(Fired { subject: *target, data: [*amount, 0] }),
+            Target::Object(id) if q.chars(*id).is(CardType::Battle) => Some(Fired { subject: *target, data: [*amount, 0] }),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_OR_BATTLE_EVENT: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_player_or_battle_event);
+
 /// "When enchanted creature dies" (CR 603.6c, 603.10a): inspect the attachment and creature on the board before
 /// the zone change. Return both the last battlefield object and the new graveyard object: Creature Bond needs the
 /// former's last characteristics and controller; Ferocity of the Hunt returns the latter.
@@ -3941,6 +4187,21 @@ pub fn type_you_control_to_graveyard<const TYPE: u8>(q: &dyn Query, me: &Asker, 
 pub fn this_attacks_and_isnt_blocked(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Unblocked { attacker, .. } if *attacker == asker.source => Fired::about(Target::Object(*attacker)),
+        _ => None,
+    }
+}
+
+/// "Whenever a [subtype] deals combat damage to a player" (CR 510.2, 603.2), for an ability about "its controller": one trigger
+/// for each permanent of the subtype `SUBTYPE` (`lands::sub`), whoever controls it, that dealt it, the type read through the words
+/// of the source's text (CR 612.2). The subject is that permanent, whose controller is read as the ability resolves, or as it
+/// last existed (CR 608.2h: `Game::controller`). Damage of 0 is not dealt (CR 120.8) and is no event. Synapse Sliver and Brood Sliver print it.
+pub fn a_subtype_deals_combat_damage_to_a_player<const SUBTYPE: u16>(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Damage { source: from, target: Target::Player(_), kind, .. }
+            if kind.is_combat() && q.chars(from).has_subtype(crate::lands::word(q, source, SUBTYPE)) =>
+        {
+            Fired::about(Target::Object(from))
+        }
         _ => None,
     }
 }

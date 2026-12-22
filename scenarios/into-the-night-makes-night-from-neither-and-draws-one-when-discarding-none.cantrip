@@ -1,0 +1,58 @@
+# Into the Night: "It becomes night. Discard any number of cards, then draw that many cards plus one." With no daybound permanent the game has neither
+# designation (CR 732.1), so the card makes it night. On turn 7 Bot1 casts it with four lands (Forest and three Mountains, {3}{R}) and discards none
+# (CR 701.9), so it draws one: the hand is 6 (five after the cast, plus one). Nothing else makes day or night in this game.
+
+[Bot1 Deck]
+Forest
+Mountain
+Into the Night
+Mountain
+Mountain
+Mountain
+Into the Night
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? DayNight = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Into the Night.Cast
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? DayNight = Night
+? Bot1.Hand.Count = 6
+
+[Expect]
+Turn = 7
+DayNight = Night
+Bot1.Graveyard = Into the Night
+Bot1.Hand.Count = 6

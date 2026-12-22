@@ -1,0 +1,6 @@
+{
+  "name": "Ring of Three Wishes",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three wish counters on it.\n{5}, {T}, Remove a wish counter from this artifact: Search your library for a card, put that card into your hand, then shuffle."
+}

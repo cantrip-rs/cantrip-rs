@@ -1,0 +1,65 @@
+# It's Clobberin' Time! (CR 700.2, 702.88a): "Choose one — Target creature you control deals damage equal to its power to target creature an
+# opponent controls; or Destroy target artifact or enchantment. Rebound." Turn 3: Bot1's Elvish Mystic (power 1) deals 1 to Bot2's
+# Elvish Mystic, which dies. Turn 3 also refuses a Mox Sapphire as the opposing creature, and a Mystic of Bot2's as Bot1's own creature
+# is not a legal first target for the bite (wrong controller). Turn 5's upkeep: mode 2 destroys Bot2's Mox Sapphire; a Mystic is refused.
+
+[Bot1 Deck]
+Forest
+Elvish Mystic
+It's Clobberin' Time!
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Mox Sapphire
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.It's Clobberin' Time!.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+Bot1.Target(Bot1.Battlefield.Elvish Mystic)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Elvish Mystic)
+! Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 2
+? Bot2.Battlefield.Mox Sapphire.Tapped = false
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Elvish Mystic)
+Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 1
+? Exile.Count = 0
+? Bot1.Graveyard = It's Clobberin' Time!
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard = It's Clobberin' Time!

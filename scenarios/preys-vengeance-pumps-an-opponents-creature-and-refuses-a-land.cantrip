@@ -1,0 +1,40 @@
+# Prey's Vengeance (CR 702.88a, 611.2a): "Target creature gets +2/+2 until end of turn."
+# Turn 3: Bot1 pays {G} with its Forest and targets the opponent's Elvish Mystic (1/1). The Forest on the battlefield (Bot2's)
+# is refused as a target for a creature. The Mystic is 3/3 until the end of turn 3, and the Vengeance is exiled for its rebound.
+
+[Bot1 Deck]
+Prey's Vengeance
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Prey's Vengeance.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Prey's Vengeance.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 3
+? Bot2.Battlefield.Elvish Mystic.Toughness = 3
+? Exile.Count = 1
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Elvish Mystic.Toughness = 3
+Exile.Count = 1

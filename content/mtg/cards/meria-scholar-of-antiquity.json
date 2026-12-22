@@ -1,0 +1,8 @@
+{
+  "name": "Meria, Scholar of Antiquity",
+  "manaCost": "{1}{R}{G}",
+  "type": "Legendary Creature — Elf Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Tap an untapped nontoken artifact you control: Add {G}.\nTap two untapped nontoken artifacts you control: Exile the top card of your library. You may play it this turn."
+}

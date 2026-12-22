@@ -1,0 +1,32 @@
+# Goblin Heelcutter's dash {2}{R} is three mana. With a Mountain and Mox Ruby (two sources) the dash cast is refused (Mana: short), and so is
+# the normal cost {3}{R}; nothing is cast, so the Heelcutter stays in hand, and no attack trigger happens.
+
+[Bot1 Deck]
+Goblin Heelcutter
+Mountain
+Mountain
+Mox Ruby
+Island x3
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Goblin Heelcutter.Cast(Ability: Dash; Mana: short)
+! Bot1.Hand.Goblin Heelcutter.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Hand = Goblin Heelcutter; Mountain; Island; Island; Island

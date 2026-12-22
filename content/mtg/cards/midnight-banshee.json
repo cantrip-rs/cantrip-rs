@@ -1,0 +1,11 @@
+{
+  "name": "Midnight Banshee",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Creature — Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nAt the beginning of your upkeep, put a -1/-1 counter on each nonblack creature.",
+  "keywords": [
+    "Wither"
+  ]
+}

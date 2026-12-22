@@ -1,0 +1,50 @@
+# Three texts with a target each (CR 702.47b, 702.47d): Kodama's Might ({G}) at Bot2's Ornithopter, Glacial Ray ({1}{R}) at Bot2, then
+# Goryo's Vengeance ({2}{B}) at Leovold, Emissary of Trest in Bot1's graveyard. The Vengeance finds its own target behind both
+# others: the Ornithopter is 2/4, Bot2 is at 18 and Leovold is on the battlefield with haste, to be exiled at the next end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Black Lotus
+Kodama's Might
+Glacial Ray
+Goryo's Vengeance
+Leovold, Emissary of Trest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Search(Leovold, Emissary of Trest)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Glacial Ray; Goryo's Vengeance)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Graveyard.Leovold, Emissary of Trest)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Leovold, Emissary of Trest.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Exile = Leovold, Emissary of Trest

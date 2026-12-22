@@ -1,0 +1,47 @@
+# Skarrgan Hellkite: riot (CR 702.136a) takes the +1/+1 counter, so the 5/5 has "a +1/+1 counter on it" and its ability is available
+# (CR 602.5). On turn 5 it pays {3}{R} and deals 2 damage divided as Bot1 chooses among two targets (CR 601.2d, 120.3): 1 to the
+# Hellkite itself (a creature, CR 115.1) and 1 to Bot2 (20 to 19). The Hellkite is 5/5 with 1 damage marked.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Skarrgan Hellkite
+Mountain
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skarrgan Hellkite.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Skarrgan Hellkite.Activate
+Bot1.Divide(Skarrgan Hellkite: 1; Bot2: 1)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Skarrgan Hellkite.Damage = 1
+Bot1.Battlefield.Skarrgan Hellkite.Power = 5

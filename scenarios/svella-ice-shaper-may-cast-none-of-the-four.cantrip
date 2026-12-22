@@ -1,0 +1,70 @@
+# Svella's "You may cast a spell from among them" (CR 608.2c, 608.2g): on turn 3 Bot1 looks at Grizzly Bears, two Islands and a
+# Forest and casts nothing. All four go to the bottom, so on turn 5 it draws the Mountain that was fifth.
+[Bot1 Deck]
+Svella, Ice Shaper
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Black Lotus
+Mox Jet
+Island
+Grizzly Bears
+Island
+Island
+Forest
+Mountain
+Island x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Svella, Ice Shaper.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Svella, Ice Shaper.Activate(Ability: Look)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Grizzly Bears; Island; Island; Forest
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svella, Ice Shaper.Tapped = true
+
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Hand = Island; Mountain
+Bot1.Library.Count = 11
+Bot1.Graveyard = Black Lotus

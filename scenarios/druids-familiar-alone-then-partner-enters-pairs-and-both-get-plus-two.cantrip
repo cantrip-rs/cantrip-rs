@@ -1,0 +1,40 @@
+# Druid's Familiar enters with no other creature, so it is unpaired and 2/2 (CR 702.95a). When Memnite enters after it,
+# the familiar's second soulbond ability pairs the two (CR 702.95a, "whenever another creature enters"). Both get +2/+2
+# from that moment (CR 702.95b): Druid's Familiar 4/4, Memnite 3/3.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Druid's Familiar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Druid's Familiar.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Druid's Familiar.PairedWith = (absent)
+? Bot1.Battlefield.Druid's Familiar.Power = 2
+? Bot1.Battlefield.Druid's Familiar.Toughness = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Druid's Familiar.PairedWith = Memnite
+? Bot1.Battlefield.Druid's Familiar.Power = 4
+? Bot1.Battlefield.Memnite.Power = 3
+
+[Expect]
+Bot1.Battlefield.Druid's Familiar.PairedWith = Memnite
+Bot1.Battlefield.Druid's Familiar.Power = 4
+Bot1.Battlefield.Druid's Familiar.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3

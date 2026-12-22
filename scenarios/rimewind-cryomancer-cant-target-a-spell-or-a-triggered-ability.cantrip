@@ -1,0 +1,56 @@
+# Rimewind Cryomancer counters an activated ability only (CR 115.1, 602.1, 603.1). With four snow permanents and mana to spare, Bot1 is
+# offered no target while Bot2's Wall of Blossoms is a spell on the stack, nor while its "when this creature enters, draw a card" waits
+# there: Bot2 draws.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Sapphire
+Black Lotus
+Rimewind Cryomancer
+Snow-Covered Island
+Icehide Golem
+Icehide Golem
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Wall of Blossoms
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rimewind Cryomancer.Cast
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Icehide Golem.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Hand.Icehide Golem.Cast
+
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Wall of Blossoms.Cast
+Bot2.Pass
+! Bot1.Battlefield.Rimewind Cryomancer.Activate
+Bot1.Pass
+? Stack = Wall of Blossoms
+Bot2.Pass
+! Bot1.Battlefield.Rimewind Cryomancer.Activate
+Bot1.Pass
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Wall of Blossoms; Forest; Forest
+Bot2.Hand.Count = 7

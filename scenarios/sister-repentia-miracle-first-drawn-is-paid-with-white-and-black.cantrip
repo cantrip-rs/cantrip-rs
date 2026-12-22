@@ -1,0 +1,31 @@
+# Sister Repentia is the first card Bot1 draws on turn 3, so Bot1 may reveal it and cast it for its miracle cost {W}{B} (CR 702.94a).
+# With Mox Emerald's {G} in the pool the cast owes both {W} and {B}: Mox Pearl and Mox Jet pay them, and the {G} is left.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Plains x4
+Sister Repentia
+Plains x12
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Sister Repentia
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Accept
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {G}
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Sister Repentia
+Bot1.Battlefield.Sister Repentia.Power = 5
+Bot1.Life = 20

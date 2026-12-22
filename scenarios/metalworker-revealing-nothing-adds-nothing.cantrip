@@ -1,0 +1,24 @@
+# "Any number" includes none: Bot1 taps Metalworker, reveals neither of its artifact cards and gets no mana. Nothing is revealed.
+
+[Bot1 Deck]
+Black Lotus
+Metalworker
+Ornithopter
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Metalworker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Metalworker.Activate
+Bot1.Choose()
+? Bot1.Mana =
+? Bot1.Revealed = (absent)
+
+[Expect]
+Bot1.Battlefield.Metalworker.Tapped = true

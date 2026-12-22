@@ -1,0 +1,45 @@
+# Acquisition Octopus: the draw needs combat damage to a player. Bot2's Memnite (0 mana, 1/1) blocks the Octopus on turn 3, so
+# the Octopus deals its combat damage to the Memnite, not to Bot2: Bot2 stays at 20 and Bot1 draws nothing. The Memnite dies;
+# the Octopus (2/2) survives 1 damage. Bot1's library is 17 after the opening hand, 16 after the turn-3 draw step, and stays 16.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Acquisition Octopus
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acquisition Octopus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Acquisition Octopus > Bot2)
+Bot2.Block(Memnite > Bot1.Battlefield.Acquisition Octopus)
+Bot1.Pass
+[T4 Bot2.Upkeep]
+? Bot2.Life = 20
+? Bot1.Library.Count = 16
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot1.Library.Count = 16
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Acquisition Octopus.Types = Artifact; Creature

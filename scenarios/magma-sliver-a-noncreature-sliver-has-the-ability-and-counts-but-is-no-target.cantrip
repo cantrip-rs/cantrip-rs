@@ -1,0 +1,58 @@
+# Magma Sliver: "All Slivers" have the ability, so Firdoch Core, a Sliver that is no creature, has it, and it is one of the
+# Slivers X counts. The target must be a Sliver creature: the Core is no creature and Ornithopter no Sliver, so both are refused.
+# The Core taps for Magma: X is 2, and 3/3 becomes 5/3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Sol Ring
+Mox Ruby
+Mox Pearl
+Magma Sliver
+Firdoch Core
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Magma Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Firdoch Core.Activate(Ability: Target Sliver; Bot1.Battlefield.Firdoch Core)
+! Bot1.Battlefield.Firdoch Core.Activate(Ability: Target Sliver; Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Firdoch Core.Activate(Ability: Target Sliver; Bot1.Battlefield.Magma Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Firdoch Core.Tapped = true
+Bot1.Battlefield.Magma Sliver.Power = 5
+Bot1.Battlefield.Magma Sliver.Toughness = 3

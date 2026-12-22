@@ -1,0 +1,57 @@
+# Kabira Outrider (Human Warrior) with Cabal Evangel (Cleric) is a party of two. Kabira's enters trigger targets Bot2's Triton Shorethief
+# (1/2) and gives it +2/+2 until end of turn: 3/4. Triton is cast by Bot2 on T2. Bot1 pays Evangel on T1 and Kabira's {3}{W} on T3
+# from Swamp, Plains, Mox Jet and Mox Pearl.
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Jet
+Mox Pearl
+Cabal Evangel
+Kabira Outrider
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Triton Shorethief
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kabira Outrider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Triton Shorethief)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Triton Shorethief.Power = 3
+Bot2.Battlefield.Triton Shorethief.Toughness = 4

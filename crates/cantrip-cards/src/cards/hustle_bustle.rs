@@ -1,14 +1,14 @@
 use cantrip_api::*;
 use cantrip_mechanics::select::{self, Selection};
-use cantrip_mechanics::{choose, effects, targets};
+use cantrip_mechanics::{choose, combat, effects, targets};
 use cantrip_oracle as oracle;
 
 /// Hustle: "Target creature attacks or blocks this turn if able." Two requirements (CR 508.1d, 509.1c) on the one creature,
-/// each of which applies only in the step it concerns. Its one target illegal, the spell does not resolve (CR 608.2b).
+/// each of which applies only in the step it concerns, and neither an ability it gains (CR 613.11). Its one target illegal, the spell does not resolve (CR 608.2b).
 fn hustle(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     instruction(g, |g| {
-        g.add_effect(item.object, creature, EffectKind::MustAttack, Duration::EndOfTurn);
+        g.add_lasting_rule(item, 0, Target::Object(creature), Duration::EndOfTurn);
         g.add_effect(item.object, creature, EffectKind::MustBlock, Duration::EndOfTurn);
     });
     Ok(())
@@ -30,7 +30,7 @@ fn bustle(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-pub static HUSTLE: CardDef = CardDef { spell: spell(&[targets::CREATURE], hustle), ..oracle::HUSTLE };
+pub static HUSTLE: CardDef = CardDef { spell: spell(&[targets::CREATURE], hustle), lasting_rules: &[combat::MUST_ATTACK_THIS_TURN], ..oracle::HUSTLE };
 
 pub static BUSTLE: CardDef = CardDef { spell: spell(&[], bustle), ..oracle::BUSTLE };
 

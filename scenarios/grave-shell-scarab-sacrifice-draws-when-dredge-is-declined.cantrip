@@ -1,0 +1,56 @@
+# Grave-Shell Scarab is in the graveyard before the draw its sacrifice pays for (CR 602.2), so its dredge 1 is offered (CR
+# 702.52a). Bot1 declines it on turn 11 and draws the card itself: library 15 to 14, the Scarab still in the graveyard.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Swamp
+Island
+Island
+Grave-Shell Scarab
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grave-Shell Scarab.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+? Bot1.Library.Count = 15
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Grave-Shell Scarab.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Turn = 11
+? Bot1.Library.Count = 14
+
+[Expect]
+Bot1.Battlefield.Grave-Shell Scarab = (absent)
+Bot1.Graveyard = Grave-Shell Scarab
+Bot1.Library.Count = 14

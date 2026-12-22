@@ -403,11 +403,11 @@ fn activate_mana_worded(
     // Nothing has been paid yet: the source is where it was as the activation began.
     let paying = ability_payment(cx, source, &chars, false, mana.x > 0);
     // "Remove any number of storage counters" (`pay::source::REMOVE_X_COUNTERS`): X announced up to the counters there are, less
-    // those its removals of a fixed number take first, which leave none to pay where they take more than there are (CR 118.3).
+    // those its removals of a fixed number take first, which leave none to pay where they take more than there are (CR 118.3), and no less than "one or more" (`PayRule::least`).
     let removes = match source_counter_x_cost(cx, source, &def.cost) {
         Some(Some(cap)) => {
             let governs = pay::source::REMOVE_X_COUNTERS.governs;
-            Some(announce_x(cx, player, source, mana, None, None, u32::from(least_x(def.x_cant_be_zero)), cap, false, 0, governs)?)
+            Some(announce_x(cx, player, source, mana, None, None, least_x(def.x_cant_be_zero).max(def.cost.parts.least_x()), cap, false, 0, governs)?)
         }
         Some(None) => return Err(Stop::Cancel),
         None => None,

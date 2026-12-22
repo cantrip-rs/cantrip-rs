@@ -1,0 +1,54 @@
+# Festive Funeral, {4}{B} instant (CR 608.2h, 109.5): X is every card in Bot1's graveyard, Memnite and the Lightning Bolt that killed it,
+# 2: not the creature card alone, not the spell itself, still on the stack, and not Bot2's graveyard, which holds Black Lotus. Bot2's
+# Leatherback Baloth (4/5) is a 2/3 until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Lightning Bolt
+Festive Funeral
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Graveyard = Memnite; Lightning Bolt
+? Bot2.Graveyard = Black Lotus
+Bot1.Hand.Festive Funeral.Cast(Bot2.Battlefield.Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 2
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5

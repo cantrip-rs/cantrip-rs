@@ -1,0 +1,18 @@
+{
+  "name": "Emerald Dragon",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, trample",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ],
+  "adventure": {
+    "name": "Dissonant Wave",
+    "manaCost": "{2}{G}",
+    "type": "Instant — Adventure",
+    "oracleText": "Counter target activated or triggered ability from a noncreature source. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

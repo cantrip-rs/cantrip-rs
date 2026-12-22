@@ -1,0 +1,6 @@
+{
+  "name": "Levitation",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have flying."
+}

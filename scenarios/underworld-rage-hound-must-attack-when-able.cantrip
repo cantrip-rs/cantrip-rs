@@ -1,0 +1,41 @@
+# "This creature attacks each combat if able." (CR 508.1d): on turn 5 Bot1 may not decline to attack with Underworld
+# Rage-Hound, so the empty declaration is refused. Rage-Hound is cast from hand, so it has no escape counter; it deals its 3
+# combat damage.
+
+[Bot1 Deck]
+Underworld Rage-Hound
+Mountain
+Mountain
+Island
+Island
+Sol Ring
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Underworld Rage-Hound.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Underworld Rage-Hound > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Underworld Rage-Hound.Tapped = true

@@ -1,0 +1,70 @@
+# Dig Deep (turn 3) mills Grizzly Bears and three Islands: one creature card, so the target Grizzly Bears gets one +1/+1 counter (a 3/3).
+# Colossal Badger is then cast from exile on turn 5 for its own cost {5}{G}: Forest, Mox Emerald, Mox Pearl, Mox Jet, Mox Sapphire and
+# Plains are six mana, one of them green. Its enters trigger gains Bot1 3 life (CR 119.3): 20 to 23.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Grizzly Bears
+Colossal Badger
+Plains
+Grizzly Bears
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Colossal Badger.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Dig Deep)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Colossal Badger
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Exile.Colossal Badger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Bot1.Life = 23
+Bot1.Battlefield.Colossal Badger.Power = 6
+Bot1.Battlefield.Colossal Badger.Toughness = 5
+Bot1.Battlefield.Grizzly Bears.Power = 3

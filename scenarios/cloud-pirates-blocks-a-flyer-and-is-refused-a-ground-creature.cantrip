@@ -1,0 +1,43 @@
+# Cloud Pirates ({U}, 1/1; "Flying" and "This creature can block only creatures with flying."): Bot1 pays {U} from exactly the
+# sources listed, so the pool is empty after the cast. Bot2 attacks on turn 4 with Ornithopter (flying, 0/2) and Grizzly
+# Bears (2/2, no flying). The card may block the flyer; it is refused the Bears, which go through for 2 (Bot1 at 18).
+# Its power decides the Ornithopter: 2 or more kills it (0/2), 1 does not.
+
+[Bot1 Deck]
+Island
+Cloud Pirates
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cloud Pirates.Cast
+? Bot1.Mana =
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter; Grizzly Bears)
+! Bot1.Block(Cloud Pirates > Grizzly Bears)
+Bot1.Block(Cloud Pirates > Ornithopter)
+[T4 Bot2.Main2]
+
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Island; Cloud Pirates
+Bot1.Battlefield.Cloud Pirates.Power = 1
+Bot1.Battlefield.Cloud Pirates.Toughness = 1
+Bot2.Battlefield = Forest; Mox Emerald; Grizzly Bears; Ornithopter

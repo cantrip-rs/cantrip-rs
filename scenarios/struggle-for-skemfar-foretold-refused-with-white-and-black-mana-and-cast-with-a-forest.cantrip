@@ -1,0 +1,56 @@
+# Struggle for Skemfar, foretold on turn 1 for {2} (Mox Pearl and Mox Jet), cast from exile on turn 3 for its foretell cost {G}. On turn 3 Bot1
+# first has only {W} and {B} in its pool (Mox Pearl and Mox Jet): the {G} cost is unpayable, so the cast is refused (CR 118.1). Then a Forest supplies the
+# green and Struggle resolves: Bot1's Ornithopter gets the counter first, then fights Bot2's Ornithopter.
+
+[Bot1 Deck]
+Struggle for Skemfar
+Mox Pearl
+Mox Jet
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Struggle for Skemfar.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Struggle for Skemfar.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Struggle for Skemfar.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Ornithopter.Damage = 1
+Exile =

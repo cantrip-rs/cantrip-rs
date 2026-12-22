@@ -1,0 +1,19 @@
+# Bog Wreckage: "{T}, Sacrifice this land: Add one mana of any color." is a mana ability (CR 605.1a) whose cost is the tap and the sacrifice.
+# On turn 3 Bot1 activates it once, choosing Red: that one mana is in the pool straight after, and the land is in the graveyard.
+[Bot1 Deck]
+Bog Wreckage
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bog Wreckage.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bog Wreckage.Activate(Ability: #2; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bog Wreckage = (absent)
+Bot1.Graveyard = Bog Wreckage

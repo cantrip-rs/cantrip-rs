@@ -1,0 +1,39 @@
+# Grove of the Burnwillows: "{T}: Add {C}." and "{T}: Add {R} or {G}. Each opponent gains 1 life." Turn 1 Bot1 taps for {C}, and
+# no life changes: only the coloured ability has the life clause. Turn 4 (Bot1's next turn, after its untap step) it taps for {R}:
+# each opponent, Bot2 and Bot3, gains 1 life (20 to 21), and Bot1, the controller, gains nothing.
+
+[Bot1 Deck]
+Grove of the Burnwillows
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grove of the Burnwillows.Play
+Bot1.Battlefield.Grove of the Burnwillows.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+? Bot2.Life = 20
+? Bot3.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Grove of the Burnwillows.Activate(Ability: {T}: Add {R} or {G}; Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Grove of the Burnwillows.Tapped = true
+? Bot2.Life = 21
+? Bot3.Life = 21
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 21
+Bot3.Life = 21

@@ -272,17 +272,41 @@ public static class LogWriter
         /// A choice made as a spell or ability resolved: "Bot 1 chooses [Memnite] to sacrifice.", "Bot 2 chooses a card to
         /// discard." (a card in a hand the seat may not look at is named as none of them, CR 101.4a), "Bot 1 chooses "Lose
         /// 4 life" for [Rottenmouth Viper].", "Bot 1 chooses yes for [Step Between Worlds].", "Bot 1 chooses nothing for [Show
-        /// and Tell].", "Bot 1 declines to pay for [Icy Prison]."
+        /// and Tell].", "Bot 1 declines to pay for [Icy Prison]."; or before an event several players are asked about: "Bot 1
+        /// chooses "Bear".", its card still in their hand, "Bot 1 chooses to apply "exile it instead" from [Rest in Peace] first
+        /// to [Memnite].", "Bot 1 chooses yes for [Pyramids] about [Swamp]."
         /// </summary>
         private string Chose(ChoiceMadeEvent chose)
         {
             // Named only where the line says it, so the references are the cards the line names.
+            // A card in a hand the seat may not look at has nothing to be named by.
             string For() => chose.Source.IsNone ? string.Empty : $" for {Card(chose.Source)}";
+            string Seated(int player) => player == seat ? "you" : NameOf(player);
             if (chose.Paid is { } paid)
             {
                 return paid
                     ? $"{Does(chose.Player, "pay", "pays")}{For()}."
                     : $"{Does(chose.Player, "decline", "declines")} to pay{For()}.";
+            }
+
+            if (chose.Purpose == CardChoicePurposeView.OrderSimultaneous)
+            {
+                return AppliedFirst(chose);
+            }
+
+            if (chose.May is { } yes)
+            {
+                List<string> about = [.. chose.Objects.Select(handle => Known(handle) ? Card(handle) : "a card"), .. chose.Players.Select(Seated)];
+                string of = about.Count == 0 ? string.Empty : $" about {string.Join(" and ", about)}";
+                return $"{Does(chose.Player, "choose", "chooses")} {(yes ? "yes" : "no")}{For()}{of}.";
+            }
+
+            // How a creature's combat damage is divided (CR 510.1): one line for each thing it is assigned to.
+            if (chose.Number is { } damage && chose.Objects.Count + chose.Players.Count == 1)
+            {
+                string assignedTo = chose.Players.Count == 1 ? Seated(chose.Players[0]) : Known(chose.Objects[0]) ? Card(chose.Objects[0]) : "a card";
+                string from = chose.Source.IsNone ? string.Empty : $" from {Card(chose.Source)}";
+                return $"{Does(chose.Player, "assign", "assigns")} {damage} combat damage{from} to {assignedTo}.";
             }
 
             List<string> chosen = [.. chose.Objects.Where(Known).Select(Card)];
@@ -292,21 +316,35 @@ public static class LogWriter
                 chosen.Add(unseen == 1 ? "a card" : Cards(unseen));
             }
 
-            chosen.AddRange(chose.Players.Select(player => player == seat ? "you" : NameOf(player)));
+            chosen.AddRange(chose.Players.Select(Seated));
             chosen.AddRange(chose.Options.Select(option => $"\"{option.TrimEnd('.')}\""));
             if (chose.Number is { } number)
             {
                 chosen.Add($"{number}");
             }
 
-            if (chose.May is { } yes)
-            {
-                chosen.Add(yes ? "yes" : "no");
-            }
-
             // A choice that allowed none and chose none: the players after know it was nothing.
             string what = $"{Does(chose.Player, "choose", "chooses")} {(chosen.Count == 0 ? "nothing" : string.Join(" and ", chosen))}";
             return chose.Objects.Count > 0 && ChosenTo(chose.Purpose) is { } to ? $"{what} to {to}." : $"{what}{For()}.";
+        }
+
+        /// <summary>
+        /// Which effect applies first (CR 616.1), by what it does and the object it is of, with what it would happen to; or
+        /// which of several events the effects apply to first, a change of life or an object.
+        /// </summary>
+        private string AppliedFirst(ChoiceMadeEvent chose)
+        {
+            string chooses = Does(chose.Player, "choose", "chooses");
+            string option = chose.Options.Count == 0 ? string.Empty : $"\"{chose.Options[0].TrimEnd('.')}\"";
+            string? of = chose.Objects.Count == 0 ? null : Known(chose.Objects[0]) ? Card(chose.Objects[0]) : "a card";
+            if (option.Length == 0 || of is null)
+            {
+                return $"{chooses} {(option.Length == 0 ? of ?? "nothing" : option)} first.";
+            }
+
+            string number = chose.Number is { } value ? $" ({value})" : string.Empty;
+            string to = chose.Source.IsNone ? string.Empty : $" to {Card(chose.Source)}";
+            return $"{chooses} to apply {option}{number} from {of} first{to}.";
         }
 
         /// <summary>Whether the seat may know which card a handle is, and so read it by name.</summary>

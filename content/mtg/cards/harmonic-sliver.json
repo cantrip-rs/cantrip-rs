@@ -1,0 +1,8 @@
+{
+  "name": "Harmonic Sliver",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Slivers have \"When this permanent enters, destroy target artifact or enchantment.\""
+}

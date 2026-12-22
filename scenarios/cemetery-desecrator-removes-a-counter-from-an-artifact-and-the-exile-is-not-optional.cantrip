@@ -1,0 +1,64 @@
+# Cemetery Desecrator: "target permanent" need not be a creature. Bot2's Chalice of the Void has two charge counters. The
+# exile is no "may": choosing no card is refused. Llanowar Elves (mana value one) is exiled, and one counter comes off.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Merrow Witsniper
+Cemetery Desecrator
+Llanowar Elves
+Swamp x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Chalice of the Void
+Plains x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merrow Witsniper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Chalice of the Void.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Chalice of the Void.Counters.Charge = 2
+
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cemetery Desecrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Chalice of the Void)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Chalice of the Void.Counters.Charge = 1

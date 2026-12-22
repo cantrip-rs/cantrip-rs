@@ -1,0 +1,63 @@
+# Fruit of Tizerus (CR 702.138a): "Target player loses 2 life." Escape, {3}{B}, exiling three OTHER cards from the
+# graveyard. Bot1 casts the Fruit on turn 3 (Bot2 to 18) and three Lightning Bolts (3 each) on turns 5, 7 and 9, so the
+# graveyard holds the Fruit and three Bolts. On turn 11 the escape uses Swamp, Swamp, Swamp and one Mountain: Bot2 loses 2
+# more to 7, the three Bolts are exiled, and the Fruit returns to the graveyard as it resolves.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mountain
+Mountain
+Fruit of Tizerus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Fruit of Tizerus.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Lightning Bolt; Fruit of Tizerus
+Bot1.Graveyard.Fruit of Tizerus.Cast(Bot2; Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 7
+Bot1.Life = 20
+Exile.Count = 3
+Bot1.Graveyard = Fruit of Tizerus

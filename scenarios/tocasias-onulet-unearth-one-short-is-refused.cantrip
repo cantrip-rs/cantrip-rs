@@ -1,0 +1,43 @@
+# Tocasia's Onulet: unearth {3}{W} (CR 702.84a) needs four mana and only three are available: Mox Ruby, Mox Pearl and Mox Jet, with no
+# land played. Mox Emerald is not in play, so the unearth is refused and the Onulet stays in the graveyard; Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Tocasia's Onulet
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Tocasia's Onulet; Island)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{B}{R}
+! Bot1.Graveyard.Tocasia's Onulet.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {W}{B}{R}
+[Bot1.End]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Faithless Looting; Island; Tocasia's Onulet

@@ -1,0 +1,11 @@
+{
+  "name": "Doomskar Warrior",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Backup 1\nTrample\nWhenever this creature deals combat damage to a player or battle, look at that many cards from the top of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "keywords": [
+    "Trample"
+  ]
+}

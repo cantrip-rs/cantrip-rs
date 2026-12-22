@@ -1,0 +1,64 @@
+# Frenzied Arynx: "{4}{R}{G}: This creature gets +3/+0 until end of turn" (CR 602.1, 611.2a). On turn 9 Bot1 has five Forests and Mox
+# Ruby (six mana, one red and one green), so the ability resolves and the 7-power Arynx attacks unblocked. Bot2 takes 4 on turn 3 (20 to 16)
+# and 7 on turn 9 (16 to 9). On turn 7 Bot1 has five mana (four Forests and Mox Ruby), one short of six, so the ability is refused (CR 602.2).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Frenzied Arynx
+Forest
+Forest
+Forest
+Mox Ruby
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Frenzied Arynx.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Frenzied Arynx > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Frenzied Arynx.Activate(Mana: short)
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Frenzied Arynx.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frenzied Arynx.Toughness = 4
+Bot1.Attack(Frenzied Arynx > Bot2)
+[T9 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 9

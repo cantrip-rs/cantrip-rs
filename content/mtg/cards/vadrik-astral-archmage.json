@@ -1,0 +1,8 @@
+{
+  "name": "Vadrik, Astral Archmage",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "If it's neither day nor night, it becomes day as Vadrik enters.\nInstant and sorcery spells you cast cost {X} less to cast, where X is Vadrik's power.\nWhenever day becomes night or night becomes day, put a +1/+1 counter on Vadrik."
+}

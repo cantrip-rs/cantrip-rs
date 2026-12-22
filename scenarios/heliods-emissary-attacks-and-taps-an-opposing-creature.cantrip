@@ -1,0 +1,52 @@
+# Heliod's Emissary attacks on turn 3 and its trigger taps target creature an opponent controls (CR 508.1m): Bot1's own Memnite
+# is no target, and Bot1 takes Bot2's Llanowar Elves over Bot2's Ornithopter. The tapped Elves can't block (CR 509.1a), the
+# Ornithopter could, and Bot2 takes 3.
+
+[Bot1 Deck]
+Black Lotus
+Heliod's Emissary
+Memnite
+Plains x18
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Heliod's Emissary.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Heliod's Emissary > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false

@@ -1,0 +1,67 @@
+# Dress Down is on the battlefield before Class-4 Tactical Cube enters. Seven charge counters turn on its 7+ striation: one
+# static ability whose effect began in layer 4 (CR 722.2a-b), so its layer 6 part keeps applying although Dress Down, earlier in
+# layer 6, took the Cube's abilities (CR 613.6) - and that part gives it, after Dress Down, flying and the static ability
+# "Artifact creatures you control get +1/+1" (CR 613.1f, 613.7a). The Cube is a 5/5 flyer and the other Borg token a 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Black Lotus
+Colossal Dreadmaw
+Elvish Mystic
+Black Lotus
+Dress Down
+Class-4 Tactical Cube
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Class-4 Tactical Cube.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Class-4 Tactical Cube.Activate(Ability: Station)
+Bot1.Choose(Colossal Dreadmaw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Class-4 Tactical Cube.Activate(Ability: Station)
+Bot1.Choose(Borg Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dress Down.Types = Enchantment
+Bot1.Battlefield.Class-4 Tactical Cube.Counters.Charge = 7
+Bot1.Battlefield.Class-4 Tactical Cube.Types = Artifact; Creature
+Bot1.Battlefield.Class-4 Tactical Cube.Keywords = Flying
+Bot1.Battlefield.Class-4 Tactical Cube.Power = 5
+Bot1.Battlefield.Borg Token#2.Power = 2

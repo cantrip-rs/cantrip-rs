@@ -1,0 +1,50 @@
+# Protection from black (CR 702.16b): with Strength of Isolation on Bot2's Llanowar Elves, Bot1's Deathlace, which is
+# black, can't target the Elves, and its Giant Growth, which is green, can. The Aura is white and stays on: the Elves is
+# a 2/3, and a 5/6 with the Growth.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Strength of Isolation
+Deathlace
+Giant Growth
+Island x18
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Strength of Isolation.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{G}
+! Bot1.Hand.Deathlace.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Strength of Isolation
+Bot2.Battlefield.Llanowar Elves.Power = 5
+Bot2.Battlefield.Llanowar Elves.Toughness = 6

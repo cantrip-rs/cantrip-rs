@@ -1,0 +1,6 @@
+{
+  "name": "Rush of Blood",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +X/+0 until end of turn, where X is its power."
+}

@@ -1,0 +1,49 @@
+# Exava declines unleash (CR 702.98a): a 3/3 with first strike and haste and no counter. On turn 3 Bot1 casts Dead
+# Reveler, declines its unleash counter, and tries to attack with it: Exava's haste applies only to a creature with a +1/+1 counter
+# (CR 702.10a), so Dead Reveler is still summoning sick and is refused. Only Exava attacks: 3 damage, Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Exava, Rakdos Blood Witch
+Dead Reveler
+Swamp x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Exava, Rakdos Blood Witch.Cast
+Bot1.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dead Reveler.Cast
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Dead Reveler > Bot2)
+Bot1.Attack(Exava, Rakdos Blood Witch > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Exava, Rakdos Blood Witch.Power = 3
+Bot1.Battlefield.Exava, Rakdos Blood Witch.Keywords = FirstStrike; Haste
+Bot1.Battlefield.Dead Reveler.Counters.PlusOnePlusOne = (absent)

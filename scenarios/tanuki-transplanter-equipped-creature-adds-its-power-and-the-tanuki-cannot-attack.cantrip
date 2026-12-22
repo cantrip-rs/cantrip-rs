@@ -1,0 +1,71 @@
+# Tanuki Transplanter, Reconfigure {3}: "Whenever ... equipped creature attacks, add an amount of {G} equal to its power." On
+# turn 1 Bot1 casts Memnite and the Tanuki. On turn 3 it reconfigures the Tanuki onto Memnite with Mox Pearl, Mox Jet and Mox
+# Sapphire (exactly {3}; Mox Emerald stays untapped). The attached Tanuki is no creature, so it cannot attack; Memnite attacks
+# alone for 1 (Bot2 20 -> 19) and the trigger adds {G}, Memnite's power, lasting until end of turn. With only Mox Emerald
+# untapped, unattaching in the second main phase (cost {3}) is refused. On turn 5 all four Moxen are untapped again: Pearl, Jet
+# and Sapphire pay exactly {3} to unattach, the pool is empty, and Emerald is still untapped to add {G}. The Tanuki is a
+# creature again on turn 6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Tanuki Transplanter
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tanuki Transplanter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tanuki Transplanter.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Tanuki Transplanter > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+? Bot1.Mana = {G} lasting {G}
+[T3 Bot1.Main2]
+? Bot1.Mana = {G} lasting {G}
+? Bot2.Life = 19
+! Bot1.Battlefield.Tanuki Transplanter.Activate(Ability: Unattach; Mana: short)
+[T4 Bot2.Main1]
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tanuki Transplanter.Activate(Ability: Unattach)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {G}
+Bot1.Pass
+[T6 Bot2.Upkeep]
+? Bot1.Battlefield.Tanuki Transplanter.Types = Artifact; Creature
+
+[Expect]
+Turn = 6
+Bot2.Life = 19
+Bot1.Battlefield.Tanuki Transplanter.Types = Artifact; Creature

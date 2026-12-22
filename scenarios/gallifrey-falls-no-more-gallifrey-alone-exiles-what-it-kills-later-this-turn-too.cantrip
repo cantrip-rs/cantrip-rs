@@ -1,0 +1,62 @@
+# Gallifrey Falls, {4}{R}{R}: 4 damage to each creature. Kraken Hatchling (0/4) would die and is exiled instead. Aegis Turtle (0/5) survives, and when
+# Lightning Bolt kills it later in the turn it is exiled as well: "if a creature dealt damage this way would die this turn". Bot2's graveyard stays empty.
+
+[Bot1 Deck]
+Sol Ring
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Mountain
+Gallifrey Falls // No More
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Kraken Hatchling
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Gallifrey Falls // No More.Cast(Ability: Gallifrey Falls)
+? Stack.Gallifrey Falls.ManaValue = 6
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Aegis Turtle.Damage = 4
+? Exile = Kraken Hatchling
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Exile = Kraken Hatchling; Aegis Turtle
+Bot1.Graveyard = Lightning Bolt; Gallifrey Falls // No More
+Bot2.Life = 20

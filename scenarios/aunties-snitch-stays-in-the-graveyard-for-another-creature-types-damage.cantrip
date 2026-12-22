@@ -1,0 +1,38 @@
+# Monastery Swiftspear is neither a Goblin nor a Rogue: its combat damage does not bring Auntie's Snitch back from the
+# graveyard.
+
+[Bot1 Deck]
+Monastery Swiftspear
+Faithless Looting
+Auntie's Snitch
+Gleemox x2
+Island x2
+Hill Giant
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Auntie's Snitch; Hill Giant)
+Bot1.Attack(Monastery Swiftspear > Bot2)
+[T1 Bot1.CombatDamage]
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard.Auntie's Snitch.Power = 3

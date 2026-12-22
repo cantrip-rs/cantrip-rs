@@ -1,0 +1,43 @@
+# Benthicore: "When this creature enters, create two 1/1 blue Merfolk Wizard creature tokens." Paid for with two Black Lotus and an
+# Island (seven mana), its enters trigger leaves exactly two Merfolk Wizard tokens beside it and the Island; Bot2 is untouched.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Benthicore
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Benthicore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Benthicore; Island; Merfolk Wizard Token; Merfolk Wizard Token
+Bot1.Battlefield.Merfolk Wizard Token#1.Colors = Blue
+Bot1.Battlefield.Merfolk Wizard Token#1.Types = Creature
+Bot1.Battlefield.Merfolk Wizard Token#1.Power = 1
+Bot1.Battlefield.Merfolk Wizard Token#1.Toughness = 1
+Bot1.Battlefield.Merfolk Wizard Token#2.Power = 1
+Bot1.Battlefield.Merfolk Wizard Token#2.Toughness = 1
+Bot2.Life = 20

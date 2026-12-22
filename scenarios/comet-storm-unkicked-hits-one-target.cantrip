@@ -1,0 +1,29 @@
+# Comet Storm unkicked: X 3 ({3}{R}{R}) deals 3 damage to its one target.
+
+[Bot1 Deck]
+Comet Storm
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Comet Storm.Cast(Kicked: 0; X: 3)
+! Bot1.Target(Bot2; Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

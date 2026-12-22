@@ -1,0 +1,40 @@
+# Champion of Wits's enters trigger: "you may draw cards equal to its power. If you do, discard two cards" (CR 603.5, 121.3, 701.9a).
+# Turn 1: Mox Sapphire, Mox Jet and Mox Emerald pay {2}{U} for the Champion (2/1). It accepts: its power of 2 draws Mox Ruby and
+# Mox Pearl, and it then discards two cards of the player's choice from the hand (the three Islands and the two drawn Moxen), here
+# Mox Ruby and Mox Pearl. The hand is left with the three Islands.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Champion of Wits
+Island x3
+Mox Ruby
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Champion of Wits.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Mox Ruby; Mox Pearl)
+
+[T1 Bot1.Main2]
+[Expect]
+Turn = 1
+Bot1.Battlefield.Champion of Wits.Power = 2
+Bot1.Battlefield.Champion of Wits.Toughness = 1
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Mox Pearl; Mox Ruby

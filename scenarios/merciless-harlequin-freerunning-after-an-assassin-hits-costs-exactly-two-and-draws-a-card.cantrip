@@ -1,0 +1,52 @@
+# Hired Poisoner (an Assassin) hits Bot2 on turn 4, so freerunning {1}{B} is offered for Merciless Harlequin, and refused
+# before the hit. Mox Jet (B) and Mox Pearl pay exactly {1}{B}, its enters trigger draws a card, and Bot1 loses 1 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Hired Poisoner
+Merciless Harlequin
+Swamp
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Merciless Harlequin.Cast(Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Merciless Harlequin.Cast(Ability: Freerunning)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Library.Count = 17
+Bot1.Battlefield.Count = 5

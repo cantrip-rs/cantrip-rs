@@ -1,0 +1,67 @@
+# Monstrous Vortex: "a creature spell with power 5 or greater". Bot1's Durkwood Boars (power 4, mana value 5) on turn 3 does not trigger it;
+# Colossapede (power 5, mana value 5) on turn 5 does. Discover 5 passes Craw Wurm (mana value 6) and casts Fomori Nomad (mana value 5; its
+# power 4 does not trigger the Vortex again) (CR 701.57a).
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Monstrous Vortex
+Durkwood Boars
+Colossapede
+Island
+Craw Wurm
+Fomori Nomad
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Monstrous Vortex.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Durkwood Boars.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Colossapede.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Durkwood Boars.Power = 4
+Bot1.Battlefield.Colossapede.Power = 5
+Bot1.Battlefield.Fomori Nomad.Power = 4
+Bot1.Battlefield.Craw Wurm = (absent)

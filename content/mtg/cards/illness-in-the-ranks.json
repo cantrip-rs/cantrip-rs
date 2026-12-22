@@ -1,0 +1,6 @@
+{
+  "name": "Illness in the Ranks",
+  "manaCost": "{B}",
+  "type": "Enchantment",
+  "oracleText": "Creature tokens get -1/-1."
+}

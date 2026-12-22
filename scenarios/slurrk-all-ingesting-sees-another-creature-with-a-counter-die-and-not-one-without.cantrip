@@ -1,0 +1,59 @@
+# Sacrificing Bot1's Ornithopter, which has no +1/+1 counter, triggers nothing (CR 603.4). Sacrificing Walking Ballista,
+# which has one, does: Slurrk goes from five +1/+1 counters to six. Bot2's Iron Apprentice has a +1/+1 counter but is not a
+# creature Bot1 controls, so it gets none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Black Lotus
+Sol Ring
+Slurrk, All-Ingesting
+Ashnod's Altar
+Walking Ballista
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Iron Apprentice
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Slurrk, All-Ingesting.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Iron Apprentice.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+? Stack.Count = 0
+? Bot1.Battlefield.Slurrk, All-Ingesting.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Walking Ballista)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Slurrk, All-Ingesting.Counters.PlusOnePlusOne = 6
+Bot2.Battlefield.Iron Apprentice.Counters.PlusOnePlusOne = 1

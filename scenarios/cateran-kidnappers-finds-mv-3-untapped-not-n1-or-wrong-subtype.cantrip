@@ -1,0 +1,70 @@
+# Cateran Kidnappers: "{3}, {T}: Search your library for a Mercenary permanent card with mana value 3 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24). It is cast on turn 7 for its 4 mana, and its ability is activated on turn 9
+# paid by 3 of the 5 lands in play, all untapped. Bog Smugglers (mana value 3, a Mercenary) is found and enters untapped as printed.
+# Mercenaries (mana value 4) and Thermal Glider (not a Mercenary) are not on offer.
+
+[Bot1 Deck]
+Cateran Kidnappers
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Bog Smugglers
+Mercenaries
+Thermal Glider
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Kidnappers.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Cateran Kidnappers.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mercenaries)
+! Bot1.Search(Thermal Glider)
+Bot1.Search(Bog Smugglers)
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Cateran Kidnappers.Tapped = true
+Bot1.Battlefield.Bog Smugglers.Tapped = false
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1

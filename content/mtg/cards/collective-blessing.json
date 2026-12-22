@@ -1,0 +1,6 @@
+{
+  "name": "Collective Blessing",
+  "manaCost": "{3}{G}{G}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +3/+3."
+}

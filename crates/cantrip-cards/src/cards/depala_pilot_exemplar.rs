@@ -13,13 +13,6 @@ const PAY_X: Question = Question::new(
 )
 .no_default();
 
-/// "Each Vehicle you control gets +1/+1 as long as it's a creature." (CR 613.4c, 301.7, 612.2): a Vehicle its controller controls
-/// that is a creature as the earlier layers made it (crewed, CR 702.122), the type read through the words of this card's text.
-/// A Vehicle that is not a creature is not affected, and an opponent's Vehicle is not "yours".
-fn your_vehicles_that_are_creatures(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    so_far.is(CardType::Creature) && statics::your_of_subtype::<{ lands::sub(Subtype::Vehicle) }>(q, source, affected, so_far)
-}
-
 /// "Whenever Depala becomes tapped, you may pay {X}. If you do, reveal the top X cards of your library, put all Dwarf and Vehicle
 /// cards from among them into your hand, then put the rest on the bottom of your library in a random order." (CR 107.3f, 118.12,
 /// 701.20a, 401.4.) X is the payer's to choose as they pay it, 0 included; declining reveals nothing. A library with fewer than X
@@ -48,7 +41,8 @@ pub static CARD: CardDef = CardDef {
     abilities: &[triggered(THIS_BECOMES_TAPPED, reveal, "Whenever Depala becomes tapped, you may pay {X}. If you do, reveal the top X cards of your library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.")],
     statics: &[
         static_ability(Layer::PtModify, statics::other_of_subtype_you_control::<{ lands::sub(Subtype::Dwarf) }>, statics::plus_pt::<1, 1>, "Other Dwarves you control get +1/+1."),
-        static_ability(Layer::PtModify, your_vehicles_that_are_creatures, statics::plus_pt::<1, 1>, "Each Vehicle you control gets +1/+1 as long as it's a creature."),
+        // A Vehicle is a creature as the earlier layers made it (crewed, CR 702.122); one that is not a creature gets nothing.
+        static_ability(Layer::PtModify, statics::your_creatures_of_subtype::<{ lands::sub(Subtype::Vehicle) }>, statics::plus_pt::<1, 1>, "Each Vehicle you control gets +1/+1 as long as it's a creature."),
     ],
     ..oracle::DEPALA_PILOT_EXEMPLAR
 };

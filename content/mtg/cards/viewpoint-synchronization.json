@@ -1,0 +1,6 @@
+{
+  "name": "Viewpoint Synchronization",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Freerunning {2}{G} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nSearch your library for up to three basic land cards and reveal them. Put two of them onto the battlefield tapped and the other into your hand, then shuffle."
+}

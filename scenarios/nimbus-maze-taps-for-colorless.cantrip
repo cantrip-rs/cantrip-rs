@@ -1,0 +1,24 @@
+# Nimbus Maze: "{T}: Add {C}." (CR 605.1a). With no Island and no Plains, only the colourless ability can be activated: the
+# other two are refused, though Bot2 controls a Tundra, which is both.
+[Bot1 Deck]
+Nimbus Maze
+Island x20
+
+[Bot2 Deck]
+Tundra
+Island x20
+
+[Actions]
+Bot1.Hand.Nimbus Maze.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Nimbus Maze.Activate(Ability: #2)
+! Bot1.Battlefield.Nimbus Maze.Activate(Ability: #3)
+Bot1.Battlefield.Nimbus Maze.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Nimbus Maze.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Nimbus Maze.Tapped = true

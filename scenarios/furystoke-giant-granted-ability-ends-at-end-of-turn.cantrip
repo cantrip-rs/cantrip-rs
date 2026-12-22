@@ -1,0 +1,38 @@
+# The ability the Giant's enters trigger grants other creatures lasts until end of turn (CR 611.2c): on the Ornithopter's controller's next
+# turn it can no longer tap to deal 2 damage, so the activation is refused.
+[Bot1 Deck]
+Furystoke Giant
+Black Lotus
+Mox Ruby
+Mox Pearl
+Ornithopter
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Furystoke Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Ornithopter.Activate(Bot2)
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Furystoke Giant.Power = 3

@@ -1,0 +1,42 @@
+# Splice onto Arcane {U} (CR 702.47c-d): Bot2's Lightning Bolt targets Bot1. Bot1 casts We Say Thee Nay! (Arcane) against
+# the Bolt and splices Psychic Puppetry. We Say Thee Nay!'s target is the Bolt; Psychic Puppetry's target is chosen after
+# it, Bot2's Mountain, which was tapped to pay for the Bolt, and Bot1 untaps it. The Bolt is countered (Bot2 has no mana
+# left to pay {2}). The total {1}{U}{U} is paid exactly by Black Lotus (three blue, the pool empty after paying). Psychic
+# Puppetry stays in Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+We Say Thee Nay!
+Psychic Puppetry
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Psychic Puppetry)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana =
+Bot1.Modes(Untap)
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Mountain.Tapped = false
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = We Say Thee Nay!; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Island; Psychic Puppetry

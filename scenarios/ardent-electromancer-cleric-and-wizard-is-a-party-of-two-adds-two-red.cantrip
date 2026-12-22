@@ -1,0 +1,50 @@
+# Ardent Electromancer with Cabal Evangel (Cleric) on the battlefield: the Electromancer is the Wizard, so the party is two and two
+# {R} go into the pool. Evangel is paid on T1 (Swamp and Mox Jet); the Electromancer on T3 (Mountain, Mox Ruby, Mox Pearl).
+
+[Bot1 Deck]
+Swamp
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Cabal Evangel
+Ardent Electromancer
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ardent Electromancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}

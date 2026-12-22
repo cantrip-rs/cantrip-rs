@@ -1,0 +1,39 @@
+# Goblin Furrier: "Prevent all damage that this creature would deal to snow creatures" (CR 615.1). Bot2's Icehide Golem, a snow
+# creature, attacks, and Bot1 blocks it with Goblin Furrier (2 power) and Memnite (1 power). The Furrier's 2 is prevented and Memnite's 1
+# is not: the 2/2 Golem survives with 1 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Goblin Furrier
+Memnite
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Island
+Icehide Golem
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Furrier.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Battlefield.Snow-Covered Island.Activate
+Bot2.Hand.Icehide Golem.Cast
+
+[T4 Bot2.Main1]
+Bot2.Attack(Icehide Golem > Bot1)
+Bot1.Block(Goblin Furrier > Icehide Golem; Memnite > Icehide Golem)
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Icehide Golem.Damage = 1
+Bot2.Battlefield = Icehide Golem; Snow-Covered Island
+Bot1.Life = 20

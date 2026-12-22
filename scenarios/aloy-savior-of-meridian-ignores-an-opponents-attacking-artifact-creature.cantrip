@@ -1,0 +1,34 @@
+# Aloy, Savior of Meridian watches artifact creatures "you control": Bot2's Memnite attacks on turn 4 and nothing triggers for Bot1,
+# whose library keeps the Llanowar Elves a discover for 1 would find on top.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Aloy, Savior of Meridian
+Forest x3
+Forest
+Llanowar Elves
+Island
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aloy, Savior of Meridian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Llanowar Elves; Island
+Bot1.Life = 19

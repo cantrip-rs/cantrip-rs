@@ -1,0 +1,55 @@
+# Calix, Guided by Fate: "Calix or an enchanted creature you control deals combat damage to a player". Turn 3: Memnite is not
+# enchanted and connects, and Calix is blocked by a Phyrexian Walker and damages only a creature: no trigger. On turn 4 Bot2
+# puts Unholy Strength on Memnite, so on turn 5 Bot1's Memnite is enchanted, by an opponent's Aura, and its damage triggers
+# Calix.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Calix, Guided by Fate
+Memnite
+Exploration
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Black Lotus
+Unholy Strength
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Calix, Guided by Fate.Cast
+Bot1.Target(Calix, Guided by Fate)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Calix, Guided by Fate)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Calix, Guided by Fate; Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Calix, Guided by Fate)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield = Calix, Guided by Fate; Exploration; Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Unholy Strength.Cast(Bot1.Battlefield.Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Accept
+Bot1.Target(Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Calix, Guided by Fate; Exploration; Exploration; Memnite

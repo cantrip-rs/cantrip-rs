@@ -1,0 +1,8 @@
+{
+  "name": "Ironclad Revolutionary",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Aetherborn Artificer",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may sacrifice an artifact. If you do, put two +1/+1 counters on this creature and each opponent loses 2 life."
+}

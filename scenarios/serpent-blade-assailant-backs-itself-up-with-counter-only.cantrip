@@ -1,0 +1,48 @@
+# Backup 1 (CR 702.165a) targeting itself: Serpent-Blade Assailant gets the counter (2/1 -> 3/2) and nothing is granted. Mother of
+# Runes (1/1) is blocked by Wall of Wood (0/3): the Wall takes one damage from Mother and survives, Mother takes none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Serpent-Blade Assailant
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Serpent-Blade Assailant.Cast
+Bot1.Target(Serpent-Blade Assailant)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Wall of Wood > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Wall of Wood.Damage = 1
+? Bot1.Battlefield.Mother of Runes.Damage = 0
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Serpent-Blade Assailant.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Serpent-Blade Assailant.Power = 3
+Bot1.Battlefield.Serpent-Blade Assailant.Toughness = 2
+Bot1.Battlefield.Serpent-Blade Assailant.Keywords = Deathtouch

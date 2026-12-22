@@ -1,12 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics::{self, grant_delayed_ability, your_creatures};
+use cantrip_mechanics::statics::{self, grant_delayed_ability, nontoken_creatures_you_control};
 use cantrip_mechanics::{effects, persist, triggers};
 use cantrip_oracle as oracle;
 
 /// "Each other nontoken creature you control" (CR 613.1f, layer 6): the creatures Isilu's controller controls, judged on what the
 /// earlier layers made them, except Isilu itself and tokens.
 fn other_nontoken_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    affected != source && !q.state().obj(affected).token && your_creatures(q, source, affected, so_far)
+    affected != source && nontoken_creatures_you_control(q, source, affected, so_far)
 }
 
 /// "At the beginning of your first main phase, you may pay {B}. If you do, transform Eirdu."

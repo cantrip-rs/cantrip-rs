@@ -1,0 +1,6 @@
+{
+  "name": "Always Watching",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Nontoken creatures you control get +1/+1 and have vigilance."
+}

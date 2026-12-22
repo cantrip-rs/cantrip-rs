@@ -1,0 +1,67 @@
+# Circular Logic counts the cards in its controller's graveyard as it resolves (CR 118.12, 608.2n): on turn 1 Bot1 casts
+# Faithless Looting, which discards two Forests, so its graveyard holds Forest, Forest and Faithless Looting, three cards. On
+# turn 6 Bot2 casts Mox Pearl, and Bot1 counters it with Circular Logic ({2}{U}) unless Bot2 pays {3}. Circular Logic is still
+# on the stack as it is counted, so the count is 3, not 4. Bot2 pays with its three moxen, and Mox Pearl resolves.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Circular Logic
+Island
+Island
+Island
+Island
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Forest; Forest)
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Circular Logic.Cast(Stack.Mox Pearl)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+? Stack.Count = 2
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Circular Logic; Faithless Looting; Forest; Forest
+Exile.Count = 0

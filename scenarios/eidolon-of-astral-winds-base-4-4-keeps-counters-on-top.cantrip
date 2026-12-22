@@ -1,0 +1,56 @@
+# Eidolon of Astral Winds: "that creature has base power and toughness 4/4 and gains flying" until end of turn. Memnite has a
+# +1/+1 counter from Eutropia. The Eidolon entering on turn 3 may target only Bot1's creatures, and Memnite becomes 5/5: the
+# base is set in layer 7b and the counter still adds in 7c (the ruling). Eutropia's own trigger goes to Ornithopter. On turn 4
+# Memnite is 2/2 again without flying.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Eutropia the Twice-Favored
+Memnite
+Ornithopter
+Exploration
+Eidolon of Astral Winds
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Eutropia the Twice-Favored.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Eidolon of Astral Winds.Cast
+Bot1.Triggers(Eidolon of Astral Winds; Eutropia the Twice-Favored)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Eidolon of Astral Winds.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = (absent)

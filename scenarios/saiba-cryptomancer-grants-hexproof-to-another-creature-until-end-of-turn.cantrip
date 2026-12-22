@@ -1,0 +1,46 @@
+# Backup 1 (CR 702.165a) on another creature: Saiba Cryptomancer puts its counter on Mother of Runes (2/2), which gains hexproof
+# until end of turn (CR 702.11a). Bot2's Lightning Bolt cannot target her in the turn-three combat. Flash is printed above the
+# backup and is not granted (CR 702.165a): she has hexproof alone. On turn four the hexproof is gone and Bot2's Bolt kills Mother (2/2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mother of Runes
+Saiba Cryptomancer
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saiba Cryptomancer.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+! Bot2.Hand.Lightning Bolt.Cast(Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Mother of Runes.Keywords = Hexproof
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Mother of Runes)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Graveyard = Mother of Runes
+
+[Expect]
+Bot1.Battlefield.Saiba Cryptomancer.Power = 0

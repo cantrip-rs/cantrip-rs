@@ -1,0 +1,44 @@
+# Dark Withering's madness cost is {B} (CR 702.35a): with Mox Emerald's {G} in the pool, and no black, Bot1 accepts the madness
+# cast but cannot pay it, so the spell is cancelled and the card goes to the graveyard. Bot2's Ornithopter is still there.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Faithless Looting
+Dark Withering
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Bog Rats
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Dark Withering; Island)
+Bot1.Accept
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Bog Rats; Mox Jet; Ornithopter
+Bot1.Graveyard = Dark Withering; Faithless Looting; Island
+Exile.Count = 0

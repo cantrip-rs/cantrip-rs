@@ -1,0 +1,17 @@
+{
+  "name": "Young Blue Dragon",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Sand Augury",
+    "manaCost": "{1}{U}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Scry 1, then draw a card. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

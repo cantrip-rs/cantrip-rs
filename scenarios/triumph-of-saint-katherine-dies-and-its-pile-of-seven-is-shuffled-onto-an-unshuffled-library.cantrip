@@ -1,0 +1,50 @@
+# Triumph of Saint Katherine is cast on turn 1 for {4}{W} (Black Lotus, Plains, Mox Pearl) and Bot2 kills it with Terror on turn 2.
+# Praesidium Protectiva exiles it with the top six cards of Bot1's library, Island down to Shock, and shuffles that pile of seven
+# back on top (CR 401.4). [Dice] fixes the shuffle: the seventh card of the pile (Shock) comes first, and the rest keep their
+# order, Triumph next. The pile ends there: Memnite, seventh in the library before, lies right under it, and Sol Ring under that.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Triumph of Saint Katherine
+Plains x3
+Island
+Swamp
+Mountain
+Forest
+Ornithopter
+Shock
+Memnite
+Sol Ring
+[Bot2 Deck]
+Swamp
+Mox Jet
+Terror
+Swamp x17
+
+[Dice]
+7; 1; 1; 1; 1; 1
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Triumph of Saint Katherine.Cast
+[T2 Bot2.Main1]
+? Bot1.Library = Island; Swamp; Mountain; Forest; Ornithopter; Shock; Memnite; Sol Ring
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Triumph of Saint Katherine)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Shock; Triumph of Saint Katherine; Island; Swamp; Mountain; Forest; Ornithopter; Memnite; Sol Ring
+Bot1.Graveyard = Black Lotus
+Exile =
+Bot2.Library.Count = 12

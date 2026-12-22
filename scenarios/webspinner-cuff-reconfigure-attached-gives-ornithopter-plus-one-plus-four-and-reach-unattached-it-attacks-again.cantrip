@@ -1,0 +1,76 @@
+# Webspinner Cuff: a 1/4 reach artifact creature with reconfigure {4}. Cast on turn three for {2}{G} (Forest and Sol Ring; empty pool
+# after). On turn five it is refused attaching to itself (mana untapped: another creature only) and refused in the declare attackers
+# step (sorcery speed). Attached to the Ornithopter in the second main phase for {4} (Sol Ring and two Forests) it is no longer a
+# creature (Types = Artifact), and the Ornithopter becomes 1/6 with flying and reach ("equipped creature" line). On turn seven it is
+# unattached for {4} and attacks as a 1/4 reach creature (its own printed reach), so Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Sol Ring
+Ornithopter
+Webspinner Cuff
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Webspinner Cuff.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Webspinner Cuff.Types = Artifact; Creature
+? Bot1.Battlefield.Webspinner Cuff.Keywords = Reach
+? Bot1.Battlefield.Webspinner Cuff.Power = 1
+? Bot1.Battlefield.Webspinner Cuff.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Webspinner Cuff.Activate(Webspinner Cuff; Ability: Attach)
+Bot1.Pass
+Bot1.Attack(Ornithopter > Bot2)
+! Bot1.Battlefield.Webspinner Cuff.Activate(Bot1.Battlefield.Ornithopter; Ability: Attach)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Webspinner Cuff.Activate(Bot1.Battlefield.Ornithopter; Ability: Attach)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Webspinner Cuff.Types = Artifact
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 6
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Reach
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Webspinner Cuff.Activate(Ability: Unattach)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Webspinner Cuff.Types = Artifact; Creature
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Pass
+Bot1.Attack(Webspinner Cuff > Bot2)
+
+[T7 Bot1.Main2]
+[Expect]
+Turn = 7
+Bot2.Life = 19
+Bot1.Battlefield.Webspinner Cuff.Power = 1
+Bot1.Battlefield.Webspinner Cuff.Toughness = 4
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying

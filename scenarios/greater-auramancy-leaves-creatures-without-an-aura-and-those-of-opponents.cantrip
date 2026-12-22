@@ -1,0 +1,56 @@
+# "Enchanted creatures you control": Bot2's Shock may target Bot1's Memnite, which no Aura enchants, and Bot1's Shock may target Bot2's Savannah
+# Lions, which Armor of Faith enchants but Bot1 does not control.
+
+[Bot1 Deck]
+Black Lotus
+Greater Auramancy
+Memnite
+Mountain
+Shock
+Island x15
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mox Pearl
+Armor of Faith
+Mox Ruby
+Shock
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Greater Auramancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Armor of Faith.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions = (absent)
+Bot2.Graveyard = Armor of Faith; Savannah Lions; Shock

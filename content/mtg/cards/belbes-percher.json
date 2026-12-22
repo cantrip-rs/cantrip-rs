@@ -1,0 +1,11 @@
+{
+  "name": "Belbe's Percher",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

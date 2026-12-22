@@ -1,0 +1,74 @@
+# Kulrath Knight (3/3 flying, wither, "Creatures your opponents control with counters on them can't attack or block."): Bot1 casts
+# it on turn 1 for {3}{B/R}{B/R} (Moxen, Black Lotus and a Swamp). On turn 2 Bot2 casts two Ornithopters, then Dominion Supervisor,
+# whose enter trigger puts a +1/+1 counter on Ornithopter#1. On turn 3 the Knight attacks: Ornithopter#1 with its counter may not
+# block (refusal); Ornithopter#2, which has no counter, blocks (positive control) and dies to the Knight's 3 wither counters.
+# On turn 4 Ornithopter#1 with its counter may not attack (refusal).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Kulrath Knight
+Swamp x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Mox Emerald
+Mox Jet
+Mox Ruby
+Dominion Supervisor
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kulrath Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kulrath Knight.Keywords = Flying; Wither
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dominion Supervisor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kulrath Knight > Bot2)
+! Bot2.Block(Ornithopter#1 > Kulrath Knight)
+Bot2.Block(Ornithopter#2 > Kulrath Knight)
+[T4 Bot2.Main1]
+! Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Kulrath Knight.Power = 3

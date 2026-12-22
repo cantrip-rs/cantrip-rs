@@ -1,0 +1,5 @@
+{
+  "name": "Mogg Hollows",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add {R} or {G}. This land doesn't untap during your next untap step."
+}

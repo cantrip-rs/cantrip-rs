@@ -1,0 +1,51 @@
+# The Foretold Soldier, cast from hand for {2}{G}{G}, attacks on turn 3. Bot2 may not leave it unblocked nor block it with both Ornithopters. Having
+# dealt damage it is exiled face down, hidden from Bot2, and is foretold: not castable on the same turn though the mana is there, castable on turn 5
+# for {1}{G}.
+
+[Bot1 Deck]
+The Foretold Soldier
+Black Lotus
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Foretold Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Foretold Soldier > Bot2)
+! Bot2.Block(Count: 0)
+! Bot2.Block(Ornithopter#1 > The Foretold Soldier; Ornithopter#2 > The Foretold Soldier)
+Bot2.Block(Ornithopter#1 > The Foretold Soldier)
+[T3 Bot1.Main2]
+? Exile.FaceDown = The Foretold Soldier
+? Bot2.Sees.Bot1.FaceDown =
+? Bot2.Graveyard = Ornithopter
+? Bot2.Life = 20
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Exile.The Foretold Soldier.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.The Foretold Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot1.Battlefield.The Foretold Soldier.Power = 6

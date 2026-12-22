@@ -1,0 +1,45 @@
+# Dauthi Jackal's ability targets a blocking creature only (CR 115.1). Here Bot2's Dauthi Horror does not block: once blockers
+# are declared the Jackal has no legal target, so the ability is refused at declare blockers, and the unblocked Jackal deals 2.
+# On turn 3 there is no blocking creature, so the refusal is about the blocker, not the mana.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Dauthi Jackal
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Dauthi Horror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dauthi Jackal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Horror.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Attackers]
+Bot1.Attack(Dauthi Jackal > Bot2)
+Bot1.Pass
+! Bot1.Battlefield.Dauthi Jackal.Activate(Bot2.Battlefield.Dauthi Horror)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield.Dauthi Horror.Power = 2
+Bot1.Battlefield.Dauthi Jackal.Power = 2

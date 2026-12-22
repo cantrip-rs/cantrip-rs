@@ -1,7 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects::{self, ask_may};
 use cantrip_mechanics::targets;
-use cantrip_mechanics::triggers::BEGINNING_OF_YOUR_COMBAT;
+use cantrip_mechanics::triggers::{BEGINNING_OF_YOUR_COMBAT, this_has_counters};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new(
@@ -38,11 +38,6 @@ fn put_those_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     Ok(())
 }
 
-/// "If The Ozolith has counters on it" (CR 603.4): checked as combat begins and again as the ability resolves.
-fn has_counters(q: &dyn Query, asker: &Asker) -> bool {
-    q.obj(asker.source).has_counters()
-}
-
 /// "You may move all counters from The Ozolith onto target creature" (CR 122.5): chosen as the ability resolves (the rulings),
 /// all of them or none - never only some. Nothing moves if the target is illegal by now (CR 608.2b) or The Ozolith has left
 /// the battlefield (the rulings).
@@ -66,7 +61,7 @@ pub static CARD: CardDef = CardDef {
             move_counters,
             "At the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.",
         )
-        .condition(has_counters)
+        .condition(this_has_counters)
         .targets(&[targets::CREATURE]),
     ],
     ..oracle::THE_OZOLITH

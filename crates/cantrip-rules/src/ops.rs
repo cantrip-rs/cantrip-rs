@@ -308,18 +308,19 @@ fn move_together_seen(cx: &mut Cx, moves: &[Moving], reason: ZoneReason) -> (Vec
 
 /// The attachments a departure ends (CR 701.3d), read before anything leaves: each permanent of `battlefield` attached to a
 /// permanent still there, where it or what it is attached to is `leaving` - an attachment leaving, and every one attached to
-/// something leaving. Each pair once, as `battlefield` holds each permanent once.
+/// something leaving. Each pair once, as `battlefield` holds each permanent once. An Equipment whose host leaves is told to
+/// have been on it as it left (`equipped_left`), its characteristics read here, before anything has.
 fn attachments_ending<'a>(cx: &'a Cx, battlefield: &'a [ObjectId], leaving: impl Fn(ObjectId) -> bool + 'a) -> impl Iterator<Item = Event> + 'a {
     battlefield.iter().filter_map(move |&a| {
         let host = cx.s().obj(a).attached_to?;
         (live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host)))
-            .then_some(Event::Unattached { attachment: a, from: host })
+            .then(|| Event::Unattached { attachment: a, from: host, equipped_left: leaving(host) && cx.chars(a).has_subtype(Subtype::Equipment) })
     })
 }
 
 /// Construct the unmodified move proposal without applying replacement effects.
 fn moving_proposal(cx: &Cx, mut m: Moving, reason: ZoneReason) -> (Moving, ZoneChange) {
-    let old = *cx.s().obj(m.id);
+    let old = cx.s().obj(m.id).clone();
     let from = old.zone;
     let to = m.to;
     // A spell moved off the stack by any instruction carries its own replacements of that move (`resolve::its_own_exile`):
@@ -533,7 +534,7 @@ fn move_together_entering_moves(
         if mixed.is_some() && !live(cx.s(), selected.id) { continue; }
         let m = &selected;
         let reason = m.reason.unwrap_or(reason);
-        let old = *cx.s().obj(m.id);
+        let old = cx.s().obj(m.id).clone();
         let from = old.zone;
         let (mut m, proposed) = moving_proposal(cx, *m, reason);
         let entry = m.entering.filter(|_| proposed.to.is(ZoneKind::Battlefield));
@@ -721,7 +722,12 @@ fn move_together_entering_moves(
     // of theirs ends for their sake.
     if !regenerating.is_empty() || !shielded.is_empty() || !replaced.is_empty() || plans.len() < planned {
         let moving = |id: &ObjectId| plans.iter().any(|p| p.m.id == *id);
-        events.retain(|e| !matches!(e, Event::Unattached { attachment, from } if !moving(attachment) && !moving(from)));
+        events.retain(|e| !matches!(e, Event::Unattached { attachment, from, .. } if !moving(attachment) && !moving(from)));
+        for event in &mut events {
+            if let Event::Unattached { from, equipped_left, .. } = event {
+                *equipped_left &= moving(from);
+            }
+        }
     }
     let mut rebounds: Vec<(ObjectId, PlayerId, CardId)> = Vec::new();
     let mut plots: Vec<ObjectId> = Vec::new();
@@ -780,7 +786,7 @@ fn move_together_entering_moves(
         // A basic land of a Limited event's supply (`GameState::outside_supply`) that leaves the sideboard, however it is
         // brought into the game (CR 400.11b), is replaced there by another, since a Limited sideboard holds any number of them.
         if from.is(ZoneKind::Sideboard) && cx.s().outside_supply.contains(&cx.s().obj(m.id).card) {
-            let supplied = *cx.s().obj(m.id);
+            let supplied = cx.s().obj(m.id).clone();
             let fresh = cx.st().push_obj(supplied);
             cx.st().zone_push(from, fresh);
         }
@@ -1232,7 +1238,7 @@ pub fn attach(cx: &mut Cx, attachment: ObjectId, host: ObjectId) -> bool {
         && live(cx.s(), old)
         && cx.s().obj(old).zone.is(ZoneKind::Battlefield)
     {
-        cx.emit(Event::Unattached { attachment, from: old });
+        cx.emit(Event::Unattached { attachment, from: old, equipped_left: false });
     }
     cx.st().update_obj(attachment, |o| o.attached_to = Some(host));
     cx.st().give_new_timestamp(attachment);
@@ -1261,7 +1267,7 @@ pub fn unattach(cx: &mut Cx, attachment: ObjectId) {
     // A host that has already left was unattached from as it left, and announced then. Announced before it happens: what
     // triggers on it looks back on the game as it was just before (CR 603.10c), still attached.
     if live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) {
-        cx.emit(Event::Unattached { attachment, from: host });
+        cx.emit(Event::Unattached { attachment, from: host, equipped_left: false });
     }
     cx.st().update_obj(attachment, |o| (o.attached_to, o.bestowed) = (None, false));
     // The board changed after the event was announced: what "for as long as" durations (CR 611.2b) and control (CR 613.1b)
@@ -1826,7 +1832,7 @@ fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<
         heading: "Read ahead: choose the chapter it starts on (it enters with that many lore counters)",
     };
     // The core checks the answer is one offered (`validate`).
-    entering.read_ahead = match cx.ask_core(entering.controller, ask, false)? {
+    entering.read_ahead = match cx.ask_told(entering.controller, ask)? {
         Answer::Announce(n) => u8::try_from(n).ok(),
         _ => None,
     };
@@ -1897,7 +1903,7 @@ pub(crate) fn apply_riot(cx: &mut Cx, entering: &mut Entering) {
         pawprints: Vec::new(),
     };
     // The core checks the answer is one offered (`validate`).
-    let chosen = match cx.ask_core(entering.controller, ask, false) {
+    let chosen = match cx.ask_told(entering.controller, ask) {
         Ok(Answer::Modes(m)) => m.first().copied().unwrap_or(intrinsic::RIOT_COUNTER),
         _ => intrinsic::RIOT_COUNTER,
     };
@@ -2229,8 +2235,10 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         chosen_option: _,
         chosen_number: _,
         chosen_object: _,
-        // What happens as it arrives, which nothing that only judges it does (`emblem_as_it_arrives`, `copy_effects_trigger`).
+        // What happens as it arrives, which nothing that only judges it does (`emblem_as_it_arrives`, `day_night::as_it_arrives`,
+        // `copy_effects_trigger`).
         emblem: _,
+        becomes_day: _,
         copied: _,
         // What "enters with X counters" read: the X the permanent keeps is its spell's (`HandedOn::x`).
         x: _,
@@ -2243,7 +2251,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     } = entering;
     #[cfg(test)]
     one_arrival_tests::judge_beforehand(cx, entering, arrival);
-    let was = *cx.s().obj(object);
+    let was = cx.s().obj(object).clone();
     let spell = cantrip_api::enters_as_spell(cx.s(), object);
     let mut new = Obj::new(was.card, was.owner, Zone::BATTLEFIELD);
     new.token = was.token;
@@ -2272,6 +2280,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     if arrival == Arrival::Judged {
         counters::hypothetical(&mut new, &counters);
     }
+    let (face_down, doors) = (new.face_down, new.marks.doors);
     let id = if arrival == Arrival::Moved {
         cx.st().push_obj(new)
     } else {
@@ -2313,16 +2322,17 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     cx.st().zone_push(Zone::BATTLEFIELD, id);
     if arrival != Arrival::Judged {
         emblem_as_it_arrives(cx, entering, id);
+        crate::day_night::as_it_arrives(cx, entering);
         copy_effects_trigger(cx, entering, id);
         // CR 303.4f, 301.5e: it entered attached to something, so it became attached to it.
         told.extend(entered_attached(cx, id));
         // CR 708.3: it entered face down, which the history keeps, as turning it face up later ends that (CR 708.8).
-        if new.face_down {
+        if face_down {
             told.push(Event::EnteredFaceDown { permanent: id, controller });
         }
         // CR 709.5h: a door unlocked as the Room enters is unlocked all the same ("when you unlock this door" triggers).
-        if new.marks.doors != 0 {
-            told.push(Event::DoorUnlocked { permanent: id, door: new.marks.doors, player: controller });
+        if doors != 0 {
+            told.push(Event::DoorUnlocked { permanent: id, door: doors, player: controller });
         }
         // The counters it arrived with were put on it (CR 122.6).
         told.append(&mut put);
@@ -2638,7 +2648,7 @@ fn choose_protector(cx: &mut Cx, entering: &mut Entering) -> R<()> {
         1 => Some(candidates[0]),
         _ => {
             let ask = RequestKind::ChoosePlayer { source: entering.object, candidates: candidates.clone(), verb: "Protect", amount: 0, subject: None };
-            match cx.ask_core(entering.controller, ask, false)? {
+            match cx.ask_told(entering.controller, ask)? {
                 Answer::Player(p) if candidates.contains(&p) => Some(p),
                 _ => Some(candidates[0]),
             }
@@ -2964,7 +2974,7 @@ fn meld_as_one_event(cx: &mut Cx, first: ObjectId, second: ObjectId, controller:
     if first == second || !live(cx.s(), first) || !live(cx.s(), second) {
         return Ok(None);
     }
-    let (a, b) = (*cx.s().obj(first), *cx.s().obj(second));
+    let (a, b) = (cx.s().obj(first).clone(), cx.s().obj(second).clone());
     let pair = |x: &Obj, y: &Obj| !x.token && !x.card_copy && cx.card(x.card).meld.is_some_and(|m| m.with == cx.card(y.card).name);
     let Some(into) = cx.card(a.card).meld.filter(|_| pair(&a, &b) && pair(&b, &a)).map(|m| cx.cards().id_of(m.into)) else {
         return Ok(None);
@@ -4267,12 +4277,12 @@ pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets
     if cx.s().player(copier).lost {
         return Ok(None);
     }
-    let original = *cx.s().obj(spell);
+    let original = cx.s().obj(spell).clone();
     // An instant or sorcery, or a permanent spell (a copy of one becomes a token as it resolves, CR 707.10f).
 
     let turn = cx.s().turn.number;
     let timestamp = cx.st().timestamp();
-    let mut obj = original;
+    let mut obj = original.clone();
     (obj.owner, obj.controller, obj.zone, obj.timestamp, obj.controlled_since) = (copier, copier, Zone::STACK, timestamp, turn);
     // A spell copy is not the designated physical commander card.
     obj.commander = false;
@@ -4514,10 +4524,9 @@ fn fits_together(cx: &Cx, item: &StackItem, targets: &[Target], slot: usize, spe
     if spec.together.is_none() {
         return true;
     }
-    let run = cx.s().spec_targets(item, cx.s().spec(item, slot) as usize);
-    let set: Vec<Target> =
-        run.map(|i| if i == slot { to } else { targets.get(i).copied().unwrap_or(Target::None) }).filter(|&t| t != Target::None).collect();
-    select::targets_together(&crate::resolve::as_item(cx, item), spec.together_at(u32::from(item.counted)).as_slice(), item.controller, item.object, &set)
+    let mut changed = targets.to_vec();
+    changed[slot] = to;
+    crate::resolve::together_legal(cx.cards(), cx.s(), &cx.g.log, item, &changed, slot, spec)
 }
 
 /// `chooser` may choose new targets for the spell or ability on the stack that `of` names (CR 115.7d-f): a `Target::Object`
@@ -4539,13 +4548,35 @@ pub fn choose_new_targets(cx: &mut Cx, of: Target, chooser: PlayerId) -> R<()> {
     Ok(())
 }
 
+/// What `change_target` may change each target to, legal targets all.
+#[derive(Clone, Copy)]
+pub enum NewTarget {
+    Any,
+    /// Only one this allows: "the new target must be a player".
+    Where(fn(&dyn Query, Target) -> bool),
+    /// Only this permanent: "to this creature".
+    This(ObjectId),
+}
+
+impl NewTarget {
+    fn allows(self, q: &dyn Query, t: Target) -> bool {
+        match self {
+            NewTarget::Any => true,
+            NewTarget::Where(new) => new(q, t),
+            NewTarget::This(to) => t == Target::Object(to),
+        }
+    }
+}
+
 /// "Change the target of target spell or ability" (CR 115.7a), a spell or an ability on the stack: each target must be changed
 /// to another legal target (its current one is never offered), and must be if it can be. If any target has no other legal
 /// target, none changes (CR 115.7a, 115.7e). A target with exactly one other choice is changed without asking. Legality is the
 /// spell's or ability's own (its source and controller); `chooser` is who answers. Each new target becomes a target. An
 /// effect that says what the new target must be ("The new target must be a player": Rebound, Reflecting Mirror) gives it as
-/// `new`: a target is then changed only to another legal one `new` allows, and none is changed if any target has none.
-pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(&dyn Query, Target) -> bool>) -> R<()> {
+/// `new`: a target is then changed only to another legal one `new` allows, and none is changed if any target has none. One that
+/// names the new target itself ("change the target of target spell ... to this creature": Muck Drubb) gives the object
+/// (`NewTarget::This`): every target becomes it or none does, and nothing happens if it has left the battlefield.
+pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget) -> R<()> {
     // Where a player leaves the game as it is chosen (CR 104.3a), what can be changed to what is worked out again without what
     // left with them (CR 800.4a): a target already chosen may be gone, or have nowhere left to go.
     let (at, mut item, changed) = 'anew: loop {
@@ -4555,6 +4586,23 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(
         // Its targets are judged as the spell or ability it is (CR 607.5).
         let asker = crate::resolve::item_targeting_asker(&*cx, &item);
         let all = cx.s().targets(&item).to_vec();
+        // What the targets are judged with: where the new one is given, the final set is known, and only that is judged (CR
+        // 115.7e).
+        let judged = match new {
+            NewTarget::This(to) => {
+                if !live(cx.s(), to) || !cx.s().obj(to).zone.is(ZoneKind::Battlefield) {
+                    return Ok(());
+                }
+                // One instance of "target" can't have it twice (CR 115.3).
+                let spec_of = cx.s().spec_of(&item);
+                let chosen: Vec<usize> = (0..count).filter(|&slot| all[slot] != Target::None).collect();
+                if chosen.iter().enumerate().any(|(n, &slot)| chosen[..n].iter().any(|&other| spec_of[other] == spec_of[slot])) {
+                    return Ok(());
+                }
+                all.iter().map(|&t| if t == Target::None { t } else { Target::Object(to) }).collect()
+            }
+            NewTarget::Any | NewTarget::Where(_) => all.clone(),
+        };
         // Nobody is asked anything when some target has nowhere else to go, since then nothing changes at all.
         let mut options: Vec<Vec<Target>> = Vec::with_capacity(count);
         for slot in 0..count {
@@ -4565,14 +4613,17 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(
             }
             let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) else { return Ok(()) };
             let others: Vec<Target> =
-                crate::targets::item_target_candidates(cx, &asker, &spec, &all[..slot], &item, slot_player)
+                crate::targets::item_target_candidates(cx, &asker, &spec, &judged[..slot], &item, slot_player)
                     .into_iter()
-                    .filter(|&t| t != all[slot] && new.is_none_or(|new| new(&*cx, t)) && fits_together(cx, &item, &all, slot, &spec, t))
+                    .filter(|&t| t != all[slot] && new.allows(cx, t) && fits_together(cx, &item, &judged, slot, &spec, t))
                     .collect();
             if others.is_empty() {
                 return Ok(());
             }
             options.push(others);
+        }
+        if let NewTarget::This(_) = new {
+            break (at, item, judged);
         }
         let mut changed = all.clone();
         for (slot, others) in options.into_iter().enumerate() {
@@ -4752,7 +4803,7 @@ pub fn set_spell_exile_instead(cx: &mut Cx, spell: ObjectId, instead: ExileInste
 /// An Aura token enters attached to what the spell targeted (CR 303.4f, 608.3b, 707.10c); the copy itself ceases to exist on
 /// the stack (CR 707.10a).
 pub fn resolve_copy_as_token(cx: &mut Cx, item: &StackItem, at: usize) -> R<()> {
-    let spell = *cx.s().obj(item.object);
+    let spell = cx.s().obj(item.object).clone();
     let copiable = cantrip_api::Query::copiable_values(&*cx, item.object);
     cx.st().stack_remove(at);
     cease_to_exist(cx, Zone::STACK, item.object);
@@ -5029,10 +5080,12 @@ pub fn mill_result(cx: &mut Cx, player: PlayerId, count: u32) -> MillResult {
 pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     let order = replace::in_turn_order(cx, mills.iter().map(|m| m.0));
     let mut counts = mills.to_vec();
-    for n in 0..counts.len() {
-        let (player, count) = &mut counts[order.as_ref().map_or(n, |order| order[n])];
-        *count = replace::mill_count(cx, *player, *count);
-    }
+    cx.at_once(|cx| {
+        for n in 0..counts.len() {
+            let (player, count) = &mut counts[order.as_ref().map_or(n, |order| order[n])];
+            *count = replace::mill_count(cx, *player, *count);
+        }
+    });
     mill_counted(cx, &counts)
 }
 
@@ -5100,12 +5153,13 @@ pub(crate) fn damage_batch(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat
 }
 
 fn damage_batch_nonzero(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: bool) -> (Vec<DamageOutcome>, Vec<Event>, DamageBatch) {
-    let (slots, events, batch) = replace::event(cx, |cx| {
+    // What a player chose of the damage is known to the players asked about its results (CR 101.4b, 120.4).
+    let (slots, events, batch) = cx.at_once(|cx| replace::event(cx, |cx| {
         // Once it is formed the damage is dealt (CR 120.4b): who concedes as its results are worked out leaves after that.
         let (slots, mut events, mut batch) = cx.one_event(|cx| damage_formed(cx, hits, combat));
         batch.finish(cx, &mut events);
         (slots, events, batch)
-    });
+    }));
     let results = slots.into_iter().map(|slots| {
         let mut outcome = DamageOutcome { amount: 0, result: None };
         for (at, attributed) in slots {
@@ -5274,7 +5328,7 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
                 "",
             );
             // Unanswered yet, the run goes on with the first and is replayed with the answer (`Cx::ask_core`).
-            let pick = match cx.ask_core(chooser, ask, false) {
+            let pick = match cx.ask_told(chooser, ask) {
                 Ok(Answer::Cards(c)) if c.len() == 1 => rest
                     .iter()
                     .position(|&i| hits[i].source == c[0])
@@ -6044,9 +6098,11 @@ fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32
     if changes.is_empty() {
         return prepared;
     }
-    for player in cx.s().apnap() {
-        prepare_life_changes_of(cx, player, changes, &mut prepared);
-    }
+    cx.at_once(|cx| {
+        for player in cx.s().apnap() {
+            prepare_life_changes_of(cx, player, changes, &mut prepared);
+        }
+    });
     prepared
 }
 
@@ -6106,6 +6162,11 @@ fn apply_life_changes(cx: &mut Cx, changes: Vec<(PlayerId, i32)>, events: &mut V
 /// Whether `player`'s life total can't change (CR 119.7, 119.8): a resolved effect says so (`EffectKind::LifeTotalCantChange`).
 pub fn life_total_cant_change(s: &GameState, player: PlayerId) -> bool {
     !s.effects.is_empty() && s.effects.iter().any(|e| e.kind == EffectKind::LifeTotalCantChange(player))
+}
+
+/// Whether `player` could gain life now (`Query::can_gain_life`, CR 119.7).
+pub fn can_gain_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
+    !crate::static_rules::cant_gain_life(q, cards, player) && !life_total_cant_change(q.state(), player)
 }
 
 /// `player`'s life total goes up or down by `delta` (CR 119.3): an effect's, a cost's (CR 119.4), or a life total set to a
@@ -6523,7 +6584,7 @@ pub fn end_lapsed_durations(cx: &mut Cx, id: ObjectId) {
 }
 
 fn durations_lapse(cx: &mut Cx, id: ObjectId) {
-    let obj = *cx.s().obj(id);
+    let obj = cx.s().obj(id).clone();
     if cx.s().effects.iter().any(|e| e.affected == id && !e.duration.holds_for(&obj)) {
         let control = cx.s().effects.iter().any(|e| e.affected == id && !e.duration.holds_for(&obj) && matches!(e.kind, EffectKind::Control(_)));
         let effects_before = cx.s().effects.len();
@@ -6595,7 +6656,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
         .battlefield()
         .iter()
         .copied()
-        .filter(|&id| cx.s().obj(id).counter_array().iter().any(|&n| n > 0))
+        .filter(|&id| cx.s().obj(id).has_counters())
         .map(Target::Object)
         .collect();
     for p in cx.s().seats() {
@@ -6757,18 +6818,20 @@ pub(crate) fn untap_together_in(cx: &mut Cx, ids: &[ObjectId], untap_step: Optio
     let mut outcome: Vec<Untap> = plan.iter().map(|&permanent| Untap {
         permanent, controller: cx.s().obj(permanent).controller, untap_step, untaps: true, remove: [0; CounterKind::COUNT],
     }).collect();
-    for n in 0..plan.len() {
-        let at = order.as_ref().map_or(n, |order| order[n]);
-        let u = outcome[at];
-        if replaceable || cx.s().obj(u.permanent).counters(CounterKind::Stun) > 0 {
-            outcome[at] = crate::replace::untap(cx, u);
+    cx.at_once(|cx| {
+        for n in 0..plan.len() {
+            let at = order.as_ref().map_or(n, |order| order[n]);
+            let u = outcome[at];
+            if replaceable || cx.s().obj(u.permanent).counters(CounterKind::Stun) > 0 {
+                outcome[at] = crate::replace::untap(cx, u);
+            }
         }
-    }
+    });
     // No intermediate status or duration change can affect another member of this event. In particular, removing a
     // stun counter may end a control duration, which must not change the remaining prohibitions or replacements.
     as_one_instruction(cx, |cx| {
         for u in &outcome {
-            for (kind, &n) in CounterKind::ALL.into_iter().zip(&u.remove) {
+            for (kind, &n) in CounterKind::ALL.into_iter().zip(&u.remove).filter(|&(_, &n)| n > 0) {
                 counters::remove(cx, u.permanent, kind, n);
             }
             if u.untaps {
@@ -7067,7 +7130,7 @@ fn settle_controller(cx: &mut Cx, id: ObjectId) -> bool {
 /// Writes what layer 2 made of a permanent's controller: `controller`, given by a control-changing effect or not. The
 /// controller it had before any did is kept beside it (`Marks::control_base`). Whether its controller changed.
 fn write_controller(cx: &mut Cx, id: ObjectId, controller: PlayerId, by_effect: bool) -> bool {
-    let obj = *cx.s().obj(id);
+    let obj = cx.s().obj(id).clone();
     let base = obj.marks.control_base.unwrap_or(obj.controller);
     let control_base = by_effect.then_some(base);
     if controller == obj.controller && control_base == obj.marks.control_base {
@@ -7754,7 +7817,7 @@ pub(crate) fn record_player_control(cx: &mut Cx, before: &[PlayerId]) {
 /// prepared card was, the window since a permanent entered - takes the departure for it, however it asks after an object
 /// that has left; what asks after the departure asks it by its `old`. `left` itself stays as `cease_together` left it.
 fn nowhere(cx: &mut Cx, left: ObjectId) -> ObjectId {
-    let old = *cx.s().obj(left);
+    let old = cx.s().obj(left).clone();
     let mut obj = Obj::new(old.card, old.owner, Zone::GONE);
     obj.controller = old.controller;
     obj.token = old.token;
@@ -8070,7 +8133,7 @@ mod tests {
     fn the_object_about_to_enter_is_answered_as_it_would_exist_and_left_where_it_is() {
         let (mut game, held) = game_with(&[&ANIMATOR, &HUMBLER]);
         let relic = held[1];
-        let row = *game.state.obj(relic);
+        let row = game.state.obj(relic).clone();
         let battlefield = game.state.battlefield().to_vec();
         let mut cx = Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
         let would = as_it_would_exist(&mut cx, &entering(relic));

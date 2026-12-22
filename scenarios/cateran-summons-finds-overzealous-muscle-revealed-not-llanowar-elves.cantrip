@@ -1,0 +1,36 @@
+# Cateran Summons {B} (a sorcery): "Search your library for a Mercenary card, reveal that card, put it into your hand, then
+# shuffle" (CR 701.23a, 701.20a, 701.24a). Overzealous Muscle (a Mercenary of mana value 5, far above any "N" limit) is
+# revealed and put into the hand. Llanowar Elves (not a Mercenary) and Bog Smugglers (a Mercenary, but the player chose the
+# Muscle) are the other candidates: the Elves are not on offer. The card is in hand, not on the battlefield.
+
+[Bot1 Deck]
+Swamp
+Cateran Summons
+Island
+Island
+Island
+Island
+Island
+Llanowar Elves
+Overzealous Muscle
+Bog Smugglers
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Summons.Cast
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Overzealous Muscle)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Island; Overzealous Muscle
+Bot1.Battlefield.Overzealous Muscle = (absent)
+Bot1.Revealed = Overzealous Muscle
+Bot1.Graveyard = Cateran Summons
+Bot1.Shuffles = 1
+Bot1.Library.Count = 12

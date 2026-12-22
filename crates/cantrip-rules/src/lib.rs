@@ -159,6 +159,8 @@ mod face_down_reveal_tests;
 #[cfg(test)]
 mod prototype_tests;
 #[cfg(test)]
+mod fused_halves_tests;
+#[cfg(test)]
 mod paid_alternative_tests;
 #[cfg(test)]
 mod permission_instance_tests;
@@ -172,6 +174,8 @@ mod compleated_tests;
 mod hybrid_phyrexian_tests;
 #[cfg(test)]
 mod hybrid_kicker_tests;
+#[cfg(test)]
+mod splice_tests;
 #[cfg(test)]
 mod spell_gains_tests;
 #[cfg(test)]
@@ -247,6 +251,8 @@ mod divided_activation_tests;
 #[cfg(test)]
 mod waterbend_x_tests;
 #[cfg(test)]
+mod x_and_kicks_tests;
+#[cfg(test)]
 mod x_mana_tests;
 #[cfg(test)]
 mod x_paid_tests;
@@ -264,6 +270,8 @@ mod waterbend_cost_tests;
 mod together_targets_tests;
 #[cfg(test)]
 mod stale_move_tests;
+#[cfg(test)]
+mod graveyard_cards_tests;
 #[cfg(test)]
 mod library_cards_tests;
 #[cfg(test)]
@@ -433,6 +441,8 @@ mod control_look_back_tests;
 #[cfg(test)]
 mod bent_event_tests;
 #[cfg(test)]
+mod day_night_event_tests;
+#[cfg(test)]
 mod discover_event_tests;
 #[cfg(test)]
 mod explore_event_tests;
@@ -467,6 +477,8 @@ mod static_rules;
 mod static_rule_source_tests;
 #[cfg(test)]
 mod transformed_cast_tests;
+#[cfg(test)]
+mod cast_only_if_tests;
 mod turn;
 mod untap_limits;
 #[cfg(test)]
@@ -589,9 +601,17 @@ pub struct Game {
     /// instruction. Bookkeeping of a call.
     pub(crate) effect_scope: Option<Option<u32>>,
     /// Whether the choices asked now are those of several players asked in turn by one instruction before what they chose is
-    /// done together (CR 101.4), each told to every player as it is made (CR 101.4b, `Event::Chose`): set only inside
-    /// `Game::choosing_in_turn`, which restores it as it returns, and cleared as each frame begins. Bookkeeping of a call.
-    pub(crate) choices_announced: bool,
+    /// done together (CR 101.4), each told to every player as it is made (CR 101.4b, `Event::Chose`), or are told to nobody:
+    /// `Some` only inside `Game::choosing_in_turn`, which restores it as it returns, and cleared as each frame begins.
+    /// Bookkeeping of a call.
+    pub(crate) choices_announced: Option<bool>,
+    /// Whether what is asked now is asked for things that happen at one time, outside `Cx::one_event` (`Cx::at_once`).
+    /// Bookkeeping of a call, cleared as each frame begins.
+    pub(crate) at_once: bool,
+    /// The choices made so far for the event being worked out (`Cx::one_event`, `Cx::at_once`), as the records they become
+    /// (`Event::Chose`) once another player is about to choose for it (CR 101.4b, `Cx::tell_waiting`): no one is told what one
+    /// player alone is asked. Empty, and nothing allocated, where nothing is asked. Bookkeeping of a run.
+    pub(crate) choices_waiting: Vec<Event>,
     /// The spell being cast (`cast::cast`), from when it is put on the stack until it has become cast (CR 601.2a-i): the cast
     /// goes no further once its caster or the spell leaves the game (`Cx::still_casting`). Cleared as each frame
     /// begins. Bookkeeping of a call.
@@ -718,7 +738,7 @@ impl Clone for Game {
             spells_as_cast: Default::default(),
             own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None,
             takeback: Default::default(),
-            effect_scope: None, choices_announced: false, casting: None, asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 }
@@ -742,7 +762,7 @@ impl Game {
             own_text: self.own_text.clone(), producible_path: Default::default(), hypothetical_chance: None,
             effect_words: self.effect_words.clone(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None,
             takeback: Default::default(),
-            effect_scope: None, choices_announced: false, casting: None, asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 
@@ -765,7 +785,9 @@ impl Game {
         self.activation = None;
         self.takeback = Default::default();
         self.effect_scope = None;
-        self.choices_announced = false;
+        self.choices_announced = None;
+        self.at_once = false;
+        self.choices_waiting.clear();
         self.casting = None;
         self.asking_anew = None;
         self.one_event = OneEvent::NONE;
@@ -953,7 +975,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: false, casting: None, asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1069,7 +1091,9 @@ impl Game {
             self.effect_scope = None;
             self.own_text.set(false);
             self.effect_words.set(None);
-            self.choices_announced = false;
+            self.choices_announced = None;
+            self.at_once = false;
+            self.choices_waiting.clear();
             self.casting = None;
             self.one_event = OneEvent::NONE;
             let (flow, asked_at) = {
@@ -1454,7 +1478,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: false, casting: None, asking_anew: None, one_event: OneEvent::NONE }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -1817,24 +1841,35 @@ fn who_makes_it(source: ObjectId, candidates: Vec<PlayerId>) -> RequestKind {
 /// as (`Event::Chose`, CR 101.4b), read from the question before it is put: its source, what an object chosen is for, and
 /// what kind of answer it takes - for labelled options the card label each one is (none for a label that is no card's words:
 /// a pile, a face, what the action that follows shows). Published are the objects and players chosen (nothing, of a choice
-/// that allowed none) and the cards a search found, a card's labelled options, a number and a "you may" answered. Not
-/// published are where looked-at cards go (`DistributeCards`: hidden), a color, a card name and a creature type (no effect
-/// has players choose one in turn before acting together), and a "you may" about a card in a hidden zone, whose answer would
-/// say what the card is (CR 101.4a); a question among the turns whose meaning rests on a hidden card is asked unannounced
-/// (`cantrip_mechanics::players::unannounced`). A payment is published by the payment (`pay::resolution::pay_during_resolution`).
+/// that allowed none) and the cards a search found, a card's labelled options, a color, a card name, a subtype, a number, a
+/// "you may" answered, the effect that applies first and the event effects apply to first. Not published are where cards
+/// arranged on a library go (`DistributeCards`: hidden, CR 401.4; a graveyard's order is seen in the graveyard, arranged once
+/// they are there), and a "you may" about a card in a hidden zone, whose answer would say what the card is (CR 101.4a) - but
+/// one asked as that card enters, which is no choice of the card: that is known, the card itself is not. A question among the
+/// turns whose meaning rests on a hidden card is asked unannounced (`cantrip_mechanics::players::unannounced`). A payment is
+/// published by the payment (`pay::resolution::pay_during_resolution`), and counters removed as a permanent enters
+/// (`RemoveCounters`) are gone from what they were on, for every player to see.
 pub(crate) struct Publishes {
-    source: ObjectId,
-    to: ChosenTo,
-    shape: Shape,
+    pub(crate) source: ObjectId,
+    pub(crate) to: ChosenTo,
+    pub(crate) shape: Shape,
 }
 
 /// The kind of answer a published question takes (`Publishes`).
-enum Shape {
+pub(crate) enum Shape {
     Objects,
     Number,
-    May,
-    /// Each label's card and index, and the words of the text offering it (`Label::WordedCard`), as the player is asked.
-    Options(Vec<Option<(CardId, u8, Words)>>),
+    /// What it is about, where that is not the question's source.
+    May(Target),
+    /// A color, a card name, a subtype.
+    Quality,
+    /// Each label as the choice it is: a card's, in the words of the text offering it (`Label::WordedCard`) as the player is
+    /// asked, or a card name.
+    Options(Vec<Option<ChoiceMade>>),
+    /// The effects offered, each with the number its hint names, if any (`RequestKind::ChooseReplacement`); none for one whose
+    /// choice is told to nobody (`replace::effects_chosen`).
+    Effects(Vec<Option<(ChoiceMade, Option<u32>)>>),
+    Events(Vec<ReplacementOccurrence>),
 }
 
 pub(crate) fn publishes(state: &GameState, kind: &RequestKind) -> Option<Publishes> {
@@ -1859,22 +1894,33 @@ pub(crate) fn publishes(state: &GameState, kind: &RequestKind) -> Option<Publish
         }
         RequestKind::ChoosePlayer { source, .. } => (*source, ChosenTo::Choose, Shape::Objects),
         RequestKind::ChooseNumber { source, .. } => (*source, ChosenTo::Choose, Shape::Number),
+        RequestKind::ChooseColors { source, .. } | RequestKind::ChooseName { source, .. } | RequestKind::ChooseSubtype { source, .. } => {
+            (*source, ChosenTo::Choose, Shape::Quality)
+        }
+        RequestKind::OrderReplacementOccurrences { occurrences } => (ObjectId::NONE, ChosenTo::ApplyFirst, Shape::Events(occurrences.clone())),
         RequestKind::May { source, purpose } => {
             let about = match *purpose {
-                Purpose::AskMove(_, object) => object,
-                _ => *source,
+                Purpose::AskMove(_, object) => Target::Object(object),
+                Purpose::AskDamage(_, damage) => damage.to,
+                _ => Target::None,
             };
-            if hidden(about) || matches!(purpose, Purpose::RevealForMiracle(_)) {
+            let tells = match about {
+                Target::Object(object) => hidden(object),
+                // As a card enters (`GameState::moving_together`): it is put there whatever is answered.
+                _ => hidden(*source) && !state.moving_together.borrow().contains(source),
+            };
+            if tells || matches!(purpose, Purpose::RevealForMiracle(_)) {
                 return None;
             }
-            (*source, ChosenTo::Choose, Shape::May)
+            (*source, ChosenTo::Choose, Shape::May(about))
         }
         RequestKind::ChooseModes { source, modes, .. } => {
-            let labels: Vec<Option<(CardId, u8, Words)>> = modes
+            let labels: Vec<Option<ChoiceMade>> = modes
                 .iter()
                 .map(|label| match *label {
-                    Label::Card(card, i) | Label::Option(card, i) => Some((card, i, Words::NONE)),
-                    Label::WordedCard(card, i, words) | Label::WordedOption(card, i, words) => Some((card, i, words)),
+                    Label::Card(card, i) | Label::Option(card, i) => Some(ChoiceMade::Option(card, i, WordsKey::PRINTED)),
+                    Label::WordedCard(card, i, words) | Label::WordedOption(card, i, words) => Some(ChoiceMade::Option(card, i, words.key())),
+                    Label::Name(card) => Some(ChoiceMade::Name(card)),
                     _ => None,
                 })
                 .collect();
@@ -1927,6 +1973,11 @@ impl<'a> Cx<'a> {
         while !self.g.state.is_over() {
             let conceding = self.conceding_here().next();
             let Some(player) = conceding else { break };
+            // They leave at the question they conceded at, which what was chosen before it was told ahead of (`tell_waiting`): the
+            // history up to there is what it was, however often the run is redone.
+            for chose in std::mem::take(&mut self.g.choices_waiting) {
+                self.record_only(chose);
+            }
             takeback::leave(self, player);
             changed = true;
         }
@@ -1956,6 +2007,9 @@ impl<'a> Cx<'a> {
             self.g.one_event.count += 1;
         }
         self.g.one_event.began = Some((self.cursor as u32, self.g.one_event.count));
+        if !self.g.at_once {
+            self.g.choices_waiting.clear();
+        }
         self.g.one_event.log = self.g.log.len();
         let result = f(self);
         self.event_happens();
@@ -1976,7 +2030,24 @@ impl<'a> Cx<'a> {
         let event = &mut self.g.one_event;
         if event.planning == 0 && event.began.take().is_some() {
             event.count += 1;
+            if !self.g.at_once {
+                self.g.choices_waiting.clear();
+            }
         }
+    }
+
+    /// Carries out `f`, which asks players in turn about things that will happen at one time, each question's concession coming
+    /// where it is asked, unlike `one_event`'s: each player asked knows what the ones before them chose (CR 101.4b,
+    /// `tell_waiting`).
+    pub(crate) fn at_once<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
+        if self.g.at_once || self.g.one_event.began.is_some() {
+            return f(self);
+        }
+        self.g.at_once = true;
+        let result = f(self);
+        self.g.at_once = false;
+        self.g.choices_waiting.clear();
+        result
     }
 
     /// Stops a cast (`Game::casting`) that a player leaving the game (CR 104.3a) has ended. Where its caster left, the spell left
@@ -2013,7 +2084,7 @@ impl<'a> Cx<'a> {
         if self.g.state.player(player).lost {
             return Ok(None);
         }
-        self.ask_core(player, kind, false).map(Some)
+        self.ask_told(player, kind).map(Some)
     }
 
     /// `ask_core` for a procedure whose question follows from more than what it lists - what is on the stack, what each of several
@@ -2151,6 +2222,9 @@ impl<'a> Cx<'a> {
             self.g.state.update_frame(at, |f| {
                 f.answers.truncate(cursor);
             });
+        }
+        if !self.g.choices_waiting.is_empty() {
+            self.tell_waiting(player);
         }
         loops::asked(&mut self.g.state, &kind);
         if let Some(answer) = replay {
@@ -2332,25 +2406,74 @@ impl<'a> Cx<'a> {
         }
     }
 
-    /// Whether a choice `player` is asked now is published as they make it (`Event::Chose`, CR 101.4b): one an effect asks
-    /// as a spell or ability resolves (CR 608.2d) of several players in turn before acting on their choices together (CR
-    /// 101.4: inside `Game::choosing_in_turn`, announced), outside a mana ability's (whose choices are its own), of a
-    /// player still in the game - a choice made for one who left is another player's (CR 800.4g).
+    /// Whether a choice `player` is asked now is published (`Event::Chose`, CR 101.4b): one an effect asks as a spell or
+    /// ability resolves (CR 608.2d) of several players in turn before acting on their choices together (CR 101.4: inside
+    /// `Game::choosing_in_turn`, announced), or one asked for an event before it happens (`for_an_event`); outside a mana
+    /// ability's (whose choices are its own), of a player still in the game - a choice made for one who left is another
+    /// player's (CR 800.4g).
     pub(crate) fn publishes_choices_of(&self, player: PlayerId) -> bool {
-        self.g.choices_announced
-            && self.mana_source.is_none()
-            && self.g.state.agenda.get(self.frame).is_some_and(|f| matches!(f.kind, FrameKind::Resolve { .. }))
+        (match self.g.choices_announced {
+            Some(announced) => announced && self.g.state.agenda.get(self.frame).is_some_and(|f| matches!(f.kind, FrameKind::Resolve { .. })),
+            None => self.for_an_event(),
+        }) && self.mana_source.is_none()
             && !self.g.state.player(player).lost
     }
 
-    /// A choice `player` made as a spell or ability resolved, recorded as they made it so that every player knows it from
-    /// then on (`Event::Chose`, CR 101.4b): what `answer` chose of the question `publishes` was read from. Recorded only:
-    /// nothing triggers on it, and it changes nothing.
+    /// Whether what is asked now is asked for an event before any of it happens (`one_event`, `at_once`).
+    fn for_an_event(&self) -> bool {
+        self.g.one_event.began.is_some() || self.g.at_once
+    }
+
+    /// `ask_core`, the choice published where the players asked after this one are to know it (CR 101.4b,
+    /// `publishes_choices_of`): every question a card asks, and every one the rules ask for what several players' things do at
+    /// one time. Only an answer the player gave (the cursor moves past it), not one the rules gave for them.
+    pub(crate) fn ask_told(&mut self, player: PlayerId, kind: RequestKind) -> R<Answer> {
+        let publishes = if self.publishes_choices_of(player) { publishes(&self.g.state, &kind) } else { None };
+        self.ask_publishing(player, kind, publishes)
+    }
+
+    /// `ask_told` of a question published as `publishes` says.
+    pub(crate) fn ask_publishing(&mut self, player: PlayerId, kind: RequestKind, publishes: Option<Publishes>) -> R<Answer> {
+        let before = self.cursor;
+        let answer = self.ask_core(player, kind, false)?;
+        if let Some(publishes) = publishes
+            && self.cursor > before
+        {
+            self.publish_choice(player, &publishes, &answer);
+        }
+        Ok(answer)
+    }
+
+    /// Tells every player the choice `chose` is (`Event::Chose`): at once inside `Game::choosing_in_turn`, else as another player
+    /// is about to choose for the same event (`tell_waiting`).
+    pub(crate) fn tell_choice(&mut self, chose: Event) {
+        if self.g.choices_announced.is_none() {
+            self.g.choices_waiting.push(chose);
+            return;
+        }
+        for waiting in std::mem::take(&mut self.g.choices_waiting) {
+            self.record_only(waiting);
+        }
+        self.record_only(chose);
+    }
+
+    /// `player` is about to be asked something: what other players chose for the event being worked out is known to them first
+    /// (CR 101.4b). Nothing of what they chose themselves alone, which nobody else is choosing after.
+    #[cold]
+    fn tell_waiting(&mut self, player: PlayerId) {
+        if self.g.choices_waiting.iter().any(|chose| chose.player() != Some(player)) {
+            for chose in std::mem::take(&mut self.g.choices_waiting) {
+                self.record_only(chose);
+            }
+        }
+    }
+
+    /// A choice `player` made, told so that every player choosing after them knows it (`tell_choice`, CR 101.4b): what `answer`
+    /// chose of the question `publishes` was read from. Recorded only: nothing triggers on it, and it changes nothing.
     #[inline(never)]
     fn publish_choice(&mut self, player: PlayerId, publishes: &Publishes, answer: &Answer) {
         let (source, to) = (publishes.source, publishes.to);
-        let chose = |cx: &mut Self, choice: ChoiceMade| cx.record_only(Event::Chose { player, source, choice, to });
-        let before = self.g.log.len();
+        let chose = |cx: &mut Self, choice: ChoiceMade| cx.tell_choice(Event::Chose { player, source, choice, to });
         match (&publishes.shape, answer) {
             (Shape::Objects, Answer::Cards(cards)) => {
                 for &card in cards {
@@ -2371,13 +2494,36 @@ impl<'a> Cx<'a> {
                 for &i in indices {
                     // In the words the player was asked it in (CR 612.1), kept in the record as they were then: every
                     // player is told the same, now and on every replay.
-                    if let Some(&Some((card, index, words))) = labels.get(usize::from(i)) {
-                        chose(self, ChoiceMade::Option(card, index, words.key()));
+                    if let Some(&Some(option)) = labels.get(usize::from(i)) {
+                        chose(self, option);
                     }
                 }
             }
             (Shape::Number, Answer::Announce(n)) => chose(self, ChoiceMade::Number(*n)),
-            (Shape::May, Answer::Yes | Answer::No) => chose(self, ChoiceMade::May(*answer == Answer::Yes)),
+            (Shape::May(about), Answer::Yes | Answer::No) => chose(self, ChoiceMade::May(*answer == Answer::Yes, *about)),
+            (Shape::Quality, Answer::Colors(colors)) => {
+                for &color in colors {
+                    chose(self, ChoiceMade::Color(color));
+                }
+            }
+            (Shape::Quality, Answer::Name(Some(card))) => chose(self, ChoiceMade::Name(*card)),
+            (Shape::Quality, Answer::Subtype(subtype)) => chose(self, ChoiceMade::Subtype(*subtype)),
+            (Shape::Effects(effects), Answer::Index(i)) => {
+                if let Some(&Some((effect, value))) = effects.get(usize::from(*i)) {
+                    chose(self, effect);
+                    if let Some(n) = value {
+                        chose(self, ChoiceMade::Number(n));
+                    }
+                }
+            }
+            (Shape::Events(events), Answer::CostPayment(i)) => {
+                if let Some(event) = events.get(*i) {
+                    chose(self, match *event {
+                        ReplacementOccurrence::Life { amount, .. } => ChoiceMade::Life(amount),
+                        ReplacementOccurrence::Object { object, .. } => ChoiceMade::Object(object),
+                    });
+                }
+            }
             _ => {}
         }
         // A choice of objects that chose none ("you may put a card from your hand onto the battlefield", answered with
@@ -2388,7 +2534,7 @@ impl<'a> Cx<'a> {
             Answer::Pass => true,
             _ => false,
         };
-        if matches!(publishes.shape, Shape::Objects) && none && self.g.log.len() == before {
+        if matches!(publishes.shape, Shape::Objects) && none {
             chose(self, ChoiceMade::Nothing);
         }
     }
@@ -3082,6 +3228,10 @@ impl Query for Game {
         ops::can_untap(self, self.cards, permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        ops::can_gain_life(self, self.cards, player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         static_rules::goaders(self, self.cards, creature)
     }
@@ -3192,6 +3342,10 @@ impl Query for Cx<'_> {
 
     fn can_untap(&self, permanent: ObjectId) -> bool {
         ops::can_untap(self, self.cards(), permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        ops::can_gain_life(self, self.cards(), player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
@@ -3491,7 +3645,7 @@ fn changes_zones(purpose: Purpose) -> bool {
         | ChosenTo::PutOnBottom
         | ChosenTo::PutIntoGraveyard => true,
         // What is kept is what does not move.
-        ChosenTo::Choose | ChosenTo::Keep | ChosenTo::Tap | ChosenTo::Untap | ChosenTo::Reveal | ChosenTo::Vote => false,
+        ChosenTo::Choose | ChosenTo::Keep | ChosenTo::Tap | ChosenTo::Untap | ChosenTo::Reveal | ChosenTo::Vote | ChosenTo::ApplyFirst | ChosenTo::AssignDamage => false,
     }
 }
 
@@ -3499,17 +3653,8 @@ impl cantrip_api::Game for Cx<'_> {
     fn ask(&mut self, player: PlayerId, kind: RequestKind) -> Result<Answer, Suspend> {
         match self.as_allowed(player, kind) {
             Ok(kind) => {
-                // A choice made as one of several players in turn is published as it is made (CR 101.4b): only an answer
-                // the player gave (the cursor moves past it), not one the rules gave for them.
-                let publishes = if self.publishes_choices_of(player) { publishes(&self.g.state, &kind) } else { None };
-                let before = self.cursor;
-                let answer = self.ask_core(player, kind, false).map_err(|_| Suspend)?;
-                if let Some(publishes) = publishes
-                    && self.cursor > before
-                {
-                    self.publish_choice(player, &publishes, &answer);
-                }
-                Ok(answer)
+                // A choice made as one of several players in turn is published (CR 101.4b).
+                self.ask_told(player, kind).map_err(|_| Suspend)
             }
             Err(answer) => Ok(answer),
         }
@@ -3553,7 +3698,7 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn choosing_in_turn(&mut self, announced: bool, steps: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<(), Suspend>) -> Result<(), Suspend> {
-        let was = std::mem::replace(&mut self.g.choices_announced, announced);
+        let was = std::mem::replace(&mut self.g.choices_announced, Some(announced));
         let done = steps(self);
         self.g.choices_announced = was;
         done
@@ -4400,10 +4545,6 @@ impl cantrip_api::Game for Cx<'_> {
         }
     }
 
-    fn can_gain_life(&self, player: PlayerId) -> bool {
-        !static_rules::cant_gain_life(self, self.cards(), player) && !ops::life_total_cant_change(self.s(), player)
-    }
-
 
     fn can_lose_life(&self, player: PlayerId) -> bool {
         !static_rules::cant_lose_life(self, self.cards(), player) && !ops::life_total_cant_change(self.s(), player)
@@ -4695,11 +4836,15 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn change_target(&mut self, of: Target, chooser: PlayerId) -> Result<(), Suspend> {
-        ops::change_target(self, of, chooser, None).map_err(|_| Suspend)
+        ops::change_target(self, of, chooser, ops::NewTarget::Any).map_err(|_| Suspend)
     }
 
     fn change_target_where(&mut self, of: Target, chooser: PlayerId, new: fn(&dyn Query, Target) -> bool) -> Result<(), Suspend> {
-        ops::change_target(self, of, chooser, Some(new)).map_err(|_| Suspend)
+        ops::change_target(self, of, chooser, ops::NewTarget::Where(new)).map_err(|_| Suspend)
+    }
+
+    fn change_target_to(&mut self, of: Target, to: ObjectId, chooser: PlayerId) -> Result<(), Suspend> {
+        ops::change_target(self, of, chooser, ops::NewTarget::This(to)).map_err(|_| Suspend)
     }
 
     fn change_a_target_to(&mut self, of: Target, to: ObjectId, chooser: PlayerId) -> Result<(), Suspend> {

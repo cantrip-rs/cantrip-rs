@@ -1,0 +1,65 @@
+# Quilled Sliver: "All Slivers have '{T}: This permanent deals 1 damage to target attacking or blocking creature.'" Bot2's Quick Sliver
+# (cast turn 2, able to tap from turn 4) gets the granted ability. On turn 5 Bot1 attacks with Quilled Sliver; Bot2's Quick Sliver blocks,
+# taps to deal 1 damage to it, and Quilled Sliver dies before combat damage (Bot2 stays at 20).
+
+[Bot1 Deck]
+Quilled Sliver
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quilled Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Quilled Sliver > Bot2)
+Bot2.Block(Quick Sliver > Quilled Sliver)
+Bot2.Battlefield.Quick Sliver.Activate(Bot1.Battlefield.Quilled Sliver)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Quilled Sliver = (absent)
+Bot2.Battlefield.Quick Sliver.Tapped = true
+Bot2.Life = 20

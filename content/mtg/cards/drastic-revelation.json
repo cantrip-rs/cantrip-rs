@@ -1,0 +1,6 @@
+{
+  "name": "Drastic Revelation",
+  "manaCost": "{2}{U}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Discard your hand. Draw seven cards, then discard three cards at random."
+}

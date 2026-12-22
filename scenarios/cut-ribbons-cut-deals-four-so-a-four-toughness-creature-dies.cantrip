@@ -1,0 +1,43 @@
+# Cut (Sorcery, {1}{R}, CR 120.3): "Cut deals 4 damage to target creature." Bot2 casts Acridian (2/4) on turn 2, paid by Mox Emerald and Mox Jet.
+# On turn 3 Cut targets it from hand: 4 damage is lethal for toughness 4, so the Acridian goes to Bot2's graveyard. A 3-damage Cut would leave it alive.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Cut // Ribbons
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Acridian
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Acridian.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cut // Ribbons.Cast(Bot2.Battlefield.Acridian; Ability: Cut)
+? Stack.Cut.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Acridian = (absent)
+Bot2.Graveyard = Acridian

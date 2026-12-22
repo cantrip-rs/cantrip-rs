@@ -1,0 +1,36 @@
+# "Its controller gains life equal to its toughness": the toughness as it last existed on the battlefield (CR 608.2h), not the printed one.
+# Bot2's attacking Memnite is 4/4 from Giant Growth when Condemn resolves, so Bot2 gains 4 life.
+
+[Bot1 Deck]
+Plains
+Condemn
+Plains x16
+
+[Bot2 Deck]
+Memnite
+Forest
+Giant Growth
+Forest x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Toughness = 4
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Condemn.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 24
+Bot1.Life = 20

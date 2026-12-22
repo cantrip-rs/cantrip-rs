@@ -1,0 +1,43 @@
+# Undead Leotau: unearth {2}{B} (CR 702.84a) needs black, and the three mana on turn 5 has none: Mox Ruby, Mox Pearl and Mox
+# Emerald make {W}{R}{G}. The unearth is refused and the Leotau stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Undead Leotau
+Mox Pearl
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Undead Leotau; Island)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{R}{G}
+! Bot1.Graveyard.Undead Leotau.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {W}{R}{G}
+[Bot1.End]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Faithless Looting; Island; Undead Leotau

@@ -1,0 +1,48 @@
+# Brackwater Elemental's unearth {2}{U} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. Mox Ruby, Mox Pearl and
+# Mox Emerald make three mana, none of it blue, so the unearth is refused; with an Island for the {U} it is paid with exactly three
+# mana and Mox Emerald stays untapped. It has haste and attacks for 4. At the end step both the unearth exile and its own sacrifice
+# are due: whichever comes first, it goes to exile and not to the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Swamp
+Brackwater Elemental
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Brackwater Elemental)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Brackwater Elemental.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Brackwater Elemental.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Attack(Brackwater Elemental > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Exile = Brackwater Elemental
+Bot1.Graveyard = Entomb

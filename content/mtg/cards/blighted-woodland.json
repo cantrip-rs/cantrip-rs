@@ -1,0 +1,5 @@
+{
+  "name": "Blighted Woodland",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}{G}, {T}, Sacrifice this land: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle."
+}

@@ -1,0 +1,79 @@
+# Sage of the Beyond, foretold on turn 1 for {2} (Mox Sapphire and Mox Pearl), cast from exile on turn 3 for {4}{U} with five sources. Alrund's
+# Epiphany is foretold on turn 5 for {2} (Mox Sapphire and Mox Emerald). On turn 7 Sage's static ability makes its foretell cost
+# {4}{U}{U} cost {2}{U}{U}: four mana. Mox Pearl and Mox Emerald pay for Battle Mammoth's foretell action ({2}), leaving three untapped
+# sources (Mox Sapphire and two Islands), so the cast is refused.
+# A fourth source (Forest) then pays the cast (CR 601.2f).
+
+[Bot1 Deck]
+Sage of the Beyond
+Alrund's Epiphany
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Island
+Battle Mammoth
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sage of the Beyond.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Sage of the Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alrund's Epiphany.Foretell
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battle Mammoth.Foretell
+! Bot1.Exile.Alrund's Epiphany.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Exile.Alrund's Epiphany.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Sage of the Beyond.Power = 5
+Stack.Count = 0

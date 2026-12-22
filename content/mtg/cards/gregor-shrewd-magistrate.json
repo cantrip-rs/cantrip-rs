@@ -1,0 +1,11 @@
+{
+  "name": "Gregor, Shrewd Magistrate",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Skulk (This creature can't be blocked by creatures with greater power.)\nWhenever Gregor, Shrewd Magistrate deals combat damage to a player, draw cards equal to its power.",
+  "keywords": [
+    "Skulk"
+  ]
+}

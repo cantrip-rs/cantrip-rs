@@ -1,0 +1,52 @@
+# Hired Poisoner (cast with Mox Jet on turn 1) hits Bot2 on turn 4, so the assassin condition is met, but no blue creature is
+# on the battlefield to return as the freerunning cost. Freerunning is refused, and the normal cost is never paid here.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Island
+Spectral Sailor
+Hired Poisoner
+Escape Detection
+Lightning Bolt
+Plains
+Plains
+Island
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+! Bot1.Hand.Escape Detection.Cast(Bot1.Battlefield.Hired Poisoner; Ability: Freerunning; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 8
+Bot2.Life = 19

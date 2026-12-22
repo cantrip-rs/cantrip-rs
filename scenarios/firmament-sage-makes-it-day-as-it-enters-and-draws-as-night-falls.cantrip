@@ -1,0 +1,48 @@
+# Firmament Sage: the game is neither day nor night while it is on the stack, and is day once it is on the battlefield
+# (CR 603.6d): becoming day from neither is no change from night, so nothing triggers and no card is drawn. Bot2 casts
+# no spell on turn 2, so day becomes night as turn 3's untap step begins (CR 732.2a) and the Sage's controller, not
+# Bot2, draws a card in the upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Firmament Sage
+Island
+Island
+Island
+Island
+Plains
+Swamp
+Forest
+Island x15
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firmament Sage.Cast
+? Bot1.Mana =
+? DayNight = (absent)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Island; Plains
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Plains; Swamp
+Bot1.Battlefield.Firmament Sage.Power = 2
+Bot1.Battlefield.Firmament Sage.Toughness = 3
+Bot2.Hand.Count = 7

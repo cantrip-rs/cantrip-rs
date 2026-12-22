@@ -1,0 +1,6 @@
+{
+  "name": "Moonrager's Slash",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "This spell costs {2} less to cast if it's night.\nMoonrager's Slash deals 3 damage to any target."
+}

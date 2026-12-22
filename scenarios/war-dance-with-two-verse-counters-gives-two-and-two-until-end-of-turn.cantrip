@@ -1,0 +1,52 @@
+# Two verse counters give +2/+2 to a creature, Bot2's Kraken Hatchling here though Bot1 has one too; the Mox is not a
+# creature. The turn over, it is a 0/4 again (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+War Dance
+Memnite
+Plains x25
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.War Dance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.War Dance.Counters.Verse = 2
+[T5 Bot1.Main1]
+! Bot1.Battlefield.War Dance.Activate(Mox Emerald)
+Bot1.Battlefield.War Dance.Activate(Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Kraken Hatchling.Power = 2
+? Bot2.Battlefield.Kraken Hatchling.Toughness = 6
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Power = 0
+Bot2.Battlefield.Kraken Hatchling.Toughness = 4
+Bot1.Graveyard = War Dance

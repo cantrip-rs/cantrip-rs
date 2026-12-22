@@ -1,0 +1,45 @@
+# Captured Sunlight ({2}{G}{W}) is paid exactly from four Moxen (Emerald for G, Pearl for W, Ruby and Sapphire for the rest),
+# leaving the pool empty. Its cascade (CR 702.85a) exiles an Island and then Lightning Bolt, which Bot1 casts free at Bot2's
+# face. Bot1 gains 4 life: 20 to 24. The exiled Island goes to the bottom of the library with nothing else.
+
+[Bot1 Deck]
+Captured Sunlight
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Forest
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captured Sunlight.Cast
+? Stack.Count = 2
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 17
+Bot1.Graveyard = Captured Sunlight; Lightning Bolt
+Exile =

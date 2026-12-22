@@ -1,0 +1,6 @@
+{
+  "name": "Planar Bridge",
+  "manaCost": "{6}",
+  "type": "Legendary Artifact",
+  "oracleText": "{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle."
+}

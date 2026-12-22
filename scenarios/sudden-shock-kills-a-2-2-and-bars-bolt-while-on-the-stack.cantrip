@@ -1,0 +1,53 @@
+# Sudden Shock (split second, CR 702.61a): while it is on the stack Bot2 can't cast Lightning Bolt, though Bot2 has the mana
+# (Mox Ruby untapped) and a legal target (Bot1). Shock deals 2 to Grizzly Bears (2/2), which dies (CR 120.3e, 704.5g).
+# After it resolves Bot2 can cast Bolt at Bot1 (Bot1 goes 20 -> 17), so the refusal was the stack's doing, not Bot2's mana.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sudden Shock
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Lightning Bolt
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Sudden Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack = Sudden Shock
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+? Bot1.Life = 17
+? Bot1.Battlefield = Mountain; Mox Ruby
+? Bot1.Graveyard = Sudden Shock
+? Bot2.Graveyard = Lightning Bolt; Grizzly Bears

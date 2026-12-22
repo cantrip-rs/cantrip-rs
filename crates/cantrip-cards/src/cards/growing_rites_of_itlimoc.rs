@@ -1,7 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::library;
 use cantrip_mechanics::triggers::{THIS_ENTERS, YOUR_END_STEP};
-use cantrip_mechanics::{creatures_you_control, effects, mana};
+use cantrip_mechanics::{card_types, creatures_you_control, effects, mana};
 use cantrip_oracle as oracle;
 
 /// "If you control four or more creatures" (CR 603.4): an intervening "if", asked as the end step begins and again as the
@@ -14,7 +14,7 @@ fn you_control_four_or_more_creatures(q: &dyn Query, asker: &Asker) -> bool {
 pub static BACK: CardDef = CardDef {
     abilities: &[
         mana_ability(TAP, add(Mana::G), "{T}: Add {G}."),
-        mana_ability(TAP, add_by(mana::add_green_for_each_creature), "{T}: Add {G} for each creature you control."),
+        mana_ability(TAP, add_by(mana::add_for_each_of_type::<{ Mana::G as u8 }, { card_types(&[CardType::Creature]) }>), "{T}: Add {G} for each creature you control."),
     ],
     ..oracle::ITLIMOC_CRADLE_OF_THE_SUN
 };

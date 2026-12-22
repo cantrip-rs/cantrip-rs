@@ -239,7 +239,12 @@ pub(crate) fn choose_mana_lost_becomes(cx: &mut Cx, player: PlayerId, becomes: &
         mana: true,
     };
     // The answer is checked against the offer (`validate`): it is one of them.
-    let chosen = match cx.ask_core(player, ask, false)? {
+    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+        source: ObjectId::NONE,
+        to: ChosenTo::ApplyFirst,
+        shape: crate::Shape::Effects(theirs.iter().map(|&(m, of)| Some((ChoiceMade::Effect { of, hint: becomes_hint(m), card: CardId(0), words: WordsKey::PRINTED }, None))).collect()),
+    });
+    let chosen = match cx.ask_publishing(player, ask, publishes)? {
         Answer::Index(i) => theirs.get(i as usize).copied(),
         _ => None,
     };
@@ -1281,6 +1286,24 @@ pub fn goaders(q: &dyn Query, cards: &CardTable, creature: ObjectId) -> Vec<Play
     goaders_among(q, &goad_sources(q, cards), creature)
 }
 
+/// The requirements to attack that the static abilities of the permanents on the battlefield with their abilities (CR 613.1f)
+/// put on `eligible` (CR 508.1d, `CardDef::attack_requirements`: "enchanted creature ... attacks each combat if able"): one for
+/// each such ability and each creature it is about, so two on a creature make two. A board with no such permanent, nearly every
+/// board, makes none.
+pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> Vec<RequiredAttack> {
+    let mut required = Vec::new();
+    for t in sources(cx, &[RuleList::AttackRequirements]) {
+        for (k, rule) in t.def.attack_requirements.iter().enumerate() {
+            for &attacker in eligible {
+                if rule(cx, &t.asker(cx, RuleList::AttackRequirements, k), attacker) {
+                    required.push(RequiredAttack { attacker, aim: AttackAim::Anything });
+                }
+            }
+        }
+    }
+    required
+}
+
 /// Whether every restriction of `restrictors` lets `creature` attack `at` (CR 508.1c).
 fn restrictors_allow(q: &dyn Query, restrictors: &[RuleText], creature: ObjectId, at: Target) -> bool {
     restrictors.iter().all(|t| t.def.attack_rules.iter().enumerate().all(|(k, rule)| rule(q, &t.asker(q, RuleList::AttackRules, k), creature, at)))
@@ -1393,6 +1416,19 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
             asked.push(attacker);
             for _ in lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::MustBeBlocked) {
                 required.push(RequiredBlock { blocker: None, attacker: Some(attacker) });
+            }
+        }
+    }
+    // "All creatures able to block target creature this turn do so" from a resolved rule (`LastingRuleKind::MustBlockTheOneNamed`):
+    // one requirement for each such effect and each allowed block of the creature it names by one its set takes in now (CR 509.1c, 611.2c).
+    for e in &cx.s().effects {
+        let EffectKind::LastingRule { card, index, about: Target::Object(named) } = e.kind else { continue };
+        let Some(rule) = cx.cards().get(card).lasting_rules.get(index as usize).filter(|r| r.rule == LastingRuleKind::MustBlockTheOneNamed) else { continue };
+        let reads = WithWords::effect(cx, &e);
+        let asker = lasting_asker(cx, e, RuleList::LastingRules, card, usize::from(index));
+        for &(blocker, attacker) in allowed {
+            if attacker == named && (rule.applies)(&reads, &asker, Target::Object(named), blocker) {
+                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker) });
             }
         }
     }

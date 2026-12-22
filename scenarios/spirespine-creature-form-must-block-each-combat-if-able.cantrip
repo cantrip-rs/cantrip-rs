@@ -1,0 +1,48 @@
+# Spirespine cast as a creature (CR 509.1c): "This creature blocks each combat if able." Bot2 has one blocker, so it must block
+# Bot1's attacking Elves. Declaring no block is refused; blocking the Elves is accepted, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Spirespine
+Forest
+Forest
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Spirespine.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Spirespine > Llanowar Elves)
+
+[Expect]
+Bot2.Life = 20

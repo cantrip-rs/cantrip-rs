@@ -1,0 +1,68 @@
+# Tergrid's Shadow cast from hand for its printed {3}{B}{B} on turn 5 (CR 601.2f), paid by Mox Jet, Mox Pearl and three Swamps: each player
+# sacrifices two creatures (CR 701.21a). Bot1 and Bot2 each control three Ornithopters, so each keeps exactly one; a "three" count would
+# empty both sides. Bot1 keeps Mox Jet, Mox Pearl, three Swamps and one Ornithopter; its graveyard has the Shadow and two Ornithopters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Tergrid's Shadow
+Ornithopter
+Ornithopter
+Ornithopter
+Swamp
+Swamp
+Swamp x18
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Tergrid's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 2
+Exile =

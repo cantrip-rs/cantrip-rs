@@ -1,0 +1,43 @@
+# Disrupting Shoal: "You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost."
+# X is announced though no mana holds it (CR 107.3a, 601.2b), then a blue card of exactly that mana value is exiled: with
+# no blue card of mana value 3, X can't be 3, and with X 2 neither Ancestral Recall (blue, 1) nor Terminate (2, not blue)
+# will do. It counters Bot1's Grizzly Bears, mana value 2, and Bot2 has spent no mana.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Forest x12
+
+[Bot2 Deck]
+Disrupting Shoal
+Counterspell
+Storm Crow
+Ancestral Recall
+Terminate
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Hand.Disrupting Shoal.Cast(Stack.Grizzly Bears; X: 2; Ability: exile a blue card)
+! Bot2.Hand.Disrupting Shoal.Cast(X: 3)
+! Bot2.Choose(Ancestral Recall)
+! Bot2.Choose(Terminate)
+Bot2.Choose(Storm Crow)
+? Exile = Storm Crow
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield = Mox Emerald; Mox Ruby
+Bot2.Graveyard = Disrupting Shoal
+Exile = Storm Crow
+Bot2.Hand = Counterspell; Ancestral Recall; Terminate; Island; Island

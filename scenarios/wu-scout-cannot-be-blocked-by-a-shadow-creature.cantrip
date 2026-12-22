@@ -1,0 +1,46 @@
+# Wu Scout has horsemanship, not shadow, so Bot2's Dauthi Jackal (shadow) cannot block it: a shadow creature can block only creatures
+# with shadow. The block is refused on turn 5 and Wu Scout's 1 damage goes through, so Bot2 goes to 19.
+
+[Bot1 Deck]
+Island
+Island
+Wu Scout
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Dauthi Jackal
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Jackal.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Wu Scout.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+[T5 Bot1.Main1]
+[T5 Bot1.Attackers]
+Bot1.Attack(Wu Scout > Bot2)
+! Bot2.Block(Dauthi Jackal > Wu Scout)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot2.Battlefield.Dauthi Jackal.Power = 2

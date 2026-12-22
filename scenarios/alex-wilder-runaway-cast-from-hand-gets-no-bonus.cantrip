@@ -1,0 +1,35 @@
+# Alex Wilder cast from hand for {1}{R} is a 1/3: its enters trigger needs a cast from somewhere other than your hand, so it
+# gets no +2/+0 and no haste. Mountain pays the red on turn 1 and Sol Ring with a second Mountain on turn 3 pays the rest.
+
+[Bot1 Deck]
+Alex Wilder, Runaway
+Mountain
+Mountain
+Island
+Island
+Sol Ring
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Alex Wilder, Runaway.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Alex Wilder, Runaway.Power = 1
+Bot1.Battlefield.Alex Wilder, Runaway.Toughness = 3
+Bot1.Battlefield.Alex Wilder, Runaway.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Alex Wilder, Runaway.Keywords = (absent)

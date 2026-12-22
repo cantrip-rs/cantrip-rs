@@ -95,6 +95,10 @@ impl Query for Announcing<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -268,6 +272,11 @@ impl Query for Watch<'_> {
     fn can_untap(&self, permanent: ObjectId) -> bool {
         self.w.told.set(true);
         self.q.can_untap(permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.w.told.set(true);
+        self.q.can_gain_life(player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
@@ -694,10 +703,10 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         XCosted::SpecialAction(ability) => (Costed::SpecialAction(source, ability), None, false, None, Asking::Ability(AbilityInstance::new(ability, Acquired::OWN))),
     };
     let asker = Asker::asking(source, player, asks, by);
-    let obj = *cx.s().obj(source);
+    let obj = cx.s().obj(source).clone();
     let card = spell.then(|| cx.card(cx.cards().cast_as(&obj)));
     // The spell as it is once X is announced (`cast`), for the changes and the targets to read.
-    let mut announced = obj;
+    let mut announced = obj.clone();
     if spell {
         announced.x = n;
         if paid.kicker.is_some() {
@@ -705,7 +714,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         }
     }
     let earlier = spell.then_some(&announced);
-    let view = Announcing { q: cx, spell: source, obj: announced };
+    let view = Announcing { q: cx, spell: source, obj: announced.clone() };
     let pays_for = match costed {
         Costed::Spell(_) => Some(CostFor::Spell),
         _ => ability.and_then(activating),
@@ -794,8 +803,11 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         }
         (deltas_watched(cx, &a.changers, player, costed, None, targets, earlier, Some(watching)), of_targets.map(|_| targets.to_vec()))
     };
-    let counted = if n > 0 { n } else { announced.kicked };
+    // `n` is X, a kicker {X}'s included: what a counted slot of a spell or ability that announces one reads, at 0 too.
+    let counted = n;
     let mut budget = ANNOUNCEMENT_BUDGET;
+    // The number an activated ability's text gives as X, where it does (`activate`).
+    let counted = ability.and_then(|d| d.counted_by).map_or(counted, |count| count(&view, &asker));
     for mask in masks {
         let cost = match (mask, modal) {
             (Some(mask), Some(modal)) => match modal_cost(modal, mask, pre) {
@@ -959,7 +971,7 @@ pub(crate) fn raised_x(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId,
 pub(super) fn deltas_by_x(cx: &Cx, sources: &[ObjectId], player: PlayerId, card: ObjectId, def: &CardDef, targets: &[Target]) -> Vec<(u32, Deltas)> {
     let face = face_of(cx, card, def);
     let watching = Watching::default();
-    let mut spell = *cx.s().obj(card);
+    let mut spell = cx.s().obj(card).clone();
     let mut at = |x: u32| {
         spell.x = x;
         deltas_watched(cx, sources, player, Costed::Spell(card), face, targets, Some(&spell), Some(&watching))
@@ -1223,7 +1235,7 @@ pub(crate) fn cast_looks_covered(cx: &Cx, a: &Available, player: PlayerId, card:
     }
     let mut earlier = Earlier { paid: cast.owed, ..Earlier::NONE };
     if cast.overload {
-        let mut spell = *cx.s().obj(card);
+        let mut spell = cx.s().obj(card).clone();
         spell.x = u32::from(least_x(face.x_cant_be_zero));
         earlier.x = spell.x;
         earlier.spell = Some(spell);
@@ -1333,7 +1345,7 @@ fn covers_spell(
 /// How many cards in `player`'s graveyard delve could exile for the cast of `card` (CR 702.66a), `exiled` of them exiled for
 /// another part of its cost.
 fn delvable(cx: &Cx, player: PlayerId, card: ObjectId, exiled: u32) -> u32 {
-    let there = cx.s().zone(Zone::graveyard(player)).iter().filter(|&&c| c != card).count();
+    let there = cx.s().graveyard_cards(player).filter(|&c| c != card).count();
     count_u32(there).saturating_sub(exiled)
 }
 

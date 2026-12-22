@@ -1,0 +1,8 @@
+{
+  "name": "Victual Sliver",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Slivers have \"{2}, Sacrifice this permanent: You gain 4 life.\""
+}

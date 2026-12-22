@@ -1,0 +1,59 @@
+# Virulent Plague: "Creature tokens get -2/-2", whoever controls them. Pongify turns a Memnite of each player into a 3/3 Ape token, which
+# is a 1/1. Grizzly Bears is no token and stays a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Virulent Plague
+Memnite
+Mox Emerald
+Forest
+Mox Sapphire
+Pongify
+Grizzly Bears
+Pongify
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Virulent Plague.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pongify.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ape Token.Power = 1
+? Bot1.Battlefield.Ape Token.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pongify.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ape Token.Power = 1
+Bot2.Battlefield.Ape Token.Toughness = 1
+Bot1.Battlefield.Ape Token.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

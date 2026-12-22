@@ -1,0 +1,34 @@
+# The Torment of Gollum {3}{B}: "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+# Amass Orcs 2." Bot1 pays {3}{B} with Black Lotus (BBB) and an Island. Bot1 refuses a Mountain and chooses the Memnite; a 0/0 black Orc Army
+# token gets two +1/+1 counters and becomes a 2/2 Orc Army.
+
+[Bot1 Deck]
+Black Lotus
+The Torment of Gollum
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Torment of Gollum.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mountain)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot2.Hand = Lightning Bolt; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Graveyard = Memnite
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Orc Army Token.Power = 2
+Bot1.Battlefield.Orc Army Token.Toughness = 2
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc

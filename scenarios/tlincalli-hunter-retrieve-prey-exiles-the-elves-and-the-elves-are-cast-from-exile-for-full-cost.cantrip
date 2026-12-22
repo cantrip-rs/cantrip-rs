@@ -1,0 +1,53 @@
+# Tlincalli Hunter // Retrieve Prey (CR 716): Retrieve Prey exiles target creature card from your graveyard, and until the end of
+# your next turn that card may be cast. The Hunter goes to exile with the Adventure and waits there. No Hunter is on the
+# battlefield, so the Elves (cast from exile on turn 5, the next turn) pay their full {G}.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Tlincalli Hunter
+Mox Emerald
+Forest
+Island x9
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tlincalli Hunter.Cast(Ability: Retrieve Prey; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Exile = Llanowar Elves; Tlincalli Hunter
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Exile.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Tlincalli Hunter
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Exile = Tlincalli Hunter
+Bot1.Graveyard.Count = 0

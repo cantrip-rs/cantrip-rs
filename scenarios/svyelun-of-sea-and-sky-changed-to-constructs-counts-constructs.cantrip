@@ -1,0 +1,48 @@
+# Artificial Evolution changes "Merfolk" to "Construct" in the text of Svyelun of Sea and Sky (CR 612.2): two Memnites,
+# Constructs, make her indestructible, and Bot2's Lightning Bolt at one of them meets ward {1} and is countered.
+
+[Bot1 Deck]
+Black Lotus
+Svyelun of Sea and Sky
+Memnite
+Memnite
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Svyelun of Sea and Sky.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svyelun of Sea and Sky.Keywords = (absent)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Svyelun of Sea and Sky)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Merfolk)
+Bot1.Modes(Construct)
+? Bot1.Battlefield.Svyelun of Sea and Sky.Keywords = Indestructible
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Memnite#1.Damage = 0
+Bot1.Battlefield.Svyelun of Sea and Sky.Keywords = Indestructible

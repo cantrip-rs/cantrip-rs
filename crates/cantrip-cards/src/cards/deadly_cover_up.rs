@@ -22,7 +22,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         return Ok(());
     }
     let opponents: Vec<PlayerId> = g.state().opponents(you).collect();
-    let graveyards: Vec<ObjectId> = opponents.iter().flat_map(|&p| g.state().zone(Zone::graveyard(p)).to_vec()).collect();
+    let graveyards: Vec<ObjectId> = opponents.iter().flat_map(|&p| g.state().graveyard_cards(p).collect::<Vec<_>>()).collect();
     let Some(chosen) = choose::card(g, you, item.object, Purpose::Exile, graveyards)? else { return Ok(()) };
     let owner = g.obj(chosen).owner;
     let names = library::object_names(g, chosen);

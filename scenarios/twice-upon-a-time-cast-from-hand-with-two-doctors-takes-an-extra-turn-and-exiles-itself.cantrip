@@ -1,0 +1,64 @@
+# Twice Upon a Time ({4}{U}{U}) can be cast only if you control two or more Doctors. With Emergency Medical Hologram, a Doctor, and
+# Universal Automaton, which has every creature type, it is cast from hand: turn 4 is Bot1's as well, the card is in exile instead of the
+# graveyard, and it can't be cast from there. Turn 5 is Bot2's.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Sol Ring
+Mox Sapphire
+Universal Automaton
+Emergency Medical Hologram
+Twice Upon a Time
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Emergency Medical Hologram.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Emergency Medical Hologram)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Twice Upon a Time.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Twice Upon a Time
+? Bot1.Graveyard = Black Lotus
+
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Exile.Twice Upon a Time.Cast
+
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot2
+Exile = Twice Upon a Time

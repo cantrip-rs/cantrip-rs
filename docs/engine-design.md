@@ -364,8 +364,11 @@ candidate the rule refuses by itself, `targets::enough_together` asks whether th
 together at all (`select::first_targets`, by the rule's `LargestFn`: a count no set reaches is no legal announcement, CR
 601.2c), and the question carries the rule (`ChooseTarget::together`), by which the validator checks the answer and the
 host's `Check` judges each pick, as for a card choice. The targets are judged together again as the spell or ability
-resolves (CR 608.2b, `resolve::target_legal`): a set the rule no longer allows - a target gone read as it last was - makes
-every target of the slot illegal (Nethroi, Apex of Death's and Run Away Together's rulings). Every part is downward-closed
+resolves (CR 608.2b, `resolve::target_legal`): a set the rule no longer allows makes every target of the slot illegal
+(Nethroi, Apex of Death's ruling). Which targets are judged follows the slot's count (`resolve::together_legal`): of "any
+number of" or "up to N" targets only those still legal alone (V.A.T.S.'s ruling), of a fixed number ("two target creatures
+controlled by different players") all of them, an illegal one read as it is or as it last was (Run Away Together's, Unbury's
+and Secret Tunnel's rulings). Every part is downward-closed
 (any of the cards of a set it allows are allowed too: `Part`, `SelectFn`), so the candidates offered are exactly those that
 keep the choice legal. The client keeps a total's running total in the caption (`Tally`), shows the rule's words, and offers
 only the candidates the host's verdict on those picked says may be added.
@@ -568,7 +571,8 @@ searches only the values those players have. An activated ability's defined X is
   One of layer 6 comes into being in layer 6 itself, once the entry that gives it has applied, and joins the entries still
   to apply; from 7a on the ones an object still has once layer 6 is done apply (so "loses all abilities" later in timestamp
   order takes them) - to it alone, with it as their source, or to what they affect (`granted_static_ability`, The Irencrag's
-  "Equipped creature gets +3/+3") - each at the later of its object's timestamp and its giver's. One of an earlier layer is
+  "Equipped creature gets +3/+3") - each at the later of its object's timestamp and its giver's. One the object's own static
+  ability gives it (Sedge Sliver, a Sliver itself) is one of them (`Giver::from`). One of an earlier layer is
   refused at table construction: it would come into being after its layer was done.
 - **New timestamps (613.7d-g).** An object's timestamp (`Obj::timestamp`) is given as it enters a zone, and given anew,
   on the battlefield, by `GameState::give_new_timestamp` alone, from each event the rules name: an Aura, Equipment or
@@ -713,6 +717,11 @@ searches only the values those players have. An activated ability's defined X is
   exist once the ones before it applied (CR 616.1f): a land's own "enters tapped" and Spelunking's "lands you control enter
   untapped" in either order, so it enters tapped or untapped (Spelunking's ruling). Where no other replacement could apply
   (`replace::zone_change_possible`) its own simply apply, and nothing is judged or asked.
+  "If it's neither day nor night, it becomes day as this enters" replaces nothing of the entry: the ability only sets
+  `Entering::becomes_day`, and `ops::arrive` gives the designation once the permanent is there (`day_night::as_it_arrives`), so an
+  entry sent elsewhere gives none. Every other change goes through `day_night::become_designation` - the untap step's check (CR 732.2),
+  an effect, a daybound permanent (CR 702.145d) - which turns the permanents over and then tells `Event::DayNightChanged`, once,
+  and only if the game was day or night before.
   A planeswalker's loyalty, a battle's defense and a Saga's lore counters (CR 306.5b, 310.4b, 715.3a, `Origin::Intrinsic`) are one
   of them, offered while the permanent as it would exist with the ones applied so far has that ability, its counters among what it
   is judged with: on his controller's turn Kaito, Bane of Nightmares is a creature from then on, so Deanna Troi's "other creatures
@@ -1547,6 +1556,15 @@ and tokens go through `replace::in_turn_order`, which makes nothing where the li
 the earliest player with a question only once one is about to be asked (`replace::damage_event_inner`), a shield's choice of
 sources (CR 615.7) included. Permanents entering under several players have each player's choices of both steps of an entry
 made before the next player's (`ops::players_in_turn`).
+
+Each player knows what those before them chose (CR 101.4b). The choice is recorded as `Event::Chose`: at once inside
+`Game::choosing_in_turn`, and for one event's questions (`Cx::one_event`, or `Cx::at_once` around those that each take a
+concession where it is asked) kept in `Game::choices_waiting` until another player is about to be asked (`Cx::tell_waiting`),
+so an event that asks one player, or nobody, records nothing. Where a player concedes, what was waiting is recorded before they
+leave, so a run redone never changes the history already told. Combat damage divided by several players (CR 510.1) is one such
+event. Of a card that may stay hidden, neither its own replacement effect nor a choice only that effect makes is recorded
+(`replace::effects_chosen`). The core asks through `Cx::ask_told`. The host tells such a
+record ahead of the rest of the event (`Session::told_choices`), and one made again as it was, once a concession has the event worked out again, is not told twice.
 
 Damage uses that same life preparation and application within the existing `ops::DamageBatch`, with the four phases
 of CR 120.4 kept distinct. Once every damage replacement and prevention has applied, the batch finalizes actual damage
@@ -3728,7 +3746,8 @@ half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 
 contains {X} (Rosheen Meanderer; CR 107.3), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
-per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). A subtype
+per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`
+is the same for Boseiju, Who Shelters All: no limit, and only an instant or sorcery spell can't be countered. A subtype
 is any of hundreds, so the pool's list holds whatever restrictions the game made; those with no subtype or number are a named list
 (`ManaRestriction::NAMED`, which the build checks a card's `.only_for` against). A mana ability's restriction is made
 concrete as it is activated (`pay::mana::restriction_from`): its subtype words read through its source's words (CR 612),
@@ -4316,7 +4335,9 @@ declaration illegal: everything since it is reverted, mana abilities included bu
 back an illegal action"), and attackers are declared again.
 Requirements on a declaration of attackers are counted as CR 508.1d says, as blocks are (below): `turn::attack_rules` puts
 one `RequiredAttack` per source in the question's `AttackRules` - each instance of "attacks each combat if able"
-(`Chars::must_attack` counts them, printed or gained in layer 6), two for each player who goaded the creature (attack; attack
+(`Chars::must_attack` counts them, printed or gained in layer 6), one for each static ability of another permanent that says so
+of the creature and gives it no ability (CR 613.11, `CardDef::attack_requirements`, read by `static_rules::attack_requirements`
+only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature), two for each player who goaded the creature (attack; attack
 a player other than that one, CR 701.15b-d - goad is an effect, read from the effects, so losing abilities keeps it), and one
 per "attacks [that player or permanent] if able" (`EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,
 `Duration::EndOfCombat`; Gideon, Battle-Forged's planeswalker during the creature's controller's next turn,
@@ -4528,7 +4549,9 @@ true making one requirement with no blocker (Raphael, Ninja Destroyer); "target
 creature blocks this turn if able" is a resolved effect, `EffectKind::MustBlock` (an effect, not an ability: a creature that
 loses its abilities still must), one requirement per effect of a creature that may block something; provoke's "blocks this creature
 this combat if able" is `EffectKind::MustBlockAttacker(attacker)` with `Duration::EndOfCombat`, one requirement naming the blocker and
-that attacker, made only while the restrictions allow that block. A creature that is
+that attacker, made only while the restrictions allow that block; "all creatures able to block target creature this turn do so"
+is a rule about an open set, `LastingRuleKind::MustBlockTheOneNamed` about that creature, one requirement per effect of each
+creature able to block it as blockers are declared, however late it arrived (CR 611.2c: Dangerous, Lead). A creature that is
 tapped, can't block or may block no attacker is required nothing. Costs to block (CR 509.1d) are data in the question
 (`BlockRequirements::costs`, one `BlockCost` per block and ability that taxes it), from the static abilities that make blocking
 cost something (`CardDef::block_costs`, a `BlockCostRule` asked of each allowed block: Hipparion's "can't block creatures with
@@ -5014,9 +5037,10 @@ Vehicle's counters do not modify it while it is not a creature, and begin applyi
 Unlike counters remain different kinds even if their P/T changes cancel numerically. Only the +1/+1 and -1/-1 pair
 annihilates as a state-based action (CR 704.5q); +2/+2 and -2/-2 counters remain for costs, removal, and proliferate.
 The existing counter put/remove paths, event records, journal, replacement effects, and layer-cache invalidation are
-shared by the new kinds. `Obj::has_counters` caches whether the private counter array is nonempty; only the existing
-put/remove/clear paths maintain it, avoiding a scan of every kind on each layer query. The flag follows the array
-through the journal. Focused native regressions cover each printed delta, mixed counters, animation, ability loss,
+shared by the new kinds. An object keeps only the kinds it has (`object/counters.rs`): up to four in its row,
+in `CounterKind` order, and past those in a box, so its size does not depend on how many kinds there are, `Obj::has_counters`
+scans nothing on each layer query, and equality, hashing and listing do not depend on the order the counters were put on.
+Focused native regressions cover each printed delta, mixed counters, animation, ability loss,
 base-setting and switching, graveyard cards, numerical boundaries, annihilation, and undo/redo.
 
 ### Keyword counters
@@ -5038,10 +5062,7 @@ the keyword is printed, granted or a counter's. Suspend (CR 702.62a) is a core k
 suspend's upkeep and last-counter abilities (`intrinsic::SUSPEND_UPKEEP`, `SUSPEND_CAST`), which function in exile with
 their intervening "if"s as conditions (CR 603.4), so "suspended" (CR 702.62b) is the object's, not its card's. Not built, because no card in content needs them: exalted counters
 (exalted is a triggered ability each card prints, `triggers::EXALTED`), counters of a keyword's variants ("hexproof from
-white", CR 122.1b), and keyword counters on a card in a zone other than the battlefield. Adding ten counter kinds made
-every object 20 bytes larger (the dense counter array); the benchmark measured 6.12-6.56 us per decision before and
-6.28-7.12 us after, alternating the two builds on a busy machine (2026-10-16), and as much with the layer-6 work turned
-off, so the cost is the larger row.
+white", CR 122.1b), and keyword counters on a card in a zone other than the battlefield.
 
 ### Merged permanents and mutate
 

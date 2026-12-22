@@ -1,0 +1,21 @@
+{
+  "name": "Voldaren Pariah",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nSacrifice three other creatures: Transform this creature.\nMadness {B}{B}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Abolisher of Bloodlines",
+    "type": "Creature — Eldrazi Vampire",
+    "power": 6,
+    "toughness": 5,
+    "oracleText": "Flying\nWhen this creature transforms into Abolisher of Bloodlines, target opponent sacrifices three creatures of their choice.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

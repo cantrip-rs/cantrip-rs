@@ -1,0 +1,52 @@
+# River Heralds' Boon, "up to one target Merfolk" with no controller limit: on turn three Bot1 puts the creature counter on its own
+# Llanowar Elves and the Merfolk counter on Bot2's Coral Merfolk. Bot1's Llanowar Elves is refused in the Merfolk slot, since it is
+# not a Merfolk. The Elves becomes 2/2 and Bot2's Coral Merfolk 3/2.
+
+[Bot1 Deck]
+Mox Emerald
+Island
+Llanowar Elves
+River Heralds' Boon
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Coral Merfolk
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.River Heralds' Boon.Cast
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Coral Merfolk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot2.Battlefield.Coral Merfolk.Power = 3
+Bot2.Battlefield.Coral Merfolk.Toughness = 2

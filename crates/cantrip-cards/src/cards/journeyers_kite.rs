@@ -1,0 +1,14 @@
+use cantrip_api::*;
+use cantrip_mechanics::lands;
+use cantrip_oracle as oracle;
+
+/// "Search your library for a basic land card, reveal it, put it into your hand, then shuffle" (CR 701.23). The quality
+/// "basic land card" lets the player find none (CR 701.23b); the library is shuffled either way.
+fn search_basic_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    lands::search_basic_land_to_hand(g, item.controller, item.object)
+}
+
+pub static CARD: CardDef = CardDef {
+    abilities: &[ability(cost("{3}, {T}"), search_basic_land, "{3}, {T}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.")],
+    ..oracle::JOURNEYERS_KITE
+};

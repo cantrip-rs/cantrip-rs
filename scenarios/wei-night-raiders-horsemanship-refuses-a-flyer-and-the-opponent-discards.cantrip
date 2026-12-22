@@ -1,0 +1,37 @@
+# Wei Night Raiders {2}{B}{B} 2/2 horsemanship (CR 702.31b): Bot2's Ornithopter flies but has no horsemanship, so it cannot block (CR 509.1b).
+# Its damage to Bot2 (18) makes Bot2, the player dealt the damage, discard a card of its choice (CR 701.9): Bot2 holds 7, then 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Wei Night Raiders
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wei Night Raiders.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Wei Night Raiders > Bot2)
+! Bot2.Block(Ornithopter > Wei Night Raiders)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Choose(Island)
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 5

@@ -1,0 +1,46 @@
+# Perennial Behemoth: "You may play lands from your graveyard" (CR 305.1). Marsh Flats fetches a Plains on turn 1 and goes to the
+# graveyard, and the Behemoth is cast for {5}. On turn 3 Bot1 may not cast the Black Lotus in its graveyard (not a land), but plays the
+# Marsh Flats from there. That was the turn's land play (CR 305.2), so the Island in hand may not be played as well.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Perennial Behemoth
+Marsh Flats
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Marsh Flats.Play
+Bot1.Battlefield.Marsh Flats.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Perennial Behemoth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Black Lotus; Marsh Flats
+! Bot1.Graveyard.Black Lotus.Cast
+Bot1.Graveyard.Marsh Flats.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Pearl; Plains; Marsh Flats; Perennial Behemoth
+Bot1.Battlefield.Perennial Behemoth.Power = 2
+Bot1.Battlefield.Perennial Behemoth.Toughness = 7

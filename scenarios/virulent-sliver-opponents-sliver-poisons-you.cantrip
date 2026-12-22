@@ -1,0 +1,31 @@
+# Poisonous 1 is granted to every Sliver creature, under either controller (CR 613.1f, 702.70a): Bot2's Virulent Sliver,
+# cast on turn 2, attacks Bot1 on turn 4 with no blocker, so Bot1 gets the poison counter (life 20 to 19) and Bot2 gets
+# none.
+
+[Bot1 Deck]
+Island x20
+[Bot2 Deck]
+Virulent Sliver
+Forest
+Forest x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Virulent Sliver.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Virulent Sliver > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Poison = 1
+Bot2.Poison = 0

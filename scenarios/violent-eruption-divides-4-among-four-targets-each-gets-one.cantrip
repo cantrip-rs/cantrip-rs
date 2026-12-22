@@ -1,0 +1,41 @@
+# Violent Eruption: 4 damage divided among any number of targets, each at least 1 (CR 601.2d). With four targets, each gets exactly 1:
+# Bot2's Memnite (1/1) dies, Bot2's Ornithopter (0/2) survives with 1 damage, and both players lose 1 life.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mountain
+Violent Eruption
+Island x17
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Violent Eruption.Cast
+Bot1.Divide(Bot2.Battlefield.Memnite: 1; Bot2.Battlefield.Ornithopter: 1; Bot2: 1; Bot1: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard = Memnite

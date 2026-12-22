@@ -1,0 +1,6 @@
+{
+  "name": "Surveyor's Scope",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{T}, Exile this artifact: Search your library for up to X basic land cards, where X is the number of players who control at least two more lands than you. Put those cards onto the battlefield, then shuffle."
+}

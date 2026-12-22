@@ -1,0 +1,57 @@
+# Iceberg Cancrix: "Whenever another snow permanent you control enters, you may have target player mill two cards" (CR 603.2, 701.17a).
+# The Cancrix's own entering, Bot2's Snow-Covered Forest and Bot1's nonsnow Memnite trigger nothing. In turn 3 Snow-Covered Island enters
+# and Bot1 has Bot2 mill two; Icehide Golem enters and Bot1, aiming at itself, declines as the ability resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Iceberg Cancrix
+Memnite
+Snow-Covered Island
+Icehide Golem
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iceberg Cancrix.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Forest.Play
+? Stack.Count = 0
+
+[T3 Bot1.Main1]
+? Bot2.Graveyard.Count = 0
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 0

@@ -47,7 +47,7 @@ impl Seen {
     fn of(cx: &Cx, id: ObjectId) -> Seen {
         let chars = cx.chars(id);
         let mana_value = cantrip_api::mana_value_as_permanent(&|c| cx.card(c), cx.s(), id, &chars);
-        let mut row = *cx.s().obj(id);
+        let mut row = cx.s().obj(id).clone();
         (row.token, row.card_copy, row.timestamp, row.world_since) = (false, false, 0, 0);
         row.token_faces = cantrip_state::TokenFaces::Card;
         // A token that is a copy of a double-faced card has the copiable values of both its faces (CR 707.8a): the characteristics
@@ -314,7 +314,7 @@ fn ways(card: CardId, cast: Cast, declines: bool) -> Vec<Result<Way, String>> {
             // face-down spell is face up (CR 707.2).
             g.state.update_obj(copy, |o| o.spent = spent);
             if cast == Cast::FaceDown {
-                let was = *g.state.obj(original);
+                let was = g.state.obj(original).clone();
                 g.state.update_obj(copy, |o| (o.card, o.copy, o.face_down, o.marks.face_down_as) = (card, None, true, was.marks.face_down_as));
             }
             let frame = Frame::new(FrameKind::Resolve { serial: g.state.stack.last().expect("the copy").serial });

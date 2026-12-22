@@ -1,0 +1,11 @@
+{
+  "name": "Eidolon of Astral Winds",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment Creature — Spirit",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Vigilance\nConstellation — Whenever this creature or another enchantment you control enters, choose target creature you control. Until end of turn, that creature has base power and toughness 4/4 and gains flying.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

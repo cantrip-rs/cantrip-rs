@@ -1,0 +1,67 @@
+# Toxin Sliver: "It can't be regenerated." Bot1's Quick Sliver deals 1 combat damage to Bot2's Grizzly Bears, which the
+# Regeneration enchanting it has already given a shield this turn. The 1 damage does not kill a 2/2, so only Toxin's trigger
+# does, and the shield does not save it (CR 701.19c).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Toxin Sliver
+Quick Sliver
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Regeneration
+Mox Emerald
+Mox Pearl
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Toxin Sliver)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Regeneration.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Quick Sliver > Bot2)
+Bot2.Block(Grizzly Bears > Quick Sliver)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Regeneration.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Forest.Tapped = true
+Bot2.Graveyard = Regeneration; Grizzly Bears

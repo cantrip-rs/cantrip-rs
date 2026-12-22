@@ -1,0 +1,8 @@
+{
+  "name": "Ohran Viper",
+  "manaCost": "{1}{G}{G}",
+  "type": "Snow Creature — Snake",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to a creature, destroy that creature at end of combat.\nWhenever this creature deals combat damage to a player, you may draw a card."
+}

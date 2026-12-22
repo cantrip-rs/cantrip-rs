@@ -1,0 +1,49 @@
+# Soulless Revival, {1}{B}: "target creature card from your graveyard". With both mana ready, Bot1's Shock (no creature
+# card) and the Ornithopter card in Bot2's graveyard (not Bot1's) are refused; the Ornithopter card in Bot1's own
+# graveyard returns to Bot1's hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Ornithopter
+Shock
+Soulless Revival
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Soulless Revival.Cast(Bot1.Graveyard.Shock)
+! Bot1.Hand.Soulless Revival.Cast(Bot2.Graveyard.Ornithopter)
+Bot1.Hand.Soulless Revival.Cast(Bot1.Graveyard.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Soulless Revival; Shock
+Bot2.Graveyard = Ornithopter; Shock
+Bot1.Hand = Island; Island; Island; Ornithopter

@@ -1,0 +1,54 @@
+# Prepare // Fight, Prepare half (CR 701.26a, 611.2a, 702.15): "Untap target creature. It gets +2/+2 and gains lifelink until end of turn."
+# Prepare costs {1}{W}: Plains and Mox Pearl. Bot1's Llanowar Elves taps for mana first (Tapped = true), then Prepare untaps it and makes it
+# a 3/3 lifelink until end of turn. Prepare is an instant and goes to the graveyard whole.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Prepare // Fight
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prepare // Fight.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Prepare)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Keywords = Lifelink
+Bot1.Graveyard = Prepare // Fight

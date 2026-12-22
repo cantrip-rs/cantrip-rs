@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// is another zone and does not count.
 fn itself_with_eight_cards_in_your_graveyard(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     let state = q.state();
-    source == affected && state.zone(Zone::graveyard(state.obj(source).controller)).len() >= 8
+    source == affected && state.graveyard_cards(state.obj(source).controller).count() >= 8
 }
 
 pub static CARD: CardDef = CardDef {

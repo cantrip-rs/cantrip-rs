@@ -1,0 +1,8 @@
+{
+  "name": "Synapse Sliver",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a Sliver deals combat damage to a player, its controller may draw a card."
+}

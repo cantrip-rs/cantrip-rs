@@ -1,0 +1,56 @@
+# Sygg, River Guide: "{1}{W}: Target Merfolk you control gains protection from the color of your choice until end of turn." On turn 3
+# Bot1 activates it on Sygg itself (the only Merfolk it controls, so the target is Sygg) and chooses black. Bot2's Concealing Curtains
+# (black, 0/4) cannot block Sygg (the refusal, CR 702.16b, 509.1b); Sygg deals 2 to Bot2 (CR 702.16a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Sygg, River Guide
+Island x20
+
+[Bot2 Deck]
+Swamp
+Concealing Curtains
+Swamp x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sygg, River Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Concealing Curtains.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sygg, River Guide.Activate(Sygg, River Guide)
+Bot1.Colors(Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sygg, River Guide.Keywords = Islandwalk
+Bot1.Attack(Sygg, River Guide > Bot2)
+! Bot2.Block(Concealing Curtains > Sygg, River Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Concealing Curtains.Damage = 0

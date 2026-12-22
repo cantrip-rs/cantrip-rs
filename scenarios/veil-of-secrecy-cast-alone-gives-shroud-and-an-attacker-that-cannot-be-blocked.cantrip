@@ -1,0 +1,42 @@
+# Veil of Secrecy ({1}{U}, no splice) on Bot1's Memnite before attackers: Bot2 can't target it with Shock (shroud, CR
+# 702.18a) but could the Ornithopter, and Bot2's Ornithopter can't block it, though it could block the other attacker.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Memnite
+Ornithopter
+Veil of Secrecy
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Veil of Secrecy.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Veil of Secrecy

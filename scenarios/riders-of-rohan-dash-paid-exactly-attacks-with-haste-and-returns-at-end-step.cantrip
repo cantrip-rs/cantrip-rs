@@ -1,0 +1,66 @@
+# Riders of Rohan's dash {4}{R}{W} (CR 702.109a) paid exactly on turn 7 by Mountain (R), Plains (W) and Island, Mox Jet, Mox Ruby, Mox
+# Pearl for the four generic, leaving the pool empty. It has haste, so the Riders and both Human Knight tokens it makes attack for 8.
+# At the beginning of the end step the Riders returns to its owner's hand (the dash return); the two tokens stay on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Riders of Rohan
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Riders of Rohan.Cast(Ability: Dash)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Attack(Riders of Rohan > Bot2; Human Knight Token#1 > Bot2; Human Knight Token#2 > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 20
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Human Knight Token#1.Tapped = true

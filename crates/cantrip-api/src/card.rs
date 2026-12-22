@@ -128,6 +128,10 @@ pub struct Entering {
     /// object it is by then (CR 400.7; `Query::made_by`). Made by the engine as it arrives, so an entry sent elsewhere makes
     /// none (`instead`, CR 614.1a), and `object`, what it is still leaving from, is never the name kept. Tibalt, Cosmic Impostor.
     pub emblem: Option<CardId>,
+    /// "If it's neither day nor night, it becomes day as this permanent enters" (CR 603.6d, 614.12, 732.1;
+    /// `cantrip_mechanics::day_night::becomes_day_as_enters`): done by the engine as it arrives, so an entry sent elsewhere
+    /// makes it nothing (`instead`, CR 614.1a).
+    pub becomes_day: bool,
     /// It enters attached to this permanent (CR 303.4f): an Aura entering from the stack, or choosing its host as it
     /// is put onto the battlefield (CR 303.4g).
     pub attach: Option<ObjectId>,
@@ -189,6 +193,7 @@ impl Entering {
             chosen_number: None,
             chosen_object: None,
             emblem: None,
+            becomes_day: false,
             attach: None,
             attach_player: None,
             x: 0,
@@ -850,7 +855,8 @@ pub struct TargetSpec {
     /// "If this spell was kicked, instead choose ..." (CR 702.33a, 601.2b-c) or "If this spell was bargained, ..." (CR
     /// 702.166a): the slot's smallest and largest number of targets when the spell was kicked or bargained (its optional
     /// additional cost paid), or the ability's source was kicked, in place of `min` and `max`. The cost is announced before the
-    /// targets are chosen, so the slot is asked once it is known (`TargetSpec::when_paid`).
+    /// targets are chosen, so the slot is asked once it is known (`TargetSpec::when_paid`). A bound of `ANOTHER_EACH` is the
+    /// printed one and one more for each time it was.
     pub if_paid: Option<(u32, u32)>,
     /// "If the gift was promised, instead choose ..." (CR 702.174a, 601.2b-c): the slot's smallest and largest number of
     /// targets when the spell's gift was promised, in place of `min` and `max`. The gift is announced before the targets
@@ -869,8 +875,10 @@ pub struct TargetSpec {
     /// given, `Game::reflexive_trigger_counted`; `StackItem::counted`). A candidate the rule refuses by itself is no legal
     /// target, and a slot whose fewest targets no set the rule allows reaches has no legal choice (CR 601.2c). The targets
     /// are judged together as they are chosen, as they are changed or chosen anew (CR 115.7), and again as the spell or
-    /// ability resolves (CR 608.2b): a set the rule no longer allows, a target that has left read as it last was, makes
-    /// every target of the slot illegal (Nethroi, Apex of Death's and Run Away Together's rulings). The rule judges the
+    /// ability resolves (CR 608.2b): a set the rule no longer allows makes every target of the slot illegal (Nethroi, Apex of
+    /// Death's ruling). Of "any number of" or "up to N" targets only those still legal alone are judged (V.A.T.S.'s ruling);
+    /// of a fixed number ("two target creatures controlled by different players") an illegal one still counts, one that has
+    /// left read as it last was (Run Away Together's and Unbury's rulings). The rule judges the
     /// objects among the targets; a player chosen for the slot is neither judged nor counted by it. `None` asks nothing.
     pub together: Option<Part>,
     /// "Target [thing] of an opponent's choice" (CR 601.7, 602.3): an opponent of the controller chooses the slot's
@@ -909,7 +917,8 @@ impl TargetSpec {
     /// "X target lands" is `min` and `max` both `COUNTED`, "up to X targets" is `min` 0 and `max` `COUNTED`. For a
     /// reflexive triggered ability given a count (`Game::reflexive_trigger_counted`), it is that count: "up to that
     /// many target creatures" (CR 603.12). A triggered ability may read it instead from its trigger event's amount
-    /// (`TriggeredDef::counted_by_amount`) or from the game as it is put on the stack (`TriggeredDef::counted_by`).
+    /// (`TriggeredDef::counted_by_amount`), and an activated or triggered ability from the game as it is put on the stack
+    /// (`ActivatedDef::counted_by`, `TriggeredDef::counted_by`).
     pub const COUNTED: u32 = u32::MAX;
 
     /// "Any number of targets" (CR 115.1d): as many as there are legal ones to choose - no stack item holds fewer.
@@ -922,6 +931,10 @@ impl TargetSpec {
     /// choose, so the others keep their places (CR 800.4a). Its `min` is 0.
     pub const EACH_OPPONENT: u32 = u32::MAX - 2;
 
+    /// A bound of `if_paid` that is this is the slot's own `min` or `max` and one more for each time the spell was kicked:
+    /// "choose another target for each time this spell was kicked" (CR 702.33d, 601.2c, `another_for_each_kick`).
+    pub const ANOTHER_EACH: u32 = u32::MAX - 1;
+
     /// Whether a legal target must exist to announce at all (CR 601.2c): a counted slot may be of zero.
     pub const fn required(&self) -> bool {
         self.min > 0 && self.min != TargetSpec::COUNTED
@@ -931,8 +944,11 @@ impl TargetSpec {
     /// times kicked, or 1 for a bargain): with the bounds `if_paid` gives when it was (CR 702.33a, 702.166a, 601.2c),
     /// otherwise as printed.
     pub const fn when_paid(self, paid: u32) -> TargetSpec {
+        const fn bound(given: u32, printed: u32, paid: u32) -> u32 {
+            if given == TargetSpec::ANOTHER_EACH { printed.saturating_add(paid) } else { given }
+        }
         match self.if_paid {
-            Some((min, max)) if paid > 0 => TargetSpec { min, max, if_paid: None, ..self },
+            Some((min, max)) if paid > 0 => TargetSpec { min: bound(min, self.min, paid), max: bound(max, self.max, paid), if_paid: None, ..self },
             _ => self,
         }
     }
@@ -1000,6 +1016,8 @@ pub enum PermanentAction {
     Exile,
     /// "Tap N untapped [permanents] you control" (CR 118.3, 701.26a).
     Tap,
+    /// "Untap N tapped [permanents] you control" (CR 118.3, 701.26b).
+    Untap,
 }
 
 impl Cost {
@@ -1042,6 +1060,12 @@ impl Cost {
     /// This cost without its {T}: what is left of it to judge where the tap is judged apart.
     pub fn without_tap(self) -> Cost {
         Cost { parts: self.parts.retain(|p| !p.rule.does.taps_source()), ..self }
+    }
+
+    /// Whether it has {Q} (CR 107.6): a part untaps its source (`pay::source::UNTAP`). It is no {T}: what is tapped for mana, or
+    /// kept for its {T}, is not (CR 106.12).
+    pub const fn untaps(&self) -> bool {
+        self.parts.any(crate::pay::What::Source, crate::pay::Act::Untap, crate::pay::Zones::NONE)
     }
 
     /// Whether a part exerts the cost's source: "Exert this permanent" (CR 701.43a, `pay::source::EXERT`).
@@ -1344,6 +1368,11 @@ impl Cost {
         Cost::chosen(&crate::pay::chosen::TAP, count, filter)
     }
 
+    /// Untap `count` tapped permanents you control that pass the filter, as a cost (CR 118.3): `pay::chosen::UNTAP`.
+    pub const fn untap_tapped(count: u32, filter: ObjectFilter) -> Cost {
+        Cost::chosen(&crate::pay::chosen::UNTAP, count, filter)
+    }
+
     /// Return `count` permanents you control that pass the filter to their owners' hands: `pay::chosen::RETURN`.
     pub const fn return_to_hand(count: u32, filter: ObjectFilter) -> Cost {
         Cost::chosen(&crate::pay::chosen::RETURN, count, filter)
@@ -1509,6 +1538,10 @@ pub struct ActivatedDef {
     /// X ("target creature card in your graveyard with mana value X": Likeness Looter): never with the action, even for
     /// one slot of one target.
     pub late_targets: bool,
+    /// "Up to X target ..., where X is the number of verse counters on this enchantment": a `TargetSpec::COUNTED` bound reads this
+    /// number, which its text says rather than its controller announcing it, as its targets are chosen (CR 601.2c by way of
+    /// 602.2b) - before the costs that may sacrifice the source are paid (CR 601.2h). None where the bound reads the X announced.
+    pub counted_by: Option<fn(&dyn Query, &Asker) -> u32>,
     /// Plot's special action (CR 702.170a, 116.2k): "plotting cards" is named as a class by a card that changes its cost
     /// (Doc Aurlock, Grizzled Genius).
     pub plot: bool,
@@ -1625,6 +1658,7 @@ impl ActivatedDef {
         paid_for_mana_by: None,
         equip: false,
         late_targets: false,
+        counted_by: None,
         plot: false,
         cycling: false,
         ninjutsu: false,
@@ -1790,6 +1824,43 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
     ]
     .into_iter()
     .find_map(|(has, what)| has.then_some(what))
+}
+
+/// "Splice onto [quality] [cost]" (CR 702.47a): "You may reveal this card from your hand as you cast a [quality] spell. If you do,
+/// that spell gains the text of this card's rules text and you pay [cost] as an additional cost to cast that spell."
+#[derive(Clone, Copy)]
+pub struct Splice {
+    pub onto: SpliceOnto,
+    pub cost: Cost,
+}
+
+/// The [quality] of the spells a card is spliced onto (CR 702.47a).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SpliceOnto {
+    Arcane,
+    InstantOrSorcery,
+}
+
+impl SpliceOnto {
+    /// Whether a spell of these card types and subtypes has the quality.
+    pub fn met_by(self, types: TypeSet, subtypes: &SubtypeSet) -> bool {
+        match self {
+            SpliceOnto::Arcane => subtypes.has(Subtype::Arcane),
+            SpliceOnto::InstantOrSorcery => types.has(CardType::Instant) || types.has(CardType::Sorcery),
+        }
+    }
+}
+
+impl Splice {
+    /// "Splice onto Arcane [cost]".
+    pub const fn onto_arcane(cost: Cost) -> Splice {
+        Splice { onto: SpliceOnto::Arcane, cost }
+    }
+
+    /// "Splice onto instant or sorcery [cost]".
+    pub const fn onto_instant_or_sorcery(cost: Cost) -> Splice {
+        Splice { onto: SpliceOnto::InstantOrSorcery, cost }
+    }
 }
 
 /// A terminal color-combination instruction (CR 106.4, 608.2c-d). The preparation runs fully and
@@ -1971,6 +2042,10 @@ pub enum AbilityDef {
     BlockAllowance(BlockAllowanceDef),
     /// Parameterized banding keyword (CR 702.22), held in the ordinary ability slots.
     BandsWithOthers(BandsWithOthersDef),
+    /// Absorb N (CR 702.64a), held in the ordinary ability slots: each instance the creature damage would be dealt to has is a
+    /// prevention effect of its own (CR 702.64c), whatever gave it and wherever that is now, which the core orders with the
+    /// other effects that would change the damage (CR 616.1). One of a card's `delayed` list, the ones it gives.
+    Absorb(AbsorbDef),
     /// A static ability an effect or another static ability gives an object that makes triggered abilities trigger an additional
     /// time (CR 603.2d, 613.1f): "Equipped creature has 'If a creature dying causes a triggered ability of this creature or an
     /// emblem you own to trigger, that ability triggers an additional time.'" It is one of a card's `delayed` list
@@ -1997,6 +2072,13 @@ pub type BandQuality = fn(&dyn Query, ObjectId) -> bool;
 #[derive(Clone, Copy)]
 pub struct BandsWithOthersDef {
     pub quality: BandQuality,
+    pub text: &'static str,
+}
+
+/// "Absorb N" (CR 702.64a): how much of the damage a source would deal to the creature at one time it prevents (CR 702.64b).
+#[derive(Clone, Copy)]
+pub struct AbsorbDef {
+    pub n: u32,
     pub text: &'static str,
 }
 
@@ -2049,6 +2131,7 @@ impl AbilityDef {
             AbilityDef::RegenerationBan(ban) => ban.text,
             AbilityDef::BlockAllowance(allowance) => allowance.text,
             AbilityDef::BandsWithOthers(bands) => bands.text,
+            AbilityDef::Absorb(absorb) => absorb.text,
             AbilityDef::TriggersAgain(again) => again.text,
             AbilityDef::GrantedWay(way) => way.text,
         }
@@ -2082,8 +2165,12 @@ pub enum WayKind {
     /// Evoke (CR 702.74a), the card's own or one a permanent gives it (`GrantedWay::kind`): "if its evoke cost was paid" asks
     /// which of them it was.
     Evoke,
+    /// Blitz (CR 702.152a): "as long as this permanent's blitz cost was paid" asks it.
+    Blitz,
     /// Freerunning (CR 702.173a): "cast for its freerunning cost" asks it.
     Freerunning,
+    /// Prowl (CR 702.76a): "if its prowl cost was paid" asks it.
+    Prowl,
     /// Sneak (CR 702.190a): "if his sneak cost was paid" asks it of the permanent the spell became.
     Sneak,
     /// Mutate (CR 702.140a): cast for it, the card is a mutating creature spell (`mutating_face`) that targets a non-Human
@@ -2095,6 +2182,10 @@ pub enum WayKind {
     Dash,
     /// Impending (CR 702.176a): "if this permanent's impending cost was paid" asks it.
     Impending,
+    /// Spectacle (CR 702.137a): "if its spectacle cost was paid" asks it of the permanent the spell became.
+    Spectacle,
+    /// Emerge (CR 702.119a): "if this creature's emerge cost was paid" asks it of the permanent the spell became.
+    Emerge,
 }
 
 impl WayKind {
@@ -2196,11 +2287,13 @@ impl Divide {
 ///
 /// A kicker whose cost is not mana (Kicker - Sacrifice an artifact or creature, CR 702.33a) is announced the same way, but
 /// paying it is being kicked: `cantrip_mechanics::kicker::non_mana` sets `kicked` instead of `paid`, and every rule that reads "if this spell
-/// was kicked" reads it.
+/// was kicked" reads it. On a card that has a `kicker` too it is the second of "Kicker [cost 1] and/or [cost 2]" (CR 702.33b,
+/// `cantrip_mechanics::kicker::and_or`): paying it kicks the spell once more and makes it `paid`, which says which kicker was paid
+/// (CR 702.33f).
 #[derive(Clone, Copy)]
 pub struct OptionalCost {
     pub cost: Cost,
-    /// Paying it kicks the spell (CR 702.33a): the spell is `kicked` once rather than `paid`.
+    /// Paying it kicks the spell (CR 702.33a): the spell is `kicked` once rather than `paid` (both, beside a `kicker`).
     pub kicker: bool,
     /// Paid any number of times (CR 702.56a: replicate's "you may pay [cost] any number of times"): the count is
     /// announced before any target, as a multikicker's is, and the trigger of the ability that offers it fires with how
@@ -2843,8 +2936,8 @@ pub struct BlockersInstead {
 pub type OpenSet = fn(&dyn Query, &Asker, Target, ObjectId) -> bool;
 
 /// What a `LastingRule` says of each permanent it applies to: the rules read of one object (`EffectKind`'s `CantBlock` and
-/// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Can't attack", "can't
-/// be blocked" and "blocks if able" join it with the first printed card that says one of a set. Two are about cards outside the
+/// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Can't be
+/// blocked" and "blocks if able" (whichever attacker) join it with the first printed card that says one of a set. Two are about cards outside the
 /// battlefield rather than permanents: "can't be played" and "revealed in a hand".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LastingRuleKind {
@@ -2868,6 +2961,12 @@ pub enum LastingRuleKind {
     /// blocking it, however many do (as `CardDef::must_be_blocked` of a printed ability), and so none of an attacker no creature may
     /// block. A rule of the game about an open set, so it reaches creatures that arrive later (CR 611.2c). Joraga Invocation.
     MustBeBlocked,
+    /// "[The set] able to block [that creature] do so" (CR 509.1c): each creature the rule takes in blocks the creature the
+    /// effect's words named (the rule's `about`, `Target::Object`) if able, one requirement for each such effect and each of
+    /// those creatures the restrictions let block it as blockers are declared (as `CardDef::block_requirements` of a printed
+    /// ability, Lure). A rule of the game about an open set, so it reaches a creature that arrives, untaps or becomes one after
+    /// the effect began (CR 611.2c). Dangerous (Armed // Dangerous) and Lead (Destined // Lead).
+    MustBlockTheOneNamed,
     /// "Doesn't untap during [its controller's] untap step" (CR 502.3), as `EffectKind::DoesntUntap` reads it: in the untap
     /// step of the player who controls the permanent, and with `Duration::DuringNextUntapStepOf`, only in that player's.
     /// Exhaustion, Mana Vapors.
@@ -3237,6 +3336,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::RegenerationBan(ban) => ban.text,
         AbilityDef::BlockAllowance(allowance) => allowance.text,
         AbilityDef::BandsWithOthers(bands) => bands.text,
+        AbilityDef::Absorb(absorb) => absorb.text,
         AbilityDef::TriggersAgain(again) => again.text,
         AbilityDef::GrantedWay(way) => way.text,
     }
@@ -4042,6 +4142,14 @@ pub type CompanionCondition = fn(&dyn Query, &StartingDeck) -> bool;
 /// being the source's controller (CR 701.15b).
 pub type GoadRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that requires creatures to attack if able (CR 508.1d): asked, while the object that has it is on the
+/// battlefield with its abilities, of each creature that could be declared an attacker; true makes one requirement on it, to
+/// attack anything. "Enchanted creature ... attacks each combat if able" (Mogis's Warhound) says something of the creature and
+/// gives it no ability (CR 613.11), so a creature that loses its abilities still must, and one with none still has none. An
+/// ability the creature itself has, printed or gained ("this creature attacks each combat if able"), is `Chars::must_attack`
+/// instead; a resolved spell or ability's requirement is `LastingRuleKind::MustAttack`.
+pub type AttackRequirement = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// A card: characteristics from the Oracle data, behavior as code.
 #[derive(Clone, Copy)]
 pub struct CardDef {
@@ -4170,7 +4278,7 @@ pub struct CardDef {
     /// the graveyard for its bestow cost, and the card is not otherwise cast from there.
     pub bestow_from_graveyard: bool,
     /// A restriction on when this spell may be cast at all (CR 601.3): "Cast this spell only before the combat damage
-    /// step". Judged for every way of casting it, from any zone.
+    /// step". Judged for every way of casting it, from any zone, and for this face alone: an Adventure has its own.
     pub cast_only_if: Option<Condition>,
     /// A split card (CR 709): its two halves, each a card of its own that is the spell on the stack when it is cast
     /// (CR 709.3). The card itself has both halves' characteristics together in every other zone (CR 709.4). The
@@ -4383,9 +4491,8 @@ pub struct CardDef {
     /// order can ever be told apart, and nobody is asked. A card that creates an object whose text reads it declares it too.
     /// `cantrip-cards/tests/graveyard_order_matches_oracle.rs` holds it to the Oracle text.
     pub reads_graveyard_order: bool,
-    /// Splice onto Arcane (CR 702.47): the cost paid to add this card's spell effect to an Arcane spell as it is cast. The
-    /// spell ability it adds must have no targets.
-    pub splice: Option<ManaCost>,
+    /// Splice (CR 702.47): the cost paid to add this card's text to a spell as it is cast, its targets chosen with the spell's.
+    pub splice: Option<Splice>,
     /// A dungeon card (CR 309): for each room, the rooms the arrows from it lead to (CR 309.5a); a room with none is
     /// the bottommost. The room's ability is the ability of the same index, and its name and text the label.
     pub dungeon: &'static [&'static [u8]],
@@ -4414,6 +4521,9 @@ pub struct CardDef {
     /// Its static abilities that keep creatures from attacking, or from attacking a given player, planeswalker or battle
     /// (CR 508.1c), while it is on the battlefield.
     pub attack_rules: &'static [AttackRule],
+    /// Its static abilities that require creatures to attack (CR 508.1d), while it is on the battlefield with its abilities
+    /// (`AttackRequirement`).
+    pub attack_requirements: &'static [AttackRequirement],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
     /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
@@ -4779,6 +4889,7 @@ impl CardDef {
         must_be_blocked: &[],
         block_costs: &[],
         attack_rules: &[],
+        attack_requirements: &[],
         combat_groups: &[],
         attack_costs: &[],
         attack_cost_rules: &[],
@@ -5238,6 +5349,7 @@ rule_lists! {
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
         BlockRequirements => |d| d.block_requirements.len(),
+        AttackRequirements => |d| d.attack_requirements.len(),
         MustBeBlocked => |d| d.must_be_blocked.len(),
         SkipSteps => |d| d.skip_steps.len(),
         CombatGroups => |d| d.combat_groups.len(),
@@ -5385,12 +5497,15 @@ pub struct CardTable {
     /// objects were given is looked for only when one might have been.
     pub grants_ways: Vec<bool>,
     pub any_granted_ways: bool,
+    /// Which cards list absorb to give (`AbilityDef::Absorb` in `delayed`): what a creature was given is looked for only when one
+    /// might have been.
+    pub grants_absorb: Vec<bool>,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
     pub resolved: Listeners,
-    /// Which cards have replacement or prevention effects of static abilities (CR 614, 615), and whether any does: events
-    /// look for sources only when one might be.
+    /// Which cards have replacement or prevention effects of static abilities (CR 614, 615), or list absorb to give
+    /// (`grants_absorb`), and whether any does: events look for sources only when one might be.
     pub replaces: Vec<bool>,
     pub any_replaces: bool,
     /// Which cards have a replacement effect of a static ability on mana a permanent tapped for mana produces (CR 106.12b,
@@ -6073,6 +6188,14 @@ impl CardTable {
             // A play rule given to an object is one ability, named by its place in `delayed`: never printed among its
             // abilities (a card prints its own in `play_rules`), and never an "as long as" holding others.
             assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::PlayRule(_))), "{}: a play rule a card prints is in its play_rules", card.name);
+            // Absorb is found among what cards list to give, on the battlefield or by a resolved effect (`replace::possible`): one a
+            // card has itself, or gives from another zone, would not be.
+            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::Absorb(_))), "{}: absorb is only given, from its delayed", card.name);
+            assert!(
+                !card.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_))) || card.statics.iter().all(|s| s.from == ZoneKind::Battlefield),
+                "{}: absorb is given from the battlefield",
+                card.name
+            );
             // Nor the other two that are only ever given, which a card prints in `additional_triggers` and `granted_ways`
             // (`layers::given_possible` looks for them among what cards list to give).
             assert!(
@@ -6241,7 +6364,9 @@ impl CardTable {
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
-        let replaces: Vec<bool> = cards.iter().map(|c| !c.replacements.is_empty() || !c.preventions.is_empty()).collect();
+        let grants_absorb: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_)))).collect();
+        let replaces: Vec<bool> =
+            cards.iter().zip(&grants_absorb).map(|(c, &absorb)| !c.replacements.is_empty() || !c.preventions.is_empty() || absorb).collect();
         let any_replaces = replaces.iter().any(|&r| r);
         let mana_replaces: Vec<bool> =
             cards.iter().map(|c| c.replacements.iter().any(|r| r.kind == ReplacementKind::ManaProduction)).collect();
@@ -6426,6 +6551,7 @@ impl CardTable {
             any_granted_additional_triggers,
             grants_ways,
             any_granted_ways,
+            grants_absorb,
             trigger_on_stack,
             resolved,
             replaces,
@@ -6949,7 +7075,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
         }
     }
 
@@ -6968,7 +7094,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
         }
     }
 
@@ -7104,6 +7230,17 @@ fn rebound_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 #[cfg(test)]
 mod tests {
     use super::{read_zone_words as zone_words, ZoneWords};
+
+    /// "Choose any target, then choose another target for each time this spell was kicked" (CR 702.33d, 601.2c): the printed
+    /// number and one more for each kick, at both ends, where a plain `if_paid` gives the numbers themselves.
+    #[test]
+    fn a_slot_has_another_target_for_each_kick() {
+        let bounds = |slot: super::TargetSpec, paid| { let s = slot.when_paid(paid); (s.min, s.max) };
+        let one = crate::target(|_, _, _| true);
+        let each = one.another_for_each_kick();
+        assert_eq!([0, 1, 2, 300].map(|kicks| bounds(each, kicks)), [(1, 1), (2, 2), (3, 3), (301, 301)]);
+        assert_eq!([0, 1, 2].map(|kicks| bounds(one.if_paid(0, 5), kicks)), [(1, 1), (0, 5), (0, 5)]);
+    }
 
     /// The words read from a zone-change trigger condition (`CardTable::new`): only its condition, a list's commas included,
     /// is read, and "from anywhere other than ..." is about leaving the zones it doesn't name.

@@ -1,0 +1,40 @@
+# Skulking Killer {3}{B}: "When this creature enters, target creature an opponent controls gets -2/-2 until end of turn if that opponent
+# controls no other creatures." Bot2 has only Ornithopter (0/2), so the one legal target is not asked (lone target, CR 115.1) and the
+# condition holds on resolution: -2/-2 makes its toughness 0 and it dies (CR 704.5f, CR 608.2c). Mox Jet and Black Lotus pay the four mana.
+
+[Bot1 Deck]
+Skulking Killer
+Mox Jet
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skulking Killer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Skulking Killer.Power = 4

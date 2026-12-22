@@ -1,0 +1,5 @@
+{
+  "name": "Geothermal Crevice",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}.\n{T}, Sacrifice this land: Add {B}{G}."
+}

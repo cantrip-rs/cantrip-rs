@@ -1,0 +1,58 @@
+# Giant Killer cast straight from hand for {W} (CR 202.2) on turn 1 is a 1/2 that is not in exile. On turn 5 its ability,
+# "{1}{W}, {T}: Tap target creature.", taps Bot2's Alpine Grizzly, which then reads as tapped.
+
+[Bot1 Deck]
+Giant Killer
+Plains x24
+
+[Bot2 Deck]
+Mox Emerald
+Alpine Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Giant Killer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Giant Killer.Activate(Bot2.Battlefield.Alpine Grizzly)
+? Bot1.Battlefield.Giant Killer.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Alpine Grizzly.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Giant Killer.Power = 1
+Bot1.Battlefield.Giant Killer.Toughness = 2
+Bot2.Battlefield.Alpine Grizzly.Power = 4

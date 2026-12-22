@@ -1,0 +1,58 @@
+# Suspicious Stowaway by day (CR 702.145d, 509.1b, 603.1, 121.1): Bot1's Stowaway enters on turn 1 and makes it day. Bot2 casts Llanowar
+# Elves on turn 2, so turn 3 stays day. "This creature can't be blocked": Bot2's Elves may not block it (refused). The Stowaway deals 1
+# combat damage to Bot2 (20 to 19), so "draw a card, then discard a card" triggers: the draw is the Island from the top, and Bot1 chooses a
+# Mountain to discard. Black Lotus was sacrificed on turn 1, so the graveyard holds only it and the discarded
+# Mountain, and the hand of five after the turn-3 draw is five again.
+
+[Bot1 Deck]
+Black Lotus
+Suspicious Stowaway
+Island
+Island
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Suspicious Stowaway.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Suspicious Stowaway.Power = 1
+? Bot1.Battlefield.Suspicious Stowaway.Keywords = CantBeBlocked; Daybound
+? Bot1.Battlefield.Suspicious Stowaway.Transformed = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Suspicious Stowaway > Bot2)
+[T3 Bot1.Blockers]
+! Bot2.Block(Llanowar Elves > Suspicious Stowaway)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot2.Life = 19
+Bot1.Graveyard = Mountain; Black Lotus
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Suspicious Stowaway.Power = 1

@@ -1,0 +1,59 @@
+# Cascade Seer: "scry X, where X is the number of creatures in your party." Fugitive Wizard and Cascade Seer are both Wizards and fill
+# one role between them (CR 700.8b), so the party is one and the scry looks at one card: Lightning Bolt (line 10, on top after the
+# turn-3 and turn-5 draws) goes to the bottom, and Counterspell, the next card, is the top card afterwards. A scry of two would also
+# look at Counterspell, which the arrangement would reject.
+
+[Bot1 Deck]
+Island
+Fugitive Wizard
+Cascade Seer
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cascade Seer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Counterspell; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Lightning Bolt

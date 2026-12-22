@@ -1,0 +1,72 @@
+# Phyrexian Driver's +1/+1 on other Mercenaries (Bog Smugglers 2/2, Hired Claw 1/2) lasts until end of turn (CR 514.2): the same
+# turn-7 entry as the pump scenario, then on Bot2's turn 8 Bog Smugglers is 2/2 again, Hired Claw is 1/2 again, and the Driver is 1/1.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Bog Smugglers
+Phyrexian Driver
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Mountain
+Hired Claw
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Hired Claw.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Bog Smugglers.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Phyrexian Driver.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Bog Smugglers.Power = 2
+Bot1.Battlefield.Phyrexian Driver.Power = 1
+Bot2.Battlefield.Hired Claw.Power = 1

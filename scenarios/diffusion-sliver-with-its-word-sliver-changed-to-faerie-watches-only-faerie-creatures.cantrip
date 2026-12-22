@@ -1,0 +1,79 @@
+# Diffusion Sliver's "Sliver creature" is a word of its text (CR 612.1): after Artificial Evolution changes Sliver to Faerie in it, Bot2's Shock at Bot1's
+# Metallic Sliver triggers nothing and kills it. Disenchant at Bot1's Bitterblossom, a Faerie that is no creature, triggers nothing either.
+# A Shock at Diffusion itself, now a Faerie creature, triggers and is countered.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Diffusion Sliver
+Metallic Sliver
+Artificial Evolution
+Bitterblossom
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Shock
+Shock
+Disenchant
+Mountain
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Mox Pearl)
+Bot1.Hand.Diffusion Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Diffusion Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Faerie)
+Bot1.Hand.Bitterblossom.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Metallic Sliver)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Bitterblossom)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Diffusion Sliver)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield = Diffusion Sliver; Omniscience
+Bot1.Graveyard = Bitterblossom; Metallic Sliver; Artificial Evolution; Show and Tell; Black Lotus

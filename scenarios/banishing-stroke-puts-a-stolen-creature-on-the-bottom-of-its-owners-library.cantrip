@@ -1,0 +1,45 @@
+# Banishing Stroke's miracle {W} (CR 702.94a) at a creature that is no artifact, the Savannah Lions Bot2 took from Bot1 with Control Magic:
+# they go to the bottom of the library of their owner, Bot1, not of Bot2, who controlled them.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Mox Jet
+Plains x4
+Banishing Stroke
+Swamp
+Forest
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Island x4
+Island
+Swamp
+Forest
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Savannah Lions)
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Banishing Stroke
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Library = Swamp; Forest; Savannah Lions
+Bot2.Library = Swamp; Forest
+Bot2.Battlefield = Island
+Bot2.Graveyard = Control Magic; Black Lotus

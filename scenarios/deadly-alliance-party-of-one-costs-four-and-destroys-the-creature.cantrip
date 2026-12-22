@@ -1,0 +1,57 @@
+# Deadly Alliance ({4}{B}, instant): "This spell costs {1} less to cast for each creature in your party." With Cabal Evangel (Cleric)
+# the only creature in the party, it costs {3}{B}: four mana (Swamp, Mox Jet, Mox Pearl, Mox Ruby) pays it exactly. Its target is
+# chosen on cast (Cabal Evangel or Triton Shorethief); Triton Shorethief is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Cabal Evangel
+Deadly Alliance
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Triton Shorethief
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadly Alliance.Cast(Bot2.Battlefield.Triton Shorethief)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Triton Shorethief
+Bot1.Battlefield.Cabal Evangel.Power = 2

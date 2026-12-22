@@ -1,0 +1,29 @@
+# Mind Peel without buyback costs {B}, paid by one Swamp. "Target player discards a card." A player is a legal target, so Bot1 may
+# target itself (CR 115.1). Bot1 chooses the discard from its own hand: the Island. Mind Peel then goes to the graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Mind Peel
+Island
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mind Peel.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Graveyard = Mind Peel; Island
+Bot1.Battlefield = Swamp

@@ -1,0 +1,66 @@
+# Rob the Hoard: "Return target artifact, enchantment, or legendary card from your graveyard to your hand." Bot1's graveyard holds
+# Black Lotus, Savannah Lions and the Holy Strength that was on it. The Lions are none of the three, and Bot2's Black Lotus is in
+# another graveyard: both are refused. On turn 3 Bot1 takes Holy Strength, an enchantment that is not legendary, and on turn 5 its
+# second Dragon takes the Lotus, an artifact that is not.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Savannah Lions
+Holy Strength
+Crystal Dragon
+Crystal Dragon
+Mox Pearl
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Holy Strength.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Crystal Dragon.Cast(Savannah Lions; Ability: Rob the Hoard)
+! Bot1.Hand.Crystal Dragon.Cast(Bot2.Graveyard.Black Lotus; Ability: Rob the Hoard)
+Bot1.Hand.Crystal Dragon.Cast(Holy Strength; Ability: Rob the Hoard)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Savannah Lions; Black Lotus
+? Bot1.Hand.Holy Strength.Colors = White
+
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Crystal Dragon.Cast(Bot1.Graveyard.Black Lotus; Ability: Rob the Hoard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Black Lotus.Colors.Count = 0
+Bot1.Graveyard = Savannah Lions
+Exile = Crystal Dragon; Crystal Dragon

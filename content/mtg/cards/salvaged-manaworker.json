@@ -1,0 +1,8 @@
+{
+  "name": "Salvaged Manaworker",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{1}: Add one mana of any color. Activate only once each turn."
+}

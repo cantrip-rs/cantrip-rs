@@ -1,0 +1,5 @@
+{
+  "name": "Mouth of Ronom",
+  "type": "Snow Land",
+  "oracleText": "{T}: Add {C}.\n{4}{S}, {T}, Sacrifice this land: It deals 4 damage to target creature. ({S} can be paid with one mana from a snow source.)"
+}

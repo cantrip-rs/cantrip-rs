@@ -1,0 +1,8 @@
+{
+  "name": "Tidal Courier",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, reveal the top four cards of your library. Put all Merfolk cards revealed this way into your hand and the rest on the bottom of your library in any order.\n{3}{U}: This creature gains flying until end of turn."
+}

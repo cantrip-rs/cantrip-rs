@@ -1,0 +1,73 @@
+# Salvage Scout: "{W}, Sacrifice this creature: Return target artifact card from your graveyard to your hand." There is no
+# {T}: breaking // Entering fills each player's graveyard. On turn 3 the Scout, attacking and so tapped, still pays. Shock
+# (not an artifact card) and Lotus Petal (in Bot2's graveyard) are refused, and Sol Ring comes back.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mox Pearl
+Salvage Scout
+Plains x2
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Duress
+Plains x21
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Salvage Scout.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Salvage Scout > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Salvage Scout.Activate(Bot1.Graveyard.Shock)
+! Bot1.Battlefield.Salvage Scout.Activate(Bot2.Graveyard.Lotus Petal)
+Bot1.Battlefield.Salvage Scout.Activate(Bot1.Graveyard.Sol Ring)
+? Bot1.Mana =
+? Bot1.Battlefield.Salvage Scout = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Sol Ring
+Bot2.Life = 20

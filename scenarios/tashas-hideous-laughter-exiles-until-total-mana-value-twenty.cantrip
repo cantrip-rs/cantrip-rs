@@ -1,0 +1,32 @@
+# Tasha's Hideous Laughter ({1}{U}{U}, paid with Mox Sapphire, Island and Mox Pearl) makes Bot2 exile cards from the top of its
+# library until the total mana value of those exiled is 20 or more. Bot2's draw for turn 2 is an Island; the ten Counterspells
+# (mana value 2 each) exiled make exactly 20, so the walk stops and six Islands and two Counterspells remain: 8 cards.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Tasha's Hideous Laughter
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x8
+Counterspell x12
+Island x6
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tasha's Hideous Laughter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 8

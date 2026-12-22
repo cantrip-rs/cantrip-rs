@@ -1,0 +1,41 @@
+# Abandon Reason's madness cost is {1}{R} (CR 702.35a). Faithless Looting ({R}) discards it into exile; the two Mountains and Mox Ruby
+# make three mana: one R for Looting, then Mountain's R and Mox Ruby's generic mana for the madness cost, exactly. Memnite gets +1/+0.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Memnite
+Faithless Looting
+Abandon Reason
+Island x17
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Abandon Reason; Island)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Graveyard = Abandon Reason; Faithless Looting; Island
+Exile.Count = 0

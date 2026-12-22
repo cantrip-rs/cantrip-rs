@@ -1,0 +1,50 @@
+# Tyvar's Stand, {X}{G} instant (CR 115.1, 107.3a): "Target creature you control" cannot take Bot2's Llanowar Elves, so that cast is
+# refused with the mana in play to pay for it. The real cast on Bot1's own Llanowar Elves with X = 1 makes it a 2/2 with hexproof and
+# indestructible; Bot2's Llanowar Elves stays a 1/1 with no keywords.
+
+[Bot1 Deck]
+Tyvar's Stand
+Mox Emerald
+Llanowar Elves
+Fyndhorn Elves
+Forest x22
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Tyvar's Stand.Cast(Bot2.Battlefield.Llanowar Elves; X: 1)
+Bot1.Hand.Tyvar's Stand.Cast(Bot1.Battlefield.Llanowar Elves; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = Hexproof; Indestructible
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,56 @@
+# Emperor Mihail II (CR 401.5, 601.3, 603.2, 118.12): Bot1 may look at the top card at any time and cast Merfolk spells from the top
+# of its library. Turn 1 Black Lotus pays for Mihail. On turn 3 the draw step takes the Plains and Mindspring Merfolk is now on top, so
+# Bot1 casts it from the library with one Island's {U}; the Mihail trigger then asks to pay {1} and Bot1 pays with the second Island,
+# so exactly one 1/1 Merfolk token appears under Bot1's control beside Mindspring Merfolk.
+
+[Bot1 Deck]
+Black Lotus
+Emperor Mihail II
+Island
+Island
+Island
+Island
+Island
+Plains
+Mindspring Merfolk
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emperor Mihail II.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Sees.Bot1.LibraryTop = Mindspring Merfolk
+? Bot1.Battlefield.Merfolk Token = (absent)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Library.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Merfolk Token.Power = 1
+Bot1.Battlefield.Merfolk Token.Toughness = 1
+Bot1.Battlefield.Mindspring Merfolk.Power = 1
+Bot1.Battlefield.Emperor Mihail II.Power = 3

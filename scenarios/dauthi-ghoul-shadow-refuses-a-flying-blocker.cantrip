@@ -1,0 +1,32 @@
+# Shadow (CR 702.28b): Bot2's Ornithopter has flying but not shadow, so it cannot block the Ghoul (CR 509.1b). The 1/1 Ghoul's unblocked
+# damage takes Bot2 from 20 to 19.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Dauthi Ghoul
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dauthi Ghoul.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dauthi Ghoul > Bot2)
+! Bot2.Block(Ornithopter > Dauthi Ghoul)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19

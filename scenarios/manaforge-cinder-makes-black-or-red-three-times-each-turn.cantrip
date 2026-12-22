@@ -1,0 +1,42 @@
+# Manaforge Cinder: "{1}: Add {B} or {R}. Activate no more than three times each turn." Turn 1 Bot1 casts the Cinder off Mox Jet's black, then makes
+# black, red and black with three activations; each {1} is paid from the single mana left in the pool by the one before. A fourth activation the same
+# turn is refused, though Mox Pearl is untapped and could pay {1}. On turn 3 the limit has reset and the ability makes red again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Manaforge Cinder
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Manaforge Cinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Manaforge Cinder.Activate(Color: Black)
+? Bot1.Mana = {B}
+Bot1.Battlefield.Manaforge Cinder.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Battlefield.Manaforge Cinder.Activate(Color: Black)
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Manaforge Cinder.Activate(Color: Red)
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Manaforge Cinder.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Mox Emerald.Tapped = true

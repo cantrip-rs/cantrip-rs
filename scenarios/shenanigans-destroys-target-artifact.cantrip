@@ -1,0 +1,38 @@
+# Shenanigans (CR 701.8a) destroys target artifact: cast on turn 5 at Arcane Signet, cast on turn 3 with two Mountains. The
+# Signet goes to the graveyard, and Shenanigans goes to the graveyard above it.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Arcane Signet
+Shenanigans
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Arcane Signet.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shenanigans.Cast(Bot1.Battlefield.Arcane Signet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arcane Signet = (absent)
+Bot1.Graveyard = Shenanigans; Arcane Signet

@@ -1,0 +1,94 @@
+# Lighthouse Chronologist (CR 711.2a, CR 603.4): at level 6 (one below LEVEL 7+) the end-step trigger's condition is false, so on Bot2's
+# turn 6 end step there is no extra turn. Bot1's turn 7 is its normal turn and turn 8 is Bot2's (Bot2 plays a Mountain there; with an
+# extra turn granted, turn 8 would be Bot1's and the play would be refused).
+
+[Bot1 Deck]
+Island x3
+Mox Sapphire
+Lighthouse Chronologist
+Island x20
+
+[Bot2 Deck]
+Mountain x7
+Mountain x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lighthouse Chronologist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lighthouse Chronologist.Power = 1
+? Bot1.Battlefield.Lighthouse Chronologist.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lighthouse Chronologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lighthouse Chronologist.Counters.Level = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lighthouse Chronologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lighthouse Chronologist.Counters.Level = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lighthouse Chronologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lighthouse Chronologist.Counters.Level = 3
+? Bot1.Battlefield.Lighthouse Chronologist.Power = 1
+? Bot1.Battlefield.Lighthouse Chronologist.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lighthouse Chronologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lighthouse Chronologist.Counters.Level = 4
+? Bot1.Battlefield.Lighthouse Chronologist.Power = 2
+? Bot1.Battlefield.Lighthouse Chronologist.Toughness = 4
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lighthouse Chronologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lighthouse Chronologist.Counters.Level = 5
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lighthouse Chronologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lighthouse Chronologist.Counters.Level = 6
+? Bot1.Battlefield.Lighthouse Chronologist.Power = 2
+? Bot1.Battlefield.Lighthouse Chronologist.Toughness = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Turn = 7
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Turn = 8
+Bot2.Hand.Mountain.Play
+
+[Expect]
+Bot1.Battlefield.Lighthouse Chronologist.Counters.Level = 6
+Bot1.Battlefield.Lighthouse Chronologist.Power = 2
+Bot1.Battlefield.Lighthouse Chronologist.Toughness = 4

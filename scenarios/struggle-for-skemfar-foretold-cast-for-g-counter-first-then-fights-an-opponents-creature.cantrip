@@ -1,0 +1,59 @@
+# Struggle for Skemfar foretold on turn 1 for {2} (Mox Pearl and Mox Jet), then cast from exile on turn 3 for its foretell cost {G}.
+# Bot1's Ornithopter (0/2) gets the +1/+1 counter first, so it is 1/3 when it fights Bot2's Ornithopter (0/2): Bot2's Ornithopter
+# takes 1 damage (the counter's power, CR 608.2c) and Bot1's takes none. Exile is empty after the cast.
+
+[Bot1 Deck]
+Struggle for Skemfar
+Mox Pearl
+Mox Jet
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Struggle for Skemfar.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Struggle for Skemfar.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Exile =

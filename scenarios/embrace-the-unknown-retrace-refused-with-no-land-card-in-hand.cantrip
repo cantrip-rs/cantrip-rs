@@ -1,0 +1,42 @@
+# Embrace the Unknown's retrace (CR 702.81a) needs a land card in hand to discard as well as {2}{R}. On turn 5 Bot1 casts it
+# from hand with three Mountains, exiling two cards. On turn 7 its hand holds only Lightning Bolts, with three Mountains
+# untapped: the retrace is refused for want of a land card, and nothing is exiled.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Embrace the Unknown
+Lightning Bolt x8
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Embrace the Unknown.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+! Bot1.Graveyard.Embrace the Unknown.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 2
+Bot1.Graveyard = Embrace the Unknown

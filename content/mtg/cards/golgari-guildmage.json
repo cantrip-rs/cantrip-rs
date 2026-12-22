@@ -1,0 +1,8 @@
+{
+  "name": "Golgari Guildmage",
+  "manaCost": "{B/G}{B/G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{4}{B}, Sacrifice a creature: Return target creature card from your graveyard to your hand.\n{4}{G}: Put a +1/+1 counter on target creature."
+}

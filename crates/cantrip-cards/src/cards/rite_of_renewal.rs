@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 fn card_in_their_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
     let Target::Object(id) = t else { return false };
     let Some(Target::Player(player)) = q.chosen_targets().iter().copied().find(|chosen| matches!(chosen, Target::Player(_))) else { return false };
-    q.obj(id).zone == Zone::graveyard(player) && q.obj(id).became.is_none()
+    q.obj(id).zone == Zone::graveyard(player) && q.obj(id).is_card() && q.obj(id).became.is_none()
 }
 
 /// "Return up to two target permanent cards from your graveyard to your hand. Target player shuffles up to four target cards

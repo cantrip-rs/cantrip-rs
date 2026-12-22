@@ -1,0 +1,43 @@
+# If the amassed Army has left the battlefield, Foray of Orcs uses its power as it last was there (CR 608.2h). Bot2 kills the 2/2
+# Orc Army with Shock in response to the second ability, and Phyrexian Walker (0/3) still takes 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Foray of Orcs
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Foray of Orcs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Orc Army Token)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Orc Army Token = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 2

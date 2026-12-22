@@ -1,0 +1,45 @@
+# Hollowhead Sliver: "Sliver creatures you control have "{T}, Discard a card: Draw a card."" (CR 613.1f). Bot1's Hollowhead is summoning sick on turn 1
+# (CR 302.6), so its tap is refused ("Cost: short"). On turn 3 it discards a Mountain as a cost, then draws; the discard is a cost, paid before
+# the draw. Bot1: three Mountains in hand before, three after; the Lotus and the discarded Mountain go to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Hollowhead Sliver
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hollowhead Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hollowhead Sliver.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Hollowhead Sliver.Activate
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Hand.Count = 3
+? Bot1.Graveyard.Count = 2
+? Bot1.Battlefield.Hollowhead Sliver.Tapped = true
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Hollowhead Sliver.Tapped = true

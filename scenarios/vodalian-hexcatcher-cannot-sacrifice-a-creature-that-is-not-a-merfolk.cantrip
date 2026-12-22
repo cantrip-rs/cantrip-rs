@@ -1,0 +1,42 @@
+# Vodalian Hexcatcher: "Sacrifice a Merfolk" (CR 701.21a). Bot1 may choose its other Merfolk to pay the cost and not its
+# Memnite; Bot2, with no mana left, can't pay {1}, so its Lightning Bolt is countered.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Vodalian Hexcatcher
+Merfolk of the Pearl Trident
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vodalian Hexcatcher.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Vodalian Hexcatcher.Activate(Lightning Bolt)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Merfolk of the Pearl Trident
+Bot2.Graveyard = Lightning Bolt

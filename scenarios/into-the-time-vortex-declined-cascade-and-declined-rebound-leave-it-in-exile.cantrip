@@ -1,0 +1,54 @@
+# Into the Time Vortex is cast from hand on turn 3 off four Moxen and a Mountain. Bot1 declines the cascade cast, so
+# Lightning Bolt is not cast: the exiled Island, Enlisted Wurm and Lightning Bolt all go to the bottom of the library.
+# The Vortex is still exiled as it resolves (rebound). At turn 5's upkeep Bot1 declines to cast it from exile, so it
+# stays in exile and never reaches the graveyard. Bot2 stays at 20. The expectations are read at turn 5's upkeep, before the
+# draw step, so the library still holds all 16 cards: the three declined cards went back to the bottom.
+
+[Bot1 Deck]
+Into the Time Vortex
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Mountain
+Island
+Island
+Enlisted Wurm
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Into the Time Vortex.Cast
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 20
+Exile.Count = 1
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 16

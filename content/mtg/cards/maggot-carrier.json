@@ -1,0 +1,8 @@
+{
+  "name": "Maggot Carrier",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each player loses 1 life."
+}

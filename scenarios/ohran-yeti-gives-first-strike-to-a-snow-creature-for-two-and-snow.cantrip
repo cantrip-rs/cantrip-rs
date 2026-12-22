@@ -1,0 +1,55 @@
+# {2}{S}: Target snow creature gains first strike until end of turn (CR 702.7a, 611.2a). Karplusan Wolverine is a snow creature,
+# so Ohran Yeti's ability can target it: on turn 5 a Snow-Covered Mountain pays {S} and a Mountain and Mox Jet pay {2}, and the
+# Wolverine gains first strike. On turn 7 it has no keywords.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Karplusan Wolverine
+Mountain
+Ohran Yeti
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Hand.Karplusan Wolverine.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ohran Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ohran Yeti.Activate(Target: Bot1.Battlefield.Karplusan Wolverine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Karplusan Wolverine.Keywords = FirstStrike
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Karplusan Wolverine.Keywords = (absent)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Karplusan Wolverine.Keywords = (absent)
+Bot1.Battlefield.Ohran Yeti.Power = 3

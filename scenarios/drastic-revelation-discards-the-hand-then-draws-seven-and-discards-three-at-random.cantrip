@@ -1,0 +1,37 @@
+# Drastic Revelation {2}{U}{B}{R}: three cards are in hand after Lotus, Mox Ruby and Mox Jet are cast, and all three are discarded.
+# Then seven are drawn and three discarded at random, leaving four. The graveyard holds Lotus, Drastic Revelation, the three
+# discarded from hand, and the three random discards: eight cards.
+
+[Bot1 Deck]
+Drastic Revelation
+Black Lotus
+Mox Ruby
+Mox Jet
+Island
+Mountain
+Forest
+Plains
+Swamp
+Island
+Mountain
+Plains
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Drastic Revelation.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 8

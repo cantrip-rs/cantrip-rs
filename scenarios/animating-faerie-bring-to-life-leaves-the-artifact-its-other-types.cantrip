@@ -1,0 +1,47 @@
+# Bring to Life: "Target noncreature artifact you control becomes a 0/0 artifact creature." Firdoch Core, a Kindred Artifact with
+# changeling, keeps the types it has (CR 205.2a) beside the new one. Mox Sapphire, which has no creature type, gets none.
+
+[Bot1 Deck]
+Black Lotus
+Animating Faerie
+Animating Faerie
+Firdoch Core
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Animating Faerie.Cast(Bot1.Battlefield.Firdoch Core; Ability: Bring to Life)
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Animating Faerie.Cast(Bot1.Battlefield.Mox Sapphire; Ability: Bring to Life)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Subtypes = (absent)
+? Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact; Creature
+? Bot1.Battlefield.Firdoch Core.Subtypes.Count = 1
+
+[Expect]
+Bot1.Battlefield.Firdoch Core.Power = 4
+Bot1.Battlefield.Mox Sapphire.Power = 4

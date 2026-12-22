@@ -1,0 +1,48 @@
+# "When this creature enters, create a 0/1 white Goat creature token." (CR 603.1) and "Sacrifice another creature: Scry 1."
+# (CR 118.3, 701.22). Bot1 casts Woe Strider from hand, the Goat arrives, then Bot1 sacrifices the Goat to scry 1. The
+# Mountain on top goes to the bottom.
+
+[Bot1 Deck]
+Woe Strider
+Swamp
+Mox Jet
+Mox Ruby
+Mountain
+Island
+Island
+Mountain
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Woe Strider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goat Token.Power = 0
+? Bot1.Battlefield.Goat Token.Toughness = 1
+? Bot1.Battlefield.Goat Token.Colors = White
+Bot1.Battlefield.Woe Strider.Activate
+Bot1.Choose(Goat Token)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+? Bot1.Library.Count = 2
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Goat Token = (absent)
+Bot1.Library = Island; Mountain

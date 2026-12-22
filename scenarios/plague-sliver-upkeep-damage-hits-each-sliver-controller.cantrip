@@ -1,0 +1,61 @@
+# Plague Sliver: all Slivers have "At the beginning of your upkeep, this permanent deals 1 damage to you." Bot1's Plague Sliver
+# hurts Bot1 at Bot1's turn-3 upkeep; Bot2's Quick Sliver (a Sliver Bot2 controls, granted the ability) hurts Bot2 at Bot2's turn-4
+# upkeep, not Bot1 (life 19 / 19). Turn transitions use explicit passes, as Y'shtola's scenario does.
+
+[Bot1 Deck]
+Plague Sliver
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plague Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 19

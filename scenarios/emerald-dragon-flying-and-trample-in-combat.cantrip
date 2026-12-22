@@ -1,0 +1,61 @@
+# Emerald Dragon, cast from hand for {4}{G}{G} on turn 6 with a Black Lotus (three green) and three Forests (CR 601.2f), attacks on turn 8.
+# Flying (CR 702.9b): Bot1's Memnite, which has no flying, can't block it (refused). Bot1's Ornithopter, which has flying, can. Trample
+# (CR 702.19b): the Dragon's 4 damage assigns lethal damage (2) to the 0/2 Ornithopter and the other 2 to Bot1, who goes 20 to 18.
+
+[Bot1 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Emerald Dragon
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Emerald Dragon.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Emerald Dragon > Bot1)
+! Bot1.Block(Memnite > Emerald Dragon)
+Bot1.Block(Ornithopter > Emerald Dragon)
+[T8 Bot2.Blockers]
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Life = 18
+Bot1.Graveyard = Ornithopter
+Bot2.Battlefield.Emerald Dragon.Damage = 0

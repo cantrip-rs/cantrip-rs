@@ -1,0 +1,74 @@
+# Lullmage Mentor: "Tap seven untapped Merfolk you control: Counter target spell." On turn 4 Bot1 controls six Merfolk, the
+# Mentor one of them, and the ability can't be paid for Bot2's Memnite, a Merfolk of Bot2's and Bot1's Ornithopter
+# notwithstanding. On turn 6 a seventh, cast on turn 5, makes it seven: the Memnite is countered, all seven are tapped (CR
+# 118.3, 602.2b), and an ability of Bot1's countered the spell, so the Mentor's own trigger makes a Merfolk.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lullmage Mentor
+Merfolk of the Pearl Trident
+Ancestral Recall
+Mox Sapphire
+Merfolk of the Pearl Trident
+Merfolk of the Pearl Trident
+Merfolk of the Pearl Trident
+Merfolk of the Pearl Trident
+Merfolk of the Pearl Trident
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lullmage Mentor.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Battlefield.Lullmage Mentor.Activate(Stack.Memnite; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Lullmage Mentor.Activate(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Lullmage Mentor.Tapped = true
+Bot1.Battlefield.Merfolk of the Pearl Trident#1.Tapped = true
+Bot1.Battlefield.Merfolk of the Pearl Trident#6.Tapped = true
+Bot2.Battlefield.Merfolk of the Pearl Trident.Tapped = false
+Bot1.Battlefield.Merfolk Token.Tapped = false

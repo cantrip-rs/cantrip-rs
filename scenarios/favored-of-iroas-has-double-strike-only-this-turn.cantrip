@@ -1,0 +1,39 @@
+# Favored of Iroas: "this creature gains double strike until end of turn." Turn 3: Exploration enters and the unblocked 2/2
+# deals its damage twice. On turn 5, with no enchantment entering, it deals 2.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Favored of Iroas
+Exploration
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Favored of Iroas.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Favored of Iroas.Keywords = DoubleStrike
+Bot1.Attack(Favored of Iroas > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Favored of Iroas > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Favored of Iroas.Keywords = (absent)

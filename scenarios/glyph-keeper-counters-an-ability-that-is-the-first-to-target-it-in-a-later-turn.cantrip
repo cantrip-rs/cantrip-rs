@@ -1,0 +1,58 @@
+# Glyph Keeper: "a spell or ability for the first time each turn". Bot2's Moment of Craving is the first to target it on turn 2 and is
+# countered. On turn 4 Prodigal Sorcerer's ability targets it, the first time that turn whatever happened on turn 2, so the ability is
+# countered (CR 701.6a) and deals no damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Glyph Keeper
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Moment of Craving
+Prodigal Sorcerer
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glyph Keeper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Glyph Keeper)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Moment of Craving
+? Bot2.Life = 20
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Glyph Keeper)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Prodigal Sorcerer.Tapped = true
+Bot1.Battlefield.Glyph Keeper.Damage = 0

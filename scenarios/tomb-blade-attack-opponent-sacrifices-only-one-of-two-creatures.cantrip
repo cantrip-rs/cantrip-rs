@@ -1,0 +1,55 @@
+# Tomb Blade: "a creature of their choice" is one creature (CR 608.2d). Bot2 controls a Phyrexian Walker and a Memnite, so choosing both
+# is refused; choosing the Walker alone makes Bot2 sacrifice it without losing life (20 to 15) and the Memnite stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Tomb Blade
+Island x19
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tomb Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Tomb Blade > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Phyrexian Walker; Memnite)
+Bot2.Choose(Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot2.Graveyard = Phyrexian Walker
+Bot2.Battlefield.Memnite.Power = 1

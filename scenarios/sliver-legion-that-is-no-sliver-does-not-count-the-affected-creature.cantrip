@@ -1,0 +1,43 @@
+# Under Conspiracy naming Goblin, Sliver Legion is no Sliver. Bot2's Metallic Sliver gets +1/+1 for each Sliver other than
+# itself: for Firdoch Core only, and not for itself or for the Legion.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Conspiracy
+Sliver Legion
+Firdoch Core
+Island x20
+
+[Bot2 Deck]
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Metallic Sliver)
+Bot1.Hand.Conspiracy.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Hand.Sliver Legion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sliver Legion.Subtypes = Goblin
+
+[Expect]
+Turn = 1
+Bot2.Battlefield.Metallic Sliver.Power = 2
+Bot2.Battlefield.Metallic Sliver.Toughness = 2
+Bot1.Battlefield.Sliver Legion.Power = 7

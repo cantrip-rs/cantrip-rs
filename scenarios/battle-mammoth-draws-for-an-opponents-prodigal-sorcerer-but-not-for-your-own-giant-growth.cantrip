@@ -1,0 +1,58 @@
+# "A spell or ability an opponent controls": Bot1's own Giant Growth on Battle Mammoth triggers nothing on turn 3; Bot2's Prodigal Sorcerer
+# ability aimed at it on turn 4 does, and Bot1 draws.
+
+[Bot1 Deck]
+Battle Mammoth
+Giant Growth
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Prodigal Sorcerer
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Battle Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Battle Mammoth)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Battle Mammoth)
+? Stack.Count = 2
+Bot1.Accept
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Battle Mammoth.Damage = 1

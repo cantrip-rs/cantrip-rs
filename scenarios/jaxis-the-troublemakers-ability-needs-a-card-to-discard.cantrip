@@ -1,0 +1,34 @@
+# With an empty hand Bot1 cannot discard a card, so Jaxis, the Troublemaker's ability cannot be activated even with {R},
+# haste and another creature to copy.
+
+[Bot1 Deck]
+Jaxis, the Troublemaker
+Gleemox x5
+Memnite
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Jaxis, the Troublemaker.Cast(Ability: Blitz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Jaxis, the Troublemaker.Activate(Bot1.Battlefield.Memnite; Cost: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite#2 = (absent)

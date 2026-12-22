@@ -1,0 +1,33 @@
+# Raven's Crime's retrace (CR 702.81a) needs a land card in hand. Bot1 cast it from hand on turn 3 with a Swamp; the turn
+# draws are Lightning Bolts and both Swamps were played, so on turn 5 the retrace is refused with a Swamp untapped and a
+# Bolt in hand. Bot2 keeps its seven cards.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Raven's Crime
+Lightning Bolt x6
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Raven's Crime.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Graveyard.Raven's Crime.Cast(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Raven's Crime

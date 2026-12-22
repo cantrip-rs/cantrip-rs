@@ -848,10 +848,12 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Crimes` (present once the player has committed a crime, CR 700.13): the spells, and the sources of the abilities,
   by which they committed one, in order, from the history - one per spell or ability however many of its targets were crimes
 - `BotN.Chose` (empty when nothing was told): the choices the player made as one of several players a spell or ability asks
-  in turn before acting on them together ("each player sacrifices a creature", CR 101.4), in order, as every player was told
+  in turn before acting on them together ("each player sacrifices a creature", CR 101.4), or that one event asked before it
+  happened and another player chose after (how each player's permanent enters, the effect applied first), in order, as every player was told
   each the moment it was made (CR 101.4b; `Event::Chose`) - an object by name (a card in a hidden zone too, which the other
   seats were told only as a card, CR 101.4a), a player as `BotN`, a card's option by its text (in the words it was offered
-  in: under a text change on the text offering it, the changed words, CR 612.1), a number, a "you may" as `Yes`
+  in: under a text change on the text offering it, the changed words, CR 612.1), a color, card name or subtype, the
+  effect applied first by the name of its object, a number, a "you may" as `Yes`
   or `No`, a choice that allowed none and chose none as `Nothing`, and a payment asked of them as `Paid` or `Declined`. One
   player's own choice as their spell or ability resolves is told to no one (what it does shows it), nor is a choice made in
   secret, nor one the rules made for them (the only creature they control). Checked between two players' choices

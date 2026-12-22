@@ -1,0 +1,41 @@
+# Silvergill Douser: "Target creature gets -X/-0 until end of turn, where X is the number of Merfolk and/or Faeries you
+# control." Bot1 controls one, the Douser; Bot2's Merfolk does not count (CR 109.5), so Bot2's Elvish Warrior (2/3) is 1/3 on
+# turn 3 and 2/3 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Silvergill Douser
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Warrior
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silvergill Douser.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Warrior.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Silvergill Douser.Activate(Bot2.Battlefield.Elvish Warrior)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Warrior.Power = 1
+? Bot2.Battlefield.Elvish Warrior.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Elvish Warrior.Power = 2
+Bot2.Battlefield.Elvish Warrior.Toughness = 3

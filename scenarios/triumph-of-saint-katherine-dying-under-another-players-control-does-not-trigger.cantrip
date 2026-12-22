@@ -1,0 +1,64 @@
+# Bot2 takes Bot1's Triumph of Saint Katherine with Control Magic on turn 2, and Bot1 kills it with Terror on turn 3. It goes to its
+# owner Bot1's graveyard, which is not "your graveyard" for Bot2, who controlled it (CR 109.5, 603.10a): nothing triggers, neither
+# library changes, and Triumph stays in the graveyard.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Triumph of Saint Katherine
+Mox Jet
+Swamp
+Terror
+Plains
+Island
+Swamp
+Mountain
+Forest
+Ornithopter
+Shock
+Memnite
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Island x4
+Plains
+Island
+Swamp
+Mountain
+Forest
+Ornithopter
+Shock
+Memnite
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Triumph of Saint Katherine.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Triumph of Saint Katherine)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Triumph of Saint Katherine.Power = 5
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terror.Cast(Bot2.Battlefield.Triumph of Saint Katherine)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Terror; Triumph of Saint Katherine; Black Lotus
+Bot1.Library = Island; Swamp; Mountain; Forest; Ornithopter; Shock; Memnite
+Bot2.Library = Island; Swamp; Mountain; Forest; Ornithopter; Shock; Memnite

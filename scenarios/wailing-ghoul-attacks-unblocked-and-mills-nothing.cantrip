@@ -1,0 +1,40 @@
+# Wailing Ghoul: "When this creature enters, mill two cards." It has no attack trigger. Bot1 casts it on turn 1 for {1}{B} with Mox Jet and
+# Mox Pearl; it mills Mox Ruby and Mox Sapphire. On turn 3 it attacks into an empty board: Bot2 takes 1 (20 -> 19) and Bot1's library is
+# unchanged by the attack (CR 701.17a). Bot1's library is 8 after the mill, 7 after its turn-3 draw, and stays 7.
+
+[Bot1 Deck]
+Wailing Ghoul
+Mox Jet
+Mox Pearl
+Swamp x4
+Mox Ruby
+Mox Sapphire
+Swamp x8
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wailing Ghoul.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wailing Ghoul > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Graveyard = Mox Sapphire; Mox Ruby
+Bot1.Library.Count = 7
+Bot2.Library.Count = 12

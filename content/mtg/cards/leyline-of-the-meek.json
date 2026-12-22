@@ -1,0 +1,6 @@
+{
+  "name": "Leyline of the Meek",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nCreature tokens get +1/+1."
+}

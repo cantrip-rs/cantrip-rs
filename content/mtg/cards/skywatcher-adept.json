@@ -1,0 +1,11 @@
+{
+  "name": "Skywatcher Adept",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Level up {3} ({3}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-2\n2/2\nFlying\nLEVEL 3+\n4/2\nFlying",
+  "keywords": [
+    "Flying"
+  ]
+}

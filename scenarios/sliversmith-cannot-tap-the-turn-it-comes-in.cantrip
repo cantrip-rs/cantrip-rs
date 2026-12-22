@@ -1,0 +1,32 @@
+# The {T} in the cost needs the creature to have been under Bot1's control since the start of the turn (CR 302.6, 602.5a):
+# Sliversmith is cast on turn 1 and its ability cannot be activated that turn, so no Metallic Sliver is created (refused),
+# and Bot1 keeps its four permanents and three cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Sliversmith
+Mountain
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sliversmith.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Sliversmith.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 3

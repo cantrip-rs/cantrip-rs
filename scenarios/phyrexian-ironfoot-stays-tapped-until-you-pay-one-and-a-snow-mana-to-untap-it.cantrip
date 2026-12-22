@@ -1,0 +1,43 @@
+# Phyrexian Ironfoot "doesn't untap during your untap step" (CR 502.3, 611.3a) and "{1}{S}: Untap this creature" (CR 701.26b,
+# 107.4h): Bot1 casts it on turn 1 with three Mox Pearls, attacks with it on turn 3 (it is tapped), and on turn 5 its controller's
+# untap step leaves it tapped. Its ability, paid with the Snow-Covered Plains' snow mana and a Plains, untaps it.
+
+[Bot1 Deck]
+Snow-Covered Plains
+Mox Pearl x3
+Phyrexian Ironfoot
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Phyrexian Ironfoot.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Phyrexian Ironfoot > Bot2)
+[T3 Bot1.End]
+? Bot1.Battlefield.Phyrexian Ironfoot.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Phyrexian Ironfoot.Tapped = true
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Phyrexian Ironfoot.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Ironfoot.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Phyrexian Ironfoot.Tapped = false
+Bot2.Life = 17

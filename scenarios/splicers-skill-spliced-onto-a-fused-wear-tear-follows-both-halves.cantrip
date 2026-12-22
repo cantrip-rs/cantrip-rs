@@ -1,0 +1,55 @@
+# Splice onto instant or sorcery (CR 702.47a) onto a fused split spell (CR 702.102b, 702.102d): Wear // Tear with fuse
+# ({1}{R} and {W}) and Splicer's Skill spliced for {3}{W}, seven mana in all. Wear destroys Bot2's Memnite, Tear its
+# Weaponize the Monsters, and Bot1 creates a 3/3 Golem. Splicer's Skill stays in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Plains
+Wear // Tear
+Splicer's Skill
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Ornithopter
+Weaponize the Monsters
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Weaponize the Monsters.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wear // Tear.Cast(Ability: Fuse)
+Bot1.Choose(Splicer's Skill)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Weaponize the Monsters)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Mox Ruby; Ornithopter
+Bot2.Graveyard = Weaponize the Monsters; Memnite
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Phyrexian Golem Token; Plains
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Hand = Island; Splicer's Skill
+Bot1.Graveyard = Wear // Tear; Black Lotus

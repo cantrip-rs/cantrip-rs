@@ -1,0 +1,34 @@
+# Looter il-Kor {1}{U} 1/1 shadow (CR 702.28b): Bot2's Ornithopter is a flyer with no shadow, so it cannot block (CR 509.1b). Its
+# damage to Bot2 (19) draws a card, then discards one (CR 603.2, 121.1, 701.9): 6 in hand before combat, 6 after.
+
+[Bot1 Deck]
+Black Lotus
+Looter il-Kor
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Looter il-Kor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Looter il-Kor > Bot2)
+! Bot2.Block(Ornithopter > Looter il-Kor)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Choose(Island)
+? Bot2.Life = 19
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 6

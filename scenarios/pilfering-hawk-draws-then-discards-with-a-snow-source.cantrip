@@ -1,0 +1,42 @@
+# Pilfering Hawk's {S}, {T} (CR 121.1, 701.9): on turn 5 Bot1 draws (the Forest, line 10) and then discards a card of its choice. The
+# discard is the Forest, so the hand is 6 again. The {S} is paid by the Snow-Covered Island, which untapped on turn 5.
+
+[Bot1 Deck]
+Pilfering Hawk
+Island
+Snow-Covered Island
+Island
+Island
+Island
+Island
+Mountain
+Swamp
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Pilfering Hawk.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Pilfering Hawk.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Pilfering Hawk.Tapped = true
+Bot1.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Graveyard = Forest

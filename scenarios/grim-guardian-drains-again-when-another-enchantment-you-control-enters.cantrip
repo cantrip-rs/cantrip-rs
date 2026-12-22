@@ -1,0 +1,44 @@
+# Grim Guardian: an enchantment entering under Bot1's control triggers it. Turn 1: Bot1 casts Grim Guardian as in the other scenario, Bot2 goes
+# to 19. Turn 3: Bot1 plays Island and casts Flood; the trigger makes Bot2 lose another life, to 18.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Grim Guardian
+Flood
+Island
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grim Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Flood.Types = Enchantment

@@ -1,0 +1,56 @@
+# Scrapwork Mutt's unearth {1}{R} (CR 702.84a): Bolted on turn 2, it is unearthed on turn 3 paid exactly from Mox Ruby (R) and Mox
+# Pearl (generic). It returns with haste and attacks for 2; its enters trigger is declined, and it is exiled at the beginning of the
+# end step instead of going to the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Scrapwork Mutt
+Island
+Mountain
+Plains
+Swamp
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scrapwork Mutt.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Scrapwork Mutt)
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Scrapwork Mutt
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Scrapwork Mutt.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Attack(Scrapwork Mutt > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Exile = Scrapwork Mutt
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Pearl
+Bot1.Hand = Island; Mountain; Plains; Swamp; Forest

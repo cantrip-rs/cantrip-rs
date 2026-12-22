@@ -1,0 +1,55 @@
+# Emerge {6}{G} (CR 702.119a) takes only generic mana off, and no more than there is (CR 118.7a): Autochthon Wurm, mana value
+# 15, put onto the battlefield by Show and Tell on turn 1, is worth more than the whole emerge cost of It of the Horrid Swarm,
+# and {G} is still to pay. With 4 red mana the cast is refused; {G} added, it is cast for exactly that, and the red mana is
+# left over.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Autochthon Wurm
+It of the Horrid Swarm
+Gleemox x2
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.It of the Horrid Swarm.Cast(Ability: Emerge; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.It of the Horrid Swarm.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+? Bot1.Mana = {R}{R}{R}{R}
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Autochthon Wurm; Show and Tell
+Bot1.Battlefield.It of the Horrid Swarm.Tapped = false
+Bot1.Battlefield.Insect Token#2.Power = 1

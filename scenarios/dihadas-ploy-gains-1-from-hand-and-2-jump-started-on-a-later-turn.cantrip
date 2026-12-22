@@ -1,0 +1,49 @@
+# Dihada's Ploy {1}{U}{B} draws two cards, discards one and gains 1 life for it (21). Two turns later it is jump-started:
+# the card discarded to cast it and the one it makes its controller discard are 2 cards discarded this turn, the first
+# turn's discard not among them (23), and it is exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Dihada's Ploy
+Forest
+Plains
+Swamp
+Lightning Bolt
+Island
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dihada's Ploy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Island; Lightning Bolt; Plains; Swamp
+Bot1.Choose(Forest)
+? Bot1.Life = 21
+? Bot1.Graveyard = Dihada's Ploy; Forest
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Dihada's Ploy.Cast
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand = Island; Lightning Bolt; Mountain; Mountain; Mountain
+Bot1.Graveyard = Swamp; Plains; Forest
+Exile = Dihada's Ploy

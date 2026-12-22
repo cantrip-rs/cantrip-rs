@@ -1,0 +1,6 @@
+{
+  "name": "Serra's Blessing",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have vigilance. (Attacking doesn't cause them to tap.)"
+}

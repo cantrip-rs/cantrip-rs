@@ -1,0 +1,8 @@
+{
+  "name": "Glyph Elemental",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bestow {1}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nLandfall — Whenever a land you control enters, put a +1/+1 counter on this permanent.\nEnchanted creature gets +1/+1 for each +1/+1 counter on this Aura."
+}

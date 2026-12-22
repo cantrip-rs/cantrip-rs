@@ -1,0 +1,65 @@
+# Bog Glider ({2}{B}, a flying Human Mercenary) has "{T}, Sacrifice a land: Search your library for a Mercenary permanent card with
+# mana value 2 or less, put it onto the battlefield, then shuffle" (CR 701.23, 701.24). It is cast on turn 5 for its three mana and
+# its {T} cost is first paid on turn 7, when it is no longer summoning sick (CR 302.6). The land sacrificed is a Swamp (CR 701.17).
+# Misshapen Fiend (a Mercenary of mana value 2, exactly at the limit) is found and enters untapped as printed. Bog Smugglers (a
+# Mercenary of mana value 3) and Balduvian Bears (mana value 2, not a Mercenary) are not on offer.
+
+[Bot1 Deck]
+Bog Glider
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Misshapen Fiend
+Bog Smugglers
+Balduvian Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Bog Glider.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Bog Glider.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bog Smugglers)
+! Bot1.Search(Balduvian Bears)
+Bot1.Search(Misshapen Fiend)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Bog Glider.Tapped = true
+Bot1.Battlefield.Misshapen Fiend.Tapped = false
+Bot1.Graveyard = Swamp
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1

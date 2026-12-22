@@ -1,0 +1,44 @@
+# Flaxen Intruder cast from hand for {G}. Turn 3: it attacks Bot2 with no blockers and deals combat damage; the trigger is put on the
+# stack and resolves, and Bot1 accepts the sacrifice. The reflexive trigger targets Bot2's Mox Emerald (an artifact) and destroys it;
+# Mox Jet stays. Bot2 takes 1 (life 19).
+
+[Bot1 Deck]
+Flaxen Intruder
+Forest
+Island x21
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Island x5
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flaxen Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flaxen Intruder > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flaxen Intruder = (absent)
+? Bot2.Battlefield.Mox Emerald = (absent)
+? Bot2.Graveyard = Mox Emerald
+? Bot2.Battlefield = Mox Jet
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Battlefield = Mox Jet

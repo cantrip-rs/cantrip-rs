@@ -1,0 +1,35 @@
+# Lightning Berserker: "{R}: This creature gets +1/+0 until end of turn." Black Lotus, tapped for RRR, pays for the Berserker
+# itself (R, leaving RR in the pool), and two pumps of {R} each give +1/+0: its power is 1 + 2 = 3. A pump is an ability that
+# can be activated any time the Berserker is on the battlefield, so the pumps resolve in the first main phase.
+
+[Bot1 Deck]
+Black Lotus
+Lightning Berserker
+Mountain x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Berserker.Activate
+Bot1.Battlefield.Lightning Berserker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Berserker.Power = 3
+? Bot1.Battlefield.Lightning Berserker.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Lightning Berserker.Power = 3
+Bot1.Battlefield.Lightning Berserker.Toughness = 1
+Bot1.Life = 20

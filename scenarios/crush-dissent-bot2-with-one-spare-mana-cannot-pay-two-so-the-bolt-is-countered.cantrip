@@ -1,0 +1,60 @@
+# Crush Dissent, "counter target spell unless its controller pays {2}": Bot2 casts Lightning Bolt at Bot1 with one Mox and keeps one Mox
+# (Mox Pearl) spare, so Bot2 has exactly one mana, not two. Bot2's PayCost is illegal (the ! prefix), so Bot2 declines and the Bolt is
+# countered. A cost of {1} would let Bot2 pay with that spare mana and the Bolt would resolve, which this scenario rules out.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Crush Dissent
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crush Dissent.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.PayCost
+Bot2.Decline
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Crush Dissent
+Bot1.Battlefield.Zombie Army Token.Power = 2
+Bot1.Battlefield.Zombie Army Token.Toughness = 2
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2

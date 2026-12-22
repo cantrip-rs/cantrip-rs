@@ -1,0 +1,51 @@
+# Only the attacking Memnite is a 2/1 with menace; the one that does not attack is a 1/1 without it. Two blockers together may block a creature with
+# menace (CR 702.111b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Gruul War Chant
+Memnite
+Memnite
+Island x10
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gruul War Chant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2)
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#1.Toughness = 1
+? Bot1.Battlefield.Memnite#1.Keywords = Menace
+? Bot1.Battlefield.Memnite#2.Power = 1
+? Bot1.Battlefield.Memnite#2.Keywords = (absent)
+! Bot2.Block(Memnite#1 > Memnite#1)
+Bot2.Block(Memnite#1 > Memnite#1; Memnite#2 > Memnite#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite#2 = (absent)

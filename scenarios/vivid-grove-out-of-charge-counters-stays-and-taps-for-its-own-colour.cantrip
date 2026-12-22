@@ -1,0 +1,29 @@
+# Vivid Grove: "{T}, Remove a charge counter from this land: Add one mana of any color." has a counter for a cost (CR 118.3): turns 3 and 5
+# spend the two for {W} and {B}, and on turn 7 the ability is refused though the land is untapped. Nothing sacrifices the land for
+# having no counters, and "{T}: Add {G}." still works.
+[Bot1 Deck]
+Vivid Grove
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Vivid Grove.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vivid Grove.Activate(Ability: {T}, Remove a charge counter; Color: White)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vivid Grove.Activate(Ability: {T}, Remove a charge counter; Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield = Vivid Grove
+? Bot1.Battlefield.Vivid Grove.Counters.Charge = (absent)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Vivid Grove.Tapped = false
+! Bot1.Battlefield.Vivid Grove.Activate(Ability: {T}, Remove a charge counter; Color: White)
+Bot1.Battlefield.Vivid Grove.Activate(Ability: {T}: Add {G})
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Vivid Grove

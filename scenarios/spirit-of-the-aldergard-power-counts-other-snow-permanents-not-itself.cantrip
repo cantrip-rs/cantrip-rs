@@ -1,0 +1,50 @@
+# Spirit of the Aldergard gets +1/+0 for each other snow permanent you control (CR 613.4c, 205.4g): with Bot1's Snow-Covered
+# Forest it is 1/4. It doesn't count itself, the Snow-Covered Island it put into Bot1's hand, or the Snow-Covered Island and
+# Icehide Golem Bot2 plays on turn 2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Snow-Covered Forest
+Spirit of the Aldergard
+Mountain
+Plains
+Snow-Covered Island
+Island x9
+
+[Bot2 Deck]
+Snow-Covered Island
+Icehide Golem
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Spirit of the Aldergard.Cast
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Hand = Mountain; Plains; Snow-Covered Island
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Battlefield.Snow-Covered Island.Activate
+Bot2.Hand.Icehide Golem.Cast
+
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Spirit of the Aldergard.Power = 1
+Bot1.Battlefield.Spirit of the Aldergard.Toughness = 4

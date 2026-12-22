@@ -1,0 +1,44 @@
+# Ravager Wurm's second mode (CR 605.1a): Forest and Shivan Reef have only mana abilities and are refused as the target; Strip Mine
+# and Bot1's own Mishra's Factory each have another activated ability. Strip Mine is destroyed. Riot gave haste (CR 702.136a), so the
+# 4/5 Wurm attacks at once: 20 to 16.
+
+[Bot1 Deck]
+Shivan Reef
+Mishra's Factory
+Black Lotus
+Black Lotus
+Ravager Wurm
+Forest x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Shivan Reef.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ravager Wurm.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Shivan Reef)
+Bot1.Target(Bot2.Battlefield.Strip Mine)
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Ravager Wurm > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Strip Mine = (absent)
+Bot1.Battlefield.Mishra's Factory.Tapped = false
+Bot1.Battlefield.Ravager Wurm.Power = 4

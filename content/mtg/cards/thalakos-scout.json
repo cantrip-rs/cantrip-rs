@@ -1,0 +1,11 @@
+{
+  "name": "Thalakos Scout",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Thalakos Soldier Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nDiscard a card: Return this creature to its owner's hand.",
+  "keywords": [
+    "Shadow"
+  ]
+}

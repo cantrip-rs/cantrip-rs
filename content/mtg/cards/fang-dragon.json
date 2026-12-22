@@ -1,0 +1,17 @@
+{
+  "name": "Fang Dragon",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 6,
+  "toughness": 3,
+  "oracleText": "Flying",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Forktail Sweep",
+    "manaCost": "{1}{R}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Forktail Sweep deals 1 damage to each creature you don't control. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

@@ -1,0 +1,51 @@
+# Bot2's Memnite attacks and Bot1's Ornithopter blocks it. The creature that became blocked is not one Bot1 controls, so Hezrou does
+# not trigger and the Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Hezrou
+Memnite x2
+Ornithopter
+Swamp x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Hezrou.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Ornithopter > Memnite)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2

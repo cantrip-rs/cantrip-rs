@@ -1,0 +1,8 @@
+{
+  "name": "Talon Sliver",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Sliver creatures have first strike."
+}

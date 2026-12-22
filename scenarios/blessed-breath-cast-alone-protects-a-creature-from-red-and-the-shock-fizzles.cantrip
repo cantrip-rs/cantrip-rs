@@ -1,0 +1,50 @@
+# Blessed Breath cast alone ({W}, paid by Mox Pearl): target creature you control gains protection from the color of your
+# choice until end of turn. Bot1 chooses red. Bot2's Shock at Bot1's Ornithopter is answered by it, so Shock's target is
+# illegal on resolution and it fizzles (CR 608.2b): the Ornithopter (0/2) would have died to 2 damage, so it survives.
+# Bot2's Memnite is refused as its target: it is not a creature Bot1 controls.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Blessed Breath
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+! Bot1.Hand.Blessed Breath.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Blessed Breath.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Shock
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Shock
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Blessed Breath

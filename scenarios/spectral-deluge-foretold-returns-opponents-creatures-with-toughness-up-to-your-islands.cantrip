@@ -1,0 +1,62 @@
+# Bot1 controls two Islands as Spectral Deluge, cast from exile for {1}{U}{U}, resolves in a game of three: Bot2's Ornithopter (toughness 2) and
+# Bot3's Llanowar Elves (1) return to their owners' hands. Bot2's Phyrexian Walker (3), its Rover Blades (a Vehicle that is no
+# creature, 2/2), Bot3's Mox and Bot1's own Memnite stay. With only one blue among three mana the cast is refused first.
+
+[Bot1 Deck]
+Spectral Deluge
+Mox Ruby
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Black Lotus
+Rover Blades
+Forest x20
+
+[Bot3 Deck]
+Llanowar Elves
+Mox Pearl
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Deluge.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Rover Blades.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Exile.Spectral Deluge.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Spectral Deluge.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Phyrexian Walker; Rover Blades
+Bot2.Hand.Ornithopter.Toughness = 2
+Bot3.Battlefield = Forest; Mox Pearl
+Bot3.Hand.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Memnite.Toughness = 1

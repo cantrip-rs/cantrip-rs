@@ -1,0 +1,31 @@
+# A suspended card is a legal target (CR 702.62b). On turn 5 Lotus Bloom has one time counter; Bot1 removes it, so suspend's last
+# ability triggers (CR 702.62a) and Bot1 casts the Bloom two turns early.
+
+[Bot1 Deck]
+Lotus Bloom
+Clockspinning
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.Exile.Lotus Bloom.Counters.Time = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Clockspinning.Cast(Bot1.Exile.Lotus Bloom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove that counter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Lotus Bloom
+Exile.Count = 0
+Bot1.Graveyard = Clockspinning

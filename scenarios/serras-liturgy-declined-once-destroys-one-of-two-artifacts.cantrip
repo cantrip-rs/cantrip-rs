@@ -1,0 +1,50 @@
+# With the counter of turn 3 declined and that of turn 5 taken, X is 1: two artifacts are refused, one is destroyed.
+# The enchantment is sacrificed for it though the ability could have named it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Serra's Liturgy
+Memnite
+Plains x25
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra's Liturgy.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Serra's Liturgy.Counters.Verse = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Serra's Liturgy.Counters.Verse = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Serra's Liturgy.Activate
+! Bot1.Target(Memnite; Phyrexian Walker)
+Bot1.Target(Phyrexian Walker)
+? Bot1.Mana =
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker; Island
+Bot1.Battlefield = Memnite; Mox Pearl
+Bot1.Graveyard = Serra's Liturgy; Black Lotus

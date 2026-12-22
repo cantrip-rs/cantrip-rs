@@ -1,0 +1,42 @@
+# Emperor Mihail II: "Whenever you cast a Merfolk spell" is for its controller only (CR 603.2). Bot2 casts Mindspring Merfolk from its
+# hand on turn 2: Bot1 is not asked to pay {1} and gets no token; Bot2's Mindspring Merfolk is on the battlefield under Bot2's control.
+
+[Bot1 Deck]
+Black Lotus
+Emperor Mihail II
+Island
+Island
+Island
+Island
+Island
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mindspring Merfolk
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emperor Mihail II.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Mindspring Merfolk.Power = 1
+Bot1.Battlefield.Merfolk Token = (absent)
+Bot1.Battlefield.Emperor Mihail II.Power = 3

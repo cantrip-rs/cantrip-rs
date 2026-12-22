@@ -1,0 +1,84 @@
+# Three players: Bot2 and Bot3 each gain 10 life, Bot1 none. Bot1's instant and its sorcery each put a verse counter
+# on and deal that many: 1 to Bot2, then 2 to Bot3, before the spell itself resolves (its ruling). A creature is no
+# target. The artifact Bot1 casts, and the instant Bot2 casts, trigger nothing.
+
+[Bot1 Deck]
+Black Lotus
+Aria of Flame
+Mox Ruby
+Memnite
+Shock
+Mox Sapphire
+Ponder
+Plains x25
+
+[Bot2 Deck]
+Island
+Opt
+Island x25
+
+[Bot3 Deck]
+
+Forest x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aria of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 30
+? Bot3.Life = 30
+? Bot1.Life = 20
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+! Bot1.Target(Memnite)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 29
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ponder.Cast
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 28
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+? Stack.Count = 1
+[Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Aria of Flame.Counters.Verse = 2
+Bot1.Life = 18
+Bot2.Life = 29
+Bot3.Life = 28

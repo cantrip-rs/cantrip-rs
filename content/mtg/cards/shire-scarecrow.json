@@ -1,0 +1,11 @@
+{
+  "name": "Shire Scarecrow",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\n{1}: Add one mana of any color. Activate only once each turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

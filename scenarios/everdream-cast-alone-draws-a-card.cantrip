@@ -1,0 +1,30 @@
+# Everdream cast alone for {1}{U} at instant speed, in Bot2's turn: Bot1 draws a card and Everdream goes to the
+# graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Everdream
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Everdream.Cast
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 15
+Bot1.Graveyard = Everdream

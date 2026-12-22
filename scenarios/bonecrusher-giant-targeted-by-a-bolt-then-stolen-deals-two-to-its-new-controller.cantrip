@@ -1,0 +1,52 @@
+# "That spell's controller" is the spell's as the ability resolves (CR 608.2h): Bot2's Lightning Bolt targets Bonecrusher
+# Giant, and with the Giant's trigger on the stack Bot1 wins Invert Polarity's flip, gains control of the Bolt and aims it at
+# Bot2. The Giant deals its 2 damage to Bot1 (20 to 18), and the Bolt 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Bonecrusher Giant
+Invert Polarity
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Mox Ruby)
+Bot1.Hand.Bonecrusher Giant.Cast(Ability: Bonecrusher Giant: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bonecrusher Giant)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Hand.Invert Polarity.Cast(Lightning Bolt; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17
+Bot1.Battlefield.Bonecrusher Giant.Damage = 0

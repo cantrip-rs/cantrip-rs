@@ -1,0 +1,46 @@
+# Zulaport Duelist: when the target is illegal as the ability would resolve, it does not resolve and no player mills (the
+# ruling of 2020-09-25; CR 608.2b). Bot1 answers its own trigger with Lightning Bolt on the targeted Grizzly Bears.
+
+[Bot1 Deck]
+Zulaport Duelist
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Swamp x11
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zulaport Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Lightning Bolt

@@ -1,0 +1,62 @@
+# Mezzio Mugger cast for {4}{R} has no haste and stays. On turn 4 of a three-player game its attack exiles three cards. Bot1
+# plays the one land its turn allows, Bot2's Swamp, and not its own Mountain too (CR 305.2). On its next turn the cards left
+# in exile can no longer be played.
+
+[Bot1 Deck]
+Mezzio Mugger
+Gleemox x5
+Island
+Craw Wurm
+Hill Giant
+Mountain
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest
+Swamp
+Forest x12
+
+[Bot3 Deck]
+Plains x7
+Plains
+Memnite
+Plains x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mezzio Mugger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Mezzio Mugger.Keywords = (absent)
+[T4 Bot1.Main1]
+Bot1.Attack(Mezzio Mugger > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Memnite; Mountain; Swamp
+[T4 Bot1.Main2]
+Bot1.Exile.Swamp.Play
+! Bot1.Exile.Mountain.Play
+[T7 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+! Bot1.Exile.Memnite.Cast
+Bot1.Hand.Island.Play
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Memnite; Mountain
+Bot1.Battlefield.Mezzio Mugger.Power = 3
+Bot1.Battlefield.Mezzio Mugger.Toughness = 3
+Bot2.Life = 17
