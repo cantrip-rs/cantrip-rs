@@ -1,0 +1,39 @@
+# Disrupting Shoal cast for its mana cost {X}{U}{U}. Bot1 holds no blue card, so the Shoal can't be cast by exiling one.
+# X is 2, and {2}{U}{U} is all the mana a Black Lotus and a Mox make: it counters Bot2's Grizzly Bears, mana value 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Disrupting Shoal
+Terminate
+Mountain x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+! Bot1.Hand.Disrupting Shoal.Cast(Stack.Grizzly Bears; Ability: exile a blue card; Cost: short)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disrupting Shoal.Cast(Stack.Grizzly Bears; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Disrupting Shoal; Black Lotus
+Exile.Count = 0
