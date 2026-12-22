@@ -1,0 +1,33 @@
+# "Enchant creature, planeswalker, or Clue" (CR 303.4a, 205.3g): Bot2's Clue token, an artifact that is neither a creature nor a
+# planeswalker, is a legal target; its Mox Pearl, an artifact without the subtype, is refused.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+In Too Deep
+Island x17
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Thraben Inspector
+Plains x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.In Too Deep.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.In Too Deep.Cast(Bot2.Battlefield.Clue Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.In Too Deep.AttachedTo = Clue Token
