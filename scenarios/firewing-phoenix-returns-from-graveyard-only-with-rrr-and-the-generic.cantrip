@@ -1,0 +1,70 @@
+# Firewing Phoenix: "{1}{R}{R}{R}: Return this card from your graveyard to your hand" works only from the graveyard (CR 113.6m)
+# and needs three red sources. On turn 9 Bot1 taps two Mountains and two Plains (RRWW, four mana but only two red), so the
+# activation is refused. A third Mountain makes RRRWW; the ability is paid with RRR and one {W}, leaving exactly {W} in the pool.
+[Bot1 Deck]
+Firewing Phoenix
+Mountain
+Mountain
+Mountain
+Plains
+Plains
+Lightning Bolt
+Mountain x10
+[Bot2 Deck]
+Lightning Bolt
+Mountain x10
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Firewing Phoenix.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Firewing Phoenix)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Graveyard.Firewing Phoenix.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Firewing Phoenix.Activate
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Firewing Phoenix = (absent)
