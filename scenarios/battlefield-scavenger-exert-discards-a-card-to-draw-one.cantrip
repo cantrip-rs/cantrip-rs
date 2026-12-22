@@ -1,0 +1,46 @@
+# Battlefield Scavenger exerts as it attacks on turn 3 (CR 508.1g): the exert has no "when you do", so only one ability is on the stack, its
+# "whenever you exert a creature". Bot1 discards the Swamp and draws the Forest on top of the library. The Scavenger deals 2 (20 -> 18), stays
+# tapped on turn 5 and untaps on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Battlefield Scavenger
+Swamp
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Forest
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Battlefield Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Forest
+Bot1.Attack(Battlefield Scavenger > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Stack.Count = 0
+? Bot1.Exertions.Count = 1
+? Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Island; Forest
+? Bot1.Graveyard = Swamp; Black Lotus
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Battlefield Scavenger.Tapped = true
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
+Bot1.Battlefield.Battlefield Scavenger.Tapped = false

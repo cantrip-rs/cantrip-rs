@@ -1,0 +1,8 @@
+{
+  "name": "Battlefield Scavenger",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Jackal Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, you may discard a card. If you do, draw a card."
+}

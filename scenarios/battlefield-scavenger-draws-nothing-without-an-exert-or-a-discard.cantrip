@@ -1,0 +1,46 @@
+# On turn 3 Bot1 declines to exert Battlefield Scavenger: nothing triggers, and it untaps on turn 5. On turn 5 Bot1 exerts it but declines the
+# discard, so no card is drawn: the hand keeps the Swamp and the Plains stays on top of the library. Two attacks deal 4 (20 -> 16).
+
+[Bot1 Deck]
+Black Lotus
+Battlefield Scavenger
+Swamp
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Forest
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Battlefield Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Battlefield Scavenger > Bot2)
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Battlefield Scavenger.Exerted = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Battlefield Scavenger.Tapped = false
+Bot1.Attack(Battlefield Scavenger > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Swamp; Mountain; Mountain; Mountain; Mountain; Island; Forest
+Bot1.Library.Top = Plains
+Bot2.Life = 16
