@@ -1,0 +1,39 @@
+# Fatal Frenzy, {2}{R} instant (CR 608.2h, 603.7a): "Target creature you control" can't be Bot2's Memnite. Bot1's Leatherback Baloth, a 4/5,
+# gains trample and gets +4/+0: an 8/5. It is sacrificed at the beginning of that turn's end step.
+
+[Bot1 Deck]
+Black Lotus
+Leatherback Baloth
+Mox Ruby
+Mox Jet
+Fatal Frenzy
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Leatherback Baloth.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Fatal Frenzy.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Fatal Frenzy.Cast(Bot1.Battlefield.Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leatherback Baloth.Power = 8
+? Bot1.Battlefield.Leatherback Baloth.Toughness = 5
+? Bot1.Battlefield.Leatherback Baloth.Keywords = Trample
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Leatherback Baloth; Fatal Frenzy; Black Lotus
