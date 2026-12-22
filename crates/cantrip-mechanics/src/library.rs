@@ -170,6 +170,15 @@ pub fn find_to_graveyard(g: &mut dyn Game, player: PlayerId, source: ObjectId, r
     Ok(into_graveyard(g, player, &found))
 }
 
+/// "Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle."
+/// (CR 205.3i, 701.23, 701.24): any mix of the two, the subtype read through the words of the source (CR 612.2). Circuitous Route
+/// and Explore the Underdark print it.
+pub fn search_for_up_to_two_basic_lands_and_gates_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = crate::select::cards(crate::select::up_to(2)).with(crate::select::basic_land_or_subtype(Subtype::Gate)).called("basic land or Gate");
+    find_to_battlefield(g, item.controller, item.object, rule, true)?;
+    Ok(())
+}
+
 /// "Search your library for a card, put that card into your graveyard, then shuffle" (CR 701.23): the spell or ability effect
 /// itself. Entomb and Vile Entomber print it.
 pub fn search_for_a_card_to_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
