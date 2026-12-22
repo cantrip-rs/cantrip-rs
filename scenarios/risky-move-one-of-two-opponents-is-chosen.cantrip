@@ -1,0 +1,39 @@
+# Risky Move with two opponents: Bot1, who takes it back on turn 4, says which of them would gain control of the creature, and only one of them (Bot1 itself is refused). The flip is lost and Bot3 has Memnite.
+
+[Bot1 Deck]
+Risky Move
+Black Lotus
+Black Lotus
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+1; 1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Risky Move.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Battlefield = Risky Move
+Bot2.Battlefield =
+Bot3.Battlefield = Memnite

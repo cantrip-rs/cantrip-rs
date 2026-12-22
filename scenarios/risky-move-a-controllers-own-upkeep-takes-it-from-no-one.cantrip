@@ -1,0 +1,40 @@
+# Risky Move: Time Walk makes turn 2 Bot1's as well. Its upkeep has Bot1 gain control of what Bot1 controls already, which is from no other player (CR 603.2): no creature is chosen and no coin is
+# flipped, so Memnite stays though the only face given is a lost one.
+
+[Bot1 Deck]
+Risky Move
+Black Lotus
+Black Lotus
+Memnite
+Time Walk
+Mox Sapphire
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Risky Move.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Time Walk.Cast
+[T2 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mountain; Mox Sapphire; Risky Move
