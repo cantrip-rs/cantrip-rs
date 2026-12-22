@@ -1,0 +1,36 @@
+# Partner with Ukkima, Stalking Shadow (CR 702.124j): Cazur enters, Bot1 targets Bot2, who takes Ukkima out of its own
+# library and cannot take the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cazur, Ruthless Stalker
+Island x17
+
+[Bot2 Deck]
+Island x7
+Memnite
+Ukkima, Stalking Shadow
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cazur, Ruthless Stalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Memnite)
+Bot2.Search(Ukkima, Stalking Shadow)
+? Bot2.Revealed = Ukkima, Stalking Shadow
+
+[Expect]
+Bot2.Hand.Ukkima, Stalking Shadow.Power = 2
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
