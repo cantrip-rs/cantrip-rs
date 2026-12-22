@@ -1,0 +1,46 @@
+# Sarumans Trickery {1}{U}{U}, instant: "Counter target spell. Amass Orcs 1." Bot2 casts Lightning Bolt at Bot1 on turn 2. Bot1 answers with
+# Trickery paid by Island (U), Mox Sapphire (U) and Mox Jet, all cast on turn 1. The Bolt is countered (Bot1 stays at 20) and a 0/0 black Orc
+# Army token gets one counter: a 1/1 Orc Army.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Island
+Saruman's Trickery
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saruman's Trickery.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Saruman's Trickery
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
