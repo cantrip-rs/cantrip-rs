@@ -1,0 +1,38 @@
+# Sanctum of Ugin: both halves of "a colorless spell with mana value 7 or greater" are needed. Steel Hellkite is colorless with mana value
+# 6, one short; Archangel has mana value 7 but is white. Neither triggers it: each is alone on the stack after it is cast, and nothing is
+# searched.
+
+[Bot1 Deck]
+Sanctum of Ugin
+Black Lotus x4
+Steel Hellkite
+Archangel
+Walking Ballista x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sanctum of Ugin.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steel Hellkite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sanctum of Ugin.Activate
+Bot1.Hand.Archangel.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Archangel; Sanctum of Ugin; Steel Hellkite
+Bot1.Shuffles = 0

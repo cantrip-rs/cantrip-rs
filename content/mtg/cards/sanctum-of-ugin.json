@@ -1,0 +1,5 @@
+{
+  "name": "Sanctum of Ugin",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\nWhenever you cast a colorless spell with mana value 7 or greater, you may sacrifice this land. If you do, search your library for a colorless creature card, reveal it, put it into your hand, then shuffle."
+}

@@ -1,0 +1,36 @@
+# Sanctum of Ugin: "If you do" needs the sacrifice (CR 701.21a). With the trigger on the stack Bot1 sacrifices the Sanctum to Zuran Orb, so
+# when the trigger resolves there is no Sanctum to sacrifice: Bot1 is asked nothing and nothing is searched.
+
+[Bot1 Deck]
+Sanctum of Ugin
+Zuran Orb
+Black Lotus x2
+Myr Battlesphere
+Island x2
+Walking Ballista x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sanctum of Ugin.Play
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sanctum of Ugin.Activate
+Bot1.Hand.Myr Battlesphere.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Sanctum of Ugin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+
+[Expect]
+Turn = 1
+Bot1.Life = 22
+Bot1.Shuffles = 0
+Bot1.Hand = Island; Island

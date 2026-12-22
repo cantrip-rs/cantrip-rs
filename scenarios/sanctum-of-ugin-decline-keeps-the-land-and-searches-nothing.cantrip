@@ -1,0 +1,45 @@
+# Sanctum of Ugin: the sacrifice is a "may" (CR 603.5). The same seven-mana Myr Battlesphere cast as the accepting case, but
+# Bot1 declines: the Sanctum stays on the battlefield (tapped for mana), nothing is searched, and the library is not shuffled.
+
+[Bot1 Deck]
+Sanctum of Ugin
+Sol Ring
+Myr Battlesphere
+Plains x4
+Island x4
+Walking Ballista
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sanctum of Ugin.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sanctum of Ugin.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sanctum of Ugin.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Myr Battlesphere.Cast
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Sanctum of Ugin.Tapped = true
+Bot1.Shuffles = 0
