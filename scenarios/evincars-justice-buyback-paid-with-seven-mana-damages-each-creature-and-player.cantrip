@@ -1,0 +1,61 @@
+# Evincar's Justice with buyback costs {2}{B}{B} plus {3}: seven mana, two black. Swamp and Mox Jet make the BB; Mox Pearl,
+# Mox Sapphire, Mox Emerald, Mox Ruby and the second Swamp pay the rest. Bot1's own mana goes on the battlefield over two turns.
+# It deals 2 to each creature and each player: Bot2's Ornithopter dies, and both players go to 18. The card goes to Bot1's hand.
+
+[Bot1 Deck]
+Evincar's Justice
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Swamp
+Ornithopter x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Evincar's Justice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Evincar's Justice
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Stack.Count = 0

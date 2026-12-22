@@ -1,0 +1,57 @@
+# Evincar's Justice costs {2}{B}{B}: four mana, two black. With Swamp, Mox Jet, Mox Pearl and Mox Sapphire paying, it is cast
+# without buyback and goes to the graveyard. The buyback cost {3} needs seven, so the kicked cast with four is refused
+# (Mana: short). It deals 2 to each creature and each player, so Bot1's own Ornithopter dies with Bot2's, and both go to 18.
+
+[Bot1 Deck]
+Evincar's Justice
+Swamp
+Ornithopter
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ornithopter x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evincar's Justice.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Evincar's Justice.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Ornithopter; Evincar's Justice
+Bot2.Graveyard = Ornithopter
+Bot1.Hand = Ornithopter; Ornithopter
+Stack.Count = 0
