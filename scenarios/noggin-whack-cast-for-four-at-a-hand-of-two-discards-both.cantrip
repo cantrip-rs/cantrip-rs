@@ -1,0 +1,33 @@
+# With no combat damage dealt, Noggin Whack costs {2}{B}{B}. Bot1 targets itself with two other cards in hand: both are
+# revealed and both discarded (CR 609.3).
+
+[Bot1 Deck]
+Noggin Whack
+Gleemox x4
+Memnite
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Noggin Whack.Cast(Bot1; Ability: Prowl)
+Bot1.Hand.Noggin Whack.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 3
+Bot2.Hand.Count = 7
