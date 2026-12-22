@@ -1,0 +1,74 @@
+# Wellgabber Apothecary: the ability costs {1}{W}. Bot1 casts Wellgabber on turn 1 with five Moxes and attacks with it on turn 3, so it is
+# tapped on Bot2's turn 4 (the target is legal). On turn 3 Bot1 taps Mox Pearl, Ruby and Emerald for nothing, so on turn 4 Mox Sapphire (blue)
+# and Mox Jet (black) are untapped: two mana, but no white. {1}{U} could be paid, {1}{W} cannot, so the activation is refused and the
+# Bolt's 3 damage kills the 2/3 Wellgabber.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Wellgabber Apothecary
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wellgabber Apothecary.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Attackers]
+Bot1.Attack(Wellgabber Apothecary > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Wellgabber Apothecary)
+Bot2.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Wellgabber Apothecary.Activate(Wellgabber Apothecary; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Wellgabber Apothecary
+Bot2.Graveyard = Lightning Bolt
