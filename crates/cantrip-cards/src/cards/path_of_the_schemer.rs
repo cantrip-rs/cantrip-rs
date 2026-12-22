@@ -12,7 +12,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let everyone: Vec<PlayerId> = g.state().apnap().collect();
     let mills: Vec<(PlayerId, u32)> = everyone.iter().map(|&player| (player, 2)).collect();
     g.mill_together(&mills);
-    let graveyards: Vec<ObjectId> = everyone.iter().flat_map(|&player| g.state().zone(Zone::graveyard(player)).to_vec()).collect();
+    let graveyards: Vec<ObjectId> = everyone.iter().flat_map(|&player| g.state().graveyard_cards(player)).collect();
     let rule = select::creature_cards(select::as_many_as_can(1));
     for card in choose::select(g, item.controller, item.object, Purpose::PutOntoBattlefield, graveyards, rule)? {
         g.put_onto_battlefield_as(card, item.controller, item, &AS_AN_ARTIFACT)?;

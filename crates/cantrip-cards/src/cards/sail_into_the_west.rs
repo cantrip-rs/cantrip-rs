@@ -13,7 +13,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let everyone: Vec<PlayerId> = g.state().apnap().collect();
     let mut returning: Vec<ObjectId> = Vec::new();
     players::each_in_turn(g, &everyone, |g, player| {
-        let graveyard = g.state().zone(Zone::graveyard(player)).to_vec();
+        let graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
         returning.extend(choose::select(g, player, item.object, Purpose::PutIntoHand, graveyard, select::cards(select::up_to(2)))?);
         Ok(())
     })?;

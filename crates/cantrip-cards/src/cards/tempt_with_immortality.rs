@@ -7,7 +7,7 @@ const OFFER: Question = Question::new("PutOntoBattlefield", "return a creature c
 
 /// The creature card `player` chooses in their graveyard, not a target; none when there is none.
 fn choose_creature_card(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<Option<ObjectId>, Suspend> {
-    let graveyard = g.state().zone(Zone::graveyard(player)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
     let rule = select::creature_cards(select::as_many_as_can(1));
     Ok(choose::select(g, player, source, Purpose::PutOntoBattlefield, graveyard, rule)?.first().copied())
 }
@@ -28,7 +28,7 @@ fn you_return_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     you_return_a_creature(g, item)?;
     let accepted = tempting_offer::accepting_opponents(g, item.controller, |g, opponent| {
-        let has_one = g.state().zone(Zone::graveyard(opponent)).iter().any(|&card| g.chars(card).is(CardType::Creature));
+        let has_one = g.state().graveyard_cards(opponent).any(|card| g.chars(card).is(CardType::Creature));
         Ok(has_one && effects::ask_may(g, opponent, item.object, Purpose::Ask(&OFFER))?)
     })?;
     let mut returning = Vec::new();
