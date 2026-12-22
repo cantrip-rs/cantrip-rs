@@ -1,0 +1,33 @@
+# Change of Fortune {3}{R}: "Discard your hand, then draw a card for each card you've discarded this turn." Four cards are in hand when
+# it resolves (Island, Mountain, Forest, Plains), so four are discarded and four Swamps are drawn. Black Lotus (Red) and Mox Ruby pay
+# {3}{R}; both go away or stay as the cost requires. The graveyard holds Black Lotus, Change of Fortune, and the four discards.
+
+[Bot1 Deck]
+Change of Fortune
+Black Lotus
+Mox Ruby
+Island
+Mountain
+Forest
+Plains
+Swamp
+Swamp
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Change of Fortune.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard.Count = 6

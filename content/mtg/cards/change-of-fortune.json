@@ -1,0 +1,6 @@
+{
+  "name": "Change of Fortune",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Discard your hand, then draw a card for each card you've discarded this turn."
+}
