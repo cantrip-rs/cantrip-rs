@@ -1,0 +1,62 @@
+# Profaner of the Dead exploits Phyrexian Walker (0/3): every creature an opponent controls with toughness less than 3 goes to
+# its owner's hand - Bot2's Ornithopter (0/2) and Bot3's Isamaru (2/2) - and Bot2's own Phyrexian Walker, toughness 3 exactly,
+# stays. Bot1's Memnite, which no opponent controls, and Bot2's Mox, no creature, stay too.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Phyrexian Walker
+Memnite
+Profaner of the Dead
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Mox Jet
+Island x17
+
+[Bot3 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Isamaru, Hound of Konda.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Profaner of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Phyrexian Walker)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Sapphire; Profaner of the Dead
+Bot2.Battlefield = Mox Jet; Phyrexian Walker
+Bot3.Battlefield = Mox Pearl
+Bot2.Hand = Island; Island; Island; Island; Island; Ornithopter
+Bot3.Hand = Isamaru, Hound of Konda; Island; Island; Island; Island; Island; Island
