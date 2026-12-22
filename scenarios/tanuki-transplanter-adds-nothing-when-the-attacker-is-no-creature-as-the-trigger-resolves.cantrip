@@ -1,0 +1,56 @@
+# Tanuki Transplanter: "add an amount of {G} equal to its power", its power as the trigger resolves (CR 608.2h). The
+# equipped Memnite (1/1) attacks; with the trigger on the stack Bot2 casts Sugar Coat on it, and it is a Food, not a
+# creature. A noncreature permanent has no power (CR 208.3), so no {G} is added.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Tanuki Transplanter
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Sugar Coat
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tanuki Transplanter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tanuki Transplanter.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Sugar Coat.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Types = Artifact
+? Bot1.Battlefield.Memnite.Power = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Mana =
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Subtypes = Food

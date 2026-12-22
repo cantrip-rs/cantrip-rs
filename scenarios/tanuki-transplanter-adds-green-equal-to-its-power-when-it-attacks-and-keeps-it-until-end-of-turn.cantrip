@@ -1,0 +1,51 @@
+# Tanuki Transplanter ({3}{G}, 2/4): "Whenever this creature or equipped creature attacks, add an amount of {G} equal to its power.
+# Until end of turn, you don't lose this mana as steps and phases end." Bot1 casts the Tanuki on turn 1 with its four Moxen (one
+# of them Mox Emerald for the {G}). On turn 3 it attacks Bot2, which has no creatures: 2 damage (20 -> 18), and the attack trigger
+# adds {G}{G}, the Tanuki's power, which stays in the pool through combat and the second main phase. On Bot2's turn 4 the pool
+# is empty (CR 500.5).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Tanuki Transplanter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tanuki Transplanter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tanuki Transplanter > Bot2)
+? Bot1.Mana =
+[T3 Bot1.DeclareBlockers]
+? Bot1.Mana = {G}{G} lasting {G}{G}
+[T3 Bot1.Main2]
+? Bot1.Mana = {G}{G} lasting {G}{G}
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Mana =
