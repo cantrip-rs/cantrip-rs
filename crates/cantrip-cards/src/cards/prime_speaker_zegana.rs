@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, greatest_power, targets};
+use cantrip_mechanics::{effects, greatest_power};
 use cantrip_oracle as oracle;
 
 /// "Prime Speaker Zegana enters with X +1/+1 counters on it, where X is the greatest power among other creatures you control"
@@ -12,15 +12,8 @@ fn enters_with_counters_for_the_greatest_power(g: &mut dyn Game, entering: &mut 
     Ok(())
 }
 
-/// "Draw cards equal to its power": its power as the ability resolves, counters included, from last-known information if it
-/// has left (CR 608.2h); none for a power of 0 or less (CR 107.1b).
-fn draw_cards_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let cards = targets::power_or_last_known(g, item.object).max(0) as u32;
-    effects::draw(g, item, cards)
-}
-
 pub static CARD: CardDef = CardDef {
     enters: Some(enters_with_counters_for_the_greatest_power),
-    abilities: &[triggered(THIS_ENTERS, draw_cards_equal_to_its_power, "When Prime Speaker Zegana enters, draw cards equal to its power.")],
+    abilities: &[triggered(THIS_ENTERS, effects::draw_cards_equal_to_this_power, "When Prime Speaker Zegana enters, draw cards equal to its power.")],
     ..oracle::PRIME_SPEAKER_ZEGANA
 };
