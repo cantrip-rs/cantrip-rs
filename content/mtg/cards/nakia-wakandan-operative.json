@@ -1,0 +1,11 @@
+{
+  "name": "Nakia, Wakandan Operative",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Human Warrior Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach\nWhenever your commander enters, you become the monarch.\n{2}, {T}: Put two +1/+1 counters on target creature or Vehicle. Activate only as a sorcery.",
+  "keywords": [
+    "Reach"
+  ]
+}

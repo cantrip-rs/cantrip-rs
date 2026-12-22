@@ -1,0 +1,65 @@
+# Neither Nakia, who isn't Bot1's commander here, nor Bot2's commander Memnite makes Bot1 the monarch; Kytheon does. Her
+# last ability can't be activated in the upkeep. In the main phase it can target Smuggler's Copter, a Vehicle that isn't
+# a creature, but not Mox Pearl.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot2 Commander]
+Memnite
+
+[Bot1 Deck]
+Black Lotus
+Nakia, Wakandan Operative
+Mox Pearl
+Mox Jet
+Mox Ruby
+Smuggler's Copter
+Plains
+Plains x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nakia, Wakandan Operative.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Command.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Monarch = (absent)
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield.Nakia, Wakandan Operative.Keywords = Reach
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Nakia, Wakandan Operative.Activate(Smuggler's Copter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Nakia, Wakandan Operative.Activate(Mox Pearl)
+Bot1.Battlefield.Nakia, Wakandan Operative.Activate(Smuggler's Copter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main2]

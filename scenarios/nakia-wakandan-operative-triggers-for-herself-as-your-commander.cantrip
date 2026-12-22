@@ -1,0 +1,28 @@
+# Nakia is Bot1's commander: as she enters, Bot1 becomes the monarch.
+
+[Format]
+Commander
+[Bot1 Commander]
+Nakia, Wakandan Operative
+
+[Bot1 Deck]
+Black Lotus
+Forest x6
+Forest x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Nakia, Wakandan Operative.Cast
+Bot1.Pass
+Bot2.Pass
+? Monarch = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T1 Bot1.Main2]
