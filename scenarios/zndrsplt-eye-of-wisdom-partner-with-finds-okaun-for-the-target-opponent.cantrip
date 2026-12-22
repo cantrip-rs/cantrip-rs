@@ -1,0 +1,47 @@
+# Zndrsplt's partner with Okaun, Eye of Chaos (CR 702.124j): Zndrsplt enters on turn 1 for {4}{U} from four Moxen and an
+# Island, Bot1 targets Bot2, and Bot2 accepts. Okaun sits at deck position 8, which turn 1 reaches before Bot2's turn-2
+# draw, and Bot2 finds it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Zndrsplt, Eye of Wisdom
+Island x15
+
+[Bot2 Deck]
+Island x7
+Okaun, Eye of Chaos
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zndrsplt, Eye of Wisdom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Okaun, Eye of Chaos)
+? Bot2.Revealed = Okaun, Eye of Chaos
+
+[Expect]
+Bot1.Battlefield.Zndrsplt, Eye of Wisdom.Power = 1
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12
