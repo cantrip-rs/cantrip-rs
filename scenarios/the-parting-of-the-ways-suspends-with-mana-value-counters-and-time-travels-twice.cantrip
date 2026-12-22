@@ -1,0 +1,88 @@
+# The Parting of the Ways: chapter I exiles a Mountain, Ornithopter, Lightning Bolt, Grizzly Bears and Hill Giant, with no,
+# none, one, two and four time counters. Ornithopter gains suspend but isn't suspended (mana value 0, the ruling). In turn 3's
+# upkeep the Bolt's comes off and it is cast. Chapter II time travels twice: the Bears lose their last counter, the Giant goes
+# from three to one, and the Ornithopter can't be chosen. On turn 5 the Giant is cast, and chapter III destroys Bot2's Mox
+# Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+The Parting of the Ways
+Mountain
+Mountain
+Mountain
+Ornithopter
+Lightning Bolt
+Grizzly Bears
+Hill Giant
+Mountain x8
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Parting of the Ways.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Mountain; Ornithopter; Lightning Bolt; Grizzly Bears; Hill Giant
+? Bot1.Exile.Ornithopter.Counters.Time = (absent)
+? Bot1.Exile.Mountain.Counters.Time = (absent)
+? Bot1.Exile.Lightning Bolt.Counters.Time = 1
+? Bot1.Exile.Grizzly Bears.Counters.Time = 2
+? Bot1.Exile.Hill Giant.Counters.Time = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+! Bot1.Target(Bot1.Exile.Ornithopter)
+Bot1.Target(Bot1.Exile.Grizzly Bears; Bot1.Exile.Hill Giant)
+Bot1.Target()
+Bot1.Target(Bot1.Exile.Hill Giant)
+? Bot1.Exile.Hill Giant.Counters.Time = 1
+! Bot1.Target
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire
+Bot1.Graveyard = The Parting of the Ways; Lightning Bolt; Black Lotus
+Exile = Mountain; Ornithopter
