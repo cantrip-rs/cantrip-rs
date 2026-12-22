@@ -1,0 +1,55 @@
+# Timin, Youthful Geist (CR 603.2, 701.26a): "At the beginning of each combat, tap up to one target creature." Timin is cast
+# in Bot1's second main phase of turn 1 for {4}{U} from Black Lotus (three blue), Mox Sapphire and Mox Pearl, so no combat
+# of Bot1's triggers on turn 1. At Bot2's beginning of combat on turn 2 (each combat, not only Timin's controller's), Bot1
+# targets Bot2's Memnite, which Bot2 cast for {0} in its first main phase; it is tapped. Timin's partner trigger targets
+# Bot2, whose library holds no Rhoda, so nothing is searched for.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Timin, Youthful Geist
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Timin, Youthful Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Timin, Youthful Geist.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot1.Battlefield.Timin, Youthful Geist)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Timin, Youthful Geist.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Timin, Youthful Geist.Tapped = false
+Bot1.Battlefield.Timin, Youthful Geist.Power = 3
+Bot1.Battlefield.Timin, Youthful Geist.Keywords = Flying

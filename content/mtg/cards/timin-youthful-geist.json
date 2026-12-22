@@ -1,0 +1,11 @@
+{
+  "name": "Timin, Youthful Geist",
+  "manaCost": "{4}{U}",
+  "type": "Legendary Creature — Spirit",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Partner with Rhoda, Geist Avenger (When this creature enters, target player may put Rhoda into their hand from their library, then shuffle.)\nFlying\nAt the beginning of each combat, tap up to one target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
