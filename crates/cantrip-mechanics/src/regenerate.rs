@@ -41,3 +41,10 @@ pub fn target(g: &mut dyn Game, item: &StackItem, slot: usize) {
         permanent(g, item.object, object);
     }
 }
+
+/// "Regenerate target [permanent]" as a whole ability effect (CR 701.19a): the first target. Death Ward, Ragnar, Crypt Sliver and
+/// Poultice Sliver print it.
+pub fn target_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target(g, item, 0);
+    Ok(())
+}
