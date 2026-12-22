@@ -3855,11 +3855,7 @@ pub fn you_and_permanents_gain_hexproof_until_end_of_turn(g: &mut dyn Game, item
 /// "the number of instant and sorcery cards in [a player's] graveyard" (CR 608.2h): counted as the ability resolves, so a
 /// spell still on the stack is not among them. Invade the City and The Mouth of Sauron count it.
 pub fn instant_and_sorcery_cards_in_graveyard(g: &dyn Game, player: PlayerId) -> i32 {
-    g.state()
-        .zone(Zone::graveyard(player))
-        .iter()
-        .filter(|&&card| crate::library::instant_or_sorcery_card(g, card))
-        .count() as i32
+    g.state().graveyard_cards(player).filter(|&card| crate::library::instant_or_sorcery_card(g, card)).count() as i32
 }
 
 /// "`target` gains hexproof until end of turn" (CR 702.11b, 611.2a): a layer 6 keyword for the rest of the turn, from the

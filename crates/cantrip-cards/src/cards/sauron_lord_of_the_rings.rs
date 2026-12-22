@@ -11,7 +11,7 @@ fn amass_mill_and_return_a_creature(g: &mut dyn Game, item: &StackItem) -> Resul
     let you = item.controller;
     amass_orcs::<5>(g, item)?;
     g.mill(you, 5);
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard = g.state().graveyard_cards(you).collect();
     let rule = select::creature_cards(select::as_many_as_can(1));
     if let Some(&card) = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {
         g.put_onto_battlefield(card, you, false)?;
