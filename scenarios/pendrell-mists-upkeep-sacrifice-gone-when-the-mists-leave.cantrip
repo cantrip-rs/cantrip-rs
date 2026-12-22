@@ -1,0 +1,55 @@
+# Once Pendrell Mists is destroyed, the Lions has no upkeep sacrifice left, so no payment is asked at its controller's upkeep and it stays (CR 611.3b).
+[Bot1 Deck]
+Pendrell Mists
+Savannah Lions
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Plains
+Plains x20
+
+[Bot2 Deck]
+Disenchant
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pendrell Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Pendrell Mists)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pendrell Mists = (absent)
+
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Disenchant
