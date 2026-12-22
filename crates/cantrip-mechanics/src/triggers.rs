@@ -3521,6 +3521,21 @@ pub fn you_flip_a_coin(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired
     }
 }
 
+/// "Whenever you exert a creature" (CR 701.43a): its controller exerts any creature, this one included, as it attacks, to pay a
+/// cost or by an effect, and whoever controls that creature; not a permanent that is no creature, and not one another player
+/// exerts. The exerted creature is what the ability is about. Battlefield Scavenger, Rohirrim Chargers and Resolute Survivors
+/// print it.
+pub fn you_exert_a_creature(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Exerted { permanent, player } if player == me.controller && q.chars(permanent).is(CardType::Creature) => {
+            Fired::about(Target::Object(permanent))
+        }
+        _ => None,
+    }
+}
+
+pub const YOU_EXERT_A_CREATURE: Trigger = when_asked(EventMask::EXERTED, you_exert_a_creature);
+
 /// "Whenever you win a coin flip" (CR 705.2, 705.3): a flip its controller wins, one an effect makes them win included.
 pub fn you_win_a_flip(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
