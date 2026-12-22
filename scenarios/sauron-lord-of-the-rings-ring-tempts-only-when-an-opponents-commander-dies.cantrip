@@ -1,0 +1,101 @@
+# Sauron, Lord of the Rings: "Whenever a commander an opponent controls dies, the Ring tempts you." Bot1's Bolt kills Bot2's
+# Memnite, no commander, on turn 3, and Bot2's Shock kills Bot1's own commander Raging Goblin on turn 4: nothing. On turn 5 a Bolt
+# kills Bot2's commander Isamaru: it has died even though Bot2 then puts it into the command zone (CR 903.9a), and the Ring tempts
+# Bot1, who makes Sauron the Ring-bearer.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Sauron, Lord of the Rings
+Ornithopter
+Island
+Island
+Island
+Island
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sauron, Lord of the Rings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sauron, Lord of the Rings.Power = 9
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Command = Raging Goblin
+? Stack.Count = 0
+? Bot1.RingTempted = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sauron, Lord of the Rings)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Command = Isamaru, Hound of Konda
+Bot1.RingTempted = 1
+Bot1.Battlefield.Sauron, Lord of the Rings.RingBearer = true

@@ -1,0 +1,73 @@
+# Sauron, Lord of the Rings {5}{U}{B}{R}: "When you cast this spell, amass Orcs 5, mill five cards, then return a creature card
+# from your graveyard to the battlefield." The ability resolves with Sauron still on the stack. Bot1 mills Grizzly Bears, Craw
+# Wurm and three Islands, and may return any creature card in its graveyard, not only a milled one: it takes the Memnite that died
+# on turn 2. It can't choose none, a noncreature card, or a card in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Sauron, Lord of the Rings
+Memnite
+Swamp
+Grizzly Bears
+Craw Wurm
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Sauron, Lord of the Rings.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+? Bot1.Graveyard.Count = 7
+! Bot1.Choose()
+! Bot1.Choose(Island)
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Sauron, Lord of the Rings = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Sauron, Lord of the Rings.Power = 9
+Bot1.Battlefield.Sauron, Lord of the Rings.Keywords = Trample
