@@ -1,11 +1,12 @@
 //! Typecycling [cost] (CR 702.29e): "[Type]cycling [cost]" means "[Cost], Discard this card: Search your library for a
 //! [type] card, reveal it, put it into your hand. Then shuffle." Eagles of the North (Plainscycling), Generous Ent
 //! (Forestcycling), L\u{f3}rien Revealed (Islandcycling), Oliphaunt (Mountaincycling), Troll of Khazad-d\u{fb}m
-//! (Swampcycling) and Hobbit Hole (Halflingcycling) print it. Plain cycling (CR 702.29a) is `triggers::cycling`; basic landcycling, whose type is the
+//! (Swampcycling), Hobbit Hole (Halflingcycling), Homing Sliver (Slivercycling) and Vedalken Aethermage (Wizardcycling) print it. Plain cycling (CR 702.29a) is `triggers::cycling`; basic landcycling, whose type is the
 //! basic supertype, is `basic_landcycling`.
 //!
 //! A card with typecycling lists `ability(subtype, cost, text)` among its `abilities`; `subtype` is the basic land type
-//! (or, for Halflingcycling, the creature type) it searches for.
+//! (or, for Halflingcycling, Slivercycling and Wizardcycling, the creature type) it searches for, a word of the text of the
+//! card discarded (CR 612.2).
 
 use crate::search_library;
 use cantrip_api::*;
@@ -14,7 +15,8 @@ macro_rules! search_for {
     ($name:ident, $subtype:expr) => {
         fn $name(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             let player = item.controller;
-            let found = search_library(g, player, player, item.object, SearchDestination::Hand, 1, true, |q, c| q.chars(c).has_subtype($subtype))?;
+            let wanted = g.words(item.object).subtype($subtype);
+            let found = search_library(g, player, player, item.object, SearchDestination::Hand, 1, true, |q, c| q.chars(c).has_subtype(wanted))?;
             g.reveal(player, &found);
             let moves: Vec<(ObjectId, Zone)> = found.iter().map(|&c| (c, Zone::hand(player))).collect();
             g.move_together_revealed(&moves, MoveReason::Search);
@@ -30,8 +32,10 @@ search_for!(search_swamp, Subtype::Swamp);
 search_for!(search_mountain, Subtype::Mountain);
 search_for!(search_forest, Subtype::Forest);
 search_for!(search_halfling, Subtype::Halfling);
+search_for!(search_sliver, Subtype::Sliver);
+search_for!(search_wizard, Subtype::Wizard);
 
-/// The typecycling ability for a basic land type or Halfling, from the hand. `text` is the ability's full text, which a scenario's
+/// The typecycling ability for a basic land type, Halfling, Sliver or Wizard, from the hand. `text` is the ability's full text, which a scenario's
 /// `Ability:` matches.
 pub const fn ability(subtype: Subtype, mana: ManaCost, text: &'static str) -> AbilityDef {
     let effect = match subtype {
@@ -41,7 +45,9 @@ pub const fn ability(subtype: Subtype, mana: ManaCost, text: &'static str) -> Ab
         Subtype::Mountain => search_mountain,
         Subtype::Forest => search_forest,
         Subtype::Halfling => search_halfling,
-        _ => panic!("typecycling is implemented for the basic land types and Halfling"),
+        Subtype::Sliver => search_sliver,
+        Subtype::Wizard => search_wizard,
+        _ => panic!("typecycling is implemented for the basic land types, Halfling, Sliver and Wizard"),
     };
     cantrip_api::ability(crate::cycling::cost(mana), effect, text)
         .from(ZoneKind::Hand)

@@ -78,3 +78,9 @@ pub fn amass_goblins<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result
 pub fn amass_orcs<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     amass(g, item.controller, item.object, &crate::tokens::ORC_ARMY, Subtype::Orc, N)
 }
+
+/// "Amass Slivers N" as a whole ability or spell effect: the Sliver Army token is `tokens::SLIVER_ARMY` (CR 701.47a). Lazotep
+/// Sliver prints it with 2.
+pub fn amass_slivers<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    amass(g, item.controller, item.object, &crate::tokens::SLIVER_ARMY, Subtype::Sliver, N)
+}
