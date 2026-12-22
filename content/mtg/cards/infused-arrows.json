@@ -1,0 +1,6 @@
+{
+  "name": "Infused Arrows",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\n{T}, Remove X charge counters from this artifact: Target creature gets -X/-X until end of turn."
+}
