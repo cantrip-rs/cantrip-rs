@@ -1,0 +1,43 @@
+# Plated Sliver {W}, 1/1: "All Sliver creatures get +0/+1." Bot1 pays {W} with a Mox Pearl on turn 1; Bot2 does the same on turn
+# 2. Each copy is a Sliver creature under either player's control, so each is +0/+1 from both copies: 1/1 + 0/+2 = 1/3 (CR
+# 613.4c; the two effects add). Bot1's Ornithopter is not a Sliver and stays 0/2.
+
+[Bot1 Deck]
+Plated Sliver
+Ornithopter
+Mox Pearl
+Plains x21
+
+[Bot2 Deck]
+Plated Sliver
+Mox Pearl
+Plains x21
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plated Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plated Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Plated Sliver.Power = 1
+Bot1.Battlefield.Plated Sliver.Toughness = 3
+Bot2.Battlefield.Plated Sliver.Power = 1
+Bot2.Battlefield.Plated Sliver.Toughness = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
