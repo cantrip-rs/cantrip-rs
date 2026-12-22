@@ -1,0 +1,68 @@
+# Chainweb Aracnir escapes for {3}{G}{G}, exiles four *other* cards (CR 702.138a) and enters with three +1/+1 counters (4/5
+# with its power then 4). Turn 1: Island, then Sol Ring. Turn 2: Bot2 casts Ornithopter, its only flying creature. Turn 3:
+# Mountain, then Faithless Looting discards Chainweb Aracnir and an Island. Turn 5: Forest; a second Faithless Looting
+# discards two Islands. Turn 7: Forest; with five others in the graveyard (two Faithless Lootings and three Islands),
+# Chainweb Aracnir escapes, exiling four (three Islands and a Faithless Looting). Its enters trigger deals 4 damage, its
+# power, to the Ornithopter, which dies.
+
+[Bot1 Deck]
+Chainweb Aracnir
+Faithless Looting
+Faithless Looting
+Island
+Mountain
+Forest
+Sol Ring
+Island x6
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Chainweb Aracnir; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Chainweb Aracnir.Cast(Ability: Escape)
+Bot1.Choose(Island; Island; Island; Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 4
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Chainweb Aracnir.Power = 4
+Bot1.Battlefield.Chainweb Aracnir.Toughness = 5
+Bot1.Battlefield.Chainweb Aracnir.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Chainweb Aracnir.Keywords = Reach
+Bot2.Battlefield.Ornithopter = (absent)

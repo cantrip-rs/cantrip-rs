@@ -1,0 +1,57 @@
+# Chainweb Aracnir cannot escape with three *other* cards (CR 702.138a). Turn 1: Island, then Sol Ring. Turn 3: Mountain,
+# then Faithless Looting discards Chainweb Aracnir and an Island, so the graveyard holds the Looting, Aracnir and an Island:
+# two others. Turn 5: Forest, then Sweet Oblivion is cast from hand targeting the opponent; it goes to the graveyard as the
+# third other card. Turn 7: with six mana, the escape ({3}{G}{G}) is payable but needs four others, so it is refused.
+# Nothing is exiled.
+
+[Bot1 Deck]
+Chainweb Aracnir
+Faithless Looting
+Sweet Oblivion
+Island
+Mountain
+Forest
+Sol Ring
+Island x4
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Chainweb Aracnir; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sweet Oblivion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 4
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Graveyard.Chainweb Aracnir.Cast(Ability: Escape; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Exile.Count = 0

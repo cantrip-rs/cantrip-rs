@@ -1,0 +1,39 @@
+# Chainweb Aracnir cast from hand ({G}) enters with no +1/+1 counters: a 1/2 whose enters trigger deals 1 damage (its power)
+# to the opponent's Ornithopter. Turn 1: Forest. Turn 2: Bot2 casts Ornithopter. Turn 3: Island, then Chainweb Aracnir is
+# cast from hand.
+
+[Bot1 Deck]
+Chainweb Aracnir
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chainweb Aracnir.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chainweb Aracnir.Power = 1
+Bot1.Battlefield.Chainweb Aracnir.Toughness = 2
+Bot1.Battlefield.Chainweb Aracnir.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Damage = 1
