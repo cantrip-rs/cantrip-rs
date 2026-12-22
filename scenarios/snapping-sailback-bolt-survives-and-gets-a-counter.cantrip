@@ -1,0 +1,45 @@
+# Snapping Sailback (4/4, {4}{G}) cast with Black Lotus (G), Mox Emerald and Mox Jet: 5 mana. Lightning Bolt (3) on turn 2 leaves it alive,
+# and its enrage (CR 207.2c) puts one +1/+1 counter on it: it becomes 5/5 (CR 122.1, 613.4c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Snapping Sailback
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Snapping Sailback.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapping Sailback.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Snapping Sailback)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Snapping Sailback.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Snapping Sailback.Power = 5
+
+[Expect]
+Bot1.Battlefield.Snapping Sailback.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Snapping Sailback.Power = 5
+Bot1.Battlefield.Snapping Sailback.Damage = 3

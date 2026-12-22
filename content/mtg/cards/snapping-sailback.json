@@ -1,0 +1,11 @@
+{
+  "name": "Snapping Sailback",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flash\nEnrage — Whenever this creature is dealt damage, put a +1/+1 counter on it. (It must survive the damage to get the counter.)",
+  "keywords": [
+    "Flash"
+  ]
+}
