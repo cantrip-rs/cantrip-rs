@@ -1,0 +1,41 @@
+# Thassa's Devourer: "Constellation — Whenever this creature or another enchantment you control enters, target player mills two cards."
+# Turn 1: Bot1 plays Island, casts Mox Sapphire and Black Lotus, then spends Lotus (UUU), Mox (U) and Island (U) on Thassa's Devourer ({4}{U});
+# its trigger targets Bot2, which mills two cards.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thassa's Devourer
+Flood
+Island
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x7
+Forest x2
+Swamp x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa's Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Thassa's Devourer.Power = 2
+Bot2.Graveyard.Count = 2
