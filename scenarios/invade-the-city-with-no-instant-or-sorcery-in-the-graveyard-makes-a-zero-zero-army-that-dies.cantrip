@@ -1,0 +1,32 @@
+# Invade the City {1}{U}{R}, sorcery: "Amass Zombies X, where X is the number of instant and sorcery cards in your graveyard." Invade the City
+# itself is on the stack, not in the graveyard, so X = 0. The 0/0 Zombie Army token is created and dies as a state-based action, leaving
+# only Bot1's lands and Moxen.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Invade the City
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invade the City.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Invade the City
+Bot1.Battlefield = Island; Mox Ruby; Mox Sapphire
