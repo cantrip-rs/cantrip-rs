@@ -1,0 +1,41 @@
+# Vastwood Hydra dies with two +1/+1 counters while Bot1 controls no other creature. The ability targets nothing, so it still
+# goes on the stack, but there is no creature to put a counter on and Bot1 is not asked; Bot2's Phyrexian Walker gets none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Vastwood Hydra
+Ashnod's Altar
+Plains x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Vastwood Hydra.Cast(X: 3)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Vastwood Hydra)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
