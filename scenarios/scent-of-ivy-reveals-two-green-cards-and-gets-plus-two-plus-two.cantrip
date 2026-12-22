@@ -1,0 +1,33 @@
+# Scent of Ivy, {G} instant (CR 701.20a, 608.2d, 608.2h): the red Lightning Bolt can't be revealed. Of the three green cards in its hand Bot1
+# reveals two, so Memnite (1/1) gets +2/+2 until end of turn: X counts the cards revealed, not the green cards in the hand.
+
+[Bot1 Deck]
+Memnite
+Scent of Ivy
+Llanowar Elves
+Grizzly Bears
+Giant Growth
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scent of Ivy.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Llanowar Elves; Grizzly Bears)
+? Bot1.Revealed = Llanowar Elves; Grizzly Bears
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

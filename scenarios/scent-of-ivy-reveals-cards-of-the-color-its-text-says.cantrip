@@ -1,0 +1,37 @@
+# Scent of Ivy, {G} instant: Sleight of Mind changes "green" to "black" in its text (CR 612.1, 612.2), so the green Llanowar Elves can't be
+# revealed and the black Soulshriek can. One card is revealed, and Memnite (1/1) gets +1/+1.
+
+[Bot1 Deck]
+Memnite
+Scent of Ivy
+Mox Sapphire
+Sleight of Mind
+Llanowar Elves
+Soulshriek
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scent of Ivy.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Scent of Ivy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Black)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Soulshriek)
+? Bot1.Revealed = Soulshriek
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
