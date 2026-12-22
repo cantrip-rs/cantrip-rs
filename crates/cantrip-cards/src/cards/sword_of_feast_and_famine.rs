@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{attached_object, equip};
-use cantrip_mechanics::{discard_chosen, effects, protection, statics, triggers};
+use cantrip_mechanics::{effects, protection, statics, triggers};
 use cantrip_oracle as oracle;
 
 /// "Equipped creature gets +2/+2 and has protection from black and from green." (CR 702.16, layer 6): this static grants
@@ -14,7 +14,7 @@ fn protection_from_black_and_green(view: &dyn LayerQuery, source: ObjectId, char
 /// control." (CR 608.2c, 701.9a, 701.26b): the damaged player (the trigger's subject) chooses and discards, then the
 /// controller untaps their lands whether or not a card was discarded.
 fn that_player_discards_and_you_untap_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    item.subject.player().map(|player| discard_chosen(g, player, item.object, 1)).transpose()?;
+    effects::that_player_discards_a_card(g, item)?;
     effects::untap_all_lands_you_control(g, item)
 }
 

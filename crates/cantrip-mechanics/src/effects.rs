@@ -2069,15 +2069,6 @@ pub fn add_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
-/// "Each player discards a card" (CR 701.9, 101.4): each player still in the game chooses in turn order from the active player
-/// (APNAP) and the cards are discarded together; one with no card in hand does not discard. Liliana of the Veil, Mindlash Sliver and
-/// Geier Reach Sanitarium (after a draw) print it.
-pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    crate::each_discards_a_card(g, &players, item.object)?;
-    Ok(())
-}
-
 /// "Target player discards N cards at random" (CR 701.9b, 608.2b): the first target. Gwendlyn Di Corci and Mindwhip Sliver print it
 /// of one, Hymn to Tourach of two.
 pub fn target_player_discards_at_random<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -2092,6 +2083,23 @@ pub fn target_player_discards_at_random<const N: usize>(g: &mut dyn Game, item: 
 pub fn each_opponent_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
     crate::each_discards_a_card(g, &opponents, item.object)?;
+    Ok(())
+}
+
+/// "Each player discards a card" (CR 701.9, 101.4): every player still in the game chooses in turn order from the active player
+/// and the cards are discarded together; one with no card in hand does not discard. Rotting Rats, Liliana of the Veil and
+/// Geier Reach Sanitarium print it.
+pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::each_discards_a_card(g, &players, item.object)?;
+    Ok(())
+}
+
+/// "That player discards a card" (CR 701.9a-b): the player a trigger fired about (`Fired::about(Target::Player(..))`, its
+/// subject) chooses the card. Sedraxis Specter, Abyssal Specter and Sword of Feast and Famine print it.
+pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    crate::discard_chosen(g, player, item.object, 1)?;
     Ok(())
 }
 
