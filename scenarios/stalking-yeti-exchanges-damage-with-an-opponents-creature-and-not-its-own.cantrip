@@ -1,0 +1,49 @@
+# Stalking Yeti (3/3): "When this creature enters, if it's on the battlefield, it deals damage equal to its power to target creature
+# an opponent controls and that creature deals damage equal to its power to this creature." Bot1 casts the Yeti on turn 3 with Black
+# Lotus and Mox Ruby. Bot2 has an Ornithopter (0/2, cast for {0} on turn 2) and a Memnite, so the trigger asks for a target. Bot1's
+# own Yeti is refused (an opponent controls). The Yeti deals 3 to the Ornithopter, which dies, and the Ornithopter's power of 0 deals
+# nothing back (CR 120.3, 704.5g).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Stalking Yeti
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stalking Yeti.Cast
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Stalking Yeti)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Stalking Yeti.Power = 3
+Bot1.Battlefield.Stalking Yeti.Damage = 0
