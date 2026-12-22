@@ -1,0 +1,48 @@
+# Victual Sliver's granted "{2}, Sacrifice this permanent: You gain 4 life." is used by Bot2's Metallic Sliver (CR 613.1f). Bot2 gains the life
+# (20 to 24) on turn 4, paying {2} from two Plains; Bot1, the source's controller, stays at 20.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Victual Sliver
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Victual Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Metallic Sliver.Activate
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Life = 24
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Life = 24
+Bot1.Life = 20
