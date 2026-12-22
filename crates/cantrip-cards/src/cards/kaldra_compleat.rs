@@ -1,9 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::attach::living_weapon;
-use cantrip_mechanics::attach::{attached_object, equip};
-use cantrip_mechanics::triggers::THIS_ENTERS;
+use cantrip_mechanics::attach::{attached_object, equip, LIVING_WEAPON};
 use cantrip_oracle as oracle;
-
 
 fn keywords(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     for k in [Keyword::FirstStrike, Keyword::Trample, Keyword::Indestructible, Keyword::Haste] {
@@ -23,7 +20,7 @@ fn exile_damaged(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(THIS_ENTERS, living_weapon, "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)"),
+        LIVING_WEAPON,
         equip(mana("{7}"), "Equip {7}"),
     ],
     delayed: &[triggered(cantrip_mechanics::triggers::DEALS_COMBAT_DAMAGE_TO_A_CREATURE, exile_damaged, "Whenever this creature deals combat damage to a creature, exile that creature.")],

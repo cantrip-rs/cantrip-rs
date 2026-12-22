@@ -1010,6 +1010,29 @@ pub fn attached_creature_attacks_subject(q: &dyn Query, source: ObjectId, event:
 /// The original Equipment-specific name has the same attached-creature subject contract.
 pub use attached_creature_attacks_subject as equipped_creature_attacks_subject;
 
+/// "Whenever this creature or equipped creature attacks" on an Equipment with reconfigure (CR 508.1m, 603.2, 702.151b): its own
+/// attack while it is a creature, or that of the creature it is attached to. The attacking creature is the trigger's subject
+/// ("it"). An attached Equipment isn't a creature, so one attack never matches both ways. Chainflail Centipede, Razorfield
+/// Ripper and Tanuki Transplanter print it.
+pub fn this_or_equipped_creature_attacks(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    this_attacks_subject(q, source, event).or_else(|| attached_creature_attacks_subject(q, source, event))
+}
+
+/// "Whenever this creature or equipped creature deals combat damage to a player" on an Equipment with reconfigure (CR 510.2,
+/// 603.2c, 702.151b): more than 0 combat damage dealt by the Equipment itself while it is a creature, or by the creature it is
+/// attached to. The creature that dealt it is the trigger's subject ("it"), not the Equipment and not the player. Acquisition
+/// Octopus and Ogre-Head Helm print it.
+pub fn this_or_equipped_creature_deals_combat_damage_to_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: dealer, target: Target::Player(_), amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && (*dealer == source || q.attached_to(source) == Some(*dealer)) =>
+        {
+            Fired::about(Target::Object(*dealer))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever equipped creature deals combat damage" (CR 510.2, 603.2c): the creature this Equipment is attached to dealing more
 /// than 0 combat damage, to anything. Damage dealt together is one event, so the ability is `.once_per_batch()`: however many
 /// recipients, it triggers once. Umezawa's Jitte and Lost Jitte print it.
@@ -1282,8 +1305,14 @@ pub fn creature_you_control_attacks_a_player_alone(q: &dyn Query, source: Object
 /// "That creature gets +1/+1 until end of turn" (CR 611.2a): the creature the trigger is about, as it resolves. Exalted and
 /// Agents of S.H.I.E.L.D. print it.
 pub fn subject_gets_plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    subject_gets::<1, 1>(g, item)
+}
+
+/// "It gets +`P`/+`T` until end of turn" (CR 611.2a): the creature the trigger is about, if it is still on the battlefield. Chainflail
+/// Centipede and Tattered Ratter (+2/+0) print it.
+pub fn subject_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(creature) = item.subject {
-        crate::pump(g, item.object, creature, 1, 1);
+        crate::pump(g, item.object, creature, P, T);
     }
     Ok(())
 }
@@ -3687,6 +3716,9 @@ pub const THIS_ATTACKS_DEFENDER: Trigger = when(EventMask::ATTACKS, this_attacks
 pub const EQUIPPED_CREATURE_ATTACKS: Trigger = when(EventMask::ATTACKS, equipped_creature_attacks);
 pub const ATTACHED_CREATURE_ATTACKS_SUBJECT: Trigger = when(EventMask::ATTACKS, attached_creature_attacks_subject);
 pub const EQUIPPED_CREATURE_ATTACKS_SUBJECT: Trigger = ATTACHED_CREATURE_ATTACKS_SUBJECT;
+pub const THIS_OR_EQUIPPED_CREATURE_ATTACKS: Trigger = when(EventMask::ATTACKS, this_or_equipped_creature_attacks);
+pub const THIS_OR_EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger =
+    when(EventMask::DAMAGE, this_or_equipped_creature_deals_combat_damage_to_player);
 pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT: Trigger =
     when(EventMask::DAMAGE, equipped_creature_deals_combat_damage_to_player_event);
 pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger = EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT;

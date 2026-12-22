@@ -392,6 +392,13 @@ fn opponent_or_planeswalker_filter(q: &dyn Query, asker: &Asker, t: Target) -> b
 pub const OPPONENT_OR_PLANESWALKER: TargetSpec = target(opponent_or_planeswalker_filter);
 pub const CREATURE_YOU_CONTROL: TargetSpec = target(creature_you_control_filter);
 
+/// "Target creature you control other than that creature" for a triggered ability about a creature (CR 115.1, 603.3d): one its
+/// controller controls that is not the trigger's subject (`Query::event_subject`). Pawpatch Recruit prints it; Blade of Shared
+/// Souls says "another target creature you control".
+pub fn creature_you_control_other_than_that_creature(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    t != q.event_subject() && creature_you_control_filter(q, asker, t)
+}
+
 /// "Untapped creature you control" as a target (CR 115.1, 701.26): a creature on the battlefield its caster controls that is untapped when
 /// the spell or ability is put on the stack and again as it resolves, a tapped creature no longer being a legal target (CR 608.2b). Energy
 /// Tap and Coordinated Clobbering print it.

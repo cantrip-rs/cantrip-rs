@@ -50,7 +50,7 @@ pub fn your_creatures_with_plus_one_counters(q: &dyn LayerQuery, source: ObjectI
 
 /// "Equipped creatures you control" (CR 301.5a, 613.1f): `your_creatures` that an Equipment is attached to, whoever controls
 /// the Equipment, judged on what the earlier layers made it (an animated Equipment still counts, one that stopped being an
-/// Equipment does not). Firion, Wild Rose Warrior, Dalakos, Crafter of Wonders and Kemba, Kha Enduring print it.
+/// Equipment does not). Firion, Wild Rose Warrior, Dalakos, Crafter of Wonders, Hexgold Hoverwings and Kemba, Kha Enduring print it.
 pub fn equipped_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     your_creatures(q, source, affected, so_far)
         && q.state().battlefield().iter().any(|&id| q.state().obj(id).attached_to == Some(affected) && q.chars(id).has_subtype(Subtype::Equipment))
@@ -753,6 +753,12 @@ pub fn have_lifelink(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// Vadmir, New Blood print it.
 pub fn have_lifelink_and_menace(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Lifelink).with(Keyword::Menace);
+}
+
+/// "... has vigilance and lifelink" (CR 702.20, 702.15, layer 6) as a static ability's `StaticDef::apply`. Batterbone's and
+/// Batterskull's equipped creature and Teysa Karlov's creature tokens have it.
+pub fn have_vigilance_and_lifelink(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Vigilance).with(Keyword::Lifelink);
 }
 
 /// "... has trample and lifelink" (CR 702.19, 702.15, layer 6) as a static ability's `StaticDef::apply`. Loxodon Warhammer's and

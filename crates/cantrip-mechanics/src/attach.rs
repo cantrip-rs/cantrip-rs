@@ -412,9 +412,9 @@ pub fn upkeep_player_may_pay_to_untap_enchanted(g: &mut dyn Game, item: &StackIt
 }
 
 /// Living weapon (CR 702.92a): create a 0/0 black Phyrexian Germ creature token, then attach this Equipment to it.
-/// The Equipment attaches only if it is still on the battlefield and the token was made (CR 701.3b). Nettlecyst and
-/// Kaldra Compleat print it.
-pub fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+/// The Equipment attaches only if it is still on the battlefield and the token was made (CR 701.3b).
+/// `LIVING_WEAPON` is the ability.
+fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let germ = g.card_id(&crate::tokens::GERM);
     // The Germ is the keyword's (CR 702.92a), whatever the card's text says now.
     let made = g.create_tokens_worded(&[(germ, item.controller)], false, None, Words::NONE)?;
@@ -428,6 +428,14 @@ pub fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     }
     Ok(())
 }
+
+/// Living weapon (CR 702.92a), the whole triggered ability: a card with it lists this among its `abilities` and
+/// `tokens::GERM` among its `EXTRA` definitions. Batterskull, Kaldra Compleat, Mortarpod and Nettlecyst print it.
+pub const LIVING_WEAPON: AbilityDef = triggered(
+    crate::triggers::THIS_ENTERS,
+    living_weapon,
+    "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)",
+);
 
 /// "Create [a token], then attach this Equipment to it" (CR 701.3a, 701.3b, 608.2c): the token is made first, then the Equipment
 /// attaches to it if it is still on the battlefield as this resolves and the token is still there. Dwarven Shortsword (a 2/2 red

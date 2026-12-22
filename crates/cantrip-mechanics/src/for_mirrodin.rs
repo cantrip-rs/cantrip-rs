@@ -1,4 +1,4 @@
-//! For Mirrodin! (CR 702.161a): "When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to
+//! For Mirrodin! (CR 702.163a): "When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to
 //! it." Glimmer Lens prints it.
 //!
 //! A card with For Mirrodin! lists `TRIGGER` among its `abilities` and `REBEL` among its `EXTRA` definitions.

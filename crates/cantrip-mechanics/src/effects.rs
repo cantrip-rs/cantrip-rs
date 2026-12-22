@@ -4423,6 +4423,18 @@ pub fn untap_creatures_that_attacked_this_turn(g: &mut dyn Game) {
     g.untap_together(&creatures);
 }
 
+/// "Untap all attacking creatures. After this phase, there is an additional combat phase" (CR 701.26b, 508.1k, 500.8): every
+/// creature attacking as this resolves, whoever controls it, untapped together; one removed from combat (CR 506.4) stays tapped.
+/// The added phase follows this one directly, with no main phase between. Scourge of the Throne and Desert Were-Worm print it;
+/// Hexplate Wallbreaker says "each attacking creature".
+pub fn untap_attackers_and_add_a_combat_phase(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let attacking: Vec<ObjectId> = g.state().attackers.iter().map(|a| a.id).collect();
+    g.untap_together(&attacking);
+    g.end_sentence();
+    g.add_combat_phase();
+    Ok(())
+}
+
 /// "Untap all other creatures you control" (CR 701.26b): Combat Celebrant and Ahn-Crop Champion.
 /// The ability's controller chooses the set as it resolves; its source identity stays excluded even if
 /// that object left, returned as a new object, or changed controllers (CR 113.7a, 400.7, 608.2h).
