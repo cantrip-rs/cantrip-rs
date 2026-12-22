@@ -729,14 +729,15 @@ impl ExileLink {
         self.by == ability.object && self.text == ability.text && self.acquired == ability.acquired
     }
 
-    /// Whether it was exiled by `ability` (`is_by`), or while paying the cost of the permanent spell that became the object
-    /// `ability` is of (CR 607.2q): the spell is the object that became it as it resolved, a permanent that left and came
-    /// back being none (CR 400.7).
+    /// Whether it was exiled by `ability` (`is_by`), or by the object that became the one `ability` is of as that entered the
+    /// battlefield: while paying the cost of the permanent spell (CR 607.2q), or as part of how it enters (CR 614.1c), when
+    /// the card is still the object it was in the zone it is put there from: Sutured Ghoul returned from a graveyard. A
+    /// permanent that left and came back is none (CR 400.7).
     pub fn is_by_in(&self, s: &crate::GameState, ability: Linked) -> bool {
         self.is_by(ability)
             || (self.text == ability.text
                 && self.acquired == ability.acquired
-                && s.obj(self.by).zone.is(ZoneKind::Stack)
+                && !s.obj(self.by).zone.is(ZoneKind::Battlefield)
                 && s.obj(self.by).became == Some(ability.object))
     }
 
