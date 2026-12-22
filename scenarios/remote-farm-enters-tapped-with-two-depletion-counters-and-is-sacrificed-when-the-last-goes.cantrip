@@ -1,0 +1,34 @@
+# Remote Farm: "This land enters tapped with two depletion counters on it." Turn 1 it is tapped with two counters and its ability is
+# refused. Turn 3 it untaps; tapping it and removing one counter adds {W}{W} and leaves it on the battlefield with one counter. Turn 5 removing the last counter adds
+# {W}{W} as the ability resolves, and only then is the land sacrificed, since no depletion counter is left on it.
+[Bot1 Deck]
+Remote Farm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Remote Farm.Play
+? Bot1.Battlefield.Remote Farm.Tapped = true
+? Bot1.Battlefield.Remote Farm.Counters.Depletion = 2
+! Bot1.Battlefield.Remote Farm.Activate(Ability: {T}, Remove a depletion counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Remote Farm.Activate(Ability: {T}, Remove a depletion counter)
+? Bot1.Mana = {W}{W}
+? Bot1.Battlefield.Remote Farm.Counters.Depletion = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Remote Farm.Activate(Ability: {T}, Remove a depletion counter)
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Remote Farm = (absent)
+Bot1.Graveyard = Remote Farm
