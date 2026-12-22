@@ -1,0 +1,41 @@
+# Alms of the Vein (CR 119.3): "Target opponent loses 3 life and you gain 3 life." Hard-cast for {2}{B} with three players.
+# Bot1 targets Bot3 (Bot2 is not touched). Bot1 pays with Mox Jet, Mox Ruby and Mox Pearl; with only two moxes in play it is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Alms of the Vein
+Swamp x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Alms of the Vein.Cast(Bot3; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alms of the Vein.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot3.Life = 17
+? Bot1.Life = 23
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Graveyard = Alms of the Vein
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield.Count = 0

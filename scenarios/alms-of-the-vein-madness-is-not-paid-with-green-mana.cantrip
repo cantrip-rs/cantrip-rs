@@ -1,0 +1,40 @@
+# Alms of the Vein's madness cost is {B} (CR 702.35a): Mox Emerald's {G} is left in the pool after Faithless Looting is paid
+# with Mox Ruby. No black mana, so the madness cast is cancelled and Alms of the Vein goes to the graveyard; Bot3 keeps 20 life.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Faithless Looting
+Alms of the Vein
+Island x16
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Alms of the Vein; Island)
+Bot1.Accept
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 20
+
+[Expect]
+Bot1.Graveyard = Alms of the Vein; Faithless Looting; Island
+Exile.Count = 0
