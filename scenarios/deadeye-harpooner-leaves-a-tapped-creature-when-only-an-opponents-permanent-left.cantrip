@@ -1,0 +1,53 @@
+# Deadeye Harpooner: Bot2 casts Llanowar Elves on turn 2, taps it on turn 4 and sacrifices its Black Lotus during Bot1's turn 5
+# upkeep. Bot1 casts the Harpooner that turn, paying with its Moxen; no permanent of Bot1's left the battlefield, so the revolt
+# trigger does nothing and the tapped Elves survives (CR 603.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Deadeye Harpooner
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Llanowar Elves
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate(Ability: Add)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot2.Graveyard = Black Lotus
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deadeye Harpooner.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Deadeye Harpooner.Power = 2
