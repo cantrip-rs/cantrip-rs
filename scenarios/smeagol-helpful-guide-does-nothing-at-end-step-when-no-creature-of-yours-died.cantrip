@@ -1,0 +1,39 @@
+# Bot1 casts Sméagol on turn 3 and no creature dies this turn, so Sméagol's end step trigger's intervening "if" is false: the Ring does not
+# tempt at Bot1's end step, Sméagol's reveal does not happen, and Bot2 keeps its library and graveyard.
+
+[Bot1 Deck]
+Sméagol, Helpful Guide
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sméagol, Helpful Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sméagol, Helpful Guide.Power = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Library.Count = 19
+Bot1.Battlefield.Island = (absent)
