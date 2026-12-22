@@ -1,0 +1,65 @@
+# Hell's Thunder's unearth costs {4}{R} (CR 702.84a): five mana. On turn 3 Bot1 has four untapped sources (Mox Ruby, Mox Pearl, Mox
+# Jet, Mountain), so the unearth is refused. An Island is then played and all five pay it exactly. The Thunder returns with haste;
+# Bot2's Memnite (a ground creature) can't block it (CR 702.9b), its Ornithopter can (the positive control), and Bot2 takes no
+# damage. Exiled at the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Hell's Thunder
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hell's Thunder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hell's Thunder > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Hell's Thunder
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Hell's Thunder.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Graveyard.Hell's Thunder.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hell's Thunder > Bot2)
+! Bot2.Block(Memnite > Hell's Thunder)
+Bot2.Block(Ornithopter > Hell's Thunder)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Ornithopter
+Exile = Hell's Thunder
+Bot1.Graveyard.Count = 0
