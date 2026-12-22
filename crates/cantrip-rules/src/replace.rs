@@ -858,9 +858,10 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     }
     // The replacement effects spells and abilities made, still lasting (CR 611.2): one about an object ends with it.
     for e in &cx.s().effects {
-        // One about a source of damage, of damage to whom it names (`to`), outlives that source (CR 609.7a).
+        // One about a source of damage, of damage to whom it names (`to`) or dealt to whom it names instead (`into`), outlives
+        // that source (CR 609.7a).
         let (card, index, outlives, to) = match e.kind {
-            EffectKind::Replacement { card, index, to, .. } => (card, index, to != Target::None, to),
+            EffectKind::Replacement { card, index, to, .. } => (card, index, e.kind.outlives_affected(), to),
             EffectKind::ReplacementRule { card, index, .. } => (card, index, true, Target::None),
             // A prevention effect a spell or ability made (CR 615.3): of damage to whom it names, if it names anyone, and of
             // the damage its definition describes. One about an object ends with it (CR 400.7).
