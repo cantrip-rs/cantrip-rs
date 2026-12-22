@@ -1,0 +1,53 @@
+# Necrogoyf's characteristic-defining power (CR 604.3) over a printed */4, with "lost" P/T worth `lost_pt(0, 4)` once its ability is
+# gone (CR 208.2a, 208.5). Necrogoyf is cast on turn 3, then Bot2's The Wondrous Wasp on turn 4 takes its abilities away, so it is a 0/4:
+# the lost power and printed toughness are read, not the count of creature cards in graveyards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Necrogoyf
+Swamp
+Island x16
+
+[Bot2 Deck]
+Island x6
+The Wondrous Wasp
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necrogoyf.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.The Wondrous Wasp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Necrogoyf)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Necrogoyf.Power = 0
+? Bot1.Battlefield.Necrogoyf.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Necrogoyf.Power = 0
+Bot1.Battlefield.Necrogoyf.Toughness = 4

@@ -1,0 +1,50 @@
+# Necrogoyf's power is the number of creature cards in all graveyards (CR 604.3): one in Bot1's (Memnite, beside a Forest and Faithless
+# Looting) and two in Bot2's (Memnite and Ornithopter, beside Faithless Looting) make it a 3/4. The noncreature cards don't count.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Memnite
+Necrogoyf
+Mox Jet
+Mox Pearl
+Swamp
+Mox Emerald
+Forest x16
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Memnite; Forest)
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot2.Choose(Memnite; Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necrogoyf.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Necrogoyf.Power = 3
+Bot1.Battlefield.Necrogoyf.Toughness = 4
