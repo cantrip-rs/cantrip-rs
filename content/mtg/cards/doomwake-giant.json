@@ -1,0 +1,8 @@
+{
+  "name": "Doomwake Giant",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment Creature — Giant",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, creatures your opponents control get -1/-1 until end of turn."
+}

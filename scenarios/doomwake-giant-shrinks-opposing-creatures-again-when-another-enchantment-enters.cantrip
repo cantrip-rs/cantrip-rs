@@ -1,0 +1,55 @@
+# Doomwake Giant: an enchantment entering under Bot1's control triggers it. Turn 3: Bot1 casts Doomwake Giant as in the other scenario; the
+# Ornithopter is -1/1 until end of turn. Turn 5: Bot1 plays Island and casts Flood; the Ornithopter is back to 0/2 and the trigger gives it
+# -1/-1 again, so it is -1/1.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Swamp
+Doomwake Giant
+Flood
+Island
+Swamp
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Doomwake Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Power = -1
+
+[Expect]
+Bot1.Battlefield.Doomwake Giant.Power = 4
+Bot2.Battlefield.Ornithopter.Power = -1
