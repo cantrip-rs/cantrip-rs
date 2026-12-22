@@ -1,0 +1,57 @@
+# Silvergill Douser: "{T}: Target creature gets -X/-0 until end of turn, where X is the number of Merfolk and/or Faeries you control."
+# Bot1 controls Silvergill Douser (a Merfolk) and Zephyr Sprite (a Faerie): X is 2, counted as the ability resolves (CR 608.2h,
+# 611.2a). On turn 4 Bot2's 2/2 Grizzly Bears attacks and Bot1 taps the Douser to give it -2/-0, so the Bears has power 0.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Silvergill Douser
+Zephyr Sprite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silvergill Douser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zephyr Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Silvergill Douser.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Silvergill Douser.Tapped = true
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Grizzly Bears.Power = 0
