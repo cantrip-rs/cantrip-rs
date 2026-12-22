@@ -1,0 +1,47 @@
+# Memnite attacks Bot3's Jace, a planeswalker and not a player (CR 508.1b), so Canal Courier and it don't attack
+# different players: Bot2's Ornithopter blocks the Courier.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Canal Courier
+Memnite
+Island x4
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Swamp x6
+Swamp x30
+
+[Bot3 Deck]
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Swamp x4
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Canal Courier.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Jace, the Mind Sculptor.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Canal Courier > Bot2; Memnite > Jace, the Mind Sculptor)
+? Stack.Count = 0
+Bot2.Block(Ornithopter > Canal Courier)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
