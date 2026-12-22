@@ -1,0 +1,61 @@
+# Vizier of the True exerts as it attacks on turn 3, and its trigger taps Bot2's Memnite, which so can't block. Bot1's own Memnite is
+# refused as the target, and Bot2's Ornithopter stays untapped. The Vizier deals 3 (20 -> 17) and is still tapped on turn 5.
+# On turn 7 Bot1 declines the exert: nothing triggers, and Bot2's creatures stay untapped (17 -> 14).
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Memnite
+Vizier of the True
+Plains x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vizier of the True.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Vizier of the True > Bot2)
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+? Bot2.Life = 17
+? Bot1.Battlefield.Vizier of the True.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Attack(Vizier of the True > Bot2)
+Bot1.Decline
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Tapped = false
+[T7 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
