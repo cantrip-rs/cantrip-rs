@@ -512,7 +512,8 @@ searches only the values those players have. An activated ability's defined X is
   "protection from [color]" (`CardDef::protection`, White Knight) and a basic landwalk (`Keyword::Islandwalk` ...,
   702.14: Bog Wraith's swampwalk to Magical Hack's plainswalk); an ability another permanent grants reads the word through
   its source's text instead (Lord of Atlantis's islandwalk). Protection (702.16) is a set of qualities on `Chars`: colors,
-  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons), a least mana value
+  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
+  creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), a least mana value
   (`protection_mana_value`: Mistmeadow Skulk), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
   when the protection reads it) at each of those sites. Protection whose effect "doesn't remove this Aura" or "doesn't

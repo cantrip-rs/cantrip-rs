@@ -1026,6 +1026,12 @@ impl StateDump {
                         types.sort();
                         d.list(&format!("{key}.ProtectionFromSubtypes"), types, true);
                     }
+                    // Its protection from creatures without a creature type (CR 702.16a), as the types' words: `Spirit`.
+                    if !c.protection_creatures_without.is_empty() {
+                        let mut types: Vec<String> = c.protection_creatures_without.iter().map(|s| s.name().to_string()).collect();
+                        types.sort();
+                        d.list(&format!("{key}.ProtectionFromCreaturesWithout"), types, true);
+                    }
                     // Its protection from a mana value, the least it covers (CR 702.16a).
                     if let Some(least) = c.protection_mana_value {
                         d.set(format!("{key}.ProtectionFromManaValue"), least);
@@ -1242,7 +1248,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous",
     "Solved", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
-    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",
+    "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",
 ];
 
 /// The keys the dump writes of a card in a hand, a graveyard, a library, a sideboard or exile, after `BotN.<zone>.<name>.`,

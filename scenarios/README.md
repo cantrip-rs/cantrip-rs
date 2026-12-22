@@ -879,8 +879,9 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.ProtectionFrom` (`Black; Red`, sorted), the colors of its "protection from [color]" abilities
   (CR 702.16a), printed or granted, absent when it has none
 - `BotN.Battlefield.<Name>.ProtectionFromSubtypes` (`Demon; Dragon`, sorted), the creature types it has protection from
-  (CR 702.16a), absent when it has none; `ProtectionFromManaValue`, the least mana value it has protection from ("mana value
-  3 or greater" is `3`), absent when it has none; `ProtectionFromColoredSpells`, `true` for protection from spells that are
+  (CR 702.16a), absent when it has none; `ProtectionFromCreaturesWithout` (`Spirit`), the creature types of its
+  "protection from non-[type] creatures", absent when it has none; `ProtectionFromManaValue`, the least mana value it has
+  protection from ("mana value 3 or greater" is `3`), absent when it has none; `ProtectionFromColoredSpells`, `true` for protection from spells that are
   one or more colors (Emrakul, the Aeons Torn), absent otherwise
 - `BotN.Battlefield.<Name>.Monstrous`, `true` for a monstrous permanent (CR 701.37b) and absent otherwise
 - `BotN.Battlefield.<Name>.Solved`, `true` for a solved permanent (a Case, CR 720.3b) and absent otherwise

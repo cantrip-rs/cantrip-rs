@@ -1456,6 +1456,7 @@ impl<'a> Projector<'a> {
             given.protection_players = 0;
             given.protection_types = TypeSet::NONE;
             given.protection_subtypes = SubtypeSet::NONE;
+            given.protection_creatures_without = SubtypeSet::NONE;
             given.protection_mana_value = None;
             given.protection_colored_spells = false;
             given.protection_everything = false;
@@ -1465,6 +1466,7 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromColorless => given.protection_colorless = true,
                     EffectKind::ProtectionFromTypes(types) => given.protection_types = TypeSet(given.protection_types.0 | types.0),
                     EffectKind::ProtectionFromSubtype(t) => given.protection_subtypes = given.protection_subtypes.with(t),
+                    EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
                     EffectKind::ProtectionFromManaValueAtLeast(least) => given.protect_from_mana_value_at_least(least),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
@@ -2280,6 +2282,7 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     }));
     // A creature type keeps its capital, as printed: "from Dragons", "from Elves".
     words.extend(c.protection_subtypes.iter().map(|t| crate::text::plural(t.name())));
+    words.extend(c.protection_creatures_without.iter().map(|t| format!("non-{} creatures", t.name())));
     if let Some(least) = c.protection_mana_value {
         words.push(format!("mana value {least} or greater"));
     }
@@ -3139,6 +3142,9 @@ mod tests {
         assert!(text.contains("Dragons") && text.contains("Elves") && text.ends_with("and from mana value 3 or greater"), "{text}");
         c.protection_subtypes = SubtypeSet::NONE;
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from mana value 3 or greater"));
+        c.protection_mana_value = None;
+        c.protection_creatures_without = SubtypeSet::of(&[Subtype::Spirit]);
+        assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from non-Spirit creatures"));
     }
 
     /// The creature type chosen at cast (Celestial Reunion's behold) is shown on the spell on the stack, so the opponent can

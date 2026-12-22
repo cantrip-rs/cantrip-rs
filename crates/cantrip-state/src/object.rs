@@ -1802,6 +1802,9 @@ pub enum EffectKind {
     /// Protection from objects that have this subtype (CR 702.16a): "protection from Dragons", layer 6. One instance per
     /// subtype, as "protection from Demons and from Dragons" is two (CR 702.16j).
     ProtectionFromSubtype(Subtype),
+    /// Protection from creatures that don't have this subtype (CR 702.16a): "protection from non-Spirit creatures", layer 6. One
+    /// instance per subtype, each covering the creatures that lack its own (`Chars::protection_creatures_without`).
+    ProtectionFromCreaturesWithout(Subtype),
     /// Protection from objects with this mana value or greater (CR 702.16a, 202.3): "protection from mana value 3 or greater",
     /// layer 6. Several instances add up to the least of them (`Chars::protection_mana_value`).
     ProtectionFromManaValueAtLeast(u32),
@@ -2268,6 +2271,7 @@ impl EffectKind {
             EffectKind::SetLandType(s) => EffectKind::SetLandType(words.subtype(s)),
             EffectKind::SetCreatureType(s) => EffectKind::SetCreatureType(words.subtype(s)),
             EffectKind::ProtectionFromSubtype(s) => EffectKind::ProtectionFromSubtype(words.subtype(s)),
+            EffectKind::ProtectionFromCreaturesWithout(s) => EffectKind::ProtectionFromCreaturesWithout(words.subtype(s)),
             EffectKind::Protection(colors) => EffectKind::Protection(words.colors(colors)),
             EffectKind::SetColors(colors) => EffectKind::SetColors(words.colors(colors)),
             EffectKind::AddColors(colors) => EffectKind::AddColors(words.colors(colors)),
@@ -3084,6 +3088,8 @@ pub struct LastKnown {
     pub protection_types: TypeSet,
     /// Its protection from creature types as it last had it (`Chars::protection_subtypes`).
     pub protection_subtypes: SubtypeSet,
+    /// Its protection from creatures without a subtype as it last had it (`Chars::protection_creatures_without`).
+    pub protection_creatures_without: SubtypeSet,
     /// Its protection from a mana value at least this, as it last had it (`Chars::protection_mana_value`).
     pub protection_mana_value: Option<u32>,
     pub spell: bool,
@@ -4445,6 +4451,7 @@ mod tests {
         let words = Words::NONE.changed(Word::Subtype(Subtype::Vampire), Word::Subtype(Subtype::Zombie));
         assert_eq!(EffectKind::AddSubtype(Subtype::Vampire).worded(words), EffectKind::AddSubtype(Subtype::Zombie));
         assert_eq!(EffectKind::AddSubtype(Subtype::Elf).worded(words), EffectKind::AddSubtype(Subtype::Elf));
+        assert_eq!(EffectKind::ProtectionFromCreaturesWithout(Subtype::Vampire).worded(words), EffectKind::ProtectionFromCreaturesWithout(Subtype::Zombie));
         assert_eq!(EffectKind::AddSubtype(Subtype::Vampire).worded(Words::NONE), EffectKind::AddSubtype(Subtype::Vampire));
         assert_eq!(EffectKind::Pump(1, 1).worded(words), EffectKind::Pump(1, 1));
         let red = Words::NONE.changed(Word::Color(Color::Blue), Word::Color(Color::Red));

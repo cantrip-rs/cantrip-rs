@@ -3617,6 +3617,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         protection_players: c.protection_players,
         protection_types: c.protection_card_types(),
         protection_subtypes: c.protection_subtypes,
+        protection_creatures_without: c.protection_creatures_without,
         protection_mana_value: c.protection_mana_value,
         spell: c.spell,
         protection_colored_spells: c.protection_colored_spells,
