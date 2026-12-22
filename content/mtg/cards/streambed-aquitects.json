@@ -1,0 +1,8 @@
+{
+  "name": "Streambed Aquitects",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Merfolk Scout",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Target Merfolk creature gets +1/+1 and gains islandwalk until end of turn. (It can't be blocked as long as defending player controls an Island.)\n{T}: Target land becomes an Island until end of turn."
+}
