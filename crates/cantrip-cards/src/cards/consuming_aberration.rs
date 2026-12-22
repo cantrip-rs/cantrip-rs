@@ -17,13 +17,7 @@ fn power_and_toughness_are_cards_in_opponents_graveyards(q: &dyn LayerQuery, sou
 /// graveyards together. An opponent with no land in their library reveals, and puts into their graveyard, the whole of it.
 fn each_opponent_reveals_until_a_land_then_puts_those_cards_into_their_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
-    let mut revealed: Vec<ObjectId> = Vec::new();
-    for opponent in opponents {
-        let (found, rest) = library::reveal_until_n(g, opponent, 1, &|q: &dyn Query, id: ObjectId| q.chars(id).is(CardType::Land));
-        revealed.extend(rest);
-        revealed.extend(found);
-    }
-    g.put_into_graveyard(&revealed);
+    library::reveal_until_a_land_into_graveyard(g, &opponents);
     Ok(())
 }
 

@@ -983,11 +983,35 @@ pub fn rest_of_exiled_to_bottom_in_random_order(g: &mut dyn Game, exiled: &[Obje
     g.put_into_library(&rest, LibraryPlace::BottomInRandomOrder);
 }
 
-/// "Mill `n` cards, then put up to two [kind] cards from among them into your hand" (CR 701.17a, 608.2d): the cards the mill
-/// moved are the ones offered, as they are where they went (a graveyard, or exile by a replacement effect); up to two of them
-/// that `rule` allows, none when there are none, and nothing is asked when nothing was milled. Thranduil, Sindarin Liege
-/// (land cards, four) and Transwarp Hub (artifact cards, five) print it.
-pub fn mill_then_up_to_two_to_hand(g: &mut dyn Game, item: &StackItem, n: u32, rule: Selection) -> Result<(), Suspend> {
+/// "Each player mills `count` cards" (CR 701.17a, 101.4): every player in the game mills together, as one instruction, and a
+/// player with fewer cards mills what they have (CR 701.17b). The cards milled, of every player, as they are where they went (a
+/// graveyard, or exile by a replacement effect, CR 701.17c), for "from among the milled cards" and "put into a graveyard this
+/// way". Dread Summons (X) and Gyruda, Doom of Depths (four) read them; `effects::each_player_mills` is the sentence alone.
+pub fn each_player_mills(g: &mut dyn Game, count: u32) -> Vec<ObjectId> {
+    let mills: Vec<(PlayerId, u32)> = g.state().apnap().map(|p| (p, count)).collect();
+    g.mill_together(&mills)
+}
+
+/// "[Each of `players`] reveals cards from the top of their library until they reveal a land card, then puts those cards into
+/// their graveyard" (CR 701.20a, 101.4, 400.3): the land goes with the cards above it, and the cards of all the players go
+/// together. A library with no land in it is revealed, and put into the graveyard, whole. Consuming Aberration (each
+/// opponent) and Balustrade Spy (target player) print it.
+pub fn reveal_until_a_land_into_graveyard(g: &mut dyn Game, players: &[PlayerId]) {
+    let mut revealed: Vec<ObjectId> = Vec::new();
+    for &player in players {
+        let (found, rest) = reveal_until_n(g, player, 1, &|q, card| q.chars(card).is(CardType::Land));
+        revealed.extend(rest);
+        revealed.extend(found);
+    }
+    g.put_into_graveyard(&revealed);
+}
+
+/// "Mill `n` cards, then put [cards] from among them into your hand" (CR 701.17a, 608.2d): the cards the mill moved are the ones
+/// offered, as they are where they went (a graveyard, or exile by a replacement effect); those `rule` allows, as many as its
+/// count says (an "up to one" for a "you may"), and nothing is asked when nothing was milled. Thranduil, Sindarin Liege (up to
+/// two land cards), Transwarp Hub (up to two artifact cards), Rickety Gazebo (up to two permanent cards), Smuggler's Surprise (up
+/// to two creature and/or land cards) and Rosheen, Roaring Prophet (a card with {X} in its mana cost) print it.
+pub fn mill_then_select_to_hand(g: &mut dyn Game, item: &StackItem, n: u32, rule: Selection) -> Result<(), Suspend> {
     let you = item.controller;
     let milled = g.mill(you, n);
     g.end_sentence();

@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// Mode 0: "Mill four cards. You may put up to two creature and/or land cards from among the milled cards into your hand." (CR 701.17a,
 /// 608.2d) The cards the mill moved are the ones offered; nothing is asked when none was milled.
 fn mill_four(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::mill_then_up_to_two_to_hand(g, item, 4, Selection::of(select::up_to(2), &[select::CREATURE_OR_LAND]).called("creature or land"))
+    library::mill_then_select_to_hand(g, item, 4, Selection::of(select::up_to(2), &[select::CREATURE_OR_LAND]).called("creature or land"))
 }
 
 /// Mode 1: "You may put up to two creature cards from your hand onto the battlefield." (CR 608.2d, 101.4) A card put this way is not cast

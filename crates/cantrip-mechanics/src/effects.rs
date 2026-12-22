@@ -2461,6 +2461,13 @@ pub fn each_opponent_of_mills(g: &mut dyn Game, player: PlayerId, n: u32) {
     g.mill_together(&mills);
 }
 
+/// "Each player mills N cards" (CR 701.17a, 101.4): every player in the game, the controller included, mills together, as one
+/// instruction (`library::each_player_mills`). Syr Konrad, the Grim (one) and Sibsig Host (three) print it.
+pub fn each_player_mills<const N: u32>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    crate::library::each_player_mills(g, N);
+    Ok(())
+}
+
 /// "You draw two cards and each player loses 2 life." (CR 121.1, 119.3, 101.4): the controller draws, then every player in
 /// the game loses the life together, as one event, replaced in turn order from the active player. Impossible Choice's second mode and
 /// The City on the Edge of Forever's chapter II print it.
