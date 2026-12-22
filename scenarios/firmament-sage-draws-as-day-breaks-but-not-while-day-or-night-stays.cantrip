@@ -1,0 +1,58 @@
+# Firmament Sage draws for night becoming day too. It is night on turn 3; Bot1 casts two spells in that turn, so it
+# becomes day as Bot2's turn 4 begins (CR 732.2b) and Bot1 draws in Bot2's upkeep. Bot2 casts one spell on turn 4, so
+# day stays day on turn 5 and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Firmament Sage
+Mox Jet
+Mox Pearl
+Island
+Island
+Plains
+Swamp
+Forest
+Mountain
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firmament Sage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Plains; Swamp
+[T4 Bot2.Upkeep]
+? DayNight = Day
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Island; Island; Plains; Swamp; Forest
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Upkeep]
+Bot1.Pass
+? DayNight = Day
+? Stack.Count = 0
+? Bot1.Hand = Island; Island; Plains; Swamp; Forest
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Plains; Swamp; Forest; Mountain
