@@ -1,0 +1,68 @@
+# Vrondiss triggers only when its controller rolls: Bot2's "Name Sticker" Goblin rolls and nothing goes on the stack for it.
+# Both "you may"s can be declined (CR 603.5): Bot2's Lightning Bolt makes no token, and Bot1's own roll deals Vrondiss no damage.
+
+[Dice]
+1
+1
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Mox Jet
+Vrondiss, Rage of Ancients
+"Name Sticker" Goblin
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+"Name Sticker" Goblin
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vrondiss, Rage of Ancients.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand."Name Sticker" Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack = "Name Sticker" Goblin
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vrondiss, Rage of Ancients)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Vrondiss, Rage of Ancients.Damage = 3
+? Bot1.Battlefield.Dragon Spirit Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack = Vrondiss, Rage of Ancients
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Vrondiss, Rage of Ancients.Damage = 0
+Bot1.Battlefield.Dragon Spirit Token = (absent)

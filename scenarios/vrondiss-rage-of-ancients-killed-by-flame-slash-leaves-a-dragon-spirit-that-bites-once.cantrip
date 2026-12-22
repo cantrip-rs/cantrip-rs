@@ -1,0 +1,68 @@
+# Flame Slash deals Vrondiss (5/4) exactly lethal damage; its enrage still resolves with it in the graveyard (CR 113.7a) and Bot1 creates
+# the Dragon Spirit. Shock then deals damage to the token, which is not the token dealing any: it stays. On Bot1's turn Rabid Bite has
+# the token deal 5 damage, not combat damage, to Bot2's Wall of Stone (0/8): "when this token deals damage" is any damage (CR 120.8), so
+# it is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Forest
+Vrondiss, Rage of Ancients
+Rabid Bite
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Wall of Stone
+Flame Slash
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vrondiss, Rage of Ancients.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Vrondiss, Rage of Ancients)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Vrondiss, Rage of Ancients; Black Lotus
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Dragon Spirit Token)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Dragon Spirit Token.Damage = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rabid Bite.Cast
+Bot1.Target(Bot1.Battlefield.Dragon Spirit Token)
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Damage = 5
+? Stack = Dragon Spirit Token
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Forest
+Bot2.Battlefield.Wall of Stone.Damage = 5
