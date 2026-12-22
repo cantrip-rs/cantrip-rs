@@ -1,0 +1,44 @@
+# Order ({3}{W}): "Exile target attacking creature." (CR 506.4, 701.13a). Bot2's Savannah Lions attacks Bot1 on turn 4, Bot2's
+# Ornithopter stays home. With the attack declared Bot1 pays with four Moxes (Pearl's {W} for the white), and Order's target
+# question refuses the Ornithopter (not attacking). The attacking Lions is exiled, not put in the graveyard; Bot1 takes no damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Order // Chaos
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Order // Chaos.Cast(Bot2.Battlefield.Ornithopter; Ability: Order)
+Bot1.Hand.Order // Chaos.Cast(Bot2.Battlefield.Savannah Lions; Ability: Order)
+? Bot1.Mana =
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Savannah Lions
+Bot1.Graveyard = Order // Chaos
+Bot2.Battlefield = Plains; Ornithopter
+Bot1.Life = 20

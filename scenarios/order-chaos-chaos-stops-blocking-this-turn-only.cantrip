@@ -1,0 +1,50 @@
+# Chaos ({2}{R}): "Creatures can't block this turn." (CR 509.1b, 611.2c). Bot2's Savannah Lions attacks on turn 4 and Bot1 casts
+# Chaos (Mox Ruby, Mox Jet, Mox Sapphire) in the declare attackers step. With no creature able to block, the declare blockers step
+# is never reached and the Lions connects for 2; the Ornithopter takes no damage. On turn 6 the rule has ended: the same
+# Ornithopter blocks, and dies to the Lions' 2 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Order // Chaos
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Order // Chaos.Cast(Ability: Chaos)
+! Bot1.Block(Ornithopter > Savannah Lions)
+? Bot1.Mana =
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 18
+? Bot1.Battlefield.Ornithopter.Damage = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Ornithopter > Savannah Lions)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Ornithopter; Order // Chaos
+Bot2.Battlefield = Plains; Savannah Lions
