@@ -1,16 +1,11 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects::{self, ask_may};
+use cantrip_mechanics::this_has_a_plus_one_counter;
 use cantrip_mechanics::triggers::YOUR_UPKEEP;
 use cantrip_oracle as oracle;
 
 const ASK: Question =
     Question::new("RemoveACounter", "remove a +1/+1 counter from it?", "If you do, draw a card", "Remove a counter", "Keep it");
-
-/// The intervening "if this creature has one or more +1/+1 counters on it" (CR 603.4): checked as the trigger would go on the stack and
-/// again as it resolves.
-fn has_a_plus_one_counter(q: &dyn Query, asker: &Asker) -> bool {
-    q.obj(asker.source).counters(CounterKind::PlusOne) > 0
-}
 
 /// "You may remove a +1/+1 counter from it. If you do, draw a card" (CR 122.1, 608.2c, 121.1): the counter is removed as the ability
 /// resolves. The trigger's "if" is checked again as it resolves, so a counter is there to remove once the player has agreed.
@@ -34,6 +29,6 @@ pub static CARD: CardDef = CardDef {
         remove_a_counter_to_draw,
         "At the beginning of your upkeep, if this creature has one or more +1/+1 counters on it, you may remove a +1/+1 counter from it. If you do, draw a card.",
     )
-    .condition(has_a_plus_one_counter)],
+    .condition(this_has_a_plus_one_counter)],
     ..oracle::INGENIOUS_PRODIGY
 };
