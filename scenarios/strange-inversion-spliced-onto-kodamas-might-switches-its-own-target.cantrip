@@ -1,0 +1,41 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Kodama's Might ({G}) is aimed at Bot2's Ornithopter and Strange Inversion
+# (splice {1}{R}) at Bot1's own, {G}{1}{R} in all. Bot1's Ornithopter (0/2) becomes 2/0 and dies (CR 613.4d, 704.5f);
+# Bot2's is 2/4 and is not switched. Strange Inversion stays in hand.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Ornithopter
+Kodama's Might
+Strange Inversion
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Strange Inversion)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot1.Graveyard = Ornithopter; Kodama's Might
+Bot1.Hand = Island; Island; Strange Inversion
