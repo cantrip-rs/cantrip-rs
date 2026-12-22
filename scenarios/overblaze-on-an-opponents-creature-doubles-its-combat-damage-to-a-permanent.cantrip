@@ -1,0 +1,41 @@
+# Overblaze on Bot2's attacking Memnite (1/1): "damage to a permanent or player" includes combat damage to the creature
+# that blocks it (CR 510.2, 614.1a). Memnite deals 2 instead of 1 to Bot1's Ornithopter (0/2), which dies.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Overblaze
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Ornithopter > Memnite)
+Bot2.Pass
+Bot1.Hand.Overblaze.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Graveyard = Ornithopter; Overblaze
+Bot2.Battlefield = Memnite

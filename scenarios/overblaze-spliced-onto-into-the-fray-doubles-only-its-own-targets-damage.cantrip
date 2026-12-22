@@ -1,0 +1,48 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Into the Fray ({R}) is aimed at Memnite and Overblaze (splice {2}{R}{R}) at
+# Bot1's Coral Merfolk (2/1), {R}{2}{R}{R}, five mana, in all. Both attack: the Merfolk deals 4 and Memnite 1 (20 ->
+# 15), and the Merfolk need not have attacked. Overblaze stays in hand.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Sapphire
+Coral Merfolk
+Memnite
+Into the Fray
+Overblaze
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Into the Fray.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Overblaze)
+Bot1.Target(Bot1.Battlefield.Coral Merfolk)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Coral Merfolk > Bot2; Alone: yes)
+Bot1.Attack(Coral Merfolk > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Hand = Overblaze
