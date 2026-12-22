@@ -1,0 +1,57 @@
+# Greater Gargadon (Suspend 10-{R}): blue mana doesn't suspend it, red does, with ten time counters. Sacrificing a land, an
+# artifact and a creature removes one each; Exploration, an enchantment, can't be sacrificed for it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Greater Gargadon
+Raging Goblin
+Exploration
+Mox Emerald
+Mountain x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Greater Gargadon.Suspend(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Greater Gargadon.Suspend
+? Bot1.Exile.Greater Gargadon.Counters.Time = 10
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+! Bot1.Choose(Exploration)
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Greater Gargadon.Counters.Time = 9
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Greater Gargadon.Counters.Time = 7
+Bot1.Battlefield = Exploration; Mox Emerald; Mox Sapphire
