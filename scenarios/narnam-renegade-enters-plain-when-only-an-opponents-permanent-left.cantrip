@@ -1,0 +1,31 @@
+# Narnam Renegade: Bot2 sacrifices its own Black Lotus during Bot1's turn 3 upkeep. The permanent that left was Bot2's, so revolt
+# is not on for Bot1 and the Renegade enters as a plain 1/2 with deathtouch (CR 207.2c).
+
+[Bot1 Deck]
+Narnam Renegade
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Narnam Renegade.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Narnam Renegade.Power = 1
+? Bot1.Battlefield.Narnam Renegade.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Narnam Renegade.Counters.PlusOnePlusOne = (absent)
