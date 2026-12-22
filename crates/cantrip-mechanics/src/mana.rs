@@ -537,3 +537,18 @@ pub const fn current_power_in_any_combination<const COLORS: u8>() -> Adds {
 /// counts its activations each turn. Gravestone Strider, Scarecrow Guide, Three Tree Mascot and Barrels of Blasting Jelly print it.
 pub const ONE_FOR_ANY_COLOR_ONCE_EACH_TURN: AbilityDef =
     mana_ability(cost("{1}"), add_any_color(1), "{1}: Add one mana of any color. Activate only once each turn.").once_each_turn();
+
+/// "Reveal any number of [cards] from your hand. Add [`each` `mana`] for each card revealed this way" (CR 605.3b, 701.20a):
+/// the ability's controller chooses any number of the cards `rule` allows, none included, and is asked whenever they have a
+/// hand, so that nobody learns from the question whether it holds such a card (CR 400.2). Metalworker (artifact cards, {C}{C})
+/// and Sacellum Godspeaker (creature cards with power 5 or greater, {G}) print it.
+pub fn reveal_from_hand_and_add_for_each(g: &mut dyn Game, asker: &Asker, rule: crate::select::Selection, mana: Mana, each: u32) -> Result<(), Suspend> {
+    let you = asker.controller;
+    let hand = g.state().zone(Zone::hand(you)).to_vec();
+    let revealed = crate::choose::select(g, you, asker.source, Purpose::Reveal, hand, rule)?;
+    if !revealed.is_empty() {
+        g.reveal(you, &revealed);
+        g.add_mana(you, mana, each * revealed.len() as u32);
+    }
+    Ok(())
+}

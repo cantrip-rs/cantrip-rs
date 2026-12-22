@@ -482,6 +482,19 @@ pub fn each_player_sacrifices(
     sacrifice_together(g, &players, source, count, kind)
 }
 
+/// "[Those players] each sacrifice `count` [kind] of their choice" (CR 701.21a, 101.4): as `each_opponent_sacrifices` but for
+/// the players the card names, given in turn order from the active player (`GameState::apnap`): Priest of Forgotten Gods' "any
+/// number of target players". Returns who chose what (the old objects).
+pub fn each_of_players_sacrifices(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    source: ObjectId,
+    count: u32,
+    kind: fn(&dyn Query, ObjectId) -> bool,
+) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
+    sacrifice_together(g, players, source, count, kind)
+}
+
 /// "Each opponent chooses [one permanent of each of `kinds`] from among the [`among`] permanents they control, then
 /// sacrifices the rest" (CR 701.21a, 101.4): each opponent in turn order keeps one permanent of each kind, asked kind by
 /// kind and in view of all their `among` permanents, unless they control no more than one of that kind. A permanent with

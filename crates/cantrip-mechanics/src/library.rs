@@ -1886,3 +1886,23 @@ pub fn mill_two_then_counters_for_each_artifact_or_creature_card(g: &mut dyn Gam
     g.add_counters_together(&[(item.object, CounterKind::PlusOne, amount)]);
     Ok(())
 }
+
+/// Mills the payer's top cards as a part of a cost (CR 701.17a): nothing is chosen for it, it can't be paid with fewer cards in
+/// the library than it mills (CR 701.17b), and a card a replacement effect puts elsewhere was milled all the same (CR 701.17c).
+static MILL: pay::PayRule = pay::PayRule {
+    does: pay::Does::new(pay::Act::Remove, pay::Zones::LIBRARY, pay::Zones::GRAVEYARD),
+    able: |q, p| q.state().zone(Zone::library(p.payer())).len() >= p.n as usize,
+    pay: |g, p, _| {
+        let milled = g.mill(p.payer(), p.n);
+        Ok((milled.len() >= p.n as usize).then_some(milled))
+    },
+    words: |_, p| if p.n == 1 { "Mill a card".into() } else { format!("Mill {} cards", p.n) },
+    told: Some((CostPaymentKind::Library, Purpose::Choose)),
+    ..pay::PayRule::NOTHING
+};
+
+/// "Mill a card" or "Mill `n` cards" as a cost (CR 701.17b, 118.3), joined to the rest of it with `Cost::and`. The Warring
+/// Triad prints it.
+pub const fn mill_cost(n: u32) -> Cost {
+    Cost { parts: pay::PayParts::of(pay::PayPart::new(&MILL, n)), ..Cost::NONE }
+}
