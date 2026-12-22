@@ -1,0 +1,53 @@
+# Majestic Auricorn goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Majestic Auricorn's abilities each time (CR 702.140e), and "whenever this
+# creature mutates" triggers for each of the two (CR 702.140d). Bot1 gains 4 life each time, 20 to 24 to 28. With Auricorn's
+# vigilance the creature, on the battlefield since turn 1, attacks for 2 and stays untapped (CR 702.20b).
+
+[Bot1 Deck]
+Ornithopter
+Majestic Auricorn
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Majestic Auricorn.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Attack(Sea-Dasher Octopus > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 18
+Bot1.Battlefield.Sea-Dasher Octopus.Tapped = false
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate; Vigilance
