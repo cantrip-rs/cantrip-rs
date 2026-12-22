@@ -121,6 +121,10 @@ abilities: &[
   `pay::executor::pay_scheduled_costs`); an earthbend as its delayed trigger is created, even if the counters were impossible (CR
   701.66b, `earthbend::earthbend_target`); an airbend only if it exiled something (CR 701.65b, `airbend_all`); a firebending ability as it
   resolves (CR 702.189b, `firebending::add_x`). A new bending helper records through `Game::bent`.
+  "Whenever day becomes night or night becomes day" is `triggers::DAY_BECOMES_NIGHT_OR_NIGHT_BECOMES_DAY`, on
+  `EventMask::DAY_NIGHT_CHANGED` (`Event::DayNightChanged { now }`): told once a change, after the permanents it turns over, and
+  never as the game first becomes day or night (CR 732.1a). An effect makes the change with `Game::become_day`/`become_night`; "if
+  it's neither day nor night, it becomes day as this enters" is `enters: Some(day_night::becomes_day_as_enters)`.
   "Whenever ... activate(s) an ability" listens to `EventMask::ABILITY_ACTIVATED` and reads the event with
   `triggers::activation` (the object, the activating player, the `ActivatedDef`: `is_loyalty_ability()`,
   `is_mana_ability()`, `from`); only abilities that use the stack are activations a trigger sees - a mana ability's is

@@ -3591,6 +3591,19 @@ pub const PLUS_ONE_COUNTERS_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plu
 /// which print it; "one or more +1/+1 counters" is `PLUS_ONE_COUNTERS_PUT_ON_THIS`, once per event.
 pub const PLUS_ONE_COUNTER_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plus_one_counters_put_on_this).each_counter();
 
+/// "Whenever day becomes night or night becomes day" (CR 732.1a): once for each change, however many permanents it turned
+/// over and whatever made it, and never as the game first becomes day or night, when it was neither (their rulings). Firmament
+/// Sage and Brimstone Vandal print it; Sunstreak Phoenix has it function in the graveyard (`Trigger::functions_in` of the ability).
+pub const DAY_BECOMES_NIGHT_OR_NIGHT_BECOMES_DAY: Trigger = when(EventMask::DAY_NIGHT_CHANGED, day_becomes_night_or_night_becomes_day);
+
+/// The game went from day to night or from night to day (`DAY_BECOMES_NIGHT_OR_NIGHT_BECOMES_DAY`).
+fn day_becomes_night_or_night_becomes_day(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::DayNightChanged { .. } => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever a time counter is removed from this card while it's exiled" (CR 122.1, 603.2c, 113.6): once for each time
 /// counter taken off it in exile, by suspend's upkeep ability or anything else, several at once triggering it that many times
 /// (`Trigger::each_counter`). It functions in exile, which is where "while it's exiled" asks the card to be. Aeon Chronicler,
