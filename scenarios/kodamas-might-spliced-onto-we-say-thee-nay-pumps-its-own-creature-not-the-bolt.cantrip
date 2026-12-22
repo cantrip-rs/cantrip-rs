@@ -1,0 +1,57 @@
+# Splice onto Arcane (CR 702.47c-d): Bot1 casts We Say Thee Nay! against Bot2's Lightning Bolt and splices Kodama's Might.
+# The Might's target is chosen after the spell's own, so it is Bot1's Ornithopter (0/2 -> 2/4), not the Bolt. The total
+# {1}{U}{G} is paid exactly from Mox Sapphire, Mox Jet and the Forest, leaving the pool empty. Bot2 cannot pay {2}, so the
+# Bolt is countered and Bot1 stays at 20. Kodama's Might stays in hand: on turn 3 it is cast alone for {G} on the same
+# Ornithopter, which is 2/4 again.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Ornithopter
+We Say Thee Nay!
+Kodama's Might
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Kodama's Might)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Kodama's Might; We Say Thee Nay!
