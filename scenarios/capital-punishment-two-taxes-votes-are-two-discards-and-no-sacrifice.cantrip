@@ -1,0 +1,45 @@
+# Capital Punishment: "Each opponent sacrifices a creature of their choice for each death vote and discards a card for each taxes vote."
+# Both players vote taxes: Bot2 discards the Forest and the Swamp it chooses and keeps its Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Capital Punishment
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Capital Punishment.Cast
+Bot1.Modes(taxes)
+Bot2.Modes(taxes)
+Bot2.Choose(Forest; Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Swamp; Forest
+Bot2.Hand.Count = 5

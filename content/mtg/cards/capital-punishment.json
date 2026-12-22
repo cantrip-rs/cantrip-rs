@@ -1,0 +1,6 @@
+{
+  "name": "Capital Punishment",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Council's dilemma — Starting with you, each player votes for death or taxes. Each opponent sacrifices a creature of their choice for each death vote and discards a card for each taxes vote."
+}
