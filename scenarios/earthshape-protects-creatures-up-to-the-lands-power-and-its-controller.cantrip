@@ -1,0 +1,62 @@
+# Earthshape, instant {2}{W}: the earthbent Plains is a 3/3, so Bot1's Ornithopter (power 0) and the Plains itself (power 3) gain hexproof
+# and indestructible, while Bot1's Memnite, 4/4 from Giant Growth, and Bot2's Memnite (1/1, not Bot1's) do not. Bot1 has hexproof:
+# with {R} ready Bot2 is refused Lightning Bolt at Bot1 and allowed it at the 4/4. On the next turn it is all gone and a Lightning Bolt
+# hits Bot1 (CR 514.2); the Plains, a creature for good, keeps its haste.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Black Lotus
+Memnite
+Ornithopter
+Giant Growth
+Earthshape
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt x2
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Earthshape.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Power = 3
+? Bot1.Battlefield.Plains.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Plains.Keywords = Haste; Hexproof; Indestructible
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof; Indestructible
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Plains.Keywords = Haste
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Plains.Power = 3

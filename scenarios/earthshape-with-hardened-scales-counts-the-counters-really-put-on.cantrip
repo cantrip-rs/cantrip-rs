@@ -1,0 +1,37 @@
+# "That land's power" is what it is after the earthbend: with Hardened Scales the Forest gets four +1/+1 counters, not three, and is a 4/4
+# (CR 614.1a), so a Memnite made 4/4 by Giant Growth gains hexproof and indestructible.
+
+[Bot1 Deck]
+Forest
+Hardened Scales
+Memnite
+Mox Emerald
+Black Lotus
+Giant Growth
+Earthshape
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hardened Scales.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Earthshape.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Power = 4
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Keywords = Hexproof; Indestructible
