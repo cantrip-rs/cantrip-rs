@@ -1,0 +1,42 @@
+# Invading Manticore cast on turn 1 with five Moxes and a Mountain: it needs six mana, and with no Army yet its enters trigger makes
+# a 0/0 black Zombie Army that takes two counters, a 2/2 Zombie.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mountain
+Invading Manticore
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invading Manticore.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Invading Manticore.Power = 4
+Bot1.Battlefield.Invading Manticore.Toughness = 5
+Bot1.Battlefield.Zombie Army Token.Power = 2
+Bot1.Battlefield.Zombie Army Token.Toughness = 2
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2
