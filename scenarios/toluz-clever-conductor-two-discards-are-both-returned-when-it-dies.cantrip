@@ -1,0 +1,65 @@
+# Toluz, Clever Conductor: two separate discards exile two cards with it (CR 607.2a). Its enter connive discards a Lightning Bolt (exiled,
+# and a counter: 4/2). On turn 3 Scurrilous Sentry enters and its connive discards an Island (exiled too). Bot1's second Lightning Bolt
+# (paid by Mox Ruby) kills Toluz, and both exiled cards go to Bot1's hand. A version that returns only one of them fails here.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Toluz, Clever Conductor
+Scurrilous Sentry
+Lightning Bolt
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Toluz, Clever Conductor.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scurrilous Sentry.Cast
+Bot1.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Toluz, Clever Conductor)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Toluz, Clever Conductor = (absent)
+Bot1.Graveyard = Toluz, Clever Conductor; Lightning Bolt
+Exile =
+Bot1.Hand = Island; Lightning Bolt

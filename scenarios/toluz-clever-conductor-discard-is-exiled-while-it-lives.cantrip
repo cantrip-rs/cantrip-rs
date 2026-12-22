@@ -1,0 +1,42 @@
+# Toluz, Clever Conductor: "Whenever you discard one or more cards, exile them from your graveyard" (CR 607.2a). Bot1 casts Toluz off
+# three Moxen (exactly {W/U}{U}{U/B}). The connive draws a second Lightning Bolt and discards one, a nonland card, so Toluz gets its
+# +1/+1 counter (4/2) and the discarded Bolt is exiled while Toluz is still on the battlefield. Nothing returns to hand yet.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Toluz, Clever Conductor
+Lightning Bolt
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Toluz, Clever Conductor.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Toluz, Clever Conductor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Toluz, Clever Conductor.Power = 4
+Bot1.Battlefield.Toluz, Clever Conductor.Toughness = 2
+Exile = Lightning Bolt
+Bot1.Graveyard =
+Bot1.Hand = Island; Lightning Bolt
