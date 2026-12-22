@@ -2282,7 +2282,8 @@ pub fn return_up_to_two_creature_cards_from_your_graveyard_to_your_hand(g: &mut 
 /// "Return up to N target [things] to their owners' hands" (CR 400.3, 608.2b): every target still legal as the spell or ability
 /// resolves goes to its owner's hand together, as one event; one that is gone is left out and the others still return. Fight On!,
 /// Pull from the Grave, Wail of War and Macabre Waltz (up to two creature cards), Rewrite History, Rydia's Return, Stray from History,
-/// Sanguine Indulgence, Archenemy's Charm, Atlantis Attacks, Call Damage Control, Leave // Chance and Loamcrafter Faun print it.
+/// Sanguine Indulgence, Archenemy's Charm, Atlantis Attacks, Call Damage Control, Leave // Chance, Loamcrafter Faun, Enigma Thief and
+/// The Theorist, Jace Beleren print it.
 pub fn return_each_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.return_to_hand(&crate::targets::legal_objects(g, item));
     Ok(())
@@ -2426,7 +2427,7 @@ pub fn exile_what_it_became(g: &mut dyn Game, left: ObjectId) -> Vec<ObjectId> {
 /// "Return it to the battlefield under its owner's control" for a "when this dies" ability: the card the permanent became in the
 /// graveyard, if it is still there (CR 400.7e) - each card of a merged permanent, together (CR 731.3c, 101.4) - tapped if
 /// `tapped`, each entering with `counters` (CR 122.6). The permanents that entered; a replacement may have kept one out. Hellcat,
-/// Retched Wretch, Pain 101, Unstoppable Slasher, persist and undying print it.
+/// Retched Wretch, Pain 101, Unstoppable Slasher, Wave of Rats, persist and undying print it.
 pub fn return_what_it_became(g: &mut dyn Game, left: ObjectId, tapped: bool, counters: &[(CounterKind, i32)]) -> Result<Vec<ObjectId>, Suspend> {
     let cards: Vec<(ObjectId, PlayerId, bool)> = g.found_all_after_move(left).into_iter().map(|c| (c, g.obj(c).owner, tapped)).collect();
     if cards.is_empty() {

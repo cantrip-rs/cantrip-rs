@@ -696,7 +696,7 @@ fn nonland_permanent_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Ta
 
 /// "For each opponent, ... up to one target nonland permanent that player controls" (CR 601.2c, 115.1, 115.1d): a slot for each
 /// opponent, in seat order, of a nonland permanent that opponent controls, none chosen allowed. A card words its own prompt
-/// with `.labelled(..)`. Riptide Gearhulk and Omega, Heartless Evolution print it.
+/// with `.labelled(..)`. Riptide Gearhulk, Omega, Heartless Evolution and Enigma Thief print it.
 pub const UP_TO_ONE_NONLAND_PERMANENT_OF_EACH_OPPONENT: TargetSpec =
     target(nonland_permanent_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
 
