@@ -1,0 +1,43 @@
+# Run for Your Life takes "one or two target creatures" (CR 115.1, 601.2c): with three creatures in play (two Ornithopters
+# of Bot1 and Bot2's Elvish Mystic), choosing all three is refused. Choosing one Ornithopter and the Elvish Mystic is taken,
+# and both gain haste until end of turn. Turn 1: Mountain and two free Ornithopters. Turn 2: Bot2 casts Elvish Mystic. Turn
+# 3: Island and Mountain pay {U}{R}.
+
+[Bot1 Deck]
+Run for Your Life
+Ornithopter
+Ornithopter
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Run for Your Life.Cast
+! Bot1.Target(Ornithopter#1; Ornithopter#2; Elvish Mystic)
+Bot1.Target(Ornithopter#1; Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot2.Battlefield.Elvish Mystic.Keywords = Haste
