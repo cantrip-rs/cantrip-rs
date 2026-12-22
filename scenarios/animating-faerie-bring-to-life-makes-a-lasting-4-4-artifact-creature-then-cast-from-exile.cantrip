@@ -1,0 +1,53 @@
+# Bring to Life resolves as an Adventure, so Animating Faerie is exiled (CR 716.3d). On turn 3 Bot1 pays {2}{U} with Mox Sapphire and two
+# Islands to target its own Mox Sapphire, a noncreature artifact it controls (CR 115.1): the Mox becomes a 0/0 artifact creature with no
+# duration (CR 611.2a) and gets four +1/+1 counters on the same resolution, so it is a 4/4 (CR 704.5f). On turn 5 Bot1 casts the Faerie from
+# exile for {2}{U}, and the Mox is still a 4/4 creature.
+
+[Bot1 Deck]
+Mox Sapphire
+Animating Faerie
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Animating Faerie.Cast(Mox Sapphire; Ability: Bring to Life)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Animating Faerie
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Exile.Animating Faerie.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+? Bot1.Battlefield.Mox Sapphire.Types = Artifact; Creature
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mox Sapphire.Power = 4
+Bot1.Battlefield.Mox Sapphire.Toughness = 4
+Bot1.Battlefield.Animating Faerie.Power = 2
+Exile.Count = 0
