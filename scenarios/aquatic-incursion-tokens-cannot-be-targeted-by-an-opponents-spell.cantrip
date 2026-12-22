@@ -1,0 +1,64 @@
+# The hexproof Merfolk tokens of Aquatic Incursion (CR 702.11b): Bot2's Swords to Plowshares, a legal spell on a creature, may not
+# target one of them on turn 4. The same Swords can target Bot2's own Mindspring Merfolk, which has no hexproof, so the refusal is
+# about hexproof. Bot2 pays for Swords with its Plains, so the refusal is not a mana problem.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Aquatic Incursion
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Plains
+Mindspring Merfolk
+Swords to Plowshares
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aquatic Incursion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Merfolk Token#1)
+Bot2.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Mindspring Merfolk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk Token#1.Keywords = Hexproof
+Bot1.Battlefield.Merfolk Token#2.Keywords = Hexproof
+Bot2.Battlefield.Mindspring Merfolk = (absent)

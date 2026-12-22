@@ -1,0 +1,84 @@
+# Aquatic Incursion's {3}{U} ability (CR 602.2, 115.1): "Target Merfolk can't be blocked this turn." On turn 3 Bot1 taps both its
+# Islands and wastes the mana, so on Bot2's turn 4 only its four non-blue Moxes are untapped: the ability is not offered, since
+# none of them pays {U}. On turn 5 Bot1 pays {3}{U} with Island and three Moxes, targeting its own hexproof Merfolk token, which may be
+# targeted by its controller. Bot2's Island is not a Merfolk and is refused as the target. Bot2's Mindspring Merfolk may not block
+# the unblockable token, so Bot2 takes 1 on turn 5.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Aquatic Incursion
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Plains
+Mindspring Merfolk
+Swords to Plowshares
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aquatic Incursion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Aquatic Incursion.Activate(Bot1.Battlefield.Merfolk Token#1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Battlefield.Aquatic Incursion.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Aquatic Incursion.Activate(Bot1.Battlefield.Merfolk Token#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Token#1 > Bot2)
+! Bot2.Block(Bot2.Battlefield.Mindspring Merfolk > Bot1.Battlefield.Merfolk Token#1)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Merfolk Token#1.Keywords = Hexproof
+Bot2.Life = 19
+Bot2.Battlefield.Mindspring Merfolk.Power = 1
