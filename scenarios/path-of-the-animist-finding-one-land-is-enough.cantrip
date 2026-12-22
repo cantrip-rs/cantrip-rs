@@ -1,0 +1,38 @@
+# Path of the Animist: "up to two basic land cards". Bot1 finds only one, and all three players then vote.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Path of the Animist
+Island x2
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Path of the Animist.Cast
+Bot1.Search(Island)
+Bot1.Modes(chaos)
+Bot2.Modes(planeswalk)
+Bot3.Modes(chaos)
+? Bot3.Chose = chaos
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Mox Emerald; Island
+Bot1.Shuffles = 1
