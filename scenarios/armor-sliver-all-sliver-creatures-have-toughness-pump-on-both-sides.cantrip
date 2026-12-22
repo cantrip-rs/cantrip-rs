@@ -1,0 +1,62 @@
+# Armor Sliver {2}{W}, 2/2: "All Sliver creatures have "{2}: This creature gets +0/+1 until end of turn."" Bot1 pays {2}{W} on
+# turn 1 and cannot pay the granted {2} that turn (refused, mana short). On turn 3 Bot1 pays {2}, all it has floating, and Armor
+# Sliver becomes 2/3. Bot2's Heart Sliver (1/1) is given the same ability by Bot1's Armor Sliver, and Bot2 pays {2} on turn 4 to
+# make it 1/2.
+
+[Bot1 Deck]
+Armor Sliver
+Mox Ruby
+Mox Sapphire
+Plains x21
+
+[Bot2 Deck]
+Heart Sliver
+Mox Ruby
+Forest x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Armor Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Armor Sliver.Toughness = 2
+! Bot1.Battlefield.Armor Sliver.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Heart Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Armor Sliver.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Armor Sliver.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Heart Sliver.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Armor Sliver.Power = 2
+Bot1.Battlefield.Armor Sliver.Toughness = 2
+Bot2.Battlefield.Heart Sliver.Power = 1
+Bot2.Battlefield.Heart Sliver.Toughness = 2
