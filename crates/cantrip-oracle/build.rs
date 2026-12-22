@@ -363,7 +363,8 @@ fn split_type(line: &str) -> (Vec<String>, Vec<String>) {
     }
     let words = |s: &str| s.split_whitespace().map(str::to_string).collect::<Vec<_>>();
     match split {
-        Some((a, b)) => (words(&line[..a]), words(&line[b..])),
+        // "Time Lord" is one creature type of two words (CR 205.3m), the only one.
+        Some((a, b)) => (words(&line[..a]), words(&line[b..].replace("Time Lord", "Time_Lord")).into_iter().map(|s| s.replace('_', " ")).collect()),
         None => (words(line), Vec::new()),
     }
 }
