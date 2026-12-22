@@ -1,0 +1,61 @@
+# Sylvia Brightspear's "Dragons your team controls have double strike" (CR 613.1f, 702.4, 205.3m): Khorvath Brightflame, a
+# Dragon, gains double strike from Sylvia on the battlefield, with the keywords it prints (flying, haste) kept. Ornithopter,
+# a creature that is not a Dragon, does not gain it: its keywords stay Flying alone. Sylvia is cast on turn 1 and Khorvath
+# on turn 3 for {5}{R} (five Moxen and the Island drawn and played that turn).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Sylvia Brightspear
+Khorvath Brightflame
+Island
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sylvia Brightspear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Khorvath Brightflame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Khorvath Brightflame.Power = 3
+Bot1.Battlefield.Khorvath Brightflame.Keywords = DoubleStrike; Flying; Haste
+Bot1.Battlefield.Sylvia Brightspear.Keywords = DoubleStrike; Flying; Haste
+Bot1.Battlefield.Ornithopter.Keywords = Flying

@@ -1,0 +1,44 @@
+# Sylvia Brightspear's partner with Khorvath Brightflame (CR 702.124j): Bot1 targets Bot2, so Bot2 is asked, finds Khorvath
+# in its own library, reveals it and shuffles. Bot1 has a Khorvath in its library too: Bot1 is neither asked nor shuffled.
+# Sylvia is cast on turn 1 with three Moxen for {2}{W}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Sylvia Brightspear
+Khorvath Brightflame
+Island x15
+
+[Bot2 Deck]
+Island x7
+Khorvath Brightflame
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sylvia Brightspear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Khorvath Brightflame)
+? Bot2.Revealed = Khorvath Brightflame
+
+[Expect]
+Bot1.Battlefield.Sylvia Brightspear.Power = 2
+Bot1.Battlefield.Sylvia Brightspear.Toughness = 2
+Bot1.Hand = Khorvath Brightflame; Island; Island
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0
+Bot2.Hand = Khorvath Brightflame; Island; Island; Island; Island; Island; Island; Island
+Bot2.Library.Count = 12
+Bot2.Shuffles = 1
