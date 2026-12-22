@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, graveyards, select, targets, tokens, triggers};
+use cantrip_mechanics::{choose, graveyards, library, select, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "When Valki enters, each opponent reveals their hand. For each opponent, exile a creature card they revealed this way until
@@ -75,7 +75,7 @@ fn enters(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
 
 /// "+2: Exile the top card of each player's library." (CR 608.2c, 607.2a): all together, linked to this Tibalt.
 fn exile_each_top_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let tops: Vec<ObjectId> = g.state().apnap().filter_map(|p| g.state().zone(Zone::library(p)).first().copied()).collect();
+    let tops = library::top_card_of_each_library(g);
     g.exile_with(&tops, g.linked(item), false);
     Ok(())
 }

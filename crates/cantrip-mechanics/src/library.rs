@@ -14,6 +14,12 @@ pub fn searched_cards(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
     library
 }
 
+/// "The top card of each player's library" (CR 401.2, 101.4): of each player still in the game, the active player first, none for an
+/// empty library. Etali, Primal Storm, Tibalt, Cosmic Impostor and Mezzio Mugger exile them together.
+pub fn top_card_of_each_library(q: &dyn Query) -> Vec<ObjectId> {
+    q.state().apnap().filter_map(|p| q.state().zone(Zone::library(p)).first().copied()).collect()
+}
+
 /// `searcher` searches the library of `owner` (CR 701.23, 701.23f; the same player for "search your library") for the
 /// cards `rule` allows (`crate::select`: `select::CARD`, `select::basic_land_cards(up_to(2))`), and they come back in the
 /// order chosen. The whole library is shown, and the searcher is told the cards found go to `destination`. Asked whenever
@@ -60,6 +66,17 @@ fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Ob
         g.searched(searcher, owner);
     }
     Ok(found)
+}
+
+/// "Search target player's library for three cards and exile them. Then that player shuffles" (CR 701.23a, 701.13a, 701.24a): the
+/// controller finds three cards of any kind, or all there are when the library has fewer (CR 701.23d), and they are exiled face up
+/// together; nothing if the player is no longer a legal target (CR 608.2b). Jester's Cap and Earwig Squad (an opponent's) print it.
+pub fn exile_three_cards_from_target_players_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(owner) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let found = search(g, item.controller, owner, item.object, SearchDestination::Exile, crate::select::cards(crate::select::as_many_as_can(3)))?;
+    g.exile_all(&found);
+    g.shuffle(owner);
+    Ok(())
 }
 
 /// `player` searches their own library for the cards `rule` allows, revealing them with `reveal` ("reveal it").
