@@ -1,0 +1,6 @@
+{
+  "name": "The Spear of Bashenga",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "When The Spear of Bashenga enters, if there is no monarch, you become the monarch.\nEquipped creature gets +2/+2 and has vigilance.\nWhenever equipped creature attacks the monarch, destroy target tapped nonland permanent that player controls.\nEquip {2}"
+}
