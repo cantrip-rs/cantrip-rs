@@ -1,0 +1,33 @@
+# Breakthrough with X = 5 and no other card in hand: Bot1 draws four and has only those to choose, so it keeps them all.
+
+[Bot1 Deck]
+Breakthrough
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Forest x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Breakthrough.Cast(X: 5)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest
+Bot1.Graveyard = Breakthrough; Black Lotus

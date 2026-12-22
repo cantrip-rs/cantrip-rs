@@ -1,0 +1,6 @@
+{
+  "name": "Breakthrough",
+  "manaCost": "{X}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw four cards, then choose X cards in your hand and discard the rest."
+}
