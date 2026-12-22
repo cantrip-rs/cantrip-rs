@@ -1,0 +1,59 @@
+# Muraganda Petroglyphs: "Creatures with no abilities get +2/+2", whoever controls them. Grizzly Bears and both players' Memnite have
+# none. Suntail Hawk has flying, so it stays a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Muraganda Petroglyphs
+Memnite
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Plains
+Suntail Hawk
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Muraganda Petroglyphs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Suntail Hawk.Power = 1
+? Bot2.Battlefield.Suntail Hawk.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot2.Battlefield.Suntail Hawk.Power = 1
