@@ -1,0 +1,8 @@
+{
+  "name": "Sliver Legion",
+  "manaCost": "{W}{U}{B}{R}{G}",
+  "type": "Legendary Creature — Sliver",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "All Sliver creatures get +1/+1 for each other Sliver on the battlefield."
+}
