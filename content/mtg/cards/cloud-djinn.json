@@ -1,0 +1,11 @@
+{
+  "name": "Cloud Djinn",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Djinn",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
