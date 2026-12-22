@@ -1,0 +1,39 @@
+# A blitzed spell is still cast and can be countered (the ruling): Bot2's Force of Will counters the Decoy, so no sacrifice
+# waits for the end step and Bot1 draws nothing.
+
+[Bot1 Deck]
+Riveteers Decoy
+Gleemox x4
+Island x2
+Island x12
+
+[Bot2 Deck]
+Force of Will
+Counterspell
+Unsummon
+Forest x4
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Riveteers Decoy.Cast(Ability: Blitz)
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Stack.Riveteers Decoy; Ability: exile a blue card)
+Bot2.Choose(Counterspell)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Delayed.Count = 0
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Graveyard = Riveteers Decoy
+Bot1.Hand.Count = 2
+Bot2.Life = 19
