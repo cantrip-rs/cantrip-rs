@@ -1,0 +1,43 @@
+# Krav, the Unredeemed's partner with Regna, the Redeemer (CR 702.124j): Bot1 targets Bot2 with the enters trigger, so Bot2
+# is asked, finds Regna in its own library, reveals it and shuffles. Krav is cast on turn 1 for {4}{B}: Black Lotus (black),
+# Mox Jet and Mox Pearl (five mana). Regna is in Bot2's library, below its opening seven Islands.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Krav, the Unredeemed
+Island x16
+
+[Bot2 Deck]
+Island x7
+Regna, the Redeemer
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Krav, the Unredeemed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Regna, the Redeemer)
+? Bot2.Revealed = Regna, the Redeemer
+
+[Expect]
+Bot1.Battlefield.Krav, the Unredeemed.Power = 3
+Bot1.Battlefield.Krav, the Unredeemed.Toughness = 3
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12
