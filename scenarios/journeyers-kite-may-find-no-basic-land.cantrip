@@ -1,0 +1,47 @@
+# Journeyer's Kite: a search for a "basic land card" may find none (CR 701.23b). On turn 3 Bot1 declines (Search()) after paying {3}:
+# the Kite stays tapped on the battlefield (it is not sacrificed), nothing is put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Journeyer's Kite
+Island
+Island
+Island
+Island
+Volcanic Island
+Ornithopter
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Journeyer's Kite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Journeyer's Kite.Activate
+Bot1.Search()
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Battlefield.Journeyer's Kite.Tapped = true
+Bot1.Library.Count = 11
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
