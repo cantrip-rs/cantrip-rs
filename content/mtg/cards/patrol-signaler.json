@@ -1,0 +1,8 @@
+{
+  "name": "Patrol Signaler",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kithkin Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{W}, {Q}: Create a 1/1 white Kithkin Soldier creature token. ({Q} is the untap symbol.)"
+}
