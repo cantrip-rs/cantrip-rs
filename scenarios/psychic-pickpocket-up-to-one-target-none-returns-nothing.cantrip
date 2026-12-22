@@ -1,0 +1,47 @@
+# Psychic Pickpocket: "return up to one target nonland permanent". Five Moxen pay {4}{U} on turn 1. The connive draws Lightning Bolt and
+# discards it (a counter: 4/3). The reflexive trigger is given no target ("up to one"): Mox Sapphire stays on the battlefield, so Bot1's
+# hand holds only the Island it started with.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Psychic Pickpocket
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Psychic Pickpocket.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target()
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Psychic Pickpocket.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Psychic Pickpocket.Power = 4
+Bot1.Hand = Island
+Bot1.Graveyard = Lightning Bolt

@@ -1,0 +1,48 @@
+# Psychic Pickpocket: "When this creature enters, it connives. When it connives this way, return up to one target nonland permanent to its
+# owner's hand" (CR 603.12, reflexive). Five Moxen pay {4}{U} exactly on turn 1 (Mox Sapphire for the blue). The connive draws Lightning Bolt
+# and discards it, a nonland card, so the Pickpocket is a 4/3. Its reflexive trigger then returns Mox Sapphire (a nonland permanent Bot1
+# controls) to hand, after the connive: the target is chosen once the connive has happened.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Psychic Pickpocket
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Psychic Pickpocket.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Mox Sapphire)
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Psychic Pickpocket.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Psychic Pickpocket.Power = 4
+Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Graveyard = Lightning Bolt
