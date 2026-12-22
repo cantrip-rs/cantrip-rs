@@ -1,0 +1,39 @@
+# Frenzied Arynx: riot choice of a +1/+1 counter (CR 702.136a) makes it 4/4 on turn 3. Trample (CR 702.19b) assigns lethal damage to
+# the 1/1 Memnite that blocks it (CR 702.19a, 510.1c) and the other 3 damage to Bot2 (20 to 17). The Memnite dies.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Frenzied Arynx
+Forest
+Forest
+Forest
+Mox Ruby
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Frenzied Arynx.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Frenzied Arynx > Bot2)
+Bot2.Block(Memnite > Frenzied Arynx)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite

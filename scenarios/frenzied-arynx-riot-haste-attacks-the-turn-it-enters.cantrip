@@ -1,0 +1,33 @@
+# Frenzied Arynx: riot choice of haste (CR 702.136a) lets it attack on turn 1, the turn it entered (CR 702.10b). It has no +1/+1
+# counter, so it is 3/3, and its 3 unblocked damage takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Frenzied Arynx
+Forest
+Forest
+Forest
+Mox Ruby
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Frenzied Arynx.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+Bot1.Attack(Frenzied Arynx > Bot2)
+[T1 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Frenzied Arynx.Power = 3
