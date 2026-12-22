@@ -1557,6 +1557,12 @@ the earliest player with a question only once one is about to be asked (`replace
 sources (CR 615.7) included. Permanents entering under several players have each player's choices of both steps of an entry
 made before the next player's (`ops::players_in_turn`).
 
+Each player knows what those before them chose (CR 101.4b). The choice is recorded as `Event::Chose`: at once inside
+`Game::choosing_in_turn`, and for one event's questions (`Cx::one_event`, or `Cx::at_once` around those that each take a
+concession where it is asked) kept in `Game::choices_waiting` until another player is about to be asked (`Cx::tell_waiting`),
+so an event that asks one player, or nobody, records nothing. The core asks through `Cx::ask_told`. The host tells such a
+record ahead of the rest of the event (`Session::told_choices`).
+
 Damage uses that same life preparation and application within the existing `ops::DamageBatch`, with the four phases
 of CR 120.4 kept distinct. Once every damage replacement and prevention has applied, the batch finalizes actual damage
 and each recipient's total excess, records all of that dealt damage in the existing history through `Cx::record_batch`,

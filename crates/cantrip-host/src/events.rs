@@ -265,7 +265,10 @@ impl Tracker {
             Event::Chose { player, source, choice, to } => {
                 // The records of one answer come one after another: an object, player or option chosen joins the line of the
                 // one before it from the same question; a number or a payment is a line of its own.
-                let joins = matches!(choice, ChoiceMade::Object(_) | ChoiceMade::Player(_) | ChoiceMade::Option(..))
+                // The number an effect's hint names is of that effect's line.
+                let of_effect = matches!(choice, ChoiceMade::Number(_)) && to == ChosenTo::ApplyFirst;
+                let several = matches!(choice, ChoiceMade::Object(_) | ChoiceMade::Player(_) | ChoiceMade::Option(..) | ChoiceMade::Color(_) | ChoiceMade::Name(_) | ChoiceMade::Subtype(_));
+                let joins = (of_effect || several && to != ChosenTo::ApplyFirst)
                     && matches!(out.last(), Some(Proto::Chose { player: p, source: s, to: t, objects, players, options, number: None, paid: None, may: None })
                         if *p == player && *s == source && *t == to && !(objects.is_empty() && players.is_empty() && options.is_empty()));
                 if !joins {
@@ -281,12 +284,37 @@ impl Tracker {
                     }
                     ChoiceMade::Number(n) => *number = Some(n),
                     ChoiceMade::Paid(made) => *paid = Some(made),
-                    ChoiceMade::May(yes) => *may = Some(yes),
+                    ChoiceMade::May(yes, about) => {
+                        *may = Some(yes);
+                        match about {
+                            Target::Object(object) => objects.push(object),
+                            Target::Player(p) => players.push(p),
+                            Target::Ability(_) | Target::None => {}
+                        }
+                    }
+                    ChoiceMade::Color(color) => options.push(color.name().to_string()),
+                    ChoiceMade::Name(card) => options.push(game.cards.get(card).name.to_string()),
+                    ChoiceMade::Subtype(subtype) => options.push(subtype.name().to_string()),
+                    ChoiceMade::Effect { of, hint, card, words } => {
+                        objects.push(of);
+                        options.push(crate::text::changed_text(hint, game.cards.get(card), game.cards, words.words()));
+                    }
+                    ChoiceMade::Life(amount) if amount > 0 => options.push(format!("gain {amount} life")),
+                    ChoiceMade::Life(amount) => options.push(format!("lose {} life", amount.unsigned_abs())),
                     ChoiceMade::Nothing => {}
                 }
             }
             _ => {}
         }
+    }
+
+    /// The choices in `records` (`Event::Chose`), told ahead of the entries around them.
+    pub fn choices(&mut self, game: &Game, records: &[Record]) -> Vec<Proto> {
+        let mut out = Vec::new();
+        for record in records {
+            self.proto_of(game, record, &mut out);
+        }
+        out
     }
 
     /// Everything the game did since the last collection: the log entries in `records`, then what the position says
@@ -450,6 +478,7 @@ fn chosen_to_view(to: ChosenTo) -> CardChoicePurposeView {
         ChosenTo::Untap => V::Untap,
         ChosenTo::Reveal => V::Reveal,
         ChosenTo::Vote => V::Vote,
+        ChosenTo::ApplyFirst => V::OrderSimultaneous,
     }
 }
 
@@ -733,15 +762,18 @@ impl Teller<'_> {
             // Told to every seat (CR 101.4b), a chosen card each seat may not look at as none: that a card was chosen, and
             // nothing of which (CR 101.4a).
             Proto::Chose { player, source, to, objects, players, options, number, paid, may } => {
-                let source = self.handle_for(*source);
-                let objects = objects.iter().map(|&o| self.handle_for(o)).collect();
+                let source = if *source == ObjectId::NONE { ViewHandle::NONE } else { self.handle_for(*source) };
+                let objects: Vec<ViewHandle> = objects.iter().map(|&o| self.handle_for(o)).collect();
+                // What an effect of a card the seat may not look at does would say which card it is: one put onto the
+                // battlefield from a hand, with what it enters with.
+                let hidden_effect = *to == ChosenTo::ApplyFirst && objects.iter().any(|h| h.is_none());
                 Some(GameEventView::ChoiceMadeEvent(ChoiceMadeEvent {
                     player: seat(*player),
                     source,
                     objects,
                     players: players.iter().map(|&p| seat(p)).collect(),
-                    options: options.clone(),
-                    number: number.map(crate::prompt::wire),
+                    options: if hidden_effect { Vec::new() } else { options.clone() },
+                    number: number.filter(|_| !hidden_effect).map(crate::prompt::wire),
                     paid: *paid,
                     may: *may,
                     purpose: chosen_to_view(*to),
@@ -856,14 +888,25 @@ mod tests {
             cause: Cause::Turn,
             event: Event::Chose { player: p1, source: permanent, choice, to },
         };
+        let effect = |of: ObjectId| ChoiceMade::Effect { of, hint: "exile it instead", card: game.state.obj(permanent).card, words: WordsKey::PRINTED };
         let records = [
             record(0, ChoiceMade::Object(permanent), ChosenTo::Sacrifice),
             record(1, ChoiceMade::Object(in_hand), ChosenTo::Sacrifice),
-            record(2, ChoiceMade::May(false), ChosenTo::Choose),
+            record(2, ChoiceMade::May(false, Target::None), ChosenTo::Choose),
             record(3, ChoiceMade::Paid(true), ChosenTo::Choose),
+            // Before an event (CR 616.1): the effect applied first, with the number it names; one of a card still in a hand,
+            // whose words would say which it is; a gain the effects apply to first; an optional effect, about the other player.
+            record(4, effect(permanent), ChosenTo::ApplyFirst),
+            record(5, ChoiceMade::Number(3), ChosenTo::ApplyFirst),
+            record(6, effect(in_hand), ChosenTo::ApplyFirst),
+            record(7, ChoiceMade::Life(-2), ChosenTo::ApplyFirst),
+            record(8, ChoiceMade::May(true, Target::Player(p2)), ChosenTo::Choose),
+            // The colors of one answer.
+            record(9, ChoiceMade::Color(Color::Blue), ChosenTo::Choose),
+            record(10, ChoiceMade::Color(Color::Red), ChosenTo::Choose),
         ];
         let protos = Tracker::new(&game).collect(&game, &records, 0);
-        assert_eq!(protos.len(), 3, "the two objects of one answer together, the may and the payment apart: {protos:?}");
+        assert_eq!(protos.len(), 8, "the two objects of one answer together, the may and the payment apart: {protos:?}");
 
         let told = |viewer: PlayerId| {
             let mut handles = HandleSpace::new();
@@ -881,6 +924,13 @@ mod tests {
         assert!(theirs[0].objects[1].is_none(), "the card in a hand is a card, face down");
         assert_eq!((theirs[1].may, theirs[1].paid), (Some(false), None));
         assert_eq!((theirs[2].may, theirs[2].paid), (None, Some(true)));
+        assert_eq!((theirs[3].purpose, &theirs[3].options[..], theirs[3].number), (CardChoicePurposeView::OrderSimultaneous, &["exile it instead".to_string()][..], Some(3)));
+        assert!(!theirs[3].objects[0].is_none());
+        assert!(theirs[4].objects[0].is_none() && theirs[4].options.is_empty(), "an effect of a hidden card is not described");
+        assert_eq!(mine[4].options, ["exile it instead"]);
+        assert_eq!(theirs[5].options, ["lose 2 life"]);
+        assert_eq!((theirs[6].may, &theirs[6].players[..]), (Some(true), &[2][..]));
+        assert_eq!(theirs[7].options, ["Blue", "Red"]);
     }
 
     static FILLER: CardDef = CardDef { name: "Choice Told Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };

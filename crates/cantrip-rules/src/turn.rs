@@ -150,6 +150,10 @@ pub fn next_step(game: &mut Game) {
 /// into other mana choosing which applies (CR 616.1), in APNAP order (CR 101.4); then the game moves on to the next step.
 /// Every question is asked before any pool empties, so a run replayed with its answers does the same.
 pub(crate) fn empty_mana_step(cx: &mut Cx) -> R<Flow> {
+    cx.at_once(empty_mana)
+}
+
+fn empty_mana(cx: &mut Cx) -> R<Flow> {
     let (mut ends, mut kept, mut becomes) = mana_emptying(cx.g);
     let mut chosen: Vec<(PlayerId, Mana)> = Vec::new();
     while let Some(p) = mana_choosers(cx.s(), ends, &kept, &becomes).into_iter().find(|p| !chosen.iter().any(|(q, _)| q == p)) {

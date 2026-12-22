@@ -415,6 +415,26 @@ public static class GameText
             return $"{Seat(client, chose.Player)} {(paid ? "paid" : "declined to pay")}{source}.";
         }
 
+        if (chose.May is { } yes)
+        {
+            List<string> about =
+            [
+                .. chose.Objects.Select(card => card == ViewHandle.None ? "a card" : Named(client, card)),
+                .. chose.Players.Select(player => Seat(client, player)),
+            ];
+            string of = about.Count == 0 ? string.Empty : $" about {string.Join(", ", about)}";
+            return $"{Seat(client, chose.Player)} chose {(yes ? "yes" : "no")}{source}{of}.";
+        }
+
+        // Which replacement effect applies first (CR 616.1), or which event the effects apply to first.
+        if (chose.Purpose == CardChoicePurposeView.OrderSimultaneous)
+        {
+            string applied = string.Join(" from ", chose.Options.Select(option => $"\"{option}\"")
+                .Concat(chose.Objects.Select(card => card == ViewHandle.None ? "a card" : Named(client, card))));
+            string value = chose.Number is { } fixedValue ? $" ({fixedValue})" : string.Empty;
+            return $"{Seat(client, chose.Player)} chose to apply {applied}{value} first{source}.";
+        }
+
         List<string> chosen =
         [
             .. chose.Objects.Select(card => card == ViewHandle.None ? "a card" : Named(client, card)),
@@ -424,11 +444,6 @@ public static class GameText
         if (chose.Number is { } number)
         {
             chosen.Add($"{number}");
-        }
-
-        if (chose.May is { } yes)
-        {
-            chosen.Add(yes ? "yes" : "no");
         }
 
         return chosen.Count == 0

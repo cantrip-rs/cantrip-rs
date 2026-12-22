@@ -1832,7 +1832,7 @@ fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<
         heading: "Read ahead: choose the chapter it starts on (it enters with that many lore counters)",
     };
     // The core checks the answer is one offered (`validate`).
-    entering.read_ahead = match cx.ask_core(entering.controller, ask, false)? {
+    entering.read_ahead = match cx.ask_told(entering.controller, ask)? {
         Answer::Announce(n) => u8::try_from(n).ok(),
         _ => None,
     };
@@ -1903,7 +1903,7 @@ pub(crate) fn apply_riot(cx: &mut Cx, entering: &mut Entering) {
         pawprints: Vec::new(),
     };
     // The core checks the answer is one offered (`validate`).
-    let chosen = match cx.ask_core(entering.controller, ask, false) {
+    let chosen = match cx.ask_told(entering.controller, ask) {
         Ok(Answer::Modes(m)) => m.first().copied().unwrap_or(intrinsic::RIOT_COUNTER),
         _ => intrinsic::RIOT_COUNTER,
     };
@@ -2648,7 +2648,7 @@ fn choose_protector(cx: &mut Cx, entering: &mut Entering) -> R<()> {
         1 => Some(candidates[0]),
         _ => {
             let ask = RequestKind::ChoosePlayer { source: entering.object, candidates: candidates.clone(), verb: "Protect", amount: 0, subject: None };
-            match cx.ask_core(entering.controller, ask, false)? {
+            match cx.ask_told(entering.controller, ask)? {
                 Answer::Player(p) if candidates.contains(&p) => Some(p),
                 _ => Some(candidates[0]),
             }
@@ -5080,10 +5080,12 @@ pub fn mill_result(cx: &mut Cx, player: PlayerId, count: u32) -> MillResult {
 pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     let order = replace::in_turn_order(cx, mills.iter().map(|m| m.0));
     let mut counts = mills.to_vec();
-    for n in 0..counts.len() {
-        let (player, count) = &mut counts[order.as_ref().map_or(n, |order| order[n])];
-        *count = replace::mill_count(cx, *player, *count);
-    }
+    cx.at_once(|cx| {
+        for n in 0..counts.len() {
+            let (player, count) = &mut counts[order.as_ref().map_or(n, |order| order[n])];
+            *count = replace::mill_count(cx, *player, *count);
+        }
+    });
     mill_counted(cx, &counts)
 }
 
@@ -5151,12 +5153,13 @@ pub(crate) fn damage_batch(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat
 }
 
 fn damage_batch_nonzero(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: bool) -> (Vec<DamageOutcome>, Vec<Event>, DamageBatch) {
-    let (slots, events, batch) = replace::event(cx, |cx| {
+    // What a player chose of the damage is known to the players asked about its results (CR 101.4b, 120.4).
+    let (slots, events, batch) = cx.at_once(|cx| replace::event(cx, |cx| {
         // Once it is formed the damage is dealt (CR 120.4b): who concedes as its results are worked out leaves after that.
         let (slots, mut events, mut batch) = cx.one_event(|cx| damage_formed(cx, hits, combat));
         batch.finish(cx, &mut events);
         (slots, events, batch)
-    });
+    }));
     let results = slots.into_iter().map(|slots| {
         let mut outcome = DamageOutcome { amount: 0, result: None };
         for (at, attributed) in slots {
@@ -5325,7 +5328,7 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
                 "",
             );
             // Unanswered yet, the run goes on with the first and is replayed with the answer (`Cx::ask_core`).
-            let pick = match cx.ask_core(chooser, ask, false) {
+            let pick = match cx.ask_told(chooser, ask) {
                 Ok(Answer::Cards(c)) if c.len() == 1 => rest
                     .iter()
                     .position(|&i| hits[i].source == c[0])
@@ -6095,9 +6098,11 @@ fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32
     if changes.is_empty() {
         return prepared;
     }
-    for player in cx.s().apnap() {
-        prepare_life_changes_of(cx, player, changes, &mut prepared);
-    }
+    cx.at_once(|cx| {
+        for player in cx.s().apnap() {
+            prepare_life_changes_of(cx, player, changes, &mut prepared);
+        }
+    });
     prepared
 }
 
@@ -6813,13 +6818,15 @@ pub(crate) fn untap_together_in(cx: &mut Cx, ids: &[ObjectId], untap_step: Optio
     let mut outcome: Vec<Untap> = plan.iter().map(|&permanent| Untap {
         permanent, controller: cx.s().obj(permanent).controller, untap_step, untaps: true, remove: [0; CounterKind::COUNT],
     }).collect();
-    for n in 0..plan.len() {
-        let at = order.as_ref().map_or(n, |order| order[n]);
-        let u = outcome[at];
-        if replaceable || cx.s().obj(u.permanent).counters(CounterKind::Stun) > 0 {
-            outcome[at] = crate::replace::untap(cx, u);
+    cx.at_once(|cx| {
+        for n in 0..plan.len() {
+            let at = order.as_ref().map_or(n, |order| order[n]);
+            let u = outcome[at];
+            if replaceable || cx.s().obj(u.permanent).counters(CounterKind::Stun) > 0 {
+                outcome[at] = crate::replace::untap(cx, u);
+            }
         }
-    }
+    });
     // No intermediate status or duration change can affect another member of this event. In particular, removing a
     // stun counter may end a control duration, which must not change the remaining prohibitions or replacements.
     as_one_instruction(cx, |cx| {

@@ -1487,10 +1487,30 @@ fn choose_among(cx: &mut Cx, proposal: &Proposal, found: &[Candidate], parts: &[
         draw: matches!(proposal, Proposal::Draw(_)),
         mana: false,
     };
-    match cx.ask_core(affected(cx, proposal), ask, false) {
+    let player = affected(cx, proposal);
+    // Known to who chooses after them for the same event (CR 101.4b).
+    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+        source: subject_of(proposal).unwrap_or(match proposal {
+            Proposal::Damage(d) => d.source,
+            _ => ObjectId::NONE,
+        }),
+        to: ChosenTo::ApplyFirst,
+        shape: crate::Shape::Effects(sets.iter().map(|&(i, _)| effect_chosen(cx, proposal, &found[i])).collect()),
+    });
+    match cx.ask_publishing(player, ask, publishes) {
         Ok(Answer::Index(i)) if (i as usize) < sets.len() => Some(sets[i as usize].0),
         _ => Some(0),
     }
+}
+
+/// The effect `c` as a player's choice of it is told (`ChoiceMade::Effect`), and the number its hint names, if any.
+fn effect_chosen(cx: &Cx, proposal: &Proposal, c: &Candidate) -> (ChoiceMade, Option<u32>) {
+    let (card, words) = hint_text(cx, c).unwrap_or((CardId(0), Words::NONE));
+    let value = match c.origin {
+        Origin::Granted(timestamp) => granted(cx, timestamp).filter(|(_, def)| def.show_captured_value).map(|(effect, _)| effect.kind.replacement_value()),
+        _ => None,
+    };
+    (ChoiceMade::Effect { of: c.source, hint: hint_of(cx, proposal, c), card, words: words.key() }, value)
 }
 
 /// Whether `you` take an optional effect ("you may ... instead", CR 614.1a) as it would apply: the effect's "you", the
@@ -1507,7 +1527,7 @@ fn takes(cx: &mut Cx, you: PlayerId, source: ObjectId, question: &'static Questi
         Some(Proposal::ZoneChange(z)) => Purpose::AskMove(question, z.object),
         _ => Purpose::Ask(question),
     };
-    !matches!(cx.ask_core(you, RequestKind::May { source, purpose }, false), Ok(Answer::No))
+    !matches!(cx.ask_told(you, RequestKind::May { source, purpose }), Ok(Answer::No))
 }
 
 /// Runs what an effect does to the game besides reshaping the event (`ReplacementThen`): the modified event, every part of
@@ -2211,7 +2231,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
             if theirs.len() == 1 { theirs[0] } else {
                 let occurrences = theirs.iter().map(|&at| mixed_occurrence(cx, pending[at].proposal, at)).collect();
                 let ask = RequestKind::OrderReplacementOccurrences { occurrences };
-                match cx.ask_core(player, ask, false) {
+                match cx.ask_told(player, ask) {
                     Ok(Answer::CostPayment(index)) if index < theirs.len() => theirs[index],
                     _ => theirs[0],
                 }

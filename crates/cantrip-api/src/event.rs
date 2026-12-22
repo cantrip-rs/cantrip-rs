@@ -714,12 +714,15 @@ pub enum Event {
     /// `player` made a choice as one of several players a spell or ability of `source` asks in turn before what they chose is
     /// done together (CR 101.4: "each player sacrifices a creature" is each one's creature chosen in turn, then all of them
     /// sacrificed together), recorded the moment they made it: every player knows it from then on, as the players choosing
-    /// after them do (CR 101.4b). Only inside `Game::choosing_in_turn`: one player's choice as their own spell or ability
+    /// after them do (CR 101.4b). Inside `Game::choosing_in_turn`, and of what one event asks several players before any of it
+    /// happens - how permanents enter, which replacement effect applies first, whether an optional one does, which damage a
+    /// shield prevents, which legend is kept - where a choice is recorded as another player is about to be asked, and the
+    /// last player's not at all: what happens next shows it. One player's choice as their own spell or ability
     /// resolves is announced by nothing but what it does, and a choice made in secret is never asked inside it. One record for
-    /// each object, player, option or number chosen (`ChoiceMade`), one for a choice that chose nothing, one for a "you may"
-    /// answered, and one for each payment asked, made or declined (CR 118.12). A card in a hidden zone is named as the object
+    /// each object, player, quality, option or number chosen (`ChoiceMade`), one for a choice that chose nothing, one for a
+    /// "you may" answered, and one for each payment asked, made or declined (CR 118.12). A card in a hidden zone is named as the object
     /// it is, which the players who may not look at it are told only as a face-down card (CR 101.4a): which one, not what it
-    /// is. The core records it as each answer is taken (`Game::ask`, the payment), never card code; a choice the rules made
+    /// is. The core records it from the answer it took (`Cx::ask_told`, the payment), never card code; a choice the rules made
     /// for a player (one permanent of the kind) asks nothing and is no record. Recorded only: nothing triggers on a choice,
     /// and it changes nothing (CR 101.4b is what players know, not a rule of the game's state).
     Chose { player: PlayerId, source: ObjectId, choice: ChoiceMade, to: ChosenTo },
@@ -740,8 +743,22 @@ pub enum ChoiceMade {
     Number(u32),
     /// A cost the resolution asked the player to pay (CR 118.12): paid, or declined.
     Paid(bool),
-    /// A "you may" answered yes, or no.
-    May(bool),
+    /// A "you may" answered yes, or no, and what it was asked about where that is not the question's source: the object an
+    /// optional replacement effect would move, or what the damage it would change would be dealt to. None otherwise.
+    May(bool, Target),
+    /// A color (CR 105.4): one record for each of several.
+    Color(Color),
+    /// A card name (CR 201.4).
+    Name(CardId),
+    /// A subtype: a creature type, a basic land type (CR 205.3).
+    Subtype(Subtype),
+    /// The replacement or prevention effect that applies first (CR 616.1): the object it is an effect of, and what it says it
+    /// does (`RequestKind::ChooseReplacement`'s hint), a text of `card` in `words` as the player was asked it. The record's
+    /// source is what the event would happen to, a permanent or the source of the damage, none for a player's own event. Its
+    /// `Number` follows where the hint names one the effect fixed.
+    Effect { of: ObjectId, hint: &'static str, card: CardId, words: WordsKey },
+    /// The change of life, of several events of the player's own, that the effects apply to first (CR 101.4c, 616.1).
+    Life(i32),
     /// Nothing, of a choice that allowed none ("you may put a card from your hand onto the battlefield"; "up to one").
     Nothing,
 }
@@ -767,6 +784,8 @@ pub enum ChosenTo {
     Untap,
     Reveal,
     Vote,
+    /// The effect that applies first, or the event effects apply to first (CR 616.1).
+    ApplyFirst,
 }
 
 impl ChosenTo {

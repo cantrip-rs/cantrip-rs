@@ -239,7 +239,12 @@ pub(crate) fn choose_mana_lost_becomes(cx: &mut Cx, player: PlayerId, becomes: &
         mana: true,
     };
     // The answer is checked against the offer (`validate`): it is one of them.
-    let chosen = match cx.ask_core(player, ask, false)? {
+    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+        source: ObjectId::NONE,
+        to: ChosenTo::ApplyFirst,
+        shape: crate::Shape::Effects(theirs.iter().map(|&(m, of)| (ChoiceMade::Effect { of, hint: becomes_hint(m), card: CardId(0), words: WordsKey::PRINTED }, None)).collect()),
+    });
+    let chosen = match cx.ask_publishing(player, ask, publishes)? {
         Answer::Index(i) => theirs.get(i as usize).copied(),
         _ => None,
     };

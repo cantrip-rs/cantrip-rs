@@ -10,7 +10,9 @@
 //! up to where it can no longer be cut back (`visibility::publishable`): for a spell being announced and paid for, which
 //! may be given up whole, the start of the run that is waiting - its entries appear when it completes, which is also what
 //! the C# engine tells: nothing about an announcement is told until the spell is paid for; for a resolution waiting on a
-//! question, everything before it but an action still under way within it (a spell cast or a cost paid as it resolves).
+//! question, everything before it but an action still under way within it (a spell cast or a cost paid as it resolves), and
+//! an event still being worked out, which a concession has worked out again. What players chose is told before all that,
+//! as the next player chooses knowing it (CR 101.4b, `Event::Chose`; `Session::told_choices`).
 //! The views say no more than the events: while a run is in progress, every seat but the one answering keeps the view it
 //! was last sent, so an opponent sees no spell being announced, no land tapped to pay for it, and nothing when a cast that
 //! cannot be paid for is taken back - but the mana abilities activated for it that are not reversed (CR 734.1,
@@ -66,6 +68,10 @@ pub struct Session {
     tracker: Tracker,
     /// How far through the engine's log everything has been published.
     published: usize,
+    /// The choices (`Event::Chose`) told ahead of the log around them, which was still to be published: told once, however
+    /// often the run that makes them again is redone. One made differently, once a concession has it asked again, is told as the
+    /// new choice it is.
+    told_choices: Vec<Record>,
     /// Game-wide event numbering, shared by every seat's copy of an event.
     sequence: u64,
     conceded: Vec<bool>,
@@ -341,6 +347,7 @@ impl Session {
             decklists,
             handles: (0..seats).map(|_| HandleSpace::new()).collect(),
             published: 0,
+            told_choices: Vec::new(),
             sequence: 0,
             conceded: vec![false; seats],
             told: Vec::new(),
@@ -399,6 +406,7 @@ impl Session {
             decklists,
             handles: (0..seats).map(|_| HandleSpace::new()).collect(),
             published: 0,
+            told_choices: Vec::new(),
             sequence: 0,
             conceded: vec![false; seats],
             told: Vec::new(),
@@ -439,6 +447,7 @@ impl Session {
             decklists: vec![Vec::new(); seats],
             handles: (0..seats).map(|_| HandleSpace::new()).collect(),
             published: 0,
+            told_choices: Vec::new(),
             sequence: 0,
             conceded: vec![false; seats],
             told: Vec::new(),
@@ -665,12 +674,21 @@ impl Session {
         let from = self.published.min(self.game.log.len());
         let held = self.held();
         let bound = if held { from } else { self.publishable().max(from) };
-        let records: Vec<Record> = self.game.log[from..bound].to_vec();
+        let told = |r: &Record| self.told_choices.contains(r);
+        let records: Vec<Record> = self.game.log[from..bound].iter().filter(|r| !told(r)).copied().collect();
+        let choices: Vec<Record> = if held {
+            Vec::new()
+        } else {
+            self.game.log[bound..].iter().filter(|r| matches!(r.event, Event::Chose { .. }) && !told(r)).copied().collect()
+        };
         self.published = bound;
         let mut protos = std::mem::take(&mut self.told);
         let next = self.sequence + 1 + protos.len() as u64;
         if !held {
             protos.extend(self.tracker.collect(&self.game, &records, next));
+            protos.extend(self.tracker.choices(&self.game, &choices));
+            self.told_choices.retain(|r| r.serial as usize >= bound);
+            self.told_choices.extend(choices);
         }
 
         let pending = self.pending();
@@ -1031,6 +1049,7 @@ impl Session {
             public.handles.restore(earlier);
         }
         self.published = told.published;
+        self.told_choices.clear();
         if !told.told.is_empty() {
             self.told.push(Proto::Retracted { sequences: told.told.collect() });
         }
@@ -1125,7 +1144,12 @@ mod tests {
     /// Plays the scenario `text` at a table with a public view, Bot1 driven by the answers the steps say the script means:
     /// every step the table made, the last with the verdict.
     fn steps_at_a_table(text: &str) -> Vec<Value> {
-        let mut session = Session::scenario(text, "told", Vec::new(), &[1]).ok().unwrap();
+        steps_driving(text, &[1])
+    }
+
+    /// `steps_at_a_table`, with the seats `driven` answering for themselves.
+    fn steps_driving(text: &str, driven: &[i32]) -> Vec<Value> {
+        let mut session = Session::scenario(text, "told", Vec::new(), driven).ok().unwrap();
         session.show_public();
         let mut steps = vec![session.step()];
         for _ in 0..1_000 {
@@ -1161,6 +1185,25 @@ mod tests {
         let steps = steps_at_a_table(text);
         let verdict = steps.last().unwrap()["Scenario"]["Verdict"].clone();
         (heard_in(&steps), verdict)
+    }
+
+    /// What the active player chose for the permanent Show and Tell puts in for them reaches the other seat with the question
+    /// about theirs (CR 101.4b), though nothing of the event is published yet; it is told once, and not of which card, still
+    /// in the chooser's hand (CR 101.4a).
+    #[test]
+    fn how_an_earlier_players_permanent_enters_is_told_as_the_next_player_is_asked() {
+        let text = include_str!("../../../scenarios/show-and-tell-the-opponents-clone-copies-knowing-the-type-the-active-player-named.cantrip");
+        let steps = steps_driving(text, &[1, 2]);
+        assert_eq!(steps.last().unwrap()["Scenario"]["Verdict"]["Passed"], true, "{}", steps.last().unwrap()["Scenario"]);
+        let names_bear = |e: &Value| e["$type"] == "ChoiceMadeEvent" && e["Options"] == json!(["Bear"]);
+        let told: Vec<usize> = (0..steps.len()).filter(|&i| steps[i]["Events"]["2"].as_array().is_some_and(|l| l.iter().any(names_bear))).collect();
+        let [at] = told[..] else { panic!("told in steps {told:?}") };
+        let step = &steps[at];
+        assert_eq!(step["Scenario"]["Expected"]["Seat"], 2, "told with the question the other seat is asked");
+        let events = step["Events"]["2"].as_array().unwrap();
+        assert_eq!(events.iter().find(|e| names_bear(e)).unwrap()["Source"], 0, "the card is still in a hand");
+        assert!(!events.iter().any(|e| e["$type"] == "ObjectMovedEvent"), "nothing has entered: {events:?}");
+        assert!(heard_in(&steps).values().all(|heard| heard.iter().filter(|e| names_bear(e)).count() == 1), "each seat and the public, once");
     }
 
     /// The names of the objects a view shows in a zone, `owner`'s for a zone of a player's, sorted.

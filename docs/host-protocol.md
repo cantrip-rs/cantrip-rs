@@ -612,7 +612,8 @@ creature a soulbond ability pairs its source with as it resolves - up to one, no
 seat as the choice is made (the engine's `Event::Chose`), so that a player choosing after another in turn order knows what
 was chosen before it is acted on (CR 101.4, 101.4b: "each player sacrifices a creature" is each player's creature chosen in
 turn, then all of them sacrificed together). It is sent only for such choices - several players asked in turn by one
-instruction before what they chose is done together (the engine's `Game::choosing_in_turn`). One player's own choice as
+instruction before what they chose is done together (the engine's `Game::choosing_in_turn`), or by one event before any of
+it happens (below). One player's own choice as
 their spell or ability resolves is not sent (what it does shows it; a "yes" to Nissa, Steward of Elements' 0 with nothing
 entering would say what the top card is not), nor is a choice made in secret. `Player` chose, as `Source` resolved; one
 question's answer is one event: the `Objects`
@@ -622,9 +623,22 @@ chosen, not which); the `Players` chosen; the `Options` chosen of the card's own
 `Number` chosen; with `Paid` set, whether a payment the resolution asked of the player ("unless they pay {3}", CR 118.12)
 was made or declined; with `May` set, whether a "you may" was answered yes. All of them empty is a choice that allowed none
 and chose none ("you may put a card from your hand onto the battlefield"). Only choices a player was asked are sent: one the
-rules made for them (the only creature they control) is none. Among the turns, a color, card name or creature type chosen
-is not sent, nor the answer to a question whose meaning rests on a hidden card (a "you may" about one, or an option offered
+rules made for them (the only creature they control) is none. A color, card name or subtype chosen is an option, by its
+name. Not sent is the answer to a question whose meaning rests on a hidden card (a "you may" about one, or an option offered
 whether or not the hand holds a card of the kind, CR 400.2): the cards then chosen are, face down.
+
+What one event asks several players before any of it happens is sent as the next of them is asked: how their permanents enter
+(Show and Tell: the active player names a creature type, then the other chooses what their Clone copies), which replacement
+effect applies first, whether an optional one does, which damage a shield prevents, which legend is kept. It is sent though
+nothing else of the event is told until it has happened, and once, even if a concession has the event worked out again; a
+choice made differently then is sent as a new one. What only one player is asked, and what the last is, is not sent: the
+event shows it. For a permanent entering, `Source` is the permanent, `ViewHandle.None` to a seat from which its card is still
+hidden. For the effect that applies first `Purpose` is `OrderSimultaneous`, `Objects` the object it is an effect of, `Options`
+what it does, `Number` the number that text names where the effect fixed one, and `Source` what the event would happen to,
+none for a player's own; an effect of a card the seat may not look at is `ViewHandle.None` with neither text nor number, which
+would say what the card is; for the event effects apply to first, a change of life is the option ("gain 3 life") with no object,
+and a permanent the object with no option. With `May`, `Objects` or `Players` is what the question was about where that is not
+its source.
 
 **A bounded X paid as a spell or ability resolves.** Protocol 252 adds `MostX` (key 24) to `UnlessPaysPromptMessage`:
 while `ChoosingX`, the most X may be where the card's text bounds it ("X can't be greater than the amount of life you

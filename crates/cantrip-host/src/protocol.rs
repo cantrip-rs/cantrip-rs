@@ -2606,11 +2606,14 @@ pub struct SurveilledEvent {
 
 /// A choice `player` made as one of several players `source`'s spell or ability asks in turn before acting on what they chose
 /// together (CR 101.4), told to every seat as it is made: a player choosing after them knows it as they choose (CR 101.4b).
+/// So is what one event asks several players before it happens, as the next of them is asked: how their permanents enter
+/// (`source` the permanent, none while its card is hidden from the seat), which effect applies first (`purpose`
+/// `OrderSimultaneous`: its object and what it does, `source` what the event happens to; or a change of life alone).
 /// One player's own choice as their spell or ability resolves is not told, nor a choice made in secret. One question's
 /// answer: the `objects` chosen, each none to a seat that may not see which card it is (a card in a hand: it was chosen face
-/// down, CR 101.4a), for `purpose`; the `players` chosen; the `options` chosen of the card's own answers, by their text; the
-/// `number` chosen; with `paid`, whether a payment the resolution asked of the player was made or declined (CR 118.12); with
-/// `may`, whether a "you may" was answered yes. All of them empty is a choice that chose nothing ("you may put a card from
+/// down, CR 101.4a), for `purpose`; the `players` chosen; the `options` chosen of the card's own answers, by their text, or the
+/// colors, card name or subtype; the `number` chosen; with `paid`, whether a payment the resolution asked of the player was made or declined (CR 118.12); with
+/// `may`, whether a "you may" was answered yes, the object or player being what it was about where not the source. All of them empty is a choice that chose nothing ("you may put a card from
 /// your hand onto the battlefield").
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "PascalCase")]

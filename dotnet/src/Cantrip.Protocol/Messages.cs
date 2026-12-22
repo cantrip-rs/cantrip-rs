@@ -255,12 +255,17 @@ public sealed class SurveilledEvent : GameEventView
 /// <summary>
 /// A choice <see cref="Player"/> made as one of several players <see cref="Source"/>'s spell or ability asks in turn before
 /// acting on what they chose together ("each player sacrifices a creature", CR 101.4), told to every seat as it is made: a
-/// player choosing after them knows it as they choose (CR 101.4b). One player's own choice as their spell or ability
+/// player choosing after them knows it as they choose (CR 101.4b). So is what one event asks several players before it
+/// happens, as the next of them is asked: how their permanents enter, <see cref="Source"/> being the permanent, none while its
+/// card is hidden from the seat; which effect applies first (<see cref="Purpose"/> is
+/// <see cref="CardChoicePurposeView.OrderSimultaneous"/>: the effect's object and what it does, with <see cref="Source"/> what
+/// the event happens to, or a change of life alone). One player's own choice as their spell or ability
 /// resolves is not told, nor a choice made in secret. One question's answer: the <see cref="Objects"/> chosen, for
 /// <see cref="Purpose"/>, each none to a seat that may not see which card it is (a card in a hand, chosen face down,
-/// CR 101.4a); the <see cref="Players"/> chosen; the <see cref="Options"/> chosen of the card's own answers, by their text;
-/// the <see cref="Number"/> chosen; with <see cref="Paid"/>, whether a payment the resolution asked of the player was made
-/// or declined (CR 118.12); with <see cref="May"/>, whether a "you may" was answered yes. All of them empty is a choice that
+/// CR 101.4a); the <see cref="Players"/> chosen; the <see cref="Options"/> chosen of the card's own answers, by their text, or
+/// the colors, card name or subtype; the <see cref="Number"/> chosen; with <see cref="Paid"/>, whether a payment the resolution asked of the player was made
+/// or declined (CR 118.12); with <see cref="May"/>, whether a "you may" was answered yes, the object or player being what it
+/// was about where that is not the source. All of them empty is a choice that
 /// chose nothing ("you may put a card from your hand onto the battlefield").
 /// </summary>
 [MessagePackObject]

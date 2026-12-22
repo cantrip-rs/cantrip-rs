@@ -236,6 +236,11 @@ fn chosen_in(cx: &mut Cx, receiving: &[Receiving], words: Words) -> R<Vec<usize>
     if receiving.len() < 2 {
         return Ok((0..receiving.len()).collect());
     }
+    cx.at_once(|cx| each_chosen(cx, receiving, words))
+}
+
+/// `chosen_in`'s questions, each player's known to the next (CR 101.4b, `Cx::at_once`).
+fn each_chosen(cx: &mut Cx, receiving: &[Receiving], words: Words) -> R<Vec<usize>> {
     let players: Vec<PlayerId> = cx.s().apnap().collect();
     let seat = |p: PlayerId| players.iter().position(|&q| q == p).unwrap_or(players.len());
     let mut order: Vec<usize> = (0..receiving.len()).collect();

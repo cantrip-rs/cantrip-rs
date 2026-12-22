@@ -53,6 +53,14 @@ fn to_hand(q: &dyn Query, _: &Asker, p: &mut Proposal) {
 fn damage_to_a_creature(_: &dyn Query, _: &Asker, _: ObjectId, p: &Proposal) -> bool {
     matches!(p, Proposal::Damage(d) if d.target.object().is_some())
 }
+fn damage_to_the_third(_: &dyn Query, _: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::Damage(d) if d.target == Target::Player(THIRD))
+}
+fn to_the_active(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::Damage(d) = p {
+        d.target = Target::Player(ACTIVE);
+    }
+}
 fn no_damage(_: &dyn Query, _: &Asker, _: ObjectId, p: &mut Proposal) {
     if let Proposal::Damage(d) = p {
         d.amount = 0;
@@ -63,6 +71,19 @@ fn all_damage(_: &dyn Query, _: &Asker, _: ObjectId, _: &DamageEvent) -> bool {
 }
 fn chooses_a_color(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
     g.ask(entering.controller, RequestKind::May { source: entering.object, purpose: Purpose::Ask(&MAY) })?;
+    Ok(())
+}
+
+fn names_a_color(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    g.ask(entering.controller, RequestKind::ChooseColors { source: entering.object, choices: ColorSet::of(Color::Blue).with(Color::Red), count: 1, purpose: ColorUse::Any })?;
+    Ok(())
+}
+fn names_a_type(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    g.ask(entering.controller, RequestKind::ChooseSubtype { source: entering.object, choices: vec![Subtype::Goblin, Subtype::Elf], purpose: WordUse::Chosen })?;
+    Ok(())
+}
+fn names_a_card(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    g.ask(entering.controller, RequestKind::ChooseName { source: entering.object, looked_at: Vec::new(), suggestion: None, kind: NameKind::ANY })?;
     Ok(())
 }
 
@@ -91,6 +112,13 @@ static OTHER: CardDef = CardDef {
     ],
     ..CardDef::BLANK
 };
+/// Moves what would be dealt to THIRD to the active player.
+static AWAY: CardDef = CardDef {
+    name: "Asking order away",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::Damage, damage_to_the_third, to_the_active, "to the active player")],
+    ..CardDef::BLANK
+};
 static LASTING: CardDef = CardDef {
     name: "Asking order lasting",
     granted_replacements: &[granted_replacement(ReplacementKind::Damage, damage_to_a_creature, no_damage, "no damage").optional(&MAY), granted_replacement(ReplacementKind::Damage, damage_to_a_creature, no_damage, "no damage")],
@@ -101,8 +129,13 @@ static LASTING: CardDef = CardDef {
 static SECOND_STEP: CardDef = CardDef { name: "Asking order second step", types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1), enters: Some(chooses_a_color), ..CardDef::BLANK };
 static FIRST_STEP: CardDef = CardDef { name: "Asking order first step", types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1), enters_as_copy: Some(chooses_a_color), ..CardDef::BLANK };
 
+static COLOR: CardDef = CardDef { name: "Asking order color", enters: Some(names_a_color), ..SECOND_STEP };
+static TYPE: CardDef = CardDef { name: "Asking order type", enters_as_copy: Some(names_a_type), ..FIRST_STEP };
+static NAME: CardDef = CardDef { name: "Asking order name", enters: Some(names_a_card), ..SECOND_STEP };
+static LEGEND: CardDef = CardDef { name: "Asking order legend", supertypes: Supertypes { basic: false, legendary: true, snow: false, world: false }, ..CREATURE };
+
 fn game(effects: &[&'static CardDef]) -> RulesGame {
-    let cards = Box::leak(Box::new(CardTable::new([&CREATURE, &ONE, &OTHER, &LASTING, &SECOND_STEP, &FIRST_STEP])));
+    let cards = Box::leak(Box::new(CardTable::new([&CREATURE, &ONE, &OTHER, &LASTING, &SECOND_STEP, &FIRST_STEP, &COLOR, &TYPE, &NAME, &LEGEND, &AWAY])));
     let deck = vec![cards.id_of(&CREATURE); 20];
     let mut game = RulesGame::new(cards, &crate::Setup { decks: vec![deck; 3], ..Default::default() });
     game.state.update_turn(|t| {
@@ -124,7 +157,16 @@ fn put(game: &mut RulesGame, def: &'static CardDef, owner: PlayerId, zone: Zone)
 
 /// Every question of `event`, each answered with the first thing it offers.
 fn questions(game: &RulesGame, event: impl Fn(&mut Cx)) -> Vec<Request> {
+    questions_knowing(game, event).0
+}
+
+/// What a player chose, as every player is told it (`Event::Chose`): who, about what, and what.
+type Told = (PlayerId, ObjectId, ChoiceMade);
+
+/// `questions`, with the choices every player has been told as each is asked, and once the event is done.
+fn questions_knowing(game: &RulesGame, event: impl Fn(&mut Cx)) -> (Vec<Request>, Vec<Vec<Told>>) {
     let mut asked: Vec<Request> = Vec::new();
+    let mut knowing = Vec::new();
     loop {
         let mut run = game.clone();
         let frame = run.state.agenda.len() - 1;
@@ -133,15 +175,22 @@ fn questions(game: &RulesGame, event: impl Fn(&mut Cx)) -> Vec<Request> {
                 RequestKind::ChooseReplacement { .. } => Answer::Index(0),
                 RequestKind::ChooseCards { cards, .. } => Answer::Cards(vec![cards[0]]),
                 RequestKind::May { .. } => Answer::Yes,
+                RequestKind::ChooseColors { .. } => Answer::Colors(vec![Color::Blue]),
+                RequestKind::ChooseSubtype { choices, .. } => Answer::Subtype(choices[0]),
+                RequestKind::ChooseName { .. } => Answer::Name(Some(game.cards.id_of(&CREATURE))),
                 other => panic!("{other:?}"),
             };
             (Some(r.player), answer)
         }).collect();
         run.state.update_frame(frame, |f| f.answers = answers);
         event(&mut Cx { g: &mut run, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None });
+        knowing.push(run.log.iter().filter_map(|r| match r.event {
+            Event::Chose { player, source, choice, .. } => Some((player, source, choice)),
+            _ => None,
+        }).collect());
         match run.pending() {
             Some(request) => asked.push(request.clone()),
-            None => return asked,
+            None => return (asked, knowing),
         }
         assert!(asked.len() < 20, "{asked:?}");
     }
@@ -311,4 +360,114 @@ fn a_commanders_owner_is_asked_in_their_own_turn() {
     let moves: Vec<Moving> = theirs.iter().map(|&id| Moving::to(id, Zone::hand(game.state.obj(id).owner))).collect();
     let asked = questions(&game, |cx| { move_together(cx, &moves, ZoneReason::Other); });
     assert_eq!(players(&asked), IN_TURN);
+}
+
+/// Each player asked how theirs enters knows what the players before them chose for theirs (CR 101.4b), while all of it is
+/// still in their hands; the last player's choice is told to nobody, no one choosing after it.
+#[test]
+fn how_an_earlier_players_permanent_enters_is_known_to_the_players_asked_after_them() {
+    let mut game = game(&[]);
+    let objects = [(&NAME, FIRST), (&COLOR, ACTIVE), (&TYPE, THIRD)].map(|(def, p)| (put(&mut game, def, p, Zone::hand(p)), p, false));
+    let color = (ACTIVE, objects[1].0, ChoiceMade::Color(Color::Blue));
+    let subtype = (THIRD, objects[2].0, ChoiceMade::Subtype(Subtype::Goblin));
+    let (asked, knowing) = questions_knowing(&game, |cx| { let _ = put_onto_battlefield(cx, &objects, ZoneReason::Other); });
+    assert_eq!(players(&asked), IN_TURN);
+    assert_eq!(knowing, [vec![], vec![color], vec![color, subtype], vec![color, subtype]]);
+    // Tokens made together are asked about the same way: a card name, told to the next player.
+    let tokens = [(&TYPE, FIRST), (&NAME, ACTIVE)].map(|(def, p)| (game.cards.id_of(def), p));
+    let (_, knowing) = questions_knowing(&game, |cx| { let _ = cantrip_api::Game::create_tokens_together(cx, &tokens); });
+    let named = ChoiceMade::Name(game.cards.id_of(&CREATURE));
+    assert!(matches!(knowing[1][..], [(ACTIVE, _, name)] if name == named), "{knowing:?}");
+}
+
+/// Whether a permanent does what it "may" as it enters is known too, though its card is still in a hand (CR 101.4a hides the
+/// card, not what is chosen for it).
+#[test]
+fn a_you_may_of_a_card_entering_from_a_hand_is_known() {
+    let mut game = game(&[]);
+    let objects = [(&SECOND_STEP, ACTIVE), (&FIRST_STEP, THIRD)].map(|(def, p)| (put(&mut game, def, p, Zone::hand(p)), p, false));
+    let (_, knowing) = questions_knowing(&game, |cx| { let _ = put_onto_battlefield(cx, &objects, ZoneReason::Other); });
+    assert_eq!(knowing[1], [(ACTIVE, objects[0].0, ChoiceMade::May(true, Target::None))]);
+}
+
+/// What one player alone is asked about an event is announced by nothing but what happens.
+#[test]
+fn what_one_player_alone_chooses_for_an_event_is_not_told() {
+    let mut game = game(&[&ONE, &OTHER]);
+    let entering = [&COLOR, &TYPE].map(|def| (put(&mut game, def, ACTIVE, Zone::hand(ACTIVE)), ACTIVE, false));
+    let dying = put(&mut game, &CREATURE, ACTIVE, Zone::BATTLEFIELD);
+    let (asked, knowing) = questions_knowing(&game, |cx| { let _ = put_onto_battlefield(cx, &entering, ZoneReason::Other); });
+    assert_eq!(asked.len(), 2);
+    assert!(knowing.iter().all(Vec::is_empty), "{knowing:?}");
+    let (asked, knowing) = questions_knowing(&game, |cx| { move_together(cx, &[Moving::to(dying, Zone::graveyard(ACTIVE))], ZoneReason::Destroy); });
+    assert_eq!(asked.len(), 1);
+    assert!(knowing.iter().all(Vec::is_empty), "{knowing:?}");
+}
+
+/// Which effect a player applies first (CR 616.1), and to what, is known to the next, of permanents and of mills.
+#[test]
+fn the_effect_an_earlier_player_applies_first_is_known() {
+    let mut game = game(&[&ONE, &OTHER]);
+    let one = game.state.battlefield()[0];
+    let theirs = creatures(&mut game);
+    let first = |told: &Told| match told {
+        &(player, about, ChoiceMade::Effect { of, hint, .. }) => (player, about, of, hint),
+        other => panic!("{other:?}"),
+    };
+    let moves: Vec<Moving> = theirs.iter().map(|&id| Moving::to(id, Zone::graveyard(game.state.obj(id).owner))).collect();
+    let (asked, knowing) = questions_knowing(&game, |cx| { move_together(cx, &moves, ZoneReason::Destroy); });
+    let RequestKind::ChooseReplacement { hints, .. } = &asked[0].kind else { panic!("{asked:?}") };
+    assert_eq!(knowing[1].iter().map(first).collect::<Vec<_>>(), [(ACTIVE, theirs[1], one, &*hints[0])]);
+    assert_eq!(knowing[2].iter().map(first).map(|t| (t.0, t.1)).collect::<Vec<_>>(), [(ACTIVE, theirs[1]), (THIRD, theirs[2])]);
+    let (_, knowing) = questions_knowing(&game, |cx| { mill_together(cx, &[(FIRST, 1), (ACTIVE, 1)]); });
+    assert_eq!(knowing[1].iter().map(first).map(|t| (t.0, t.1, t.2)).collect::<Vec<_>>(), [(ACTIVE, ObjectId::NONE, one)]);
+}
+
+/// Whether an earlier player takes an effect they may apply, and to whose damage, and which damage their shield prevents
+/// first, are known to the next.
+#[test]
+fn an_optional_effect_and_a_shields_source_are_known() {
+    let mut game = game(&[]);
+    let sources = [0; 2].map(|_| put(&mut game, &CREATURE, FIRST, Zone::BATTLEFIELD));
+    let hurt = put(&mut game, &CREATURE, THIRD, Zone::BATTLEFIELD);
+    let card = game.cards.id_of(&LASTING);
+    let effects = [
+        (FIRST, EffectKind::Prevention { card, index: 0, to: Target::Player(FIRST), shield: Shield::Next(1) }),
+        (THIRD, EffectKind::Prevention { card, index: 0, to: Target::Player(THIRD), shield: Shield::Next(1) }),
+        (ACTIVE, EffectKind::Replacement { card, index: 0, value: 0, into: Target::None, to: Target::Object(hurt) }),
+    ];
+    for (timestamp, (controller, kind)) in (1..).zip(effects) {
+        game.state.effect_push(ContinuousEffect { source: sources[1], affected: sources[1], controller, timestamp, duration: Duration::EndOfTurn, words: Words::NONE, kind });
+    }
+    let mut hits = vec![(sources[0], Target::Object(hurt), 3)];
+    hits.extend([FIRST, THIRD].into_iter().flat_map(|p| sources.map(|s| (s, Target::Player(p), 3))));
+    let (asked, knowing) = questions_knowing(&game, |cx| { damage_together(cx, &hits); });
+    assert_eq!(players(&asked), IN_TURN, "{asked:?}");
+    let taken = (ACTIVE, sources[1], ChoiceMade::May(true, Target::Object(hurt)));
+    let shielded = (THIRD, sources[1], ChoiceMade::Object(sources[0]));
+    assert_eq!(knowing[..3], [vec![], vec![taken], vec![taken, shielded]]);
+}
+
+/// The legend rule asks several players as one event too (CR 704.3, 704.5j): which legend the active player keeps is known to
+/// the next, before any leaves.
+#[test]
+fn the_legend_an_earlier_player_keeps_is_known() {
+    let mut game = game(&[]);
+    let legends = [THIRD, THIRD, ACTIVE, ACTIVE].map(|p| put(&mut game, &LEGEND, p, Zone::BATTLEFIELD));
+    let (asked, knowing) = questions_knowing(&game, |cx| { let _ = crate::settle::state_based_actions(cx); });
+    assert_eq!(players(&asked), [ACTIVE, THIRD]);
+    assert_eq!(knowing[1], [(ACTIVE, legends[2], ChoiceMade::Object(legends[2]))]);
+}
+
+/// A choice that leaves an earlier player with one to make has the order begin again (CR 101.4d): the active player, given
+/// THIRD's damage, orders their effects on it before FIRST, who was still to choose, and knowing what gave it to them.
+#[test]
+fn a_choice_that_gives_an_earlier_player_one_restarts_the_order() {
+    let mut game = game(&[&AWAY, &ONE, &OTHER]);
+    let away = game.state.battlefield()[0];
+    let source = put(&mut game, &CREATURE, FIRST, Zone::BATTLEFIELD);
+    let hits = [(source, Target::Player(FIRST), 3), (source, Target::Player(THIRD), 3)];
+    let (asked, knowing) = questions_knowing(&game, |cx| { damage_together(cx, &hits); });
+    assert_eq!(players(&asked), [THIRD, ACTIVE, FIRST]);
+    assert!(matches!(knowing[1][..], [(THIRD, about, ChoiceMade::Effect { of, .. })] if about == source && of == away), "{knowing:?}");
 }

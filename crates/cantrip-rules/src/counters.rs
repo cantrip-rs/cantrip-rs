@@ -120,9 +120,11 @@ pub(crate) fn put_mixed_together(cx: &mut Cx, placements: &[Placement], players:
 
 fn place_mixed(cx: &mut Cx, placements: &[Placement], players: &[PlayerPlacement], how: How) -> Vec<Event> {
     let mut batch = Batch { pending: placements.to_vec(), player_pending: players.to_vec(), ..Default::default() };
-    while let Some(player) = batch.next_player(cx, |_| false) {
-        batch.prepare_next(cx, player, how);
-    }
+    cx.at_once(|cx| {
+        while let Some(player) = batch.next_player(cx, |_| false) {
+            batch.prepare_next(cx, player, how);
+        }
+    });
     batch.retain_allowed(cx);
     batch.place(cx)
 }
