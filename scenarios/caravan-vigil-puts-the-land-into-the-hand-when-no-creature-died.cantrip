@@ -1,0 +1,34 @@
+# Caravan Vigil: no creature died this turn, so the basic land card is revealed and put into the hand, and Bot1 is not asked about
+# the battlefield. Taiga is not a basic land card and cannot be found (CR 701.23a, 205.4).
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Lightning Bolt
+Memnite
+Caravan Vigil
+Mox Jet
+Mox Pearl
+Taiga
+Plains
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Caravan Vigil.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Taiga)
+Bot1.Search(Plains)
+! Bot1.Accept
+? Bot1.Revealed = Plains
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest
+Bot1.Hand = Lightning Bolt; Memnite; Mox Jet; Mox Pearl; Mox Ruby; Plains
+Bot1.Shuffles = 1
