@@ -1,0 +1,33 @@
+# A player searching for a card with a stated quality needn't find it (CR 701.23b): Bot1 says yes to Alphinaud's partner
+# with, finds nothing though an Alisaie Leveilleur is in the library, and shuffles all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Alphinaud Leveilleur
+Island x4
+Alisaie Leveilleur
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alphinaud Leveilleur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 13
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1

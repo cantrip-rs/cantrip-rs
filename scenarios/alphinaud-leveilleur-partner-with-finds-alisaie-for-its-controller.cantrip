@@ -1,0 +1,37 @@
+# Partner with Alisaie Leveilleur (CR 702.124j): Alphinaud enters, Bot1 targets itself, reveals the Alisaie from its library
+# and puts it into its hand; the Memnite there cannot be taken.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Alphinaud Leveilleur
+Island x4
+Memnite
+Alisaie Leveilleur
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alphinaud Leveilleur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Alisaie Leveilleur)
+? Bot1.Revealed = Alisaie Leveilleur
+
+[Expect]
+Bot1.Hand = Alisaie Leveilleur; Island; Island; Island; Island
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
