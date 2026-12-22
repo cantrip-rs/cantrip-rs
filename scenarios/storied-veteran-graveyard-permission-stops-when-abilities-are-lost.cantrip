@@ -1,12 +1,13 @@
-# A test-only table (crates/cantrip-script/tests/storied_veteran_permissions.rs) adds Probe Graveyard Silence, which supplies
-# Yixlid Jailer's static effect: Storied Veteran loses its own graveyard permission there.
-# Casting from the hand still works. After sacrifice the remaining {B} cannot cast the ability-less graveyard card.
+# Under Yixlid Jailer ("Cards in graveyards lose all abilities.") Storied Veteran loses its own graveyard permission there.
+# Casting from the hand still works. After the sacrifice the remaining {B}{B} cannot cast the ability-less graveyard card.
+# crates/cantrip-script/tests/storied_veteran_permissions.rs runs the same game without the Jailer: the card is cast.
 
 [Bot1 Deck]
 Storied Veteran
 Black Lotus
 Innocent Blood
-Probe Graveyard Silence
+Yixlid Jailer
+Black Lotus
 Swamp x20
 
 [Bot2 Deck]
@@ -14,27 +15,30 @@ Island x20
 
 [Actions]
 [Bot1.Main1]
-Bot1.Hand.Probe Graveyard Silence.Cast
-Bot1.Pass
-Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
 Bot1.Pass
 Bot2.Pass
 Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
 Bot1.Hand.Storied Veteran.Cast
 Bot1.Pass
-? Bot1.Mana = {B}{B}
+? Bot1.Mana = {B}{B}{B}
 Bot2.Pass
 ? Bot1.Battlefield.Storied Veteran.Counters.Finality = (absent)
 Bot1.Hand.Innocent Blood.Cast
 Bot1.Pass
-? Bot1.Mana = {B}
+? Bot1.Mana = {B}{B}
 Bot2.Pass
-? Bot1.Graveyard = Innocent Blood; Storied Veteran; Black Lotus
+Bot1.Choose(Storied Veteran)
+? Bot1.Graveyard = Innocent Blood; Storied Veteran; Black Lotus; Black Lotus
 ! Bot1.Graveyard.Storied Veteran.Cast
 
 [Expect]
-Bot1.Graveyard = Innocent Blood; Storied Veteran; Black Lotus
+Bot1.Graveyard = Innocent Blood; Storied Veteran; Black Lotus; Black Lotus
 Bot1.Battlefield.Storied Veteran = (absent)
-Bot1.Mana = {B}
+Bot1.Mana = {B}{B}
 Exile.Count = 0
