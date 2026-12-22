@@ -1,0 +1,11 @@
+{
+  "name": "Stigma Lasher",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever this creature deals damage to a player, that player can't gain life for the rest of the game.",
+  "keywords": [
+    "Wither"
+  ]
+}
