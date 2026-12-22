@@ -1,0 +1,6 @@
+{
+  "name": "Restart Sequence",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Freerunning {1}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nReturn target creature card from your graveyard to the battlefield."
+}

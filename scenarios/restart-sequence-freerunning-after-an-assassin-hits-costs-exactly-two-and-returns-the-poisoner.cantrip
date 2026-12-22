@@ -1,0 +1,66 @@
+# Two Hired Poisoners, the first killed by our own Lightning Bolt on turn 1. On turn 4 the second attacks and hits Bot2, so
+# the freerunning {1}{B} cost is offered (refused before the hit). Mox Jet (B) and Mox Pearl pay exactly {1}{B}, and the
+# first Poisoner returns to the battlefield, so six permanents remain with the Poisoner that attacked.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Hired Poisoner
+Hired Poisoner
+Lightning Bolt
+Swamp
+Restart Sequence
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hired Poisoner#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Restart Sequence.Cast(Bot1.Graveyard.Hired Poisoner; Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Restart Sequence.Cast(Bot1.Graveyard.Hired Poisoner; Ability: Freerunning)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Count = 6
