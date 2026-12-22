@@ -1,0 +1,12 @@
+{
+  "name": "Impetuous Sunchaser",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying, haste\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

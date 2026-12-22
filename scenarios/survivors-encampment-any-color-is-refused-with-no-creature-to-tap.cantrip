@@ -1,0 +1,22 @@
+# Survivors' Encampment's any-colour ability taps an untapped creature as part of its cost. With no creature on the battlefield it is refused.
+
+[Bot1 Deck]
+Survivors' Encampment
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Survivors' Encampment.Play
+! Bot1.Battlefield.Survivors' Encampment.Activate(Ability: Add one mana of any color; Color: Red)
+
+[Expect]
+Bot1.Battlefield.Survivors' Encampment.Tapped = false

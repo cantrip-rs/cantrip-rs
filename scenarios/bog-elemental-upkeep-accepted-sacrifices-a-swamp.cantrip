@@ -1,0 +1,46 @@
+# Bog Elemental's upkeep trigger on turn 3: Bot1 accepts and sacrifices its Swamp, so Bog Elemental stays a 5/4 and the Swamp goes to the
+# graveyard. The battlefield is 5 (Bog Elemental and four Moxen).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Bog Elemental
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Swamp)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Swamp
+Bot1.Battlefield.Bog Elemental.Power = 5
+Bot1.Battlefield.Count = 5

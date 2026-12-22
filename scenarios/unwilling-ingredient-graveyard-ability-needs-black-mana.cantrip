@@ -1,0 +1,43 @@
+# Unwilling Ingredient ({B}, 1/1 Menace, "{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life."): cast on turn 1 with Lotus Petal's one-shot B, Bolted on turn 2. On turn 3 Bot1 has
+# four Moxen (W, U, G, R) floating, enough for the {2}, but no black: the ability is refused (`Mana: short`) and the card stays in the graveyard (with the spent Petal).
+
+[Bot1 Deck]
+Unwilling Ingredient
+Lotus Petal
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Hand.Unwilling Ingredient.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Unwilling Ingredient)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Unwilling Ingredient.Activate(Mana: short)
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Unwilling Ingredient; Lotus Petal

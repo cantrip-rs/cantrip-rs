@@ -1,0 +1,41 @@
+# Cliffhaven Vampire ("whenever you gain life, each opponent loses 1 life") is controlled by Bot1; when Bot2 gains 3 life from Healing Salve on
+# turn 4, the trigger does not fire: Bot1 stays at 20 and Bot2 goes from 20 to 23.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Plains
+Cliffhaven Vampire
+Island x20
+
+[Bot2 Deck]
+Plains
+Healing Salve
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cliffhaven Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 23

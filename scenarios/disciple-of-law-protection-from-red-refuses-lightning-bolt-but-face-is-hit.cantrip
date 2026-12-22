@@ -1,0 +1,32 @@
+# Disciple of Law: protection from red. Bot1 casts it for {1}{W} (Pearl and Jet). Bot2's Lightning Bolt cannot target it (refused), and Bot2 can still
+# Bolt Bot1's face: 20 -> 17. The Disciple stays on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Disciple of Law
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disciple of Law.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Disciple of Law)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Disciple of Law.Power = 1

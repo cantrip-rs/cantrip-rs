@@ -1,0 +1,41 @@
+# Bloodbriar: "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature." Bot1 casts Bloodbriar on turn 1 (Emerald, Sapphire,
+# Island). Black Lotus is cast and then sacrificed for mana, so Bloodbriar gets one counter (2/3 -> 3/4).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Bloodbriar
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodbriar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodbriar.Power = 3
+Bot1.Battlefield.Bloodbriar.Toughness = 4
+Bot1.Battlefield.Bloodbriar.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,39 @@
+# Drifter il-Dal's upkeep payment: on turn 3 Bot1 pays {U} with its untapped Island, so the Drifter stays and attacks unblocked
+# (shadow: Bot2's Savannah Lions, cast on turn 2, cannot block it) for 2 (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Island
+Drifter il-Dal
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drifter il-Dal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Attack(Drifter il-Dal > Bot2)
+! Bot2.Block(Savannah Lions > Drifter il-Dal)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Drifter il-Dal.Power = 2
+Bot1.Battlefield.Drifter il-Dal.Keywords = Shadow

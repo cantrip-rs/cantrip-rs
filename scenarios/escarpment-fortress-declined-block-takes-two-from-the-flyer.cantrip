@@ -1,0 +1,47 @@
+# Escarpment Fortress (cast on turn 3 with Black Lotus's white, a Plains and a Forest) is on the battlefield, but Bot1 declines to block Bot2's
+# flying Cliffhaven Vampire (2 power, cast on turn 2) on turn 4. Nothing blocks, so 2 damage goes through: Bot1 goes 20 to 18.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Escarpment Fortress
+Plains
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Plains
+Cliffhaven Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Cliffhaven Vampire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Escarpment Fortress.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Cliffhaven Vampire > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18

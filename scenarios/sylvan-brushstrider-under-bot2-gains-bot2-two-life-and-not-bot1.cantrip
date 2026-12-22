@@ -1,0 +1,45 @@
+# Sylvan Brushstrider cast by Bot2 on its turn 2 (Moxen Emerald, Pearl, Sapphire paying {2}{G}): "you gain 2 life" means the
+# controller. Bot2 goes 20 to 22 and Bot1, which only played an Island, stays on 20.
+
+[Bot1 Deck]
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Sylvan Brushstrider
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sylvan Brushstrider.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Life = 22
+Bot1.Life = 20
+Bot2.Battlefield.Sylvan Brushstrider.Power = 3

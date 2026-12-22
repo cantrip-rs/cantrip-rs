@@ -1,0 +1,44 @@
+# Abuna Acolyte's {T}: "Prevent the next 2 damage that would be dealt to target artifact creature this turn": on turn 3 Bot1 taps Abuna
+# to shield its Ornithopter (0/2) and then Lightning Bolts it for 3. Two of the three are prevented: the Ornithopter takes 1, stays
+# alive, and Abuna is tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Abuna Acolyte
+Ornithopter
+Lightning Bolt
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abuna Acolyte.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Abuna Acolyte.Activate(Bot1.Battlefield.Ornithopter; Ability: Prevent the next 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Damage = 1
+Prevented = 2 Lightning Bolt > Ornithopter by Abuna Acolyte
+Bot1.Battlefield.Abuna Acolyte.Tapped = true

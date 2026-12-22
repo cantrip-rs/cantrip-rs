@@ -1,0 +1,8 @@
+{
+  "name": "Teferi's Protege",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}{U}, {T}: Draw a card, then discard a card."
+}

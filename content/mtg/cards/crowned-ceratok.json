@@ -1,0 +1,11 @@
+{
+  "name": "Crowned Ceratok",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Rhino",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Trample\nEach creature you control with a +1/+1 counter on it has trample.",
+  "keywords": [
+    "Trample"
+  ]
+}

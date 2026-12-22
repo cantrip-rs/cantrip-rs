@@ -1,0 +1,23 @@
+# Rumbling Sentry {3}{W}{W} is refused with four mana (Black Lotus's three white and Mox Pearl's white): one short. Nothing enters, the
+# Sentry stays in hand, and the Lotus and Moxen are used up as the cost of trying (Lotus is sacrificed).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rumbling Sentry
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Rumbling Sentry.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mox Pearl
+Bot1.Hand.Count = 5

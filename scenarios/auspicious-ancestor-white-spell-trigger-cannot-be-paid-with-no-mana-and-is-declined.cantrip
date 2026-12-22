@@ -1,0 +1,42 @@
+# Auspicious Ancestor, "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life." Bot2 casts a white
+# Savannah Lions on turn 2 and the trigger goes on the stack above it. Bot1 has no untapped mana (Black Lotus and Mox Pearl both spent on turn 1).
+# Once the trigger resolves and the payment is asked, paying {1} is refused (CR 118.3, nothing to pay with) and Bot1 declines
+# it and stays at 20 (CR 118.1, 608.2).
+
+[Bot1 Deck]
+Black Lotus
+Auspicious Ancestor
+Mox Pearl
+Plains x5
+Plains x14
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Auspicious Ancestor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+! Bot1.PayCost
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Auspicious Ancestor.Power = 2

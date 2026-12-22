@@ -1,0 +1,11 @@
+{
+  "name": "Gnarled Professor",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Treefolk Druid",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature enters, learn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)",
+  "keywords": [
+    "Trample"
+  ]
+}

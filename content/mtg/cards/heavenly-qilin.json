@@ -1,0 +1,11 @@
+{
+  "name": "Heavenly Qilin",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Kirin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, another target creature you control gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

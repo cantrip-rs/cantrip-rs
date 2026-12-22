@@ -1,0 +1,11 @@
+{
+  "name": "Dusk Legion Dreadnought",
+  "manaCost": "{5}",
+  "type": "Artifact — Vehicle",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Vigilance\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}

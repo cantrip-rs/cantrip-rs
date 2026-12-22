@@ -1,0 +1,29 @@
+# Gorion, Wise Mentor costs {G}{W}{U}: with Black Lotus giving blue, Mox Emerald giving green and Mox Pearl giving white, it is cast on turn 1 and attacks Bot2 for 3 on turn 3 (Bot2 20 to 17).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Gorion, Wise Mentor
+Island x3
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gorion, Wise Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gorion, Wise Mentor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

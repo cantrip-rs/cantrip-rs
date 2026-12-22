@@ -1,0 +1,23 @@
+# Disciple of Law ({1}{W}, 1/2, Protection from red, Cycling {2}): Bot1 has only Mox Pearl, one mana, against a Cycling cost of {2}. Cycling is refused
+# (`Mana: short`), so the Disciple stays in hand and the hand is not drawn into: Disciple + 5 Mountains.
+
+[Bot1 Deck]
+Mox Pearl
+Disciple of Law
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Disciple of Law.Activate(Ability: Cycling; Mana: short)
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0

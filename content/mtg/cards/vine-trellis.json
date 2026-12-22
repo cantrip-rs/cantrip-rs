@@ -1,0 +1,11 @@
+{
+  "name": "Vine Trellis",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\n{T}: Add {G}.",
+  "keywords": [
+    "Defender"
+  ]
+}

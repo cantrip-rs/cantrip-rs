@@ -1,0 +1,38 @@
+# Obstinate Gargoyle has flying only while it has a -1/-1 counter (Oracle).
+# Unmodified, it is a 2/2 without flying, so Bot2's Memnite may block: the
+# Memnite dies, the Gargoyle survives with 1 damage, and Bot2 stays at 20.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Obstinate Gargoyle
+Island x3
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Obstinate Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Obstinate Gargoyle > Bot2)
+Bot2.Block(Memnite > Obstinate Gargoyle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Obstinate Gargoyle.Power = 2

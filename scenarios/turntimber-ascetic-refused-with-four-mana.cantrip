@@ -1,0 +1,37 @@
+# Turntimber Ascetic {4}{G} 5/4 (CR 601.2f): four Moxen give four mana, one short of the five the cast costs, so the cast is refused.
+# A Forest played afterwards pays the last mana; the Ascetic enters and gains 3 life (23).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Turntimber Ascetic
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Turntimber Ascetic.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Turntimber Ascetic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Turntimber Ascetic.Power = 5

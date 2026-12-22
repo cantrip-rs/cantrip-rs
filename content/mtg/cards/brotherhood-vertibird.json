@@ -1,0 +1,11 @@
+{
+  "name": "Brotherhood Vertibird",
+  "manaCost": "{3}",
+  "type": "Artifact — Vehicle",
+  "power": "*",
+  "toughness": 4,
+  "oracleText": "Flying\nBrotherhood Vertibird's power is equal to the number of artifacts you control.\nCrew 2 (Tap any number of creatures you control with total power 2 or greater: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Flying"
+  ]
+}

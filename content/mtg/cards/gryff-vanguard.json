@@ -1,0 +1,11 @@
+{
+  "name": "Gryff Vanguard",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

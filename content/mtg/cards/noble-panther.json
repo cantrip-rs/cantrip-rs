@@ -1,0 +1,8 @@
+{
+  "name": "Noble Panther",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Cat",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}: This creature gains first strike until end of turn."
+}

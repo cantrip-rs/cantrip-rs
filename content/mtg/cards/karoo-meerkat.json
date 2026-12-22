@@ -1,0 +1,8 @@
+{
+  "name": "Karoo Meerkat",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Mongoose",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from blue"
+}

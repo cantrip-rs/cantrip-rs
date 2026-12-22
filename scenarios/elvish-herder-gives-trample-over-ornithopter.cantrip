@@ -1,0 +1,50 @@
+# Elvish Herder's {G}: target creature gains trample. War-Spike Changeling (3/3) is cast on turn 1 (Black Lotus red and Forest). On turn 3 Bot1 plays
+# a second Forest (the Herder cannot target a player, refused), casts Herder (G) and pays {G} to give the Changeling trample: Ornithopter (0/2) absorbs 2, and 1 tramples over (Bot2 20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+War-Spike Changeling
+Elvish Herder
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.War-Spike Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Elvish Herder.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elvish Herder.Activate(Bot2)
+Bot1.Battlefield.Elvish Herder.Activate(War-Spike Changeling)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.War-Spike Changeling.Keywords = Changeling; Trample
+Bot1.Attack(War-Spike Changeling > Bot2)
+Bot2.Block(Ornithopter > War-Spike Changeling)
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+? Bot1.Battlefield.War-Spike Changeling.Keywords = Changeling
+[Expect]
+Bot2.Life = 19

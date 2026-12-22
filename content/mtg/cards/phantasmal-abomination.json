@@ -1,0 +1,11 @@
+{
+  "name": "Phantasmal Abomination",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Illusion",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Defender\nWhen this creature becomes the target of a spell or ability, sacrifice it.",
+  "keywords": [
+    "Defender"
+  ]
+}

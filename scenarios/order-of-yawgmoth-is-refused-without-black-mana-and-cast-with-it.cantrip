@@ -1,0 +1,30 @@
+# Order of Yawgmoth ({2}{B}{B}): 4 sources are tapped, the cost's worth of mana, but none of it is black (Mox Jet is swapped for Mox Sapphire): the cast is refused
+# (Mana: short). After Mox Jet is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Sapphire
+Swamp
+Mox Ruby
+Mox Pearl
+Mox Jet
+Order of Yawgmoth
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Order of Yawgmoth.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Order of Yawgmoth.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Order of Yawgmoth.Tapped = false

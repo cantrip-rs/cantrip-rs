@@ -1,0 +1,54 @@
+# Slith Firewalker (1/1) attacks on turn 3 and is blocked by Bot2's Clockwork Drawbridge (0/3 Defender, cast turn 2). The block is
+# offered; the Slith deals 1 to the Drawbridge, the Drawbridge deals 0 to the Slith, Bot2 stays at 20 and the Slith gets no counter.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Slith Firewalker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Clockwork Drawbridge
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slith Firewalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Clockwork Drawbridge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Slith Firewalker > Bot2)
+Bot2.Block(Clockwork Drawbridge > Slith Firewalker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Clockwork Drawbridge.Damage = 1
+Bot1.Battlefield.Slith Firewalker.Counters.PlusOnePlusOne = (absent)

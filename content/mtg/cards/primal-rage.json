@@ -1,0 +1,6 @@
+{
+  "name": "Primal Rage",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have trample. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)"
+}

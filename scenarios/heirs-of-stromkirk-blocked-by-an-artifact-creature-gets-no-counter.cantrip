@@ -1,0 +1,40 @@
+# Heirs of Stromkirk has intimidate (CR 702.13b): an artifact creature may block it whatever its colour. Bot2's colourless Ornithopter
+# (0/1) blocks on turn 3, so the attack deals no combat damage to a player: Bot2 stays at 20, the Ornithopter dies, and Heirs keeps
+# its 2/2 body with no +1/+1 counter from its combat-damage trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Heirs of Stromkirk
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Heirs of Stromkirk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Heirs of Stromkirk > Bot2)
+Bot2.Block(Ornithopter > Heirs of Stromkirk)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Heirs of Stromkirk.Power = 2

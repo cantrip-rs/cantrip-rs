@@ -1,0 +1,39 @@
+# Sylvan Brushstrider {2}{G}, 3/2 Beast: "When this creature enters, you gain 2 life." Cast on turn 1 with three Moxen (Emerald G,
+# Pearl W, Sapphire U) paying {2}{G}. The ETB trigger gains Bot1 2 life: 20 becomes 22 (the 3/2 body is on the battlefield).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Sylvan Brushstrider
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sylvan Brushstrider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Sylvan Brushstrider.Power = 3
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Sylvan Brushstrider.Power = 3
+Bot1.Battlefield.Sylvan Brushstrider.Toughness = 2

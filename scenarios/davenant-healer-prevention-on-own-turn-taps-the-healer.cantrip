@@ -1,0 +1,24 @@
+# D'Avenant Healer, "{T}: Prevent the next 1 damage that would be dealt to any target this turn." On turn 3 with no damage pending the
+# Healer taps for the prevention (CR 615.1, 701.26a). Lotus (W x3) casts it on turn 1 so it is free to tap on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+D'Avenant Healer
+Plains x5
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.D'Avenant Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.D'Avenant Healer.Activate(Bot1; Ability: prevent the next)
+
+[Expect]
+Bot1.Battlefield.D'Avenant Healer.Tapped = true
+Bot1.Life = 20

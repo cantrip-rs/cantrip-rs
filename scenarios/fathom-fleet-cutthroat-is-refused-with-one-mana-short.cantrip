@@ -1,0 +1,25 @@
+# Fathom Fleet Cutthroat costs {3}{B} (4 mana). On turn 1 only 3 mana is available (Mox Jet, Mox Jet and Mox Jet), one short of the cost, so the cast is refused (Mana: short)
+# and the card stays in hand. Nothing is put on the battlefield and Bot1 stays at 20.
+
+[Bot1 Deck]
+Fathom Fleet Cutthroat
+Mox Jet
+Mox Jet
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Fathom Fleet Cutthroat.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

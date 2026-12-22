@@ -1,0 +1,11 @@
+{
+  "name": "Vampire Envoy",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Cleric Ally",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature becomes tapped, you gain 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

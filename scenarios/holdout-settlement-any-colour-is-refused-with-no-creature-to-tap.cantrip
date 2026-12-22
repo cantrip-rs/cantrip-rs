@@ -1,0 +1,21 @@
+# Holdout Settlement: the any-colour ability has a second cost, "Tap an untapped creature you control" (CR 118.1, 602.2b). With no
+# creature on the battlefield that cost cannot be paid, so the ability is not offered (CR 605.3a). The colourless ability on the
+# same land is still available: Bot1 taps the land for {C} instead, and the refusal is checked first.
+
+[Bot1 Deck]
+Holdout Settlement
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Holdout Settlement.Play
+! Bot1.Battlefield.Holdout Settlement.Activate(Color: Black)
+Bot1.Battlefield.Holdout Settlement.Activate(Ability: {T})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Holdout Settlement.Tapped = true

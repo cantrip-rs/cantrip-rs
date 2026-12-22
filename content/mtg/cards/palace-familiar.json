@@ -1,0 +1,11 @@
+{
+  "name": "Palace Familiar",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature dies, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

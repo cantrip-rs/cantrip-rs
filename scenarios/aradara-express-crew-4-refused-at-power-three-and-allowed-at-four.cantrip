@@ -1,0 +1,53 @@
+# Aradara Express, "Crew 4" (CR 702.122a): on turn 3 Bot1's three Memnites (total power 3) cannot crew it, so the crew ability is refused
+# and it stays a noncreature. A fourth Memnite (power 1, total 4) makes the crew payable: the Express becomes an artifact creature, and
+# the four Memnites it tapped are tapped. Summoning sickness does not stop a creature from crewing (CR 702.122c).
+# Mana: Lotus (3, blue) + Mox Pearl + Mox Sapphire = 5 cast the Express on turn 1; the Memnites cost nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Aradara Express
+Memnite
+Memnite
+Memnite
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aradara Express.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Aradara Express.Activate(Ability: Crew; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aradara Express.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3; Memnite#4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aradara Express.Types = Artifact; Creature
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#4.Tapped = true
+Bot2.Life = 20

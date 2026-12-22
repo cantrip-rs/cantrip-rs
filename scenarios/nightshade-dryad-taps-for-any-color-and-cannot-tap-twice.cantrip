@@ -1,0 +1,36 @@
+# Nightshade Dryad {1}{G}, 1/2 deathtouch, "{T}: Add one mana of any color." Cast on turn 1 with Mox Emerald (G) and Mox Sapphire.
+# On turn 3 it taps for Black (any color); a second activation in the same turn is refused because it is tapped.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Nightshade Dryad
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nightshade Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nightshade Dryad.Activate(Ability: Add one mana of any color; Color: Black)
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Nightshade Dryad.Activate(Ability: Add one mana of any color; Color: Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nightshade Dryad.Tapped = true
+Bot1.Battlefield.Nightshade Dryad.Keywords = Deathtouch

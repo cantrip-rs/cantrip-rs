@@ -1,0 +1,31 @@
+# Ketria Crystal's "Cycling {2}" from hand: Mox Pearl and Mox Jet pay {2} on turn 1 (no land needed), Ketria Crystal is discarded and Bot1
+# draws the top card (an Island). Hand: the four remaining Islands plus the drawn Island; graveyard: Ketria Crystal.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ketria Crystal
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ketria Crystal.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ketria Crystal
+Bot1.Hand = Island; Island; Island; Island; Island

@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Hope",
+  "manaCost": "{W}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender (This creature can't attack.)\nWhenever this creature is dealt damage, you gain that much life.",
+  "keywords": [
+    "Defender"
+  ]
+}

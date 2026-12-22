@@ -1,0 +1,43 @@
+# Prosperous Pirates: the two Treasures are artifacts, not creatures, so they do not attack. Bot1 casts the Pirates on turn 1 with five Moxen, and on turn 3
+# sacrifices Treasure Token#1 for one mana (Color: Blue), which is spent by Bot1 on nothing: the Treasure is gone and the other Treasure remains.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Prosperous Pirates
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prosperous Pirates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Treasure Token#1.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Token = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot2.Life = 20

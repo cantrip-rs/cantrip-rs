@@ -1,0 +1,40 @@
+# Greatsword {3} Equipment, equip {3}, "Equipped creature gets +3/+0" (CR 301.5c, 613.4c layer 7c). Two Black Lotus make three colourless-or-red mana each: one pays Greatsword,
+# the other the equip. Ornithopter (0/2 flier) becomes a 3/2 flier and attacks on turn 3 unblocked: Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Greatsword
+Ornithopter
+Black Lotus
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Greatsword.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Greatsword.Activate(Ability: Equip; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Greatsword.AttachedTo = Ornithopter

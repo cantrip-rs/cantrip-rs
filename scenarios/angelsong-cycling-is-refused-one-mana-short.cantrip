@@ -1,0 +1,20 @@
+# Angelsong (cycling {2}): from hand with only 1 mana (Mox Pearl) the ability is refused (Mana: short), one short of the cost. The card stays in the hand and nothing is drawn.
+# The Mox is on the battlefield, so the hand is seven minus the Moxen.
+
+[Bot1 Deck]
+Angelsong
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Angelsong.Activate(Ability: Cycling; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard =

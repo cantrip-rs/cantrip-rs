@@ -1,0 +1,45 @@
+# Sage's Row Savant's scry 2 (CR 701.22a) may put both looked-at cards on the bottom. Bot1 puts Counterspell and Lightning Bolt on the bottom, so the
+# top card becomes the next library card, an Island (line 11). Expect: the top of the library is Island, and Counterspell and Lightning Bolt
+# are not drawn next turn.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sage's Row Savant
+Island
+Island
+Island
+Island
+Island
+Counterspell
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sage's Row Savant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Counterspell; Lightning Bolt)
+? Bot1.Library.Top = Island
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Library.Count = 22

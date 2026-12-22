@@ -1,0 +1,8 @@
+{
+  "name": "Stalwarts of Osgiliath",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, the Ring tempts you.\nWhenever you draw your second card each turn, put a +1/+1 counter on this creature."
+}

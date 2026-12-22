@@ -1,0 +1,68 @@
+# Fleetwheel Cruiser (5/3 trample, haste; Crew 2) is a creature only from its ETB, so on turn 3 (cast, not attacked with) it is a creature only until
+# end of turn. Urborg Drake (2/3 flying, attacks each combat if able) attacks on turn 3 for 2: 20 -> 18. On turn 5 the Cruiser is a noncreature
+# Vehicle; the Drake crews it (crew 2, the Drake is tapped and does not attack) and the Cruiser attacks for 5 trample: 18 -> 13.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Urborg Drake
+Mox Pearl
+Fleetwheel Cruiser
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Urborg Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fleetwheel Cruiser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Urborg Drake > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Fleetwheel Cruiser.Types = Artifact
+? Bot1.Battlefield.Urborg Drake.Tapped = false
+Bot1.Battlefield.Fleetwheel Cruiser.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Fleetwheel Cruiser > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Urborg Drake.Tapped = true

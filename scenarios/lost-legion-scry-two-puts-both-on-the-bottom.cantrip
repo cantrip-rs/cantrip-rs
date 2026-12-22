@@ -1,0 +1,39 @@
+# Lost Legion's scry 2 with the top two cards Ornithopter and Forest: Bot1 puts both on the bottom, so the turn-3 draw is the
+# next card, an Island, and neither scried card goes to the graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Lost Legion
+Island
+Island
+Island
+Ornithopter
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lost Legion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Ornithopter; Forest)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard.Count = 0

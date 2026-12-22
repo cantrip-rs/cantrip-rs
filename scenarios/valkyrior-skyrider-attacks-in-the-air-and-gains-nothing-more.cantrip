@@ -1,0 +1,54 @@
+# Valkyrior Skyrider: "When this creature enters, you gain 4 life." Only the enters-the-battlefield trigger gains life: on turn 3 the Skyrider (3/4 flying) is
+# blocked by the Ornithopter, and Bot1 stays at 24. (Memnite can't block it: flying, refused.)
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Valkyrior Skyrider
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Valkyrior Skyrider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Valkyrior Skyrider > Bot2)
+! Bot2.Block(Memnite > Valkyrior Skyrider)
+Bot2.Block(Ornithopter > Valkyrior Skyrider)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter

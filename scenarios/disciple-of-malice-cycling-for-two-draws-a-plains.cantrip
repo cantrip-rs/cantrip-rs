@@ -1,0 +1,28 @@
+# Disciple of Malice cycled for {2} (Mox Jet and Mox Pearl) on turn 1: it goes to the graveyard, and the hand becomes five Plains
+# (the four in hand plus the drawn Plains).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Disciple of Malice
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disciple of Malice.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Disciple of Malice
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains

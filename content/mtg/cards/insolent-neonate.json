@@ -1,0 +1,11 @@
+{
+  "name": "Insolent Neonate",
+  "manaCost": "{R}",
+  "type": "Creature — Vampire",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nDiscard a card, Sacrifice this creature: Draw a card.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,31 @@
+# Dauntless Escort's sacrifice is a cost: with no other creature, the ability still resolves, and the Escort is in Bot1's graveyard
+# with Bot1's life unchanged.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Dauntless Escort
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dauntless Escort.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dauntless Escort.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dauntless Escort = (absent)
+Bot1.Graveyard.Count = 1
+Bot1.Life = 20

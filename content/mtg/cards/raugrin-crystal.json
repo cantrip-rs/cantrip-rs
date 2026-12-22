@@ -1,0 +1,6 @@
+{
+  "name": "Raugrin Crystal",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U}, {R}, or {W}.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

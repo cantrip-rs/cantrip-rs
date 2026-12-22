@@ -1,0 +1,47 @@
+# Kemba's Skyguard (2/2 flying, {1}{W}{W}): Bot2's Elvish Mystic has no flying or reach, so it cannot block the Skyguard
+# (CR 702.9b). Bot1 attacks with a Savannah Lions as well, so Bot2 is asked to block and the refusal is a real question.
+# Bot2 declares no blockers, and both attackers hit for 2 each (20 to 16).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Savannah Lions
+Kemba's Skyguard
+Plains x15
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kemba's Skyguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2; Kemba's Skyguard > Bot2)
+! Bot2.Block(Elvish Mystic > Kemba's Skyguard)
+Bot2.Block(Count: 0)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

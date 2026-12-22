@@ -1,0 +1,45 @@
+# Inherited Envelope, {3} artifact: "When this artifact enters, the Ring tempts you." Bot1 has no creature when it enters on turn 1, so
+# the Ring tempts Bot1 with no Ring-bearer chosen (RingTempted 1, The Ring emblem, no RingBearer). On turn 3 it taps for Blue ({U}).
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Inherited Envelope
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Inherited Envelope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.RingTempted = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Inherited Envelope.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Inherited Envelope.Tapped = true

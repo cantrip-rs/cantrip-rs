@@ -1,0 +1,8 @@
+{
+  "name": "Guma",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from blue"
+}

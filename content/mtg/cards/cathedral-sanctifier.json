@@ -1,0 +1,8 @@
+{
+  "name": "Cathedral Sanctifier",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you gain 3 life."
+}

@@ -1,0 +1,41 @@
+# Dauthi Slayer, Shadow: it can block or be blocked only by creatures with shadow (CR 702.14b). Bot2's Memnite cannot block it, so
+# the 2/2 Slayer hits for 2 on turn 3 (Lotus Black pays {B}{B} on turn 1).
+
+[Bot1 Deck]
+Black Lotus
+Dauthi Slayer
+Island x5
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dauthi Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dauthi Slayer > Bot2)
+! Bot2.Block(Memnite > Dauthi Slayer)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

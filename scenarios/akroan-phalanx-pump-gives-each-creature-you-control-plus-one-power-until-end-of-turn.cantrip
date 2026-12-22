@@ -1,0 +1,54 @@
+# Akroan Phalanx ({3}{W}, 3/3, Vigilance; "{2}{R}: Creatures you control get +1/+0 until end of turn."): cast on turn 1 for four Moxen, with Memnite
+# also out. On turn 3 Bot1 attacks with both and pays {2}{R} (Mox Ruby, Mox Jet, Mox Sapphire) after attackers: the Phalanx is 4/3 and Memnite 2/1, so
+# 4 + 2 = 6 combat damage, Bot2 20 -> 14. Bot2's own Memnite is not "you control" and stays a 1/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Akroan Phalanx
+Memnite
+Mountain x21
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Akroan Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Akroan Phalanx > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Akroan Phalanx.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akroan Phalanx.Power = 4
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Akroan Phalanx.Power = 4
+Bot1.Battlefield.Akroan Phalanx.Toughness = 3
+Bot1.Battlefield.Memnite.Toughness = 1

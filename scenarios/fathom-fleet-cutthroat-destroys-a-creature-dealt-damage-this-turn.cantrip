@@ -1,0 +1,58 @@
+# Fathom Fleet Cutthroat (3B 3/3): ETB destroys target creature an opponent controls that was dealt damage this turn. Bot2's
+# Clockwork Drawbridge (0/3) survives Shock on turn 3, then the Cutthroat, cast the same turn, destroys it. Bot2's only creature
+# is the one legal target, so no Target line is needed.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Shock
+Fathom Fleet Cutthroat
+Island x20
+
+[Bot2 Deck]
+Plains
+Clockwork Drawbridge
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Clockwork Drawbridge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Clockwork Drawbridge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fathom Fleet Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Clockwork Drawbridge
+Bot1.Battlefield.Fathom Fleet Cutthroat.Power = 3

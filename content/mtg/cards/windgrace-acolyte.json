@@ -1,0 +1,11 @@
+{
+  "name": "Windgrace Acolyte",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Cat Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, mill three cards and you gain 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

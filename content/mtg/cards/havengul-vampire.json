@@ -1,0 +1,8 @@
+{
+  "name": "Havengul Vampire",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nWhenever another creature dies, put a +1/+1 counter on this creature."
+}

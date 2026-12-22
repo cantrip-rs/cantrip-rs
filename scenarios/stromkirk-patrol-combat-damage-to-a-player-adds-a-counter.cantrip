@@ -1,0 +1,41 @@
+# Stromkirk Patrol {4}{B} (4/3): "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it." Turn 1 pays
+# its cost with Mox Jet, Black Lotus (BBB) and an Island. On turn 3 it attacks an empty board: 4 damage (Bot2 16) and a counter,
+# so it is 5/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Stromkirk Patrol
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stromkirk Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromkirk Patrol > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Stromkirk Patrol.Power = 5
+Bot1.Battlefield.Stromkirk Patrol.Toughness = 4
+Bot1.Battlefield.Stromkirk Patrol.Counters.PlusOnePlusOne = 1

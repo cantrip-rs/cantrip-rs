@@ -1,0 +1,43 @@
+# Whipstitched Zombie {1}{B}, 2/2: "At the beginning of your upkeep, sacrifice this creature unless you pay {B}." Turn 1: Swamp and Black Lotus.
+# Turn 3: Swamp; Black Lotus gives BBB, which casts the Zombie. Turn 5 upkeep: an untapped Swamp pays {B}, so the Zombie stays as a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Whipstitched Zombie
+Swamp
+Swamp
+Plains
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whipstitched Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Whipstitched Zombie.Power = 2
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Whipstitched Zombie.Power = 2
+Bot1.Battlefield.Whipstitched Zombie.Toughness = 2
+Bot1.Graveyard = Black Lotus

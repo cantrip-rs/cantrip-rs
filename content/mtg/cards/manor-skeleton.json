@@ -1,0 +1,11 @@
+{
+  "name": "Manor Skeleton",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Skeleton",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\n{1}{B}: Regenerate this creature.",
+  "keywords": [
+    "Haste"
+  ]
+}

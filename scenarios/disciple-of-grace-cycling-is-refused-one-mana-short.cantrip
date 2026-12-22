@@ -1,0 +1,24 @@
+# Disciple of Grace: "Cycling {2}". Mox Pearl's one white mana is one short of {2}, with no other source on the battlefield, so cycling
+# is refused: the Disciple stays in hand and nothing is drawn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Disciple of Grace
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Disciple of Grace.Activate(Ability: Cycling; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,49 @@
+# Restoration Gearsmith (3/3, {2}{W}{B}): "when this creature enters, return target artifact or creature card from your graveyard to
+# your hand" (CR 603.6). On turn 1 Bot1 casts an Ornithopter (0 mana). Bot2 Shocks it on turn 2. On turn 3 Bot1 casts the Gearsmith
+# with Black Lotus (black, sacrificed) and Mox Pearl (W) and returns the Ornithopter. The Lotus is an artifact in the graveyard too,
+# so the Ornithopter is chosen explicitly. Hand: 7 -> 4 on turn 1, +1 draw turn 3, -1 Gearsmith, +1 return = 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ornithopter
+Restoration Gearsmith
+Island x3
+Island x17
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Restoration Gearsmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Restoration Gearsmith.Power = 3
+Bot1.Graveyard = Black Lotus

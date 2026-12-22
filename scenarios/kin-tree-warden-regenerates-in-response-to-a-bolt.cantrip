@@ -1,0 +1,36 @@
+# Kin-Tree Warden, "{2}: Regenerate this creature." On turn 2 Bot2's Lightning Bolt is answered by regeneration paid with Black Lotus
+# mana activated in response (CR 701.19a). The Warden survives tapped with its damage removed.
+
+[Bot1 Deck]
+Black Lotus
+Kin-Tree Warden
+Forest x5
+Forest x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kin-Tree Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kin-Tree Warden)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Kin-Tree Warden.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kin-Tree Warden.Tapped = true
+Bot1.Battlefield.Kin-Tree Warden.Damage = 0
+Bot1.Graveyard = Black Lotus

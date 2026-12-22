@@ -1,0 +1,65 @@
+# Thundersteel Colossus {7} vehicle 7/7 trample haste, crew 2. Turn 1: Urborg Drake (2/3 flyer, cost 3) from Sapphire, Jet and Ruby; the
+# other moxen and Black Lotus are cast (0 mana). Turn 3 the Colossus is drawn and cast with all five moxen and the Lotus (8 mana, 7 spent).
+# Crewing with the Drake (power 2) makes it a creature; haste lets it attack at once for 7 trample: 20 -> 13.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Urborg Drake
+Thundersteel Colossus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Urborg Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Thundersteel Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Thundersteel Colossus.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thundersteel Colossus.Power = 7
+Bot1.Attack(Thundersteel Colossus > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Urborg Drake.Tapped = true

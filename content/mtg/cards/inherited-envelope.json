@@ -1,0 +1,6 @@
+{
+  "name": "Inherited Envelope",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, the Ring tempts you.\n{T}: Add one mana of any color."
+}

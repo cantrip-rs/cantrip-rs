@@ -1,0 +1,32 @@
+# Druid of the Anima (1/1, {T}: add {R}, {G}, or {W}): Bot1 casts it on turn 1 with Black Lotus (green). On turn 3 the Druid taps for
+# {R} (Color: Red) and that pays for Lightning Bolt aimed at Bot2 (20 -> 17). The Druid is tapped afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Druid of the Anima
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Druid of the Anima.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Druid of the Anima.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Druid of the Anima.Tapped = true

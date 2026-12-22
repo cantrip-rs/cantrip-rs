@@ -1,0 +1,44 @@
+# Nine-Tail White Fox (2/2) attacks on turn 3 and Bot2's Grizzly Bears (2/2, cast on turn 2 with Black Lotus) blocks. The Fox
+# deals combat damage to a creature, not a player, so its trigger does not happen (CR 510.2): Bot2 stays at 20 and Bot1 draws
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Nine-Tail White Fox
+Island x5
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Nine-Tail White Fox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nine-Tail White Fox > Bot2)
+Bot2.Block(Grizzly Bears > Nine-Tail White Fox)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 5

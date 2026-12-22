@@ -1,0 +1,26 @@
+# Dauthi Slayer "attacks each combat if able" (CR 508.1d). With no reason it cannot attack on turn 3 it must still be declared as
+# an attacker, so it taps and Bot2 takes 2.
+
+[Bot1 Deck]
+Black Lotus
+Dauthi Slayer
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dauthi Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dauthi Slayer.Tapped = true

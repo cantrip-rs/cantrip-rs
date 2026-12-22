@@ -1,0 +1,69 @@
+# Elvish Aberration {T}: Add {G}{G}{G}. Black Lotus is held until turn 5, where it and three Forests cast the Aberration ({5}{G}).
+# On turn 7 the Aberration is tapped and the pool holds exactly {G}{G}{G} (checked before anything is spent).
+
+[Bot1 Deck]
+Black Lotus
+Elvish Aberration
+Forest
+Forest
+Forest
+Forest
+Fierce Witchstalker
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Elvish Aberration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Elvish Aberration.Activate
+? Bot1.Mana = {G}{G}{G}
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Fierce Witchstalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fierce Witchstalker.Power = 4
+Bot1.Battlefield.Elvish Aberration.Tapped = true

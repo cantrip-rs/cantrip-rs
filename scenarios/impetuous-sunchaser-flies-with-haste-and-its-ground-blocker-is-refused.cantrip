@@ -1,0 +1,56 @@
+# Impetuous Sunchaser (1/1, {1}{R}, flying and haste): cast on turn 1 with Mox Ruby and Mox Pearl, it attacks at once (Bot2 20 -> 19).
+# On turn 3 Bot2's Grizzly Bears is untapped on the ground, but it cannot block a flyer (CR 702.9b), so the block is refused
+# and the 1 damage lands: Bot2 19 -> 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Impetuous Sunchaser
+Island x21
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Impetuous Sunchaser.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impetuous Sunchaser.Power = 1
+? Bot1.Battlefield.Impetuous Sunchaser.Toughness = 1
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Impetuous Sunchaser > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Impetuous Sunchaser > Bot2)
+! Bot2.Block(Grizzly Bears > Impetuous Sunchaser)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Impetuous Sunchaser.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Impetuous Sunchaser.Power = 1

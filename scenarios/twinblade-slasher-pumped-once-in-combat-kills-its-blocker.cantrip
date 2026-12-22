@@ -1,0 +1,57 @@
+# Twinblade Slasher's {1}{G}: +2/+2 until end of turn (CR 611.2a) made after blocks, so it is a 3/3 when its combat damage is
+# dealt: three -1/-1 counters (wither) take the 0/2 Ornithopter to -3/-1, which dies as a state-based action (CR 704.5f).
+# The Slasher takes nothing back. The pump is paid with a Forest's G and a Mox Pearl's W for the generic.
+[Bot1 Deck]
+Mox Emerald
+Twinblade Slasher
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Twinblade Slasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Twinblade Slasher > Bot2)
+Bot2.Block(Ornithopter > Twinblade Slasher)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Twinblade Slasher.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Twinblade Slasher.Power = 3
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Twinblade Slasher.Power = 3
+Bot1.Battlefield.Twinblade Slasher.Toughness = 3
+Bot1.Battlefield.Twinblade Slasher.Damage = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Ornithopter = (absent)

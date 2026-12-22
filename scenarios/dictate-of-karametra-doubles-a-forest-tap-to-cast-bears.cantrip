@@ -1,0 +1,54 @@
+# Dictate of Karametra ({3}{G}{G}; Flash; whenever a player taps a land for mana, that player adds one mana of any type that land produced).
+# Bot1 casts it on turn 3 with Black Lotus (3) and two Forests. On turn 5 one Forest tap yields GG (G plus the extra G), enough for
+# Grizzly Bears ({1}{G}).
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Dictate of Karametra
+Grizzly Bears
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dictate of Karametra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2

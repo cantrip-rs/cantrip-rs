@@ -1,0 +1,32 @@
+# Twinblade Slasher: the pump's {G} must be green (CR 106.1, 601.2f). Mox Jet and Mox Ruby make two mana, the cost's worth, but none of it green, so it is refused
+# (Mana: short); the second Mox Emerald's green then pays for it.
+
+[Bot1 Deck]
+Twinblade Slasher
+Mox Emerald x2
+Mox Jet
+Mox Ruby
+Island x2
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Twinblade Slasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Twinblade Slasher.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Twinblade Slasher.Activate
+
+[Expect]
+Bot1.Battlefield.Twinblade Slasher.Power = 3

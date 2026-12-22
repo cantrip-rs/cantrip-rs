@@ -1,0 +1,34 @@
+# Nightshade Dryad's "{T}: Add {C}." On turn 3 the Dryad taps for colorless mana (the Mutavault-style "Ability: Add {C}" activation),
+# leaving the pool at exactly {C}; the Dryad is tapped afterwards.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Nightshade Dryad
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nightshade Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nightshade Dryad.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nightshade Dryad.Tapped = true

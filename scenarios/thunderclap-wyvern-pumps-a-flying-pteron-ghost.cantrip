@@ -1,0 +1,61 @@
+# Thunderclap Wyvern's lord effect: Pteron Ghost (base 1/1 Flying) gets +1/+1 while the Wyvern is on the battlefield, so it is 2/2. On turn 5 the
+# Wyvern (2) and the Ghost (2) attack Bot2 together with no flying blockers: Bot2 20 -> 16. The Ghost is checked at Power 2 before combat damage.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Pteron Ghost
+Thunderclap Wyvern
+Island
+Plains x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pteron Ghost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thunderclap Wyvern.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Pteron Ghost > Bot2; Thunderclap Wyvern > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Pteron Ghost.Power = 2
+Bot1.Battlefield.Pteron Ghost.Toughness = 2

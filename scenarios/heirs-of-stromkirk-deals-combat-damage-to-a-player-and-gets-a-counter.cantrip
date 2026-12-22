@@ -1,0 +1,42 @@
+# Heirs of Stromkirk {2}{R}{R} is a 2/2 Vampire with intimidate (CR 702.13b) and "Whenever this creature deals combat damage to a player,
+# put a +1/+1 counter on it." Turn 1 Bot1 casts it off Black Lotus (red) and Mox Ruby. On turn 3 Bot2's green Grizzly Bears cannot block it
+# (no shared colour, not an artifact): the refusal is shown with `!`, the attack connects for 2 (Bot2 at 18), and the trigger makes it a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Heirs of Stromkirk
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Heirs of Stromkirk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Heirs of Stromkirk > Bot2)
+! Bot2.Block(Grizzly Bears > Heirs of Stromkirk)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Heirs of Stromkirk.Power = 3
+Bot1.Battlefield.Heirs of Stromkirk.Toughness = 3
+Bot1.Battlefield.Heirs of Stromkirk.Counters.PlusOnePlusOne = 1

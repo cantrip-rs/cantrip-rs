@@ -1,0 +1,41 @@
+# Prosperous Innkeeper (1/1, {1}{G}): "when this creature enters, create a Treasure token". Its own entering does not count as "another
+# creature you control enters", so Bot1 stays at 20 life. On turn 3 Bot1 spends the Treasure for {W} to cast Savannah Lions, which is
+# covered by the other scenario, so this one checks only the Treasure: it is sacrificed for mana (Treasure gone) and the Innkeeper is 1/1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Prosperous Innkeeper
+Plains
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Prosperous Innkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: White)
+? Bot1.Battlefield.Treasure Token = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Prosperous Innkeeper.Power = 1
+Bot1.Battlefield.Treasure Token = (absent)

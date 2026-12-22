@@ -1,0 +1,49 @@
+# Stromkirk Patrol's trigger needs combat damage to a PLAYER (CR 510.1). Bot2's Grizzly Bears (cast with Black Lotus's green
+# on turn 2) block the 4/3 Patrol on turn 3: the Bears die to 4 damage, the Patrol survives with 2 (it is still 4/3), and Bot2
+# stays at 20 with no counter placed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Stromkirk Patrol
+Island x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stromkirk Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromkirk Patrol > Bot2)
+Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Stromkirk Patrol)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Stromkirk Patrol.Power = 4
+Bot1.Battlefield.Stromkirk Patrol.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Grizzly Bears; Black Lotus

@@ -1,0 +1,6 @@
+{
+  "name": "Dragon's Claw",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a red spell, you may gain 1 life."
+}

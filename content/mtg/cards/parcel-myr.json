@@ -1,0 +1,8 @@
+{
+  "name": "Parcel Myr",
+  "manaCost": "{1}{U}",
+  "type": "Artifact Creature — Clue Myr",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}, Sacrifice this creature: Draw a card."
+}

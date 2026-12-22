@@ -1,0 +1,68 @@
+# Two Roterothopters die to Pyroclasm, one from each side, so both are creature cards in graveyards and Necrotic Ooze gets two
+# separate copies of the {2}: +1/+0 ability, each limited to twice each turn (CR 602.5b, 602.5c). Three pumps are paid (two from
+# one copy, the third from the other), so the Ooze is 7/3; the limit of a copy does not stop the other copy.
+[Bot1 Deck]
+Roterothopter
+Necrotic Ooze
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Roterothopter
+Mox Jet
+Black Lotus
+Pyroclasm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roterothopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Roterothopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necrotic Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Necrotic Ooze.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Necrotic Ooze.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Necrotic Ooze.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Necrotic Ooze.Power = 7
+Bot1.Battlefield.Necrotic Ooze.Toughness = 3

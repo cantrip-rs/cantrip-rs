@@ -1,0 +1,36 @@
+# Jaspera Sentinel ({G}; Reach; {T}, tap an untapped creature you control: add one mana of any color). On turn 3 the Sentinel is the only creature Bot1 controls, and it
+# cannot be both the {T} and the creature tapped, so the ability is not offered at all. After a Memnite is cast it works, and the mana is blue (`?` check), not only green.
+
+[Bot1 Deck]
+Forest
+Jaspera Sentinel
+Memnite
+Forest x15
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jaspera Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Jaspera Sentinel.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jaspera Sentinel.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Jaspera Sentinel.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true

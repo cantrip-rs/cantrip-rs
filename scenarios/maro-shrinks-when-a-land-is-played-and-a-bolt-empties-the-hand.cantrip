@@ -1,0 +1,44 @@
+# Maro: the hand count is live. On turn 1 Bot1 casts Maro with two Mountains in hand (2/2). On turn 3 Bot1 draws a Mountain (three cards), plays one
+# (two), then casts Lightning Bolt at Bot2 (one card left): Maro is 1/1 and attacks for 1. Bot2 takes 3 + 1: 20 -> 16.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Maro
+Mox Pearl
+Mox Jet
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maro.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maro.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Battlefield.Maro.Power = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maro.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Maro > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Maro.Power = 1

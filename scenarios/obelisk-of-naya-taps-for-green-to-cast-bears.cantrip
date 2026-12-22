@@ -1,0 +1,36 @@
+# Obelisk of Naya (artifact, {3}, {T}: add {R}, {G}, or {W}): cast on turn 1 with Black Lotus (blue). On turn 3 it taps for {G}
+# (Color: Green), and with the Forest's {G} Bot1 casts Grizzly Bears ({1}{G}). The Bears are 2/2 and the Obelisk is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Obelisk of Naya
+Grizzly Bears
+Forest
+Island x3
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Obelisk of Naya.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Obelisk of Naya.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Obelisk of Naya.Tapped = true

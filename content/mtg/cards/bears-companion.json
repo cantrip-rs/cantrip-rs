@@ -1,0 +1,8 @@
+{
+  "name": "Bear's Companion",
+  "manaCost": "{2}{G}{U}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 4/4 green Bear creature token."
+}

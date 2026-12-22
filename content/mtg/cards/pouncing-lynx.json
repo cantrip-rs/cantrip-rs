@@ -1,0 +1,8 @@
+{
+  "name": "Pouncing Lynx",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "During your turn, this creature has first strike."
+}

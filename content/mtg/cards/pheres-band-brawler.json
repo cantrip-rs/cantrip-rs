@@ -1,0 +1,8 @@
+{
+  "name": "Pheres-Band Brawler",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Centaur Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)"
+}

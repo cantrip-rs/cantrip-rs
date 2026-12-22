@@ -1,0 +1,52 @@
+# Duskshell Crawler (0/3, {1}{G}): ETB puts a +1/+1 counter on target creature; each creature you control with a +1/+1 counter has
+# trample (CR 702.19). Bot1's Grizzly Bears (2/2) gets the counter on turn 3: 3/3 with trample. It attacks, Bot2's Ornithopter (0/2)
+# blocks: 2 damage is lethal to the Ornithopter and 1 tramples over (Bot2 20 -> 19).
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Duskshell Crawler
+Forest
+Island x3
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Duskshell Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot2.Battlefield.Ornithopter = (absent)

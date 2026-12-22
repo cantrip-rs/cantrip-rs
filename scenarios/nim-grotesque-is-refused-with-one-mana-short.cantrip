@@ -1,0 +1,28 @@
+# Nim Grotesque costs {6}{B} (7 mana). On turn 1 only 6 mana is available (Mox Jet, Black Lotus (three black), Mox Jet and Mox Jet), one short of the cost, so the cast is refused (Mana: short)
+# and the card stays in hand. Nothing is put on the battlefield and Bot1 stays at 20.
+
+[Bot1 Deck]
+Nim Grotesque
+Mox Jet
+Black Lotus
+Mox Jet
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Nim Grotesque.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 3

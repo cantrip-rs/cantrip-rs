@@ -1,0 +1,11 @@
+{
+  "name": "Slinking Skirge",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Phyrexian Imp",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\n{2}, Sacrifice this creature: Draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

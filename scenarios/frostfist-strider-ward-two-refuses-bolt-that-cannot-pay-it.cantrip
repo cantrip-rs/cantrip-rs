@@ -1,0 +1,44 @@
+# Frostfist Strider has "Ward {2}": Bot2's Lightning Bolt targeting it is countered unless Bot2 pays {2}. Bot2 has one Mountain, so it cannot pay, and the Bolt's 3 damage never reaches the 4/4 Strider (CR 702.21a, 603.2).
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Frostfist Strider
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Frostfist Strider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frostfist Strider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Frostfist Strider.Damage = 0
+Bot2.Graveyard = Lightning Bolt

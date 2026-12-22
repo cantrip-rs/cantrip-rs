@@ -1,0 +1,29 @@
+# Freedom Fighter Recruit's power is defined by its ability (CR 208.2a). When Frozen in Ice makes it lose all abilities, that ability no longer applies and the card's lost value (power 0, toughness 2, from `lost_pt(0, 2)`, CR 208.5) applies with it: a lone Recruit is 0/2 and tapped.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Freedom Fighter Recruit
+Island x20
+[Bot2 Deck]
+Black Lotus
+Frozen in Ice
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Freedom Fighter Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Freedom Fighter Recruit)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Freedom Fighter Recruit.Power = 0
+Bot1.Battlefield.Freedom Fighter Recruit.Toughness = 2
+Bot1.Battlefield.Freedom Fighter Recruit.Tapped = true

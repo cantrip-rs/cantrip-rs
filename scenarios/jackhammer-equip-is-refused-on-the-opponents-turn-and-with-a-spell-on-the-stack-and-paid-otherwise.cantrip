@@ -1,0 +1,48 @@
+# Jackhammer {1}{R} Equipment, equip {2}, "Equipped creature gets +2/+0" (CR 702.6a, 602.5d): the equip ability can be activated only as a sorcery, so it is refused
+# during Bot2's turn with a spell on the stack, and in Bot1's own main phase while Bot1's own spell (Memnite) is still on the stack (CR 117.1a), even with
+# three Moxen tapped for mana and an Ornithopter of Bot1's on the battlefield. With the stack empty in Bot1's turn the same equip is offered and paid.
+
+[Bot1 Deck]
+Jackhammer
+Ornithopter
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Memnite
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jackhammer.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Jackhammer.Activate(Ability: Equip; Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Jackhammer.Activate(Ability: Equip; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jackhammer.Activate(Ability: Equip; Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Jackhammer.AttachedTo = Ornithopter

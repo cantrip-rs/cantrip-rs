@@ -1,0 +1,41 @@
+# Char-Rumbler at -1 power (toughness 3) needs a red pump to reach 0: Mountain pays one {R}, so it is 0/3 and attacks for 0 with
+# double strike (Bot2 stays at 20; a creature with 0 power deals no combat damage, CR 510.1a). With the only Mountain tapped and no
+# other source, a second pump is refused with Mana: short (Bot1 has no other untapped land, Mox or Lotus).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Char-Rumbler
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Char-Rumbler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Char-Rumbler.Power = -1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Char-Rumbler.Activate
+? Bot1.Mana =
+! Bot1.Battlefield.Char-Rumbler.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Char-Rumbler.Power = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Char-Rumbler > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Char-Rumbler.Power = 0
+Bot1.Battlefield.Char-Rumbler.Toughness = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Selesnya Sagittars",
+  "manaCost": "{3}{G}{W}",
+  "type": "Creature — Elf Archer",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nThis creature can block an additional creature each combat.",
+  "keywords": [
+    "Reach"
+  ]
+}

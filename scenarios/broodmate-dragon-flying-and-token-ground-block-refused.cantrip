@@ -1,0 +1,49 @@
+# Broodmate Dragon (4/4 flying) and its 4/4 red flying Dragon token: Bot2's Memnite (no flying, no reach) cannot block either one,
+# so both are refused as blocks and the attack deals 8. Cast with Black Lotus (BBB), Mox Ruby, Mox Emerald and Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Broodmate Dragon
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Broodmate Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Broodmate Dragon > Bot2; Dragon Token > Bot2)
+! Bot2.Block(Memnite > Broodmate Dragon)
+! Bot2.Block(Memnite > Dragon Token)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield.Memnite.Power = 1

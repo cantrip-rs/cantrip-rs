@@ -1,0 +1,37 @@
+# Filigree Attendant (power */toughness 3): its power is defined by its own ability. With Pearl, Sapphire and Jet it counts 4 artifacts (the
+# Lotus is sacrificed for the mana). Fresh Start (-5/-0, loses all abilities) takes the ability away: the star is worth 0 (CR 208.5, 613.1f),
+# so power is 0 - 5 = -5, and the printed toughness 3 stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Filigree Attendant
+Fresh Start
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Filigree Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Filigree Attendant.Power = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fresh Start.Cast(Filigree Attendant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Filigree Attendant.Power = -5
+Bot1.Battlefield.Filigree Attendant.Toughness = 3

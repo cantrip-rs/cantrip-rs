@@ -1,0 +1,32 @@
+# Network Disruptor's ETB is "tap target permanent", so it can be aimed at a land. Bot1 has no Island on the battlefield (its blue comes from
+# Mox Sapphire), so "Island" can only mean Bot2's Island (played on turn 2). Turn 3: the Disruptor enters and taps it.
+[Bot1 Deck]
+Mox Sapphire
+Network Disruptor
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Network Disruptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Network Disruptor.Power = 1

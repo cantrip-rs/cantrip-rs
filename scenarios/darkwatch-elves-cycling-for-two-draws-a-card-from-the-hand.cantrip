@@ -1,0 +1,31 @@
+# Darkwatch Elves' cycling {2} (CR 702.29a): discarding it from the hand for {2} draws the top card, Lightning Bolt. With only the
+# Forest's {G} the ability is not payable, so the first attempt is refused; after Black Lotus pays {2} the Elves goes to the graveyard
+# and Counterspell is left as the only library card.
+
+[Bot1 Deck]
+Darkwatch Elves
+Black Lotus
+Plains
+Island
+Mountain
+Forest
+Forest
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Darkwatch Elves.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Darkwatch Elves.Activate
+Bot1.Pass
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Graveyard.Darkwatch Elves.Colors = Green
+Bot1.Library = Counterspell

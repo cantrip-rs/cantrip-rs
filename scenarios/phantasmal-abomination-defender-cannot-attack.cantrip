@@ -1,0 +1,41 @@
+# Phantasmal Abomination has Defender (CR 702.3b): cast on turn 1 with Black Lotus's three blue. On turn 5 a Grizzly Bears (cast turn 3) attacks
+# beside it, so the declare step is asked. The Abomination's attack is refused; the Bears deals 2 (Bot2 to 18) and the Abomination keeps
+# its 5 power.
+
+[Bot1 Deck]
+Island
+Forest
+Black Lotus
+Phantasmal Abomination
+Grizzly Bears
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Abomination.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Attack(Phantasmal Abomination > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Phantasmal Abomination.Power = 5

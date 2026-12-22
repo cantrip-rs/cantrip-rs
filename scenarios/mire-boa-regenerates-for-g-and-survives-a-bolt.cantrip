@@ -1,0 +1,35 @@
+# Mire Boa's {G}: Regenerate saves it from a Lightning Bolt: Bot1 taps its Forest in response and regenerates, so Mire Boa stays on the battlefield tapped with Power 2.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mire Boa
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Boa.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mire Boa)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mire Boa.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mire Boa.Tapped = true
+Bot1.Battlefield.Mire Boa.Power = 2

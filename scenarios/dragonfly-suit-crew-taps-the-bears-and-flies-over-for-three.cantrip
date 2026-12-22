@@ -1,0 +1,42 @@
+# Dragonfly Suit (Vehicle, 3/2 Flying, Crew 1): cast on turn 1 with Black Lotus's three white. On turn 5 Grizzly Bears (cast turn 3)
+# crews it (tapping the Bears, power 2 is at least 1); the Suit, which has been under Bot1's control since turn 1, attacks in the air
+# for 3. Bot2 is at 17.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Dragonfly Suit
+Grizzly Bears
+Forest
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragonfly Suit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Dragonfly Suit.Activate
+Bot1.Attack(Dragonfly Suit > Bot2)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Grizzly Bears.Tapped = true

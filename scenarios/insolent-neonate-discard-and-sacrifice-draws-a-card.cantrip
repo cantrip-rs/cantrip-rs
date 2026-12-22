@@ -1,0 +1,38 @@
+# Insolent Neonate, "Discard a card, Sacrifice this creature: Draw a card." Bot1 casts the Neonate on turn 1, then on turn 3 discards an Island
+# and sacrifices the Neonate, drawing the top card of the library (an Island). Bot1 draws a Plains on turn 3 first, so the Plains is in hand.
+# Expect: two Mountains left on the battlefield, graveyard holds the Neonate and the discarded Island, hand is four Islands and the Plains.
+[Bot1 Deck]
+Mountain
+Insolent Neonate
+Mountain
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Insolent Neonate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Insolent Neonate.Activate
+Bot1.Choose(Island)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 2
+Bot1.Hand = Island; Island; Island; Island; Plains

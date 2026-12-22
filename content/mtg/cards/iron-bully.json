@@ -1,0 +1,11 @@
+{
+  "name": "Iron Bully",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, put a +1/+1 counter on target creature.",
+  "keywords": [
+    "Menace"
+  ]
+}

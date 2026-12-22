@@ -1,0 +1,31 @@
+# Sarcomite Myr's two {2} abilities (flying, and sacrifice to draw) are both refused with one Island's mana, one short: the Myr stays on the
+# battlefield, nothing is drawn and the pool still holds {U}. The second Island stays in hand, so no other source is untapped.
+[Bot1 Deck]
+Island
+Black Lotus
+Sarcomite Myr
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sarcomite Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Sarcomite Myr.Activate(Ability: flying; Cost: short)
+! Bot1.Battlefield.Sarcomite Myr.Activate(Ability: sacrifice; Cost: short)
+[Expect]
+Bot1.Battlefield.Sarcomite Myr.Tapped = false
+Bot1.Hand.Count = 5
+Bot1.Mana = {U}

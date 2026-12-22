@@ -1,0 +1,8 @@
+{
+  "name": "Sage's Row Savant",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, scry 2."
+}

@@ -1,0 +1,31 @@
+# Argothian Enchantress has shroud (CR 702.18): it can't be the target of spells or abilities. Bot2 has a Mountain on turn 2 and
+# Lightning Bolt, but the Bolt aimed at the Enchantress is refused (the Enchantress is not a legal target). It stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Argothian Enchantress
+Island x5
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Argothian Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Argothian Enchantress)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Argothian Enchantress.Toughness = 1
+Bot1.Life = 20

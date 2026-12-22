@@ -1,0 +1,8 @@
+{
+  "name": "Foriysian Brigade",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "This creature can block an additional creature each combat."
+}

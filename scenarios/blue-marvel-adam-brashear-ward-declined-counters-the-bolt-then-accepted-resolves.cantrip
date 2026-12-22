@@ -1,0 +1,66 @@
+# Blue Marvel, Adam Brashear (3/5, ward {2}): on turn 2 Bot2's Lightning Bolt is countered when Bot2 declines the ward cost; Blue
+# Marvel takes no damage. On turn 4 Bot2 has three mana (Mountain, Mountain, Mox Ruby) and pays the ward {2}, so the second Bolt
+# resolves and deals 3 damage. Blue Marvel survives with 3 damage (toughness 5), and Bot2 still has 20 life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Blue Marvel, Adam Brashear
+Plains
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blue Marvel, Adam Brashear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Blue Marvel, Adam Brashear)
+Bot2.Decline
+Bot1.Pass
+? Bot1.Battlefield.Blue Marvel, Adam Brashear.Damage = 0
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Blue Marvel, Adam Brashear)
+Bot2.PayCost
+Bot1.Pass
+? Bot1.Battlefield.Blue Marvel, Adam Brashear.Damage = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Blue Marvel, Adam Brashear.Toughness = 5

@@ -1,0 +1,40 @@
+# Wildfire Emissary has protection from white, so a white creature cannot block it. Bot2's Defender of Law (white) is the only creature it
+# could block with and the `!` block is refused. The unblocked 2 damage takes Bot2 to 18 and the Emissary stays at 2 power (no pump used).
+
+[Bot1 Deck]
+Black Lotus
+Wildfire Emissary
+Mountain
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Defender of Law
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wildfire Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Defender of Law.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wildfire Emissary > Bot2)
+! Bot2.Block(Defender of Law > Wildfire Emissary)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Wildfire Emissary.Power = 2

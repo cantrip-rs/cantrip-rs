@@ -1,0 +1,51 @@
+# Hobblefiend {1}{R} (2/1 trample) pays {1} and sacrifices Memnite ("sacrifice another creature") for a +1/+1 counter: it is 3/2. It attacks,
+# and Bot2's Grizzly Bears (2/2) block. Trample: 2 damage is lethal to the Bears, 1 tramples over to Bot2 (20 to 19). The Bears' 2 damage
+# also kills the 3/2 Hobblefiend (toughness 2), so both creatures die. The counter is what lets the 3 power through.
+
+[Bot1 Deck]
+Black Lotus
+Hobblefiend
+Memnite
+Mountain
+Island x3
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hobblefiend.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hobblefiend.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Hobblefiend.Power = 3
+Bot1.Attack(Hobblefiend > Bot2)
+Bot2.Block(Grizzly Bears > Hobblefiend)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Hobblefiend; Memnite; Black Lotus
+Bot2.Graveyard = Grizzly Bears; Black Lotus

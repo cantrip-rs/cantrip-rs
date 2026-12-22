@@ -1,0 +1,55 @@
+# Evernight Shade's {B}: +1/+1 until end of turn (CR 611.2a). Turn 1: one Swamp pump makes it 2/2. On turn 3 it is back to 1/1,
+# then two black pumps (a Swamp and Mox Jet, one B each) make it 3/3. An Island's blue mana cannot pay the {B}, so that
+# activation is refused with one mana short (no other untapped source is left).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Evernight Shade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evernight Shade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Evernight Shade.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Evernight Shade.Power = 2
+? Bot1.Battlefield.Evernight Shade.Toughness = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Evernight Shade.Power = 1
+? Bot1.Battlefield.Evernight Shade.Toughness = 1
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Evernight Shade.Activate
+Bot1.Battlefield.Evernight Shade.Activate
+? Bot1.Mana =
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Evernight Shade.Activate(Mana: short)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Evernight Shade.Power = 3
+? Bot1.Battlefield.Evernight Shade.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Evernight Shade.Power = 3
+Bot1.Battlefield.Evernight Shade.Toughness = 3
+Bot1.Battlefield.Evernight Shade.Counters.PlusOnePlusOne = (absent)

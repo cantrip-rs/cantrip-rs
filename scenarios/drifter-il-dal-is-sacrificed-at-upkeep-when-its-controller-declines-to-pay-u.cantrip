@@ -1,0 +1,33 @@
+# Drifter il-Dal (2/1, {U}, shadow, "at the beginning of your upkeep, sacrifice this creature unless you pay {U}"): on turn 3 Bot1
+# declines the payment, so the Drifter is sacrificed (graveyard = Drifter il-Dal) and never attacks.
+
+[Bot1 Deck]
+Island
+Drifter il-Dal
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drifter il-Dal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Drifter il-Dal
+Bot1.Battlefield.Drifter il-Dal = (absent)
+Bot2.Life = 20

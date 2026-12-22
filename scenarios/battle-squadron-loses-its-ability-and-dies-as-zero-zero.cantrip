@@ -1,0 +1,54 @@
+# Battle Squadron loses its characteristic-defining ability when Bot2's Enchanted River's Grasp enchants it (turn 6): with no ability, its
+# power and toughness are its lost_pt values, 0 and 0 (CR 208.5), so it dies as a state-based action. The Squadron is 1/1 on turn 3 (it
+# counts only itself), and a 0/1 would have stayed on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Battle Squadron
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x6
+Enchanted River's Grasp
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Battle Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battle Squadron.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Enchanted River's Grasp.Cast(Bot1.Battlefield.Battle Squadron)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Battle Squadron; Black Lotus

@@ -1,0 +1,8 @@
+{
+  "name": "Wildfire Emissary",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Efreet",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Protection from white\n{1}{R}: This creature gets +1/+0 until end of turn."
+}

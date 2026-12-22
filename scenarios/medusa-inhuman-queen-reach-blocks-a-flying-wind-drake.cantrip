@@ -1,0 +1,50 @@
+# Medusa, Inhuman Queen has reach (CR 702.17b): on turn 4 its 2/2 body blocks Bot2's flying Wind Drake (2/2), so no damage reaches Bot1
+# (life stays 20) and the Drake dies. Bot2's Black Lotus and Drake are cast on turn 2, before Medusa is on the battlefield, so Medusa
+# gets no counters.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Pearl
+Medusa, Inhuman Queen
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Medusa, Inhuman Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake)
+Bot1.Block(Medusa, Inhuman Queen > Wind Drake)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Wind Drake; Black Lotus

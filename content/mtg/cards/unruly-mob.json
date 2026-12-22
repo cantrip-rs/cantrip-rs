@@ -1,0 +1,8 @@
+{
+  "name": "Unruly Mob",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another creature you control dies, put a +1/+1 counter on this creature."
+}

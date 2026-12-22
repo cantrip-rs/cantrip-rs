@@ -1,0 +1,56 @@
+# Raiders' Karve's attack trigger looks at the top card of the library, an Island, and Bot1 DECLINES the "may put it onto the battlefield
+# tapped". The land is not put onto the battlefield, so it stays on top of the library (CR 401.1) and the library loses only the turn-3
+# draw. Karve is crewed by Memnite and Grizzly Bears and deals 4: Bot2 drops to 16.
+
+[Bot1 Deck]
+Black Lotus
+Raiders' Karve
+Memnite
+Mox Emerald
+Grizzly Bears
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Raiders' Karve.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Raiders' Karve.Activate(Ability: Crew)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raiders' Karve > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Library.Top = Island
+Bot1.Library.Count = 19

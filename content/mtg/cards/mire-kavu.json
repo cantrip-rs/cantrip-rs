@@ -1,0 +1,8 @@
+{
+  "name": "Mire Kavu",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Kavu",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature gets +1/+1 as long as you control a Swamp."
+}

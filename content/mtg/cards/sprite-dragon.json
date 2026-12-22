@@ -1,0 +1,12 @@
+{
+  "name": "Sprite Dragon",
+  "manaCost": "{U}{R}",
+  "type": "Creature — Faerie Dragon",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying, haste\nWhenever you cast a noncreature spell, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

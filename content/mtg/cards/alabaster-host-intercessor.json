@@ -1,0 +1,8 @@
+{
+  "name": "Alabaster Host Intercessor",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Phyrexian Samurai",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield.\nPlainscycling {2} ({2}, Discard this card: Search your library for a Plains card, reveal it, put it into your hand, then shuffle.)"
+}

@@ -1,0 +1,69 @@
+# Foriysian Interceptor (0/5 defender, "can block an additional creature each combat"): Bot2 casts two Savannah Lions on turn 2 and
+# attacks with both on turn 4. The Interceptor blocks both: no damage to either player (both stay at 20), and it takes 2 + 2 = 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Savannah Lions
+Foriysian Interceptor
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Savannah Lions
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Foriysian Interceptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions#1 > Bot1; Savannah Lions#2 > Bot1)
+Bot1.Block(Foriysian Interceptor > Savannah Lions#1; Foriysian Interceptor > Savannah Lions#2)
+
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Foriysian Interceptor.Damage = 4

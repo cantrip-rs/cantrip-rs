@@ -1,0 +1,6 @@
+{
+  "name": "Empty the Warrens",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create two 1/1 red Goblin creature tokens.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)"
+}

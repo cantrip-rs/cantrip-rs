@@ -1,0 +1,21 @@
+# Chartooth Cougar's mountaincycling {2} is paid with two Moxen; cycling discards the Cougar from hand into the graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Chartooth Cougar
+Island x4
+Mountain
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chartooth Cougar.Activate(Ability: Mountaincycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Chartooth Cougar

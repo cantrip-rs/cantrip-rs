@@ -1,0 +1,43 @@
+# Dictate of Karametra ({3}{G}{G}; Flash; whenever a player taps a land for mana, that player adds one mana of any type that land produced). Bot1 flashes it in on Bot2's turn 2
+# with Black Lotus (3), Mox Emerald and a Forest. Bot2's own Forest then taps for {G}{G} (the Dictate affects "a player"), while Bot1's Mox Emerald, which is not a land, gives
+# only {G} on turn 3 and Bot1's Forest gives {G}{G}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Dictate of Karametra
+Forest x16
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dictate of Karametra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}{G}
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Count = 3

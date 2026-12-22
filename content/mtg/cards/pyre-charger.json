@@ -1,0 +1,11 @@
+{
+  "name": "Pyre Charger",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Elemental Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,52 @@
+# Suspicious Bookcase {3} artifact: {3},{T}: target creature can't be blocked this turn. Bot1 casts the Bookcase with Black Lotus, then on turn 3
+# pays {3} (Island, Island, Mox Pearl, Mox Jet make four) to make Memnite unblockable: Bot2's Ornithopter cannot block, Bot2 takes 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Suspicious Bookcase
+Memnite
+Mox Pearl
+Mox Jet
+Island x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Suspicious Bookcase.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Suspicious Bookcase.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Suspicious Bookcase.Tapped = true

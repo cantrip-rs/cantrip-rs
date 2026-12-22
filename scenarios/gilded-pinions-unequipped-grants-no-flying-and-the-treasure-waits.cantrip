@@ -1,0 +1,38 @@
+# Gilded Pinions, unequipped: its flying applies only to the equipped creature (CR 301.5c, 613.1f), so a ground Memnite of Bot2's can
+# block Bot1's Memnite that the Pinions is not attached to, and the two 1/1s trade. The enter trigger's Treasure is still there, untapped (CR 111.10a).
+
+[Bot1 Deck]
+Black Lotus
+Gilded Pinions
+Memnite
+Island x24
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gilded Pinions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Gilded Pinions; Treasure Token

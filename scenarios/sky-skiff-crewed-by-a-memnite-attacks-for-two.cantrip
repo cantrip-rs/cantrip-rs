@@ -1,0 +1,29 @@
+# Sky Skiff (crew 1, 2/3 flyer) is crewed by a summoning-sick Memnite on turn 3 and attacks Bot2 for 2 (Bot2 20 to 18).
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Sky Skiff
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sky Skiff.Activate(Ability: Crew)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sky Skiff > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

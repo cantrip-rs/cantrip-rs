@@ -1,0 +1,11 @@
+{
+  "name": "Eyekite",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Drake",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nThis creature gets +2/+0 as long as you've drawn two or more cards this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

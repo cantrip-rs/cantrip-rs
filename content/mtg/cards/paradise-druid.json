@@ -1,0 +1,8 @@
+{
+  "name": "Paradise Druid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature has hexproof as long as it's untapped. (It can't be the target of spells or abilities your opponents control.)\n{T}: Add one mana of any color."
+}

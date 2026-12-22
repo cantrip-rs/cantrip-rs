@@ -1,0 +1,49 @@
+# River Boa (2/1, {1}{G}, islandwalk): Bot2 controls an Island from turn 2, so Savannah Lions (cast on turn 4) cannot block it
+# (refused with !) and it deals 2 unblocked on turn 5 (Bot2 20 -> 18). Bot1 casts it on turn 1 with Mox Emerald and Forest.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+River Boa
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.River Boa.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(River Boa > Bot2)
+! Bot2.Block(Savannah Lions > River Boa)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.River Boa.Power = 2

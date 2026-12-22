@@ -1,0 +1,22 @@
+# Illusionary Servant costs {1}{U}{U} (3 mana). On turn 1 only 2 mana is available (Mox Sapphire and Mox Sapphire), one short of the cost, so the cast is refused (Mana: short)
+# and the card stays in hand. Nothing is put on the battlefield and Bot1 stays at 20.
+
+[Bot1 Deck]
+Illusionary Servant
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Illusionary Servant.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 5

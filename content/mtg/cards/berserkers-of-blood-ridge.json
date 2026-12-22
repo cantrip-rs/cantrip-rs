@@ -1,0 +1,8 @@
+{
+  "name": "Berserkers of Blood Ridge",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Human Berserker",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This creature attacks each combat if able."
+}

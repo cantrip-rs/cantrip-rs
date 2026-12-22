@@ -1,0 +1,12 @@
+{
+  "name": "Spark Elemental",
+  "manaCost": "{R}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Trample, haste (This creature can deal excess combat damage to the player or planeswalker it's attacking. This creature can attack and {T} as soon as it comes under your control.)\nAt the beginning of the end step, sacrifice this creature.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

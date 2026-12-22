@@ -1,0 +1,11 @@
+{
+  "name": "Whisper Agent",
+  "manaCost": "{1}{U/B}{U/B}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "keywords": [
+    "Flash"
+  ]
+}

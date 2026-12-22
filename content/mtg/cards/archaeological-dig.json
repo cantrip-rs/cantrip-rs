@@ -1,0 +1,5 @@
+{
+  "name": "Archaeological Dig",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}, Sacrifice this land: Add one mana of any color."
+}

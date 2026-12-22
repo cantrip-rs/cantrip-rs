@@ -1,0 +1,31 @@
+# Leonin Scimitar: "Equip only as a sorcery" (CR 702.6a, 602.5d): the equip ability cannot be activated during Bot2's turn, even with
+# mana open and an Ornithopter of Bot1's on the battlefield. Bot2 casts a spell so Bot1 gets priority with it on the stack, and the
+# equip is refused there too (not sorcery timing, CR 117.1a). The Scimitar stays unattached.
+
+[Bot1 Deck]
+Leonin Scimitar
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Leonin Scimitar.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Leonin Scimitar.Activate(Ability: Equip; Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Leonin Scimitar.AttachedTo = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0

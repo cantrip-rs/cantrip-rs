@@ -1,0 +1,49 @@
+# Relentless Rohirrim costs {3}{R}. Turn 1: 4 Moxen (Mox Pearl, Mox Sapphire, Mox Jet, Mox Emerald) give 4 mana but no red, so the cast is refused (CR 601.2f, 118.3). Turn 3: after the missing source joins, two Moxen are tapped away (their mana empties at the end of the phase), leaving 3 sources, one mana short, so it is refused again. Turn 5: all sources have untapped and pay for it.
+
+[Bot1 Deck]
+Relentless Rohirrim
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Relentless Rohirrim.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+! Bot1.Hand.Relentless Rohirrim.Cast(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Relentless Rohirrim.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Relentless Rohirrim.Tapped = false

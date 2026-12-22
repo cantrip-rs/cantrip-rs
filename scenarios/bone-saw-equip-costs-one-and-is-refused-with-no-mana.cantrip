@@ -1,0 +1,38 @@
+# Bone Saw ({0} artifact; equipped creature gets +1/+0; Equip {1}). Memnite and Bone Saw are cast for free on turn 1 with no land in play. Equip {1} is
+# refused on turn 1 while Bot1 has no mana (`; Cost: short`). On turn 3 the Plains pays {1} and the Bone Saw attaches to the Memnite (2/1).
+
+[Bot1 Deck]
+Plains
+Memnite
+Bone Saw
+Plains x14
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bone Saw.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bone Saw.Activate(Ability: Equip; Memnite; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Bone Saw.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Life = 20

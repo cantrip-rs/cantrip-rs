@@ -1,0 +1,47 @@
+# Laboratory Brute, {3}{U} 3/3: "When this creature enters, mill four cards." Cast on turn 1 with four Moxen (Sapphire pays U).
+# The top four cards of Bot1's library (Ornithopter, Forest, Island, Island) go to the graveyard: Graveyard 4, Library 10.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Laboratory Brute
+Island
+Island
+Ornithopter
+Forest
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Laboratory Brute.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Laboratory Brute.Power = 3
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 10
+Bot1.Graveyard = Island; Island; Forest; Ornithopter

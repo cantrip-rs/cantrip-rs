@@ -1,0 +1,6 @@
+{
+  "name": "Efficient Construction",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying."
+}

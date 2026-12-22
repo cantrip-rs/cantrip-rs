@@ -1,0 +1,11 @@
+{
+  "name": "War-Spike Changeling",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Shapeshifter",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Changeling (This card is every creature type.)\n{R}: This creature gains first strike until end of turn.",
+  "keywords": [
+    "Changeling"
+  ]
+}

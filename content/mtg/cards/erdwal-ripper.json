@@ -1,0 +1,11 @@
+{
+  "name": "Erdwal Ripper",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Haste\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "keywords": [
+    "Haste"
+  ]
+}

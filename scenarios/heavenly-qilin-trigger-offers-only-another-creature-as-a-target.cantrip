@@ -1,0 +1,46 @@
+# Heavenly Qilin: "Whenever this creature attacks, another target creature you control gains flying until end of turn." With
+# Llanowar Elves and Memnite attacking beside it there are two legal targets, so the question is asked: the Heavenly Qilin itself is
+# refused as a target (it says "another"), and the Memnite is chosen and gains flying. Everyone attacks unblocked: 2 + 1 + 1, so Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+Llanowar Elves
+Heavenly Qilin
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heavenly Qilin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Heavenly Qilin > Bot2; Llanowar Elves > Bot2; Memnite > Bot2)
+! Bot1.Target(Bot1.Battlefield.Heavenly Qilin)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16

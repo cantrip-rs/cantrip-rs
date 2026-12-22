@@ -1,0 +1,8 @@
+{
+  "name": "Prosperous Pirates",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

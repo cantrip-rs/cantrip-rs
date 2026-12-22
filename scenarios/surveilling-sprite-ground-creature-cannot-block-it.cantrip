@@ -1,0 +1,49 @@
+# Surveilling Sprite (1/1, flying): a flyer can be blocked only by creatures with flying or reach (CR 702.9b). On turn 3 Surveilling Sprite attacks Bot2 and Bot2's
+# Memnite (ground) block is refused. Nothing else is on Bot2's board, so the unblocked Surveilling Sprite deals 1: Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Surveilling Sprite
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Surveilling Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Surveilling Sprite > Bot2)
+! Bot2.Block(Memnite > Surveilling Sprite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20

@@ -1,0 +1,11 @@
+{
+  "name": "Junk Diver",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature dies, return another target artifact card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

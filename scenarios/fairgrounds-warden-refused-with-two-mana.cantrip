@@ -1,0 +1,28 @@
+# Fairgrounds Warden costs {2}{W}: on turn 1 Bot1 has only Plains and Mox Pearl, both tapped, so the pool is exactly one short
+# of three and the cast is refused. Bot2 has no creature, so nothing is exiled.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Fairgrounds Warden
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Fairgrounds Warden.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0

@@ -1,0 +1,46 @@
+# Soltari Monk has protection from black, so Bot2's Disfigure ({B}, -2/-2) cannot target it: the cast is refused on turn 2 even with the
+# Swamp tapped for its B, and the Monk stays a 2/1 on the battlefield. Bot2 keeps 20 life.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Soltari Monk
+Mountain
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Soltari Monk)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Soltari Monk.Power = 2
+Bot1.Battlefield.Soltari Monk.Toughness = 1

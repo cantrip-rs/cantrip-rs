@@ -1,0 +1,63 @@
+# Flora Colossus {5}{G}{G} (*/*, power and toughness each equal the lands Bot1 controls; hexproof). Bot1 casts Flora on turn 3 with five moxen and two Forests,
+# so it is a 2/2. On turn 7 Bot1 casts Enchanted River's Grasp on its own Colossus and nothing else (no Giant Growth in this deck). The Grasp's static
+# "loses all abilities" ends the characteristic-defining ability, so Flora is 0/0 and dies as a state-based action as soon as the Grasp resolves.
+# The Grasp goes to the graveyard with it. Nothing pumps Flora in response.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Flora Colossus
+Forest
+Enchanted River's Grasp
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Flora Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flora Colossus.Power = 2
+? Bot1.Battlefield.Flora Colossus.Toughness = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Enchanted River's Grasp.Cast(Flora Colossus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flora Colossus = (absent)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Flora Colossus = (absent)
+Bot1.Graveyard.Count = 2

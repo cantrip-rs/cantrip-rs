@@ -1,0 +1,8 @@
+{
+  "name": "Priest of Ancient Lore",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Dwarf Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you gain 1 life and draw a card."
+}

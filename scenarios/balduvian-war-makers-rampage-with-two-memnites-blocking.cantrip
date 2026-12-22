@@ -1,0 +1,51 @@
+# Balduvian War-Makers: Rampage 1, when it becomes blocked it gets +1/+1 for each creature blocking beyond the first. Cast on turn 1 (no attack, Bot1 keeps
+# it home), on turn 3 Bot2's two Memnites block it: it is 4/4 (3/3 with one extra blocker), kills both 1/1s, and takes 2 so survives.
+# The bonus lasts only until end of turn: on turn 5 it is a 3/3 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Balduvian War-Makers
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Balduvian War-Makers.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Balduvian War-Makers > Bot2)
+Bot2.Block(Memnite#1 > Balduvian War-Makers; Memnite#2 > Balduvian War-Makers)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Balduvian War-Makers.Power = 4
+? Bot1.Battlefield.Balduvian War-Makers.Toughness = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Balduvian War-Makers.Power = 3
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Memnite
+Bot1.Battlefield.Balduvian War-Makers.Toughness = 3

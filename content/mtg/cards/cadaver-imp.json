@@ -1,0 +1,11 @@
+{
+  "name": "Cadaver Imp",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Imp",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, you may return target creature card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

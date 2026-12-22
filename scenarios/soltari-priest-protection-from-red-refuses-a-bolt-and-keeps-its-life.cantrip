@@ -1,0 +1,39 @@
+# Soltari Priest {W}{W}, 2/1, protection from red: Bot2 holds a Lightning Bolt and has Mox Ruby, so it has {R} available, but the
+# Bolt cannot target the Priest (refused with !). The Priest stays on the battlefield and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Soltari Priest
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Plains
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Priest.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soltari Priest)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Soltari Priest.Power = 2
+Bot2.Graveyard.Count = 0

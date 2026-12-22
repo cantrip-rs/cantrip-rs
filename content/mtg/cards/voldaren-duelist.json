@@ -1,0 +1,11 @@
+{
+  "name": "Voldaren Duelist",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Vampire Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Haste\nWhen this creature enters, target creature can't block this turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

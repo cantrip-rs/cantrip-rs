@@ -1,0 +1,63 @@
+# Saberclaw Golem ({5}, 4/2, {R}: first strike): cast on turn 1 with four Moxen and a Mountain, it is a 4/2. On turn 3 it attacks into
+# Grizzly Bears; Bot1 pays {R} from Mox Ruby for first strike, so the Bears die first and the Golem takes no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mountain
+Saberclaw Golem
+Plains x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Saberclaw Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Saberclaw Golem > Bot2)
+Bot2.Block(Grizzly Bears > Saberclaw Golem)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Saberclaw Golem.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Saberclaw Golem.Damage = 0
+Bot2.Life = 20

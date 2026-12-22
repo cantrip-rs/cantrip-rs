@@ -1,0 +1,46 @@
+# Broodmate Dragon, a 4/4 flier: "When this creature enters, create a 4/4 red Dragon creature token with flying." Cast with Black
+# Lotus (BBB), Mox Ruby, Mox Emerald and Mox Pearl, it leaves a 4/4 flying Broodmate and a 4/4 red flying Dragon token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Broodmate Dragon
+Mountain x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Broodmate Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Broodmate Dragon.Power = 4
+Bot1.Battlefield.Broodmate Dragon.Toughness = 4
+Bot1.Battlefield.Broodmate Dragon.Keywords = Flying
+Bot1.Battlefield.Dragon Token.Power = 4
+Bot1.Battlefield.Dragon Token.Toughness = 4
+Bot1.Battlefield.Dragon Token.Colors = Red
+Bot1.Battlefield.Dragon Token.Keywords = Flying
+Bot1.Graveyard = Black Lotus

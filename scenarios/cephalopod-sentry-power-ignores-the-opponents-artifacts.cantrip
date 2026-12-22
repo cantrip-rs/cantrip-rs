@@ -1,0 +1,41 @@
+# Cephalopod Sentry's power counts only the artifacts its controller controls (CR 613.4a): Bot2's Ornithopter, an artifact creature,
+# does not add to it. With four Moxen and the Sentry, power stays 5 on turn 3 after Bot2 casts Ornithopter.
+
+[Bot1 Deck]
+Cephalopod Sentry
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cephalopod Sentry.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Cephalopod Sentry.Power = 5
+
+[Expect]
+Bot1.Battlefield.Cephalopod Sentry.Power = 5
+Bot2.Battlefield.Ornithopter.Power = 0

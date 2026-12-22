@@ -1,0 +1,19 @@
+# Gorion, Wise Mentor needs {G}{W}{U}: with only Mox Emerald and Mox Pearl (two mana, no blue), the cast is refused for insufficient mana and Bot2 stays at 20.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Gorion, Wise Mentor
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Gorion, Wise Mentor.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

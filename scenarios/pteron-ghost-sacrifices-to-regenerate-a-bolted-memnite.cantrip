@@ -1,0 +1,41 @@
+# Pteron Ghost (Sacrifice this creature: Regenerate target artifact). Memnite (an artifact creature, cost {0}) and the Ghost are on the battlefield on turn 1.
+# On turn 2 Bot2's Lightning Bolt targets the Memnite; in response Bot1 sacrifices the Ghost to regenerate the Memnite, which survives (regeneration shield,
+# CR 701.19), while the Ghost goes to the graveyard. The Bolt deals its 3 to the Memnite and the shield replaces the destruction.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Pteron Ghost
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pteron Ghost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Battlefield.Pteron Ghost.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Pteron Ghost
+Bot1.Life = 20

@@ -1,0 +1,56 @@
+# Benevolent Ancestor's shield is optional: if Bot1 never taps it, nothing is prevented. On turn 5, with the Wall untapped, Bot1 casts Shock at Bot2
+# (2 damage, no prevention): Bot2 goes 20 to 18 and the Wall stays untapped. Benevolent Ancestor has Defender, so it never attacks (CR 702.3b).
+# Expect: Bot2 at 18 and the Wall untapped.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Benevolent Ancestor
+Plains
+Mox Ruby
+Shock
+Mountain
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Benevolent Ancestor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Benevolent Ancestor.Tapped = false

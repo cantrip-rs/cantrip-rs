@@ -1,0 +1,31 @@
+# Burning Sands only triggers when a creature dies. With no creature dying, Bot2 sacrifices no land and its graveyard stays empty.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Black Lotus
+Burning Sands
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Burning Sands.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

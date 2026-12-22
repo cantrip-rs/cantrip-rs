@@ -1,0 +1,38 @@
+# Gnarled Professor {2}{G}{G} 5/4 trample: Black Lotus (G x3) and Forest pay it on turn 1; learn discards an Island (no Lesson in the sideboard).
+# On turn 3 it attacks into Ornithopter (0/2): 3 of the 5 damage tramples over, Bot2 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Gnarled Professor
+Forest
+Island x4
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gnarled Professor.Cast
+Bot1.Pass
+Bot1.Choose(Island)
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Gnarled Professor > Bot2)
+Bot2.Block(Ornithopter > Gnarled Professor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

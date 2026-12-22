@@ -1,0 +1,8 @@
+{
+  "name": "Yavimaya Granger",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Echo {2}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+}

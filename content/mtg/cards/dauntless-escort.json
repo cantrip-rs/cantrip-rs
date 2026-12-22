@@ -1,0 +1,8 @@
+{
+  "name": "Dauntless Escort",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Rhino Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Sacrifice this creature: Creatures you control gain indestructible until end of turn."
+}

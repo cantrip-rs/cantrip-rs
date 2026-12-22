@@ -1,0 +1,11 @@
+{
+  "name": "Aarakocra Sneak",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Rogue",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you take the initiative.",
+  "keywords": [
+    "Flying"
+  ]
+}

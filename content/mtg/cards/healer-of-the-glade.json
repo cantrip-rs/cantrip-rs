@@ -1,0 +1,8 @@
+{
+  "name": "Healer of the Glade",
+  "manaCost": "{G}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you gain 3 life."
+}

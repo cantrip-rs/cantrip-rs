@@ -1,0 +1,47 @@
+# Wall of Hope {W} (0/3, Defender): "Whenever this creature is dealt damage, you gain that much life." Bot2's Grizzly Bears (2/2) attacks on
+# turn 4 and Bot1 blocks with the Wall: 2 damage to the Wall, so Bot1 gains 2 (22). The Wall survives with 2 damage (3 toughness).
+
+[Bot1 Deck]
+Black Lotus
+Wall of Hope
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wall of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Hope.Keywords = Defender
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Bot1.Battlefield.Wall of Hope > Bot2.Battlefield.Grizzly Bears)
+[T4 Bot2.Main2]
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Wall of Hope.Toughness = 3

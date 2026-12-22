@@ -1,0 +1,25 @@
+# Brazen Buccaneers costs {3}{R} (4 mana). On turn 1 only 3 mana is available (Mox Ruby, Mox Ruby and Mox Ruby), one short of the cost, so the cast is refused (Mana: short)
+# and the card stays in hand. Nothing is put on the battlefield and Bot1 stays at 20.
+
+[Bot1 Deck]
+Brazen Buccaneers
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Brazen Buccaneers.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

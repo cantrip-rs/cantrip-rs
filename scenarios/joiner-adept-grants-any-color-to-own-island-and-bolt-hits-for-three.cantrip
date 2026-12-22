@@ -1,0 +1,29 @@
+# Joiner Adept (2/1, cast with Black Lotus green) gives the lands its controller controls "{T}: Add one mana of any color" (CR 613.1f).
+# Bot1's Island, played on turn 1, taps for Red, which pays Lightning Bolt aimed at Bot2: Bot2 goes 20 -> 17 (3 damage).
+
+[Bot1 Deck]
+Black Lotus
+Joiner Adept
+Island
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Joiner Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate(Ability: any color; Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Joiner Adept.Power = 2

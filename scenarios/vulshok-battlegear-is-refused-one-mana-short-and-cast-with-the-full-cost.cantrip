@@ -1,0 +1,24 @@
+# Vulshok Battlegear ({3}): with 2 source(s) tapped, one fewer than the cost, the cast is refused (Mana: short); after the last source (Mox Pearl) is added
+# and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Vulshok Battlegear
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Vulshok Battlegear.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vulshok Battlegear.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Vulshok Battlegear.Tapped = false

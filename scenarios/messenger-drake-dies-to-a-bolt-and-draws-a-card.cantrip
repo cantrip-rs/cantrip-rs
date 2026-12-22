@@ -1,0 +1,57 @@
+# Messenger Drake (3/3 flying, {3}{U}{U}): Bot2's Lightning Bolt kills it on turn 2. Its dies trigger draws Bot1 the Island on top of
+# the library. Turn 3 draws a Plains and Bot1 plays the Island, leaving two Plains in hand; without the trigger the turn-3 draw would be
+# the Island and one Plains would be left.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Messenger Drake
+Plains
+Island
+Plains
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Messenger Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Messenger Drake)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Graveyard = Messenger Drake
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Mox Sapphire; Island; Island
+Bot1.Hand.Count = 2
+Bot2.Graveyard = Lightning Bolt

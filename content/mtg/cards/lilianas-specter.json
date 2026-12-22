@@ -1,0 +1,11 @@
+{
+  "name": "Liliana's Specter",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, each opponent discards a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

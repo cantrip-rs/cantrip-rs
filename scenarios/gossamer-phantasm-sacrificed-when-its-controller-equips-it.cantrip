@@ -1,0 +1,38 @@
+# Gossamer Phantasm: "When this creature becomes the target of a spell or ability, sacrifice it." Bot1's own Skullclamp equip ({1}) targets the Phantasm
+# on turn 3: the trigger sacrifices it (Phantasm to Bot1's graveyard). Life and the rest of the board are unchanged.
+
+[Bot1 Deck]
+Mox Sapphire
+Gossamer Phantasm
+Skullclamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gossamer Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skullclamp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Skullclamp.Activate(Bot1.Battlefield.Gossamer Phantasm; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Gossamer Phantasm
+Bot2.Life = 20

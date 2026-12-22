@@ -1,0 +1,40 @@
+# Tattermunge Maniac: "This creature attacks each combat if able" does not bind it while it is tapped (CR 508.1d). Bot2's Twiddle, paid with
+# Mox Sapphire, taps it in Bot1's turn-3 upkeep. Memnite attacks alone: Bot2 20 -> 19, and the Maniac stays tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Tattermunge Maniac
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Twiddle
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tattermunge Maniac.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Tattermunge Maniac)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Tattermunge Maniac.Tapped = true
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Tattermunge Maniac.Tapped = true

@@ -1,0 +1,26 @@
+# Healer of the Glade cast by Bot2 (the opponent) on turn 2: Bot2 gains 3 to 23, and Bot1, who controls no such creature, stays at 20.
+
+[Bot1 Deck]
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Healer of the Glade
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Healer of the Glade.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 23
+Bot1.Life = 20

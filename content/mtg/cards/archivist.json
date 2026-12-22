@@ -1,0 +1,8 @@
+{
+  "name": "Archivist",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Draw a card."
+}

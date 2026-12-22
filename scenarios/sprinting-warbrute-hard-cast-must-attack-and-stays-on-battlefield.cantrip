@@ -1,0 +1,42 @@
+# Sprinting Warbrute ({4}{R}, 5/4, "This creature attacks each combat if able."): hard-cast for five Moxen on turn 1, it is summoning sick and
+# stays on the battlefield. On turn 3 an attack with nothing is refused (CR 508.1d); the Warbrute attacks alone for 5: Bot2 20 -> 15, and it stays
+# on the battlefield tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Sprinting Warbrute
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sprinting Warbrute.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sprinting Warbrute.Power = 5
+? Bot1.Battlefield.Sprinting Warbrute.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Sprinting Warbrute > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Sprinting Warbrute.Tapped = true

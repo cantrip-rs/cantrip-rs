@@ -1,0 +1,48 @@
+# Battle Squadron (5 mana, power and toughness each the number of creatures you control): alone it is 1/1, and Giant Growth makes it 4/4. Fresh
+# Start (-5/-0, loses all abilities) takes the ability away: its power and toughness are 0/0 (CR 208.5, 613.1f), so with the pump it is
+# 0/0 + 3/3 - 5/0 = -2/3. A lost power of 1 would show -1, and a lost toughness of 1 would show 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Battle Squadron
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Giant Growth
+Fresh Start
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Battle Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battle Squadron.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Battle Squadron)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battle Squadron.Power = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fresh Start.Cast(Battle Squadron)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Battle Squadron.Power = -2
+Bot1.Battlefield.Battle Squadron.Toughness = 3

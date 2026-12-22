@@ -1,0 +1,32 @@
+# Supply-Line Cranes {3}{W}{W} 2/4 flying: ETB puts a +1/+1 counter on target creature. Bot1 targets its own Memnite (1/1 becomes 2/2).
+# Five mana: Black Lotus (W x3), Mox Pearl (W), Plains (W).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Supply-Line Cranes
+Memnite
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Supply-Line Cranes.Cast
+! Bot1.Target(Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

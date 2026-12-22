@@ -1,0 +1,25 @@
+# Leyline Prowler costs {1}{B}{G}: 3 mana, including green. On turn 1 Bot1 has 3 mana (Mox Jet, Mox Pearl and Mox Pearl), enough in amount but none of it green,
+# so the cast is refused (Mana: short): the colour is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Leyline Prowler
+Mox Jet
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Leyline Prowler.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

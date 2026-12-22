@@ -1,0 +1,6 @@
+{
+  "name": "Bitterthorn, Nissa's Animus",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1.\nWhenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nEquip {3}"
+}

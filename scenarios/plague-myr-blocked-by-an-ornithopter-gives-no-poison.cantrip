@@ -1,0 +1,35 @@
+# Plague Myr: infect 1/1. On turn 3 Bot2's Ornithopter (0/2) blocks it: the Myr deals its 1 infect damage to the Ornithopter as a -1/-1 counter,
+# so Bot2 gets no poison and stays at 20 life.
+
+[Bot1 Deck]
+Mox Sapphire
+Plague Myr
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plague Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Plague Myr > Bot2)
+Bot2.Block(Ornithopter > Plague Myr)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 0
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1

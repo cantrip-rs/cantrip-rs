@@ -1,0 +1,51 @@
+# Clockwork Drawbridge {W} 0/3 artifact creature Wall: "{2}{W}, {T}: Tap target creature." (CR 602.2, 701.26a). Bot1 casts it on
+# turn 1, then on turn 3 Black Lotus (WWW) pays {2}{W} and the ability taps Bot2's Grizzly Bears. The Drawbridge is tapped as
+# part of the cost, and the Bears stays tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Clockwork Drawbridge
+Plains
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Drawbridge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clockwork Drawbridge.Keywords = Defender
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Clockwork Drawbridge.Activate(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Clockwork Drawbridge.Tapped = true
+Bot1.Graveyard = Black Lotus
+Bot1.Mana =

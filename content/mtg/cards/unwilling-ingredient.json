@@ -1,0 +1,11 @@
+{
+  "name": "Unwilling Ingredient",
+  "manaCost": "{B}",
+  "type": "Creature — Frog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\n{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,46 @@
+# Necrogen Scudder: its "lose 3 life" is an enters-the-battlefield trigger (CR 603.6a) and happens once. Cast on turn 1 Bot1 goes 20 -> 17. Bot2's
+# Twiddle, paid with Mox Sapphire, taps the Scudder in Bot1's turn-3 upkeep, so it cannot attack: Bot1 stays at 17 and Bot2 at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Necrogen Scudder
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Twiddle
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Necrogen Scudder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Necrogen Scudder)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Necrogen Scudder.Tapped = true
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20

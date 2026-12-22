@@ -1,0 +1,38 @@
+# Canopy Tactician's {T}: add {G}{G}{G}. On turn 3 Bot1 taps it for GGG (CR 605), casts Grizzly Bears ({1}{G}) with that mana, and
+# the one leftover G is lost when the phase ends. A second tap is refused: the Tactician is tapped, so its {T} ability is not offered.
+
+[Bot1 Deck]
+Black Lotus
+Canopy Tactician
+Forest
+Grizzly Bears
+Island x3
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Canopy Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Canopy Tactician.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Canopy Tactician.Tapped = true
+! Bot1.Battlefield.Canopy Tactician.Activate
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Canopy Tactician.Tapped = true

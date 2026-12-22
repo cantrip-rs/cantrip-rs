@@ -1,0 +1,24 @@
+# Fresh-Faced Recruit {1}{R/W}: Mox Ruby's one mana is one short, so the cast is refused (Mana: short, CR 601.2f); Mox Jet's black pays the generic part and the red pays the hybrid symbol (CR 107.4e), so the Recruit is cast.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Fresh-Faced Recruit
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Fresh-Faced Recruit.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fresh-Faced Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fresh-Faced Recruit.Power = 2

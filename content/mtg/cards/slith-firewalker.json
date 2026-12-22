@@ -1,0 +1,11 @@
+{
+  "name": "Slith Firewalker",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Slith",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "keywords": [
+    "Haste"
+  ]
+}

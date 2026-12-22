@@ -1,0 +1,25 @@
+# Karoo Meerkat's protection from blue does not stop its own attacks: cast on turn 1 for {1}{G} with two Moxen, it attacks Bot2 for 2 on turn 3 (Bot2 20 to 18).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Karoo Meerkat
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Karoo Meerkat.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Karoo Meerkat > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,43 @@
+# An untapped Island (blue, not green) is left over and cannot pay the {G}, so the refusal is about the colour. Twin of "elvish-herder-gives-trample-over-ornithopter" without the second Forest: Herder's cast uses the only green on turn 3, so its {G} ability is
+# refused. The Changeling has no trample, and the Ornithopter absorbs all 3 damage: Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+War-Spike Changeling
+Elvish Herder
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.War-Spike Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Herder.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elvish Herder.Activate(War-Spike Changeling; Mana: short)
+Bot1.Attack(War-Spike Changeling > Bot2)
+Bot2.Block(Ornithopter > War-Spike Changeling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

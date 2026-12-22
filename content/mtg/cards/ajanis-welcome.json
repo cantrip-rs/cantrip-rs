@@ -1,0 +1,6 @@
+{
+  "name": "Ajani's Welcome",
+  "manaCost": "{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control enters, you gain 1 life."
+}

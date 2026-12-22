@@ -1,0 +1,8 @@
+{
+  "name": "Bloodcrazed Neonate",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature attacks each combat if able.\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it."
+}

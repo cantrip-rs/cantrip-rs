@@ -1,0 +1,11 @@
+{
+  "name": "Network Disruptor",
+  "manaCost": "{U}",
+  "type": "Artifact Creature — Moonfolk Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, tap target permanent.",
+  "keywords": [
+    "Flying"
+  ]
+}

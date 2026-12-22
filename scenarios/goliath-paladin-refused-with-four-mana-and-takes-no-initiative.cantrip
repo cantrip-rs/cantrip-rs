@@ -1,0 +1,42 @@
+# Goliath Paladin ({4}{W}) on turn 3 has only 4 mana (two Plains and two Moxen), so the cast is refused with `Mana: short`. Nothing enters the
+# battlefield and no one takes the initiative (Initiative = (absent)).
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Pearl
+Mox Pearl
+Goliath Paladin
+Plains x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Goliath Paladin.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Initiative = (absent)

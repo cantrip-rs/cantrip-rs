@@ -1,0 +1,8 @@
+{
+  "name": "Zephyr Scribe",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Monk",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{U}, {T}: Draw a card, then discard a card.\nWhenever you cast a noncreature spell, untap this creature."
+}

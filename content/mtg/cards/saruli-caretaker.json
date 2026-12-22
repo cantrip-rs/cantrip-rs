@@ -1,0 +1,11 @@
+{
+  "name": "Saruli Caretaker",
+  "manaCost": "{G}",
+  "type": "Creature — Dryad",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+  "keywords": [
+    "Defender"
+  ]
+}

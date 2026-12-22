@@ -1,0 +1,28 @@
+# Obelisk of Naya taps for {R} on turn 3 (Color: Red). A second tap on the same turn is refused: the Obelisk is tapped and its {T}
+# ability is not offered. It stays tapped until Bot1's next untap step.
+
+[Bot1 Deck]
+Black Lotus
+Obelisk of Naya
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Obelisk of Naya.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Obelisk of Naya.Activate(Color: Red)
+! Bot1.Battlefield.Obelisk of Naya.Activate(Color: Green)
+
+[Expect]
+Bot1.Battlefield.Obelisk of Naya.Tapped = true

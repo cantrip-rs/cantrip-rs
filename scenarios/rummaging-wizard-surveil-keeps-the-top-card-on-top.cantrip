@@ -1,0 +1,40 @@
+# Rummaging Wizard's surveil 1 keeps the top card (Lightning Bolt) on top of the library when Bot1 chooses not to put it into the
+# graveyard (CR 701.25a). The library keeps all 14 cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rummaging Wizard
+Mox Pearl
+Mox Jet
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rummaging Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rummaging Wizard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | )
+? Bot1.Library.Count = 13
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 13

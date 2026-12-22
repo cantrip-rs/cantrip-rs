@@ -1,0 +1,61 @@
+# Carrion Wall ({1}{B}: Regenerate this creature): on turn 1 Black Lotus's three black pays for the 3/2 Defender. On turn 4 Bot2's Lightning
+# Bolt targets it; Bot1 regenerates in response with two Swamps. The Wall takes 3 damage, the shield replaces destruction, and the
+# regeneration removes all damage and taps it (CR 701.19a). On turn 7 a Grizzly Bears (cast turn 5) attacks beside the Wall, which is
+# refused as a Defender; Bot2 takes 2 from the Bears (to 18).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Carrion Wall
+Forest
+Grizzly Bears
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Carrion Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Carrion Wall)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Battlefield.Carrion Wall.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Carrion Wall.Tapped = true
+? Bot1.Battlefield.Carrion Wall.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Attack(Carrion Wall > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Carrion Wall.Damage = 0

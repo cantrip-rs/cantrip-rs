@@ -1,0 +1,6 @@
+{
+  "name": "Unbender Tine",
+  "manaCost": "{2}{W}{U}",
+  "type": "Artifact",
+  "oracleText": "{T}: Untap another target permanent."
+}

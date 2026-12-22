@@ -1,0 +1,11 @@
+{
+  "name": "Defiant Bloodlord",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever you gain life, target opponent loses that much life.",
+  "keywords": [
+    "Flying"
+  ]
+}

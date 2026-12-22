@@ -1,0 +1,41 @@
+# Cultist's Staff {2} equipment: "Equipped creature gets +2/+2" (CR 613.4c), equip {3} (CR 702.6a). Turn 1: Black Lotus (3) and two Moxen
+# pay for the Staff (2) and its equip onto Memnite (3): Memnite is 3/3 and hits for three on turn 3 (Bot2 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Cultist's Staff
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Cultist's Staff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cultist's Staff.Activate(Memnite)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Cultist's Staff.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3

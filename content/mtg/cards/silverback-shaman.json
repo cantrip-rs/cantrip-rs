@@ -1,0 +1,11 @@
+{
+  "name": "Silverback Shaman",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Ape Shaman",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature dies, draw a card.",
+  "keywords": [
+    "Trample"
+  ]
+}

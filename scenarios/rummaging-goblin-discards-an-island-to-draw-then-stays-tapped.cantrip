@@ -1,0 +1,34 @@
+# Rummaging Goblin, "{T}, Discard a card: Draw a card.": cast on turn 1 with Black Lotus's red mana; on turn 3 it taps, discarding an
+# Island to draw the next card. Tapped, it can't pay the cost again (CR 602.2, 602.5a).
+
+[Bot1 Deck]
+Black Lotus
+Rummaging Goblin
+Island
+Island
+Island
+Island
+Island
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rummaging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rummaging Goblin.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Rummaging Goblin.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Rummaging Goblin.Tapped = true
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Hand.Count = 6

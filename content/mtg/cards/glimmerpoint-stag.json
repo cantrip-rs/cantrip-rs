@@ -1,0 +1,11 @@
+{
+  "name": "Glimmerpoint Stag",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Elk",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\nWhen this creature enters, exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

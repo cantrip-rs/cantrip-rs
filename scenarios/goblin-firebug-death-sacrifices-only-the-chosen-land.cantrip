@@ -1,0 +1,49 @@
+# Goblin Firebug's leave trigger says "sacrifice a land": one land, not all of them. Bot1 has two lands on turn 4 (Mountain from turn 1, Island from
+# turn 3). Bot2 Shocks the Firebug on turn 4 and Bot1 chooses the Island to sacrifice. The Mountain stays on the battlefield and the Island is gone.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Firebug
+Mountain
+Island
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Firebug.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Goblin Firebug)
+Bot1.Choose(Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Firebug = (absent)
+Bot1.Battlefield.Island = (absent)
+Bot1.Battlefield.Mountain.Tapped = false

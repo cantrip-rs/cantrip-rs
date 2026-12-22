@@ -1,0 +1,41 @@
+# Junk Diver dies on turn 2 with no other artifact card in Bot1's graveyard: its "another target artifact card" trigger has no legal
+# target, so it does nothing (CR 603.3d). Junk Diver is in the graveyard and nothing is returned to the hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Junk Diver
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Shock
+Mountain x6
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Junk Diver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Junk Diver)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Junk Diver
+Stack.Count = 0

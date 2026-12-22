@@ -1,0 +1,6 @@
+{
+  "name": "Troll-Horn Cameo",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {R} or {G}."
+}

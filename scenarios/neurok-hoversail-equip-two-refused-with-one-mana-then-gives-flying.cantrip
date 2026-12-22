@@ -1,0 +1,35 @@
+# Neurok Hoversail: "Equipped creature has flying." Equip {2} is refused with one mana in the pool and no untapped land (CR 602.2b, 118.3),
+# then paid with two and Memnite flies (CR 301.5c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Neurok Hoversail
+Memnite
+Island x3
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Neurok Hoversail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Neurok Hoversail.Activate(Ability: Equip; Memnite; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Neurok Hoversail.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Battlefield.Neurok Hoversail.Subtypes = Equipment

@@ -1,0 +1,8 @@
+{
+  "name": "Sprinting Warbrute",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Ogre Berserker",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "This creature attacks each combat if able.\nDash {3}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+}

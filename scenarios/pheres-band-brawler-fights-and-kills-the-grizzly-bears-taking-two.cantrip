@@ -1,0 +1,56 @@
+# Pheres-Band Brawler {4}{G}{G} 4/4: "When this creature enters, it fights up to one target creature you don't control." (CR 701.12).
+# Bot2's Grizzly Bears (2/2) dies to 4 damage, and Bot1's Brawler takes 2 back and survives as a 4/4 with 2 damage marked. Bot1 pays
+# six mana on turn 3: Black Lotus (three green), Mox Emerald, Mox Jet and the two Forests (one played each turn) pay the {4}{G}{G}.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Mox Emerald
+Mox Jet
+Pheres-Band Brawler
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pheres-Band Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Pheres-Band Brawler.Power = 4
+Bot1.Battlefield.Pheres-Band Brawler.Damage = 2

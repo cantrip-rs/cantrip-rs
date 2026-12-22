@@ -1,0 +1,55 @@
+# Blue Marvel, Adam Brashear: on turn 3 Bot1 draws for the turn, then casts Divination, which draws two cards. The second card
+# drawn that turn triggers Blue Marvel once, so it gets one +1/+1 counter and is a 4/6. The third card in that turn adds no second
+# counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Blue Marvel, Adam Brashear
+Divination
+Plains
+Island
+Island
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blue Marvel, Adam Brashear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Blue Marvel, Adam Brashear.Power = 4
+Bot1.Battlefield.Blue Marvel, Adam Brashear.Toughness = 6
+Bot1.Battlefield.Blue Marvel, Adam Brashear.Counters.PlusOnePlusOne = 1

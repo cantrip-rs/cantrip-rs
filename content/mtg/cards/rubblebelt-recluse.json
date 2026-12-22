@@ -1,0 +1,8 @@
+{
+  "name": "Rubblebelt Recluse",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Ogre Berserker",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "This creature attacks each combat if able."
+}

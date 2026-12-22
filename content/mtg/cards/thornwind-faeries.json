@@ -1,0 +1,11 @@
+{
+  "name": "Thornwind Faeries",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Faerie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{T}: This creature deals 1 damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

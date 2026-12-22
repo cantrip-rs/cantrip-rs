@@ -1,0 +1,41 @@
+# Iron Bully, "When this creature enters, put a +1/+1 counter on target creature." Turn 1 mana: Black Lotus (3) plus three Moxen (3)
+# pays for a Memnite (3) and then Iron Bully (3). Bully's ETB counter goes on the Memnite, which becomes a 2/2 (CR 122.1, 613.1f).
+# Bully itself stays a 1/1 with menace.
+
+[Bot1 Deck]
+Black Lotus
+Iron Bully
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Iron Bully.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Iron Bully.Keywords = Menace
+Bot1.Battlefield.Iron Bully.Power = 1

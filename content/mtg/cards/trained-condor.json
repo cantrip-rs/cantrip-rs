@@ -1,0 +1,11 @@
+{
+  "name": "Trained Condor",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, another target creature you control gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

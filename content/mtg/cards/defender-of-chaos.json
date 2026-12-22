@@ -1,0 +1,11 @@
+{
+  "name": "Defender of Chaos",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash\nProtection from white",
+  "keywords": [
+    "Flash"
+  ]
+}

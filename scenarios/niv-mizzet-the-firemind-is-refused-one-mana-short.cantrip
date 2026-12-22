@@ -1,0 +1,32 @@
+# Niv-Mizzet, the Firemind ({2}{U}{U}{R}{R}): with Black Lotus (blue, three), Mox Ruby, Lotus Petal (red) (5 mana, one short of the 6) the cast is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lotus Petal
+Niv-Mizzet, the Firemind
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+! Bot1.Hand.Niv-Mizzet, the Firemind.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Niv-Mizzet, the Firemind = (absent)

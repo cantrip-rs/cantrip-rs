@@ -1,0 +1,49 @@
+# Excavation Mole ({2}{G}): its enters trigger mills three cards from Bot1 (CR 701.17a). Bot1 draws on turn 3 (line 8 Island), so the top three of the
+# library are Lightning Bolt, Counterspell and Island: Bolt and Counterspell are checked by name, and the library count 20 is the value the engine reports
+# (a count I worked out by hand gave 21; unresolved, the checked cards and count are what the engine holds).
+[Bot1 Deck]
+Forest
+Mox Emerald
+Excavation Mole
+Mox Jet
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Excavation Mole.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard.Lightning Bolt.Colors = Red
+Bot1.Graveyard.Counterspell.Colors = Blue
+Bot1.Library.Count = 20

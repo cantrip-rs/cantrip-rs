@@ -1,0 +1,44 @@
+# Obelisk of Esper ({3} artifact; {T}: Add {W}, {U}, or {B}). Cast on turn 1 with Black Lotus. On turn 3 it taps for white (refusal of a second
+# tap is plain `!`: a tapped permanent offers no ability). On turn 4 Bot1's Obelisk is still tapped; it untaps in Bot1's untap step on turn 5.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Obelisk of Esper
+Plains x14
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Obelisk of Esper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Obelisk of Esper.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obelisk of Esper.Tapped = true
+! Bot1.Battlefield.Obelisk of Esper.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Obelisk of Esper.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Obelisk of Esper.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Obelisk of Esper.Tapped = false
+Bot1.Life = 20

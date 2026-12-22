@@ -1,0 +1,66 @@
+# Witching Well's "{3}{U}, Sacrifice this artifact: Draw two cards." (CR 602.2). The scry leaves Lightning Bolt then Counterspell on top, so the
+# two draws are those cards. Bot1 has four Islands on turn 7 (one per land drop, turns 1, 3, 5, 7). Expect: Witching Well in graveyard, Bolt and Counterspell in hand.
+[Bot1 Deck]
+Island
+Witching Well
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Witching Well.Cast
+Bot1.Pass
+Bot1.Arrange(Lightning Bolt; Counterspell |)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Witching Well.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Witching Well
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot1.Hand.Counterspell.Colors = Blue
+Bot1.Library.Count = 17

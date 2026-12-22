@@ -1,0 +1,49 @@
+# Dragonfly Suit has Flying: Bot2's Grizzly Bears (a ground creature, cast on turn 2 with Black Lotus's green) is refused as a blocker of the
+# crewed Suit on turn 5. The Suit's 3 damage goes through and Bot2 is at 17.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Dragonfly Suit
+Grizzly Bears
+Forest
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragonfly Suit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Dragonfly Suit.Activate
+Bot1.Attack(Dragonfly Suit > Bot2)
+! Bot2.Block(Grizzly Bears > Dragonfly Suit)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

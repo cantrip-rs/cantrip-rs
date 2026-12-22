@@ -1,0 +1,11 @@
+{
+  "name": "Plundering Predator",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you may discard a card. If you do, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

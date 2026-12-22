@@ -1,0 +1,39 @@
+# Dragon Blood ({3}, artifact; "{3}, {T}: Put a +1/+1 counter on target creature"). Cast on turn 1 with a Black Lotus (RRR) beside Memnite. With only Mox Ruby
+# and Mox Jet to pay (two mana, one short of {3}) the activation is refused (Mana: short) and Memnite stays 1/1; with the Mox Sapphire added (three mana)
+# it works and Memnite is 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Dragon Blood
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Dragon Blood.Activate(Bot1.Battlefield.Memnite; Mana: short)
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Dragon Blood.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Dragon Blood.Tapped = true

@@ -1,0 +1,33 @@
+# Darksteel Ingot is a colorless artifact with indestructible (the "destroy" half of the card): a colorless artifact on battlefield.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Darksteel Ingot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darksteel Ingot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darksteel Ingot.Colors = (absent)
+Bot1.Battlefield.Darksteel Ingot.Keywords = Indestructible

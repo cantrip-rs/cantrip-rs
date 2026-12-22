@@ -1,0 +1,11 @@
+{
+  "name": "Thunder Drake",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Elemental Drake",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast your second spell each turn, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

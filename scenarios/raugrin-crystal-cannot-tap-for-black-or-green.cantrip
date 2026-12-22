@@ -1,0 +1,32 @@
+# Raugrin Crystal makes only blue, red or white mana. On turn 3 the `!` lines show black and green are refused; the blue tap is offered and
+# is the only one that works: the pool holds {U} and the Crystal is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Raugrin Crystal
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Raugrin Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Raugrin Crystal.Activate(Color: Black)
+! Bot1.Battlefield.Raugrin Crystal.Activate(Color: Green)
+Bot1.Battlefield.Raugrin Crystal.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Raugrin Crystal.Tapped = true

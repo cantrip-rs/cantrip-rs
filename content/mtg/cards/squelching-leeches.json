@@ -1,0 +1,8 @@
+{
+  "name": "Squelching Leeches",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Leech",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Squelching Leeches's power and toughness are each equal to the number of Swamps you control."
+}

@@ -1,0 +1,42 @@
+# Faerie Vandal {1}{U} (1/2, flying, flash): "Whenever you draw your second card each turn, put a +1/+1 counter on this creature." On turn 3
+# Bot1 draws for the turn (1st card, the draw step), then cycles Haze of Pollen (2nd card): one counter, so Vandal is 2/3.
+
+[Bot1 Deck]
+Faerie Vandal
+Haze of Pollen
+Black Lotus
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faerie Vandal.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Haze of Pollen.Activate(Ability: Cycling)
+
+[Expect]
+Bot1.Battlefield.Faerie Vandal.Power = 2
+Bot1.Battlefield.Faerie Vandal.Toughness = 3
+Bot1.Graveyard = Haze of Pollen; Black Lotus

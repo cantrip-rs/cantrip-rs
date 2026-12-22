@@ -1,0 +1,46 @@
+# Sturmgeist (*/*, power and toughness equal to the cards in your hand): Bot2 casts it on turn 2 with an Island still in hand, so it is
+# alive. On turn 3 Bot1 casts Abigale and targets Bot2's Sturmgeist; the trigger makes it lose all abilities, so its power and toughness
+# become its lost values, 0/0. It dies to state-based actions (CR 704.5f) and goes to Bot2's graveyard. A 0/1 mutant would survive.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Abigale, Eloquent First-Year
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Island
+Sturmgeist
+Island x18
+
+[Actions]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sturmgeist.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Target(Sturmgeist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Sturmgeist

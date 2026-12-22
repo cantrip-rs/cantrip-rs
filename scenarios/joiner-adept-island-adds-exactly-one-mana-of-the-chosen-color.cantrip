@@ -1,0 +1,29 @@
+# Joiner Adept: "Lands you control have '{T}: Add one mana of any color.'" Bot1's Island, played on turn 1, taps for Red through the granted ability and adds exactly
+# one mana: the pool is {R} plus the {G} left over from Black Lotus (not a second {R}). Bolt then spends the {R} on Bot2 (20 -> 17), leaving only the {G}.
+
+[Bot1 Deck]
+Black Lotus
+Joiner Adept
+Island
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Joiner Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}{G}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

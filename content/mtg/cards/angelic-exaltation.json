@@ -1,0 +1,6 @@
+{
+  "name": "Angelic Exaltation",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control attacks alone, it gets +X/+X until end of turn, where X is the number of creatures you control."
+}

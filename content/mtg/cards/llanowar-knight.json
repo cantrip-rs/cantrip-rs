@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Knight",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Elf Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from black"
+}

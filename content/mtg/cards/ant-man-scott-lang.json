@@ -1,0 +1,8 @@
+{
+  "name": "Ant-Man, Scott Lang",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{4}: Put a +1/+1 counter on Ant-Man."
+}

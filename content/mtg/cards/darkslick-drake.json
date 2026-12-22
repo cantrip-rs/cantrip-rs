@@ -1,0 +1,11 @@
+{
+  "name": "Darkslick Drake",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Phyrexian Drake",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature dies, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

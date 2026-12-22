@@ -1,0 +1,37 @@
+# Obelisk of Bant, {3} artifact: "{T}: Add {G}, {W}, or {U}." Its white is spendable: tapped for {W}, it casts Savannah Lions ({W}).
+# Mox Pearl, Mox Jet and Mox Sapphire pay the Obelisk's {3}.
+
+[Bot1 Deck]
+Obelisk of Bant
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Obelisk of Bant.Cast
+Bot1.Pass
+Bot1.Battlefield.Obelisk of Bant.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Obelisk of Bant.Tapped = true
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Colors = White

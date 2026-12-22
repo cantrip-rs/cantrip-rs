@@ -1,0 +1,8 @@
+{
+  "name": "Nebelgast Beguiler",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "{W}, {T}: Tap target creature."
+}

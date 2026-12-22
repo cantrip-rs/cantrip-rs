@@ -1,0 +1,8 @@
+{
+  "name": "Akroan Mastiff",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: Tap target creature."
+}

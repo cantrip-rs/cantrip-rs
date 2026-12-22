@@ -1,0 +1,11 @@
+{
+  "name": "Battle Rampart",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Wall",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Defender\n{T}: Target creature gains haste until end of turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

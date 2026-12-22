@@ -1,0 +1,34 @@
+# Shroud (CR 702.18) means Bot2 cannot target Sphinx of Jwar Isle, so a Lightning Bolt with enough red mana is still refused and the Sphinx stays on the battlefield as a 5/5.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Sphinx of Jwar Isle
+Island x2
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of Jwar Isle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sphinx of Jwar Isle)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sphinx of Jwar Isle.Power = 5

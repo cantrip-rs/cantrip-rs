@@ -1,0 +1,11 @@
+{
+  "name": "Blood Researcher",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Vampire Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever you gain life, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Menace"
+  ]
+}

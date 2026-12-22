@@ -1,0 +1,28 @@
+# Syr Faren, the Hengehammer ({G}{G}): with Mox Pearl, Mox Emerald (2 mana, but only one green mana of the two it needs) the cast is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Syr Faren, the Hengehammer
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Syr Faren, the Hengehammer.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Syr Faren, the Hengehammer = (absent)

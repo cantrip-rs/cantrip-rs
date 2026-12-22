@@ -1,0 +1,36 @@
+# Gilded Pinions {2}, equip {2} (CR 702.6a, 602.2b): two Moxen pay for the Pinions on turn 1, so its Treasure token (one mana, CR 111.10a) is the only untapped
+# source left and the equip onto Memnite is refused one mana short (Mana: short), the Treasure still there. On turn 3 the Moxen untap and the equip is paid.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Gilded Pinions
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gilded Pinions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gilded Pinions.Activate(Bot1.Battlefield.Memnite; Mana: short)
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gilded Pinions.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Gilded Pinions.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Battlefield.Treasure Token.Tapped = false

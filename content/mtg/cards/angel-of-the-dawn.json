@@ -1,0 +1,11 @@
+{
+  "name": "Angel of the Dawn",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Rummaging Goblin",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Discard a card: Draw a card."
+}

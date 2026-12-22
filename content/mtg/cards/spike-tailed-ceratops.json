@@ -1,0 +1,8 @@
+{
+  "name": "Spike-Tailed Ceratops",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This creature can block an additional creature each combat."
+}

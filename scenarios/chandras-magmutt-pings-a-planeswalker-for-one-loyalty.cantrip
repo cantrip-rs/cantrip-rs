@@ -1,0 +1,51 @@
+# Chandra's Magmutt's tap ability targets Bot2's Liliana of the Veil (cast on turn 6 with three Swamps, loyalty 3) on turn 7: Liliana drops
+# to 2 loyalty and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Mountain
+Forest
+Chandra's Magmutt
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swamp
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chandra's Magmutt.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Chandra's Magmutt.Activate(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2

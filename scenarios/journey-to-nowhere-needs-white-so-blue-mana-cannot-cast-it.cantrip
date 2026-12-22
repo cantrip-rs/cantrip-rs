@@ -1,0 +1,31 @@
+# Journey to Nowhere costs {1}{W}. Bot1 has only Mox Sapphire (blue) and an Island (blue) on turn 3, so the cast is refused
+# (no white source). Nothing is exiled and Journey stays in hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Journey to Nowhere
+Island x5
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Journey to Nowhere.Cast(Mana: short)
+? Exile =
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Battlefield.Ornithopter.Power = 0

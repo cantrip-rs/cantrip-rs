@@ -1,0 +1,36 @@
+# Undead Hand Ninja's trigger needs creature cards: Bot1's Lightning Bolt goes to the graveyard, Bot2 takes 3 (17), and Tormod's Crypt
+# exiles the Bolt without triggering the Ninja, so Bot1 stays at 20.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Undead Hand Ninja
+Tormod's Crypt
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Undead Hand Ninja.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

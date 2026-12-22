@@ -1,0 +1,8 @@
+{
+  "name": "Disciple of the Old Ways",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}: This creature gains first strike until end of turn."
+}

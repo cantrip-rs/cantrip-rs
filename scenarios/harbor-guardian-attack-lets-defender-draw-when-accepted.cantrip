@@ -1,0 +1,42 @@
+# Harbor Guardian ({2}{W}{U}, 3/4 reach): cast on turn 3. Attacking on turn 5, Bot2 (7 cards in hand) may draw and accepts:
+# its hand grows to 8 and Bot2 takes 3 (17).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Harbor Guardian
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Harbor Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Harbor Guardian > Bot2)
+Bot2.Accept
+
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 8

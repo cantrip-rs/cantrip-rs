@@ -1,0 +1,11 @@
+{
+  "name": "Valkyrior Skyrider",
+  "manaCost": "{4}{W}",
+  "type": "Creature — God Warrior Hero",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, you gain 4 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

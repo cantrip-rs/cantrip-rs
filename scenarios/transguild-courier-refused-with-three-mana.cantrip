@@ -1,0 +1,33 @@
+# Transguild Courier {4} 3/3 artifact creature (generic cost only, CR 202.1). Three Moxen are one mana short of {4}, so the cast
+# is refused; a fourth Mox (Mox Ruby, cast after the refusal) makes it castable, and the Courier then resolves as a 3/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Transguild Courier
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Transguild Courier.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Transguild Courier.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Transguild Courier.Power = 3
+Bot1.Battlefield.Transguild Courier.Toughness = 3
+Bot1.Hand.Count = 2

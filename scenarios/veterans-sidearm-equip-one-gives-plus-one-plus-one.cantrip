@@ -1,0 +1,36 @@
+# Veteran's Sidearm {2} equipment: "Equipped creature gets +1/+1" (CR 613.4c), equip {1}. Turn 1 Black Lotus (3) pays for the Sidearm (2)
+# and its equip (1) onto Memnite: Memnite is 2/2 and hits for two on turn 3 (Bot2 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Veteran's Sidearm
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Veteran's Sidearm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Veteran's Sidearm.Activate(Memnite)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Veteran's Sidearm.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

@@ -1,0 +1,41 @@
+# Dictate of Karametra ({3}{G}{G}) on turn 3 with only Black Lotus (3) and one Forest (1) = 4 mana is refused with `Mana: short`. It stays in hand,
+# and the Expect confirms Bot1 has no Dictate on the battlefield (life totals unchanged).
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Dictate of Karametra
+Grizzly Bears
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Dictate of Karametra.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,11 @@
+{
+  "name": "Pegasus Courser",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Pegasus",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, another target attacking creature gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Scroll Thief",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to a player, draw a card."
+}

@@ -1,0 +1,51 @@
+# Restrain ({2}{W}, instant): "Prevent all combat damage that would be dealt by target attacking creature this turn. Draw a card." Bot2's
+# Grizzly Bears (cast on turn 2 with Black Lotus's green) attacks Bot1 on turn 4. Bot1 pays {2}{W} with its own Lotus (white) and
+# Restrain prevents the Bears' damage; the draw takes the top card (Lightning Bolt), leaving Counterspell as the only library card, and
+# Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Restrain
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Restrain.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library = Counterspell
+Bot1.Graveyard.Restrain.Colors = White

@@ -1,0 +1,58 @@
+# Pyroceratops (2/3 Trample): cast on turn 1, it attacks on turn 3 and Bot2's Memnite (1/1) blocks. It assigns 1 damage to the Memnite and tramples the other 1
+# to Bot2 (20 -> 19) (CR 702.19b); the Memnite dies and the Pyroceratops (1 damage on a 3-toughness body) survives.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Pyroceratops
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyroceratops.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Pyroceratops > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Pyroceratops)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Pyroceratops.Damage = 1

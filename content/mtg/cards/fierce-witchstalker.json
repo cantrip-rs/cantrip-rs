@@ -1,0 +1,11 @@
+{
+  "name": "Fierce Witchstalker",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Wolf",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhen this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+  "keywords": [
+    "Trample"
+  ]
+}

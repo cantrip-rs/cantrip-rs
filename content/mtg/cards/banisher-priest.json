@@ -1,0 +1,8 @@
+{
+  "name": "Banisher Priest",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield."
+}

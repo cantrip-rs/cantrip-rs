@@ -1,0 +1,50 @@
+# Thunderclap Wyvern ({2}{W}{U}; Flash, flying; other creatures you control with flying get +1/+1). Black Lotus (white) and Mox Sapphire (blue) pay for it on turn 1.
+# Bot1's Ornithopter (0/2 flyer) becomes 1/3; Bot1's Memnite (no flying) stays 1/1; Bot2's Ornithopter (an opponent's flyer) stays 0/2; the Wyvern itself
+# stays 2/3, because the bonus is for other creatures only (CR 613.4c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thunderclap Wyvern
+Ornithopter
+Memnite
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thunderclap Wyvern.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Thunderclap Wyvern.Power = 2
+Bot1.Battlefield.Thunderclap Wyvern.Toughness = 3
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

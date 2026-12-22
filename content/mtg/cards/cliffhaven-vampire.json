@@ -1,0 +1,11 @@
+{
+  "name": "Cliffhaven Vampire",
+  "manaCost": "{2}{W}{B}",
+  "type": "Creature — Vampire Warrior Ally",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you gain life, each opponent loses 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

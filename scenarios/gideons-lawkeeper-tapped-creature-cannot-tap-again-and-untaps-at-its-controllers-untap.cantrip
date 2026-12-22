@@ -1,0 +1,47 @@
+# Gideon's Lawkeeper ({W}, {W}, {T}: Tap target creature). On turn 3 Bot1 taps Bot2's Grizzly Bears with the ability. A second activation is refused
+# (the creature is tapped, CR 602.2). On turn 4 Bot2's untap step untaps the Bears, so the tap does not persist.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Gideon's Lawkeeper
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gideon's Lawkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Gideon's Lawkeeper.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+! Bot1.Battlefield.Gideon's Lawkeeper.Activate(Bot2.Battlefield.Grizzly Bears; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Gideon's Lawkeeper.Tapped = true
+Bot2.Life = 20

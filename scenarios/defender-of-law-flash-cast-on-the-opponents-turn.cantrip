@@ -1,0 +1,25 @@
+# Defender of Law has flash (CR 702.8a): Bot1 keeps Black Lotus on the battlefield through its own turn 1 and casts Defender of Law ({2}{W}) on Bot2's turn 2,
+# once Bot2 has passed. The cast is offered and resolves on the opponent's turn, so the Defender is a 2/1 on the battlefield and Black Lotus is gone.
+[Bot1 Deck]
+Black Lotus
+Defender of Law
+Island x25
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Defender of Law.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Defender of Law.Power = 2
+Bot1.Battlefield.Defender of Law.Toughness = 1
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Defender of Law.Keywords = Flash

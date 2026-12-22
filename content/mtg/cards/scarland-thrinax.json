@@ -1,0 +1,8 @@
+{
+  "name": "Scarland Thrinax",
+  "manaCost": "{B}{R}{G}",
+  "type": "Creature — Lizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice a creature: Put a +1/+1 counter on this creature."
+}

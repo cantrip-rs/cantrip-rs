@@ -1,0 +1,12 @@
+{
+  "name": "Escarpment Fortress",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Wall",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Defender (This creature can't attack.)\nReach (This creature can block creatures with flying.)\nOther creatures you control get +1/+0.\nWhenever you attack with two or more creatures, draw a card.",
+  "keywords": [
+    "Defender",
+    "Reach"
+  ]
+}

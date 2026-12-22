@@ -1,0 +1,37 @@
+# Zhalfirin Void's scry 1 keeps Grizzly Bears on top, so Bot1 draws it on turn 3. Void's {T}: Add {C} (colourless) plus an Island
+# cannot pay the Bears' {1}{G} because the green is missing: the cast is refused.
+
+[Bot1 Deck]
+Zhalfirin Void
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Zhalfirin Void.Play
+Bot1.Arrange(Grizzly Bears | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Zhalfirin Void.Activate
+? Bot1.Mana = {C}
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Library.Top = Forest

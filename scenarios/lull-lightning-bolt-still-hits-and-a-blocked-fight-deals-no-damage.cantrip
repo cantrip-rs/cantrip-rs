@@ -1,0 +1,65 @@
+# Lull (prevent all combat damage that would be dealt this turn): it stops combat damage only (CR 615, 510.2). Cast on turn 3 before combat, a Lightning
+# Bolt at Bot2 still deals its 3 (noncombat damage is not prevented: 17). Bot1's Memnite (1/1) attacks and Bot2's Grizzly Bears (2/2) blocks:
+# neither deals damage, so the Memnite survives and the Bears has no damage marked, and damage by both sides' creatures was prevented.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Jet
+Memnite
+Lull
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Damage = 0

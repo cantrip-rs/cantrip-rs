@@ -1,0 +1,31 @@
+# Atlantean Skirmisher: "Whenever this creature attacks, it connives." On turn 3 the connive draws an Island and Bot1 discards the
+# nonland Lightning Bolt drawn in the draw step, so a +1/+1 counter goes on it: 2/3, dealing 2 (CR 701.50a).
+
+[Bot1 Deck]
+Black Lotus
+Atlantean Skirmisher
+Island x5
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Atlantean Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Atlantean Skirmisher > Bot2)
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Atlantean Skirmisher.Power = 2
+Bot1.Battlefield.Atlantean Skirmisher.Toughness = 3
+Bot1.Graveyard = Lightning Bolt; Black Lotus

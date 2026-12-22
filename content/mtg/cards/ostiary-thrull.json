@@ -1,0 +1,8 @@
+{
+  "name": "Ostiary Thrull",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Thrull",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: Tap target creature."
+}

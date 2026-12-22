@@ -1,0 +1,58 @@
+# Cliffhaven Kitesail equip: cast on turn 1 with Mox Pearl while Bot1 has no creature (its enters trigger has no target), Savannah Lions cast on turn 3 with
+# Plains, then on turn 5 Bot1 pays equip with Mox Pearl, Island and Swamp and attaches it to the Lions. Equip {2} is paid and the Lions gains flying.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Cliffhaven Kitesail
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cliffhaven Kitesail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Cliffhaven Kitesail.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cliffhaven Kitesail.AttachedTo = Savannah Lions
+Bot1.Battlefield.Savannah Lions.Keywords = Flying

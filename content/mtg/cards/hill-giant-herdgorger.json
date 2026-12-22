@@ -1,0 +1,8 @@
+{
+  "name": "Hill Giant Herdgorger",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Giant",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "When this creature enters, you gain 3 life."
+}

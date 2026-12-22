@@ -1,0 +1,42 @@
+# Bloodthirsty Aerialist (2/3 flying, {1}{B}{B}): "whenever you gain life, put a +1/+1 counter on this creature". Bot1 casts it
+# on turn 1 with Black Lotus (black), then Healing Salve (gain 3 life, {W} from Mox Pearl): Bot1 20 -> 23 and the Aerialist
+# gets a counter, 3/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Bloodthirsty Aerialist
+Healing Salve
+Island x21
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodthirsty Aerialist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodthirsty Aerialist.Power = 2
+? Bot1.Battlefield.Bloodthirsty Aerialist.Toughness = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Bloodthirsty Aerialist.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Bloodthirsty Aerialist.Power = 3
+? Bot1.Battlefield.Bloodthirsty Aerialist.Toughness = 4
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Bloodthirsty Aerialist.Power = 3
+Bot1.Battlefield.Bloodthirsty Aerialist.Toughness = 4

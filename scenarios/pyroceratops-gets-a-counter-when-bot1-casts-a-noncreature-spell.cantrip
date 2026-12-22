@@ -1,0 +1,58 @@
+# Pyroceratops (2/3 {3}{R}; Trample; whenever you cast a noncreature spell, put a +1/+1 counter on it). Four Moxen and a Mountain pay {3}{R} on turn 1 (the
+# Moxen are cast before the Pyroceratops exists, so they put no counter on it). On turn 3 Black Lotus is cast, a noncreature spell: the Pyroceratops
+# gets a counter: its 2/3 base becomes 3/4.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Pyroceratops
+Black Lotus
+Mountain x13
+
+[Bot2 Deck]
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyroceratops.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyroceratops.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyroceratops.Power = 3
+
+[Expect]
+Bot1.Battlefield.Pyroceratops.Power = 3
+Bot1.Battlefield.Pyroceratops.Toughness = 4
+Bot1.Life = 20

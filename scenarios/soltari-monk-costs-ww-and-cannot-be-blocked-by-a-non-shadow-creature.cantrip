@@ -1,0 +1,55 @@
+# Soltari Monk ({W}{W}, 2/1, protection from black, shadow): cast on turn 1 with Plains plus Mox Pearl. On turn 3 the attack is not blocked by
+# Savannah Lions, which has no shadow, so Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Soltari Monk
+Mountain
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soltari Monk > Bot2)
+! Bot2.Block(Savannah Lions > Soltari Monk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Soltari Monk.Power = 2
+Bot1.Battlefield.Soltari Monk.Toughness = 1

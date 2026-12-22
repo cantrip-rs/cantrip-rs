@@ -1,0 +1,41 @@
+# Dragon's Claw {2}, artifact: "Whenever a player casts a red spell, you may gain 1 life." Bot1 controls the Claw. Bot2 casts a
+# Lightning Bolt at Bot1 on turn 2 (Mountain paying {R}): the Bolt deals 3 (20 -> 17), then Bot1 accepts the "may" and gains 1 (-> 18).
+# Bot2, the caster, stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Dragon's Claw
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon's Claw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

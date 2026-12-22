@@ -1,0 +1,11 @@
+{
+  "name": "Char-Rumbler",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": -1,
+  "toughness": 3,
+  "oracleText": "Double strike\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

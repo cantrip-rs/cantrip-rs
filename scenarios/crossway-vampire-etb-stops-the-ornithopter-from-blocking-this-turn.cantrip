@@ -1,0 +1,53 @@
+# Crossway Vampire ({1}{R}{R}, 3/2; ETB: target creature can't block this turn). Cast on turn 3 with two Mountains and Mox Jet, ETB
+# targeting Ornithopter. Memnite attacks; the Ornithopter's block is refused, so Bot2 takes one and stays at 19.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Memnite
+Crossway Vampire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crossway Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19

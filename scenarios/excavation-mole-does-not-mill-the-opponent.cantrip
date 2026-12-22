@@ -1,0 +1,47 @@
+# Excavation Mole's mill three is "When this creature enters, mill three cards" for its controller only (CR 701.17a). Bot2 draws on turn 2 and
+# keeps 12 library cards; Mole's trigger on turn 3 mills Bot1 only. Expect: Bot2 has eight cards at its turn-2 cleanup and discards one, so its graveyard holds one card, not zero; the library stays 12, which shows no mill.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Excavation Mole
+Mox Jet
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Excavation Mole.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 12
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 3

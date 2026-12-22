@@ -1,0 +1,48 @@
+# Lightning Dragon's echo: on turn 5 Bot1 declines to pay {2}{R}{R}, so the Dragon is sacrificed in its upkeep (graveyard = Lightning
+# Dragon) and Bot2 takes nothing (20).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Lightning Dragon
+Mountain
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Dragon.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Lightning Dragon
+Bot1.Battlefield.Lightning Dragon = (absent)

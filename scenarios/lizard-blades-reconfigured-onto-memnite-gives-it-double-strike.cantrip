@@ -1,0 +1,38 @@
+# Lizard Blades: "Equipped creature has double strike. Reconfigure {2}." Turn 1 Bot1 casts Blades (Ruby and an Island) and Memnite (0).
+# On turn 3 Island and Ruby pay Reconfigure {2} to attach the Blades to Memnite: the Memnite attacks with double strike for 2, Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Mox Ruby
+Lizard Blades
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lizard Blades.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lizard Blades.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lizard Blades.Types = Artifact
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

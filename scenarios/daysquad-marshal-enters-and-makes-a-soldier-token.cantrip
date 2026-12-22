@@ -1,0 +1,46 @@
+# Daysquad Marshal {3}{W}, 3/3: "When this creature enters, create a 1/1 white Human Soldier creature token." Cast on turn 1 with
+# Mox Pearl (W) and three more Moxen (Sapphire, Jet, Ruby) for {3}{W}. The Marshal is 3/3 and Bot1 gets one 1/1 white Human Soldier.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Daysquad Marshal
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Daysquad Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+
+[Expect]
+Bot1.Battlefield.Daysquad Marshal.Power = 3
+Bot1.Battlefield.Daysquad Marshal.Toughness = 3
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Human Soldier Token.Toughness = 1
+Bot1.Battlefield.Human Soldier Token.Colors = White

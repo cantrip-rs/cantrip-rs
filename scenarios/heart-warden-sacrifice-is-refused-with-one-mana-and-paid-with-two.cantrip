@@ -1,0 +1,30 @@
+# Heart Warden: "{2}, Sacrifice this creature: Draw a card" (CR 118.1, 601.2f). Black Lotus's three green pay the Warden ({1}{G}) and leave one, so
+# the sacrifice is refused (Mana: short); Mox Jet adds the second and the Warden is sacrificed to draw. The Warden is summoning sick, so it cannot tap for mana itself.
+
+[Bot1 Deck]
+Heart Warden
+Black Lotus
+Mox Jet
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Heart Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Heart Warden.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Heart Warden.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Heart Warden; Black Lotus
+Bot1.Hand.Count = 5

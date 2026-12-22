@@ -1,0 +1,38 @@
+# Drudge Reavers' regeneration needs {B}. Black Lotus pays the Reavers' {B} on turn 1 and is sacrificed; the Plains (the other
+# half of {3}{B}) makes only white. On turn 4 the regeneration is refused and the Bolt kills the Reavers.
+
+[Bot1 Deck]
+Black Lotus
+Drudge Reavers
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Drudge Reavers.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Drudge Reavers)
+! Bot1.Battlefield.Drudge Reavers.Activate(Ability: Regenerate; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Drudge Reavers; Black Lotus

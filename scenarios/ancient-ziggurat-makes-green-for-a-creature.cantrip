@@ -1,0 +1,21 @@
+# Ancient Ziggurat: "{T}: Add one mana of any color. Spend this mana only to cast a creature spell." Turn 1 the land's green pays for Elvish Herder ({G}).
+
+[Bot1 Deck]
+Ancient Ziggurat
+Elvish Herder
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Ancient Ziggurat.Play
+Bot1.Battlefield.Ancient Ziggurat.Activate(Color: Green)
+Bot1.Hand.Elvish Herder.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Herder.Power = 1
+Bot1.Battlefield.Elvish Herder.Toughness = 1

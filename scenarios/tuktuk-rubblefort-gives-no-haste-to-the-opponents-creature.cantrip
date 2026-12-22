@@ -1,0 +1,41 @@
+# Tuktuk Rubblefort, "Creatures you control have haste": only its controller's creatures (CR 613.1f). Bot1 casts it on turn 1 with
+# Black Lotus (R x3). Bot2 casts a Memnite on turn 2 and a second one on turn 4. On turn 4 the first Memnite can attack, but the
+# fresh one is summoning-sick and gets no haste from Bot1's Rubblefort, so its attack is refused (CR 302.6); only the old Memnite
+# attacks (20 -> 19). The first Memnite is there so that the attack step is offered at all.
+
+[Bot1 Deck]
+Black Lotus
+Tuktuk Rubblefort
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk Rubblefort.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite#2 > Bot1)
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Tuktuk Rubblefort.Power = 0

@@ -1,0 +1,50 @@
+# Cunning Sparkmage ({2}{R}, 0/1, Haste, "{T}: This creature deals 1 damage to any target."): cast on turn 3 and pinged the same turn
+# (haste). The 1 damage goes to Bot2: 20 -> 19. The Sparkmage is tapped, so a second ping in the same turn is refused.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mox Ruby
+Cunning Sparkmage
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Cunning Sparkmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cunning Sparkmage.Keywords = Haste
+Bot1.Battlefield.Cunning Sparkmage.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+! Bot1.Battlefield.Cunning Sparkmage.Activate(Bot2; Cost: short)
+? Bot1.Battlefield.Cunning Sparkmage.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Cunning Sparkmage.Tapped = true
+Bot1.Battlefield.Cunning Sparkmage.Toughness = 1

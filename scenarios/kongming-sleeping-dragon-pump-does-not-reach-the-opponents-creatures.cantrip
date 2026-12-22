@@ -1,0 +1,53 @@
+# Kongming, "Sleeping Dragon": its "Other creatures you control" (CR 613.4c) reaches only Bot1's own creatures: Bot2's Memnite stays 1/1 after Kongming resolves on turn 3.
+# Bot2 casts Memnite on turn 2. Expect: Memnite is 1/1, Kongming is on the battlefield.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Plains
+Mox Jet
+Mox Ruby
+Kongming, "Sleeping Dragon"
+Island
+Counterspell
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kongming, "Sleeping Dragon".Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1

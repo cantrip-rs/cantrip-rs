@@ -1,0 +1,8 @@
+{
+  "name": "Honey Mammoth",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Elephant",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, you gain 4 life."
+}

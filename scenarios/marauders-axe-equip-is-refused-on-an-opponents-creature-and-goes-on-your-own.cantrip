@@ -1,0 +1,44 @@
+# Marauder's Axe: "Equip {2}: Attach to target creature you control" (CR 702.6a, 301.5c). With Bot2's Ornithopter and Bot1's Ornithopter both on the battlefield and the
+# mana to pay, equipping Bot2's creature is refused; equipping Bot1's own Ornithopter is offered and gives it +2/+0 (Bot2's Ornithopter stays 0/2).
+
+[Bot1 Deck]
+Marauder's Axe
+Ornithopter
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Memnite
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Marauder's Axe.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Marauder's Axe.Activate(Bot2.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Battlefield.Marauder's Axe.Activate(Ability: Equip; Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Marauder's Axe.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

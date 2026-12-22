@@ -1,0 +1,38 @@
+# Undercity Shade has fear (Oracle): an artifact creature may block it. Bot2's
+# Memnite is an artifact, so the block is allowed. Shade (1/1) and Memnite
+# (1/1) both die, and Bot2 stays at 20.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Undercity Shade
+Island x3
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undercity Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Undercity Shade > Bot2)
+Bot2.Block(Memnite > Undercity Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Undercity Shade = (absent)

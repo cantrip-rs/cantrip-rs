@@ -1,0 +1,37 @@
+# Ashmouth Hound (2/1) deals 1 damage to the creature it is blocked by
+# (Oracle: whenever it blocks or becomes blocked by a creature).
+# Shorecomber Crab (0/4, no abilities) blocks it. The trigger deals 1 and
+# the Hound's 2 combat damage deals 2, so the Crab survives with 3 damage.
+# If the trigger dealt 2 instead, the Crab would have 4 damage and die.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Ashmouth Hound
+Island x20
+[Bot2 Deck]
+Black Lotus
+Shorecomber Crab
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashmouth Hound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Shorecomber Crab.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ashmouth Hound > Bot2)
+Bot2.Block(Shorecomber Crab > Ashmouth Hound)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Shorecomber Crab.Power = 0
+Bot1.Battlefield.Ashmouth Hound.Power = 2

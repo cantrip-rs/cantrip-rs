@@ -1,0 +1,30 @@
+# Shu Grain Caravan's "you gain 2 life" is for its controller only: Bot2 casts it on turn 2 with Black Lotus and gains 2 (20 -> 22);
+# Bot1 stays at 20.
+
+[Bot1 Deck]
+Island x7
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shu Grain Caravan
+Island x5
+Island x15
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: White)
+Bot2.Hand.Shu Grain Caravan.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 22
+Bot1.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Bloodrock Cyclops",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Cyclops",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature attacks each combat if able."
+}

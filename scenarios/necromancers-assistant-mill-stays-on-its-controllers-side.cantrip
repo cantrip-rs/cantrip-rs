@@ -1,0 +1,33 @@
+# Necromancer's Assistant mills its controller only: Bot1's graveyard holds
+# the three milled cards, and Bot2's graveyard stays empty (Bot2 plays an
+# Island on turn 2 so its hand-size discard does not add a card there).
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Necromancer's Assistant
+Island x20
+[Bot2 Deck]
+Island x21
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Necromancer's Assistant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 0

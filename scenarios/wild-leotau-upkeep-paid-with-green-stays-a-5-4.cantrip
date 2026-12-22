@@ -1,0 +1,44 @@
+# Wild Leotau {2}{G}{G}, 5/4: "At the beginning of your upkeep, sacrifice this creature unless you pay {G}." Turn 1: Forest and Black Lotus. Turn 3: Forest;
+# Black Lotus gives GGG and the other Forest pays the last {G}, casting the Leotau. Turn 5 upkeep: a Forest untapped by the untap step pays {G}, so the Leotau stays as a 5/4.
+
+[Bot1 Deck]
+Black Lotus
+Wild Leotau
+Forest
+Forest
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Leotau.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Wild Leotau.Power = 5
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wild Leotau.Power = 5
+Bot1.Battlefield.Wild Leotau.Toughness = 4
+Bot1.Graveyard = Black Lotus

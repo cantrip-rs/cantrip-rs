@@ -1,0 +1,33 @@
+# Chronomaton: cast {1}, ability {1}, {T}. Turn 1: the Moxen are cast and Chronomaton is cast. Turn 3: all but 0 sources are tapped away, so the ability is one mana short and refused. Turn 5: the ability is paid for and takes effect. 
+
+[Bot1 Deck]
+Chronomaton
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chronomaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Chronomaton.Activate(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Chronomaton.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chronomaton.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Chronomaton.Power = 2

@@ -1,0 +1,28 @@
+# Battle Rampart ({2}{R}): with Mox Pearl, Mox Ruby (2 mana, one short of the 3) the cast is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Battle Rampart
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Battle Rampart.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Battle Rampart = (absent)

@@ -1,0 +1,38 @@
+# Liliana's Elite {2}{B} 1/1: "This creature gets +1/+1 for each creature card in your graveyard." (CR 613.4c, layer 7c). Bot2's Shock
+# kills Bot1's Ornithopter on turn 2; Bot1 then casts the Elite on turn 3 with Black Lotus's three black. One creature card is in the
+# graveyard, so the Elite is a 2/2. The Lotus, a non-creature card, goes to the graveyard too and is not counted.
+
+[Bot1 Deck]
+Black Lotus
+Liliana's Elite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Shock
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Elite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Ornithopter
+Bot1.Battlefield.Liliana's Elite.Power = 2
+Bot1.Battlefield.Liliana's Elite.Toughness = 2

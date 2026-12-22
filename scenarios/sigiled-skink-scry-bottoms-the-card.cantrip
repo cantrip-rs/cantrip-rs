@@ -1,0 +1,40 @@
+# Sigiled Skink (2/1): on turn 3 the Island is drawn, then the attack trigger's scry 1 sees a Plains, which Bot1 puts on the
+# bottom. The turn-5 draw is the Forest beneath the Island and Plains, so the Forest is played and the Plains never reaches the
+# battlefield. Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Sigiled Skink
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Plains
+Forest
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sigiled Skink.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sigiled Skink > Bot2)
+Bot1.Arrange( | Plains)
+[Bot1.Main2]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Ruby; Mountain; Sigiled Skink; Forest

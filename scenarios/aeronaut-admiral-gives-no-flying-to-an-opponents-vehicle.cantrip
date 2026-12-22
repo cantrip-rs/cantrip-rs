@@ -1,0 +1,74 @@
+# Aeronaut Admiral: "Vehicles you control have flying." Only the Admiral's controller's Vehicles fly (CR 702.9a, 611.3a).
+# Bot1 controls the Admiral and a Memnite. Bot2 casts Savannah Lions and Spotcycle Scouter (a 3/2 Vehicle, Crew 1, no flying),
+# crews it with the Lions on turn 4 and attacks, and Bot1's ground Memnite is allowed to block it and dies to its 3 damage.
+# If the Admiral gave flying to every Vehicle, the Memnite could not block and Bot1 would be at 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Aeronaut Admiral
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Savannah Lions
+Spotcycle Scouter
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aeronaut Admiral.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Spotcycle Scouter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island; Island | )
+[T4 Bot2.Main1]
+Bot2.Battlefield.Spotcycle Scouter.Activate(Ability: Crew)
+Bot2.Choose(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Spotcycle Scouter > Bot1)
+Bot1.Block(Memnite > Spotcycle Scouter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Aeronaut Admiral.Power = 3
+Bot1.Graveyard = Memnite
+Bot2.Battlefield.Savannah Lions.Tapped = true

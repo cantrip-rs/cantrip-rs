@@ -1,0 +1,49 @@
+# Ghostly Changeling {2}{B} is a 2/2 Changeling with "{1}{B}: This creature gets +1/+1 until end of turn." Turn 1 Bot1 casts it off Black Lotus.
+# On turn 3 Bot1 taps two Swamps to pump once and attacks an empty board: the 3/3 connects for 3 (Bot2 to 17). On turn 5 the Changeling is a 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Ghostly Changeling
+Swamp x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghostly Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Ghostly Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghostly Changeling.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ghostly Changeling > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ghostly Changeling.Power = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ghostly Changeling.Power = 2
+Bot1.Battlefield.Ghostly Changeling.Toughness = 2
+Bot1.Battlefield.Ghostly Changeling.Keywords = Changeling

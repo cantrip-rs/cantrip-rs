@@ -1,0 +1,51 @@
+# Liliana's Specter (2/1 flying) attacks on turn 3 and Bot2's Ornithopter (0/2 flying, cast on turn 2 with Mox Sapphire + Island) blocks.
+# The Specter deals 2 damage: lethal to the 0/2 Ornithopter, which dies. The Ornithopter deals 0, so the Specter takes no damage and
+# stays a 2/1. Bot2 takes no combat damage (20 stays 20). Bot2 discarded its first card (an Island) to the ETB, so its graveyard holds
+# the Island and the dead Ornithopter: 2 cards.
+
+[Bot1 Deck]
+Black Lotus
+Liliana's Specter
+Island x21
+
+[Bot2 Deck]
+Island x5
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Specter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Count = 3
+Bot1.Attack(Liliana's Specter > Bot2)
+Bot2.Block(Ornithopter > Liliana's Specter)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Liliana's Specter.Damage = 0
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Liliana's Specter.Toughness = 1

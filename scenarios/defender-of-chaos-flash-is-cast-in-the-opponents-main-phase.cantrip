@@ -1,0 +1,33 @@
+# Defender of Chaos has flash (CR 702.8a): on turn 2, in Bot2's main phase, Bot1 casts it from the untapped Mox Ruby, Mox Sapphire, Mox Jet and it resolves onto the battlefield, a 2/1. Without flash the cast is not offered outside Bot1's own main phase.
+
+[Bot1 Deck]
+Defender of Chaos
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defender of Chaos.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Defender of Chaos.Power = 2
+Bot1.Battlefield.Defender of Chaos.Toughness = 1

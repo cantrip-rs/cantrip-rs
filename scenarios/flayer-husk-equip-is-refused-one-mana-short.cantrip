@@ -1,0 +1,36 @@
+# Flayer Husk's equip {2}: on turn 3 Bot1 pays Savannah Lions ({W}) with the Plains, which leaves exactly one untapped source (Mox Pearl). Equip to the Lions is
+# refused one mana short, and the Husk stays on the Germ.
+
+[Bot1 Deck]
+Mox Pearl
+Flayer Husk
+Savannah Lions
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Flayer Husk.Activate(Ability: Equip; Savannah Lions; Mana: short)
+[Expect]
+Bot1.Battlefield.Flayer Husk.AttachedTo = Phyrexian Germ Token
+Bot1.Battlefield.Savannah Lions.Power = 2

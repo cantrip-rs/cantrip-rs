@@ -1,0 +1,60 @@
+# Tattered Apparition {3}{B} is a 2/2 Shade with flying and "{1}{B}: This creature gets +1/+1 until end of turn." Bot2's Grizzly Bears has no
+# reach or flying, so it cannot block the Apparition (refused with `!`; no legal blocker remains). On turn 3 Bot1 taps two Swamps to pump once:
+# the 3/3 hits Bot2 for 3 (Bot2 to 17). On turn 5 the pump has ended and the Apparition is a 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Tattered Apparition
+Swamp x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tattered Apparition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Tattered Apparition.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tattered Apparition.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tattered Apparition > Bot2)
+! Bot2.Block(Grizzly Bears > Tattered Apparition)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Tattered Apparition.Power = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Tattered Apparition.Power = 2
+Bot1.Battlefield.Tattered Apparition.Toughness = 2

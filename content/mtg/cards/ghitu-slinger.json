@@ -1,0 +1,8 @@
+{
+  "name": "Ghitu Slinger",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Nomad",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Echo {2}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, it deals 2 damage to any target."
+}

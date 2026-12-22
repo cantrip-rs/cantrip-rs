@@ -1,0 +1,12 @@
+{
+  "name": "Jewel Thief",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Cat Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance, trample\nWhen this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "keywords": [
+    "Vigilance",
+    "Trample"
+  ]
+}

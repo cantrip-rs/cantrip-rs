@@ -1,0 +1,43 @@
+# Ashen Monstrosity (7/4 haste, attacks each combat if able): cast on turn 1 for {5}{R}{R} from Black Lotus (3) and five other
+# sources, it has haste and must attack, so the turn-1 combat attacks with no Attack line. Bot2 goes from 20 to 13. A Keywords check proves the haste itself.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Ashen Monstrosity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashen Monstrosity.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashen Monstrosity.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Ashen Monstrosity.Power = 7

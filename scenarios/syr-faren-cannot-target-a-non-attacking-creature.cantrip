@@ -1,0 +1,46 @@
+# Syr Faren attacks alone on turn 7 while Grizzly Bears stays home. No other creature attacks, so the attack trigger has no legal target and the
+# Bears gets nothing: Bot2 takes Syr Faren's 2 damage (20 to 18).
+
+[Bot1 Deck]
+Forest
+Forest
+Syr Faren, the Hengehammer
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Syr Faren, the Hengehammer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Syr Faren, the Hengehammer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 2

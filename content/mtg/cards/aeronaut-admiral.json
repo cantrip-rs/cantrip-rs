@@ -1,0 +1,11 @@
+{
+  "name": "Aeronaut Admiral",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Pilot",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nVehicles you control have flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,53 @@
+# Goliath Paladin ({4}{W}; 3/6 Vigilance; ETB you take the initiative). Bot1 has two Moxen and three Plains by turn 5 (5 mana) and casts it on turn 5.
+# The initiative goes to Bot1 when it enters.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Pearl
+Mox Pearl
+Goliath Paladin
+Plains x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Goliath Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Initiative = Bot1
+Bot1.Battlefield.Goliath Paladin.Power = 3

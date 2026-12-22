@@ -1,0 +1,58 @@
+# Teferi's Ageless Insight is legendary (CR 704.5j): a second copy cast on turn 3 leaves one of the two in the graveyard, so the
+# draws are doubled once, not twice (CR 614.1a, 614.5). Turn 1: Island pays Sol Ring, Black Lotus (U x3), Mox Sapphire (U) and Sol
+# Ring (2) cast the first Insight. Turn 3: the draw step's first draw is Ancestral Recall (one card, not replaced); Island, Sol Ring
+# and Mox Sapphire cast the second Insight, Island the Recall, whose three draws are two cards each: six. The hand is those
+# six, the library is 28 - 7 - 1 - 6 = 14, and an Insight is in the graveyard beside the Lotus.
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Sol Ring
+Mox Sapphire
+Teferi's Ageless Insight
+Teferi's Ageless Insight
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Teferi's Ageless Insight.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+? Bot1.Library.Count = 20
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Teferi's Ageless Insight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Graveyard = Teferi's Ageless Insight; Black Lotus
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 14

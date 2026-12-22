@@ -1,0 +1,31 @@
+# Obelisk of Esper ({3}; {T}: Add {W}, {U}, or {B}). On turn 3 the untapped Obelisk is refused for Red (not one of its three colours), then taps for Blue:
+# the `?` check shows exactly {U} in the pool and the Obelisk is tapped.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Obelisk of Esper
+Plains x14
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Obelisk of Esper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Obelisk of Esper.Activate(Color: Red)
+Bot1.Battlefield.Obelisk of Esper.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Obelisk of Esper.Tapped = true

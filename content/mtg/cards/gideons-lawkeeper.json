@@ -1,0 +1,8 @@
+{
+  "name": "Gideon's Lawkeeper",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Tap target creature."
+}

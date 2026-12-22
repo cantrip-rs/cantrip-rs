@@ -1,0 +1,35 @@
+# Colos Yearling ({2}{R}): "{R}: This creature gets +1/+0 until end of turn." Black Lotus's red mana casts the Yearling on turn 1. On
+# turn 3 Bot1 has no source: the pump is refused. Bot1 then plays a Forest and taps it: green is not {R}, so the pump is refused again and
+# the Yearling stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Colos Yearling
+Forest
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Colos Yearling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Colos Yearling.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Colos Yearling.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Colos Yearling.Power = 1
+Bot1.Battlefield.Colos Yearling.Toughness = 1

@@ -1,0 +1,49 @@
+# Soltari Priest {W}{W}, 2/1 Soltari Cleric, protection from red and shadow. Cast on turn 1 with Mox Pearl and a Plains. On Bot2's
+# turn 2 a red Lightning Bolt at the Priest is refused (Mox Ruby gives the {R}, so only protection stops it). On Bot1's turn 3 the
+# Priest attacks and Bot2's white Savannah Lions (no shadow) cannot block it, so the block is refused and Bot2 takes 2 (20 -> 18).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Soltari Priest
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Plains
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Priest.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soltari Priest)
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Soltari Priest > Bot2)
+! Bot2.Block(Savannah Lions > Soltari Priest)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Soltari Priest.Keywords = Shadow

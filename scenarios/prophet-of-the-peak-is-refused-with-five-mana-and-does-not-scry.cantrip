@@ -1,0 +1,35 @@
+# Prophet of the Peak costs {6}: with Black Lotus (3) and two Moxen the pool holds exactly 5 ({W}{U}{B}{B}{B}), and Mox Jet and Mox Ruby are
+# in hand, not in play, so no source is left. The cast is refused for missing mana, and no scry happens: the library stays Lightning Bolt,
+# Counterspell, Mountain.
+
+[Bot1 Deck]
+Prophet of the Peak
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Lightning Bolt
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{B}{B}{B}
+! Bot1.Hand.Prophet of the Peak.Cast(Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Lightning Bolt; Counterspell; Mountain

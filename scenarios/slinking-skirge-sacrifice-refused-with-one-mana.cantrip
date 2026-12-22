@@ -1,0 +1,37 @@
+# Slinking Skirge's sacrifice costs {2}. On turn 1 Bot1 casts it with Black Lotus and Mox Jet (all four mana) and then plays one Swamp, which stays
+# untapped: a single source cannot pay {2}, so the ability is refused (Cost: short) with `!` and the Skirge stays on the battlefield as a 2/1 flier.
+# Bot1's hand keeps the three Swamps it did not play.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Slinking Skirge
+Swamp x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Slinking Skirge.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Slinking Skirge.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Slinking Skirge.Power = 2
+Bot1.Battlefield.Slinking Skirge.Toughness = 1
+Bot1.Hand.Count = 4

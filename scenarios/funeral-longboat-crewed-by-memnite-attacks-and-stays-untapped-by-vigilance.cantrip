@@ -1,0 +1,48 @@
+# Funeral Longboat (3/3 vigilance, {2}; crew 1) is cast on turn 1. On turn 3 Memnite (power 1, cast turn 1) crews it and it attacks
+# for three: Bot2 goes to 17. Vigilance leaves the Longboat untapped while Memnite ends tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Funeral Longboat
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Funeral Longboat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Funeral Longboat.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Funeral Longboat > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Funeral Longboat.Tapped = false

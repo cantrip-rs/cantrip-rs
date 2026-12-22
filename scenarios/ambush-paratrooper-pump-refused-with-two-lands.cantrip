@@ -1,0 +1,32 @@
+# Ambush Paratrooper's pump costs {5}. With two Plains on the battlefield on turn 3 the ability is offered but cannot be paid, so it is
+# refused (CR 602.2b, 118.3). The Paratrooper stays a 1/2.
+
+[Bot1 Deck]
+Plains
+Plains
+Ambush Paratrooper
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ambush Paratrooper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ambush Paratrooper.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Ambush Paratrooper.Power = 1
+Bot1.Battlefield.Ambush Paratrooper.Toughness = 2

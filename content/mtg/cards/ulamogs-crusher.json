@@ -1,0 +1,8 @@
+{
+  "name": "Ulamog's Crusher",
+  "manaCost": "{8}",
+  "type": "Creature — Eldrazi",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)\nThis creature attacks each combat if able."
+}

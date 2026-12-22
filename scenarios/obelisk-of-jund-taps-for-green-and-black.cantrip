@@ -1,0 +1,44 @@
+# Obelisk of Jund ({3} artifact, {T}: add {B}, {R} or {G}): on turn 3 it taps for green (Color: Green) to cast Elvish Mystic
+# ({G}); on turn 5 it taps for black (Color: Black), and that {B} is in the pool.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Obelisk of Jund
+Elvish Mystic
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Obelisk of Jund.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Obelisk of Jund.Activate(Color: Green)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Obelisk of Jund.Activate(Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Obelisk of Jund.Tapped = true

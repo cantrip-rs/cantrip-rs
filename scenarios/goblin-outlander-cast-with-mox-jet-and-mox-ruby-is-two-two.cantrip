@@ -1,0 +1,25 @@
+# Goblin Outlander ({B}{R}, 2/2, protection from white): cast on turn 1 with Mox Jet and Mox Ruby, it is on the battlefield as a 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Goblin Outlander
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Outlander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Outlander.Power = 2
+Bot1.Battlefield.Goblin Outlander.Toughness = 2

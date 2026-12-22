@@ -1,0 +1,48 @@
+# Rot Shambler, {1}{G} 1/1: when Bot1's Memnite dies to Bot2's Lightning Bolt, the Shambler gets a +1/+1 counter and is 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Rot Shambler
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rot Shambler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Rot Shambler.Power = 2
+Bot1.Battlefield.Rot Shambler.Toughness = 2
+Bot1.Battlefield.Rot Shambler.Counters.PlusOnePlusOne = 1

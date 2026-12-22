@@ -1,0 +1,38 @@
+# Yavimaya Granger's echo {2}{G} (CR 702.30a): on Bot1's turn 3 upkeep Bot1
+# pays it with three Moxen (Emerald G, Pearl W, Jet B), so the Granger stays.
+# On turn 5 the echo is not asked again: the stack is empty and Bot1 has no
+# decision to make, and the Granger is still a 2/2.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Yavimaya Granger
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yavimaya Granger.Cast
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Yavimaya Granger.Power = 2

@@ -1,0 +1,43 @@
+# Utility Knife ({1} Equipment, +1/+1, equip {3}): cast on turn 1 with Mox Pearl and Plains while Bot1 controls no creature. Its enters
+# trigger has no legal target, so the Knife stays unattached and nothing gets +1/+1. Savannah Lions cast on turn 3 is still a 2/1.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Utility Knife
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Utility Knife.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Utility Knife.AttachedTo = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1

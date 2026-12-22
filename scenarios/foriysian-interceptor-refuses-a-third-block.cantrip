@@ -1,0 +1,72 @@
+# Foriysian Interceptor can block one additional creature each combat, so two blocks. Bot2 has three Savannah Lions by turn 4 and attacks
+# with all three on turn 6: the Interceptor blocks two, and a third block is refused. The unblocked Lions deals 2 (Bot1 to 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Foriysian Interceptor
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Savannah Lions
+Savannah Lions
+Plains
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Foriysian Interceptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Savannah Lions#1 > Bot1; Savannah Lions#2 > Bot1; Savannah Lions#3 > Bot1)
+! Bot1.Block(Foriysian Interceptor > Savannah Lions#1; Foriysian Interceptor > Savannah Lions#2; Foriysian Interceptor > Savannah Lions#3)
+Bot1.Block(Foriysian Interceptor > Savannah Lions#1; Foriysian Interceptor > Savannah Lions#2)
+
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Foriysian Interceptor.Damage = 4

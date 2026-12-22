@@ -1,0 +1,11 @@
+{
+  "name": "Harbor Guardian",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Gargoyle",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nWhenever this creature attacks, defending player may draw a card.",
+  "keywords": [
+    "Reach"
+  ]
+}

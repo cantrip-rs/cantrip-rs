@@ -1,0 +1,6 @@
+{
+  "name": "Reconnaissance Mission",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control deals combat damage to a player, you may draw a card.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

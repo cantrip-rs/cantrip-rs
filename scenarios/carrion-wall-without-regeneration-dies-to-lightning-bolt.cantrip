@@ -1,0 +1,42 @@
+# Carrion Wall has no regeneration shield when Bot2's Lightning Bolt targets it on turn 4: on turn 1 the Lotus pays {1}{B}{B} and one Swamp is
+# left, so {1}{B} regeneration is refused as short on mana. The Wall takes 3 damage (toughness 2) and is destroyed into Bot1's graveyard.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Carrion Wall
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Carrion Wall.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Carrion Wall.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Carrion Wall)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Carrion Wall.Colors = Black

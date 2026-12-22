@@ -1,0 +1,43 @@
+# Akroan Phalanx ({3}{W}, 3/3, Vigilance; "{2}{R}: Creatures you control get +1/+0 until end of turn."): five Moxen are cast on turn 1 and the Phalanx on turn 3 for Mox Pearl,
+# Mox Jet, Mox Sapphire and Mox Emerald. That leaves Mox Ruby and a Mountain, two red mana, for a pump that costs three, so it is refused for lack of mana and the Phalanx stays a 3/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Akroan Phalanx
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akroan Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Akroan Phalanx.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akroan Phalanx.Power = 3
+
+[Expect]
+Bot1.Battlefield.Akroan Phalanx.Power = 3
+Bot2.Life = 20

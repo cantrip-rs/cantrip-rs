@@ -1,0 +1,41 @@
+# Beastcaller Savant's mana may only cast creature spells. On turn 3 Bot1 has only the Savant and a Forest, and taps the Savant for
+# red to try Lightning Bolt: the Savant's red mana cannot pay for a noncreature spell, so the pool is one short and the Bolt is refused. The pool probe shows it holds one creature-only {R}.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Beastcaller Savant
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Beastcaller Savant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Beastcaller Savant.Activate(Color: Red)
+? Bot1.Mana = {R} (CreatureSpells)
+! Bot1.Hand.Lightning Bolt.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Beastcaller Savant.Power = 1

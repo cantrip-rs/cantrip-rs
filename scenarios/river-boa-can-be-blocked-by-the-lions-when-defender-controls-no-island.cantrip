@@ -1,0 +1,50 @@
+# River Boa (2/1, islandwalk): control for the islandwalk scenario. Bot2 controls only Plains, so Savannah Lions (cast on turn 4) may block the Boa on turn 5:
+# both are 2/1 and die, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+River Boa
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.River Boa.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(River Boa > Bot2)
+Bot2.Block(Savannah Lions > River Boa)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.River Boa = (absent)
+Bot2.Battlefield.Savannah Lions = (absent)

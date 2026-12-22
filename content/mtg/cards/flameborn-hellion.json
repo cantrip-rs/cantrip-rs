@@ -1,0 +1,11 @@
+{
+  "name": "Flameborn Hellion",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Hellion",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Haste\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,40 @@
+# Gryff Vanguard {4}{U} 3/2 flying: "When this creature enters, draw a card." (CR 603.1). Four Moxen and a Plains pay the five
+# mana on turn 1 (Mox Sapphire supplies the blue). The trigger draws the top card (Forest): the hand goes from 1 card (Island)
+# to 2 (Island, Forest).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Gryff Vanguard
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gryff Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Forest
+
+[Expect]
+Bot1.Hand = Island; Forest
+Bot1.Battlefield.Gryff Vanguard.Power = 3
+Bot1.Battlefield.Gryff Vanguard.Toughness = 2

@@ -1,0 +1,51 @@
+# Niv-Mizzet, the Firemind: "Whenever you draw a card, Niv-Mizzet deals 1 damage to any target" and "{T}: Draw a card." Niv is
+# cast on turn 1 with Black Lotus (RRR), Mox Sapphire, Island and Mox Pearl. On turn 3 Bot1's own draw step triggers it, and the
+# damage is aimed at Bot2; then Niv taps to draw, and that second draw triggers it again at Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Niv-Mizzet, the Firemind
+Mountain x14
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Niv-Mizzet, the Firemind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Niv-Mizzet, the Firemind.Activate
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Niv-Mizzet, the Firemind.Tapped = true
+Bot1.Library.Count = 9

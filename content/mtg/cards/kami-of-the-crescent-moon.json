@@ -1,0 +1,8 @@
+{
+  "name": "Kami of the Crescent Moon",
+  "manaCost": "{U}{U}",
+  "type": "Legendary Creature — Spirit",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "At the beginning of each player's draw step, that player draws an additional card."
+}

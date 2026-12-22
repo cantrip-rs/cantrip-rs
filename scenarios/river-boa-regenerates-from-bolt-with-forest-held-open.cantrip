@@ -1,0 +1,53 @@
+# River Boa's "{G}: Regenerate this creature": on turn 4 Bot2 Bolts the Boa (3 damage, lethal) with a Mountain, and Bot1 holds its
+# Forest open (untapped since turn 3) to pay {G} for the regeneration shield, so the Boa stays on the battlefield and the Bolt is in
+# Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+River Boa
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.River Boa.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.River Boa)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.River Boa.Activate
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.River Boa.Power = 2
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,43 @@
+# Windgrace Acolyte has flying (Oracle). Five Moxen pay its {4}{B}. On turn 3
+# Bot2's ground Memnite cannot block it: the block is refused, and the Acolyte
+# deals 3 (Bot2 20 to 17). Its enters trigger gains Bot1 3 life (20 to 23).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Windgrace Acolyte
+Island x1
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Windgrace Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Windgrace Acolyte > Bot2)
+! Bot2.Block(Memnite > Windgrace Acolyte)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23

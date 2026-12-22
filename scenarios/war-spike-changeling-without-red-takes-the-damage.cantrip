@@ -1,0 +1,37 @@
+# War-Spike Changeling without {R}: the only red source on turn 1 is Black Lotus, and the Forest stays the only land on turn 3, so no red is available on
+# turn 3 and the first-strike ability ({R}) is refused. The Memnite blocks, deals 1 damage in the regular damage step, and the Changeling (3/3) takes it.
+
+[Bot1 Deck]
+Black Lotus
+War-Spike Changeling
+Forest
+Island x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.War-Spike Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.War-Spike Changeling.Activate(Mana: short)
+Bot1.Attack(War-Spike Changeling > Bot2)
+Bot2.Block(Memnite > War-Spike Changeling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.War-Spike Changeling.Damage = 1

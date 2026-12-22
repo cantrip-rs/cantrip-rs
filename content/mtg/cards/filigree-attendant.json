@@ -1,0 +1,11 @@
+{
+  "name": "Filigree Attendant",
+  "manaCost": "{2}{U}{U}",
+  "type": "Artifact Creature — Homunculus",
+  "power": "*",
+  "toughness": 3,
+  "oracleText": "Flying\nFiligree Attendant's power is equal to the number of artifacts you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

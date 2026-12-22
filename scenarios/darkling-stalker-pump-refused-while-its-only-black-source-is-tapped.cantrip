@@ -1,0 +1,29 @@
+# On turn 2 (Bot2's turn) Mox Jet is still tapped from paying for the Stalker on turn 1, so the {B} pump has no black source and is refused.
+# The Stalker stays a 1/1 (CR 602.2b).
+
+[Bot1 Deck]
+Black Lotus
+Darkling Stalker
+Mox Jet
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkling Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Darkling Stalker.Activate(Ability: +1/+1; Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Darkling Stalker.Power = 1
+Bot1.Battlefield.Darkling Stalker.Toughness = 1

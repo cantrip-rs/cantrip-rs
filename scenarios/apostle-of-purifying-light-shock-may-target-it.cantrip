@@ -1,0 +1,39 @@
+# Apostle of Purifying Light ({1}{W}, 2/1) has protection from black, not from red: Bot2's Shock may target it on turn 4 and kills it, so
+# Bot1's graveyard holds Apostle of Purifying Light.
+
+[Bot1 Deck]
+Plains
+Forest
+Apostle of Purifying Light
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Murder
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Apostle of Purifying Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Apostle of Purifying Light)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Apostle of Purifying Light

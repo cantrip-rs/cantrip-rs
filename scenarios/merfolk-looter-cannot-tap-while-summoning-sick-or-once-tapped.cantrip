@@ -1,0 +1,39 @@
+# Merfolk Looter's {T} cost is unpayable on the turn it is cast (summoning sickness): on turn 1 the activation is refused and the
+# Looter stays untapped. On turn 3 it loots once (tapped); a second activation the same turn is refused because it is tapped.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Merfolk Looter
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Merfolk Looter.Activate(Cost: short)
+? Bot1.Battlefield.Merfolk Looter.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Merfolk Looter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+! Bot1.Battlefield.Merfolk Looter.Activate(Cost: short)
+? Bot1.Battlefield.Merfolk Looter.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Merfolk Looter.Tapped = true
+Bot1.Graveyard.Count = 1

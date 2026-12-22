@@ -1,0 +1,31 @@
+# Devout Monk {W} is a 1/1 Human Monk Cleric with "When this creature enters, you gain 1 life." Bot1 taps Mox Pearl for white on turn 1
+# and casts the Monk: the enters trigger resolves and Bot1 goes from 20 to 21. The Monk is the only creature, so Bot1 gains exactly once.
+
+[Bot1 Deck]
+Mox Pearl
+Devout Monk
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devout Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Devout Monk.Power = 1
+Bot1.Battlefield.Devout Monk.Toughness = 1

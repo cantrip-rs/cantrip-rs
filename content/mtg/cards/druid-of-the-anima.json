@@ -1,0 +1,8 @@
+{
+  "name": "Druid of the Anima",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {R}, {G}, or {W}."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Undead Hand Ninja",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Ninja Villain",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhenever one or more creature cards leave your graveyard, each opponent loses 1 life and you gain 1 life.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

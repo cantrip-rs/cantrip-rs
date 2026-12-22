@@ -1,0 +1,34 @@
+# Overbeing of Myth: power and toughness each equal the cards in your hand. Bot1's seven-card opening hand is all spells, lands and Moxen that it plays on
+# turn 1, so Overbeing is cast as the last card: the hand is empty and it is 0/0. State-based actions put it into the graveyard (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Overbeing of Myth
+Forest
+Mox Ruby
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Overbeing of Myth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Overbeing of Myth; Black Lotus
+Bot1.Hand.Count = 0

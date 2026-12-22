@@ -1,0 +1,11 @@
+{
+  "name": "Soltari Champion",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Soltari Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature attacks, other creatures you control get +1/+1 until end of turn.",
+  "keywords": [
+    "Shadow"
+  ]
+}

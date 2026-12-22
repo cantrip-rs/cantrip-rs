@@ -1,0 +1,38 @@
+# Darkling Stalker, "{B}: Regenerate this creature.": Bot1 keeps Mox Jet untapped through turn 3; on turn 4 Bot2's Lightning Bolt (3 damage)
+# is answered by a {B} regeneration shield. The Stalker survives tapped with its damage removed (CR 701.19a, 701.19b).
+
+[Bot1 Deck]
+Black Lotus
+Darkling Stalker
+Mox Jet
+Island x4
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkling Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darkling Stalker)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Darkling Stalker.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darkling Stalker.Tapped = true
+Bot1.Battlefield.Darkling Stalker.Damage = 0
+Bot1.Graveyard = Black Lotus

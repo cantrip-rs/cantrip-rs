@@ -1,0 +1,8 @@
+{
+  "name": "Footlight Fiend",
+  "manaCost": "{B/R}",
+  "type": "Creature — Devil",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, it deals 1 damage to any target."
+}

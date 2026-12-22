@@ -1,0 +1,26 @@
+# Survivors' Encampment's any-colour ability (tapping Memnite) makes one red mana, one short of Riot Gear ({2}) on turn 1: the cast is refused,
+# Riot Gear stays in hand, and Memnite is tapped for the mana.
+
+[Bot1 Deck]
+Survivors' Encampment
+Memnite
+Riot Gear
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Survivors' Encampment.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Survivors' Encampment.Activate(Ability: Add one mana of any color; Color: Red)
+! Bot1.Hand.Riot Gear.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Count = 5

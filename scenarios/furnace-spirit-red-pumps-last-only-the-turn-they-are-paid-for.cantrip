@@ -1,0 +1,73 @@
+# Furnace Spirit (1/1, {R}: +1/+0 until end of turn). Turn 3 it is cast and does not attack. On turn 5 two {R} pumps make it 3/1,
+# it hits Bot2 for 3 (20 -> 17), and on turn 6 it is back to 1/1 because the pumps lasted only until the end of turn 5.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mox Ruby
+Furnace Spirit
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Furnace Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Furnace Spirit.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Furnace Spirit.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Furnace Spirit.Power = 3
+? Bot1.Battlefield.Furnace Spirit.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Furnace Spirit > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Furnace Spirit.Power = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Furnace Spirit.Power = 1
+Bot1.Battlefield.Furnace Spirit.Toughness = 1

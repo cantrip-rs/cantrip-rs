@@ -1,0 +1,36 @@
+# Aerial Guide's attack trigger needs "another target attacking creature". Attacking alone it has no legal target, so no Target line is offered.
+# Its own flying still stops Bot2's Grizzly Bears from blocking, so the 2 damage goes through and Bot2 is at 18.
+
+[Bot1 Deck]
+Black Lotus
+Aerial Guide
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aerial Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aerial Guide > Bot2)
+! Bot2.Block(Grizzly Bears > Aerial Guide)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

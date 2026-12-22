@@ -1,0 +1,8 @@
+{
+  "name": "Phantasmal Bear",
+  "manaCost": "{U}",
+  "type": "Creature — Bear Illusion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature becomes the target of a spell or ability, sacrifice it."
+}

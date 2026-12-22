@@ -1,0 +1,46 @@
+# Galadhrim Guide ({3}{G}) enters on turn 1 with Forest, Mox Emerald, Mox Jet and Mox Pearl (the three Moxen are cast first for no mana).
+# Its enters trigger is "scry 2" (CR 701.22a): the top two cards are Island (line 8) and Counterspell (line 9). Bot1 keeps Counterspell on top.
+# Expect: the top of the library is Counterspell and Galadhrim Guide is on the battlefield.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Galadhrim Guide
+Mox Jet
+Mox Pearl
+Island
+Island
+Island
+Counterspell
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Galadhrim Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell | Island)
+? Bot1.Library.Top = Counterspell
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Counterspell
+Bot1.Battlefield.Galadhrim Guide.Tapped = false

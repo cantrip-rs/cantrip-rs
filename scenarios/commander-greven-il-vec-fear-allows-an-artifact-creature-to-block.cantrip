@@ -1,0 +1,63 @@
+# Commander Greven il-Vec has fear (CR 702.36): it can't be blocked except by artifact and/or black creatures. Bot2's Ornithopter
+# (an artifact creature, 0/2) may block it on turn 5: the block is accepted, Greven deals no damage to the player (Bot2 stays at
+# 20, no trample) and the Ornithopter dies (7 damage). Twin of the Grizzly Bears refusal.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ornithopter
+Commander Greven il-Vec
+Swamp
+Swamp
+Island
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Commander Greven il-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Commander Greven il-Vec > Bot2)
+Bot2.Block(Ornithopter > Commander Greven il-Vec)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)

@@ -1,0 +1,27 @@
+# Tormod's Cryptkeeper's {T} ability needs the creature to have been under control since the start of the turn (CR 302.6). Bot1 casts
+# it on turn 1 with Black Lotus and tries to activate it that turn: refused. It stays on the battlefield, untapped, with vigilance.
+
+[Bot1 Deck]
+Black Lotus
+Tormod's Cryptkeeper
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Tormod's Cryptkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tormod's Cryptkeeper.Activate(Cost: short)
+? Bot1.Battlefield.Tormod's Cryptkeeper.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Tormod's Cryptkeeper.Tapped = false
+Bot1.Battlefield.Tormod's Cryptkeeper.Power = 3
+Bot1.Graveyard = Black Lotus

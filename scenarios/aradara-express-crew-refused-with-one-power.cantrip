@@ -1,0 +1,42 @@
+# Aradara Express, "Crew 4." Bot1's only creature is one Memnite (power 1), so the crew cost cannot be paid on turn 3 and the
+# ability is refused (CR 702.122b). The Express stays a noncreature and the Memnite stays untapped.
+# Mana: Island T1 + Lotus (3) cast the Memnite on turn 1; turn 3 Island + Island + Pearl + Sapphire + Jet = 5 casts the Express.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Aradara Express
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Aradara Express.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Aradara Express.Activate(Ability: Crew; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Aradara Express.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false

@@ -1,0 +1,37 @@
+# Ashmouth Hound (Oracle): "Whenever this creature blocks or becomes blocked by
+# a creature, this creature deals 1 damage to that creature." On turn 4 Bot2's
+# Memnite (1/1) attacks and Bot1's Hound blocks it. The trigger deals 1 damage
+# first, so the Memnite dies before it deals combat damage, and the Hound
+# (2/1) survives. Bot1 stays at 20.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Ashmouth Hound
+Island x4
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashmouth Hound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ashmouth Hound > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ashmouth Hound.Power = 2
+Bot1.Life = 20

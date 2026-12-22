@@ -1,0 +1,8 @@
+{
+  "name": "Champion of the Parish",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another Human you control enters, put a +1/+1 counter on this creature."
+}

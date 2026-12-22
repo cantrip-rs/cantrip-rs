@@ -1,0 +1,8 @@
+{
+  "name": "Hookblade Veteran",
+  "manaCost": "{U}",
+  "type": "Creature — Human Assassin",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "During your turn, this creature has flying. (It can't be blocked except by creatures with flying or reach.)"
+}

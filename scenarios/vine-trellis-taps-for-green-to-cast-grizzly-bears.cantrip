@@ -1,0 +1,44 @@
+# Vine Trellis ({1}{G}, Defender; "{T}: Add {G}."): cast on turn 1 with Forest and Mox Emerald. On turn 3 (not summoning sick) it taps for G,
+# paying the G of Grizzly Bears ({1}{G}) with a second Forest. Expect: Bears on the battlefield, Trellis tapped.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Vine Trellis
+Forest
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vine Trellis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Vine Trellis.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Vine Trellis.Tapped = true

@@ -1,0 +1,8 @@
+{
+  "name": "Unstoppable Ogre",
+  "manaCost": "{2}{R}",
+  "type": "Artifact Creature — Ogre Warrior",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target creature can't block this turn."
+}

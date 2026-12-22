@@ -1,0 +1,49 @@
+# Torch Gauntlet {2} equipment, "Equipped creature gets +2/+0", "Equip {2}" (sorcery speed). Turn 1: Forest and Black Lotus. Turn 3: Forest; Black Lotus gives GGG
+# and casts Viridian Joiner; the two untapped Forests pay the Gauntlet's {2}. Turn 5: Forest; three Forests pay the equip {2}, so the Joiner's power is 3
+# and it taps for {G}{G}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Torch Gauntlet
+Viridian Joiner
+Forest
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Viridian Joiner.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Torch Gauntlet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Torch Gauntlet.Activate(Bot1.Battlefield.Viridian Joiner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viridian Joiner.Activate
+? Bot1.Mana = {G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Viridian Joiner.Power = 3
+Bot1.Battlefield.Viridian Joiner.Toughness = 2

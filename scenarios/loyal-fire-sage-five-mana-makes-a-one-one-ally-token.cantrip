@@ -1,0 +1,50 @@
+# Loyal Fire Sage (3/3, {2}{R}): "{5}: create a 1/1 white Ally creature token" (CR 602.1). Turn 1: three Moxen (Ruby R, Pearl W, Jet B)
+# and Island pay the Sage's {2}{R} (Mox Ruby makes the red). Turn 3: Bot1 plays a second Island, so three Moxen plus two Islands are
+# five mana: the ability makes a 1/1 Ally token (Power 1, Toughness 1) and the Sage stays a 3/3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Loyal Fire Sage
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Loyal Fire Sage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Loyal Fire Sage.Activate(Ability: Create a 1/1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ally Token.Power = 1
+Bot1.Battlefield.Ally Token.Toughness = 1
+Bot1.Battlefield.Loyal Fire Sage.Power = 3

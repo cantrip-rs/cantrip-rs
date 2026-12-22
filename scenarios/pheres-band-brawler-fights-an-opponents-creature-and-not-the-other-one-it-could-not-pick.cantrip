@@ -1,0 +1,42 @@
+# Pheres-Band Brawler: the fight is only with the chosen creature (CR 701.12a). Bot2 has Grizzly Bears (2/2) and Ornithopter (0/2); Bot1 chooses the Ornithopter: it takes 4 and dies, the Grizzly Bears
+# is untouched, and the Ornithopter deals no damage back (power 0), so the Brawler has no damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Pheres-Band Brawler
+Island x17
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pheres-Band Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Pheres-Band Brawler.Damage = 0

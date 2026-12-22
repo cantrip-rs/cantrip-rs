@@ -1,0 +1,26 @@
+# Deathbloom Gardener ({2}{G}, 1/1) cast on turn 1 with Forest and Black Lotus is summoning sick: its {T} mana ability is refused on turn 1
+# even with a Forest untapped; Bot1's Gardener is 1/1 on turn 1.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Deathbloom Gardener
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deathbloom Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Deathbloom Gardener.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Deathbloom Gardener.Power = 1
+Bot1.Battlefield.Deathbloom Gardener.Tapped = false

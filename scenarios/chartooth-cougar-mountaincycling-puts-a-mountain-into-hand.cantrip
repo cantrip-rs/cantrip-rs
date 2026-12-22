@@ -1,0 +1,28 @@
+# Chartooth Cougar's mountaincycling {2} (Oracle) searches the library for a
+# Mountain and puts it into hand. Bot1 cycles on turn 1 with two Moxen, then
+# plays that Mountain on turn 3, so the battlefield holds the two Moxen and
+# the Mountain. The Cougar is in the graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Chartooth Cougar
+Island x4
+Mountain
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chartooth Cougar.Activate(Ability: Mountaincycling)
+Bot1.Pass
+Bot1.Search(Mountain)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mountain
+Bot1.Graveyard = Chartooth Cougar

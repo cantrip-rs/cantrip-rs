@@ -1,0 +1,24 @@
+# Vulshok Sorcerer's {T} ability taps it: after one ping on turn 1 the second is refused (the creature is already tapped). Bot2 stays at 19.
+
+[Bot1 Deck]
+Black Lotus
+Vulshok Sorcerer
+Mountain
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vulshok Sorcerer.Cast
+Bot1.Battlefield.Vulshok Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vulshok Sorcerer.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Vulshok Sorcerer.Tapped = true

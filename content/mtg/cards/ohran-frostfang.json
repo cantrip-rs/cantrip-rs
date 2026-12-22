@@ -1,0 +1,8 @@
+{
+  "name": "Ohran Frostfang",
+  "manaCost": "{3}{G}{G}",
+  "type": "Snow Creature — Snake",
+  "power": 2,
+  "toughness": 6,
+  "oracleText": "Attacking creatures you control have deathtouch.\nWhenever a creature you control deals combat damage to a player, draw a card."
+}

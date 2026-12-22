@@ -1,0 +1,11 @@
+{
+  "name": "Kemba's Skyguard",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Cat Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Whipstitched Zombie",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your upkeep, sacrifice this creature unless you pay {B}."
+}

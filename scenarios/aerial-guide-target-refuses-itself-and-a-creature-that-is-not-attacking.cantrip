@@ -1,0 +1,42 @@
+# Aerial Guide's trigger targets "another target attacking creature". The Guide, Grizzly Bears and Memnite attack while Ornithopter stays home, so there
+# are two legal targets and Bot1 is asked: the Guide itself (not "another") and the non-attacking Ornithopter are refused (`!`), and Memnite is chosen.
+# Memnite gains flying until end of turn, so Bot2's Grizzly Bears cannot block it (`!`) but can block Bot1's Bears. Only the Guide (2) and Memnite (1) connect: Bot2 drops to 17.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Aerial Guide
+Grizzly Bears
+Memnite
+Ornithopter
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aerial Guide.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aerial Guide > Bot2; Grizzly Bears > Bot2; Memnite > Bot2)
+! Bot1.Target(Bot1.Battlefield.Aerial Guide)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Memnite)
+Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot2.Life = 17

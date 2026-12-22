@@ -1,0 +1,19 @@
+# Elvish Aberration's forestcycling costs {2}: on turn 1 Bot1 has only its one land drop (one mana), so the cycling is refused. Hand stays at six
+# after the land is played (no Lotus here), and the Aberration is still in hand.
+
+[Bot1 Deck]
+Elvish Aberration
+Island x6
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Elvish Aberration.Activate(Ability: Forestcycling; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0

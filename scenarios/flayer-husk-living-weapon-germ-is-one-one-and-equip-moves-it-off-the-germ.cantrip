@@ -1,0 +1,48 @@
+# Flayer Husk (living weapon: a 0/0 Germ, then the Equipment gives +1/+1, so the Germ is 1/1). Turn 1 Bot1 casts it with a Mox's mana
+# and Savannah Lions. Turn 3 equip {2} moves it to the Lions (3/2) and the Germ, a 0/0 with nothing attached, dies.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Flayer Husk
+Savannah Lions
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Flayer Husk.Activate(Ability: Equip; Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Flayer Husk.AttachedTo = Savannah Lions
+Bot1.Battlefield.Count = 6

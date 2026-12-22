@@ -1,0 +1,58 @@
+# Trained Condor {2}{U} (2/1 flier) gives Grizzly Bears flying until end of turn when it attacks with them (turn 3). Bot2's Grizzly Bears
+# cannot block them that turn (`!`). On turn 5 the Bears attack alone, the Condor not attacking, so they have no flying: Bot2's Grizzly Bears
+# blocks them and no damage reaches Bot2, which stays at 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Trained Condor
+Grizzly Bears
+Island x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trained Condor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Trained Condor > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Grizzly Bears > Bot2)
+Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot2.Graveyard.Grizzly Bears.Power = 2

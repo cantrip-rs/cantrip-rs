@@ -1,0 +1,27 @@
+# Crypt Ripper ({2}{B}{B}): the sources tapped make 4 mana, the cost's worth, but only 1 of the 2 coloured pips, so the cast is refused (Mana: short, CR 601.2f, 106.1);
+# after a Black Lotus is added and tapped for black it is cast and goes on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Crypt Ripper
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Crypt Ripper.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crypt Ripper.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Crypt Ripper = (absent)

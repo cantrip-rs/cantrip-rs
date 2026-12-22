@@ -1,0 +1,11 @@
+{
+  "name": "Carrion Wall",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Wall",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Defender (This creature can't attack.)\n{1}{B}: Regenerate this creature.",
+  "keywords": [
+    "Defender"
+  ]
+}

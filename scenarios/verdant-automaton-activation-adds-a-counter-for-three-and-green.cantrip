@@ -1,0 +1,45 @@
+# Verdant Automaton {2}, 1/2 Artifact Creature - Construct: "{3}{G}: Put a +1/+1 counter on this creature." Turn 1: Forest and Black Lotus. Turn 3: Forest;
+# two Forests cast the Automaton for {2}. Turn 5: Forest; Black Lotus gives GGG and a Forest the last {G}, paying {3}{G}; the Automaton is 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Verdant Automaton
+Forest
+Forest
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Verdant Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Verdant Automaton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Verdant Automaton.Power = 2
+Bot1.Battlefield.Verdant Automaton.Toughness = 3
+Bot1.Battlefield.Verdant Automaton.Counters.PlusOnePlusOne = 1

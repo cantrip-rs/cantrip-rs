@@ -1,0 +1,39 @@
+# Sigiled Skink (2/1, {1}{R}): on turn 3 it attacks Bot2 with an empty board. Its attack trigger scries 1 at a Plains, which Bot1
+# keeps on top, so the turn-5 draw is that Plains. Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Sigiled Skink
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Plains
+Forest
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sigiled Skink.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sigiled Skink > Bot2)
+Bot1.Arrange(Plains | )
+[Bot1.Main2]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Ruby; Mountain; Sigiled Skink; Plains

@@ -1,0 +1,28 @@
+# Alabaster Host Intercessor costs {5}{W}: 6 mana, including white. On turn 1 Bot1 has 6 mana (Black Lotus (three blue), Mox Sapphire, Mox Sapphire and Mox Sapphire), enough in amount but none of it white,
+# so the cast is refused (Mana: short): the colour is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Alabaster Host Intercessor
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Alabaster Host Intercessor.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 3

@@ -1,0 +1,48 @@
+# Zephyr Scribe: "whenever YOU cast a noncreature spell, untap this creature" (CR 603.2). Bot1 loots on turn 3 (Scribe tapped). On
+# turn 4 Bot2 casts Mox Emerald, a noncreature spell, and the Scribe stays tapped; its controller's noncreature spells untap it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Zephyr Scribe
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zephyr Scribe.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Zephyr Scribe.Activate
+Bot1.Choose(Island)
+? Bot1.Battlefield.Zephyr Scribe.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+? Bot1.Battlefield.Zephyr Scribe.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zephyr Scribe.Tapped = true
+Bot2.Battlefield.Mox Emerald.Tapped = false

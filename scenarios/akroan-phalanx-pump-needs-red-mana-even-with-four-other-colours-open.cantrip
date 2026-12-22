@@ -1,0 +1,46 @@
+# Akroan Phalanx ({3}{W}, 3/3, Vigilance; "{2}{R}: Creatures you control get +1/+0 until end of turn."): cast on turn 1 for Mox Pearl, Mox Jet, Mox Sapphire and Mox Emerald.
+# Mox Ruby stays in Bot1's hand. On turn 3 the four Moxen untap and give W, B, U and G, enough for the {2} but with no red, so the pump is refused
+# for lack of mana. Once Mox Ruby is cast its R pays the {R} and the pump is offered: the Phalanx is 4/3 and attacks for 4, Bot2 20 -> 16.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Akroan Phalanx
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Akroan Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Akroan Phalanx.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Akroan Phalanx > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Akroan Phalanx.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akroan Phalanx.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Akroan Phalanx.Toughness = 3

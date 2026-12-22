@@ -1,0 +1,33 @@
+# Drake-Skull Cameo {3} (artifact): "{T}: Add {U} or {B}." Cast on turn 1 with Black Lotus (blue). On turn 3 it taps for Black (the colour
+# chosen is what the pool shows: {B}); it is tapped afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Drake-Skull Cameo
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Drake-Skull Cameo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Drake-Skull Cameo.Activate(Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Drake-Skull Cameo.Tapped = true
+Bot1.Life = 20

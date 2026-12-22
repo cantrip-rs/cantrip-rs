@@ -1,0 +1,11 @@
+{
+  "name": "Soltari Monk",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Soltari Monk Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from black\nShadow (This creature can block or be blocked by only creatures with shadow.)",
+  "keywords": [
+    "Shadow"
+  ]
+}

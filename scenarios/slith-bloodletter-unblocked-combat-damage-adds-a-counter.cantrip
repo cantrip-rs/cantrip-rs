@@ -1,0 +1,38 @@
+# Slith Bloodletter {B}{B}, 1/1: "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it." Turn 1: Swamp, Black Lotus (Black),
+# which casts the Slith with BB. Turn 3: Swamp; the Slith attacks Bot2, which has no creature, and deals 1 combat damage (Bot2 20 to 19). Its trigger puts a +1/+1 counter on it,
+# making it 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Slith Bloodletter
+Swamp
+Swamp
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Slith Bloodletter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Slith Bloodletter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Slith Bloodletter.Power = 2
+Bot1.Battlefield.Slith Bloodletter.Toughness = 2
+Bot1.Battlefield.Slith Bloodletter.Counters.PlusOnePlusOne = 1

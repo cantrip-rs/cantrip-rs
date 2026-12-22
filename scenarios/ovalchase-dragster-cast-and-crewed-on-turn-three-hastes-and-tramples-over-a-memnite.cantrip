@@ -1,0 +1,47 @@
+# Ovalchase Dragster ({4} vehicle 6/1, trample, haste, crew 1). Turn 1: Lotus, Pearl and a Memnite are cast. Turn 2 Bot2 casts a Memnite. Turn 3 the Dragster is cast (Lotus GGG and Pearl) and crewed by the Memnite at once: only haste lets it attack the turn it came in. Bot2's Memnite blocks; 1 damage is lethal to it, the other 5 trample over (CR 702.19b): Bot2 20 -> 15, Memnite dead.
+
+[Bot1 Deck]
+Ovalchase Dragster
+Black Lotus
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ovalchase Dragster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ovalchase Dragster.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ovalchase Dragster > Bot2)
+Bot2.Block(Memnite > Ovalchase Dragster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Memnite = (absent)

@@ -1,0 +1,50 @@
+# Adrix and Nev, Twincasters, "Ward {2}" (CR 702.21a): Bot1 casts Adrix on turn 1 with four Moxes. On turn 2 Bot2's Black Lotus makes three red;
+# Lightning Bolt uses one, and the ward trigger asks for {2}, which Bot2 pays from the two left. The Bolt resolves and kills the 2/2 Adrix.
+# A ward of 3 would have been unpayable and countered the Bolt; a ward of 1 is the same payment as 2, so this scenario is the exact-two case.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Adrix and Nev, Twincasters
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Adrix and Nev, Twincasters.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Adrix and Nev, Twincasters)
+Bot2.PayCost
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Adrix and Nev, Twincasters = (absent)
+Bot2.Graveyard.Lightning Bolt.Colors = Red

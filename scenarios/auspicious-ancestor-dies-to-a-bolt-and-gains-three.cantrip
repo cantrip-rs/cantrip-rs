@@ -1,0 +1,35 @@
+# Auspicious Ancestor, "When this creature dies, you gain 3 life." Cast on turn 1 for {3}{W} (Black Lotus white plus Mox Pearl). Bot2's
+# Lightning Bolt kills the 2/3 on turn 2 and Bot1 gains 3 (CR 603.1, 119.3): 20 -> 23.
+
+[Bot1 Deck]
+Black Lotus
+Auspicious Ancestor
+Mox Pearl
+Plains x5
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Auspicious Ancestor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Auspicious Ancestor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Auspicious Ancestor; Black Lotus

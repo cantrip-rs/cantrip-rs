@@ -1,0 +1,37 @@
+# Kin-Tree Warden: cast {G}, ability {2}. Turn 1: the Moxen are cast and Kin-Tree Warden is cast. Turn 3: all but 1 source are tapped away, so the ability is one mana short and refused. Turn 5: the ability is paid for and takes effect. 
+
+[Bot1 Deck]
+Kin-Tree Warden
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kin-Tree Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Kin-Tree Warden.Activate(Ability: Regenerate; Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kin-Tree Warden.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kin-Tree Warden.Tapped = false

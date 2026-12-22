@@ -1,0 +1,47 @@
+# Pewter Golem regenerates for {1}{B}. On turn 2 Bot1 has exactly one untapped source, a Swamp (the five Moxen are tapped for the Golem), so one mana is not
+# enough even though it is black: regenerate is refused and Bot2's Shock (2 damage on a 4/2) destroys the Pewter Golem.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Pewter Golem
+Swamp
+Plains x14
+
+[Bot2 Deck]
+Shock
+Mountain x4
+Mountain x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pewter Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Pewter Golem)
+Bot2.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Pewter Golem.Activate(Ability: Regenerate; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Pewter Golem

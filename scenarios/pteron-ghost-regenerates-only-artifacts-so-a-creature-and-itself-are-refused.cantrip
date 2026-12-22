@@ -1,0 +1,43 @@
+# Pteron Ghost ({1}{W}; Flying; Sacrifice: Regenerate target artifact). The target must be an artifact: on turn 3 the ability is refused at Bot2's Grizzly Bears (a
+# non-artifact creature) and at the Ghost itself (a creature, not an artifact) while Bot1's Mox Pearl is a legal target. It is then used on the Mox Pearl: the Ghost is
+# sacrificed as the cost (CR 118.8) and goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Pteron Ghost
+Plains x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pteron Ghost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Pteron Ghost.Activate(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Battlefield.Pteron Ghost.Activate(Bot1.Battlefield.Pteron Ghost)
+Bot1.Battlefield.Pteron Ghost.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pteron Ghost = (absent)
+Bot1.Graveyard = Pteron Ghost

@@ -1,0 +1,29 @@
+# Yavimaya Granger's echo {2}{G} (CR 702.30a): on Bot1's turn 3 upkeep the echo is asked for and Bot1 declines to pay it, so the Granger is sacrificed to its owner's graveyard. The land search it made on turn 1 was declined, so no Forest is on the battlefield.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Yavimaya Granger
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yavimaya Granger.Cast
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Yavimaya Granger = (absent)
+Bot1.Graveyard = Yavimaya Granger

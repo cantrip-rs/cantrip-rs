@@ -1,0 +1,33 @@
+# Humble Naturalist's red mana is for creature spells only: on turn 3 its tap gives red, which cannot pay for Lightning Bolt (an instant). The Bolt
+# is refused with Mana: short, Bot2 stays at 20. No Mountain is played, so the only red source is the creature-only Naturalist.
+
+[Bot1 Deck]
+Black Lotus
+Humble Naturalist
+Lightning Bolt
+Mountain
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Humble Naturalist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Humble Naturalist.Activate(Color: Red)
+? Bot1.Mana = {R} (CreatureSpells)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 20

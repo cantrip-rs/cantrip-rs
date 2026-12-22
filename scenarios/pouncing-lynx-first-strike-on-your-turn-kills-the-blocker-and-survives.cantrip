@@ -1,0 +1,50 @@
+# Pouncing Lynx (2/1) has first strike during its controller's turn (CR 702.7b). On turn 3 it attacks, and Bot2 blocks with Memnite (1/1).
+# First-strike damage is dealt first: Memnite dies before dealing damage, so the Lynx survives. Expect: Memnite in Bot2's graveyard,
+# the Lynx still on the battlefield, Bot2 at 20 (the blocked attacker deals no damage to the player).
+[Bot1 Deck]
+Plains
+Mox Pearl
+Pouncing Lynx
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pouncing Lynx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pouncing Lynx > Bot2)
+Bot2.Block(Memnite > Pouncing Lynx)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Pouncing Lynx.Power = 2
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Maro",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Maro's power and toughness are each equal to the number of cards in your hand."
+}

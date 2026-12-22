@@ -1,0 +1,11 @@
+{
+  "name": "Aven Battle Priest",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Bird Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, you gain 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

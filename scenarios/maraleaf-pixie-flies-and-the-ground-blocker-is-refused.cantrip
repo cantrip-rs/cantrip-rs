@@ -1,0 +1,43 @@
+# Maraleaf Pixie (2/2 flying, {G}{U}): on turn 3 it attacks Bot2 and Bot2's Grizzly Bears (untapped, cast on turn 2) is refused as a
+# blocker (flying, CR 702.9): the Pixie deals 2 (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Maraleaf Pixie
+Island x5
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Maraleaf Pixie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Maraleaf Pixie > Bot2)
+! Bot2.Block(Grizzly Bears > Maraleaf Pixie)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

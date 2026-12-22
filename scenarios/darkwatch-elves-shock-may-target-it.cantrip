@@ -1,0 +1,38 @@
+# Darkwatch Elves ({2}{G}, 2/2) has protection from black, not from red: Bot2's Shock may target it on turn 4 and kills it, so Bot1's graveyard
+# holds Darkwatch Elves and the Black Lotus Bot1 sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Darkwatch Elves
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Murder
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Darkwatch Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Darkwatch Elves)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Darkwatch Elves; Black Lotus

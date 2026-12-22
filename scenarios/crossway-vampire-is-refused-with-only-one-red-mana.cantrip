@@ -1,0 +1,25 @@
+# Crossway Vampire costs {1}{R}{R}: 3 mana, with 2 red pips. On turn 1 Bot1 has 3 mana but only 1 of it is red (Mox Ruby, Mox Pearl and Mox Pearl),
+# so the cast is refused (Mana: short): the second red is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Crossway Vampire
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Crossway Vampire.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

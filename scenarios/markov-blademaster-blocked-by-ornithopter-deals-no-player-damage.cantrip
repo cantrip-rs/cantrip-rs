@@ -1,0 +1,49 @@
+# Markov Blademaster blocked by Bot2's Ornithopter (0/2 flier): the first-strike step deals 1 to the blocker, then the regular step
+# deals 1 more, so the blocker dies with 2 damage marked (CR 510.4, 702.4b). Only the first-strike step is damage to a player when
+# unblocked, so no damage reaches Bot2 and the trigger, which needs combat damage to a player (CR 603.2), does not fire: Markov stays
+# a 1/1 with no counters.
+
+[Bot1 Deck]
+Markov Blademaster
+Mox Ruby
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Markov Blademaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Markov Blademaster > Bot2)
+Bot2.Block(Ornithopter > Markov Blademaster)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Markov Blademaster.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Markov Blademaster.Power = 1

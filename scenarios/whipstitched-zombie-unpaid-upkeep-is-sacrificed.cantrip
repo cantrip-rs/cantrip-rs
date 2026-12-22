@@ -1,0 +1,40 @@
+# Whipstitched Zombie, same turns 1 to 3 as the paid scenario. Turn 5 upkeep: Bot1 has an untapped Swamp but does not pay {B}, so the Zombie is sacrificed
+# (CR 701.21a). The graveyard holds the Zombie, newest first, above the Lotus; two Swamps remain on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Whipstitched Zombie
+Swamp
+Swamp
+Plains
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whipstitched Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Whipstitched Zombie.Power = 2
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Whipstitched Zombie; Black Lotus
+Bot1.Battlefield.Count = 2

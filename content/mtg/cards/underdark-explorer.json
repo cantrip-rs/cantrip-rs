@@ -1,0 +1,11 @@
+{
+  "name": "Underdark Explorer",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Lizard Warrior",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, you take the initiative.",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,40 @@
+# Dragonfly Suit (Vehicle, 3/2 Flying, Crew 1): crew 1 needs total power 1 or more. Llanowar Elves (1/1) is cast on turn 3 and is the
+# only creature Bot1 has on turn 5, so its power of 1 alone crews the Suit. The Suit then attacks in the air for 3; Bot2 is at 17.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Dragonfly Suit
+Llanowar Elves
+Forest
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragonfly Suit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Dragonfly Suit.Activate
+Bot1.Attack(Dragonfly Suit > Bot2)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Llanowar Elves.Tapped = true

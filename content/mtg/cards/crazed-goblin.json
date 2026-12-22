@@ -1,0 +1,8 @@
+{
+  "name": "Crazed Goblin",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature attacks each combat if able."
+}

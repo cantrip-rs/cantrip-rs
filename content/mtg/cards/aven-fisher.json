@@ -1,0 +1,11 @@
+{
+  "name": "Aven Fisher",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature dies, you may draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

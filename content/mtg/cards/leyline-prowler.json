@@ -1,0 +1,12 @@
+{
+  "name": "Leyline Prowler",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Nightmare Beast",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Deathtouch, lifelink\n{T}: Add one mana of any color.",
+  "keywords": [
+    "Deathtouch",
+    "Lifelink"
+  ]
+}

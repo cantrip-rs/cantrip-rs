@@ -1,0 +1,11 @@
+{
+  "name": "Chrome Prowler",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Phyrexian Cat",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, tap target creature an opponent controls.",
+  "keywords": [
+    "Flash"
+  ]
+}

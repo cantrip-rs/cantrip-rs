@@ -1,0 +1,50 @@
+# Twinblade Slasher (1/1, Wither, {1}{G}: +2/+2 once each turn). Wither (CR 702.80a): its 1 combat damage to Bot2's Ornithopter
+# (0/2) is put there as one -1/-1 counter, not as damage. The Ornithopter is -1/1 with no damage marked and survives; the
+# Slasher, unpumped, is a 1/1 and takes nothing from the 0-power blocker.
+[Bot1 Deck]
+Mox Emerald
+Twinblade Slasher
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Twinblade Slasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Twinblade Slasher > Bot2)
+Bot2.Block(Ornithopter > Twinblade Slasher)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Twinblade Slasher.Power = 1
+Bot1.Battlefield.Twinblade Slasher.Toughness = 1
+Bot1.Battlefield.Twinblade Slasher.Damage = 0
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot2.Battlefield.Ornithopter.Damage = 0

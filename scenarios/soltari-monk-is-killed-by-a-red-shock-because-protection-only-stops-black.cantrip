@@ -1,0 +1,45 @@
+# Soltari Monk has protection from black only, so a red Shock can target it and kill it (2/1, toughness 1): Bot2 casts Shock on turn 2 and
+# the Monk goes to the graveyard. Bot2 keeps 20 life.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Soltari Monk
+Mountain
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Soltari Monk)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Soltari Monk

@@ -1,0 +1,6 @@
+{
+  "name": "Favorable Winds",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control with flying get +1/+1."
+}

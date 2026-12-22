@@ -1,0 +1,50 @@
+# Angel of the Dawn: "Flying. When this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn."
+# Bot1 casts Angel of the Dawn (5 mana) with no other creature. The ETB includes itself: it is 4/4 on turn 1 and 3/3 again on turn 3.
+# Alone on turn 3 it attacks in the air for 3: Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Angel of the Dawn
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Angel of the Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel of the Dawn.Power = 4
+? Bot1.Battlefield.Angel of the Dawn.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Attack(Angel of the Dawn > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Angel of the Dawn.Power = 3
+Bot1.Battlefield.Angel of the Dawn.Toughness = 3

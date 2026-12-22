@@ -1,0 +1,43 @@
+# Thieving Magpie has flying (CR 702.9b): Bot2's Memnite cannot block it (refused with !). Bot2's Ornithopter, which has flying, blocks
+# instead: the Magpie deals its damage to a creature, not to an opponent, so nothing is drawn (Bot1's hand stays at 4 after the turn's draw).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Thieving Magpie
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thieving Magpie.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Thieving Magpie > Bot2)
+! Bot2.Block(Memnite > Thieving Magpie)
+Bot2.Block(Ornithopter > Thieving Magpie)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot2.Battlefield.Ornithopter.Damage = 1

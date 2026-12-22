@@ -1,0 +1,27 @@
+# Gnarled Professor's learn (CR 701.48a): with no Lesson in the sideboard, Bot1 discards an Island and draws the next card, another Island.
+# Hand: 7 opening, minus Forest, Black Lotus, Professor, the discarded Island, plus the drawn Island = 4 Islands.
+
+[Bot1 Deck]
+Black Lotus
+Gnarled Professor
+Forest
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gnarled Professor.Cast
+Bot1.Pass
+Bot1.Choose(Island)
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Gnarled Professor.Power = 5
+Bot1.Battlefield.Gnarled Professor.Toughness = 4

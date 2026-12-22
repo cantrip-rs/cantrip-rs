@@ -1,0 +1,29 @@
+# Tattermunge Maniac ({R/G}, 2/1, "This creature attacks each combat if able."): cast on turn 1 with Mox Emerald's G (the hybrid pip takes either colour), summoning sick.
+# On turn 3 an attack with nothing is refused (CR 508.1d); Maniac and Memnite attack together, 2 + 1 = 3: Bot2 20 -> 17.
+
+[Bot1 Deck]
+Mox Emerald
+Tattermunge Maniac
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tattermunge Maniac.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Tattermunge Maniac > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Tattermunge Maniac.Tapped = true

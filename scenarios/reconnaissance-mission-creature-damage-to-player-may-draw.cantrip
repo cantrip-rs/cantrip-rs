@@ -1,0 +1,67 @@
+# Reconnaissance Mission: "Whenever a creature you control deals combat damage to a player, you may draw a card." (CR 603.2, 510.2).
+# Memnite (cast turn 1) attacks on turn 7 with Mission on the battlefield; Bot2 has no creature, so 1 damage hits the player. Bot1 accepts the "may".
+# Bot1 draws on turns 3, 5 and 7 (three draws), so the library holds 20 before the Mission draw and 19 after. Expect: Bot2 life 19, library 19.
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Reconnaissance Mission
+Memnite
+Counterspell
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Reconnaissance Mission.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 19
+Bot1.Library.Count = 19

@@ -1,0 +1,38 @@
+# Vampire Envoy ({2}{B}, 1/4, Flying; "Whenever this creature becomes tapped, you gain 1 life."): cast on turn 1 for Mox Jet's B and two more Moxen, it
+# is summoning sick. On turn 3 it attacks in the air (Bot2's untapped Memnite cannot block it) for 1 and gains 1 when it taps: Bot1 20 -> 21, Bot2 20 -> 19.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Vampire Envoy
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vampire Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire Envoy > Bot2)
+! Bot2.Block(Memnite > Vampire Envoy)
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19

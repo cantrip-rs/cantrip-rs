@@ -1,0 +1,12 @@
+{
+  "name": "Medusa, Inhuman Queen",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Inhuman Noble Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Reach, vigilance\nWhenever a player casts a noncreature spell, put a +1/+1 counter on Medusa.",
+  "keywords": [
+    "Reach",
+    "Vigilance"
+  ]
+}

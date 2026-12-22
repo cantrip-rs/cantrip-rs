@@ -1,0 +1,11 @@
+{
+  "name": "Excavation Mole",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Mole",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature enters, mill three cards.",
+  "keywords": [
+    "Trample"
+  ]
+}

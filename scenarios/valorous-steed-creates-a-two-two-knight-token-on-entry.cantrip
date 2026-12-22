@@ -1,0 +1,50 @@
+# Valorous Steed ({4}{W}; Vigilance; when it enters, create a 2/2 white Knight creature token with vigilance). Five Moxen and a Plains pay {4}{W} on turn 1.
+# The Knight token arrives with the Steed: Plains, five Moxen and the Steed (7) plus the Knight token make 8.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Plains
+Valorous Steed
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valorous Steed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Valorous Steed.Tapped = false

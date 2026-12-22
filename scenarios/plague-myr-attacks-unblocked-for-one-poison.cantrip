@@ -1,0 +1,30 @@
+# Plague Myr: "{T}: Add {C}." Infect 1/1. Turn 1 Bot1 casts it with Sapphire and an Island (2 mana). On turn 3 it attacks unblocked:
+# Bot2 gets 1 poison and stays at 20 life. On turn 1 the Myr is summoning sick, so its {T} ability is refused right after it resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Plague Myr
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plague Myr.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Plague Myr.Activate
+[T3 Bot1.Main1]
+Bot1.Attack(Plague Myr > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20

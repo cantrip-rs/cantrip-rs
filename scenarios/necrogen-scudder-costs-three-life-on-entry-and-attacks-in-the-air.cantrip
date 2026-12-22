@@ -1,0 +1,38 @@
+# Necrogen Scudder ({2}{B}, 3/3, Flying; "When this creature enters, you lose 3 life."): cast on turn 1 Bot1 goes 20 -> 17. On turn 3 the Scudder
+# attacks for 3 and Bot2 has no flyer or reach, and its untapped Memnite cannot block it (the block is refused): Bot2 20 -> 17. Its ETB is not repeated by attacking.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Necrogen Scudder
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Necrogen Scudder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Necrogen Scudder > Bot2)
+! Bot2.Block(Memnite > Necrogen Scudder)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17

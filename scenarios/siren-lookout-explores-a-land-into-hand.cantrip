@@ -1,0 +1,30 @@
+# Siren Lookout {2}{U} (1/2 flier) explores on entering. Bot1's library holds only Islands, so the revealed card is a land: it goes into
+# Bot1's hand and the Lookout gets no +1/+1 counter. Hand 7 - Black Lotus - Lookout + land = 6, and it stays 1/2.
+
+[Bot1 Deck]
+Black Lotus
+Siren Lookout
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Siren Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Siren Lookout.Power = 1
+Bot1.Battlefield.Siren Lookout.Toughness = 2

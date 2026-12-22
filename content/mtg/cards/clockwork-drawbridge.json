@@ -1,0 +1,11 @@
+{
+  "name": "Clockwork Drawbridge",
+  "manaCost": "{W}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\n{2}{W}, {T}: Tap target creature.",
+  "keywords": [
+    "Defender"
+  ]
+}

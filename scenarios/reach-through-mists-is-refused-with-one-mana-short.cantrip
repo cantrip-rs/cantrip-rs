@@ -1,0 +1,16 @@
+# Reach Through Mists costs {U} (1 mana). On turn 1 no mana is available at all, so the cast is refused (Mana: short)
+# and the card stays in hand. Nothing is put on the battlefield and Bot1 stays at 20.
+
+[Bot1 Deck]
+Reach Through Mists
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Reach Through Mists.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 7

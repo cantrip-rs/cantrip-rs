@@ -1,0 +1,33 @@
+# Tuktuk Rubblefort (Defender, reach; "Creatures you control have haste") cannot attack even with haste. Turn 1: Black Lotus pays {2}{R}
+# for Tuktuk, then Memnite (cast for 0) gets haste from Tuktuk. Tuktuk's attack is refused (!), Memnite attacks for 1: Bot2 20 -> 19.
+[Bot1 Deck]
+Black Lotus
+Tuktuk Rubblefort
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk Rubblefort.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+! Bot1.Attack(Tuktuk Rubblefort > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Tuktuk Rubblefort.Power = 0
+Bot1.Battlefield.Tuktuk Rubblefort.Toughness = 3
+Bot1.Battlefield.Tuktuk Rubblefort.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true

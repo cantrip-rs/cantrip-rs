@@ -1,0 +1,6 @@
+{
+  "name": "Bonesplitter",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+}

@@ -1,0 +1,53 @@
+# Noble Panther (3/3, {1}{G}{W}): {1}: first strike until end of turn. On turn 3 Bot1's Panther attacks and Bot2's Grizzly Bears
+# (2/2) blocks. Paying {1} (Forest) gives it first strike (CR 702.7): it deals its 3 first, the Bears die (CR 510.2 first-strike
+# step) before dealing damage, so the Panther takes no damage (Damage 0).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Noble Panther
+Forest
+Island x21
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noble Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Noble Panther.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Noble Panther > Bot2)
+Bot2.Block(Grizzly Bears > Noble Panther)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Noble Panther.Damage = 0
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Noble Panther.Damage = 0
+Bot2.Life = 20

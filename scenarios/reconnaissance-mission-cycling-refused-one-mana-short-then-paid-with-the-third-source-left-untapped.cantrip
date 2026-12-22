@@ -1,0 +1,40 @@
+# Reconnaissance Mission, "Cycling {2}": three Moxen are cast on turn 1 and two of them are tapped away (their mana empties at the end of the phase), so one untapped source is left
+# in the second main phase and the cycling is one mana short: refused (CR 602.2b, 118.3). Turn 3: two Moxen pay, Reconnaissance Mission is discarded and a card is drawn,
+# and the third Mox is still untapped, so exactly {2} was paid, no more.
+[Bot1 Deck]
+Reconnaissance Mission
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T1 Bot1.Main2]
+! Bot1.Hand.Reconnaissance Mission.Activate(Ability: Cycling; Mana: short)
+? Bot1.Library.Count = 17
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reconnaissance Mission.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Reconnaissance Mission
+Bot1.Library.Count = 15
+Bot1.Battlefield.Mox Sapphire.Tapped = false

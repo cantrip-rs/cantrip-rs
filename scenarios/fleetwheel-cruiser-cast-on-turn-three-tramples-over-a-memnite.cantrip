@@ -1,0 +1,40 @@
+# Fleetwheel Cruiser ({4} vehicle 5/3, trample, haste; it is a creature the turn it enters). Turn 2 Bot2 casts a Memnite. Turn 3 the Cruiser is cast (Lotus GGG and Pearl) and attacks at once; Memnite blocks. 1 damage is lethal to it, the other 4 trample over (CR 702.19b): Bot2 20 -> 16, Memnite dead.
+
+[Bot1 Deck]
+Fleetwheel Cruiser
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fleetwheel Cruiser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fleetwheel Cruiser > Bot2)
+Bot2.Block(Memnite > Fleetwheel Cruiser)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)

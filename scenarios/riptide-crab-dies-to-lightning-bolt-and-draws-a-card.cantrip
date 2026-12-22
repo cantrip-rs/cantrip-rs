@@ -1,0 +1,50 @@
+# Riptide Crab ({1}{W}{U}, 1/3, vigilance; when it dies, draw a card): cast on turn 5 with Plains and two Islands. Bot2's Lightning Bolt
+# kills it on turn 6. The death trigger draws the top card that is left after the turn 3 and turn 5 draws: Counterspell, leaving Mountain.
+
+[Bot1 Deck]
+Plains
+Island
+Island
+Riptide Crab
+Island
+Island
+Island
+Island
+Island
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Riptide Crab.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Riptide Crab)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Riptide Crab
+Bot1.Library = Mountain

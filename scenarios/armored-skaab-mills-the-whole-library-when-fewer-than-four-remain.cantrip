@@ -1,0 +1,25 @@
+# Armored Skaab's "mill four cards" with only two cards left in the library mills both and no more (CR 701.17b). Bot2's library is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Armored Skaab
+Island x5
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Armored Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Armored Skaab.Power = 1

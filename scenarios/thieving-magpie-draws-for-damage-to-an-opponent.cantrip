@@ -1,0 +1,36 @@
+# Thieving Magpie {2}{U}{U} 1/3 flying: "Whenever this creature deals damage to an opponent, draw a card" (CR 603.2, 120.2). Cast on
+# turn 1 off Black Lotus and two Moxen; unblocked on turn 3 it deals 1 (Bot2 to 19) and Bot1 draws one card on top of the turn's draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Thieving Magpie
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thieving Magpie.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Thieving Magpie > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5

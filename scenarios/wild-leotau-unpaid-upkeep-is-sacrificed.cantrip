@@ -1,0 +1,41 @@
+# Wild Leotau, same turns 1 to 3 as the paid scenario. Turn 5 upkeep: the trigger asks for {G}, Bot1 pays nothing, so the Leotau is sacrificed
+# (CR 701.21a). Forest and Black Lotus are gone from the battlefield: two Forests remain, and the Leotau is in the graveyard beside the Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Wild Leotau
+Forest
+Forest
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Leotau.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Wild Leotau.Power = 5
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wild Leotau; Black Lotus
+Bot1.Battlefield.Count = 2

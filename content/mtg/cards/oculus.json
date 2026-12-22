@@ -1,0 +1,8 @@
+{
+  "name": "Oculus",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Phyrexian Homunculus",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, you may draw a card."
+}

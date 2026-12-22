@@ -1,0 +1,40 @@
+# Cruel Witness (3/3 flying). Turn 1 Black Lotus (UUU) and Mox Sapphire pay {2}{U}{U}. Turn 3 it attacks and Bot2's Memnite (no flying or reach) cannot block it (CR 702.9b): the block is refused and Bot2 takes 3, 20 -> 17.
+
+[Bot1 Deck]
+Cruel Witness
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cruel Witness.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cruel Witness > Bot2)
+! Bot2.Block(Memnite > Cruel Witness)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Memnite.Tapped = false

@@ -1,0 +1,26 @@
+# Amateur Hero (3/3, {2}{W}): "when this creature enters, you gain 2 life" (CR 603.6). Bot1 casts it on turn 1 with Black Lotus (white):
+# Bot1 20 -> 22.
+
+[Bot1 Deck]
+Black Lotus
+Amateur Hero
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: White)
+Bot1.Hand.Amateur Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Amateur Hero.Power = 3

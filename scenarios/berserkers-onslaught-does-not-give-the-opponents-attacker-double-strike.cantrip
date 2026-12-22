@@ -1,0 +1,41 @@
+# Berserkers' Onslaught ({3}{R}{R}, "Attacking creatures you control have double strike."): cast on turn 1, then Bot1 does not attack. On turn 4 Bot2's Memnite attacks
+# Bot1: it is an attacking creature, but Bot1 does not control it, so it has no double strike and deals 1, not 2: Bot1 20 -> 19.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Berserkers' Onslaught
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Berserkers' Onslaught.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

@@ -1,0 +1,45 @@
+# Cinderbones ({2}{B}, 1/1 Wither, "{1}{B}: Regenerate this creature."): on turn 3 Bot1 pays {1}{B} (Mox Jet, Mox Pearl) for a shield but does not attack, so the shield is
+# never used and wears off at end of turn. On turn 5 Cinderbones attacks into Bot2's Memnite with no new shield: the block kills it (graveyard) and wither
+# kills the Memnite. A shield that lasted would have saved it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Cinderbones
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cinderbones.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cinderbones.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Cinderbones > Bot2)
+Bot2.Block(Memnite > Cinderbones)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Cinderbones
+Bot2.Battlefield.Memnite = (absent)

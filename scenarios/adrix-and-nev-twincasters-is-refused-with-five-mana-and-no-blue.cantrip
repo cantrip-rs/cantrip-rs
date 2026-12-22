@@ -1,0 +1,29 @@
+# Adrix and Nev, Twincasters costs {2}{G}{U}. Turn 1: Black Lotus (Green x3) and 2 Moxen (Emerald Ruby) give plenty of mana, but the colour needed is missing (CR 601.2f, 118.3): the cast is refused and Adrix and Nev, Twincasters stays off the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Adrix and Nev, Twincasters
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Adrix and Nev, Twincasters.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Adrix and Nev, Twincasters = (absent)

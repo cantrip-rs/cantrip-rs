@@ -1,0 +1,38 @@
+# Slith Predator's counter needs combat damage to a player. Bot2's Ornithopter (0/2) blocks the 1/1 Predator: no damage reaches Bot2 (stays
+# at 20), the Predator takes 0 and stays a 1/1 with no counter.
+
+[Bot1 Deck]
+Black Lotus
+Slith Predator
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Slith Predator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Slith Predator > Bot2)
+Bot2.Block(Ornithopter > Slith Predator)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Slith Predator.Power = 1
+Bot1.Battlefield.Slith Predator.Toughness = 1

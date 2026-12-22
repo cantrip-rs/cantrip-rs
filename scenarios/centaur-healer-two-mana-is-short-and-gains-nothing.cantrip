@@ -1,0 +1,34 @@
+# Centaur Healer costs three mana. Turn 1: Forest; turn 3: Plains. Two mana cannot pay {1}{G}{W}, so the cast is refused (Mana: short), the Healer stays in hand,
+# and no life is gained.
+
+[Bot1 Deck]
+Centaur Healer
+Forest
+Plains
+Island
+Forest
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Centaur Healer.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Centaur Healer.Power = 3
+Bot1.Battlefield.Count = 2

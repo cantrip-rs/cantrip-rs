@@ -1,0 +1,43 @@
+# Apostle of Purifying Light's {2} ability is refused on turn 5 when only one untapped Plains is left after casting the Apostle with Plains
+# and Forest, so Bot2's Black Lotus stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Plains
+Forest
+Plains
+Apostle of Purifying Light
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Apostle of Purifying Light.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Apostle of Purifying Light.Activate(Ability: {2}; Bot2.Graveyard.Black Lotus; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Black Lotus

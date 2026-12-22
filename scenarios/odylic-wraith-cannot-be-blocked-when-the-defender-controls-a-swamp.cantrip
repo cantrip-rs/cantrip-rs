@@ -1,0 +1,41 @@
+# Odylic Wraith: Swampwalk (CR 702.14c). Bot2 controls a Swamp and a Memnite that could block, but the Memnite is refused, so the Wraith's two damage reaches Bot2 and it discards Shock.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Odylic Wraith
+Island x4
+Island x16
+
+[Bot2 Deck]
+Memnite
+Swamp
+Shock
+Island x4
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Odylic Wraith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Odylic Wraith > Bot2)
+! Bot2.Block(Memnite > Odylic Wraith)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Shock

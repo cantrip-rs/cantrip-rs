@@ -1,0 +1,38 @@
+# Kiora's Follower: "Untap another target permanent" reaches an opponent's permanent. On turn 3 Bot1's Follower untaps Bot2's Island,
+# which Bot2 tapped for mana on its turn 2.
+
+[Bot1 Deck]
+Kiora's Follower
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kiora's Follower.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kiora's Follower.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Kiora's Follower.Tapped = true

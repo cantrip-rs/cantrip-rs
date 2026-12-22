@@ -1,0 +1,11 @@
+{
+  "name": "Silvos, Rogue Elemental",
+  "manaCost": "{3}{G}{G}{G}",
+  "type": "Legendary Creature — Elemental",
+  "power": 8,
+  "toughness": 5,
+  "oracleText": "Trample\n{G}: Regenerate Silvos.",
+  "keywords": [
+    "Trample"
+  ]
+}

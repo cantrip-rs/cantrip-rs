@@ -1,0 +1,44 @@
+# Medusa, Inhuman Queen {2}{G} 2/2: "Whenever a player casts a noncreature spell, put a +1/+1 counter on Medusa" (CR 603.1). Medusa is cast
+# on turn 1 with no counter; Bot1's own Lightning Bolt on turn 3 puts one counter on it, so Power 3 Toughness 3.
+
+[Bot1 Deck]
+Medusa, Inhuman Queen
+Mox Emerald
+Mox Pearl
+Island
+Lightning Bolt
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Medusa, Inhuman Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Medusa, Inhuman Queen.Power = 3
+Bot1.Battlefield.Medusa, Inhuman Queen.Toughness = 3
+Bot1.Battlefield.Medusa, Inhuman Queen.Counters.PlusOnePlusOne = 1
+Bot2.Life = 17

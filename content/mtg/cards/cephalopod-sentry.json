@@ -1,0 +1,11 @@
+{
+  "name": "Cephalopod Sentry",
+  "manaCost": "{2}{W}{U}",
+  "type": "Artifact Creature — Phyrexian Squid",
+  "power": "*",
+  "toughness": 5,
+  "oracleText": "Flying\nCephalopod Sentry's power is equal to the number of artifacts you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

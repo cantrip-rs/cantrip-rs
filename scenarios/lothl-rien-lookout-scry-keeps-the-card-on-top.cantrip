@@ -1,0 +1,39 @@
+# Lothlórien Lookout (1/3, {1}{G}): on turn 3 it attacks Bot2 with an empty board, so its attack trigger scries 1 at the top card,
+# a Mountain. Bot1 keeps the Mountain on top, so the turn-5 draw is that Mountain, which Bot1 plays.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Lothlórien Lookout
+Forest
+Forest
+Forest
+Forest
+Island
+Mountain
+Plains
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lothlórien Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lothlórien Lookout > Bot2)
+Bot1.Arrange(Mountain | )
+[Bot1.Main2]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Mox Emerald; Forest; Lothlórien Lookout; Mountain

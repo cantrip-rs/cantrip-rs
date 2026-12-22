@@ -1,0 +1,52 @@
+# Niv-Mizzet, the Firemind (4/4 flying): Niv's "whenever you draw a card, 1 damage to any target" trigger fires on Bot1's turn-3 draw
+# (CR 121.2, 504.1). Bot1 targets Bot2 with it (20 -> 19). Then Niv attacks: Bot2's Memnite (no flying, no reach) cannot block it
+# (refused), so the 4 damage gets through (19 -> 15). The Memnite is still on the battlefield with 0 damage: the ping did not hit it.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Niv-Mizzet, the Firemind
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Niv-Mizzet, the Firemind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Target(Bot2)
+[T3 Bot1.Main1]
+? Bot2.Life = 19
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Niv-Mizzet, the Firemind > Bot2)
+! Bot2.Block(Memnite > Niv-Mizzet, the Firemind)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Niv-Mizzet, the Firemind.Keywords = Flying

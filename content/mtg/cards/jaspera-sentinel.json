@@ -1,0 +1,11 @@
+{
+  "name": "Jaspera Sentinel",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Reach\n{T}, Tap an untapped creature you control: Add one mana of any color.",
+  "keywords": [
+    "Reach"
+  ]
+}

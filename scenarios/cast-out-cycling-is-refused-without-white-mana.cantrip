@@ -1,0 +1,26 @@
+# Cast Out: "Cycling {W}." Mox Sapphire (blue) is the only source, so cycling is refused (the {W} cannot be paid): Cast Out stays in hand and nothing is drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Cast Out
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cast Out.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Cast Out; Island; Island; Island; Island; Island

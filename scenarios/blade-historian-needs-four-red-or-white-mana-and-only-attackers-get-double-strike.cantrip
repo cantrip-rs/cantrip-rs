@@ -1,0 +1,44 @@
+# Blade Historian ({R/W}{R/W}{R/W}{R/W}, 2/3, "Attacking creatures you control have double strike."): on turn 3 Bot1 has Mox Ruby, Mox Pearl and a Mountain (three R/W) and Mox Jet's B,
+# four mana in the pool, and the cast is refused (`Mana: short`). A second Mountain's R makes four R/W and the cast works. Before combat Memnite has no keyword
+# (it is not attacking); attacking, it has double strike for 1 + 1 = 2: Bot2 20 -> 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Mountain
+Blade Historian
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Blade Historian.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Blade Historian.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Blade Historian.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

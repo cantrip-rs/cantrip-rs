@@ -1,0 +1,17 @@
+# Champion of the Parish costs {W} (1 mana). In the first main phase of turn 1, with the stack empty and no mana source in play, the cast is
+# one mana short: offered but refused (Mana: short), so the card stays in hand and Bot1 stays at 20.
+
+[Bot1 Deck]
+Champion of the Parish
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Champion of the Parish.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 7

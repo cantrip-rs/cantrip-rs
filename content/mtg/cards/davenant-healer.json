@@ -1,0 +1,8 @@
+{
+  "name": "D'Avenant Healer",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Cleric Archer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: This creature deals 1 damage to target attacking or blocking creature.\n{T}: Prevent the next 1 damage that would be dealt to any target this turn."
+}

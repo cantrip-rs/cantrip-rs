@@ -1,0 +1,11 @@
+{
+  "name": "Courier Griffin",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Griffin",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

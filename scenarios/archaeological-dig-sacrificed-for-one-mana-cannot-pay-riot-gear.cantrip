@@ -1,0 +1,25 @@
+# Archaeological Dig sacrificed for one red mana on turn 1 leaves one mana in the pool, one short of Riot Gear ({2}): the cast is refused,
+# and Riot Gear stays in hand. Two mana from the Dig would pay for it, so the refusal shows the Dig makes exactly one mana.
+
+[Bot1 Deck]
+Archaeological Dig
+Riot Gear
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Archaeological Dig.Play
+Bot1.Battlefield.Archaeological Dig.Activate(Ability: Add one mana of any color; Color: Red)
+! Bot1.Hand.Riot Gear.Cast(Mana: short)
+
+[Expect]
+Bot1.Graveyard = Archaeological Dig
+Bot1.Hand.Count = 6

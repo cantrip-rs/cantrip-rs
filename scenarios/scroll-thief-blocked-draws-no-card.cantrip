@@ -1,0 +1,42 @@
+# Scroll Thief blocked by Ornithopter (0/2) deals combat damage to a creature, not a player, so its trigger does not fire. Bot1's
+# library drops only by the draw step (17 to 16) and Bot2 stays at 20 (CR 510.1, 603.2).
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Scroll Thief
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scroll Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Scroll Thief > Bot2)
+Bot2.Block(Ornithopter > Scroll Thief)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Library.Count = 16

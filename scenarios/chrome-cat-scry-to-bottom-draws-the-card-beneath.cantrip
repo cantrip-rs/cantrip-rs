@@ -1,0 +1,29 @@
+# Chrome Cat's scry 1 puts the Mountain (the eighth card) on the bottom, so turn 3's draw is the Forest under it (the ninth card).
+# The Mountain never reaches the hand: Bot1 can play the Forest but not a Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Chrome Cat
+Island x5
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chrome Cat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield = Chrome Cat; Forest

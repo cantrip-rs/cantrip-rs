@@ -1,0 +1,24 @@
+# Seashell Cameo's {U} (one of its two colours) cannot pay for Lightning Bolt's {R}: the Bolt is refused with Mana: short, Bot2 stays at 20,
+# and the Bolt stays in hand. Black Lotus pays the Cameo's {3}, so the Cameo's blue is the only mana left.
+
+[Bot1 Deck]
+Black Lotus
+Seashell Cameo
+Bandage
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Seashell Cameo.Cast
+Bot1.Battlefield.Seashell Cameo.Activate(Color: Blue)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Seashell Cameo.Tapped = true

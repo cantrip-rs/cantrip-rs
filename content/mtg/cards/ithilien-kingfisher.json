@@ -1,0 +1,11 @@
+{
+  "name": "Ithilien Kingfisher",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature dies, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,45 @@
+# Tattered Apparition's pump costs {1}{B}. On turn 1 Bot1 casts the Apparition with Black Lotus and Mox Jet (all four mana) and then plays one Swamp,
+# which stays untapped: one source cannot pay {1}{B}, so the pump is refused (Cost: short) with `!`. On turn 3 the Apparition attacks unpumped as a
+# 2/2 and Bot2's Grizzly Bears cannot block it (flying), so Bot2 drops to 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Tattered Apparition
+Swamp x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tattered Apparition.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tattered Apparition.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tattered Apparition > Bot2)
+! Bot2.Block(Grizzly Bears > Tattered Apparition)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Tattered Apparition.Power = 2
+Bot1.Battlefield.Tattered Apparition.Tapped = true

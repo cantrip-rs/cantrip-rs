@@ -1,0 +1,43 @@
+# Mire Boa's {G}: Regenerate (CR 701.15a) only shields it until end of turn, and only green mana pays for it. On turn 3 Bot1
+# regenerates with its Forest and nothing happens. On turn 4 Bot2's Bolt finds no shield: with only Mox Jet (black) untapped the
+# regeneration is refused, so Mire Boa dies.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mire Boa
+Forest x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Boa.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mire Boa.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mire Boa)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Mire Boa.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Mire Boa = (absent)
+Bot1.Graveyard.Count = 1

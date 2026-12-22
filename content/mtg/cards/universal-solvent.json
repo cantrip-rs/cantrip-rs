@@ -1,0 +1,6 @@
+{
+  "name": "Universal Solvent",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{7}, {T}, Sacrifice this artifact: Destroy target permanent."
+}

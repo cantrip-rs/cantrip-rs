@@ -1,0 +1,42 @@
+# Paradise Druid is hexproof only while untapped. On turn 3 Bot1 taps it for {G} (Color: Green), so on turn 4 it is tapped and
+# no longer hexproof: Bot2's Lightning Bolt (3 damage) targets it, kills the 2/1, and it goes to the graveyard (CR 702.11).
+
+[Bot1 Deck]
+Black Lotus
+Paradise Druid
+Forest
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Paradise Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Paradise Druid.Activate(Color: Green)
+? Bot1.Battlefield.Paradise Druid.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Paradise Druid)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Paradise Druid = (absent)
+Bot1.Life = 20

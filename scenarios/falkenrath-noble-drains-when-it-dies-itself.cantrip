@@ -1,0 +1,40 @@
+# Falkenrath Noble {3}{B} is a 2/2 flier: "Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life."
+# The "this creature" half: on turn 2 Bot2's Shock (2 damage) kills the Noble itself, and its own death trigger still fires (it looks back at the
+# battlefield it left). Bot1 aims it at Bot2 (Bot2 to 19) and gains 1 (to 21). The Noble is gone from the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Falkenrath Noble
+Swamp x20
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Noble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Falkenrath Noble)
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Falkenrath Noble = (absent)
+Bot2.Life = 19
+Bot1.Life = 21

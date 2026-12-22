@@ -1,0 +1,41 @@
+# Withered Wretch's exile is permanent (no "until" clause): on turn 3 Bot1 exiles its own sacrificed Black Lotus with {1}. On turn 4 Bot2
+# Shocks the Wretch (2 damage to a 2/2): it dies, and the Lotus stays in exile rather than returning to a graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Withered Wretch
+Island x5
+Island x15
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Hand.Withered Wretch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Withered Wretch.Activate(Target: Black Lotus)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Withered Wretch)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Black Lotus
+Bot1.Battlefield.Withered Wretch = (absent)

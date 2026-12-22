@@ -1,0 +1,66 @@
+# Shivan Hellkite, "{1}{R}: This creature deals 1 damage to any target." Turn 1: Black Lotus (RRR) and four Moxen pay {5}{R}{R}; Mox Ruby is cast too. Turn 3: Ruby is tapped away
+# (its mana empties at the end of the phase), leaving four sources with no red: the ping is refused. Turn 5: only Ruby is left, one mana short: refused. Turn 7: Ruby and
+# Sapphire pay and the ping hits Bot2: 19 (CR 602.2b, 118.3).
+[Bot1 Deck]
+Shivan Hellkite
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shivan Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Shivan Hellkite.Activate(Bot2; Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Shivan Hellkite.Activate(Bot2; Mana: short)
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shivan Hellkite.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

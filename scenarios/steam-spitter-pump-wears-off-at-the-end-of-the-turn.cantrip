@@ -1,0 +1,51 @@
+# Steam Spitter: "{R}: This creature gets +1/+0 until end of turn." On turn 3 Mox Ruby pays {R} once and the Spitter attacks as a 2/5, Bot2 goes
+# 20 -> 18. On turn 5, after the turn-3 end step, the pump has worn off: the Spitter is a 1/5 again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Steam Spitter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Steam Spitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Steam Spitter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steam Spitter.Power = 2
+Bot1.Attack(Steam Spitter > Bot2)
+[T3 Bot1.Main2]
+
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Steam Spitter.Power = 1
+
+[Expect]
+Bot2.Life = 18

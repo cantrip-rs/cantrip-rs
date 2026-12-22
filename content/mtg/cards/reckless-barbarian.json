@@ -1,0 +1,8 @@
+{
+  "name": "Reckless Barbarian",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dragon Barbarian",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: Add {R}{R}."
+}

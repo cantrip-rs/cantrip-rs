@@ -1,0 +1,40 @@
+# Reconnaissance Mission, "Cycling {2}": Bot1 taps its two Islands on turn 3, discards the Mission from hand, and draws a card.
+# Bot1 draws on turn 3 (library 20 -> 19), then the cycling draw (19 -> 18). The Mission is the only card in the graveyard.
+# Expect: library 18, graveyard is Reconnaissance Mission, two Islands on the battlefield.
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Reconnaissance Mission
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Reconnaissance Mission.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 18
+Bot1.Graveyard = Reconnaissance Mission
+Bot1.Battlefield.Count = 2

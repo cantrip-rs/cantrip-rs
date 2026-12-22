@@ -1,0 +1,35 @@
+# Benalish Marshal costs {W}{W}{W}. Turn 1: Mox Pearl and Plains give two white, one short, and the cast is refused (CR 601.2f, 118.3); Mox Sapphire adds a third mana but it is blue, so it is refused again. Turn 3: Black Lotus pays three white mana.
+
+[Bot1 Deck]
+Benalish Marshal
+Mox Pearl
+Mox Sapphire
+Plains
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Benalish Marshal.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Benalish Marshal.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benalish Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Benalish Marshal.Tapped = false

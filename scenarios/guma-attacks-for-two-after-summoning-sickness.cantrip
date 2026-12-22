@@ -1,0 +1,28 @@
+# Guma's protection from blue does not stop its own attacks: cast on turn 1 for {2}{R}, it attacks Bot2 for 2 on turn 3 (Bot2 20 to 18).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Guma
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guma.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Guma > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

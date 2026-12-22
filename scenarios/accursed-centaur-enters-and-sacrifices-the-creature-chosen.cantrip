@@ -1,0 +1,35 @@
+# Accursed Centaur {B}, 2/2: "When this creature enters, sacrifice a creature." Bot1 has an Ornithopter already on the battlefield
+# when Mox Jet pays the {B}. The trigger makes Bot1 choose: it sacrifices the Ornithopter, and the 2/2 Centaur stays.
+
+[Bot1 Deck]
+Ornithopter
+Mox Jet
+Accursed Centaur
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Accursed Centaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Accursed Centaur.Power = 2
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Ornithopter

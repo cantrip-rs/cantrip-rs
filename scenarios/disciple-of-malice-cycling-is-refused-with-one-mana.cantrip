@@ -1,0 +1,22 @@
+# Disciple of Malice's Cycling {2} is refused with one Mox Jet as the only source: the Disciple stays in hand and nothing is drawn.
+
+[Bot1 Deck]
+Mox Jet
+Disciple of Malice
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Disciple of Malice.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Disciple of Malice; Plains; Plains; Plains; Plains; Plains

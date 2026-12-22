@@ -1,0 +1,42 @@
+# Troll-Horn Cameo {3} artifact, "{T}: Add {R} or {G}." Cast on turn 1 with three moxen; on turn 3 it taps for Green. A Blue activation is
+# refused (only R or G), so the Cameo is untapped until the Green activation.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Troll-Horn Cameo
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Troll-Horn Cameo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Troll-Horn Cameo.Activate(Color: Blue)
+Bot1.Battlefield.Troll-Horn Cameo.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Troll-Horn Cameo.Tapped = true

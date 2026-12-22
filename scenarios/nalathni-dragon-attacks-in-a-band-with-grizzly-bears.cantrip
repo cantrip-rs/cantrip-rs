@@ -1,0 +1,52 @@
+# Nalathni Dragon has banding (CR 702.22): on turn 5 it attacks in a band with Bot1's Grizzly Bears, which has none. Bot2's Llanowar Elves
+# cannot block the flying Dragon, but blocks the Bears, and so the whole band is blocked and nothing reaches Bot2 (CR 702.22h). Bot1
+# divides the Elves' 1 damage (CR 702.22k) and puts it on the Bears, so the 1/1 Dragon is unhurt and the Elves die.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Nalathni Dragon
+Grizzly Bears
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nalathni Dragon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Nalathni Dragon > Bot2; Grizzly Bears > Bot2)
+Bot1.Choose(Grizzly Bears)
+! Bot2.Block(Llanowar Elves > Nalathni Dragon)
+Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T5 Bot1.Blockers]
+? Combat.Blocks = Llanowar Elves > Grizzly Bears; Llanowar Elves > Nalathni Dragon
+Bot1.AssignDamage(Llanowar Elves > Grizzly Bears: 1)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Battlefield.Nalathni Dragon.Damage = 0

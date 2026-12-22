@@ -1,0 +1,6 @@
+{
+  "name": "Tyrant's Machine",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}: Tap target creature."
+}

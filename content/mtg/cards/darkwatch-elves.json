@@ -1,0 +1,8 @@
+{
+  "name": "Darkwatch Elves",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from black\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

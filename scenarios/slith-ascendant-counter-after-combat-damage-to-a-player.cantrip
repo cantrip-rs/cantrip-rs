@@ -1,0 +1,50 @@
+# Slith Ascendant (1/1 flying, {1}{W}{W}): on turn 5 it attacks Bot2 with a Savannah Lions. Bot2's Elvish Mystic cannot block the
+# flying Slith (CR 702.9b), so the refusal is checked while the Lions still gives Bot2 a block to decide. The Slith deals 1 combat
+# damage to Bot2 and gets a +1/+1 counter, so it is a 2/2 afterwards. Bot2 takes 3 (20 to 17).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Savannah Lions
+Slith Ascendant
+Plains x15
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Slith Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2; Slith Ascendant > Bot2)
+! Bot2.Block(Elvish Mystic > Slith Ascendant)
+Bot2.Block(Count: 0)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Slith Ascendant.Power = 2
+Bot1.Battlefield.Slith Ascendant.Toughness = 2
+Bot1.Battlefield.Slith Ascendant.Counters.PlusOnePlusOne = 1

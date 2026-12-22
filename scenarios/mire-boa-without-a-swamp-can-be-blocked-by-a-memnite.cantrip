@@ -1,0 +1,34 @@
+# Mire Boa's swampwalk needs a Swamp on the defending side. Bot2 has none,
+# so Bot2's Memnite may block: Mire Boa (2/1) and Memnite (1/1) trade, and
+# Bot2 stays at 20.
+[Bot1 Deck]
+Mox Emerald
+Mire Boa
+Island x5
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mire Boa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mire Boa > Bot2)
+Bot2.Block(Memnite > Mire Boa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Mire Boa = (absent)

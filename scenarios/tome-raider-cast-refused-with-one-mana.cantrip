@@ -1,0 +1,27 @@
+# Tome Raider costs three, and Mox Jet gives one mana: the cast is refused on turn 1 (`!`). Without the cast there is no enter-the-battlefield
+# draw, so the hand stays at six cards (the Mox was played, the Raider never left the hand).
+
+[Bot1 Deck]
+Mox Jet
+Tome Raider
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Tome Raider.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tome Raider = (absent)
+Bot1.Battlefield.Count = 1

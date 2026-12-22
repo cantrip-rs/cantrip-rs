@@ -1,0 +1,50 @@
+# Gixian Infiltrator ({1}{B} 2/1): "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature." Only its controller's
+# sacrifices count. Bot1 casts Gixian on turn 1. On turn 2 Bot2 casts Memnite and sacrifices it to Fling (aimed at Bot1, 1 damage), and
+# Gixian stays a 2/1 with no counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Gixian Infiltrator
+Island x17
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Fling
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gixian Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fling.Cast(Bot1)
+Bot2.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Fling; Memnite
+Bot1.Battlefield.Gixian Infiltrator.Power = 2
+Bot1.Battlefield.Gixian Infiltrator.Toughness = 1
+Bot1.Battlefield.Gixian Infiltrator.Counters.PlusOnePlusOne = (absent)

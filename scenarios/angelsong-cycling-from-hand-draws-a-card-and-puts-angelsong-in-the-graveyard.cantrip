@@ -1,0 +1,28 @@
+# Angelsong (cycling {2}): from hand, cycling is paid with Mox Pearl and Mountain; Angelsong goes to the graveyard and one card is drawn.
+# The hand is seven cards, minus Mountain and Mox Pearl, minus Angelsong, plus one draw: five.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Angelsong
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angelsong.Activate(Ability: Cycling)
+
+[Expect]
+Bot1.Graveyard = Angelsong
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Hand.Count = 5

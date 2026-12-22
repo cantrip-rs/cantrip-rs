@@ -1,0 +1,27 @@
+# Valley Dasher costs {1}{R}. On turn 1 Bot1 has only a Mountain, tapped, so the pool is exactly one short and the cast is refused.
+# The Dasher stays in hand and nothing attacks.
+
+[Bot1 Deck]
+Mountain
+Valley Dasher
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Valley Dasher.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

@@ -1,0 +1,49 @@
+# Arctic Wolves: on turn 3 the first age counter is added and Bot1 pays {2} with Forest and Mox Emerald (both untapped again after
+# the untap step). The Wolves stay on the battlefield with one age counter, 4/5 (CR 702.24a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Arctic Wolves
+Island x3
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arctic Wolves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Arctic Wolves.Counters.Age = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arctic Wolves.Counters.Age = 1
+Bot1.Battlefield.Arctic Wolves.Power = 4
+Bot1.Battlefield.Arctic Wolves.Toughness = 5
+Bot1.Graveyard.Count = 1

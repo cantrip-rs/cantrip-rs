@@ -1,0 +1,11 @@
+{
+  "name": "Valorous Steed",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Unicorn",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)\nWhen this creature enters, create a 2/2 white Knight creature token with vigilance.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

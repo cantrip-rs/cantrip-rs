@@ -1,0 +1,44 @@
+# Deathbloom Gardener has Deathtouch: Bot2's Grizzly Bears (cast on turn 2) attacks on turn 4 and the 1/1 Gardener blocks. The Gardener
+# deals 1 deathtouch damage, destroying the Bears, and the Bears' 2 damage kills the Gardener. Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Deathbloom Gardener
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deathbloom Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Deathbloom Gardener > Grizzly Bears)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Deathbloom Gardener.Colors = Green
+Bot2.Graveyard.Grizzly Bears.Colors = Green

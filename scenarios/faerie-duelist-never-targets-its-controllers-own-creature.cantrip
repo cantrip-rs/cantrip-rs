@@ -1,0 +1,49 @@
+# Faerie Duelist {1}{U}: "When this creature enters, target creature an opponent controls gets -2/-0 until end of turn." Bot1 also controls Memnite (1/1),
+# but only an opponent's creature is a legal target: the trigger's single legal target is Bot2's Grizzly Bears (no Target line is needed). The Bears are 0/2
+# that turn and the Memnite is still 1/1.
+
+[Bot1 Deck]
+Faerie Duelist
+Memnite
+Island x6
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 0
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Faerie Duelist.Power = 1

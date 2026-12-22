@@ -1,0 +1,19 @@
+# Bloated Toad's cycling {2} is paid with two Moxen and puts the Toad from hand into the graveyard (Oracle: cycling discards it).
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Bloated Toad
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bloated Toad.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Bloated Toad

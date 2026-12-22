@@ -1,0 +1,11 @@
+{
+  "name": "Broodmate Dragon",
+  "manaCost": "{3}{B}{R}{G}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, create a 4/4 red Dragon creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

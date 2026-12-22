@@ -1,0 +1,35 @@
+# Phantasmal Bear: "When this creature becomes the target of a spell or ability, sacrifice it." (CR 603.2, 701.21a). The trigger is not limited to
+# opponents: Bot1's own Giant Growth (from a Mox Emerald) targets the Bear, which is sacrificed; Giant Growth fizzles into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Phantasmal Bear
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Bear.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Phantasmal Bear)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phantasmal Bear = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phantasmal Bear = (absent)
+Bot1.Graveyard = Giant Growth; Phantasmal Bear; Black Lotus

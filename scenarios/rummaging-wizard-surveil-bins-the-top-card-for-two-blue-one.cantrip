@@ -1,0 +1,40 @@
+# Rummaging Wizard, "{2}{U}: Surveil 1.": the cost is refused with two mana in the pool (only one short, no untapped land), then paid with
+# an Island; Bot1 puts the top card, Lightning Bolt, into the graveyard (CR 701.25a, 602.2b). Black Lotus and Mox Sapphire pay for the Wizard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rummaging Wizard
+Mox Pearl
+Mox Jet
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rummaging Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Rummaging Wizard.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rummaging Wizard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt)
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Battlefield.Rummaging Wizard.Power = 2

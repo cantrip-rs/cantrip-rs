@@ -1,0 +1,8 @@
+{
+  "name": "Frost Walker",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "When this creature becomes the target of a spell or ability, sacrifice it."
+}

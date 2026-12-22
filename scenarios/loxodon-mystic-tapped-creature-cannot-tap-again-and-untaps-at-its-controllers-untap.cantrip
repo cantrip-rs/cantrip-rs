@@ -1,0 +1,56 @@
+# Loxodon Mystic ({3}{W}{W}; {W}, {T}: Tap target creature). Cast on turn 3 with Black Lotus and two Plains. On turn 5 its tap taps Bot2's Grizzly Bears; a second
+# activation the same turn is refused (the Plains is tapped, so the {W} cost is short). Bot2's untap step on turn 6 untaps the Bears.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Loxodon Mystic
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Loxodon Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Loxodon Mystic.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+! Bot1.Battlefield.Loxodon Mystic.Activate(Bot2.Battlefield.Grizzly Bears; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Loxodon Mystic.Tapped = true
+Bot2.Life = 20

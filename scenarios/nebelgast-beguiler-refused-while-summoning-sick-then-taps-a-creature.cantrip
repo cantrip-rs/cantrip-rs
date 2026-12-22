@@ -1,0 +1,52 @@
+# Nebelgast Beguiler ({4}{W} 2/5; {W}, {T}: Tap target creature). Cast on turn 3 with Black Lotus (white, 3) and two Plains (5 mana), so Mox Pearl stays
+# untapped and could pay {W}: the tap is refused only because the Beguiler is summoning sick (CR 302.6). On turn 5 a Plains pays {W} and the ability
+# taps Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Nebelgast Beguiler
+Mox Pearl
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Nebelgast Beguiler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nebelgast Beguiler.Activate(Bot2.Battlefield.Grizzly Bears; Cost: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Nebelgast Beguiler.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Nebelgast Beguiler.Tapped = true
+Bot2.Life = 20

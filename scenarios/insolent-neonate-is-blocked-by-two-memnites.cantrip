@@ -1,0 +1,41 @@
+# Menace (CR 702.110b): two Memnites may block Insolent Neonate together. Bot2 casts two Memnites on turn 2 and blocks with both on turn 3. Neonate (1/1)
+# dies to the double block. Expect: Neonate in Bot1's graveyard, Bot2 life 20.
+[Bot1 Deck]
+Mountain
+Insolent Neonate
+Mountain
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Insolent Neonate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Insolent Neonate > Bot2)
+Bot2.Block(Memnite#1 > Insolent Neonate; Memnite#2 > Insolent Neonate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Insolent Neonate
+Bot2.Life = 20

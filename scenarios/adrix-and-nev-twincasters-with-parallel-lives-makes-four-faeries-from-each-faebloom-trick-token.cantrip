@@ -1,0 +1,59 @@
+# Adrix and Nev, Twincasters and Parallel Lives both double tokens Bot1 would create (CR 614.1, 616.1): Faebloom Trick's two
+# Faerie tokens become four under one doubler and eight under both, in either order. Adrix comes down on turn 1 with Black
+# Lotus (G x3), Mox Emerald (G) and Mox Sapphire (U); Parallel Lives on turn 3 with Forest, Island and both Moxen; Faebloom
+# Trick on turn 5. Bot2 has no creature, so the reflexive tap trigger has no target.
+
+[Bot1 Deck]
+Forest
+Island
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Adrix and Nev, Twincasters
+Parallel Lives
+Faebloom Trick
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Adrix and Nev, Twincasters.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Faebloom Trick.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Faerie Token#8.Power = 1
+Bot1.Battlefield.Faerie Token#9 = (absent)

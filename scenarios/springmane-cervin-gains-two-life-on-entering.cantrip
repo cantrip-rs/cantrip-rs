@@ -1,0 +1,27 @@
+# Springmane Cervin (3/2 Elk, {2}{G}): "when this creature enters, you gain 2 life". Bot1 casts it on turn 1 with Black Lotus (green):
+# Bot1 20 -> 22; the Cervin is a 3/2 on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Springmane Cervin
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Springmane Cervin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Springmane Cervin.Power = 3
+Bot1.Battlefield.Springmane Cervin.Toughness = 2

@@ -1,0 +1,40 @@
+# Ambush Paratrooper (1/2 flash, flying). Turn 1 it is cast from Pearl and Sapphire. Turn 3 it attacks and Bot2's Memnite (no flying or reach) cannot block it (CR 702.9b): the block is refused and Bot2 takes 1, 20 -> 19.
+
+[Bot1 Deck]
+Ambush Paratrooper
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ambush Paratrooper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ambush Paratrooper > Bot2)
+! Bot2.Block(Memnite > Ambush Paratrooper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Memnite.Tapped = false

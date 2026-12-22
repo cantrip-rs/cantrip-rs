@@ -1,0 +1,43 @@
+# Leonin Scimitar {1} Equipment: "Equipped creature gets +1/+1." Equip {1} (CR 301.5c, 613.4c layer 7c). Turn 1: the Island pays for the
+# Scimitar and the Ornithopter (0/2 flier) is cast. Turn 3: a second Island pays the equip ({1}, sorcery speed). The Ornithopter is a
+# 1/3 flier and attacks: Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Leonin Scimitar
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Leonin Scimitar.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Leonin Scimitar.Activate(Ability: Equip; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Leonin Scimitar.AttachedTo = Ornithopter

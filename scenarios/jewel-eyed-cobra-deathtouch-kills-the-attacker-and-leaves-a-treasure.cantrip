@@ -1,0 +1,48 @@
+# Jewel-Eyed Cobra (3/1 Deathtouch): when it dies it creates a Treasure Token (CR 111.10). On turn 4 Bot2's Grizzly Bears (cast on turn 2
+# with Black Lotus's green) attacks; Bot1 blocks with the Cobra. Deathtouch destroys the Bears, the Bears' 2 damage kills the 1-toughness
+# Cobra, and the Treasure Token appears. Bot1 takes no damage.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Jewel-Eyed Cobra
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jewel-Eyed Cobra.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Jewel-Eyed Cobra > Grizzly Bears)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest; Forest; Treasure Token
+Bot2.Graveyard.Grizzly Bears.Colors = Green

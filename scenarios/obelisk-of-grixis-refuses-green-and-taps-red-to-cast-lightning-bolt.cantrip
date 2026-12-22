@@ -1,0 +1,30 @@
+# Obelisk of Grixis, "{T}: Add {U}, {B}, or {R}.": green is refused, red is made and pays for Lightning Bolt to Bot2's face (CR 605.1a, 106.4).
+# Black Lotus pays the Obelisk's {3}; the Obelisk, a noncreature artifact, is not summoning sick.
+
+[Bot1 Deck]
+Black Lotus
+Obelisk of Grixis
+Lightning Bolt
+Island x4
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Obelisk of Grixis.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Obelisk of Grixis.Activate(Color: Green)
+Bot1.Battlefield.Obelisk of Grixis.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Obelisk of Grixis.Tapped = true
+Bot1.Graveyard = Lightning Bolt; Black Lotus

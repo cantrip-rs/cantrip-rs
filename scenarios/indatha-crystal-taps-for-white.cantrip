@@ -1,0 +1,41 @@
+# Indatha Crystal ({3} artifact, {T}: add {W}, {B} or {G}). Cast on turn 1 with three Moxen. On turn 3 it taps for
+# white alone (Activate with Color: White) to cast Savannah Lions ({W}), so the Plains stays untapped. Red and blue are refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Indatha Crystal
+Savannah Lions
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Indatha Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Indatha Crystal.Activate(Color: Red)
+! Bot1.Battlefield.Indatha Crystal.Activate(Color: Blue)
+Bot1.Battlefield.Indatha Crystal.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Indatha Crystal.Tapped = true
+Bot1.Battlefield.Plains.Tapped = false

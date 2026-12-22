@@ -1,0 +1,71 @@
+# Crowned Ceratok (4/3; each creature YOU control with a +1/+1 counter has trample). Bot2's Ruins Recluse (1/1, deathtouch) gets a +1/+1 counter on turn 4 ({3}{G}
+# from Black Lotus and a Forest) and attacks as a 2/2. Bot1's Memnite blocks. The Recluse is an opponent's creature, so the Ceratok does not give it trample: nothing
+# goes through to Bot1 (20) and the Memnite dies. With trample it would assign 1 damage to the Memnite (deathtouch) and 1 to Bot1.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Crowned Ceratok
+Memnite
+Forest
+Forest x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Ruins Recluse
+Black Lotus
+Forest
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ruins Recluse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crowned Ceratok.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Ruins Recluse.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ruins Recluse.Power = 2
+[T4 Bot2.Attackers]
+Bot2.Attack(Ruins Recluse > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Memnite > Ruins Recluse)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Memnite; Black Lotus

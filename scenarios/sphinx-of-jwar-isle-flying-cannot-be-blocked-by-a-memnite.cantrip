@@ -1,0 +1,39 @@
+# Sphinx of Jwar Isle has flying (Oracle). Black Lotus (UUU) and three Moxen pay
+# its {4}{U}{U} on turn 1. On turn 3 Bot2's ground Memnite cannot block it: the
+# block is refused, and the Sphinx deals 5 (Bot2 20 to 15).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Sphinx of Jwar Isle
+Island x2
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of Jwar Isle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sphinx of Jwar Isle > Bot2)
+! Bot2.Block(Memnite > Sphinx of Jwar Isle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15

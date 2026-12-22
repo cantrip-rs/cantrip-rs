@@ -1,0 +1,34 @@
+# Quirion Sentinel's enters-the-battlefield trigger adds one mana of any colour. The same turn-1 Sentinel (paid with Forest and Mox Pearl) has its trigger mana
+# pay for Llanowar Elves ({G}), a different colour from the white mana of the Savannah Lions scenario, so the colour is chosen and not fixed.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Quirion Sentinel
+Llanowar Elves
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quirion Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Quirion Sentinel.Power = 2

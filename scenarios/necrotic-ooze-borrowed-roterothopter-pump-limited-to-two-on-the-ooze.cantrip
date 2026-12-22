@@ -1,0 +1,70 @@
+# Roterothopter dies to Lightning Bolt and its {2}: +1/+0 is borrowed by Necrotic Ooze from the graveyard (CR 613.1f). The
+# Ooze pumps twice on T5 (4/3 becomes 6/3) and a third pump is not offered while two mana is still untapped: the limit is on
+# the Ooze's copy of the ability for this turn.
+[Bot1 Deck]
+Roterothopter
+Necrotic Ooze
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roterothopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Roterothopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necrotic Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Necrotic Ooze.Power = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Necrotic Ooze.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Necrotic Ooze.Power = 5
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Necrotic Ooze.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Necrotic Ooze.Power = 6
+! Bot1.Battlefield.Necrotic Ooze.Activate
+[Expect]
+Bot1.Battlefield.Necrotic Ooze.Power = 6
+Bot1.Battlefield.Necrotic Ooze.Toughness = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Deathbloom Gardener",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch\n{T}: Add one mana of any color.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

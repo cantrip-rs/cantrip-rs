@@ -1,0 +1,50 @@
+# Thunderclap Wyvern has flash (CR 702.8a): Bot1 casts it on Bot2's turn 2, after Bot2's Grizzly Bears has resolved (Black Lotus white + Mox Sapphire blue pay {2}{W}{U}).
+# On turn 3 the Wyvern (2/3 flyer) attacks; the ground Bears cannot block a flyer, so the block is refused with `!` and Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thunderclap Wyvern
+Plains x17
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thunderclap Wyvern.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunderclap Wyvern.Power = 2
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Thunderclap Wyvern > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Thunderclap Wyvern)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

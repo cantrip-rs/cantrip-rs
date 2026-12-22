@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Herder",
+  "manaCost": "{G}",
+  "type": "Creature — Elf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}: Target creature gains trample until end of turn."
+}

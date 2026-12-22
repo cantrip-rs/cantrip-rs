@@ -1,0 +1,51 @@
+# Sprite Dragon ({U}{R}, 1/1, Flying, haste). Turn 3: cast with Mox Sapphire and Mox Ruby, it attacks the same turn for 1. Bot2's
+# Memnite (no flying, no reach) may not block it, so the refused block leaves Bot2 at 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Sprite Dragon
+Mox Jet
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sprite Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sprite Dragon.Keywords = Flying; Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sprite Dragon > Bot2)
+! Bot2.Block(Memnite > Sprite Dragon)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Sprite Dragon.Power = 1

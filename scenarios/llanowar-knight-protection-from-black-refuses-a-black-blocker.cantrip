@@ -1,0 +1,38 @@
+# Llanowar Knight ({G}{W}, 2/2, protection from black): Gutter Skulk, a black creature cast on turn 2, is refused as a blocker on turn 5,
+# so the Knight's attack goes through for 2 (Bot2 to 18).
+
+[Bot1 Deck]
+Forest
+Plains
+Llanowar Knight
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Llanowar Knight > Bot2)
+! Bot2.Block(Gutter Skulk > Llanowar Knight)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18

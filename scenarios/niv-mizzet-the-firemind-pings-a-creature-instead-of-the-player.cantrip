@@ -1,0 +1,53 @@
+# Niv-Mizzet, the Firemind: "Whenever you draw a card, Niv-Mizzet deals 1 damage to any target" can aim at a creature. Bot2 has a Memnite
+# (1/1); on turn 3 Bot1's own draw-step trigger is aimed at the Memnite (the Target line is anchored at [T3 Bot1.Draw]): the Memnite dies on turn 3,
+# Bot1 keeps 20 life (a default answer would have pinged Bot1 itself) and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Niv-Mizzet, the Firemind
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Niv-Mizzet, the Firemind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Life = 20
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)

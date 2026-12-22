@@ -1,0 +1,8 @@
+{
+  "name": "Scalebane's Elite",
+  "manaCost": "{3}{G}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Protection from black"
+}

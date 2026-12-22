@@ -1,0 +1,46 @@
+# Thunder Drake: "Whenever you cast your second spell each turn, put a +1/+1 counter on this creature." On turn 3 Bot1 casts only Black Lotus
+# (its first spell that turn), so no trigger happens: the Drake stays 2/3 with no counter and Lightning Bolt stays in hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Thunder Drake
+Island
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thunder Drake.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunder Drake.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Thunder Drake.Power = 2
+Bot1.Battlefield.Thunder Drake.Toughness = 3
+Bot1.Battlefield.Thunder Drake.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island; Lightning Bolt

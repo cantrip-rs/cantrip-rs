@@ -1,0 +1,26 @@
+# Bloodstone Cameo {3} artifact, "{T}: Add {B} or {R}." Black Lotus pays the Cameo, and the Cameo's red pays Lightning Bolt's {R}:
+# Bot2 takes 3 (20 to 17). Hand 7 - Lotus - Cameo - Bolt = 4 Mountains left.
+
+[Bot1 Deck]
+Black Lotus
+Bloodstone Cameo
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodstone Cameo.Cast
+Bot1.Battlefield.Bloodstone Cameo.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 4

@@ -1,0 +1,11 @@
+{
+  "name": "Screeching Harpy",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Harpy Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{B}: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

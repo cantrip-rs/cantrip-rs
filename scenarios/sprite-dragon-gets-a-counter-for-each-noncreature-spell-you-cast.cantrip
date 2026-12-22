@@ -1,0 +1,58 @@
+# Sprite Dragon (1/1): on turn 3 it is cast, then Mox Jet and Mox Pearl (two noncreature spells) each put a +1/+1 counter on it,
+# so it is a 3/3 with two counters. A creature spell (Memnite) does not add a counter: the Dragon is still 3/3 with two counters.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Sprite Dragon
+Mox Jet
+Mox Pearl
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sprite Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sprite Dragon.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sprite Dragon.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sprite Dragon.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sprite Dragon.Power = 3
+Bot1.Battlefield.Sprite Dragon.Toughness = 3
+Bot1.Battlefield.Sprite Dragon.Counters.PlusOnePlusOne = 2

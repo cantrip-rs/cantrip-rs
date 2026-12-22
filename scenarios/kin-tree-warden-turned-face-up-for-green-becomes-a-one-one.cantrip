@@ -1,0 +1,32 @@
+# The face-down Kin-Tree Warden turns face up for its morph cost {G} (CR 702.37e, 708.8): a Forest pays {G} and it is the printed 1/1 again.
+# Black Lotus pays the {3} with green on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Kin-Tree Warden
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kin-Tree Warden.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Bot1.Battlefield.Kin-Tree Warden.Power = 1
+Bot1.Battlefield.Kin-Tree Warden.Toughness = 1

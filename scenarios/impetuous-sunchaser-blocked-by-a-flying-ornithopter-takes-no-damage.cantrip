@@ -1,0 +1,43 @@
+# Impetuous Sunchaser (1/1 flying, haste): a flyer CAN block it (CR 702.9b). Turn 1 it hits Bot2 for 1 (20 -> 19). On turn 3
+# Bot2's Ornithopter (0/2 flying, cast for {0}) blocks it: no damage reaches Bot2 (still 19), the Sunchaser takes 0 and
+# the 0/2 Ornithopter survives with 1 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Impetuous Sunchaser
+Island x21
+
+[Bot2 Deck]
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Impetuous Sunchaser.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Impetuous Sunchaser > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Impetuous Sunchaser > Bot2)
+Bot2.Block(Ornithopter > Impetuous Sunchaser)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Impetuous Sunchaser.Power = 1
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

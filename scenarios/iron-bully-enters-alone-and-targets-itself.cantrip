@@ -1,0 +1,24 @@
+# Iron Bully's enters trigger targets "target creature". With no other creature on the battlefield, the only legal target is the Bully
+# itself, so the trigger takes it automatically and the Bully is a 2/2 (CR 115.1, 122.1).
+
+[Bot1 Deck]
+Black Lotus
+Iron Bully
+Island x6
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Iron Bully.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Iron Bully.Power = 2
+Bot1.Battlefield.Iron Bully.Toughness = 2

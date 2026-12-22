@@ -1,0 +1,59 @@
+# Brotherhood Vertibird (flying, power = artifacts you control, crew 2). Turn 1: the three Moxen pay {3} for it and two Memnites are cast. Turn 3: both Memnites (total power 2) crew it, it attacks as a 6/4 (three Moxen, two Memnites and itself are artifacts), and Bot2's Memnite cannot block a flier (CR 702.9b): the block is refused and Bot2 goes 20 -> 14.
+
+[Bot1 Deck]
+Brotherhood Vertibird
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brotherhood Vertibird.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Brotherhood Vertibird.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Brotherhood Vertibird > Bot2)
+? Bot1.Battlefield.Brotherhood Vertibird.Power = 6
+! Bot2.Block(Memnite > Brotherhood Vertibird)
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Memnite.Tapped = false

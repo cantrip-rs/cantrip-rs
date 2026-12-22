@@ -1,0 +1,46 @@
+# Auspicious Ancestor, "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life." Turn 1: Black Lotus (WWW) and Mox Pearl pay for the Ancestor;
+# Mox Jet is left untapped. Turn 2: Bot2's white Savannah Lions triggers the Ancestor, Bot1 pays {1} with Mox Jet and gains 1 life: 21 (CR 118.1, 608.2).
+# Together with the decline scenario this shows that the {1} is really paid (it is not free) and that it is optional.
+[Bot1 Deck]
+Black Lotus
+Auspicious Ancestor
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Auspicious Ancestor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Mox Jet.Tapped = true

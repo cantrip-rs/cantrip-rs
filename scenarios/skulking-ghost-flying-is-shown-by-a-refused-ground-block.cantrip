@@ -1,0 +1,45 @@
+# Skulking Ghost's flying: on turn 3 Bot1 attacks with the 2/1 Ghost, and Bot2's Savannah Lions (no flying, no reach) cannot block it,
+# so the block is refused and Bot2 takes 2 (20 -> 18). Bot2 has the Lions cast on turn 2 with a Plains.
+
+[Bot1 Deck]
+Mox Jet
+Island
+Skulking Ghost
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skulking Ghost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Skulking Ghost > Bot2)
+! Bot2.Block(Savannah Lions > Skulking Ghost)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Skulking Ghost.Keywords = Flying

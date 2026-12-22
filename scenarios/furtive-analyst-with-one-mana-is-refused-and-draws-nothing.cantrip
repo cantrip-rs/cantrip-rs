@@ -1,0 +1,37 @@
+# Furtive Analyst's {2} cost is not payable with one mana: on turn 3 only Mox Sapphire is untapped (no land is played), so the
+# activation is refused (Mana: short, exactly one mana short with no other source). The Analyst stays untapped and no card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Furtive Analyst
+Island x4
+Shock
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Furtive Analyst.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Furtive Analyst.Activate(Mana: short)
+? Bot1.Battlefield.Furtive Analyst.Tapped = false
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Furtive Analyst.Tapped = false

@@ -1,0 +1,33 @@
+# Sultai Ascendancy triggers only at its controller's upkeep: passing through Bot2's upkeep leaves Bot1's graveyard empty (no surveil resolves for Bot1 there; CR 603.2).
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Emerald
+Sultai Ascendancy
+Island
+Island
+Island
+Counterspell
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sultai Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard.Count = 0

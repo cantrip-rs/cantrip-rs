@@ -1,0 +1,34 @@
+# Darkling Stalker's regeneration needs {B}: with Mox Jet already tapped on turn 1 and no other black source, the ability is refused on turn 2.
+# Lightning Bolt then kills the Stalker (CR 701.8a, 701.19a).
+
+[Bot1 Deck]
+Black Lotus
+Darkling Stalker
+Mox Jet
+Island x4
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkling Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darkling Stalker)
+! Bot1.Battlefield.Darkling Stalker.Activate(Ability: Regenerate; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Darkling Stalker; Black Lotus
+Bot2.Graveyard = Lightning Bolt

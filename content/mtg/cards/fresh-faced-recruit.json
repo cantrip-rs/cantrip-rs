@@ -1,0 +1,8 @@
+{
+  "name": "Fresh-Faced Recruit",
+  "manaCost": "{1}{R/W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "During your turn, this creature has first strike."
+}

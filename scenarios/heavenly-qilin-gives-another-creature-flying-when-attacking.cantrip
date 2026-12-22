@@ -1,0 +1,54 @@
+# Heavenly Qilin {2}{W} 2/2 flying: "Whenever this creature attacks, another target creature you control gains flying until end of
+# turn." (CR 508.1, 613.1f). Bot1 has Llanowar Elves besides the Qilin. The attack trigger's only other target is the Elves, so it
+# gains flying and Bot2's Grizzly Bears cannot block it (refused). Qilin 2 + Elves 1 = 3 damage: Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Llanowar Elves
+Heavenly Qilin
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Heavenly Qilin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Heavenly Qilin > Bot2; Llanowar Elves > Bot2)
+! Bot2.Block(Grizzly Bears > Llanowar Elves)
+! Bot2.Block(Grizzly Bears > Heavenly Qilin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Heavenly Qilin.Power = 2

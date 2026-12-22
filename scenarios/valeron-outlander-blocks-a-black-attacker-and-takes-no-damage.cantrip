@@ -1,0 +1,40 @@
+# Valeron Outlander ({G}{W}, 2/2 Human Scout, protection from black) blocks Gutter Skulk (2/2, black) on turn 4: the Skulk's 2 damage is prevented,
+# and the Outlander's 2 damage kills the Skulk. Bot1 stays at 20 and the Outlander stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Plains
+Valeron Outlander
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Valeron Outlander.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Gutter Skulk > Bot1)
+Bot1.Block(Valeron Outlander > Gutter Skulk)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest; Plains; Valeron Outlander
+Bot2.Graveyard.Gutter Skulk.Colors = Black

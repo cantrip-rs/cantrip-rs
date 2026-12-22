@@ -1,0 +1,33 @@
+# Palace Familiar: "Flying." Turn 1 Bot1 casts it (Sapphire and an Island). On turn 3 Bot2's Memnite (no flying or reach) is refused as a blocker,
+# so the 1/1 flyer hits Bot2 for 1: Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Palace Familiar
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Palace Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Palace Familiar > Bot2)
+! Bot2.Block(Memnite > Palace Familiar)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

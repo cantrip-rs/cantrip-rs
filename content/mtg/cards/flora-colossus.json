@@ -1,0 +1,11 @@
+{
+  "name": "Flora Colossus",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Treefolk",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nFlora Colossus's power and toughness are each equal to the number of lands you control.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

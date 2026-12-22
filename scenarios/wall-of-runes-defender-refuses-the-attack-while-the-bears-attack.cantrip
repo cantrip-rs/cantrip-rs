@@ -1,0 +1,44 @@
+# Wall of Runes (Defender) cannot attack: the attack is refused, while Grizzly Bears (cast the same turn) attacks for 2 (Bot2 18). Its ETB scry 1
+# keeps Memnite on top (the scry does not move it).
+
+[Bot1 Deck]
+Black Lotus
+Wall of Runes
+Grizzly Bears
+Forest
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wall of Runes.Cast
+Bot1.Arrange(Memnite | )
+? Bot1.Library.Top = Memnite
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Runes > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Memnite.Power = 1

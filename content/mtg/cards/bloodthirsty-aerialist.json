@@ -1,0 +1,11 @@
+{
+  "name": "Bloodthirsty Aerialist",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you gain life, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

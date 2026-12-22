@@ -1,0 +1,8 @@
+{
+  "name": "Blade Historian",
+  "manaCost": "{R/W}{R/W}{R/W}{R/W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Attacking creatures you control have double strike."
+}

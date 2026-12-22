@@ -1,0 +1,39 @@
+# Battle Rampart {2}{R}, Defender: {T}, target creature gains haste until end of turn (CR 702.10). Cast on turn 1 with Black Lotus (red), so it
+# is untapped on turn 3. Grizzly Bears, cast on turn 3, gets haste from the Rampart and attacks at once for 2 (Bot2 life 18).
+
+[Bot1 Deck]
+Battle Rampart
+Black Lotus
+Forest
+Forest
+Grizzly Bears
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Battle Rampart.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Battle Rampart.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Battle Rampart.Tapped = true

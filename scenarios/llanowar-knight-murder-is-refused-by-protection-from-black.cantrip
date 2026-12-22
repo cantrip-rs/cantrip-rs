@@ -1,0 +1,38 @@
+# Llanowar Knight ({G}{W}, 2/2) has protection from black: Bot2's Murder on it is refused on turn 4, when Bot2's Black Lotus pays for it, so the
+# 2/2 stays on the battlefield.
+
+[Bot1 Deck]
+Plains
+Forest
+Llanowar Knight
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Murder
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Llanowar Knight)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Knight.Power = 2

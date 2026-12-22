@@ -1,0 +1,8 @@
+{
+  "name": "Joiner Adept",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Lands you control have \"{T}: Add one mana of any color.\""
+}

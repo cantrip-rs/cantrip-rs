@@ -1,0 +1,55 @@
+# Char-Rumbler (power -1, toughness 3, {2}{R}{R}; double strike; {R}: +1/+0 until end of turn). Turn 1 it is cast with Black Lotus
+# (three red) and Mox Ruby, showing -1 power. On turn 3 three red pumps (Mountain, Mountain, Mox Ruby) take it from -1 to 2, which
+# double strike deals twice: Bot2 20 -> 16. The pumps end at the end of turn 3, so on turn 5 its power is -1 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Char-Rumbler
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Char-Rumbler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Char-Rumbler.Power = -1
+? Bot1.Battlefield.Char-Rumbler.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Char-Rumbler.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Char-Rumbler.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Char-Rumbler.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Char-Rumbler.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Char-Rumbler > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Char-Rumbler.Power = -1
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Char-Rumbler.Power = -1
+Bot1.Battlefield.Char-Rumbler.Toughness = 3

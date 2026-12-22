@@ -1,0 +1,73 @@
+# Vanquisher's Axe's equip {2} (CR 702.6a) is sorcery speed and needs one of Bot1's own creatures. On turn 3 in the main phase, equipping
+# Bot2's Memnite is refused; in the declare attackers step, after Grizzly Bears attack, equipping Bears is refused too (the timing stops
+# it, though Forest and Mox Ruby leave two mana). Bears attack unequipped as a 2/2 and Bot2 does not block with Memnite: Bot2 goes 20 to 18.
+# The equip works in turn 5's main phase: Bears become 4/2 and the Axe stays on them. Expect: Axe attached to Bears, Bears 4/2, Memnite 1/1.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Vanquisher's Axe
+Grizzly Bears
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vanquisher's Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Vanquisher's Axe.Activate(Bot2.Battlefield.Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot1.Battlefield.Vanquisher's Axe.Activate(Grizzly Bears)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vanquisher's Axe.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Vanquisher's Axe.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1

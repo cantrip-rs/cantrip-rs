@@ -1,0 +1,43 @@
+# Phantom Beast (4/5, {3}{U}): when it becomes the target of a spell or ability, sacrifice it (CR 603.2, 701.21a). Black Lotus
+# (three blue) and an Island (one blue) pay the four mana; Bot2's Giant Growth targets the Beast, which is sacrificed and the
+# Giant Growth fizzles.
+
+[Bot1 Deck]
+Black Lotus
+Phantom Beast
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Phantom Beast.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Phantom Beast)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Phantom Beast = (absent)
+[Expect]
+Bot1.Battlefield.Phantom Beast = (absent)
+Bot1.Graveyard = Phantom Beast; Black Lotus
+Bot2.Graveyard = Giant Growth

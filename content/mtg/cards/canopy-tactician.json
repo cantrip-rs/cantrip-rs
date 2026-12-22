@@ -1,0 +1,8 @@
+{
+  "name": "Canopy Tactician",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Other Elves you control get +1/+1.\n{T}: Add {G}{G}{G}."
+}

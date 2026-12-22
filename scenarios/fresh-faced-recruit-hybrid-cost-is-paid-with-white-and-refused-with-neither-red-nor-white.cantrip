@@ -1,0 +1,28 @@
+# Fresh-Faced Recruit {1}{R/W}: Mox Jet and Mox Sapphire make two mana, the cost's worth, but neither red nor white, so the hybrid symbol is unpaid and the cast is refused (Mana: short, CR 107.4e, 106.1);
+# Mox Pearl's white pays the hybrid symbol and the Recruit is cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Fresh-Faced Recruit
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Fresh-Faced Recruit.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fresh-Faced Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fresh-Faced Recruit.Power = 2

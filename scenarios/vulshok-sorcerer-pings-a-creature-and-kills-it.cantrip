@@ -1,0 +1,29 @@
+# Vulshok Sorcerer {1}{R}{R} 1/1 haste: "{T}: This creature deals 1 damage to any target" (CR 120.1), so a creature is a legal target too. Turn 1 Black Lotus
+# (three red) pays for it; turn 2 Bot2 casts Memnite; turn 3 the Sorcerer taps and its 1 damage kills the 1/1 (Bot2's graveyard holds the Memnite).
+[Bot1 Deck]
+Black Lotus
+Vulshok Sorcerer
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vulshok Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vulshok Sorcerer.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Vulshok Sorcerer.Tapped = true

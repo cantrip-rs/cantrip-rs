@@ -1,0 +1,46 @@
+# Ostiary Thrull ({3}{B} 2/2; {W}, {T}: Tap target creature). Cast on turn 1 with Black Lotus (black) and the Swamp, so Mox Pearl stays untapped
+# and could pay {W}: the tap ability is refused only because the Thrull is summoning sick (CR 302.6). On turn 3 Bot1 plays a Plains, which pays
+# {W}, and the ability taps Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ostiary Thrull
+Mox Pearl
+Plains
+Plains x13
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ostiary Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ostiary Thrull.Activate(Bot1.Battlefield.Ostiary Thrull; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ostiary Thrull.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Ostiary Thrull.Tapped = true
+Bot2.Life = 20

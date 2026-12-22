@@ -1,0 +1,47 @@
+# Overbeing of Myth: its extra draw is a draw-step trigger (CR 504.1), not an attack, so it happens while the Overbeing is tapped. Bot2's Twiddle, paid
+# with Mox Sapphire, taps it in Bot1's turn-3 upkeep; the draw step still draws two, so the hand is five and Overbeing is 5/5, but it cannot attack:
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Overbeing of Myth
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Twiddle
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Overbeing of Myth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Overbeing of Myth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Overbeing of Myth.Tapped = true
+? Bot1.Battlefield.Overbeing of Myth.Power = 5
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Overbeing of Myth.Power = 5
+Bot1.Battlefield.Overbeing of Myth.Tapped = true

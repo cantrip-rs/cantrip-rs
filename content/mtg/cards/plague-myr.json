@@ -1,0 +1,11 @@
+{
+  "name": "Plague Myr",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Phyrexian Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{T}: Add {C}.",
+  "keywords": [
+    "Infect"
+  ]
+}

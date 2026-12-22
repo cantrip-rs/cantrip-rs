@@ -1,0 +1,11 @@
+{
+  "name": "Tome Raider",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Faerie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

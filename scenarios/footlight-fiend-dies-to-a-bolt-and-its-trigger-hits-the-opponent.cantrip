@@ -1,0 +1,41 @@
+# Footlight Fiend (1/1, cast with Black Lotus for {B/R}) dies to Bot2's Lightning Bolt. Its "When this creature dies, it deals 1 damage
+# to any target" trigger goes on the stack and Bot1 points it at Bot2 (CR 603.3d, 115.4): Bot2 goes 20 -> 19, nothing else changes.
+
+[Bot1 Deck]
+Black Lotus
+Footlight Fiend
+Island x5
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x5
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Footlight Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Footlight Fiend)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Graveyard = Footlight Fiend; Black Lotus
+Bot2.Graveyard = Lightning Bolt

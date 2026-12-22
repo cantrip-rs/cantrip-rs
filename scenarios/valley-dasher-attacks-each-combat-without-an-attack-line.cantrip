@@ -1,0 +1,35 @@
+# Valley Dasher (2/2 haste, attacks each combat if able): cast on turn 1 with Mountain and Mox Ruby, it must attack, so the turn-1
+# combat attacks with no Attack line and Bot2 goes from 20 to 18. A Keywords check proves the haste itself.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Valley Dasher
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Valley Dasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Valley Dasher.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Valley Dasher.Power = 2

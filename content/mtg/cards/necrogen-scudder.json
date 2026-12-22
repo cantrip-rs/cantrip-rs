@@ -1,0 +1,11 @@
+{
+  "name": "Necrogen Scudder",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you lose 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

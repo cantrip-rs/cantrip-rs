@@ -1,0 +1,32 @@
+# Death Speakers ({W}, 1/1, protection from black, CR 702.16): Gutter Skulk, a black creature cast on turn 2 with Black Lotus's black, is
+# refused as a blocker on turn 3, so the Speakers' attack goes through for 1 (Bot2 to 19).
+
+[Bot1 Deck]
+Plains
+Death Speakers
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Death Speakers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Death Speakers > Bot2)
+! Bot2.Block(Gutter Skulk > Death Speakers)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 19

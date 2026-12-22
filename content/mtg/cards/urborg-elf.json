@@ -1,0 +1,8 @@
+{
+  "name": "Urborg Elf",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {B}, {G}, or {U}."
+}

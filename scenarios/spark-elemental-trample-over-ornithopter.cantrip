@@ -1,0 +1,31 @@
+# Spark Elemental's trample: cast on turn 3 with Mountain's red and attacks into Ornithopter (0/2). One damage tramples over (3 - 2): Bot2 20 to 19.
+
+[Bot1 Deck]
+Mountain
+Spark Elemental
+Island x5
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spark Elemental.Cast
+Bot1.Attack(Spark Elemental > Bot2)
+Bot2.Block(Ornithopter > Spark Elemental)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

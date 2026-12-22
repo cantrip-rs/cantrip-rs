@@ -1,0 +1,8 @@
+{
+  "name": "Staunch Defenders",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 4 life."
+}

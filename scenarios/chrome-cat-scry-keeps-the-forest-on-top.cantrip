@@ -1,0 +1,30 @@
+# Chrome Cat {3} artifact creature 3/2: "When this creature enters, scry 1." Forest is the eighth card and stays on top, so turn 3's draw
+# is the Forest, played as the land drop. Black Lotus pays the Cat's {3}.
+
+[Bot1 Deck]
+Black Lotus
+Chrome Cat
+Island x5
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Chrome Cat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield = Chrome Cat; Forest
+Bot1.Battlefield.Chrome Cat.Power = 3
+Bot1.Battlefield.Chrome Cat.Toughness = 2

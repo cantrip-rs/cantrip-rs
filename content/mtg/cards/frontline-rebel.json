@@ -1,0 +1,8 @@
+{
+  "name": "Frontline Rebel",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature attacks each combat if able."
+}

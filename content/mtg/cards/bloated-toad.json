@@ -1,0 +1,8 @@
+{
+  "name": "Bloated Toad",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Frog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from blue\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

@@ -1,0 +1,33 @@
+# Graceblade Artisan ({2}{W}, 2/3, "This creature gets +2/+2 for each Aura attached to it."): with no Aura it is its printed 2/3. Cast on turn 1 for Mox
+# Pearl's W and two Moxen. On turn 3 it attacks for 2: Bot2 20 -> 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Graceblade Artisan
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Graceblade Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Graceblade Artisan.Power = 2
+? Bot1.Battlefield.Graceblade Artisan.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Graceblade Artisan > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Graceblade Artisan.Toughness = 3

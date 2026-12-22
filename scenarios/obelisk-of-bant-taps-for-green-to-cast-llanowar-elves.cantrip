@@ -1,0 +1,33 @@
+# Obelisk of Bant, {3} artifact: "{T}: Add {G}, {W}, or {U}." Cast with three Moxen, it taps for {G} to pay for Llanowar Elves.
+
+[Bot1 Deck]
+Obelisk of Bant
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Obelisk of Bant.Cast
+Bot1.Pass
+Bot1.Battlefield.Obelisk of Bant.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Obelisk of Bant.Tapped = true

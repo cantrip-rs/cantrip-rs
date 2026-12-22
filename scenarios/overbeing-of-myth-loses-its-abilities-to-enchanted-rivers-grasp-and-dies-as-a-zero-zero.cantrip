@@ -1,0 +1,41 @@
+# Overbeing of Myth: when it loses all abilities, its characteristic-defining power and toughness no longer apply and it is its printed 0/0, so it dies. Bot1
+# casts Overbeing on turn 1 (3/3 with two Mountains and the Grasp in hand); on turn 3 it draws, plays a Mountain and casts Enchanted River's Grasp on it
+# ({2}{U}: Mox Sapphire, Mox Emerald, Mountain). The Aura's "loses all abilities" leaves Overbeing 0/0, and it goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Overbeing of Myth
+Enchanted River's Grasp
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Overbeing of Myth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overbeing of Myth.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Enchanted River's Grasp.Cast(Bot1.Battlefield.Overbeing of Myth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Overbeing of Myth = (absent)

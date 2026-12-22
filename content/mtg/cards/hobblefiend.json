@@ -1,0 +1,11 @@
+{
+  "name": "Hobblefiend",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\n{1}, Sacrifice another creature: Put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

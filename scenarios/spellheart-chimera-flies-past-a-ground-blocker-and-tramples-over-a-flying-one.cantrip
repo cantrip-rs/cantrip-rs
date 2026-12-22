@@ -1,0 +1,63 @@
+# Spellheart Chimera ({1}{U}{R}, */3, flying, trample): cast on turn 1. On turn 3 Bot1 casts three Lightning Bolts at Bot2 (20 -> 11), so three instants
+# are in its graveyard and the Chimera is 3/3. Bot2's Memnite (ground) is refused as a blocker (flying), Bot2's Ornithopter (0/2, flying) may block,
+# and the Chimera's trample assigns 2 lethal to it and 1 to Bot2 (11 -> 10).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mountain
+Spellheart Chimera
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spellheart Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+? Bot1.Battlefield.Spellheart Chimera.Power = 3
+Bot1.Attack(Spellheart Chimera > Bot2)
+! Bot2.Block(Memnite > Spellheart Chimera)
+Bot2.Block(Ornithopter > Spellheart Chimera)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Memnite.Tapped = false

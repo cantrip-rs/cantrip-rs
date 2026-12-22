@@ -1,0 +1,29 @@
+# Goblin Fireslinger ({R}, 1/1): cast on turn 1, it taps to deal 1 damage to Bot2 on turn 3 and again on turn 5, so Bot2 goes 20 to 18.
+
+[Bot1 Deck]
+Mountain
+Goblin Fireslinger
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Fireslinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Fireslinger.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Goblin Fireslinger.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

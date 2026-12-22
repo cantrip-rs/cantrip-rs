@@ -1,0 +1,11 @@
+{
+  "name": "Spined Megalodon",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Shark",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever this creature attacks, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "keywords": [
+    "Hexproof"
+  ]
+}

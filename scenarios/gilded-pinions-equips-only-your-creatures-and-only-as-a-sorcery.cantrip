@@ -1,0 +1,54 @@
+# Gilded Pinions ("Equipped creature has flying", equip {2}) equips only a creature its controller controls, and only as a sorcery (CR 702.6a, 301.5c). Turn 1: Black Lotus pays for the
+# equipment, four Moxen stay untapped. On Bot2's turn 2, while Bot2's Memnite spell is on the stack, Bot1 has the mana for the equip yet is
+# refused: sorcery speed. On turn 3 Bot1 is refused equipping Bot2's Memnite (not its creature), then equips its own for the equip cost.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Gilded Pinions
+Memnite
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gilded Pinions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+! Bot1.Battlefield.Gilded Pinions.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Gilded Pinions.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gilded Pinions.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Gilded Pinions.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1

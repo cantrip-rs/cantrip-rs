@@ -1,0 +1,29 @@
+# Scarland Thrinax costs {B}{R}{G}. Turn 1: Black Lotus (Black x3) and 2 Moxen (Emerald Sapphire) give plenty of mana, but the colour needed is missing (CR 601.2f, 118.3): the cast is refused and Scarland Thrinax stays off the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Scarland Thrinax
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Scarland Thrinax.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Scarland Thrinax = (absent)

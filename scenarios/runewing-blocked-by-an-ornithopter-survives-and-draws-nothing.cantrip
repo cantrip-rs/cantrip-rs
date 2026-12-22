@@ -1,0 +1,51 @@
+# Runewing: "When this creature dies, draw a card." On turn 3 it attacks; the Memnite can't block it (flying, refused) and the Ornithopter blocks it. The
+# Ornithopter dies, Runewing takes no damage and survives, so no card is drawn: Bot1's hand is only its turn-3 draw (3 Islands).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Runewing
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Runewing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Runewing > Bot2)
+! Bot2.Block(Memnite > Runewing)
+Bot2.Block(Ornithopter > Runewing)
+? Bot1.Hand = Island; Island; Island
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Hand = Island; Island; Island
