@@ -1,0 +1,39 @@
+# Prying Eyes with an empty hand: the four drawn cards are the whole hand, so the two discarded are chosen from those four and not from
+# anything older. Every other card was cast for free before it, and the pool from Black Lotus and three Moxen pays {4}{U}{U}.
+
+[Bot1 Deck]
+Prying Eyes
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Mox Ruby
+Mox Emerald
+Island
+Forest
+Plains
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prying Eyes.Cast
+Bot1.Choose(Forest; Swamp)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Plains
+Bot1.Graveyard.Count = 4
