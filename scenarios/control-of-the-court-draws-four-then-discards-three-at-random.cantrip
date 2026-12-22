@@ -1,0 +1,30 @@
+# Control of the Court {1}{R} has the same text as Goblin Lore: "Draw four cards, then discard three cards at random." Same hand as
+# the Goblin Lore scenario (eight cards after the draw, three discarded at random), so only counts are asserted.
+
+[Bot1 Deck]
+Control of the Court
+Mox Ruby
+Mox Jet
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Control of the Court.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 4
