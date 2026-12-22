@@ -1,0 +1,38 @@
+# Crystalline Crawler: "{T}: Put a +1/+1 counter on this creature." On turn 3, when it is no longer summoning sick, the tap puts one
+# counter on it (four to five, a 6/6, tapped) and it cannot tap again while tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Crystalline Crawler
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crystalline Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Crystalline Crawler.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crystalline Crawler.Power = 6
+! Bot1.Battlefield.Crystalline Crawler.Activate(Ability: Put a +1/+1 counter; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Crystalline Crawler.Tapped = true
+Bot1.Battlefield.Crystalline Crawler.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Crystalline Crawler.Power = 6
+Bot1.Battlefield.Crystalline Crawler.Toughness = 6
