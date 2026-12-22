@@ -1,0 +1,41 @@
+# Centaur Courser, {2}{G}, has mana value 3, the most Revival may return. The hybrid symbols are paid with black.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Centaur Courser
+Lightning Bolt
+Revival // Revenge
+Swamp
+Island x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Centaur Courser; Lightning Bolt
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Revival // Revenge.Cast(Centaur Courser; Ability: Revival)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Centaur Courser.Power = 3
+Bot1.Graveyard = Revival // Revenge; Lightning Bolt
