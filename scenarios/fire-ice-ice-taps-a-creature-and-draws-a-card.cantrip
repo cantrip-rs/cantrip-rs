@@ -1,0 +1,40 @@
+# Ice ({1}{U}, instant): "Tap target permanent. Draw a card." (CR 701.26a, 121.1). With one white mana Ice is refused as short on mana
+# (it needs two mana, one of them blue; that refusal is its own scenario). With Mox Sapphire, Ice taps Bot2's Savannah Lions, and Bot1 draws a card for it.
+# The Lions stays on the battlefield, tapped. Bot1 has 7 cards in hand at the start; after two Moxen and Ice it has 6 (one draw on
+# turn 3, one from Ice).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Fire // Ice
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fire // Ice.Cast(Ability: Ice; Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot2.Battlefield = Plains; Savannah Lions
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Fire // Ice
+Bot1.Hand.Count = 6
+Bot1.Life = 20

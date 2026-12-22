@@ -1,0 +1,35 @@
+# Fire ({1}{R}, instant): "Fire deals 2 damage divided as you choose among one or two targets" (CR 601.2d). Bot1 pays {1}{R} with
+# Mox Ruby (R) and Mox Pearl. The targets are the two players, and each gets at least 1: a 0 share, or a total other than 2, is
+# refused (CR 601.2d). Fire takes one or two targets, not three. A division of 1 and 1 is accepted, and each player
+# loses exactly 1 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Fire // Ice
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fire // Ice.Cast(Ability: Fire)
+! Bot1.Divide()
+! Bot1.Divide(Bot1: 1; Bot2: 1; Memnite: 1)
+! Bot1.Divide(Bot1: 0; Bot2: 2)
+! Bot1.Divide(Bot1: 1; Bot2: 2)
+Bot1.Divide(Bot1: 1; Bot2: 1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Graveyard = Fire // Ice
