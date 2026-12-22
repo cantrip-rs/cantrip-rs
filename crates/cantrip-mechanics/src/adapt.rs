@@ -9,3 +9,10 @@ pub fn adapt(g: &mut dyn Game, this: ObjectId, n: i32) {
         g.add_counters(this, CounterKind::PlusOne, n);
     }
 }
+
+/// "Adapt `N`" as an ability's whole effect (CR 701.46a): the permanent the ability is on adapts. Emperor of Bones and Hydra
+/// Trainer (2) and Incubation Druid (3) print it.
+pub fn adapt_this<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    adapt(g, item.object, N);
+    Ok(())
+}
