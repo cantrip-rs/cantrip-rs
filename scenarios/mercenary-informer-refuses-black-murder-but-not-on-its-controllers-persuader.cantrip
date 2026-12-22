@@ -1,0 +1,77 @@
+# Mercenary Informer "can't be the target of black spells or abilities from black sources" (CR 604.1): on turn 8 Bot2's Murder
+# ({1}{B}{B}, a black instant) is refused as a target for the Informer, so the card stays in Bot2's hand. Its positive control is
+# the same Murder aimed at Bot1's Cateran Persuader (a black creature, not protected), which dies (CR 704.5g). The Informer is
+# 2/1 and still on the battlefield at the end.
+
+[Bot1 Deck]
+Plains
+Swamp
+Swamp
+Mercenary Informer
+Cateran Persuader
+Plains
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mercenary Informer.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cateran Persuader.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Mercenary Informer)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Cateran Persuader)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Mercenary Informer.Power = 2
+Bot1.Battlefield.Cateran Persuader = (absent)
+Bot1.Graveyard = Cateran Persuader
+Bot2.Graveyard = Murder

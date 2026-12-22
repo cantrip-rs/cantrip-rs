@@ -1,0 +1,68 @@
+# Mercenary Informer's ability targets "nontoken Mercenary" (CR 111.1, 115.1): on turn 9 Bot1's own Mourner's Surprise has already made a
+# 1/1 red Mercenary token on turn 7 (CR 111.1). The Informer's {2}{W} ability refuses that token as its target, so the token stays on
+# the battlefield. The Informer is white, not black, so the refusal here comes only from the nontoken rule.
+
+[Bot1 Deck]
+Plains
+Swamp
+Swamp
+Mercenary Informer
+Mourner's Surprise
+Plains
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mercenary Informer.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mourner's Surprise.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Mercenary Informer.Activate(Bot1.Battlefield.Mercenary Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Mercenary Token.Power = 1
+Bot1.Battlefield.Mercenary Informer.Power = 2
