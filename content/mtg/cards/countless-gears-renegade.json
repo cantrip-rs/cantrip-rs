@@ -1,0 +1,8 @@
+{
+  "name": "Countless Gears Renegade",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dwarf Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, create a 1/1 colorless Servo artifact creature token."
+}
