@@ -1,0 +1,52 @@
+# Merrow Reejerey: "Whenever you cast a Merfolk spell" is about the spells its controller casts (CR 603.2). Bot1 has the Reejerey on
+# turn 1; on turn 2 Bot2 casts a Coral Merfolk, a Merfolk spell, and the Reejerey's trigger does not go on the stack: the spell
+# alone is on the stack, and after both players pass it resolves with nothing else (Stack.Count 0). Bot2's Coral Merfolk stays
+# a 2/1 (the Reejerey pumps only Bot1's Merfolk creatures, CR 613.4c) and Bot1's Reejerey is still a 2/2 with nothing targeted.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Merrow Reejerey
+Island
+Island x14
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Coral Merfolk
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Merrow Reejerey.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merrow Reejerey.Power = 2
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Coral Merfolk.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Coral Merfolk.Power = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Coral Merfolk.Power = 2
+Bot2.Battlefield.Coral Merfolk.Toughness = 1
+Bot1.Battlefield.Merrow Reejerey.Power = 2
+Bot1.Life = 20
+Bot2.Life = 20
