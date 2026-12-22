@@ -1,0 +1,6 @@
+{
+  "name": "Tasha's Hideous Laughter",
+  "manaCost": "{1}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent exiles cards from the top of their library until that player has exiled cards with total mana value 20 or greater."
+}
