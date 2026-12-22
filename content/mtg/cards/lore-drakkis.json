@@ -1,0 +1,8 @@
+{
+  "name": "Lore Drakkis",
+  "manaCost": "{1}{U}{R}",
+  "type": "Creature — Lizard Beast",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Mutate {U/R}{U/R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nWhenever this creature mutates, return target instant or sorcery card from your graveyard to your hand."
+}
