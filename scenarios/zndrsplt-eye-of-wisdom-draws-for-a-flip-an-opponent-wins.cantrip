@@ -1,0 +1,41 @@
+# "Whenever a player wins a coin flip, draw a card": Bot1 loses its own flip on turn 3, and Bot2 wins the flip of its
+# Mana Crypt in its upkeep on turn 4. Zndrsplt's controller draws, not Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Zndrsplt, Eye of Wisdom
+Island x16
+
+[Bot2 Deck]
+Mana Crypt
+Island x19
+
+[Dice]
+2; 1
+
+[Actions]
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zndrsplt, Eye of Wisdom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mana Crypt.Cast
+[T3 Bot1.Main2]
+? Bot1.Library.Count = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 11
+Bot2.Library.Count = 11

@@ -1,0 +1,47 @@
+# Zndrsplt's flips stop at the first lost flip (CR 705.2): dice `2` is a loss on the first flip, so no flip is won and
+# nothing is drawn on turn 3 beyond Bot1's own draw (library 20 - 7 - 1 = 12).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Zndrsplt, Eye of Wisdom
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zndrsplt, Eye of Wisdom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.Zndrsplt, Eye of Wisdom.Power = 1
