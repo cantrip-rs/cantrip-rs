@@ -1,0 +1,45 @@
+# Amass's creature type is a word of the card (CR 612.2, 701.47a): Artificial Evolution changes Orc to Goblin in Shagrat, Loot
+# Bearer, which becomes a Goblin Soldier, and its attack with Paradise Mantle makes a 1/1 Goblin Army.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Paradise Mantle
+Shagrat, Loot Bearer
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shagrat, Loot Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shagrat, Loot Bearer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Orc)
+Bot1.Modes(Goblin)
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Shagrat, Loot Bearer > Bot2)
+Bot1.Target(Bot1.Battlefield.Paradise Mantle)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Shagrat, Loot Bearer.Subtypes = Goblin; Soldier
+Bot1.Battlefield.Goblin Army Token.Subtypes = Army; Goblin
+Bot1.Battlefield.Goblin Army Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Orc Army Token = (absent)
