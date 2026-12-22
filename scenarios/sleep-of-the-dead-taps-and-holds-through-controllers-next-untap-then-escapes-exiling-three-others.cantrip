@@ -1,0 +1,80 @@
+# Sleep of the Dead (CR 701.26a, 611.2a, 502.3, 702.138a, 608.2c): its tap and its hold are two sentences. Cast from hand on
+# turn 3 for {U} at Bot2's Elvish Mystic, the Mystic is tapped, stays tapped through Bot2's untap step on turn 4, and untaps
+# on turn 6. Lightning Bolt to Bot2's face on turns 5, 7 and 9 (Bot2 to 11) leaves Sleep with exactly three other cards in
+# the graveyard. On turn 9 Sleep escapes for {2}{U}, paid by Island, Island and Mountain with the pool checked empty,
+# exiling those three Bolts (the card itself is not one of the three). Its tap holds the Mystic through Bot2's turn 10 untap
+# step; it untaps on turn 12.
+
+[Bot1 Deck]
+Island x2
+Mountain x2
+Sleep of the Dead
+Lightning Bolt x3
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sleep of the Dead.Cast(Bot2.Battlefield.Elvish Mystic)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+? Bot1.Graveyard = Sleep of the Dead
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Graveyard.Sleep of the Dead.Cast(Bot2.Battlefield.Elvish Mystic; Ability: Escape)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+
+? Bot2.Life = 11
+? Bot1.Life = 20
+? Exile.Count = 3
+? Bot1.Graveyard = Sleep of the Dead
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 20
+Exile.Count = 3
+Bot1.Graveyard = Sleep of the Dead

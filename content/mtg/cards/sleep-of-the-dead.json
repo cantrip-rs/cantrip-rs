@@ -1,0 +1,6 @@
+{
+  "name": "Sleep of the Dead",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Tap target creature. It doesn't untap during its controller's next untap step.\nEscape—{2}{U}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+}
