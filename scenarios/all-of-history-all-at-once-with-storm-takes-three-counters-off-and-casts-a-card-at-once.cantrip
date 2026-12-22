@@ -1,0 +1,53 @@
+# All of History, All at Once ({2}{U}{U}, storm): cast after Black Lotus and Mox Sapphire it is copied twice (CR 702.40a), so
+# Bot1 time travels three times. Each takes a time counter off Lotus Bloom, suspended this turn with three (suspending is not
+# casting), and the last lets Bot1 cast it on turn 1.
+
+[Bot1 Deck]
+Lotus Bloom
+Mox Sapphire
+Black Lotus
+All of History, All at Once
+Island x16
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.All of History, All at Once.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.All of History, All at Once.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target(Bot1.Exile.Lotus Bloom)
+? Bot1.Exile.Lotus Bloom.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target(Bot1.Exile.Lotus Bloom)
+? Bot1.Exile.Lotus Bloom.Counters.Time = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target(Bot1.Exile.Lotus Bloom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Lotus Bloom; Mox Sapphire
+Stack.Count = 0
