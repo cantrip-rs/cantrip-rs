@@ -1,0 +1,42 @@
+# Hibernation Sliver: "All Slivers have "Pay 2 life: Return this permanent to its owner's hand."" Bot1's Control Magic takes Bot2's Metallic Sliver: Bot1, who
+# controls it, activates the ability and pays the 2 life, and the card goes to the hand of its owner, Bot2 (CR 400.3).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hibernation Sliver
+Control Magic
+Island x20
+
+[Bot2 Deck]
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Metallic Sliver)
+Bot1.Hand.Hibernation Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Metallic Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Metallic Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield = Hibernation Sliver; Omniscience
+Bot2.Hand = Metallic Sliver; Island; Island; Island; Island; Island; Island
+Bot1.Hand = Island; Island

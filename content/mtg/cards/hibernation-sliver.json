@@ -1,0 +1,8 @@
+{
+  "name": "Hibernation Sliver",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Slivers have \"Pay 2 life: Return this permanent to its owner's hand.\""
+}
