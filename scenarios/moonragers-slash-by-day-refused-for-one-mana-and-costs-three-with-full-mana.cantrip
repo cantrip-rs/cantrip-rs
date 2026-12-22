@@ -1,0 +1,58 @@
+# Moonrager's Slash by day costs its full {2}{R} (CR 601.2f). On turn 3, before Bot1's second land, Bot1 has only two possible mana (Mountain and
+# Weaver of Blossoms), so the cast is refused. Weaver makes it day on turn 1. Bot2 casts Lightning Bolt on turn 2, so turn 3 stays day (CR 732.2a).
+# Then Bot1 plays a second Mountain: two Mountains and Weaver make three mana, which pays {2}{R}, and the Slash deals 3 to Bot2.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Weaver of Blossoms
+Mountain
+Moonrager's Slash
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+! Bot1.Hand.Moonrager's Slash.Cast(Bot2; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Weaver of Blossoms.Activate(Color: Red)
+Bot1.Hand.Moonrager's Slash.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Graveyard = Moonrager's Slash; Black Lotus
+Bot2.Graveyard = Lightning Bolt

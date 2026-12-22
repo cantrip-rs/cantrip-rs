@@ -1,0 +1,54 @@
+# Moonrager's Slash: "any target" includes a creature, not only a player (CR 115.4). At night Weaver of Blossoms is its back face, Blossom-Clad
+# Werewolf, a 3/4 (CR 702.145c), so Bot1 casts the Slash at its own Werewolf for {R} and it takes 3 damage: it survives with 4 toughness, and Bot2
+# is untouched at 20 life. Weaver makes it day on turn 1 and Bot2 casts no spell on turn 2, so turn 3 is night (CR 732.2a).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Weaver of Blossoms
+Mountain
+Moonrager's Slash
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Blossom-Clad Werewolf.Toughness = 4
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moonrager's Slash.Cast(Bot1.Battlefield.Blossom-Clad Werewolf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blossom-Clad Werewolf.Damage = 3
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Blossom-Clad Werewolf.Damage = 3
+Bot1.Battlefield.Blossom-Clad Werewolf.Toughness = 4
+Bot1.Graveyard = Moonrager's Slash; Black Lotus
