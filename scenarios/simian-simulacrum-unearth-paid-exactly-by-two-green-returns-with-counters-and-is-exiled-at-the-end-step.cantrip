@@ -1,0 +1,61 @@
+# Simian Simulacrum: unearth {2}{G}{G} (CR 702.84a) is paid exactly by Mox Ruby, Mox Jet, Mox Emerald and Forest on turn 5. Its enters
+# trigger (CR 603.6a) puts two +1/+1 counters on the only creature Bot1 controls, the returned Simulacrum, so it is 4/3 with haste.
+# It attacks for 4 (Bot2 to 16) and is exiled at the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Simian Simulacrum
+Mox Jet
+Mox Emerald
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Simian Simulacrum; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {B}{R}{G}{G}
+Bot1.Graveyard.Simian Simulacrum.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simian Simulacrum.Power = 4
+? Bot1.Battlefield.Simian Simulacrum.Toughness = 3
+Bot1.Attack(Simian Simulacrum > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Exile = Simian Simulacrum
+Bot1.Graveyard = Faithless Looting; Island

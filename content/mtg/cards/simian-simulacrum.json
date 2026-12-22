@@ -1,0 +1,8 @@
+{
+  "name": "Simian Simulacrum",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Ape",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put two +1/+1 counters on target creature you control.\nUnearth {2}{G}{G} ({2}{G}{G}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+}
