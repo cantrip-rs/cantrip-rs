@@ -1,0 +1,5 @@
+{
+  "name": "Caldera Lake",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {C}.\n{T}: Add {U} or {R}. This land deals 1 damage to you."
+}
