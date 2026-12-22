@@ -1,0 +1,66 @@
+# Terror Ballista: Faithless Looting on turn 1 discards the Ballista. Unearth {3}{B}{B} (CR 702.84a) is paid exactly on turn 7 by Black
+# Lotus (BBB), Mox Ruby and one Island. The returned 5/3 has haste and attacks Bot2 (20 to 15). It is exiled at the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Terror Ballista
+Black Lotus
+Island x24
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Terror Ballista; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {U}{B}{B}{B}{R}
+Bot1.Graveyard.Terror Ballista.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Terror Ballista > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Exile = Terror Ballista

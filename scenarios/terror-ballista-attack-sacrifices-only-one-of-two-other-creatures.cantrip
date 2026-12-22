@@ -1,0 +1,64 @@
+# Terror Ballista: "you may sacrifice another creature" is exactly one creature (CR 603.12, 608.2c). On turn 3 Bot1 also controls a
+# Phyrexian Walker (0/3, drawn and cast for {0}); choosing both is refused, choosing Memnite alone destroys Bot2's Walker. Bot2 20 to 15.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Memnite
+Terror Ballista
+Phyrexian Walker
+Island x16
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Terror Ballista.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Terror Ballista > Bot2)
+! Bot1.Choose(Memnite; Phyrexian Walker)
+Bot1.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Graveyard.Count = 2
