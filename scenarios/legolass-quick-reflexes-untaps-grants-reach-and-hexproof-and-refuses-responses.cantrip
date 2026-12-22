@@ -1,0 +1,69 @@
+# Legolas's Quick Reflexes (split second, untap, reach and hexproof until end of turn): on T3 Bot1's attacking Grizzly Bears is untapped
+# as Legolas's Quick Reflexes resolves (CR 701.26b). Bot2's Lightning Bolt, with a Mox Ruby untapped, is refused for split second (CR 702.61a).
+# The keywords show Hexproof; Reach, and after resolution the Bolt is refused again because Bears is hexproof (CR 702.11a). On T4 the
+# keywords have ended (CR 514.2), so the Bolt is accepted and kills the Bears.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Legolas's Quick Reflexes
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Mox Ruby
+Llanowar Elves
+Lightning Bolt
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Legolas's Quick Reflexes.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof; Reach
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears; Legolas's Quick Reflexes
