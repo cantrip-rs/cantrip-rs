@@ -1,0 +1,6 @@
+{
+  "name": "Selvala's Charge",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Parley — Each player reveals the top card of their library. For each nonland card revealed this way, you create a 3/3 green Elephant creature token. Then each player draws a card."
+}
