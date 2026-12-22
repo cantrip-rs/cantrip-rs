@@ -1,0 +1,8 @@
+{
+  "name": "Spellkeeper Weird",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Weird",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{2}, {T}, Sacrifice this creature: Return target instant or sorcery card from your graveyard to your hand."
+}
