@@ -1,0 +1,30 @@
+# Nourishing Shoal cast for its mana cost {X}{G}{G}: a Black Lotus and two Moxes pay for X 3 ({3}{G}{G}). Bot1
+# gains 3 life and exiles nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Nourishing Shoal
+Grizzly Bears
+Forest x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nourishing Shoal.Cast(X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Exile.Count = 0
+Bot1.Graveyard = Nourishing Shoal; Black Lotus

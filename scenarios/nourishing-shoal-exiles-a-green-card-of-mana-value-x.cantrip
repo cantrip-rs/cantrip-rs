@@ -1,0 +1,29 @@
+# Nourishing Shoal: "You may exile a green card with mana value X from your hand rather than pay this spell's mana cost. You
+# gain X life." With X 3, Putrefy (black and green, 3) may be exiled; Grizzly Bears (green, 2) and Hymn to Tourach (2) may
+# not. Bot1 gains 3 life and spends no mana.
+
+[Bot1 Deck]
+Nourishing Shoal
+Putrefy
+Wall of Ice
+Grizzly Bears
+Hymn to Tourach
+Forest x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Nourishing Shoal.Cast(X: 3; Ability: exile a green card)
+! Bot1.Hand.Nourishing Shoal.Cast(X: 4)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Hymn to Tourach)
+Bot1.Choose(Putrefy)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Graveyard = Nourishing Shoal
+Exile = Putrefy

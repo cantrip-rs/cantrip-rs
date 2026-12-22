@@ -1,0 +1,41 @@
+# A Shoal cast without paying its mana cost by Omniscience pays no cost that names X, so its X can only be 0 (CR 107.3b): it
+# gains no life, and Grizzly Bears stays in hand. Only one alternative cost applies (CR 118.9a), so the second Shoal is cast
+# by its own instead, exiling Grizzly Bears with X 2, and gains 2 life.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Black Lotus
+Show and Tell
+Omniscience
+Nourishing Shoal
+Nourishing Shoal
+Grizzly Bears
+Forest x12
+
+[Bot2 Deck]
+Lightning Bolt x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+[T3 Bot1.Main1]
+Bot1.Hand.Nourishing Shoal.Cast(Ability: Without paying)
+! Bot1.Hand.Nourishing Shoal.Cast(X: 1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Hand = Nourishing Shoal; Grizzly Bears
+Bot1.Hand.Nourishing Shoal.Cast(X: 2; Ability: exile a green card)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Exile = Grizzly Bears
+Bot1.Hand.Count = 0
