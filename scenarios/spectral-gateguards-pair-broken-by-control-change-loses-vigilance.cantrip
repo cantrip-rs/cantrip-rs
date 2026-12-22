@@ -1,0 +1,52 @@
+# Spectral Gateguards pairs with Memnite as it enters, both with vigilance (CR 702.95b). On turn 2 Bot2 gains control of
+# Memnite with Act of Treason: the pair is broken (CR 702.95e), and neither creature has vigilance (CR 702.95b). Control
+# returns to Bot1 in cleanup, so the checks at turn 3 show both unpaired and without vigilance.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Mox Jet
+Spectral Gateguards
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Gateguards.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Spectral Gateguards.Keywords = Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.PairedWith = (absent)
+? Bot2.Battlefield.Memnite.Keywords = Haste
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite.PairedWith = (absent)
+? Bot1.Battlefield.Spectral Gateguards.PairedWith = (absent)
+? Bot1.Battlefield.Spectral Gateguards.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Spectral Gateguards.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)
