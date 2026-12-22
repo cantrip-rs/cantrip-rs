@@ -1,0 +1,65 @@
+# The Arcane Kodama's Reach gives a counter; the one for the Spirit spell is declined. In Bot2's upkeep X = 1 taps one
+# creature, not two.
+
+[Bot1 Deck]
+Black Lotus
+Waxmane Baku
+Mox Sapphire
+Mox Jet
+Wandering Ones
+Kodama's Reach
+Mox Emerald
+Plains x25
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Waxmane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kodama's Reach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Waxmane Baku.Counters.Ki = 1
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Waxmane Baku.Activate(X: 1)
+! Bot1.Target(Memnite; Phyrexian Walker)
+Bot1.Target(Memnite)
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Phyrexian Walker.Tapped = false
+Bot1.Battlefield.Waxmane Baku.Counters.Ki = (absent)

@@ -1,0 +1,73 @@
+# Two Spirit spells of Bot1's, two ki counters; Bot2's Spirit spell gives none. X = 2 takes exactly two creatures: its
+# own Memnite and Bot2's Phyrexian Walker are tapped, the Mox is no creature, and Waxmane Baku itself is not tapped as
+# a cost.
+
+[Bot1 Deck]
+Black Lotus
+Waxmane Baku
+Mox Sapphire
+Mox Jet
+Wandering Ones
+Will-o'-the-Wisp
+Memnite
+Plains x25
+
+[Bot2 Deck]
+Island
+Wandering Ones
+Phyrexian Walker
+Mox Emerald
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Waxmane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Waxmane Baku.Counters.Ki = 2
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Waxmane Baku.Activate(X: 2)
+! Bot1.Target(Mox Emerald; Mox Sapphire)
+! Bot1.Target(Memnite)
+Bot1.Target(Memnite; Phyrexian Walker)
+? Bot1.Mana =
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Phyrexian Walker.Tapped = true
+Bot2.Battlefield.Wandering Ones.Tapped = false
+Bot1.Battlefield.Waxmane Baku.Tapped = false
+Bot1.Battlefield.Waxmane Baku.Counters.Ki = (absent)
