@@ -1,0 +1,8 @@
+{
+  "name": "Frostpeak Yeti",
+  "manaCost": "{3}{U}",
+  "type": "Snow Creature — Yeti",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{S}: This creature can't be blocked this turn. ({S} can be paid with one mana from a snow source.)"
+}
