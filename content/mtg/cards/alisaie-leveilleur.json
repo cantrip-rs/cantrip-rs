@@ -1,0 +1,11 @@
+{
+  "name": "Alisaie Leveilleur",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Elf Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Partner with Alphinaud Leveilleur (When this creature enters, target player may put Alphinaud Leveilleur into their hand from their library, then shuffle.)\nFirst strike\nDualcast — The second spell you cast each turn costs {2} less to cast.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
