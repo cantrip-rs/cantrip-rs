@@ -1,0 +1,55 @@
+# Goblin Rimerunner's "{S}: This creature gains haste until end of turn" (CR 702.10b, 611.2a): on the turn it is cast, Bot1 pays
+# {S} with its Snow-Covered Island, the Rimerunner gains haste and attacks for 2, and Bot2 goes from 20 to 18. On turn 4 it has
+# no haste.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Goblin Rimerunner
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Rimerunner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Goblin Rimerunner.Activate(Ability: This creature gains haste)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Rimerunner.Keywords = Haste
+? Bot1.Battlefield.Snow-Covered Island.Tapped = true
+? Bot1.Mana =
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Rimerunner > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Battlefield.Goblin Rimerunner.Keywords = (absent)

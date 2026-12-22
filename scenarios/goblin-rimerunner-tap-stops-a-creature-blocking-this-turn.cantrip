@@ -1,0 +1,61 @@
+# Goblin Rimerunner's "{T}: Target creature can't block this turn" (CR 509.1b, 611.2a). On turn 5 Bot1 taps the Rimerunner for it
+# and targets Bot2's Ornithopter, which then can't block Bot1's attacking Ornithopter. On turn 7 the same block is legal again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Goblin Rimerunner
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Rimerunner.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Goblin Rimerunner.Activate(Bot2.Battlefield.Ornithopter; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Rimerunner.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+! Bot2.Block(Ornithopter > Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Ornithopter > Ornithopter)
+
+[Expect]
+Turn = 7
