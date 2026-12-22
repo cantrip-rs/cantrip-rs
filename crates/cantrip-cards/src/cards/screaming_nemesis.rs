@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{history::players_dealt_damage_by, targets, triggers};
+use cantrip_mechanics::{effects, history::players_dealt_damage_by, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// It deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of
@@ -11,11 +11,7 @@ fn retaliate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.damage(item.object, item.target(0), item.matched_damage_amount());
     let players = players_dealt_damage_by(g.history(), item.object, before);
     g.end_sentence();
-    instruction(g, |g| {
-        for &p in &players {
-            g.add_effect(item.object, item.object, EffectKind::CantGainLife(p), Duration::Indefinite);
-        }
-    });
+    effects::cant_gain_life_for_the_rest_of_the_game(g, item, &players);
     Ok(())
 }
 
