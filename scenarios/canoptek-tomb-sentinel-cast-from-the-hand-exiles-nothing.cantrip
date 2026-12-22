@@ -1,0 +1,47 @@
+# Canoptek Tomb Sentinel: "when this creature enters from a graveyard" (CR 603.6a). Cast from the hand for {4} on turn 3, it enters
+# from the stack, so nothing triggers: the stack is empty when Bot1 next has priority (to tap Mox Emerald) and the Memnite stays.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Canoptek Tomb Sentinel
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Canoptek Tomb Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 0
+? Bot1.Battlefield.Canoptek Tomb Sentinel.Power = 4
+
+[Expect]
+Bot2.Battlefield = Memnite
+Exile.Count = 0
+Bot1.Battlefield.Canoptek Tomb Sentinel.Power = 4
