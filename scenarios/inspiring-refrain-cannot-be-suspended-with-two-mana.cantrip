@@ -1,0 +1,25 @@
+# Suspend costs {2}{U} (CR 702.62a), three mana: on turn three Bot1 has two Islands, so the suspend is refused and the card
+# stays in hand with nothing exiled. Bot1 has the third Island on turn five, which is not used in this scenario.
+
+[Bot1 Deck]
+Inspiring Refrain
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Inspiring Refrain.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Count = 2

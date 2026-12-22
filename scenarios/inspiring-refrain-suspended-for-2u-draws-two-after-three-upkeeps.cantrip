@@ -1,0 +1,43 @@
+# Inspiring Refrain's Suspend 3 (CR 702.62a): Bot1 pays {2}{U} on turn five; the counters come off at turns seven, nine and
+# eleven, and the last removal casts it for free. It draws Bot1 two cards (hand 7 before the draw, 9 after) and exiles itself
+# again with three counters, as its text says.
+
+[Bot1 Deck]
+Inspiring Refrain
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Inspiring Refrain.Suspend
+? Bot1.Exile.Inspiring Refrain.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Exile.Inspiring Refrain.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Exile.Inspiring Refrain.Counters.Time = 1
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+
+[Expect]
+Exile.Count = 1
+Bot1.Exile.Inspiring Refrain.Counters.Time = 3
+Bot1.Hand.Count = 9
