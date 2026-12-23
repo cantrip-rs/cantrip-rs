@@ -1,0 +1,46 @@
+# Pillardrop Rescuer: "When this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand."
+# The graveyard holds only non-creature cards (Black Lotus, sacrificed on turn 3, and Lightning Bolt, cast at Bot2 on turn 1), so no
+# target is legal: the trigger does nothing and both cards stay in the graveyard.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Lightning Bolt
+Pillardrop Rescuer
+Black Lotus
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pillardrop Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Pillardrop Rescuer.Power = 2

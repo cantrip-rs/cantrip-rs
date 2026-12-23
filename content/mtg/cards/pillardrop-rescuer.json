@@ -1,0 +1,11 @@
+{
+  "name": "Pillardrop Rescuer",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Spirit Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

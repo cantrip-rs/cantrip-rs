@@ -1,0 +1,67 @@
+# Pillardrop Rescuer: "return target creature card with mana value 3 or less from your graveyard". Gray Slaad's Entropic Decay (turn 3,
+# paid with Swamp and Plains) mills Dukhara Scavenger (a creature card with mana value 6) with three Plains. Memnite (killed on turn 1)
+# is the only creature card that qualifies, so it returns without a choice; Dukhara stays in the graveyard. Turn 5: Black Lotus (WWW)
+# with Swamp and Plains pays for Rescuer.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Memnite
+Lightning Bolt
+Plains
+Gray Slaad
+Pillardrop Rescuer
+Plains
+Dukhara Scavenger
+Plains
+Plains
+Plains
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Pillardrop Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Memnite
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Pillardrop Rescuer.Power = 2
