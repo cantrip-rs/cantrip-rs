@@ -40,3 +40,10 @@ pub fn creature_cards_in_graveyards_in_layers(q: &dyn LayerQuery) -> impl Iterat
 fn creature_cards<'a>(s: &'a GameState, chars: impl Fn(ObjectId) -> Chars + 'a) -> impl Iterator<Item = ObjectId> + 'a {
     cards_in_graveyards(s).filter(move |&card| chars(card).is(CardType::Creature))
 }
+
+/// "The top creature card of your graveyard": a graveyard is kept in order, its last card the top one (CR 404.2), and cards put
+/// into it together are in the order their owner chose (CR 404.3), so there is nothing to choose or target. Shallow Grave, Corpse
+/// Dance and Zombie Scavengers print it; each declares `CardDef::reads_graveyard_order`.
+pub fn top_creature_card(q: &dyn Query, player: PlayerId) -> Option<ObjectId> {
+    q.state().graveyard_cards(player).filter(|&card| q.chars(card).is(CardType::Creature)).last()
+}
