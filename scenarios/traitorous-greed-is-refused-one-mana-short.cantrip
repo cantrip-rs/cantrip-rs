@@ -1,0 +1,37 @@
+# Traitorous Greed costs {3}{R} (CR 601.2f): three Moxes make three mana, one short. Bot1's own Ornithopter is on the battlefield so
+# the spell has a creature to target and is offered, then refused for its cost. The card stays in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Traitorous Greed
+Ornithopter
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Traitorous Greed.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Traitorous Greed; Island; Island
+Bot1.Battlefield.Count = 4

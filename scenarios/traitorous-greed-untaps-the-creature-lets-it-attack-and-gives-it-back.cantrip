@@ -1,0 +1,55 @@
+# Traitorous Greed on a creature that is tapped: Bot2's Memnite attacked on turn 4 (Bot1 at 19). On turn 5 Bot1 gains control of it and
+# untaps it, and with haste it attacks Bot2 at once (19). "Until end of turn" ends in the cleanup step (CR 514.2), so on turn 6 Bot2 has
+# it back.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Traitorous Greed
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Traitorous Greed.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Mana = {G}{G}
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Memnite
