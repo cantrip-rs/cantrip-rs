@@ -1,0 +1,56 @@
+# Greel, Mind Raker: "{X}{B}, {T}, Discard two cards: Target player discards X cards at random." (CR 107.3a, 701.9b). No timing
+# limit: on Bot2's turn 4 three mana pay for X = 2 exactly, and Bot1 discards both its nonland cards as the cost. The dice take
+# the first and the third of Bot2's seven different cards.
+[Bot1 Deck]
+Greel, Mind Raker
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Shock
+Plains
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Shock
+Unsummon
+Dark Ritual
+Island x20
+
+[Dice]
+1
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greel, Mind Raker.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Greel, Mind Raker.Activate(X: 2; Bot2)
+Bot1.Choose(Shock; Unsummon)
+? Bot1.Battlefield.Greel, Mind Raker.Tapped = true
+? Bot1.Graveyard = Unsummon; Shock; Black Lotus
+? Bot1.Hand = Plains
+? Turn = 4
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Graveyard = Shock; Memnite
+? Bot2.Hand.Count = 5
