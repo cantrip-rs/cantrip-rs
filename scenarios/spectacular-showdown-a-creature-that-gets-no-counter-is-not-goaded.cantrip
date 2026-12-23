@@ -1,0 +1,36 @@
+# Spectacular Showdown: "goad each creature that had a double strike counter put on it this way". Under Solemnity ("Counters can't be put on
+# ... creatures") Bot2's Memnite gets no counter, so it is not goaded.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Solemnity
+Spectacular Showdown
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Solemnity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spectacular Showdown.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Spectacular Showdown
+? Bot2.Battlefield.Memnite.Counters.DoubleStrike = (absent)
+? Bot2.Battlefield.Memnite.GoadedBy = (absent)
