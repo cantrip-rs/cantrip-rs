@@ -1,0 +1,11 @@
+{
+  "name": "Woebringer Demon",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of each player's upkeep, that player sacrifices a creature of their choice. If the player can't, sacrifice this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
