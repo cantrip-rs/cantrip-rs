@@ -1,0 +1,60 @@
+# Barrel Down Sokenzan ({2}{R}): refused with five mana and no red. On turn 5 exactly {2}{R} pays for it, and it can't target a
+# player, only a creature. As it resolves, Bot2's Mountain and Bot1's own Island may not be returned; Taiga, a Mountain Forest, may
+# (CR 305.6). One Mountain returned: 2 damage kills Bot2's Memnite, and Bot1's is unharmed.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Black Lotus
+Memnite
+Barrel Down Sokenzan
+Mountain
+Taiga
+Island x14
+
+[Bot2 Deck]
+Mountain
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Barrel Down Sokenzan.Cast(Bot1.Battlefield.Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Taiga.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Barrel Down Sokenzan.Cast(Bot2)
+Bot1.Hand.Barrel Down Sokenzan.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Mountain)
+! Bot1.Choose(Bot1.Battlefield.Island)
+Bot1.Choose(Bot1.Battlefield.Taiga)
+? Bot1.Battlefield = Island; Sol Ring; Memnite; Mountain
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Damage = 0

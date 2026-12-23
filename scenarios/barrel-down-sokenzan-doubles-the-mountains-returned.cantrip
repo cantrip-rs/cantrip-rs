@@ -1,0 +1,49 @@
+# Barrel Down Sokenzan (sweep): Bot1 returns two Mountains as the spell resolves (CR 608.2d), and the spell deals twice that many, 4,
+# damage to Bot2's Wall of Ice (0/7).
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Barrel Down Sokenzan
+Mountain
+Island
+Island
+Island
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Wall of Ice
+Forest x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Barrel Down Sokenzan.Cast(Wall of Ice)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain#1; Mountain#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Wall of Ice.Damage = 4
+Bot1.Graveyard = Barrel Down Sokenzan
+Bot1.Battlefield.Count = 1
