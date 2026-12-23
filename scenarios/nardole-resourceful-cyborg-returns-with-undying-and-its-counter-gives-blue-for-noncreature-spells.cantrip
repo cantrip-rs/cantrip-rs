@@ -1,0 +1,49 @@
+# Nardole with no counters taps for nothing. Shocked, it returns with a +1/+1 counter (CR 702.93a) and taps for {U}, which may not
+# pay for Flying Men, a creature spell, and does pay for Ancestral Recall.
+
+[Bot1 Deck]
+Black Lotus
+Nardole, Resourceful Cyborg
+Ancestral Recall
+Flying Men
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nardole, Resourceful Cyborg.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nardole, Resourceful Cyborg.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Nardole, Resourceful Cyborg.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nardole, Resourceful Cyborg)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nardole, Resourceful Cyborg.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nardole, Resourceful Cyborg.Activate
+! Bot1.Hand.Flying Men.Cast(Mana: short)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Nardole, Resourceful Cyborg
+Bot1.Graveyard = Ancestral Recall; Black Lotus

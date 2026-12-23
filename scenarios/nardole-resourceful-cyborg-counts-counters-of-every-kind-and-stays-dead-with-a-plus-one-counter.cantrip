@@ -1,0 +1,61 @@
+# A flying counter gives {U} as a +1/+1 counter does. It isn't a +1/+1 counter, so Nardole still returns when it first dies, with a
+# +1/+1 counter and no flying counter (CR 400.7, 702.93a). Dying with that +1/+1 counter, it stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Nardole, Resourceful Cyborg
+Mox Sapphire
+Mox Jet
+Double Jump // Flying Kick
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nardole, Resourceful Cyborg.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Double Jump // Flying Kick.Cast(Bot1.Battlefield.Nardole, Resourceful Cyborg; Ability: Double Jump)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nardole, Resourceful Cyborg.Activate
+? Bot1.Mana = {U} (NoncreatureSpells)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Nardole, Resourceful Cyborg)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nardole, Resourceful Cyborg.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Nardole, Resourceful Cyborg.Counters.Flying = (absent)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nardole, Resourceful Cyborg)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Sapphire
+Bot1.Graveyard = Nardole, Resourceful Cyborg; Double Jump // Flying Kick; Black Lotus
