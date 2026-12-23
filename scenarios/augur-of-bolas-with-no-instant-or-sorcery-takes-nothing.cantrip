@@ -1,0 +1,32 @@
+# Augur of Bolas: Grizzly Bears, Serra Angel and Memnite are none of them an instant or sorcery, so Bot1 takes nothing and orders all three onto the bottom.
+
+[Bot1 Deck]
+Augur of Bolas
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Serra Angel
+Memnite
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Augur of Bolas.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Grizzly Bears; Serra Angel; Memnite)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library = Island; Island; Grizzly Bears; Serra Angel; Memnite
