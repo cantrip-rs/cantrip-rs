@@ -1,0 +1,8 @@
+{
+  "name": "Barishi",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature dies, exile it, then shuffle all creature cards from your graveyard into your library."
+}
