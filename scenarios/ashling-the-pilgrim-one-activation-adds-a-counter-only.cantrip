@@ -1,0 +1,79 @@
+# Ashling the Pilgrim, cast on turn three, has its {1}{R} ability activated once on turn five: a +1/+1 counter and nothing else. It is only the
+# third resolution in a turn that removes the counters and deals damage, so Bot2's Savannah Lions and Ornithopter survive and both players stay at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Ashling the Pilgrim
+Island
+Island
+Island
+Mountain
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Ashling the Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Mountain; Mountain; Mountain; Ashling the Pilgrim
+Bot1.Battlefield.Ashling the Pilgrim.Counters.PlusOnePlusOne = 1
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Savannah Lions; Ornithopter; Island
+Bot2.Life = 20

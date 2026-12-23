@@ -1,0 +1,61 @@
+# Ashling the Pilgrim is returned to Bot1's hand (Unsummon) with its third activation of the turn on the stack. No +1/+1
+# counter can be removed, and "that much damage" is the number removed (the ruling), so nothing is dealt though Ashling had two
+# counters when it left.
+
+[Bot1 Deck]
+Ashling the Pilgrim
+Black Lotus x2
+Mountain
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Unsummon
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashling the Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashling the Pilgrim.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ashling the Pilgrim)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Island; Memnite
+Bot1.Life = 20
+Bot2.Life = 20
