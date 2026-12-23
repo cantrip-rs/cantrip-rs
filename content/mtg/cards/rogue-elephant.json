@@ -1,0 +1,8 @@
+{
+  "name": "Rogue Elephant",
+  "manaCost": "{G}",
+  "type": "Creature — Elephant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, sacrifice it unless you sacrifice a Forest."
+}
