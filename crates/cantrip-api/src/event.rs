@@ -678,7 +678,8 @@ pub enum Event {
     /// searched, an opponent's hand chosen from): from then on `player` knows what it is. Recorded only, as the answer
     /// is replayed, so the history says who has seen which hidden card.
     Shown { player: PlayerId, card: ObjectId },
-    /// `player`'s library was shuffled (CR 701.24): whatever anyone knew of where its cards were is gone. Recorded only.
+    /// `player`'s library was shuffled (CR 701.24): whatever anyone knew of where its cards were is gone.
+    /// "Whenever an opponent shuffles their library" (Psychic Surgery) triggers on it.
     /// `with_move` is a shuffle that happened at the same time as a move (CR 701.24g: a replacement shuffling a card in):
     /// how many records before this one the move's records begin - relative, never a place in the history, so the same
     /// action records the same event wherever it is recorded. The cards that move put on an end of the library
@@ -1092,9 +1093,10 @@ impl EventMask {
     pub const TURN_BEGAN: EventMask = EventMask(1 << 51);
     /// A dungeon was completed (CR 309.7).
     pub const DUNGEON_COMPLETED: EventMask = EventMask(1 << 52);
-    /// What a seat was shown, a library shuffled, a card put on the bottom at random: recorded only, for what each
-    /// player knows of the hidden zones.
+    /// What a seat was shown, a card put on the bottom at random (`RANDOMIZED`): recorded only, for what each player knows
+    /// of the hidden zones.
     pub const SHOWN: EventMask = EventMask(1 << 53);
+    /// A library was shuffled (CR 701.24a), which an ability may trigger on.
     pub const SHUFFLED: EventMask = EventMask(1 << 54);
     pub const RANDOMIZED: EventMask = EventMask(1 << 55);
     /// A permanent phased out (CR 702.26): recorded in the history; no ability triggers on it yet.
@@ -1179,7 +1181,6 @@ impl EventMask {
             Event::Convoked { .. } => EventMask::CONVOKED,
             Event::Entered { .. } => EventMask::ENTERED,
             Event::Shown { .. } => EventMask::SHOWN,
-            Event::Shuffled { .. } => EventMask::SHUFFLED,
             Event::Randomized { .. } => EventMask::RANDOMIZED,
             Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PlayerControlled { .. } => EventMask::PLAYER_CONTROLLED,
@@ -1226,6 +1227,7 @@ impl EventMask {
             Event::Exerted { .. } => EventMask::EXERTED,
             Event::ClassLevel { .. } => EventMask::CLASS_LEVEL,
             Event::Searched { .. } => EventMask::SEARCHED,
+            Event::Shuffled { .. } => EventMask::SHUFFLED,
             Event::Drew { .. } => EventMask::DREW,
             Event::AttackersDeclared { .. } => EventMask::ATTACKERS_DECLARED,
             Event::Unblocked { .. } => EventMask::UNBLOCKED,

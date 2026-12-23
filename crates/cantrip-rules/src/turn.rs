@@ -35,12 +35,12 @@ pub fn shuffle(state: &mut GameState, zone: Zone) {
     }
 }
 
-/// Shuffles a player's library and records it (`Event::Shuffled`): whatever anyone knew of its order is gone.
+/// Shuffles a player's library (`Event::Shuffled`): whatever anyone knew of its order is gone, and what triggers on a player
+/// shuffling does.
 pub fn shuffle_library(cx: &mut Cx, player: PlayerId) {
     crate::library_visibility::conceal(cx, player);
     shuffle_in(cx, Zone::library(player));
-    cx.record(Event::Shuffled { player, with_move: None });
-    crate::library_visibility::sync(cx);
+    cx.emit(Event::Shuffled { player, with_move: None });
 }
 
 /// A resolving instruction shuffles through its effect context. CR 106.7 advice tries all orders;
