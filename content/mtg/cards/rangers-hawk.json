@@ -1,0 +1,11 @@
+{
+  "name": "Ranger's Hawk",
+  "manaCost": "{W}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{3}, {T}, Tap another untapped creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+  "keywords": [
+    "Flying"
+  ]
+}

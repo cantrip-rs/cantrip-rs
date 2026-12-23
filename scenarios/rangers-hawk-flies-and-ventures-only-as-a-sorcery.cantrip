@@ -1,0 +1,35 @@
+# Ranger's Hawk: a 1/1 flier that Memnite can't block, and its ability is refused in the beginning of combat step with
+# mana and Ornithopter ready (CR 602.5d); after combat the Hawk is tapped and can't pay {T}.
+
+[Bot1 Deck]
+Mox Pearl
+Ranger's Hawk
+Black Lotus
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ranger's Hawk.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Ranger's Hawk.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ranger's Hawk > Bot2)
+! Bot2.Block(Memnite > Ranger's Hawk)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Ranger's Hawk.Activate(Cost: short)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Dungeon = (absent)
