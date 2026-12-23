@@ -1,0 +1,51 @@
+# Laccolith Grunt (2/2) becomes blocked by Wall of Stone and Bot1 targets the Wall. Bot1 casts Giant Growth on the Grunt (5/5),
+# then Bot2 returns it to hand with Unsummon, all before the trigger resolves. Bot1 may still have it deal damage equal to its
+# power as it last was on the battlefield, 5, not its printed 2 (CR 608.2h, 113.7a).
+
+[Bot1 Deck]
+Black Lotus
+Laccolith Grunt
+Forest
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Unsummon
+Island
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Laccolith Grunt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Laccolith Grunt > Bot2)
+Bot2.Block(Wall of Stone > Laccolith Grunt)
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Laccolith Grunt)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Laccolith Grunt)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 5
+Bot2.Life = 20

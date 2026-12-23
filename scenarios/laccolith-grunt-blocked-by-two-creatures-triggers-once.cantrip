@@ -1,0 +1,38 @@
+# Laccolith Grunt: "whenever this creature becomes blocked" triggers once however many creatures block it (CR 509.3c). Wall of
+# Stone and Memnite both block and one trigger is on the stack; its 2 damage goes to Memnite, and the Grunt assigns none to the
+# Wall.
+
+[Bot1 Deck]
+Black Lotus
+Laccolith Grunt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Laccolith Grunt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Laccolith Grunt > Bot2)
+Bot2.Block(Wall of Stone > Laccolith Grunt; Memnite > Laccolith Grunt)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Graveyard = Memnite; Black Lotus
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 0
+Bot1.Battlefield.Laccolith Grunt.Damage = 0
