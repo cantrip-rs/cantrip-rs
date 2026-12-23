@@ -1,0 +1,30 @@
+# Corrupt Official attacks on turn 3 with Bot2 having no creature, so it is never blocked: its "becomes blocked" trigger
+# does not fire, Bot2 keeps its 7 cards (its 8th is discarded at cleanup, CR 514.1), and Bot2 takes the 3 combat damage (CR 509.1, 509.3c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Corrupt Official
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Corrupt Official.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Attack(Corrupt Official > Bot2)
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 7
