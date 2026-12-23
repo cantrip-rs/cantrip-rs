@@ -3749,6 +3749,20 @@ pub fn damage_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem
     g.damage_together(&hits);
 }
 
+/// "[This] deals `n` damage to each creature defending player controls" (CR 508.5, 120.2): one damage event for every creature
+/// controlled by the player `item`'s attacking source attacks as the effect is carried out, all dealt together. Lord of
+/// Shatterskull Pass (6) and Ronin Cliffrider (1) print it.
+pub fn damage_each_creature_defending_player_controls(g: &mut dyn Game, item: &StackItem, n: u32) {
+    let Some(defender) = g.defending_player(item.object) else { return };
+    let hits: Vec<(ObjectId, Target, u32)> = g
+        .permanents_of(defender)
+        .into_iter()
+        .filter(|&id| g.chars(id).is(CardType::Creature))
+        .map(|id| (item.object, Target::Object(id), n))
+        .collect();
+    g.damage_together(&hits);
+}
+
 /// "[This spell] deals `n` damage to each opponent and each creature they control" (CR 608.2c, 120.2): one damage event for
 /// each opponent of the resolving item's controller and each creature one controls, all dealt together. Delayed Blast
 /// Fireball, Soul Immolation and Khan, Despot by Design print it.
