@@ -447,6 +447,8 @@ mod hideaway_look_tests;
 #[cfg(test)]
 mod bent_event_tests;
 #[cfg(test)]
+mod connive_event_tests;
+#[cfg(test)]
 mod day_night_event_tests;
 #[cfg(test)]
 mod discover_event_tests;
@@ -4536,6 +4538,10 @@ impl cantrip_api::Game for Cx<'_> {
             *slot = Some(card);
         }
         self.emit(Event::ManifestedDread { player, graveyard: cards });
+    }
+
+    fn connived(&mut self, permanent: ObjectId, player: PlayerId) {
+        self.emit(Event::Connived { permanent, player });
     }
 
     fn explored(&mut self, permanent: ObjectId, player: PlayerId, revealed: ExploreReveal) {

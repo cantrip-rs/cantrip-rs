@@ -112,6 +112,10 @@ abilities: &[
   (CR 701.44b), the controller it had read as it last was if the permanent has left the battlefield (CR 701.44c), and
   `revealed` says which card it was - `ExploreReveal::Land`, `Nonland`, or `Nothing` for an empty library (CR 701.44a-b),
   so every explore goes through it.
+  "Whenever a creature you control connives" listens to `EventMask::CONNIVED` (`triggers::CREATURE_YOU_CONTROL_CONNIVES`):
+  `cantrip_mechanics::connive_n` records `Event::Connived { permanent, player }` once the connive is carried out, even if some or
+  all of it was impossible (CR 701.50f), the controller it had read as it last was if the permanent has left the battlefield
+  (CR 701.50b), and never for connive 0 (CR 701.50e), so every connive goes through it.
   "Whenever you discover" listens to `EventMask::DISCOVERED` (`discover::YOU_DISCOVER`): `cantrip_mechanics::discover::discover` records
   `Event::Discovered { player, n }` once the process is complete (CR 701.57a), the library running out first included (CR
   701.57b), so every discover goes through it; the trigger's `data[0]` is the discover value.
