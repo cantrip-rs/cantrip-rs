@@ -1,0 +1,34 @@
+# First Day of Class (CR 603.7b, 611.2, 701.48a): "Whenever a creature you control enters this turn, put a +1/+1 counter on it
+# and it gains haste until end of turn. Learn." Cast on turn 1 with Mox Ruby (R) and Mountain (generic). The delayed ability is set
+# up as the spell resolves; learn discards an Island and draws. Then Memnite (1/1, costs nothing) enters: its counter makes it 2/2.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+First Day of Class
+Memnite
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.First Day of Class.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Graveyard = First Day of Class; Island

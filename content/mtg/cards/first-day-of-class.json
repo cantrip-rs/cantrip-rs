@@ -1,0 +1,6 @@
+{
+  "name": "First Day of Class",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn.\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)"
+}
