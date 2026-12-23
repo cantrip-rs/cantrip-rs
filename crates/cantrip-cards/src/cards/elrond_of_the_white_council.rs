@@ -18,8 +18,7 @@ fn secret_council(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     instruction(g, |g| {
         g.gain_control_of_all(item.object, &chosen, you, Duration::Indefinite);
         for &creature in &chosen {
-            let owner = g.obj(creature).owner;
-            g.add_effect(item.object, creature, EffectKind::CantAttackPlayer { player: owner, planeswalkers: false }, Duration::Indefinite);
+            g.add_effect(item.object, creature, EffectKind::AddKeywords(Keywords::of(&[Keyword::CantAttackItsOwner])), Duration::Indefinite);
         }
     });
     g.end_sentence();

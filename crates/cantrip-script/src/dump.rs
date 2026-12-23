@@ -143,6 +143,7 @@ fn keyword_name(k: u8) -> &'static str {
         91 => "Urzaswalk",
         92 => "CantAttack",
         93 => "Rebound",
+        94 => "CantAttackItsOwner",
         _ => "?",
     }
 }

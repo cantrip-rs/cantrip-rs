@@ -108,3 +108,28 @@ fn a_gained_cant_attack_bars_the_creature_until_it_loses_its_abilities() {
     assert_eq!(attack_with_everything(&mut g), vec![bear, golem]);
     assert!(g.state.obj(bear).tapped);
 }
+
+/// CR 508.1c, 113.1a, 613.1f: a creature another player controls that gained "this creature can't attack its owner" may not be
+/// declared attacking them - with nobody else to attack, not at all - until it loses its abilities; one its owner controls may
+/// attack anyone.
+#[test]
+fn a_gained_cant_attack_its_owner_bars_attacks_on_the_owner_until_it_loses_its_abilities() {
+    let gained = EffectKind::AddKeywords(Keywords::of(&[Keyword::CantAttackItsOwner]));
+    let taken = || {
+        let mut g = game();
+        let mut obj = Obj::new(g.cards.id_of(&BEAR), P1, Zone::BATTLEFIELD);
+        obj.controller = P0;
+        let bear = g.state.push_obj(obj);
+        g.state.zone_push(Zone::BATTLEFIELD, bear);
+        let golem = put(&mut g, &GOLEM);
+        effect(&mut g, golem, bear, EffectKind::Control(P0));
+        effect(&mut g, golem, bear, gained);
+        effect(&mut g, golem, golem, gained);
+        (g, bear, golem)
+    };
+    let (mut g, _, golem) = taken();
+    assert_eq!(attack_with_everything(&mut g), vec![golem], "the Golem's owner is who attacks with it");
+    let (mut g, bear, golem) = taken();
+    effect(&mut g, golem, bear, EffectKind::LoseAllAbilities);
+    assert_eq!(attack_with_everything(&mut g), vec![bear, golem]);
+}

@@ -4787,7 +4787,9 @@ counter is removed; readding a counter cannot restart an ended duration (CR 611.
 reader uses `LastingRuleKind::CantAttackYou` for an open set of creatures and the fixed player alone (CR 611.2c). A creature's
 own "this creature can't attack", granted with "gains" (CR 113.1a: Johan's "Johan gains 'Johan can't attack' until end of
 combat"), is `Keyword::CantAttack`, read off its characteristics as the eligible attackers are found, so "loses all abilities"
-takes it (CR 613.1f); "it can't attack this turn" is `EffectKind::CantAttack`, which outlasts its abilities. The benchmark, three runs alternating with origin/main on a shared machine (2026-10-29): 15.10, 14.83, 14.73 us per
+takes it (CR 613.1f); "it can't attack this turn" is `EffectKind::CantAttack`, which outlasts its abilities. "They gain 'This
+creature can't attack its owner'" (Elrond of the White Council) is likewise `Keyword::CantAttackItsOwner`, read with the attacks
+a permanent's rules forbid (`static_rules::attacks_barred`), of a creature its owner doesn't control. The benchmark, three runs alternating with origin/main on a shared machine (2026-10-29): 15.10, 14.83, 14.73 us per
 decision after against 14.39, 15.32, 14.49 us before - lost in the noise, as nothing new runs while no permanent restricts
 attacking.
 

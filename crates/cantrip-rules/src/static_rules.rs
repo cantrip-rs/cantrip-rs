@@ -1312,10 +1312,19 @@ fn restrictors_allow(q: &dyn Query, restrictors: &[RuleText], creature: ObjectId
 /// What the static abilities of the permanents on the battlefield forbid `creatures` to attack among `targets` (CR 508.1c):
 /// each attack some attack rule of a permanent that has not lost its abilities (CR 613.1f) says no to, asked with that
 /// permanent's `Asker` ("this creature can't attack unless ...", Patchwork Beastie; "creatures with flying can't attack
-/// you", Storm, Windrider). A creature none of whose attacks is left can't attack at all.
+/// you", Storm, Windrider), and what the creature's own "can't attack its owner" does. A creature none of whose attacks is left
+/// can't attack at all.
 pub fn attacks_barred(q: &dyn Query, cards: &CardTable, creatures: &[ObjectId], targets: &[Target]) -> Vec<(ObjectId, Target)> {
     let restrictors = attack_restrictors(q, cards);
     let mut barred = lasting_rules_barring_attacks(q, cards, creatures, targets);
+    for &creature in creatures {
+        if let Some(owner) = owner_it_cant_attack(q, creature)
+            && targets.contains(&owner)
+            && !barred.contains(&(creature, owner))
+        {
+            barred.push((creature, owner));
+        }
+    }
     if restrictors.is_empty() {
         return barred;
     }
@@ -1327,6 +1336,13 @@ pub fn attacks_barred(q: &dyn Query, cards: &CardTable, creatures: &[ObjectId], 
         }
     }
     barred
+}
+
+/// The owner `creature` can't attack by an ability of its own (`Keyword::CantAttackItsOwner`; CR 508.1c, 113.1a), if it has
+/// it. Asked only of a creature another player controls: nobody attacks themselves.
+fn owner_it_cant_attack(q: &dyn Query, creature: ObjectId) -> Option<Target> {
+    let obj = q.obj(creature);
+    (obj.owner != obj.controller && q.chars(creature).has(Keyword::CantAttackItsOwner)).then_some(Target::Player(obj.owner))
 }
 
 /// Attacks forbidden by resolved rules (CR 508.1c, 611.2c): Chronomantic Escape's open set is asked
@@ -1368,16 +1384,17 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
     barred
 }
 
-/// Whether the static abilities of the permanents on the battlefield let `creature` attack any of `targets` (CR 508.1c),
-/// or `targets` is empty; the targets are worked out only where some permanent restricts attacking.
+/// Whether the static abilities of the permanents on the battlefield, its own "can't attack its owner" included, let `creature`
+/// attack any of `targets` (CR 508.1c), or `targets` is empty; the targets are worked out only where some permanent restricts attacking.
 pub fn attack_rules_allow_any(q: &dyn Query, cards: &CardTable, creature: ObjectId, targets: impl FnOnce() -> Vec<Target>) -> bool {
     let restrictors = attack_restrictors(q, cards);
-    if restrictors.is_empty() && q.state().effects.is_empty() {
+    let owner = owner_it_cant_attack(q, creature);
+    if restrictors.is_empty() && q.state().effects.is_empty() && owner.is_none() {
         return true;
     }
     let targets = targets();
     let barred = lasting_rules_barring_attacks(q, cards, &[creature], &targets);
-    targets.is_empty() || targets.iter().any(|&at| !barred.contains(&(creature, at)) && restrictors_allow(q, &restrictors, creature, at))
+    targets.is_empty() || targets.iter().any(|&at| Some(at) != owner && !barred.contains(&(creature, at)) && restrictors_allow(q, &restrictors, creature, at))
 }
 
 /// The requirements to block that the static abilities of the permanents on the battlefield with their abilities (CR 613.1f)

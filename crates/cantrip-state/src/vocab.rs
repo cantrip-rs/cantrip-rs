@@ -2342,6 +2342,11 @@ pub enum Keyword {
     /// this) or gains it - Ojer Pakpatiq's "it gains rebound" - so whether the resolving spell is exiled instead of put into its
     /// owner's graveyard reads its characteristics, not its card (`resolve::leave_stack`). Instances are redundant (CR 702.88c).
     Rebound = 93,
+    /// "This creature can't attack its owner" (CR 508.1c): an ability, granted with "gains" (Elrond of the White Council; CR
+    /// 113.1a), so the layers decide whether the creature has it (CR 613.1f) and "loses all abilities" takes it. Of the player,
+    /// not their planeswalkers and battles. Where it is no ability of the creature - "it can't attack you" for as long as an
+    /// effect lasts - it is `EffectKind::CantAttackPlayer`, which holds whatever abilities it loses.
+    CantAttackItsOwner = 94,
 }
 
 impl Keyword {
