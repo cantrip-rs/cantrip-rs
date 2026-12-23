@@ -1,0 +1,42 @@
+# Turret Ogre has reach: Bot2's Wasp (1/1 flyer) attacks on turn 4 and Bot1's Ogre blocks it. The block is legal only because of
+# reach, so a break that removes reach makes the Bot1.Block line fail. The Ogre takes 1 damage and the Wasp dies to its 4 power.
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Turret Ogre
+Mountain
+Mountain
+Mountain x13
+[Bot2 Deck]
+Black Lotus
+The Wasp, Janet Van Dyne
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Turret Ogre.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.The Wasp, Janet Van Dyne.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(The Wasp, Janet Van Dyne > Bot1)
+Bot1.Block(Turret Ogre > The Wasp, Janet Van Dyne)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Turret Ogre.Damage = 1
+Bot2.Battlefield.Count = 0
