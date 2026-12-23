@@ -1,0 +1,77 @@
+# Night Incarnate evoked for {3}{B} with exactly four mana (CR 702.74a). As it leaves, all creatures get -3/-3 until end of
+# turn: Bot1's Llanowar Elves (1/1) dies and Bot2's Bedrock Tortoise (0/6) is -3/3. A second Llanowar Elves cast after that
+# is not changed (CR 611.2c). On Bot2's turn the Tortoise is 0/6 again (CR 514.2).
+
+[Bot1 Deck]
+Night Incarnate
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Bedrock Tortoise
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Bedrock Tortoise.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Night Incarnate.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Llanowar Elves; Night Incarnate
+? Bot2.Battlefield.Bedrock Tortoise.Power = -3
+? Bot2.Battlefield.Bedrock Tortoise.Toughness = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Bedrock Tortoise.Power = 0
+Bot2.Battlefield.Bedrock Tortoise.Toughness = 6

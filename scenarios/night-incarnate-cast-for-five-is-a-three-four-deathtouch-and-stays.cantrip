@@ -1,0 +1,38 @@
+# Night Incarnate cast for {4}{B} (CR 601.2f): Black Lotus gives three black, Mox Ruby and Mox Pearl pay the other two.
+# It is a 3/4 with deathtouch and stays on the battlefield; the leaves-the-battlefield trigger does not happen.
+
+[Bot1 Deck]
+Night Incarnate
+Black Lotus
+Mox Ruby
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Night Incarnate.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Night Incarnate
+Bot1.Battlefield.Night Incarnate.Power = 3
+Bot1.Battlefield.Night Incarnate.Toughness = 4
+? Bot1.Battlefield.Night Incarnate.Keywords = Deathtouch
+Stack.Count = 0
