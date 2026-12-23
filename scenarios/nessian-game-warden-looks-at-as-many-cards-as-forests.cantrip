@@ -1,0 +1,43 @@
+# Nessian Game Warden: Bot1 plays one Forest, so X is 1 as the trigger resolves. Mox Sapphire and Mox Jet are not Forests. Of the top
+# card, Grizzly Bears (a creature) is taken; the library goes from four to three.
+
+[Bot1 Deck]
+Nessian Game Warden
+Black Lotus
+Mox Sapphire
+Mox Jet
+Forest
+Island
+Island
+Grizzly Bears
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Nessian Game Warden.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Grizzly Bears | )
+
+[Expect]
+Bot1.Battlefield.Nessian Game Warden.Power = 4
+Bot1.Battlefield.Nessian Game Warden.Toughness = 5
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 3
+Bot1.Revealed = Grizzly Bears
+Bot1.Library = Island; Island; Island
