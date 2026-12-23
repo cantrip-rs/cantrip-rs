@@ -1,0 +1,8 @@
+{
+  "name": "Boomerang, Blade Flinger",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Human Villain",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever Boomerang attacks, he deals 1 damage to each opponent and you gain 1 life."
+}

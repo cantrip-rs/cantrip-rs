@@ -1,0 +1,26 @@
+# Three players: Boomerang attacks Bot2, so its attack trigger deals 1 to each opponent (Bot2 and Bot3) and Bot1 gains 1. Bot2 also takes
+# 1 combat damage: Bot2 goes 20 to 18, Bot3 20 to 19, and Bot1 20 to 21 (CR 120.3, 119.3). Turns run Bot1, Bot2, Bot3, Bot1.
+[Bot1 Deck]
+Black Lotus
+Boomerang, Blade Flinger
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Boomerang, Blade Flinger.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Boomerang, Blade Flinger > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 18
+Bot3.Life = 19
