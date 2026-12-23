@@ -1,0 +1,51 @@
+# Oriq Loremage: {T}, search your library for a card - Lightning Bolt (an instant) is found and put into the graveyard, so Oriq gets a +1/+1 counter.
+# Oriq is cast on turn 7 with four lands and activated on turn 9.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Island
+Island
+Oriq Loremage
+Island
+Swamp
+Forest x12
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Oriq Loremage.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Oriq Loremage.Activate(Ability: Search your library)
+Bot1.Search(Lightning Bolt)
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Oriq Loremage.Counters.PlusOnePlusOne = 1
