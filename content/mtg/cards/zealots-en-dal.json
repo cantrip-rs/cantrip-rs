@@ -1,0 +1,8 @@
+{
+  "name": "Zealots en-Dal",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, if all nonland permanents you control are white, you gain 1 life."
+}

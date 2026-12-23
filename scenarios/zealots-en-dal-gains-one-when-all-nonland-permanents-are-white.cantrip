@@ -1,0 +1,35 @@
+# Zealots en-Dal (2/4 white) is cast on turn 1 with Plains and Black Lotus (white). Its controller's only nonland permanent is the white
+# Zealots itself, so at upkeep on turn 4 the intervening-if holds and Bot1 gains 1 (20 to 21).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Zealots en-Dal
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Zealots en-Dal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T4 Bot1.Main1]
+? Bot1.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
