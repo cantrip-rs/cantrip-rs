@@ -1,0 +1,56 @@
+# Blood Rites ({3}{R}{R}): "{1}{R}, Sacrifice a creature: This enchantment deals 2 damage to any target." On turn 1 Black
+# Lotus gives RRR, Mox Ruby R, Mox Pearl W and Mox Jet B, which pays {3}{R}{R}. On turn 3 Mox Ruby and Mox Jet pay {1}{R},
+# Memnite is sacrificed, and 2 damage goes to Bot2 (20 - 2 = 18) (CR 602.2, 701.21a, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Blood Rites
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Rites.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blood Rites.Activate(Bot2; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Life = 18
+Bot1.Life = 20
