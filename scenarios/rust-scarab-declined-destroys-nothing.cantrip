@@ -1,0 +1,46 @@
+# Rust Scarab becomes blocked by Aegis Turtle and targets Bot2's Mox Ruby, but Bot1 declines the "may": the Mox stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Rust Scarab
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rust Scarab.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rust Scarab > Bot2)
+Bot2.Block(Aegis Turtle > Rust Scarab)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Mox Ruby.Types = Artifact
+Bot2.Graveyard.Count = 0
+Bot2.Life = 20

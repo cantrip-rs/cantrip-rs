@@ -1,0 +1,8 @@
+{
+  "name": "Rust Scarab",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Insect",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Whenever this creature becomes blocked, you may destroy target artifact or enchantment defending player controls."
+}
