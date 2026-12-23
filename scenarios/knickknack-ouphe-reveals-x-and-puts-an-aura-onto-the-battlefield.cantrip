@@ -1,0 +1,36 @@
+# Knickknack Ouphe cast with X = 2 (three mana from Black Lotus): it enters with two +1/+1 counters (3/3). Of the top two, Pacifism (an Aura with
+# mana value 2) is put onto the battlefield; Grizzly Bears is not an Aura and goes to the bottom.
+
+[Bot1 Deck]
+Knickknack Ouphe
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Pacifism
+Grizzly Bears
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Knickknack Ouphe.Cast(X: 2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Pacifism)
+
+[Expect]
+Bot1.Battlefield.Knickknack Ouphe.Power = 3
+Bot1.Battlefield.Knickknack Ouphe.Toughness = 3
+Bot1.Library.Count = 4
+Bot1.Battlefield.Pacifism.Tapped = false
+Bot1.Revealed = Pacifism; Grizzly Bears
