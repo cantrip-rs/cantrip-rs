@@ -1,0 +1,11 @@
+{
+  "name": "Momo, Rambunctious Rascal",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Lemur Bat Ally",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen Momo enters, he deals 4 damage to target tapped creature an opponent controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
