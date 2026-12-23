@@ -1,0 +1,49 @@
+# Ballroom Brawlers (3/5): "this creature and up to one other target creature you control both gain your choice of first strike
+# or lifelink until end of turn." On turn 3 it attacks with Memnite. The target must be another creature Bot1 controls, and at
+# most one: the Brawlers itself, Bot2's Memnite, and Memnite with Ornithopter together are refused. Bot1 targets Memnite and
+# chooses first strike once for both (CR 608.2d). Bot2's Memnite blocks Bot1's and dies before it deals damage (CR 702.7b). 20 -
+# 3 = 17. On turn 4 the first strike is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Ballroom Brawlers
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ballroom Brawlers.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ballroom Brawlers > Bot2; Memnite > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ballroom Brawlers)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike)
+? Bot1.Battlefield.Ballroom Brawlers.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ballroom Brawlers.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)
