@@ -1,0 +1,11 @@
+{
+  "name": "Deathless Knight",
+  "manaCost": "{B/G}{B/G}{B/G}{B/G}",
+  "type": "Creature — Skeleton Knight",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Haste\nWhen you gain life for the first time each turn, return this card from your graveyard to your hand.",
+  "keywords": [
+    "Haste"
+  ]
+}
