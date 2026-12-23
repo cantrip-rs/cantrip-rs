@@ -1,0 +1,41 @@
+# Sulfuric Vortex replaces a gain ("that player gains no life instead", CR 614.1a), it does not say players can't gain life,
+# so an exchange of life totals (CR 701.12c) still happens and only the gain is lost. Bot2's Vortex deals Bot1 2 in turn 3's
+# upkeep, then Bot1's Axis of Mortality exchanges 18 and 20: Bot2 loses 2 and Bot1 gains nothing. Both have 18.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Axis of Mortality
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Sulfuric Vortex
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Axis of Mortality.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Sulfuric Vortex.Cast
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
