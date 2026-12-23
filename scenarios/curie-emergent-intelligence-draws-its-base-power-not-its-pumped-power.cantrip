@@ -1,0 +1,57 @@
+# CR 208.1, 208.4a: Curie's trigger draws cards equal to its base power, which is 1 (its printed power), not its power. On turn 5 Blossoming
+# Defense ({G}) gives Curie +2/+2 until end of turn, so it is 3/5 and attacks unblocked for 3 (Bot2 20 -> 17). Its trigger draws one card.
+
+[Bot1 Deck]
+Island
+Forest
+Curie, Emergent Intelligence
+Blossoming Defense
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Blossoming Defense.Cast(Bot1.Battlefield.Curie, Emergent Intelligence)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Curie, Emergent Intelligence > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Curie, Emergent Intelligence.Power = 3
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Curie, Emergent Intelligence.Toughness = 5
+Stack.Count = 0

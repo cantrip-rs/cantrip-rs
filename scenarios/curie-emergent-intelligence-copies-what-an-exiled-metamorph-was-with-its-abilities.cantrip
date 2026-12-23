@@ -1,0 +1,90 @@
+# Curie, Emergent Intelligence becomes a copy of the exiled creature as it last was on the battlefield (CR 608.2h). Bot1's
+# Phyrexian Metamorph is a copy of Bot2's Steel Overseer when it is exiled, so Curie is a 1/1 Steel Overseer. On turn 5 she has
+# both her trigger, which draws one card for her base power 1, and Steel Overseer's {T} ability, which on turn 7 puts a +1/+1
+# counter on her.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Curie, Emergent Intelligence
+Phyrexian Metamorph
+Island
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Steel Overseer
+Island x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Steel Overseer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Metamorph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Steel Overseer)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Curie, Emergent Intelligence.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Phyrexian Metamorph.Power = 0
+? Bot1.Battlefield.Steel Overseer.Power = 1
+? Bot1.Hand.Count = 8
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Steel Overseer > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 9
+[T7 Bot1.Main1]
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Steel Overseer.Power = 2

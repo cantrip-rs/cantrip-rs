@@ -1,0 +1,54 @@
+# Curie, Emergent Intelligence becomes a copy of the exiled Ornithopter, with base power 0. Blossoming Defense gives her +2/+2,
+# so she deals 2 combat damage to Bot2, and the ability she has as an exception to the copy draws cards equal to her base power:
+# none (CR 208.4a). No card is drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Curie, Emergent Intelligence
+Ornithopter
+Mox Emerald
+Blossoming Defense
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Curie, Emergent Intelligence.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Ornithopter.Power = 0
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blossoming Defense.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot2.Life = 18

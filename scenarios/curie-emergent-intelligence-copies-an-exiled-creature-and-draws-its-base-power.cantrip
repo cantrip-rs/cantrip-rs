@@ -1,0 +1,74 @@
+# Curie, Emergent Intelligence ({1}{U}, 1/3) is cast on turn 3 with Mox Sapphire and an Island. On turn 5 Bot1 pays {1}{U} and exiles
+# Alpha Myr (2/1, an artifact creature, nontoken), so Curie becomes a copy of it (CR 707.2): Curie is named Alpha Myr with power 2 and the
+# granted trigger. Curie then attacks unblocked and deals 2 to Bot2; its trigger draws two cards, equal to its base power (CR 208.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Alpha Myr
+Island
+Curie, Emergent Intelligence
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Curie, Emergent Intelligence.Activate
+Bot1.Choose(Alpha Myr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Alpha Myr > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Alpha Myr.Power = 2
+? Bot1.Battlefield.Alpha Myr.Tapped = true
+? Bot1.Hand.Count = 5
+? Bot1.Exile.Alpha Myr.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Alpha Myr.Power = 2
+? Bot1.Battlefield.Alpha Myr.Toughness = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Alpha Myr.Power = 2
+Bot1.Battlefield.Alpha Myr.Toughness = 1
+Stack.Count = 0

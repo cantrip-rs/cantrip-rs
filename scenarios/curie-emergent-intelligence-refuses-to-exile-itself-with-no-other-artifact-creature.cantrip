@@ -1,0 +1,56 @@
+# CR 109.5: "Exile another nontoken artifact creature you control" cannot be paid with Curie itself, and with no other artifact creature
+# on the battlefield the ability is not offered (CR 602.2). On turn 5 Bot1 has two untapped Islands for {1}{U}, so the refusal is
+# about the exile, not the mana. Curie stays a 1/3 Curie, Emergent Intelligence, and its trigger draws one card for its base power.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Curie, Emergent Intelligence
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+! Bot1.Battlefield.Curie, Emergent Intelligence.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Curie, Emergent Intelligence > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Curie, Emergent Intelligence.Power = 1
+? Bot1.Battlefield.Curie, Emergent Intelligence.Tapped = true
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield.Curie, Emergent Intelligence.Power = 1
+Bot1.Battlefield.Curie, Emergent Intelligence.Toughness = 3
+Stack.Count = 0

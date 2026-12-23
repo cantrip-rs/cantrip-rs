@@ -1,0 +1,8 @@
+{
+  "name": "Curie, Emergent Intelligence",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever Curie deals combat damage to a player, draw cards equal to its base power.\n{1}{U}, Exile another nontoken artifact creature you control: Curie becomes a copy of the exiled creature, except it has \"Whenever this creature deals combat damage to a player, draw cards equal to its base power.\""
+}
