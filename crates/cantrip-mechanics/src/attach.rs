@@ -321,6 +321,31 @@ pub fn attached_to_it(q: &dyn Query, asker: &Asker, affected: ObjectId) -> bool 
     q.obj(asker.source).attached_to == Some(affected)
 }
 
+/// "... must be blocked if able" (CR 509.1c) as a `CardDef::must_be_blocked` entry, for an Equipment or Aura: the requirement is on
+/// the creature it is attached to, and only while that creature attacks. An Equipment's or Aura's own rule, not an ability the
+/// creature gains (it has no "has"), so the creature losing its abilities leaves it in force (CR 613.1f). The Masamune and
+/// Predatory Impetus print it.
+pub fn attached_attacker_must_be_blocked_if_able(q: &dyn Query, source: ObjectId, attacker: ObjectId) -> bool {
+    q.obj(source).attached_to == Some(attacker) && q.is_attacking(attacker)
+}
+
+/// "When this Aura enters, suspect enchanted creature" (CR 701.60a, 303.4): the creature the Aura is attached to as the
+/// trigger resolves, or, if the Aura has left the battlefield by then, the one it was attached to as it left (CR 608.2h).
+/// A creature that has left the battlefield is a new object nothing reaches (CR 400.7). Convenient Target and Incriminating
+/// Impetus print it.
+pub fn suspect_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(enchanted) = g.obj(item.object).attached_to {
+        g.suspect(enchanted);
+    }
+    Ok(())
+}
+
+/// "Enchanted by an Aura you control" (CR 303.4b): an Aura that `you` control is attached to `creature`, whoever controls the
+/// creature. Eriette of the Charmed Apple, Kaima, the Fractured Calm and Killian, Decisive Mentor print it.
+pub fn enchanted_by_an_aura_you_control(q: &dyn Query, you: PlayerId, creature: ObjectId) -> bool {
+    q.state().battlefield().iter().any(|&a| q.attached_to(a) == Some(creature) && q.controller(a) == you && q.chars(a).has_subtype(Subtype::Aura))
+}
+
 /// "Enchanted permanent's activated abilities can't be activated" (CR 602.5, 605.1a) as a `CardDef::activation_rules` entry: every
 /// activated ability of the permanent this Aura is attached to - mana abilities too - whoever would activate it. The Aura's rule, not an
 /// ability of the permanent (CR 113.1a), so the permanent losing its abilities leaves it in force (CR 613.1f). Stuck in Summoner's
