@@ -1,0 +1,54 @@
+# Two commanders: Graham O'Brien, a Doctor's companion, and The Tenth Doctor (CR 702.124m, 903.3). Graham's own spell from the command
+# zone makes nothing, for he is not yet on the battlefield; The Tenth Doctor's, cast from the command zone with him there, makes a Food.
+[Format]
+Commander
+
+[Bot1 Commander]
+Graham O'Brien
+The Tenth Doctor
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Sapphire
+Mox Ruby
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+? Bot1.Commanders = Graham O'Brien; The Tenth Doctor
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Graham O'Brien.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Command.The Tenth Doctor.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Graham O'Brien; Mox Ruby; Mox Sapphire; Sol Ring; The Tenth Doctor
