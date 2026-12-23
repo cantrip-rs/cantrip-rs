@@ -1,0 +1,29 @@
+# Wavesifter's evoke cost {G}{U} asks for one blue mana (CR 107.4a, 601.2h, 702.74a). Bot1's untapped sources make two mana,
+# enough in all, but none of it blue, so the cost can't be paid.
+
+[Bot1 Deck]
+Wavesifter
+Mox Emerald
+Mox Ruby
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wavesifter.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Wavesifter = (absent)
+Bot1.Hand.Wavesifter.Colors = Blue; Green
+Stack.Count = 0
