@@ -1,0 +1,67 @@
+# Ellyn Harbreeze, Busybody, a 2/4: "{T}: Look at the top X cards of your library, where X is the number of tokens you created this turn.
+# Put one of those cards into your hand and the rest on the bottom of your library in a random order." Turn 1: Ellyn is cast with the four
+# Moxen. Turn 3: Gold Pan (a Treasure) and Replicator (a Food) are cast, so two tokens were created this turn and X is 2. Ellyn looks at
+# the top two (Plains, Lightning Bolt) and not at Mountain, the third card. Two cards to hand is refused (one only); Lightning Bolt goes to
+# hand and Plains goes to the bottom, so the library is 14 cards. Ellyn is tapped, so a second activation is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ellyn Harbreeze, Busybody
+Island
+Gold Pan
+Replicator
+Plains
+Lightning Bolt
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ellyn Harbreeze, Busybody.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gold Pan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Replicator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ellyn Harbreeze, Busybody.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Lightning Bolt; Plains | )
+! Bot1.Arrange( | Lightning Bolt; Plains)
+Bot1.Arrange(Lightning Bolt | Plains)
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Ellyn Harbreeze, Busybody.Tapped = true
+! Bot1.Battlefield.Ellyn Harbreeze, Busybody.Activate(Cost: short)
+
+[Expect]
+Bot1.Hand = Lightning Bolt
+Bot1.Library.Count = 14
+Bot1.Looked = Plains; Lightning Bolt
+Bot1.Battlefield.Ellyn Harbreeze, Busybody.Tapped = true

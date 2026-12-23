@@ -1,0 +1,8 @@
+{
+  "name": "Ellyn Harbreeze, Busybody",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Human Peasant",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{T}: Look at the top X cards of your library, where X is the number of tokens you created this turn. Put one of those cards into your hand and the rest on the bottom of your library in a random order.\nChoose a Background (You can have a Background as a second commander.)"
+}

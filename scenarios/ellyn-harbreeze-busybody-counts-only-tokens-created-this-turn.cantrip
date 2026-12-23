@@ -1,0 +1,55 @@
+# Ellyn Harbreeze, Busybody: X is the tokens created THIS turn (CR 111.1). Turn 1: Gold Pan makes a Treasure, and Ellyn stays in hand. Turn 3:
+# Ellyn is cast with the four Moxen (it is summoning sick, so it can't tap until turn 5). Turn 5: the Treasure is from an earlier turn, so
+# no token was created this turn: X is 0, Ellyn looks at nothing, and the top card (Lightning Bolt) stays in the library. Bot1 holds Replicator
+# and the Plains drawn on turn 5, two cards, and the library is 14 cards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gold Pan
+Island
+Ellyn Harbreeze, Busybody
+Replicator
+Plains
+Lightning Bolt
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gold Pan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ellyn Harbreeze, Busybody.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ellyn Harbreeze, Busybody.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ellyn Harbreeze, Busybody.Tapped = true
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 14
+Bot1.Battlefield.Ellyn Harbreeze, Busybody.Tapped = true
