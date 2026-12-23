@@ -1,0 +1,47 @@
+# Silent Gravestone: "Cards in graveyards can't be the targets of spells or abilities." (CR 115.1, 601.2c) Regrowth has no legal
+# target on turn 1 though Black Lotus lies in Bot1's graveyard, nor Reanimate on turn 3 though Grizzly Bears lies in Bot2's.
+# Tormod's Crypt targets a player, not the cards, and still exiles Bot2's graveyard.
+
+[Bot1 Deck]
+Silent Gravestone
+Black Lotus
+Black Lotus
+Reanimate
+Regrowth
+Tormod's Crypt
+Forest
+Swamp
+Island x9
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Silent Gravestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Regrowth.Cast
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Reanimate.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Exile = Grizzly Bears
+Bot1.Graveyard = Tormod's Crypt; Black Lotus; Black Lotus
