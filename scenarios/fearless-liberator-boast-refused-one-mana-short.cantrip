@@ -1,0 +1,49 @@
+# Fearless Liberator's boast costs {2}{R}. On turn 3 four sources are spent in the first main phase (pool of four; Liberator cast for {1}{R}
+# leaves two pooled mana, which drain). Two sources remain, one short of three: the attack's boast is refused (CR 602.2b, 601.2f). Bot2 takes 2 (18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Fearless Liberator
+Mountain
+Mountain
+Fearless Liberator
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Fearless Liberator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Fearless Liberator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Fearless Liberator#1 > Bot2)
+! Bot1.Battlefield.Fearless Liberator#1.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
