@@ -1,0 +1,8 @@
+{
+  "name": "Voice of Many",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, draw a card for each opponent who controls fewer creatures than you."
+}
