@@ -1,0 +1,8 @@
+{
+  "name": "Cyclops Electromancer",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Cyclops Wizard",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals X damage to target creature an opponent controls, where X is the number of instant and sorcery cards in your graveyard."
+}
