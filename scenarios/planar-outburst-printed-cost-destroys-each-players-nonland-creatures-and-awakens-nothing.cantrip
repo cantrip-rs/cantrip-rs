@@ -1,0 +1,47 @@
+# Planar Outburst for its printed {3}{W}{W}, refused with one white and then paid exactly, destroys Bot1's Memnite and Bot2's
+# Memnite and Ornithopter. Bot2's Dryad Arbor, a land, is spared. No land becomes a creature.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Forest
+Black Lotus
+Mox Pearl
+Planar Outburst
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Dryad Arbor
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Planar Outburst.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Planar Outburst.Cast(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield = Dryad Arbor
+Bot1.Graveyard = Planar Outburst; Memnite; Black Lotus
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Mountain.Types = Land
