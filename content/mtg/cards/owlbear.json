@@ -1,0 +1,11 @@
+{
+  "name": "Owlbear",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Bird Bear",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nKeen Senses — When this creature enters, draw a card.",
+  "keywords": [
+    "Trample"
+  ]
+}
