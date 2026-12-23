@@ -1,0 +1,8 @@
+{
+  "name": "Infected Defector",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Phyrexian Knight",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature dies, incubate 3. (Create an Incubator token with three +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)"
+}

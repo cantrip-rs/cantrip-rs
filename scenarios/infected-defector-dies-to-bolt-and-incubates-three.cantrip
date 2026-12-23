@@ -1,0 +1,40 @@
+# Infected Defector's dies trigger (CR 603.10a, 700.4) makes an Incubator Token with three +1/+1 counters (CR 701.53a) after
+# Bot2's Lightning Bolt deals 3 damage to its 4/3 body. Turn 1 Black Lotus, Mox Pearl and a Plains pay the {4}{W}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Plains
+Infected Defector
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Infected Defector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Infected Defector)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Infected Defector = (absent)
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
