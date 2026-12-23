@@ -1,0 +1,8 @@
+{
+  "name": "Captain Sisay",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Search your library for a legendary card, reveal that card, put it into your hand, then shuffle."
+}

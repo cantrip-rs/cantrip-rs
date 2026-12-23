@@ -1,0 +1,54 @@
+# Captain Sisay: {T}, search your library for a legendary card - Karakas (a legendary land) is found, one card and no more, and put into the hand.
+# Sisay is cast on turn 7 with two Forests and two Plains and tapped on turn 9.
+
+[Bot1 Deck]
+Forest
+Plains
+Forest
+Plains
+Captain Sisay
+Island
+Island
+Forest x12
+Prime Speaker Vannifar
+Island x20
+Karakas
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Captain Sisay.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Captain Sisay.Activate(Ability: Search your library)
+! Bot1.Search(Prime Speaker Vannifar; Karakas)
+Bot1.Search(Karakas)
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Captain Sisay.Tapped = true
+Bot1.Revealed = Karakas
