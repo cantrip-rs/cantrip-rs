@@ -1,0 +1,33 @@
+# Augury Owl's scry 3 where Bot1 keeps Mountain on top and puts Forest and Plains on the bottom (CR 701.22a). Turn 3 Bot1 draws
+# the top card, the Mountain, and plays it as the land drop. The next top card is the first Island, and the library is 22.
+
+[Bot1 Deck]
+Black Lotus
+Augury Owl
+Island x5
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Augury Owl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Forest; Plains)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Bot1.Battlefield = Augury Owl; Mountain
+Bot1.Library.Top = Island
+Bot1.Library.Count = 22
+Bot1.Hand.Count = 5

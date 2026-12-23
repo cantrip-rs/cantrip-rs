@@ -1,0 +1,35 @@
+# Augury Owl {1}{U}, 1/1 flier: "When this creature enters, scry 3." Black Lotus pays for it. The top three cards are Forest,
+# Mountain and Plains; Bot1 keeps all three on top in the order Forest, Mountain, Plains. Nothing goes to the graveyard, the
+# library count stays 23 and the Forest is still the top card.
+
+[Bot1 Deck]
+Black Lotus
+Augury Owl
+Island x5
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Augury Owl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Mountain; Plains | )
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Augury Owl
+Bot1.Battlefield.Augury Owl.Power = 1
+Bot1.Battlefield.Augury Owl.Toughness = 1
+Bot1.Battlefield.Augury Owl.Keywords = Flying
+Bot1.Library.Count = 23
+Bot1.Library.Top = Forest
+Bot1.Graveyard = Black Lotus

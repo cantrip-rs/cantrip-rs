@@ -1,0 +1,11 @@
+{
+  "name": "Augury Owl",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, scry 3. (Look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "keywords": [
+    "Flying"
+  ]
+}
