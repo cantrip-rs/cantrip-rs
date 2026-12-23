@@ -1,0 +1,11 @@
+{
+  "name": "Spire Patrol",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Flying"
+  ]
+}
