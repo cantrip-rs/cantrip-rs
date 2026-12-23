@@ -175,6 +175,14 @@ pub fn next_damage_to_target(g: &mut dyn Game, item: &StackItem, slot: usize, in
     this_turn(g, item, target, index, Shield::Next(n));
 }
 
+/// "Prevent the next `N` damage that would be dealt to any target this turn" as a spell's, a mode's or an ability's whole effect (CR
+/// 615.7): `next_damage_to_target` for its first target, under the card's granted prevention 0. Healing Salve, Candles' Glow and
+/// Dawnfluke (3) print it.
+pub fn prevent_the_next_damage_to_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    next_damage_to_target(g, item, 0, 0, N);
+    Ok(())
+}
+
 /// The sources of damage a player may choose for "a source of your choice" (CR 609.7a): every permanent; every spell on the
 /// stack, and every object an object on the stack refers to - an ability's source, if it has one (the monarch's, the
 /// initiative's, speed's and rad counters' have none: CR 726.2, 727.2, 702.179d, 729.1), the objects it targets or is about -
