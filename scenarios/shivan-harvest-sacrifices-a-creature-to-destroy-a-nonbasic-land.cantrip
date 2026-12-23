@@ -1,0 +1,42 @@
+# Shivan Harvest's {1}{R} and the sacrifice of Bot1's Ornithopter are paid, and Bot2's nonbasic Strip Mine is destroyed (CR 602.2, 701.21, 701.8).
+# Bot2 discards an Island to its hand size in its turn-4 cleanup (CR 514.1), so the graveyard holds that Island too.
+[Bot1 Deck]
+Shivan Harvest
+Mox Ruby
+Mox Pearl
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shivan Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shivan Harvest.Activate(Bot2.Battlefield.Strip Mine)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Strip Mine; Island
+Bot1.Graveyard = Ornithopter

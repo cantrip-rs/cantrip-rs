@@ -1,0 +1,6 @@
+{
+  "name": "Shivan Harvest",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "{1}{R}, Sacrifice a creature: Destroy target nonbasic land."
+}
