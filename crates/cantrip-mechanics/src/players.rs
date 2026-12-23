@@ -17,14 +17,14 @@ pub fn reached(g: &mut dyn Game, player: PlayerId) -> bool {
 /// reaches them (`reached`), each one's choices told to every player as they make them, so that each player after knows
 /// them as they choose (CR 101.4b; a card in a hidden zone only as a card, CR 101.4a; `Game::choosing_in_turn`). The caller
 /// does what was chosen once this returns. A question among the turns whose answer would say what a hidden card is goes
-/// through `unannounced`; a choice the card makes in secret ("each player secretly chooses") is a loop of its own, never
+/// through `unannounced`; votes cast in secret and then revealed are `vote`'s own loop, never
 /// this. Innocent Blood, Pox, Show and Tell and every "each player" mechanic print it.
 pub fn each_in_turn(
     g: &mut dyn Game,
     players: &[PlayerId],
     mut step: impl FnMut(&mut dyn Game, PlayerId) -> Result<(), Suspend>,
 ) -> Result<(), Suspend> {
-    g.choosing_in_turn(true, &mut |g| {
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
         for &player in players {
             if reached(g, player) {
                 step(g, player)?;
@@ -40,7 +40,7 @@ pub fn each_in_turn(
 /// chosen, face down (CR 101.4a) - is told as usual.
 pub fn unannounced<T>(g: &mut dyn Game, ask: impl FnOnce(&mut dyn Game) -> Result<T, Suspend>) -> Result<T, Suspend> {
     let (mut ask, mut answer) = (Some(ask), None);
-    g.choosing_in_turn(false, &mut |g| {
+    g.choosing_in_turn(ChoicesTold::Never, &mut |g| {
         if let Some(ask) = ask.take() {
             answer = Some(ask(g)?);
         }

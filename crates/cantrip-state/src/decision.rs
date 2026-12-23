@@ -44,6 +44,11 @@ pub struct Frame {
     /// had been given, and how many events it had begun and ended to judge whole (`cantrip_rules::OneEvent`): the question's
     /// own, or, for one asked as such an event is worked out, where the event began. Bookkeeping of the run, as `log_kept` is.
     pub leave_at: (u32, u32),
+    /// While it waits on a question: which of `answers` are choices made in secret and not yet revealed ("each player secretly
+    /// votes ..., then those votes are revealed", `cantrip_api::ChoicesTold::Together`), so that a search's world for a seat that
+    /// may not know one is dealt another (`GameState::guess_secret_choice`). Empty in nearly every frame. Bookkeeping of the run,
+    /// as `leave_at` is.
+    pub secret: Box<[SecretChoice]>,
     /// For a frame written as explicit stages: the stage to continue from, and values kept between stages. A staged
     /// frame is not rolled back when answered.
     pub stage: u16,
@@ -70,6 +75,15 @@ pub struct Frame {
     /// inside an activation keeps it, the game-log tree restores it with the position, and the answer's re-run rolls it back
     /// with the rest of the run. Empty in nearly every frame.
     pub mana_abilities: Vec<(PlayerId, ObjectId, AbilityInstance)>,
+}
+
+/// A choice made in secret and not revealed yet (`Frame::secret`): its place among the run's answers, who made it, and every
+/// answer it could have been, which is all another player knows of it.
+#[derive(Clone, Debug)]
+pub struct SecretChoice {
+    pub at: u32,
+    pub player: PlayerId,
+    pub possible: Vec<Answer>,
 }
 
 /// `Frame::conceded`: the answers given and the events begun and ended by then (`Frame::leave_at`), and who conceded there. Nearly
@@ -106,6 +120,7 @@ impl Frame {
             log_mark: 0,
             log_kept: 0,
             leave_at: (0, 0),
+            secret: Box::default(),
             stage: 0,
             next_stage: 0,
             staged: false,

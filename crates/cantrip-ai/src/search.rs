@@ -3728,7 +3728,8 @@ pub fn audit_shortcut(
 
 /// Re-roots a kept tree at the request `game` now asks `seat` (see `Kept`): each live world's root followed down the
 /// answers the real game has been given since, to the node of this request. None, and the tree is let go, unless every
-/// live world gets there with the seat's observation of the real game; and none across another seat's choice.
+/// live world gets there with the seat's observation of the real game; and none across another seat's choice, or while one is
+/// secret from the seat: a world that followed it would play it.
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
 fn reroot(
     k: Kept,
@@ -3742,6 +3743,9 @@ fn reroot(
     turn_cap: u32,
 ) -> Option<(Vec<World>, Vec<Node>, Vec<WorldReport>, Reused)> {
     if k.seat != seat || k.mode != mode || k.worlds.iter().filter(|w| !w.dead).count() > count {
+        return None;
+    }
+    if !crate::worlds::secrets_from(game, seat).is_empty() {
         return None;
     }
     // The answers since: the real game's path from the kept request to now.

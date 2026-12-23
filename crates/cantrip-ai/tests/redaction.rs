@@ -1543,3 +1543,67 @@ fn worlds_hold_every_card_of_a_merged_permanent_once() {
     assert!(worlds > 100, "{worlds} worlds");
 }
 
+
+/// Votes cast in secret ("each player secretly votes ..., then those votes are revealed") are no part of a later voter's world
+/// until the last is in: two games that differ only in the first vote give the second voter the same worlds, in which that vote is
+/// each of the options; what the vote brought about is played out as the world has it. The voter's own world keeps their vote.
+#[test]
+fn a_secret_vote_is_not_in_a_later_voters_worlds() {
+    let asked = |vote: &str| {
+        let text = "
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Truth or Consequences
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Truth or Consequences.Cast
+Bot1.Modes(VOTE)
+[Handover Bot2.Modes]
+
+[Expect]
+Turn = 1
+";
+        handed_over(&text.replace("VOTE", vote))
+    };
+    // Bot1's library once Bot2 votes for consequences in `world`: a card fewer where Bot1's vote is for truth.
+    let drawn = |world: &mut Game| {
+        let cards = |g: &Game| g.state.zone(Zone::library(PlayerId(0))).len();
+        let before = cards(world);
+        let request = world.pending().cloned().expect("Bot2's vote");
+        assert!(matches!(request.kind, RequestKind::ChooseModes { .. }) && request.player == PlayerId(1));
+        world.answer(request.id, request.player, Answer::Modes(vec![1])).unwrap();
+        before - cards(world)
+    };
+    let world = |game: &Game, seat: PlayerId, seed: u64| {
+        let mut world = game.fork_for_search();
+        world.reseed(seed);
+        determinize(&mut world, &Knowledge::of(game, seat), seat, InfoMode::Decklist, prior(), &mut Rng::new(seed));
+        world
+    };
+    let (truth, consequences) = (asked("truth"), asked("consequences"));
+    let mut dealt = BTreeSet::new();
+    for seed in 0..32 {
+        let (mut a, mut b) = (world(&truth, PlayerId(1), seed), world(&consequences, PlayerId(1), seed));
+        same_worlds("a secret vote", 0, &a, &b);
+        let n = drawn(&mut a);
+        assert_eq!(n, drawn(&mut b), "seed {seed}: the vote cast tells on the world");
+        dealt.insert(n);
+        assert_eq!((drawn(&mut world(&truth, PlayerId(0), seed)), drawn(&mut world(&consequences, PlayerId(0), seed))), (1, 0));
+    }
+    assert_eq!(dealt, BTreeSet::from([0, 1]), "Bot1 may have voted for either");
+}

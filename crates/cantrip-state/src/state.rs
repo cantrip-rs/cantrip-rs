@@ -2202,6 +2202,24 @@ impl GameState {
         }
     }
 
+    /// Has the top frame's choice made in secret `at` its place among the answers (`Frame::secret`) be `answer`, for a search's
+    /// world of a seat that may not know it: never on a real game, and not journalled, the run's stored copies of the frame
+    /// rewritten too, so that the run asked again and a rollback inside the fork keep the world's.
+    pub fn guess_secret_choice(&mut self, at: u32, answer: &Answer) {
+        let Some(top) = self.agenda.len().checked_sub(1) else { return };
+        let run = (self.agenda[top].mark - self.journal.base) as usize;
+        let copies = self.journal.entries[run..].iter_mut().filter_map(|e| match e {
+            Undo::FrameSet(place, frame) if *place as usize == top => Some(&mut **frame),
+            _ => None,
+        });
+        for frame in copies.chain([&mut self.agenda[top]]) {
+            if let Some((_, given)) = frame.answers.get_mut(at as usize) {
+                *given = answer.clone();
+            }
+        }
+        self.epoch += 1;
+    }
+
     /// The last-known rows, kept and in the journal, of the objects of `chain` (hidden ones `rebind_hidden` deals anew) for
     /// which `shows` holds: those that show the card they were dealt from.
     fn hidden_rows_mut<'a>(&'a mut self, chain: &'a [ObjectId]) -> impl Iterator<Item = &'a mut LastKnown> + 'a {

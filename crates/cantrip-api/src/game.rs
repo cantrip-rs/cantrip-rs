@@ -1407,6 +1407,17 @@ impl From<MoveReason> for ZoneReason {
 }
 
 
+/// When what is asked inside `Game::choosing_in_turn` is told to every player (`Event::Chose`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ChoicesTold {
+    /// Each choice as it is made (CR 101.4b).
+    AsMade,
+    /// None of them.
+    Never,
+    /// All of them once the last is made: chosen in secret, then revealed.
+    Together,
+}
+
 pub trait Game: Query {
     /// Asks `player` a question. The first time, the effect stops here (`Err(Suspend)`); once answered, the effect
     /// runs again from its start and this returns the answer.
@@ -1423,16 +1434,18 @@ pub trait Game: Query {
     /// (`cantrip_mechanics::players::reached`). A concession is made at the question it was made at, not here; one made as
     /// the step that reached them asks them leaves the question unasked, by them or anyone else.
     fn still_in_game(&mut self, player: PlayerId) -> bool;
-    /// Runs `steps`: with `announced`, the choices of several players asked in turn by one instruction before what they chose
-    /// is done together (CR 101.4), each choice told to every player the moment it is made, so a later player chooses
-    /// knowing the earlier ones (CR 101.4b; `Event::Chose`): the objects and players chosen (a card in a hidden zone only as a
+    /// Runs `steps`, what is asked inside it told as `told` says. `AsMade`: the choices of several players asked in turn by one
+    /// instruction before what they chose is done together (CR 101.4), each choice told to every player the moment it is made, so
+    /// a later player chooses knowing the earlier ones (CR 101.4b; `Event::Chose`): the objects and players chosen (a card in a hidden zone only as a
     /// card, CR 101.4a), a card's labelled option, a color, card name or subtype, a number, a "you may" (but one about a card in
-    /// a hidden zone), a payment made or declined. Without `announced`, nothing asked inside is told: a question among them whose answer would say what
-    /// a hidden card is (`cantrip_mechanics::players::unannounced`). Nothing is told outside it: one player's choice as their
+    /// a hidden zone), a payment made or declined. `Never`: nothing asked inside is told - a question among them whose answer would say what
+    /// a hidden card is (`cantrip_mechanics::players::unannounced`). `Together`: choices made in secret and then revealed ("each
+    /// player secretly votes ..., then those votes are revealed"), nothing told while any player has yet to choose and every
+    /// choice, in the order made, once `steps` is done. Nothing is told outside it: one player's choice as their
     /// own spell or ability resolves shows in what it does (what one event asks several players before it happens, as each of
-    /// their permanents enters, the core tells by itself), and a choice made in secret ("each player secretly chooses a
-    /// number") is simply not asked inside it. Shared mechanics enter it (`cantrip_mechanics::players::each_in_turn`).
-    fn choosing_in_turn(&mut self, announced: bool, steps: &mut dyn FnMut(&mut dyn Game) -> Result<(), Suspend>) -> Result<(), Suspend>;
+    /// their permanents enters, the core tells by itself), and a choice made in secret that nothing says is revealed is
+    /// simply not asked inside it. Shared mechanics enter it (`cantrip_mechanics::players::each_in_turn`).
+    fn choosing_in_turn(&mut self, told: ChoicesTold, steps: &mut dyn FnMut(&mut dyn Game) -> Result<(), Suspend>) -> Result<(), Suspend>;
 
     fn draw(&mut self, player: PlayerId, count: u32);
     /// Draw cards, returning only the original draws for their follow-up actions (CR 121.6c), as on Sindbad and

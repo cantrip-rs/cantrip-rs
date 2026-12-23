@@ -2609,7 +2609,7 @@ pub struct SurveilledEvent {
 /// So is what one event asks several players before it happens, as the next of them is asked: how their permanents enter
 /// (`source` the permanent, none while its card is hidden from the seat), which effect applies first (`purpose`
 /// `OrderSimultaneous`: its object and what it does, `source` what the event happens to; or a change of life alone).
-/// One player's own choice as their spell or ability resolves is not told, nor a choice made in secret. One question's
+/// One player's own choice as their spell or ability resolves is not told, nor a choice made in secret but as it is revealed. One question's
 /// answer: the `objects` chosen, each none to a seat that may not see which card it is (a card in a hand: it was chosen face
 /// down, CR 101.4a), for `purpose`; the `players` chosen; the `options` chosen of the card's own answers, by their text, or the
 /// colors, card name or subtype; the `number` chosen; with `paid`, whether a payment the resolution asked of the player was made or declined (CR 118.12); with

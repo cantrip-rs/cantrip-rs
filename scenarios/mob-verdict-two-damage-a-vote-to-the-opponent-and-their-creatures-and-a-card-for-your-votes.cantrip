@@ -1,7 +1,7 @@
 # Mob Verdict ({2}{R}{R}): "Each player secretly votes for another player ... For each vote an opponent received, Mob Verdict deals 2 damage
 # to that player and each creature that player controls. For each vote you received, draw a card." Bot1 and Bot3 vote for Bot2, which
 # can't vote for itself and votes for Bot1. Bot2 and its Hill Giant (3/3) and Memnite take 4 damage, Bot1 draws one card, and Bot3, with no
-# vote, keeps its life and its Memnite, as Bot1 does.
+# vote, keeps its life and its Memnite, as Bot1 does. No vote is told before the last is cast; then every one is, to everyone.
 
 [Bot1 Deck]
 Mox Pearl
@@ -61,6 +61,9 @@ Bot3.ChoosePlayer(Bot2)
 [T4 Bot1.Main2]
 
 [Expect]
+Bot1.Chose = Bot2
+Bot2.Chose = Bot1
+Bot3.Chose = Bot2
 Bot1.Life = 20
 Bot1.Library.Count = 16
 Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Mountain; Memnite

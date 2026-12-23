@@ -1,6 +1,6 @@
 # Trap the Trespassers ({2}{U}): "Each player secretly votes for a creature you don't control ... For each creature with one or more votes,
 # put that many stun counters on it, then tap it." Bot1's own Savannah Lions can't be voted for. Bot1 and Bot3 vote for Hill Giant and Bot2 for
-# Bot3's Memnite, none told of a vote before it: two counters on the Giant, one on that Memnite, and both are tapped. Bot2's Ornithopter,
+# Bot3's Memnite, none told of a vote before it, all told of every vote after the last: two counters on the Giant, one on that Memnite, and both are tapped. Bot2's Ornithopter,
 # with no vote, is left alone.
 
 [Bot1 Deck]
@@ -57,6 +57,9 @@ Bot3.Choose(Hill Giant)
 [T4 Bot1.Main2]
 
 [Expect]
+Bot1.Chose = Hill Giant
+Bot2.Chose = Memnite
+Bot3.Chose = Hill Giant
 Bot1.Battlefield.Savannah Lions.Tapped = false
 Bot2.Battlefield.Ornithopter.Tapped = false
 Bot2.Battlefield.Hill Giant.Counters.Stun = 2

@@ -260,7 +260,7 @@ public sealed class SurveilledEvent : GameEventView
 /// card is hidden from the seat; which effect applies first (<see cref="Purpose"/> is
 /// <see cref="CardChoicePurposeView.OrderSimultaneous"/>: the effect's object and what it does, with <see cref="Source"/> what
 /// the event happens to, or a change of life alone). One player's own choice as their spell or ability
-/// resolves is not told, nor a choice made in secret. One question's answer: the <see cref="Objects"/> chosen, for
+/// resolves is not told, nor a choice made in secret but as it is revealed. One question's answer: the <see cref="Objects"/> chosen, for
 /// <see cref="Purpose"/>, each none to a seat that may not see which card it is (a card in a hand, chosen face down,
 /// CR 101.4a); the <see cref="Players"/> chosen; the <see cref="Options"/> chosen of the card's own answers, by their text, or
 /// the colors, card name or subtype; the <see cref="Number"/> chosen; with <see cref="Paid"/>, whether a payment the resolution asked of the player was made

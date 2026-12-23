@@ -1563,7 +1563,10 @@ concession where it is asked) kept in `Game::choices_waiting` until another play
 so an event that asks one player, or nobody, records nothing. Where a player concedes, what was waiting is recorded before they
 leave, so a run redone never changes the history already told. Combat damage divided by several players (CR 510.1) is one such
 event. Of a card that may stay hidden, neither its own replacement effect nor a choice only that effect makes is recorded
-(`replace::effects_chosen`). The core asks through `Cx::ask_told`. The host tells such a
+(`replace::effects_chosen`). Votes cast in secret and
+then revealed are kept by `choosing_in_turn` itself (`ChoicesTold::Together`) and recorded together once the last is cast; while
+one is still to be cast the waiting frame says which of its answers are secret (`Frame::secret`), and a search's world for a seat
+that may not know one is dealt another of its possible answers (`worlds::determinize`). The core asks through `Cx::ask_told`. The host tells such a
 record ahead of the rest of the event (`Session::told_choices`), and one made again as it was, once a concession has the event worked out again, is not told twice.
 
 Damage uses that same life preparation and application within the existing `ops::DamageBatch`, with the four phases

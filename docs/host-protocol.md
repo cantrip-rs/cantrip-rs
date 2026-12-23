@@ -615,7 +615,8 @@ turn, then all of them sacrificed together). It is sent only for such choices - 
 instruction before what they chose is done together (the engine's `Game::choosing_in_turn`), or by one event before any of
 it happens (below). One player's own choice as
 their spell or ability resolves is not sent (what it does shows it; a "yes" to Nissa, Steward of Elements' 0 with nothing
-entering would say what the top card is not), nor is a choice made in secret. `Player` chose, as `Source` resolved; one
+entering would say what the top card is not), nor is a choice made in secret, unless it is then revealed (votes): those are sent
+together, once the last is made. `Player` chose, as `Source` resolved; one
 question's answer is one event: the `Objects`
 chosen, for `Purpose` (a `CardChoicePurposeView`, `Choose` where the question says nothing more), each `ViewHandle.None` to
 a seat that may not look at it (a card chosen in a hand is chosen face down, CR 101.4a: the seat learns that a card was

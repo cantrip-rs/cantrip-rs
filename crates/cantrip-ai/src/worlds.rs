@@ -567,10 +567,24 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
             changed = true;
         }
     }
+    // What another seat chose in secret, and has not revealed, could have been any answer to its question.
+    for choice in secrets_from(game, seat) {
+        if dealt(choice.player) && !choice.possible.is_empty() {
+            let answer = &choice.possible[rng.below(choice.possible.len() as u32) as usize];
+            game.state.guess_secret_choice(choice.at, answer);
+            changed = true;
+        }
+    }
     // The question waiting was put to the real cards.
     if changed {
         game.ask_again();
     }
+}
+
+/// The choices made in secret in the run now waiting that `seat` may not know (`Frame::secret`).
+pub(crate) fn secrets_from(game: &Game, seat: PlayerId) -> Vec<SecretChoice> {
+    let Some(frame) = game.state.agenda.last().filter(|f| f.pending.is_some()) else { return Vec::new() };
+    frame.secret.iter().filter(|choice| !game.state.sees_as(seat, choice.player)).cloned().collect()
 }
 
 /// Physical-card ancestry (CR 731.2-3), distinct from `became`: a mutating spell

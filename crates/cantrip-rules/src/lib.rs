@@ -524,7 +524,7 @@ mod command_zone_cost_tests;
 mod validate;
 
 use cantrip_api::*;
-use cantrip_state::{Frame, FrameKind, Mark, Rng};
+use cantrip_state::{Frame, FrameKind, Mark, Rng, SecretChoice};
 
 pub use advice::{activation_alternative, activation_costs, cast_face_of, cast_total, describe, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, looks_payable, looks_payable_with_mana_to_spare, advice_copies, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
 pub use permissions::exile_cast_texts;
@@ -602,11 +602,10 @@ pub struct Game {
     /// ability activated or resolving within the instruction (`Cx::with_mana_interval`) begin another. None outside an
     /// instruction. Bookkeeping of a call.
     pub(crate) effect_scope: Option<Option<u32>>,
-    /// Whether the choices asked now are those of several players asked in turn by one instruction before what they chose is
-    /// done together (CR 101.4), each told to every player as it is made (CR 101.4b, `Event::Chose`), or are told to nobody:
-    /// `Some` only inside `Game::choosing_in_turn`, which restores it as it returns, and cleared as each frame begins.
-    /// Bookkeeping of a call.
-    pub(crate) choices_announced: Option<bool>,
+    /// When the choices asked now are told to every player (`Event::Chose`): those of several players asked in turn by one
+    /// instruction before what they chose is done together (CR 101.4, 101.4b), and what is kept of them till then. `Some` only
+    /// inside `Game::choosing_in_turn`, which restores it as it returns, and cleared as each frame begins. Bookkeeping of a call.
+    pub(crate) choices_announced: Option<Telling>,
     /// Whether what is asked now is asked for things that happen at one time, outside `Cx::one_event` (`Cx::at_once`).
     /// Bookkeeping of a call, cleared as each frame begins.
     pub(crate) at_once: bool,
@@ -624,6 +623,16 @@ pub struct Game {
     /// The event being worked out whole before any of it happens (`Cx::one_event`). Bookkeeping of a run, cleared as each
     /// frame begins.
     pub(crate) one_event: OneEvent,
+}
+
+/// How what `Game::choosing_in_turn` asks is told, and what it has yet to tell.
+#[derive(Clone, Debug)]
+pub(crate) struct Telling {
+    told: ChoicesTold,
+    /// The records of the choices made so far, for `ChoicesTold::Together`: told once the steps are done, never before.
+    kept: Vec<Event>,
+    /// The same choices as the frame says them while the next player is asked (`Frame::secret`).
+    secret: Vec<SecretChoice>,
 }
 
 /// What a run knows of the events it judges whole (`Cx::one_event`): what happens at one time - a move of several objects, a
@@ -1149,7 +1158,7 @@ impl Game {
                     // did after the question is undone now, and the question is asked of the position it was asked in,
                     // as a run that stops at its question leaves it - the cards a replacement effect drew before it
                     // asked which to discard are still there to be chosen.
-                    let Frame { pending, log_kept: kept, leave_at, .. } = self.state.agenda[at].clone();
+                    let Frame { pending, log_kept: kept, leave_at, secret, .. } = self.state.agenda[at].clone();
                     let (back_to, log_to) = asked_at.unwrap_or((mark, log_mark as usize));
                     self.state.revert(back_to);
                     self.log.truncate(log_to);
@@ -1157,6 +1166,7 @@ impl Game {
                         f.pending = pending;
                         f.log_kept = kept.min(log_to as u32);
                         f.leave_at = leave_at;
+                        f.secret = secret;
                     });
                     Err(Stop::Suspend)
                 }
@@ -1168,13 +1178,14 @@ impl Game {
                         && (back_to != self.state.mark() || log_to != self.log.len())
                         && self.state.agenda.get(at).is_some_and(|f| f.pending.is_some() && !f.staged) =>
                 {
-                    let Frame { pending, log_kept: kept, leave_at, .. } = self.state.agenda[at].clone();
+                    let Frame { pending, log_kept: kept, leave_at, secret, .. } = self.state.agenda[at].clone();
                     self.state.revert(back_to);
                     self.log.truncate(log_to);
                     self.state.update_frame(at, |f| {
                         f.pending = pending;
                         f.log_kept = kept.min(log_to as u32);
                         f.leave_at = leave_at;
+                        f.secret = secret;
                     });
                     Err(Stop::Suspend)
                 }
@@ -1874,6 +1885,20 @@ pub(crate) enum Shape {
     Events(Vec<ReplacementOccurrence>),
 }
 
+/// Every answer the question of a choice made in secret takes: one option, one player, one card. No printed choice that is made
+/// in secret and then revealed asks anything else; one that did would be listed here, or a search's world would keep the answer.
+fn possible_answers(kind: &RequestKind) -> Vec<Answer> {
+    match kind {
+        RequestKind::ChooseModes { eligible, count: 1, .. } => eligible.iter().map(|&i| Answer::Modes(vec![i])).collect(),
+        RequestKind::ChoosePlayer { candidates, .. } => candidates.iter().map(|&p| Answer::Player(p)).collect(),
+        RequestKind::ChooseCards { cards, rule, .. } => rule.among.as_ref().unwrap_or(cards).iter().map(|&card| Answer::Cards(vec![card])).collect(),
+        other => {
+            debug_assert!(false, "a question asked in secret whose answers are not listed: {other:?}");
+            Vec::new()
+        }
+    }
+}
+
 pub(crate) fn publishes(state: &GameState, kind: &RequestKind) -> Option<Publishes> {
     let hidden = |id: ObjectId| id.index() < state.objects.len() && state.obj(id).zone.kind().is_hidden();
     let (source, to, shape) = match kind {
@@ -2250,10 +2275,12 @@ impl<'a> Cx<'a> {
         let kept = self.log_kept();
         let event = self.g.one_event;
         let leave_at = event.began.unwrap_or((self.cursor as u32, event.count));
+        let secret = self.g.choices_announced.as_ref().map(|t| t.secret.clone().into_boxed_slice()).unwrap_or_default();
         self.g.state.update_frame(at, |f| {
             f.pending = Some(Request { id, player, kind, may_cancel, words });
             f.log_kept = kept;
             f.leave_at = leave_at;
+            f.secret = secret;
         });
         // The position the question is asked in: a run that goes on past it is wound back to here (`Game::run`).
         self.asked_at = Some((self.g.state.mark(), self.g.log.len()));
@@ -2414,11 +2441,17 @@ impl<'a> Cx<'a> {
     /// ability's (whose choices are its own), of a player still in the game - a choice made for one who left is another
     /// player's (CR 800.4g).
     pub(crate) fn publishes_choices_of(&self, player: PlayerId) -> bool {
-        (match self.g.choices_announced {
-            Some(announced) => announced && self.g.state.agenda.get(self.frame).is_some_and(|f| matches!(f.kind, FrameKind::Resolve { .. })),
+        (match self.telling() {
+            Some(told) => told != ChoicesTold::Never && self.g.state.agenda.get(self.frame).is_some_and(|f| matches!(f.kind, FrameKind::Resolve { .. })),
             None => self.for_an_event(),
         }) && self.mana_source.is_none()
             && !self.g.state.player(player).lost
+    }
+
+    /// How what is asked now is told, inside `Game::choosing_in_turn`. An event that happens among choices made in secret - what a
+    /// player leaving the game brings about (CR 800.4a) - is none of them: what it asks is told as any event's questions are.
+    fn telling(&self) -> Option<ChoicesTold> {
+        self.g.choices_announced.as_ref().map(|t| t.told).filter(|&told| told != ChoicesTold::Together || !self.for_an_event())
     }
 
     /// Whether what is asked now is asked for an event before any of it happens (`one_event`, `at_once`).
@@ -2437,7 +2470,14 @@ impl<'a> Cx<'a> {
     /// `ask_told` of a question published as `publishes` says.
     pub(crate) fn ask_publishing(&mut self, player: PlayerId, kind: RequestKind, publishes: Option<Publishes>) -> R<Answer> {
         let before = self.cursor;
+        let possible = (self.telling() == Some(ChoicesTold::Together)).then(|| possible_answers(&kind));
         let answer = self.ask_core(player, kind, false)?;
+        if let Some(possible) = possible
+            && self.cursor > before
+            && let Some(telling) = &mut self.g.choices_announced
+        {
+            telling.secret.push(SecretChoice { at: self.cursor as u32 - 1, player, possible });
+        }
         if let Some(publishes) = publishes
             && self.cursor > before
         {
@@ -2446,12 +2486,13 @@ impl<'a> Cx<'a> {
         Ok(answer)
     }
 
-    /// Tells every player the choice `chose` is (`Event::Chose`): at once inside `Game::choosing_in_turn`, else as another player
-    /// is about to choose for the same event (`tell_waiting`).
+    /// Tells every player the choice `chose` is (`Event::Chose`): at once inside `Game::choosing_in_turn`, or once its steps are
+    /// done for choices made in secret, else as another player is about to choose for the same event (`tell_waiting`).
     pub(crate) fn tell_choice(&mut self, chose: Event) {
-        if self.g.choices_announced.is_none() {
-            self.g.choices_waiting.push(chose);
-            return;
+        match self.telling() {
+            None => return self.g.choices_waiting.push(chose),
+            Some(ChoicesTold::Together) => return self.g.choices_announced.as_mut().expect("being told").kept.push(chose),
+            Some(_) => {}
         }
         for waiting in std::mem::take(&mut self.g.choices_waiting) {
             self.record_only(waiting);
@@ -3736,10 +3777,17 @@ impl cantrip_api::Game for Cx<'_> {
         !self.g.state.player(player).lost
     }
 
-    fn choosing_in_turn(&mut self, announced: bool, steps: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<(), Suspend>) -> Result<(), Suspend> {
-        let was = std::mem::replace(&mut self.g.choices_announced, Some(announced));
+    fn choosing_in_turn(&mut self, told: ChoicesTold, steps: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<(), Suspend>) -> Result<(), Suspend> {
+        let was = self.g.choices_announced.replace(Telling { told, kept: Vec::new(), secret: Vec::new() });
         let done = steps(self);
-        self.g.choices_announced = was;
+        let telling = std::mem::replace(&mut self.g.choices_announced, was);
+        // What was chosen in secret is revealed, now that nobody is left to choose. Steps that stopped at a question tell nothing:
+        // they are done again, from the start, with its answer.
+        if done.is_ok() {
+            for chose in telling.into_iter().flat_map(|t| t.kept) {
+                self.record_only(chose);
+            }
+        }
         done
     }
 

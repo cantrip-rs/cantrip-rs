@@ -856,7 +856,7 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   effect applied first by the name of its object, a number, a "you may" as `Yes`
   or `No`, a choice that allowed none and chose none as `Nothing`, and a payment asked of them as `Paid` or `Declined`. One
   player's own choice as their spell or ability resolves is told to no one (what it does shows it), nor is a choice made in
-  secret, nor one the rules made for them (the only creature they control). Checked between two players' choices
+  secret (votes cast in secret and then revealed are told together, once the last is cast), nor one the rules made for them (the only creature they control). Checked between two players' choices
   (`? Bot1.Chose = Memnite` before `Bot2.Choose(..)`), it is what the later player knows as they choose
 - `BotN.PhasedOut` (with `.Count`): the phased-out permanents the player controlled as they phased out (CR 702.26b), apart
   from `BotN.Battlefield`, each with the same keys as a permanent there (`BotN.PhasedOut.<Name>.Tapped`, `.Counters...`,

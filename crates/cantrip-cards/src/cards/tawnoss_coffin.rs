@@ -71,7 +71,7 @@ fn return_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     others.sort_by_key(|&card| apnap.iter().position(|&p| p == g.obj(card).owner));
     let mut attaching = Vec::new();
     // Each owner chooses in turn knowing what those before chose (CR 101.4b), and the Auras enter together.
-    g.choosing_in_turn(true, &mut |g| {
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
         for &card in &others {
             let owner = g.obj(card).owner;
             let able: Vec<ObjectId> = hosts.iter().copied().filter(|&h| g.could_enter_attached(card, owner, h)).collect();

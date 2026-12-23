@@ -719,7 +719,8 @@ pub enum Event {
     /// happens - how permanents enter, which replacement effect applies first, whether an optional one does, which damage a
     /// shield prevents, which legend is kept, how combat damage is divided - where a choice is recorded as another player is about to be asked, and the
     /// last player's not at all: what happens next shows it. One player's choice as their own spell or ability
-    /// resolves is announced by nothing but what it does, and a choice made in secret is never asked inside it. One record for
+    /// resolves is announced by nothing but what it does, and a choice made in secret is told only where it is then
+    /// revealed, with the others made so, once the last is made (`ChoicesTold::Together`). One record for
     /// each object, player, quality, option or number chosen (`ChoiceMade`), one for a choice that chose nothing, one for a
     /// "you may" answered, and one for each payment asked, made or declined (CR 118.12). A card in a hidden zone is named as the object
     /// it is, which the players who may not look at it are told only as a face-down card (CR 101.4a): which one, not what it

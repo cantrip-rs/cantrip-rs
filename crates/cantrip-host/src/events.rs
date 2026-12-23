@@ -946,7 +946,7 @@ mod tests {
 
     /// "Each player may [do something]", each in turn before anything is done: every answer is told as it is given.
     fn each_player_may(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
-        g.choosing_in_turn(true, &mut |g| {
+        g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
             for p in g.state().apnap().collect::<Vec<_>>() {
                 g.ask(p, RequestKind::May { source: item.object, purpose: Purpose::Optional })?;
             }

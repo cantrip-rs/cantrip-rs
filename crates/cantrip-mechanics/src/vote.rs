@@ -124,12 +124,16 @@ fn ask_for_option<const N: usize>(g: &mut dyn Game, item: &StackItem, card: &'st
 }
 
 /// `vote` for each player still in the game, in turn order from the active player (CR 101.4), none of the votes told to the
-/// other players (so not `players::each_in_turn`): the votes are revealed together once all are cast.
+/// other players while one is still to be cast (so not `players::each_in_turn`), then all of them, by voter
+/// (`ChoicesTold::Together`).
 fn each_in_secret(g: &mut dyn Game, mut vote: impl FnMut(&mut dyn Game, PlayerId) -> Result<(), Suspend>) -> Result<(), Suspend> {
-    for voter in g.state().apnap().collect::<Vec<_>>() {
-        if crate::players::reached(g, voter) {
-            vote(g, voter)?;
+    let voters: Vec<PlayerId> = g.state().apnap().collect();
+    g.choosing_in_turn(ChoicesTold::Together, &mut |g| {
+        for &voter in &voters {
+            if crate::players::reached(g, voter) {
+                vote(g, voter)?;
+            }
         }
-    }
-    Ok(())
+        Ok(())
+    })
 }

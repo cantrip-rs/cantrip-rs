@@ -4,7 +4,8 @@
 //! choice already in the history, before what was chosen is acted on. A card chosen in a hand is recorded as the object it
 //! is, which the other seat may not look at (CR 101.4a: chosen face down). The record is undone with the answer, and the
 //! earlier answer can't be changed once a later player is being asked. Outside the turns nothing is published: one player's
-//! own choice, and choices made in secret. Every answer is round-tripped by `Game::verify`.
+//! own choice, and choices made in secret; but votes cast in secret and then revealed are, all together, once the last is cast
+//! (`ChoicesTold::Together`). Every answer is round-tripped by `Game::verify`.
 
 use crate::{Cx, Game, Setup};
 use crate::actions::priority_options;
@@ -30,7 +31,7 @@ fn each_player_chooses(
     of: fn(&dyn cantrip_api::Game, PlayerId) -> Vec<ObjectId>,
 ) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
     let mut chosen = Vec::new();
-    g.choosing_in_turn(true, &mut |g| {
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
         for p in g.state().apnap().collect::<Vec<_>>() {
             let cards = of(&*g, p);
             let ask = RequestKind::choose_cards(item.object, purpose, cards.clone(), cards, 1, false, "");
@@ -68,7 +69,7 @@ fn each_player_discards(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Resu
 /// "Each player may tap this; then it is tapped if anyone said yes." A "you may" each player answers in turn.
 fn each_player_may(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     let mut any = false;
-    g.choosing_in_turn(true, &mut |g| {
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
         for p in g.state().apnap().collect::<Vec<_>>() {
             any |= matches!(g.ask(p, RequestKind::May { source: item.object, purpose: Purpose::Optional })?, Answer::Yes);
         }
@@ -84,7 +85,7 @@ const PAY: Question = Question::new("Pay", "pay {cost}?", "", "Pay {cost}", "Dec
 
 /// "Each player may pay {0}." A payment each player is asked in turn.
 fn each_player_may_pay(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
-    g.choosing_in_turn(true, &mut |g| {
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| {
         for p in g.state().apnap().collect::<Vec<_>>() {
             g.may_pay(g.item_asker(item, p), item.object, cost("{0}"), &PAY)?;
         }
@@ -98,14 +99,14 @@ fn arrange_the_top_two(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Resul
     let top: Vec<ObjectId> = g.state().zone(Zone::library(item.controller)).iter().take(2).copied().collect();
     let destinations = vec![Destination { kind: DestinationKind::LibraryTop, min: 0, max: u32::MAX, eligible: top.clone() }];
     let ask = RequestKind::DistributeCards { source: item.object, cards: top, destinations, may_shuffle: false };
-    g.choosing_in_turn(true, &mut |g| g.ask(item.controller, ask.clone()).map(drop))
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| g.ask(item.controller, ask.clone()).map(drop))
 }
 
 /// "Secretly choose Human or Goblin." A creature type chosen is not published, even asked among the players' turns (A
 /// Killer Among Us chooses one in secret).
 fn choose_a_creature_type(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     let ask = RequestKind::ChooseSubtype { source: item.object, choices: vec![Subtype::Human, Subtype::Goblin], purpose: WordUse::Chosen };
-    g.choosing_in_turn(true, &mut |g| g.ask(item.controller, ask.clone()).map(drop))
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| g.ask(item.controller, ask.clone()).map(drop))
 }
 
 const PUT_IT_BACK: Question = Question::new("PutOnTop", "put {subject} on top of your library?", "", "Put it back", "Keep it");
@@ -115,7 +116,7 @@ const PUT_IT_BACK: Question = Question::new("PutOnTop", "put {subject} on top of
 fn may_put_a_hand_card_back(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     let card = g.state().zone(Zone::hand(item.controller))[0];
     let ask = RequestKind::May { source: item.object, purpose: Purpose::AskMove(&PUT_IT_BACK, card) };
-    g.choosing_in_turn(true, &mut |g| g.ask(item.controller, ask.clone()).map(drop))
+    g.choosing_in_turn(ChoicesTold::AsMade, &mut |g| g.ask(item.controller, ask.clone()).map(drop))
 }
 
 /// "Sacrifice a creature." One player's own choice as their ability resolves: it shows in what it does, and is not published.
@@ -142,6 +143,26 @@ fn each_player_secretly_chooses_a_number(g: &mut dyn cantrip_api::Game, item: &S
     Ok(())
 }
 
+/// "Each player secretly votes for a player, then those votes are revealed. Each player loses 1 life for each vote they got. Then
+/// each player sacrifices a creature of their choice."
+fn each_player_secretly_votes_for_a_player(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let mut losses = Vec::new();
+    g.choosing_in_turn(ChoicesTold::Together, &mut |g| {
+        for p in g.state().apnap().collect::<Vec<_>>() {
+            if !g.still_in_game(p) {
+                continue;
+            }
+            let candidates = g.state().apnap().collect();
+            if let Answer::Player(voted) = g.ask(p, RequestKind::ChoosePlayer { source: item.object, candidates, verb: "gets your vote", amount: 0, subject: None })? {
+                losses.push((voted, 1));
+            }
+        }
+        Ok(())
+    })?;
+    g.lose_life_together(&losses);
+    each_player_sacrifices(g, item)
+}
+
 const SACRIFICE: u8 = 0;
 const DISCARD: u8 = 1;
 const MAY: u8 = 2;
@@ -151,6 +172,7 @@ const CREATURE_TYPE: u8 = 5;
 const MAY_ABOUT_A_HAND_CARD: u8 = 6;
 const YOU_SACRIFICE: u8 = 7;
 const SECRET_NUMBERS: u8 = 8;
+const SECRET_VOTES: u8 = 9;
 
 static SOURCE: CardDef = CardDef {
     name: "Choice Publication Test Source",
@@ -165,6 +187,7 @@ static SOURCE: CardDef = CardDef {
         ability(cost("{0}"), may_put_a_hand_card_back, "{0}: You may put a card from your hand on top of your library."),
         ability(cost("{0}"), you_sacrifice_a_creature, "{0}: Sacrifice a creature."),
         ability(cost("{0}"), each_player_secretly_chooses_a_number, "{0}: Each player secretly chooses a number from 0 to 3. Then those numbers are revealed, and each player loses that much life."),
+        ability(cost("{0}"), each_player_secretly_votes_for_a_player, "{0}: Each player secretly votes for a player, then those votes are revealed. Each player loses 1 life for each vote they got. Then each player sacrifices a creature of their choice."),
     ],
     ..CardDef::BLANK
 };
@@ -187,8 +210,13 @@ struct Position {
 }
 
 fn position() -> Position {
+    position_of(2)
+}
+
+/// `position` with `players` players, those past the second with nothing.
+fn position_of(players: usize) -> Position {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &SOURCE])));
-    let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&BEAR); 10], vec![table.id_of(&BEAR); 10]], ..Default::default() });
+    let mut g = Game::new(table, &Setup { decks: vec![vec![table.id_of(&BEAR); 10]; players], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
     }
@@ -408,6 +436,132 @@ fn numbers_chosen_in_secret_in_turn_are_not_published() {
     g.run();
     assert!(chose(&g).is_empty());
     assert_eq!((g.state.player(YOU).life, g.state.player(THEM).life), (yours - 2, theirs - 3), "revealed in what follows");
+}
+
+const THIRD: PlayerId = PlayerId(2);
+
+/// The votes told so far: who voted, and for whom.
+fn votes(g: &Game) -> Vec<(PlayerId, PlayerId)> {
+    chose(g).into_iter().filter_map(|(by, _, choice, _)| if let ChoiceMade::Player(p) = choice { Some((by, p)) } else { None }).collect()
+}
+
+fn vote(g: &mut Game, by: PlayerId, for_whom: PlayerId) {
+    let r = next(g);
+    assert!(matches!(r.kind, RequestKind::ChoosePlayer { .. }), "a vote, not {:?}", r.kind);
+    assert_eq!(r.player, by, "in turn order");
+    g.answer(r.id, by, Answer::Player(for_whom)).expect("a legal vote");
+}
+
+/// Votes cast in secret and then revealed: while one is still to be cast the history says nothing of any, not even that it was
+/// cast; once the last is in, every one is there, by voter, before anything the vote brings about.
+#[test]
+fn votes_cast_in_secret_are_all_told_once_the_last_is_cast() {
+    let Position { mut g, source, .. } = position_of(3);
+    activate_and_resolve(&mut g, source, SECRET_VOTES);
+    let before = g.log.len();
+    vote(&mut g, YOU, THEM);
+    next(&mut g);
+    assert_eq!(g.log.len(), before, "nothing says a vote was cast");
+    vote(&mut g, THEM, THIRD);
+    next(&mut g);
+    assert_eq!(g.log.len(), before, "nor a second");
+    vote(&mut g, THIRD, THEM);
+    let r = next(&mut g);
+    assert!(matches!(r.kind, RequestKind::ChooseCards { purpose: Purpose::Sacrifice, .. }), "the next sentence");
+    assert_eq!(votes(&g), vec![(YOU, THEM), (THEM, THIRD), (THIRD, THEM)]);
+    let at = |is: fn(&Event) -> bool| g.log.iter().position(|r| is(&r.event)).expect("recorded");
+    assert!(at(|e| matches!(e, Event::Chose { .. })) < at(|e| matches!(e, Event::LifeChange { .. })), "revealed, then the life is lost");
+    // The question after the votes is answered: the run is done again, and tells each vote once.
+    let RequestKind::ChooseCards { cards, .. } = &r.kind else { unreachable!() };
+    g.answer(r.id, r.player, Answer::Cards(vec![cards[0]])).expect("a legal answer");
+    next(&mut g);
+    assert_eq!(votes(&g).len(), 3);
+}
+
+/// The game tree moving back over a secret vote and forward again (as a search moves through it) tells nothing of it, and once
+/// the votes are in they are told as they were cast on that line.
+#[test]
+fn a_secret_vote_undone_and_redone_stays_secret() {
+    let Position { mut g, source, .. } = position();
+    activate_and_resolve(&mut g, source, SECRET_VOTES);
+    let first = g.at;
+    vote(&mut g, YOU, THEM);
+    let second = g.at;
+    vote(&mut g, THEM, YOU);
+    let done = g.at;
+    assert_eq!(votes(&g), vec![(YOU, THEM), (THEM, YOU)]);
+    g.goto(second);
+    assert!(chose(&g).is_empty(), "not told while the second vote is out");
+    g.goto(first);
+    vote(&mut g, YOU, YOU);
+    assert!(chose(&g).is_empty());
+    vote(&mut g, THEM, YOU);
+    assert_eq!(votes(&g), vec![(YOU, YOU), (THEM, YOU)]);
+    g.goto(done);
+    assert_eq!(votes(&g), vec![(YOU, THEM), (THEM, YOU)]);
+}
+
+/// A player who concedes in the middle of the vote (CR 104.3a, 800.4a) has no vote if they had yet to cast it, and one they cast
+/// stands; either way nothing of any vote is told until the last is in.
+#[test]
+fn a_concession_in_the_middle_of_a_secret_vote_reveals_nothing() {
+    // The second voter concedes as they are asked: the third is asked, knowing of no vote.
+    let Position { mut g, source, .. } = position_of(3);
+    activate_and_resolve(&mut g, source, SECRET_VOTES);
+    vote(&mut g, YOU, THIRD);
+    g.concede(THEM);
+    assert_eq!(next(&mut g).player, THIRD);
+    assert!(chose(&g).is_empty());
+    vote(&mut g, THIRD, YOU);
+    assert_eq!(votes(&g), vec![(YOU, THIRD), (THIRD, YOU)]);
+    // The second voter concedes once they have voted, as the third is asked: the question is asked again.
+    let Position { mut g, source, .. } = position_of(3);
+    activate_and_resolve(&mut g, source, SECRET_VOTES);
+    vote(&mut g, YOU, YOU);
+    vote(&mut g, THEM, THIRD);
+    g.concede(THEM);
+    assert_eq!(next(&mut g).player, THIRD);
+    assert!(chose(&g).is_empty());
+    vote(&mut g, THIRD, YOU);
+    assert_eq!(votes(&g), vec![(YOU, YOU), (THEM, THIRD), (THIRD, YOU)]);
+    // The last voter concedes instead of voting: the votes that were cast are revealed.
+    let Position { mut g, source, .. } = position_of(3);
+    activate_and_resolve(&mut g, source, SECRET_VOTES);
+    vote(&mut g, YOU, YOU);
+    vote(&mut g, THEM, YOU);
+    g.concede(THIRD);
+    next(&mut g);
+    assert_eq!(votes(&g), vec![(YOU, YOU), (THEM, YOU)]);
+}
+
+/// The position a later voter is asked in says which answers are secret, by whom, and what each could have been; a fork for a
+/// search given another of them asks again, plays on and rolls back with that one, and the game keeps the vote that was cast.
+#[test]
+fn a_search_is_told_which_votes_are_secret_and_can_play_others() {
+    let Position { mut g, source, .. } = position_of(3);
+    activate_and_resolve(&mut g, source, SECRET_VOTES);
+    let secret = |g: &Game| g.state.agenda.last().expect("a run").secret.to_vec();
+    assert!(secret(&g).is_empty());
+    vote(&mut g, YOU, THEM);
+    vote(&mut g, THEM, THEM);
+    let known = secret(&g);
+    assert_eq!(known.iter().map(|c| (c.at, c.player)).collect::<Vec<_>>(), vec![(0, YOU), (1, THEM)]);
+    assert!(known.iter().all(|c| c.possible == [YOU, THEM, THIRD].map(Answer::Player)));
+
+    let mut world = g.fork_for_search();
+    world.state.guess_secret_choice(0, &Answer::Player(THIRD));
+    world.ask_again();
+    let root = world.at;
+    vote(&mut world, THIRD, YOU);
+    assert_eq!(votes(&world), vec![(YOU, THIRD), (THEM, THEM), (THIRD, YOU)]);
+    world.goto(root);
+    assert!(chose(&world).is_empty());
+    vote(&mut world, THIRD, THIRD);
+    assert_eq!(votes(&world), vec![(YOU, THIRD), (THEM, THEM), (THIRD, THIRD)]);
+
+    vote(&mut g, THIRD, YOU);
+    assert_eq!(votes(&g), vec![(YOU, THEM), (THEM, THEM), (THIRD, YOU)]);
+    assert!(secret(&g).is_empty(), "revealed: no longer secret");
 }
 
 /// A choice is a record of what the players know, never an event anything triggers on (CR 101.4b is no game action).
