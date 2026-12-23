@@ -1,0 +1,75 @@
+# Three players. Eradicator Valkyrie flies, so Bot2's Memnite can't block it, and has lifelink: it deals 4 (Bot2 16, Bot1 24). After combat
+# it is itself the creature sacrificed for its boast, which still resolves. Bot2 is asked first and Bot3 second, and nothing is sacrificed
+# until both have chosen (CR 101.4). Bot2 may not choose Gleemox, neither a creature nor a planeswalker, and picks Chandra; Bot3 picks
+# one of its two creatures. Everything not chosen stays, Bot1's own Memnite too.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Eradicator Valkyrie
+Swamp x20
+
+[Bot2 Deck]
+Gleemox x4
+Memnite
+Chandra, Torch of Defiance
+Mountain x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Eradicator Valkyrie.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Eradicator Valkyrie > Bot2)
+[T4 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Eradicator Valkyrie)
+[T4 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Life = 24
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Eradicator Valkyrie.Activate
+Bot1.Choose(Eradicator Valkyrie)
+? Bot1.Mana =
+? Bot1.Graveyard = Eradicator Valkyrie
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Gleemox)
+Bot2.Choose(Chandra, Torch of Defiance)
+? Bot2.Graveyard.Count = 0
+Bot3.Choose(Ornithopter)
+
+[Expect]
+Bot2.Graveyard = Chandra, Torch of Defiance
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Count = 5
+Bot3.Graveyard = Ornithopter
+Bot3.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
