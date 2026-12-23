@@ -1,0 +1,45 @@
+# Pondering Mage: "look at the top three cards of your library, then put them back in any order. Draw a card." Lightning Bolt is
+# put on top, so the draw takes it; Shock and Grizzly Bears go under it (CR 121.1, 608.2h). The Mage's ordering is written as the
+# library top first.
+
+[Bot1 Deck]
+Pondering Mage
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Island
+Island
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Island x5
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pondering Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt; Shock; Grizzly Bears)
+
+[Expect]
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Library = Shock; Grizzly Bears; Hill Giant; Island; Island; Island; Island; Island

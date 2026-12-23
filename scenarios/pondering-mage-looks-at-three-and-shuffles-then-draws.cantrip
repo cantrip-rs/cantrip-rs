@@ -1,0 +1,41 @@
+# Pondering Mage: "look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card." Bot1
+# shuffles; the top three are all Islands, so the shuffle cannot change what is drawn (CR 701.24a, 121.1, 608.2h). Five mana: Black
+# Lotus paid as blue, plus Mox Sapphire, Mox Pearl and Island.
+
+[Bot1 Deck]
+Pondering Mage
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Island
+Island
+Island x8
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pondering Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shuffle)
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 7
