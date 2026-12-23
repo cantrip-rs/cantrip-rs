@@ -1,0 +1,45 @@
+# Rendmaw, Creaking Nest: "Whenever you play a card with two or more card types, each player creates a tapped 2/2 black Bird
+# creature token with flying." Rendmaw is cast on turn 3 as in the ETB scenario. On turn 5 Bot1 casts Steel Overseer, an artifact
+# creature (two card types), for {2} with Forest and Swamp. The cast trigger makes a second Bird for Bot2 before Steel Overseer resolves.
+[Bot1 Deck]
+Forest
+Swamp
+Black Lotus
+Rendmaw, Creaking Nest
+Steel Overseer
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rendmaw, Creaking Nest.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Steel Overseer.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+

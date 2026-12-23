@@ -1,0 +1,38 @@
+# Rendmaw, Creaking Nest: "whenever you play" is about Rendmaw's controller only. Bot2 plays Dryad Arbor (a Land Creature, two card types)
+# on its own turn 4 while Bot1's Rendmaw is on the battlefield. No trigger goes on the stack and no Bird is made. Bot2's battlefield holds
+# its own Bird and the Arbor: Count = 2.
+[Bot1 Deck]
+Forest
+Swamp
+Black Lotus
+Rendmaw, Creaking Nest
+Steel Overseer
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Dryad Arbor
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rendmaw, Creaking Nest.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 2
