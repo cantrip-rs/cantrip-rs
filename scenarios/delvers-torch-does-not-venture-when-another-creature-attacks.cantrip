@@ -1,0 +1,33 @@
+# Delver's Torch is on Memnite, and Ornithopter attacks alone: the equipped creature isn't attacking, so nothing
+# triggers.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Delver's Torch
+Black Lotus
+Memnite
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Delver's Torch.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Delver's Torch.Activate(Bot1.Battlefield.Memnite)
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Attack(Ornithopter > Bot2)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Dungeon = (absent)
