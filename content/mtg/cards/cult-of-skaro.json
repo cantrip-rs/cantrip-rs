@@ -1,0 +1,8 @@
+{
+  "name": "Cult of Skaro",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Artifact Creature — Dalek",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Cult of Skaro attacks, choose one at random —\n• Thay — Put a +1/+1 counter on each artifact creature you control.\n• Caan — Draw two cards.\n• Sec — Create a 3/3 black Dalek artifact creature token with menace.\n• Jast — Each opponent loses 4 life."
+}
