@@ -1,0 +1,100 @@
+# Orthion, Hero of Lavabrink, second ability: "{6}{R}{R}{R}, {T}: Create five token copies of another target creature you control.
+# They gain haste. Sacrifice them at the beginning of the next end step. Sorcery speed." (CR 707.2, 603.7c). On turn 7 Bot1 has eight
+# sources, one short, so the ability is refused for mana with every source tapped into the pool. On turn 9 nine sources pay the cost
+# exactly; five 2/2 Grizzly Bears copies with haste are made, each is sacrificed at the beginning of turn 9's end step, and the original
+# Grizzly Bears and Orthion remain.
+
+[Bot1 Deck]
+Orthion, Hero of Lavabrink
+Grizzly Bears
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mountain x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Orthion, Hero of Lavabrink.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+! Bot1.Battlefield.Orthion, Hero of Lavabrink.Activate(Ability: {6}{R}{R}{R}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Orthion, Hero of Lavabrink.Activate(Ability: {6}{R}{R}{R}; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Grizzly Bears#6.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears#6.Power = 2
+[T9 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mountain; Mountain; Mountain; Mountain; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Orthion, Hero of Lavabrink
+Bot1.Battlefield.Count = 11

@@ -1,0 +1,74 @@
+# Orthion, Hero of Lavabrink's second ability costs {6}{R}{R}{R}. On turn 9 Bot1 has nine sources, but only two are red (Mox
+# Ruby and one Mountain). The ability is refused with all nine mana in the pool: one red mana is missing. Grizzly Bears (cast
+# on turn 3) is not copied, and Orthion stays untapped.
+[Bot1 Deck]
+Orthion, Hero of Lavabrink
+Grizzly Bears
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Island x12
+[Bot2 Deck]
+Plains x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Orthion, Hero of Lavabrink.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+! Bot1.Battlefield.Orthion, Hero of Lavabrink.Activate(Ability: {6}{R}{R}{R}; Mana: short)
+[T9 Bot1.End]
+[Expect]
+Bot1.Battlefield.Count = 11
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Orthion, Hero of Lavabrink.Tapped = false

@@ -1,0 +1,86 @@
+# Orthion, Hero of Lavabrink's second ability on turn 3, with nine mana. It is refused while a Mox is on the stack (it is
+# activated only as a sorcery), for Orthion himself ("another target creature") and for Bot2's Memnite. Then he copies Bot1's
+# Memnite five times. The five tokens have haste and attack at once with the first Memnite: 20 to 14. In the end step all five
+# are sacrificed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Orthion, Hero of Lavabrink
+Mox Jet
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orthion, Hero of Lavabrink.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Battlefield.Orthion, Hero of Lavabrink.Activate(Ability: {6}{R}{R}{R}; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Orthion, Hero of Lavabrink.Activate(Ability: {6}{R}{R}{R}; Bot1.Battlefield.Orthion, Hero of Lavabrink)
+! Bot1.Battlefield.Orthion, Hero of Lavabrink.Activate(Ability: {6}{R}{R}{R}; Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Orthion, Hero of Lavabrink.Activate(Ability: {6}{R}{R}{R}; Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Memnite#2 > Bot2; Memnite#3 > Bot2; Memnite#4 > Bot2; Memnite#5 > Bot2; Memnite#6 > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite#6.Token = true
+? Bot1.Battlefield.Memnite#7 = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield = Memnite; Mox Jet; Mox Ruby; Mox Ruby; Mox Ruby; Orthion, Hero of Lavabrink
