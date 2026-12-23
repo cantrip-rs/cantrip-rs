@@ -1,0 +1,51 @@
+# Whenever an opponent casts a spell, Ammit gets a -1/-1 counter: Bot2's Ancestral Recall makes it 4/4. Unblocked, Ammit deals 4 to
+# Bot2 (20 to 16), and combat damage to a player removes all -1/-1 counters, so it is 5/5 again in the postcombat main phase.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ammit Eternal
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ammit Eternal.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Ammit Eternal.Power = 4
+Bot1.Attack(Ammit Eternal > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Ammit Eternal.Power = 5
