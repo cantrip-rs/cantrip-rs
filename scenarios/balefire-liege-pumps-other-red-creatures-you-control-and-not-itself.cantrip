@@ -1,0 +1,60 @@
+# Balefire Liege (2/4) is cast on turn 1 with Plains, Mox Pearl and Black Lotus (white), as in the white scenario. On turn 4 Bot1 casts
+# Goblin Piker (2/1, red) with Mountain and Plains. The Liege gives other red creatures Bot1 controls +1/+1, so the Piker is 3/2 once it
+# resolves. Casting the red Piker fires the Liege's "red spell" trigger, which Bot1 aims at Bot2 (17). The Liege itself is not "other",
+# so it stays at its printed 2 power.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Balefire Liege
+Goblin Piker
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Balefire Liege.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+? Bot1.Battlefield.Goblin Piker.Power = 3
+? Bot1.Battlefield.Goblin Piker.Toughness = 2
+? Bot1.Battlefield.Balefire Liege.Power = 2
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20
+Bot1.Battlefield.Goblin Piker.Power = 3
+Bot1.Battlefield.Goblin Piker.Toughness = 2
+Bot1.Battlefield.Balefire Liege.Power = 2

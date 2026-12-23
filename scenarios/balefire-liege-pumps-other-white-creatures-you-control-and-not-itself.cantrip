@@ -1,0 +1,51 @@
+# Balefire Liege (2/4) is cast on turn 1 with Plains, Mox Pearl and Black Lotus (white). On turn 4 Bot1 casts Akrasan Squire (1/1, white)
+# and Mox Pearl pays for it. The Liege gives other white creatures Bot1 controls +1/+1, so the Squire is 2/2; the Liege itself is not
+# "other", so it stays at its printed 2 power. Casting the white Squire also fires the Liege's gain-3 trigger, so Bot1 ends at 23.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Balefire Liege
+Akrasan Squire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Balefire Liege.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 23
+? Bot1.Battlefield.Balefire Liege.Power = 2
+? Bot1.Battlefield.Akrasan Squire.Power = 2
+? Bot1.Battlefield.Akrasan Squire.Toughness = 2
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Akrasan Squire.Power = 2
+Bot1.Battlefield.Akrasan Squire.Toughness = 2
+Bot1.Battlefield.Balefire Liege.Power = 2
