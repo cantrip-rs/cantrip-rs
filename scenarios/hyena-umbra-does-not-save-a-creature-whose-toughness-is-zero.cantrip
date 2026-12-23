@@ -1,0 +1,29 @@
+# Hyena Umbra: Disfigure gives the enchanted Savannah Lions (3/2) -2/-2. A creature with toughness 0 is put into its owner's
+# graveyard, which is no destruction (CR 704.5f, the ruling), so umbra armor does nothing: the Lions go, then the Aura.
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Hyena Umbra
+Plains x17
+[Bot2 Deck]
+Mox Jet
+Disfigure
+Swamp x18
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hyena Umbra.Cast(Bot1.Battlefield.Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Savannah Lions)
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot1.Graveyard = Hyena Umbra; Savannah Lions
