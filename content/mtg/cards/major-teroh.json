@@ -1,0 +1,11 @@
+{
+  "name": "Major Teroh",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{3}{W}{W}, Sacrifice Major Teroh: Exile all black creatures.",
+  "keywords": [
+    "Flying"
+  ]
+}

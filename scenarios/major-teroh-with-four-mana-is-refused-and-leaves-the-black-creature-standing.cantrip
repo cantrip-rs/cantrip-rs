@@ -1,0 +1,45 @@
+# Major Teroh's ability costs five; on turn three Bot1 has Black Lotus's three white and one Plains, four mana: the activation is refused as short
+# of mana, so Teroh stays and Bog Rats (black) on Bot2's side is not exiled. The positive control is the other scenario, which pays five.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Major Teroh
+Plains x10
+
+[Bot2 Deck]
+Bog Rats
+Savannah Lions
+Black Lotus
+Swamp
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Major Teroh.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Major Teroh.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Major Teroh
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Swamp; Savannah Lions; Bog Rats

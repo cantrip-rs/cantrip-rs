@@ -1,0 +1,49 @@
+# Major Teroh ({3}{W}{W}, Sacrifice Major Teroh: Exile all black creatures.): Bog Rats (black) on Bot2's side is exiled, and Teroh is
+# sacrificed as the cost, so it is in Bot1's graveyard. Savannah Lions (white) on Bot2's side stays. Black Lotus (white) and two
+# Plains pay {3}{W}{W}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Major Teroh
+Plains x10
+
+[Bot2 Deck]
+Bog Rats
+Savannah Lions
+Black Lotus
+Swamp
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Major Teroh.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Major Teroh.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Plains
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Swamp; Savannah Lions
+Bot2.Exile.Bog Rats.Power = 1
