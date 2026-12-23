@@ -1,0 +1,47 @@
+# Jedit Ojanen of Efrava: "Whenever Jedit Ojanen attacks or blocks" also covers blocking. Turn 1 Bot1 casts Jedit with two Black Lotus
+# (as in the attack scenario). Turn 2 Bot2 casts Thraben Inspector (1/2). Turn 4 Bot2 attacks Bot1 with Thraben Inspector, and Jedit
+# blocks it: Thraben Inspector dies to Jedit's 5 damage, and the block trigger makes one Cat Warrior token that is not blocking.
+# Bot1 stays at 20 and the token is on Bot1's battlefield untapped.
+
+[Bot1 Deck]
+Black Lotus x2
+Jedit Ojanen of Efrava
+Plains x21
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jedit Ojanen of Efrava.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Thraben Inspector > Bot1)
+Bot1.Block(Jedit Ojanen of Efrava > Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Thraben Inspector
+Bot1.Battlefield.Jedit Ojanen of Efrava.Tapped = false
+Bot1.Battlefield.Cat Warrior Token.Power = 2
+Bot1.Battlefield.Cat Warrior Token.Tapped = false
