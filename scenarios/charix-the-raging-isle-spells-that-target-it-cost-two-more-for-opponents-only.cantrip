@@ -1,0 +1,88 @@
+# Charix, the Raging Isle: "Spells your opponents cast that target Charix cost {2} more to cast." and "{3}: Charix gets +X/-X until end
+# of turn, where X is the number of Islands you control." On turn 8 Bot2 floats three Mountains and casts Lightning Bolt at Charix,
+# which costs {2}{R} and uses all three; a second Bolt at Bot1 is then refused, since the pool is empty (it would be payable with
+# the two spare mana if the tax were not charged). On turn 9 Bot1's own Bolt at Charix is not taxed: after the pump (three Islands
+# pay {3}) only the Mountain and one Island are left, and {R} is paid. With four Islands and a Mountain Charix is 4/13 on turn 9;
+# the Mountain is not an Island, so it adds nothing to X.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Island
+Charix, the Raging Isle
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Charix, the Raging Isle.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charix, the Raging Isle.Power = 0
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Charix, the Raging Isle)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Charix, the Raging Isle.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charix, the Raging Isle.Power = 4
+? Bot1.Battlefield.Charix, the Raging Isle.Toughness = 13
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Charix, the Raging Isle)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+? Bot1.Battlefield.Charix, the Raging Isle.Power = 4

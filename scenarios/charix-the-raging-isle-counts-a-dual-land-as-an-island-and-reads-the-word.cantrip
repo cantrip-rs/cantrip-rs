@@ -1,0 +1,58 @@
+# "{3}: Charix gets +X/-X until end of turn, where X is the number of Islands you control." On turn 3 Island and Tundra (Plains
+# Island) are two Islands: 2/15. The pump ends with the turn. On turn 5 Magical Hack changes Charix's "Island" to "Plains" (CR
+# 612.2): of Island, Island and Tundra only Tundra counts, so it is 1/16.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Charix, the Raging Isle
+Tundra
+Magical Hack
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Charix, the Raging Isle.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Charix, the Raging Isle.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charix, the Raging Isle.Power = 2
+? Bot1.Battlefield.Charix, the Raging Isle.Toughness = 15
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Charix, the Raging Isle.Power = 0
+? Bot1.Battlefield.Charix, the Raging Isle.Toughness = 17
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Charix, the Raging Isle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Plains)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tundra.Activate(Ability: Add {U})
+Bot1.Battlefield.Charix, the Raging Isle.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charix, the Raging Isle.Power = 1
+? Bot1.Battlefield.Charix, the Raging Isle.Toughness = 16
