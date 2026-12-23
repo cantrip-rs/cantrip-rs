@@ -1,0 +1,11 @@
+{
+  "name": "Thundermare",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Elemental Horse",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, tap all other creatures.",
+  "keywords": [
+    "Haste"
+  ]
+}
