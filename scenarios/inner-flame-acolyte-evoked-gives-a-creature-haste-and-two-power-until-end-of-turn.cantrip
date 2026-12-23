@@ -1,0 +1,48 @@
+# Inner-Flame Acolyte evoked for {R} with exactly one mana (CR 702.74a). Its enters trigger gives Bot1's Savannah Lions
+# (2/1), cast this turn, +2/+0 and haste: it attacks at once (CR 702.10b) and deals 4 damage. The Acolyte is sacrificed. On
+# Bot2's turn the Lions is a 2/1 without haste (CR 514.2).
+
+[Bot1 Deck]
+Inner-Flame Acolyte
+Mox Ruby
+Mox Pearl
+Savannah Lions
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inner-Flame Acolyte.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice; haste)
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot1.Battlefield.Savannah Lions.Keywords = Haste
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Inner-Flame Acolyte
+Bot1.Attack(Savannah Lions > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
