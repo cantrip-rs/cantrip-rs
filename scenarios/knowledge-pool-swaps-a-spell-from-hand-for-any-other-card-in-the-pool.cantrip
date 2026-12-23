@@ -1,0 +1,49 @@
+# Knowledge Pool (CR 607.2a, 608.2g): each player exiles their top three cards. Bot2 casts Memnite from its hand: the Pool
+# exiles it, and Bot2 may cast another exiled card for free - Bot1's Serra Angel, which it then controls, but not the Memnite
+# itself or a land. The Angel was not cast from a hand, so the Pool does not trigger again. The Memnite is in the pool from then
+# on: Bot2 swaps an Ornithopter for it on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Knowledge Pool
+Island x4
+Serra Angel
+Island
+Shock
+Island x25
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Grizzly Bears
+Mountain
+Mountain
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Knowledge Pool.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Serra Angel; Island; Shock; Grizzly Bears; Mountain; Mountain
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+! Bot2.Choose(Memnite)
+! Bot2.Choose(Mountain)
+Bot2.Choose(Serra Angel)
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Choose(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Island; Shock; Ornithopter; Grizzly Bears; Mountain; Mountain
+Bot2.Battlefield = Serra Angel; Memnite
+Bot2.Graveyard =
