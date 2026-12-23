@@ -1,0 +1,53 @@
+# Drafna, Founder of Lat-Nam: "{1}{U}: Return target artifact you control to its owner's hand." On turn 5 Bot1 refuses to return
+# Bot2's Mox Jet (an artifact you don't control) and Drafna herself (a creature, not an artifact), then returns its own Mox Sapphire
+# for {1}{U} paid from the pool. Mox Sapphire leaves the battlefield; Mox Jet stays.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Drafna, Founder of Lat-Nam
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drafna, Founder of Lat-Nam.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Drafna, Founder of Lat-Nam.Activate(Ability: {1}{U}; Target: Bot2.Battlefield.Mox Jet)
+! Bot1.Battlefield.Drafna, Founder of Lat-Nam.Activate(Ability: {1}{U}; Target: Bot1.Battlefield.Drafna, Founder of Lat-Nam)
+Bot1.Battlefield.Drafna, Founder of Lat-Nam.Activate(Ability: {1}{U}; Target: Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire = (absent)
+? Bot2.Battlefield.Mox Jet.Types = Artifact
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

@@ -1,0 +1,59 @@
+# Drafna, Founder of Lat-Nam: "{3}, {T}: Copy target artifact spell you control. (The copy becomes a token.)" On turn 5 Bot1 casts its own
+# Mox Pearl and copies it for {3} from the pool. The copy resolves first and enters as a token; the original Mox Pearl enters after it.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Drafna, Founder of Lat-Nam
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drafna, Founder of Lat-Nam.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Drafna, Founder of Lat-Nam.Activate(Ability: {3}; Target: Stack.Mox Pearl)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Drafna, Founder of Lat-Nam.Tapped = true
+? Bot1.Battlefield.Mox Pearl#1.Token = true
+? Bot1.Battlefield.Mox Pearl#2.Types = Artifact
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
+Bot1.Battlefield.Drafna, Founder of Lat-Nam.Tapped = true
