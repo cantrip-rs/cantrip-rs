@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Disk",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "This creature enters tapped.\n{1}, {T}: Destroy all artifacts, creatures, and enchantments."
+}
