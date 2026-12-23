@@ -1,0 +1,55 @@
+# Xathrid Demon's upkeep trigger (CR 101.3, 118.3): with no creature other than itself, Bot1 can't sacrifice a creature, so Xathrid Demon is tapped
+# and Bot1 loses 7 life (20 to 13). Bot2 is unaffected. Xathrid Demon is cast with two Black Lotuses and three Swamps.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Black Lotus
+Black Lotus
+Xathrid Demon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Xathrid Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 13
+Bot1.Battlefield.Xathrid Demon.Tapped = true
+Bot2.Life = 20
