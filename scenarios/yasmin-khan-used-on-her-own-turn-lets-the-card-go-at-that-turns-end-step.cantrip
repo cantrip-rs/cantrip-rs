@@ -1,0 +1,38 @@
+# "Until your next end step": used in Bot1's main phase of turn 3, the permission ends as that turn's end step begins. In Bot2's
+# upkeep of turn 4, with {R} from the Mox in its pool, Bot1 is refused the exiled Lightning Bolt, and it stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Yasmin Khan
+Mountain x5
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yasmin Khan.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Yasmin Khan.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Life = 20

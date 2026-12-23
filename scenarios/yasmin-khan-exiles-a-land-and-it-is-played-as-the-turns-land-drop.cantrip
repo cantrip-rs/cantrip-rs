@@ -1,0 +1,39 @@
+# Yasmin Khan's {T} ability: she cannot use it the turn she comes (CR 302.6). On turn 3 it exiles the top card, a Plains, and
+# "play it" lets Bot1 play that land from exile as its land for the turn (CR 305.1): the Mountain in the hand is then refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Yasmin Khan
+Mountain x5
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yasmin Khan.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Yasmin Khan.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Yasmin Khan.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yasmin Khan.Tapped = true
+? Exile = Plains
+Bot1.Exile.Plains.Play
+! Bot1.Hand.Mountain.Play
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mox Ruby; Plains; Yasmin Khan
