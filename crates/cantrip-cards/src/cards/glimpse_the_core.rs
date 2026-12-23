@@ -1,17 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::{search_to_battlefield, Find};
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{effects, library, select, targets};
 use cantrip_oracle as oracle;
 
-/// "Search your library for a basic Forest card, put that card onto the battlefield tapped, then shuffle" (CR 701.23): a
-/// basic land card with the land type Forest, read as this spell's text says it now (CR 612.2). It may be left unfound
-/// (CR 701.23b), and the library is shuffled either way.
+/// "Search your library for a basic Forest card, put that card onto the battlefield tapped, then shuffle" (CR 701.23): the
+/// shared `BASIC_FOREST_CARD` search, which Field Trip makes too. It may be left unfound (CR 701.23b), and the library is
+/// shuffled either way.
 fn search_for_a_forest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let forest = g.words(item.object).subtype(Subtype::Forest);
-    search_to_battlefield(g, item.controller, item.object, Find::ONE, true, move |q, c| {
-        let chars = q.chars(c);
-        chars.is(CardType::Land) && chars.supertypes.basic && chars.has_subtype(forest)
-    })?;
+    library::find_to_battlefield(g, item.controller, item.object, select::BASIC_FOREST_CARD, true)?;
     Ok(())
 }
 
