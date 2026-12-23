@@ -1,0 +1,56 @@
+# Forked-Branch Garami: soulshift says "you may return" (CR 702.46a), asked as each trigger resolves. Bot1 declines the first and Hana
+# Kami stays in the graveyard; it accepts the second, which has the same target.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Black Lotus
+Black Lotus
+Forked-Branch Garami
+Memnite
+Memnite
+Hana Kami
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Hana Kami)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forked-Branch Garami.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Forked-Branch Garami)
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Forked-Branch Garami; Forked-Branch Garami)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Stack.Count = 1
+? Bot1.Hand = Memnite; Memnite
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Hand = Hana Kami; Memnite; Memnite
+Bot1.Graveyard = Forked-Branch Garami; Black Lotus; Black Lotus; Entomb
