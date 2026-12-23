@@ -1,0 +1,44 @@
+# The Ever-Changing 'Dane ({W}{U}{B}, 3/3) is cast on turn 1 with Mox Pearl, Mox Jet and an Island, and an Ornithopter (0/2
+# flying) is cast beside it for no mana. On turn 3 Bot1 plays the second Island and pays {1} for 'Dane's ability, sacrificing
+# the Ornithopter (CR 701.21a): 'Dane becomes a copy of it (CR 707.9a), a 0/2 Ornithopter and no longer a 3/3. No duration is
+# stated, so it is still one on turn 4 (CR 611.2a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Island
+Island
+Ornithopter
+The Ever-Changing 'Dane
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Ever-Changing 'Dane.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.The Ever-Changing 'Dane.Activate(Sacrifice: Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.The Ever-Changing 'Dane = (absent)

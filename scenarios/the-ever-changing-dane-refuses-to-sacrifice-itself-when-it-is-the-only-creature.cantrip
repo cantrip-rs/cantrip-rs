@@ -1,0 +1,35 @@
+# The Ever-Changing 'Dane is the only creature Bot1 controls (the Ornithopter stays in hand), so its "Sacrifice another creature"
+# cost cannot be paid even with {1} available on turn 3: the activation is refused and the Dane stays a 3/3 Dane.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Island
+Island
+Ornithopter
+The Ever-Changing 'Dane
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Ever-Changing 'Dane.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.The Ever-Changing 'Dane.Activate(Cost: short)
+? Bot1.Battlefield.The Ever-Changing 'Dane.Power = 3
+? Bot1.Battlefield.The Ever-Changing 'Dane.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.The Ever-Changing 'Dane.Power = 3
+Bot1.Battlefield.The Ever-Changing 'Dane.Toughness = 3

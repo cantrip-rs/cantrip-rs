@@ -1,0 +1,8 @@
+{
+  "name": "The Ever-Changing 'Dane",
+  "manaCost": "{W}{U}{B}",
+  "type": "Legendary Creature — Shapeshifter",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}, Sacrifice another creature: The Ever-Changing 'Dane becomes a copy of the sacrificed creature, except it has this ability."
+}
