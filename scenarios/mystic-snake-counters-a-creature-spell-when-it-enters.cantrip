@@ -1,0 +1,38 @@
+# Mystic Snake's enters-the-battlefield trigger (CR 603.6a) counters any spell on the stack, a creature spell included (CR 115.1):
+# Bot1 flashes the Snake in while Bot2's Ornithopter is on the stack, and the Ornithopter is countered into Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Mystic Snake
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mystic Snake.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Ornithopter
