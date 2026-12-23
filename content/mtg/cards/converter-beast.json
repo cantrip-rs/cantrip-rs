@@ -1,0 +1,8 @@
+{
+  "name": "Converter Beast",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "When this creature enters, incubate 5. (Create an Incubator token with five +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)"
+}
