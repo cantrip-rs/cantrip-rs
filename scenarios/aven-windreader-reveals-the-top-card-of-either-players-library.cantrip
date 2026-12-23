@@ -1,0 +1,63 @@
+# Aven Windreader's {1}{U} ability on turn 3 reveals the top card of Bot2's library to everyone, and a second activation that
+# of Bot1's own. Each card stays on top of its library.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Aven Windreader
+Island
+Plains
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aven Windreader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aven Windreader.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Aven Windreader.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Grizzly Bears
+? Bot1.Revealed = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Aven Windreader.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = Mountain
+Bot1.Library.Top = Mountain
+Bot2.Library.Top = Grizzly Bears
+Bot1.Mana =
+Bot1.Battlefield.Aven Windreader.Tapped = false
