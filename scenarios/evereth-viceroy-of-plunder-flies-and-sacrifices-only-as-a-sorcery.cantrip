@@ -1,0 +1,47 @@
+# Evereth, Viceroy of Plunder: Bot2's Memnite may not block it, as it flies (CR 702.9b). During combat Bot1 may not
+# sacrifice Ornithopter to it ("Activate only as a sorcery", CR 602.5d); in the second main phase it may, but not Evereth
+# itself ("another").
+
+[Bot1 Deck]
+Black Lotus
+Evereth, Viceroy of Plunder
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Evereth, Viceroy of Plunder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Evereth, Viceroy of Plunder > Bot2)
+! Bot1.Battlefield.Evereth, Viceroy of Plunder.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Evereth, Viceroy of Plunder)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Evereth, Viceroy of Plunder.Activate
+! Bot1.Choose(Evereth, Viceroy of Plunder)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Evereth, Viceroy of Plunder.Power = 3
+Bot1.Graveyard = Ornithopter; Black Lotus
