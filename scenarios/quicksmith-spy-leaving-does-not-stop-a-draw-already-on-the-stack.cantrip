@@ -1,0 +1,55 @@
+# Quicksmith Spy: Mox Pearl's gained ability is on the stack when Unsummon returns the Spy; the ability still resolves (CR
+# 113.7a) and Bot1 draws the Mountain. On turn 3 the Pearl no longer has it.
+
+[Bot1 Deck]
+Quicksmith Spy
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Unsummon
+Island
+Mountain
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quicksmith Spy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate(Ability: Draw a card)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Quicksmith Spy)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mountain; Quicksmith Spy
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Mox Pearl.Activate(Ability: Draw a card)
+
+[Expect]
+Bot1.Hand = Mountain; Quicksmith Spy; Swamp
