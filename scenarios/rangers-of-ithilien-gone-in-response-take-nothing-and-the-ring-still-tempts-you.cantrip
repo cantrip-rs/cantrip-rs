@@ -1,0 +1,46 @@
+# Rangers of Ithilien's trigger targets Bot2's Memnite, and Bot2's Lightning Bolt kills the Rangers in response. Memnite's power is still less than the
+# Rangers' last known 3 (CR 608.2h), so the ability resolves, but Bot1 doesn't control the Rangers any more and gains no control (CR 611.2b). The
+# Ring tempts Bot1, which has no creature to choose.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rangers of Ithilien
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rangers of Ithilien.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rangers of Ithilien)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire
+Bot2.Battlefield = Mountain; Memnite; Ornithopter
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring

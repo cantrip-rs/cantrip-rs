@@ -1,0 +1,59 @@
+# Rangers of Ithilien ({2}{U}{U}, 3/3 vigilance): "When this creature enters, gain control of up to one target creature with lesser power for as long
+# as you control this creature. Then the Ring tempts you." Bot2's Hill Giant, power 3, is refused; its Memnite is taken and chosen as
+# Bot1's Ring-bearer. Bot2's Lightning Bolt then kills the Rangers: Memnite goes back to Bot2 and is nobody's Ring-bearer (CR 701.54a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rangers of Ithilien
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Memnite
+Mountain
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rangers of Ithilien.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.RingBearer = true
+? Bot1.Battlefield.Rangers of Ithilien.Keywords = Vigilance
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rangers of Ithilien)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.RingBearer = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.RingBearer = (absent)
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring

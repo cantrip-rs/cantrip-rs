@@ -1,0 +1,46 @@
+# Rangers of Ithilien's trigger targets Bot2's Memnite, and Bot2's Giant Growth makes it 4/4 in response. With power 4 it is no longer a creature with
+# lesser power, so the only target is illegal and the ability doesn't resolve (CR 608.2b): no control changes and the Ring does not tempt
+# Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rangers of Ithilien
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest
+Giant Growth
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rangers of Ithilien.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 4
+Bot1.Battlefield = Mox Sapphire; Rangers of Ithilien
+Bot1.RingTempted = (absent)
+Bot1.Emblems =
