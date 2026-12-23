@@ -1,0 +1,43 @@
+# Discreet Retreat on your second Swamp: its granted "{T}: Add two mana of any one color. Spend this mana only to cast outlaw
+# spells or activate abilities of outlaw sources" gives BB that pays for Agate-Blade Assassin (a Human Assassin, an outlaw) but
+# not for Accursed Centaur (not an outlaw). The first outlaw spell each turn draws its controller a card and costs 1 life.
+# Black Lotus pays three of the Aura's {3}{B}, and the second Swamp the last one.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Discreet Retreat
+Agate-Blade Assassin
+Accursed Centaur
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Discreet Retreat.Cast(Bot1.Battlefield.Swamp#1)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Discreet Retreat.AttachedTo = Swamp
+? Bot1.Life = 20
+Bot1.Battlefield.Swamp#1.Activate(Ability: Add two mana; Color: Black)
+? Bot1.Mana = {B}{B} (AssassinOrMercenaryOrPirateOrRogueOrWarlockSpellsOrAbilities)
+! Bot1.Hand.Accursed Centaur.Cast(Mana: short)
+Bot1.Hand.Agate-Blade Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot1.Mana = 
+? Bot1.Hand.Count = 4
