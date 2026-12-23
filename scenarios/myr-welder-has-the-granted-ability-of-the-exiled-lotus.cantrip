@@ -1,0 +1,34 @@
+# Myr Welder: "This creature has all activated abilities of all cards exiled with it" (CR 613.1f). On turn 3 the Welder exiles the
+# Black Lotus from the graveyard; on turn 5, once the Welder has untapped, its granted Lotus ability is one of its activated
+# abilities, so it can be named and activated. The ability's
+# "Sacrifice Black Lotus" is about the object that has it (CR 201.5a), so the Welder is sacrificed, for three red mana.
+[Bot1 Deck]
+Black Lotus
+Myr Welder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Myr Welder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Myr Welder.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Myr Welder.Activate(Ability: Add; Color: Red)
+
+[Expect]
+Turn = 5
+Exile = Black Lotus
+Bot1.Mana = {R}{R}{R}
+Bot1.Graveyard = Myr Welder

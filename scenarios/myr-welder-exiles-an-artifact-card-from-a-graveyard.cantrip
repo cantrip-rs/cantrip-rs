@@ -1,0 +1,32 @@
+# Myr Welder (CR 607.2a, 602.1): Bot1 sacrifices Black Lotus for three mana on turn 1 to cast the Welder, so the Lotus is an artifact card in Bot1's
+# graveyard. On turn 3 the Welder taps to exile it. The Welder is tapped and the Lotus is in exile.
+
+[Bot1 Deck]
+Black Lotus
+Myr Welder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Myr Welder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Myr Welder.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Exile = Black Lotus
+Exile.Count = 1
+Bot1.Battlefield.Myr Welder.Tapped = true
+Stack.Count = 0

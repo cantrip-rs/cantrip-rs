@@ -1,0 +1,35 @@
+# Myr Welder (CR 115.1, 601.2c): its imprint target must be an artifact card in a graveyard. On turn 3 Bot1 targets Mox Ruby, an artifact on
+# the battlefield, so the ability is refused and nothing is exiled and the Welder stays untapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Myr Welder
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Myr Welder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Myr Welder.Activate(Bot1.Battlefield.Mox Ruby)
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield.Myr Welder.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Stack.Count = 0
