@@ -1,0 +1,8 @@
+{
+  "name": "Corpse Traders",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}{B}, Sacrifice a creature: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery."
+}
