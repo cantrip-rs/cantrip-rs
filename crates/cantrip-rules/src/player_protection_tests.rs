@@ -54,6 +54,14 @@ static ORACLE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "As this enchantment enters, choose a card name. You have protection from the chosen card name."
+static HALO: CardDef = CardDef {
+    name: "Protection Test Halo",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    player_protection: &[protection::YOU_HAVE_PROTECTION_FROM_THE_CHOSEN_CARD_NAME],
+    ..CardDef::BLANK
+};
+
 /// "Deals 2 damage to target player."
 fn zap(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(p) = targets::player(g, item, 0) {
@@ -157,7 +165,7 @@ static FILLER: CardDef = CardDef { name: "Protection Test Filler", has_cost: fal
 /// A game of two, each deck starting with `spells` (P0's, then P1's), which are in the opening hands.
 fn game(spells: [&[&'static CardDef]; 2]) -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
-        &EMISSARY, &ORACLE, &INSTANT, &RED_INSTANT, &DEAR_INSTANT, &SORCERY, &KINDRED, &QUAKE, &TWIN, &BOUNCE, &SPLIT, &ADVENTURER, &TWO_FACED, &BOMB, &ANIMATOR, &CURSE, &DUNGEON, &DESCENT, &BEAR, &FILLER,
+        &EMISSARY, &ORACLE, &HALO, &INSTANT, &RED_INSTANT, &DEAR_INSTANT, &SORCERY, &KINDRED, &QUAKE, &TWIN, &BOUNCE, &SPLIT, &ADVENTURER, &TWO_FACED, &BOMB, &ANIMATOR, &CURSE, &DUNGEON, &DESCENT, &BEAR, &FILLER,
     ])));
     let filler = table.id_of(&FILLER);
     let deck = |spells: &[&'static CardDef]| {
@@ -194,6 +202,14 @@ fn chose(g: &Game, word: &str) -> Choices {
 fn emissary(g: &mut Game, controller: PlayerId, word: &str) -> ObjectId {
     let choices = chose(g, word);
     let id = put(g, &EMISSARY, controller);
+    g.state.update_obj(id, |o| o.marks.choices = choices);
+    id
+}
+
+/// A Halo of `controller`'s on the battlefield that chose the name of `def` as it entered.
+fn halo(g: &mut Game, controller: PlayerId, def: &'static CardDef) -> ObjectId {
+    let choices = Choices::entered(g.cards.id_of(&HALO), Entered { card: Some(g.cards.id_of(def)), ..Default::default() });
+    let id = put(g, &HALO, controller);
     g.state.update_obj(id, |o| o.marks.choices = choices);
     id
 }
@@ -583,4 +599,45 @@ fn a_players_protection_can_be_from_any_quality() {
     let red = *hand.iter().find(|&&c| g.state.obj(c).card == g.cards.id_of(&RED_INSTANT)).expect("in the opening hand");
     assert!(crate::layers::can_target(g.cards, &g.state, &g.log, &Asker::spell(red, P1), Target::Player(P0)));
     assert!(crate::layers::targeting_readers(g.cards, &g.state, &g.log).is_some_and(|r| r.read_by(Target::Player(P0)) && !r.read_by(Target::Player(P1))));
+}
+
+/// CR 702.16a-c, 702.16e, 201.2a: protection from a card name covers what has that name, whatever else it is, in all protection
+/// does: targeting, damage and enchanting. Two permanents that chose two names give both; one that chose none gives nothing.
+#[test]
+fn a_players_protection_can_be_from_a_card_name() {
+    let mut g = game([&[], &[]]);
+    // Turn 0 is no turn damage can be prevented in (`no_prevention_turn` starts at 0).
+    priority(&mut g, 1, P0);
+    put(&mut g, &HALO, P0);
+    assert!(g.player_protection_names(P0).is_empty() && g.player_static_protection(P0).is_none_or(|given| !given.has_protection()), "no name chosen");
+    halo(&mut g, P0, &INSTANT);
+    let second = halo(&mut g, P0, &CURSE);
+    assert_eq!(g.player_protection_names(P0), [INSTANT.name, CURSE.name]);
+    assert!(g.player_protection_names(P1).is_empty());
+    for (def, protected) in [(&INSTANT, true), (&SORCERY, false), (&RED_INSTANT, false)] {
+        let spell = g.state.push_obj(Obj::new(g.cards.id_of(def), P1, Zone::STACK));
+        let aim = |p| crate::layers::can_target(g.cards, &g.state, &g.log, &Asker::spell(spell, P1), Target::Player(p));
+        assert_eq!((aim(P0), aim(P1)), (!protected, true), "{}", def.name);
+        assert_eq!(crate::ops::protection_prevents(&cx(&mut g), spell, Target::Player(P0), false).is_some(), protected, "{}", def.name);
+    }
+    let curse = put(&mut g, &CURSE, P1);
+    assert!(!crate::attach::player_allows(&cx(&mut g), curse, P0));
+    assert!(crate::attach::player_allows(&cx(&mut g), curse, P1));
+    cantrip_api::Game::add_effect(&mut cx(&mut g), second, second, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+    assert_eq!(g.player_protection_names(P0), [INSTANT.name]);
+    assert!(crate::attach::player_allows(&cx(&mut g), curse, P0));
+}
+
+/// CR 709.3, 709.4a: a split card on the stack has the name of the half cast alone, and both names anywhere else.
+#[test]
+fn a_split_card_has_the_chosen_name_as_the_half_it_is_cast_as() {
+    let mut g = game([&[&SPLIT], &[]]);
+    halo(&mut g, P1, &INSTANT);
+    let ask = priority(&mut g, 1, P0);
+    let halves = options_of(&g, &ask, ActionKind::CastSpell, &SPLIT);
+    let half = |way: u8| players(halves.iter().find(|o| o.index == way).expect("the half is offered"));
+    assert_eq!(half(cantrip_state::WAY_SPLIT_LEFT), [P0], "the half with the name");
+    assert_eq!(half(cantrip_state::WAY_SPLIT_RIGHT), [P0, P1], "the other half");
+    let card = g.state.push_obj(Obj::new(g.cards.id_of(&SPLIT), P0, Zone::graveyard(P0)));
+    assert!(g.chars(card).is_named(INSTANT.name) && g.chars(card).is_named(SORCERY.name) && !g.chars(card).is_named(BEAR.name));
 }

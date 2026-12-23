@@ -3095,6 +3095,8 @@ pub struct LastKnown {
     pub protection_subtypes: SubtypeSet,
     /// Its protection from a mana value at least this, as it last had it (`Chars::protection_mana_value`).
     pub protection_mana_value: Option<u32>,
+    /// Its protection from a name, as it last had it (`Chars::protection_name`).
+    pub protection_name: Option<&'static str>,
     pub spell: bool,
     pub protection_colored_spells: bool,
     pub protection_everything: bool,

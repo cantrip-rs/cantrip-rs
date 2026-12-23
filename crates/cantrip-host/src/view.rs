@@ -1110,9 +1110,14 @@ impl<'a> Projector<'a> {
         // (Serra's Emissary's chosen card type), then from players (CR 702.16k) - "each of your opponents" when it covers every
         // one of them (Absolute Virtue), else the players by name.
         let protection = game.player_static_protection(p);
-        if let Some(text) = protection.and_then(|given| self.protection_text(&Chars { protection_players: 0, ..given })) {
+        if let Some(text) = protection.and_then(|given| self.protection_text(&Chars { protection_players: 0, protection_name: None, ..given })) {
             let you = if p == self.viewer { "You" } else { "They" };
             summary.pending_effects.push(format!("{you} have {}.", text.replacen("Protection", "protection", 1)));
+        }
+        // From a card name (Runed Halo's chosen one), each name on its own: two permanents may have chosen two.
+        for name in game.player_protection_names(p) {
+            let you = if p == self.viewer { "You" } else { "They" };
+            summary.pending_effects.push(format!("{you} have protection from the card name {name}."));
         }
         let opponents: Vec<PlayerId> = s.opponents(p).collect();
         let from: Vec<PlayerId> =
@@ -1461,6 +1466,7 @@ impl<'a> Projector<'a> {
             given.protection_mana_value = None;
             given.protection_colored_spells = false;
             given.protection_everything = false;
+            given.protection_name = None;
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
                 match e.kind {
                     EffectKind::Protection(colors) => given.protection = ColorSet(given.protection.0 | colors.0),
@@ -2284,6 +2290,9 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     words.extend(c.protection_subtypes.iter().map(|t| crate::text::plural(t.name())));
     if let Some(least) = c.protection_mana_value {
         words.push(format!("mana value {least} or greater"));
+    }
+    if let Some(name) = c.protection_name {
+        words.push(format!("the card name {name}"));
     }
     for p in 0..8u8 {
         if c.protection_players & (1 << p) != 0 {
@@ -3305,6 +3314,41 @@ mod tests {
                 assert!(projector.summarise(PlayerId(1), &mut handles).pending_effects.is_empty());
             }
         }
+    }
+
+    /// The card names a player has protection from (CR 702.16a, 201.2a) are shown beside them, each once, to every viewer: two
+    /// permanents that chose two names give two.
+    #[test]
+    fn the_card_names_a_player_has_protection_from_are_shown_to_everyone() {
+        static HALO: CardDef = CardDef {
+            name: "Name view halo",
+            types: TypeSet::of(&[CardType::Enchantment]),
+            player_protection: &[cantrip_mechanics::protection::YOU_HAVE_PROTECTION_FROM_THE_CHOSEN_CARD_NAME],
+            ..CardDef::BLANK
+        };
+        static BEAR: CardDef = CardDef { name: "Name view bear", types: TypeSet::of(&[CardType::Creature]), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&HALO, &BEAR])));
+        let (halo, bear) = (cards.id_of(&HALO), cards.id_of(&BEAR));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        game.state.update_turn(|t| t.number = 1);
+        for chosen in [Some(bear), Some(halo), Some(bear), None] {
+            let entered = cantrip_state::Entered { card: chosen, ..Default::default() };
+            let choices = <cantrip_state::Choices as cantrip_state::ChoiceRecord>::entered(halo, entered);
+            let id = game.state.push_obj(Obj::new(halo, PlayerId(0), Zone::BATTLEFIELD));
+            game.state.update_obj(id, |o| o.marks.choices = choices);
+            game.state.zone_push(Zone::BATTLEFIELD, id);
+        }
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for (viewer, who) in [(PlayerId(0), "You"), (PlayerId(1), "They"), (PUBLIC, "They")] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let expected = ["Name view bear", "Name view halo"].map(|name| format!("{who} have protection from the card name {name}."));
+            assert_eq!(projector.summarise(PlayerId(0), &mut handles).pending_effects, expected);
+            assert!(projector.summarise(PlayerId(1), &mut handles).pending_effects.is_empty());
+        }
+        let named = Chars { protection_name: Some("Shock"), ..Chars::PLAYER };
+        assert_eq!(protection_words(&named, &[]).as_deref(), Some("Protection from the card name Shock"));
     }
 
     /// Two creatures paired by soulbond (CR 702.95b) each name the other, to every viewer; an unpaired one names none.

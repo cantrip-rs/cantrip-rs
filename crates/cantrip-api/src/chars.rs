@@ -48,6 +48,11 @@ pub struct Chars {
     pub protection_colored_spells: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
+    /// Protection from objects with this name (CR 702.16a, 201.2a): "protection from the chosen card name" (Runed Halo). One
+    /// name, which one permanent's text chose: what the rules ask a player's protection, they ask of each permanent that gives
+    /// one apart, so several names are several answers (`Game::player_protection_names` lists them). Only a
+    /// player has it so far: what copies a creature's protections (Concerted Effort, Death-Mask Duplicant) does not read it.
+    pub protection_name: Option<&'static str>,
     /// Its "hexproof from [quality]" abilities (CR 702.11d). Each is a hexproof ability (702.11e): what takes hexproof away
     /// takes them, and what lets a player target as though there were no hexproof lets them target past these too.
     pub hexproof_from: HexproofFrom,
@@ -331,6 +336,7 @@ impl Chars {
         spell: false,
         protection_colored_spells: false,
         protection_everything: false,
+        protection_name: None,
         hexproof_from: HexproofFrom::NONE,
         must_attack: 0,
         toxic: 0,
@@ -386,6 +392,7 @@ impl Chars {
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
         self.protection_everything = last.protection_everything;
+        self.protection_name = last.protection_name;
         self.hexproof_from = last.hexproof_from;
         self.must_attack = last.must_attack;
         self.abilities = last.abilities;
@@ -394,6 +401,13 @@ impl Chars {
 
     pub fn is(&self, t: CardType) -> bool {
         self.types.has(t)
+    }
+
+    /// Whether one of its names is `name` (CR 201.2a): a card written "A // B" has both of them (CR 709.4a), a Room on the
+    /// battlefield those of its unlocked doors, which `name` already says (CR 709.5), and an object whose name an effect set only
+    /// that one (CR 612.8). One with no name, face down (CR 708.2a), is named nothing.
+    pub fn is_named(&self, name: &str) -> bool {
+        !self.name.is_empty() && (self.name == name || (!self.name_set && self.name.split(" // ").any(|one| one == name)))
     }
 
     /// "With power greater than its base power": Kutzil, Malamet Exemplar, Ms. Marvel, Elastic Ally and Baird, Argivian
@@ -418,6 +432,7 @@ impl Chars {
         !self.protection.is_empty()
             || !self.protection_spared.is_empty()
             || self.protection_colorless
+            || self.protection_name.is_some()
             || self.protection_types != TypeSet::NONE
             || self.protection_subtypes != SubtypeSet::NONE
             || self.protection_mana_value.is_some()
@@ -442,6 +457,7 @@ impl Chars {
         self.protection_everything
             || colors.intersects(source.colors)
             || (self.protection_colorless && source.colors.is_empty())
+            || self.protection_name.is_some_and(|name| source.is_named(name))
             || types.0 & source.types.0 != 0
             || self.protection_subtypes.intersects(source.subtypes)
             || self.protection_mana_value.is_some_and(|least| mana_value() >= least)
@@ -503,6 +519,7 @@ impl Chars {
         self.protection_mana_value = None;
         self.protection_colored_spells = false;
         self.protection_everything = false;
+        self.protection_name = None;
         self.hexproof_from = HexproofFrom::NONE;
         self.must_attack = 0;
         self.toxic = 0;

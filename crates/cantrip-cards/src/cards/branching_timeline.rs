@@ -102,6 +102,7 @@ mod tests {
                 protection_types: TypeSet::NONE,
                 protection_subtypes: SubtypeSet::NONE,
                 protection_mana_value: None,
+                protection_name: None,
                 spell: false,
                 protection_colored_spells: false,
                 protection_everything: false,

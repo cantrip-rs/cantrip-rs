@@ -1827,6 +1827,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
         protection_mana_value: None,
+        protection_name: None,
         spell: false,
         protection_colored_spells: false,
         protection_everything: false,
@@ -3240,6 +3241,11 @@ fn fields(c: &Chars) -> [(&'static str, Field); 23] {
         Field::Plain(h.finish())
     };
     let bits = |v: u64| Field::Bits(vec![v]);
+    let name_bits = |name: Option<&str>| {
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        name.hash(&mut h);
+        h.finish()
+    };
     [
         ("types", bits(c.types.0.into())),
         ("supertypes", bits(u64::from(c.supertypes.basic) | u64::from(c.supertypes.legendary) << 1 | u64::from(c.supertypes.snow) << 2)),
@@ -3254,7 +3260,8 @@ fn fields(c: &Chars) -> [(&'static str, Field); 23] {
         ("protection from types", bits(c.protection_types.0.into())),
         ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
         ("protection from mana value", Field::Number(c.protection_mana_value.map(|v| v as i32))),
-        ("protection from players", bits(c.protection_players.into())),
+        // The card name (CR 702.16a) as a hash.
+        ("protection from players and a name", Field::Bits(vec![c.protection_players.into(), name_bits(c.protection_name)])),
         ("hexproof from", bits(c.hexproof_from.0.into())),
         ("abilities", Field::Abilities(c.abilities.iter().flatten().copied().collect())),
         ("name", plain(&|h| c.name.hash(h))),
@@ -3400,6 +3407,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
     vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_mana_value = Some(3));
+    vary(&|c| c.protection_name = Some("Another Name"));
     vary(&|c| c.protection_players = 0b10);
     vary(&|c| c.hexproof_from = HexproofFrom(1));
     // abilities
@@ -4688,6 +4696,27 @@ pub fn player_static_protection(cards: &CardTable, state: &GameState, log: &[Rec
     given
 }
 
+/// The names static abilities of permanents on the battlefield with their abilities give `player` protection from now (CR
+/// 702.16a, 201.2a), each once, in the permanents' order: `player_static_protection` holds one name, as one permanent's text
+/// chose, and two Runed Halos may have chosen two.
+pub fn player_protection_names(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId) -> Vec<&'static str> {
+    let view = View::new(cards, state, log, Layer::Ability);
+    let mut names = Vec::new();
+    for &source in state.battlefield() {
+        // A permanent that has lost all its abilities has no static abilities (CR 613.1f).
+        if gives_players_abilities(cards, state, source) && !lost_all_abilities(cards, state, log, source) {
+            let mut given = None;
+            add_player_protection(&view, source, player, &mut given);
+            if let Some(name) = given.and_then(|given: Chars| given.protection_name)
+                && !names.contains(&name)
+            {
+                names.push(name);
+            }
+        }
+    }
+    names
+}
+
 /// What gives `player` protection from an object (CR 702.16), if anything: a resolved effect giving them protection from
 /// everything (CR 702.16j: Teferi's Protection, The One Ring), or a static ability giving them protection from what the
 /// object is (CR 702.16a) or from who controls it (CR 702.16k: Absolute Virtue). The one question damage (CR 702.16e) and
@@ -4785,6 +4814,7 @@ mod tests {
             protection_types: TypeSet::NONE,
             protection_subtypes: SubtypeSet::NONE,
             protection_mana_value: None,
+            protection_name: None,
             spell: false,
             protection_colored_spells: false,
             protection_everything: false,

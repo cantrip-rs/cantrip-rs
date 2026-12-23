@@ -35,6 +35,18 @@ pub fn from_chosen_card_type_apply(view: &dyn LayerQuery, source: ObjectId, char
     }
 }
 
+/// "You have protection from the chosen card name" (CR 702.16a, 607.2d) as a `CardDef::player_protection` entry: the
+/// permanent's controller, from everything with the name chosen as it entered (CR 201.2a), while it is on the battlefield with
+/// its abilities. Runed Halo prints it.
+pub const YOU_HAVE_PROTECTION_FROM_THE_CHOSEN_CARD_NAME: PlayerProtectionRule = PlayerProtectionRule { applies: you, apply: from_chosen_card_name_apply };
+
+/// "Protection from the chosen card name": the name the source's text chose as it entered (CR 607.2d), nothing while none is.
+fn from_chosen_card_name_apply(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    if let Some(card) = view.state().chosen_card(view.linked_to(source)) {
+        chars.protection_name = Some(view.cards().get(card).name);
+    }
+}
+
 /// "Protection from [color]" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`, `COLOR` a `Color` as `u8`. The
 /// color is a word of the permanent's own text (CR 612.2): a text-changing effect changes what it is protected from.
 pub fn from_color<const COLOR: u8>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
