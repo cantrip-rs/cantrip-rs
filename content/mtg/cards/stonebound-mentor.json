@@ -1,0 +1,8 @@
+{
+  "name": "Stonebound Mentor",
+  "manaCost": "{1}{R}{W}",
+  "type": "Creature — Spirit Advisor",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever one or more cards leave your graveyard, scry 1."
+}

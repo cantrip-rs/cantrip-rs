@@ -1,0 +1,67 @@
+# Stonebound Mentor {1}{R}{W}, 3/3: "Whenever one or more cards leave your graveyard, scry 1." Two cards leaving together are
+# one trigger (CR 603.2c). Turn 1: Lava Dart and Lightning Bolt go to Bot1's graveyard. Turn 3: Stonebound Mentor enters. Turn
+# 4: Bot2's Rest in Peace exiles all graveyards in one event, so Bot1 scries once (the Forest goes to the bottom). Library: 24 -
+# 7 - 1 draw = 16, top Island.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Lava Dart
+Lightning Bolt
+Stonebound Mentor
+Plains
+Swamp
+Forest
+Island
+Plains
+Island x13
+
+[Bot2 Deck]
+Plains
+Rest in Peace
+Plains
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stonebound Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Forest)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stonebound Mentor.Power = 3
+Bot1.Library.Top = Island
+Bot1.Library.Count = 16
