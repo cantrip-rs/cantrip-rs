@@ -1,0 +1,8 @@
+{
+  "name": "Eternal of Harsh Truths",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Zombie Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)\nWhenever this creature attacks and isn't blocked, draw a card."
+}
