@@ -1,0 +1,42 @@
+# Form of the Dinosaur: "target creature an opponent controls", so Bot1's own Savannah Lions is no target. The Ornithopter
+# chosen has power 0: it dies and deals Bot1 nothing (CR 120.8), so Bot1 stays at 15.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Form of the Dinosaur
+Plains
+Savannah Lions
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Form of the Dinosaur.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Target(Savannah Lions)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Savannah Lions.Power = 2

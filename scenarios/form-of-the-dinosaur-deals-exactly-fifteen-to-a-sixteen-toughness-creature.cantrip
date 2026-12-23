@@ -1,0 +1,47 @@
+# Form of the Dinosaur against Impervious Greatwurm, a 16/16 that can't be destroyed: it is dealt exactly 15 damage and deals
+# its 16 to Bot1 at the same time, and Bot1 at 15 loses.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Form of the Dinosaur
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus x2
+Gleemox x4
+Impervious Greatwurm
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Form of the Dinosaur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Impervious Greatwurm.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Impervious Greatwurm.Damage = 15
+Bot1.LostTo = Life
+Result = Bot2 won

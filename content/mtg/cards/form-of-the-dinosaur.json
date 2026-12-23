@@ -1,0 +1,6 @@
+{
+  "name": "Form of the Dinosaur",
+  "manaCost": "{4}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, your life total becomes 15.\nAt the beginning of your upkeep, this enchantment deals 15 damage to target creature an opponent controls and that creature deals damage equal to its power to you."
+}
