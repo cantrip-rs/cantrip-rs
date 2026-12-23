@@ -274,6 +274,20 @@ pub fn target_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Ga
     Ok(())
 }
 
+/// "Tap that creature and it doesn't untap during its controller's next untap step" (CR 701.26a, 502.3, 611.2a): the creature the
+/// trigger is about, if it is still on the battlefield (CR 400.7), tapped and held through the next untap step of whoever controls it
+/// then; one already tapped is held too. Frostwalk Bastion, Matsu-Tribe Sniper, Kashi-Tribe Warriors, Orochi Ranger, Kashi-Tribe
+/// Reaver and Matsu-Tribe Birdstalker print it. Queen of Ice and Mercurial Kite say it in two sentences, which do the same: the tap
+/// is an event of its own, and the second sentence is one more change.
+pub fn tap_that_creature_and_it_doesnt_untap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(()) };
+    if crate::targets::permanent(g, creature) {
+        g.tap(creature);
+        g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+    }
+    Ok(())
+}
+
 /// "Target creature gets +`P`/+`T` until end of turn. You gain `LIFE` life" (CR 611.2a, 119.3, 608.2b): both are lost if the target is no
 /// longer legal as the spell resolves, since a spell with only illegal targets does not resolve. Which creatures may be targeted is the
 /// card's own. Moment of Triumph (+2/+2, 2 life), Syphon Fuel (-6/-6, 2) and Locthwain Scorn (-3/-3, 2) print it.
@@ -2842,6 +2856,16 @@ pub fn may_pay_three_to_untap_target(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "You may untap target [permanent]" (CR 608.2d, 701.26b): asked as the trigger resolves, and the target is untapped only on a yes.
+/// Beacon Hawk (a creature) and Dross Scorpion (an artifact) print it.
+pub fn may_untap_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static QUESTION: Question = Question::new("Untap", "untap the target?", "", "Untap", "Leave it as it is");
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&QUESTION))? {
+        untap_targets(g, item)?;
+    }
+    Ok(())
+}
+
 /// "Sacrifice this [permanent] unless you pay [cost]" (CR 608.2c, 701.21a, 118.1): the resolving ability's controller pays
 /// `payment` or sacrifices the source. Arcades Sabboth and Phantasmal Forces print it at the beginning of their controller's upkeep.
 pub fn sacrifice_this_unless_pay(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Result<(), Suspend> {
@@ -2911,6 +2935,15 @@ pub fn may_exile_it_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'stat
     if !exile_what_it_became(g, item.object).is_empty() {
         let this = g.card_id(card);
         g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(this, 0), Target::None);
+    }
+    Ok(())
+}
+
+/// "Untap it" or "Untap that [permanent]" (CR 701.26b): the permanent the trigger is about (`StackItem::subject`); one that has left
+/// the battlefield by now is a new object, and nothing happens (CR 400.7). Amulet of Vigor and Tiller Engine print it.
+pub fn untap_the_subject(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(permanent) = item.subject.object() {
+        g.untap(permanent);
     }
     Ok(())
 }

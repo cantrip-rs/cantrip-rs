@@ -12,3 +12,8 @@ pub fn up_to_lands(g: &mut dyn Game, source: ObjectId, controller: PlayerId, cou
     g.untap_together(&chosen);
     Ok(())
 }
+
+/// "Players can't untap more than one creature during their untap steps" (CR 502.3): in every player's untap step, which creature is
+/// that player's choice. Smoke and Stoic Angel print it.
+pub const PLAYERS_UNTAP_ONE_CREATURE: UntapLimit =
+    UntapLimit { applies: |_, _, _| true, permanents: crate::targets::filters::creature, amount: 1 };

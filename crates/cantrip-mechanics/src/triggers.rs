@@ -2747,6 +2747,21 @@ pub fn this_or_another_of_types_you_control_enters<const TYPES: u16>(q: &dyn Que
     }
 }
 
+/// "Whenever a [kind] you control enters tapped" (CR 603.6a, 614.12): a permanent `of_kind` admits, under your control as it entered,
+/// this one and those entering beside it included. It is judged as it exists immediately after the event (CR 603.10), before
+/// anything can tap or untap it, so it is tapped now only if it entered tapped: one tapped afterwards never triggers it. The trigger
+/// is about that permanent (`StackItem::subject`). Amulet of Vigor (any permanent) and Tiller Engine (a land) print it.
+pub fn entering_tapped_under_your_control(q: &dyn Query, me: &Asker, event: &Event, of_kind: impl FnOnce(&dyn Query, ObjectId) -> bool) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Battlefield) && q.controller(*new) == me.controller && q.obj(*new).tapped && of_kind(q, *new) =>
+        {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever another nontoken [subtype] you control enters" (CR 603.6a), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): a permanent
 /// other than this one, a card and not a token, under your control as it entered, that has that subtype, the type read through the
 /// words of the source's text (CR 612); the trigger is about that permanent (`StackItem::subject`). Black Panther, Vanguard (Heroes)

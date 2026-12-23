@@ -569,6 +569,22 @@ pub fn creatures_blocked_by_this_turn(q: &dyn Query, blocker: ObjectId) -> Vec<O
     blocked
 }
 
+/// "Creatures that blocked [`attacker`] this turn" (CR 509.1g): each creature this turn's blocks made block it, once however often,
+/// that is still the object it was (CR 400.7) and still a creature on the battlefield. Asked of the history, so a blocker that has
+/// since been removed from combat still counts. Joven's Ferrets and Venomous Breath print it.
+pub fn creatures_that_blocked_this_turn(q: &dyn Query, attacker: ObjectId) -> Vec<ObjectId> {
+    let mut blockers: Vec<ObjectId> = Vec::new();
+    for record in q.history().select(EventQuery::kind(EventMask::BLOCKS).object(attacker).this_turn()) {
+        if let Event::Blocks { blocker, attacker: a, .. } = record.event {
+            if a == attacker && !blockers.contains(&blocker) {
+                blockers.push(blocker);
+            }
+        }
+    }
+    blockers.retain(|&id| q.state().battlefield().contains(&id) && q.chars(id).is(CardType::Creature));
+    blockers
+}
+
 /// Whether `permanent` entered the battlefield this turn (CR 400.7: it is the object that move made). Asked of a history
 /// so that a static ability's condition reads it too (`LayerQuery::history`): Shardmage's Rescue's "as long as this Aura
 /// entered this turn", The Wandering Emperor's, power-up's cost.
