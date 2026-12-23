@@ -1,0 +1,37 @@
+# Same board as the keep scenario. The scry 1 looks at the Plains (9) and puts it on the bottom (CR 701.22a), so the new top is the
+# Mountain (10). Library 16; the Plains is the bottom card and is not checked, the top is.
+
+[Bot1 Deck]
+Mox Sapphire
+Glistener Seer
+Forest
+Mountain
+Island
+Plains
+Swamp
+Forest
+Plains
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange( | Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 16

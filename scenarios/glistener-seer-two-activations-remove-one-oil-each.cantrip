@@ -1,0 +1,47 @@
+# Glistener Seer {U}, enters with three oil counters, "{T}, Remove an oil counter: Scry 1." Turn 3 removes one counter (scry
+# bottoms the Plains); turn 5 removes a second one and keeps the Island on top. One counter is left. Library 24 - 7 - 2 draws =
+# 15, top Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Glistener Seer
+Forest
+Mountain
+Island
+Plains
+Swamp
+Forest
+Plains
+Mountain
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange( | Plains)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange(Island | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Library.Count = 15

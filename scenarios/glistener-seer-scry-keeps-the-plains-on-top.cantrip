@@ -1,0 +1,39 @@
+# Glistener Seer {U}, 0/3, enters with three oil counters. Turn 1 Mox Sapphire pays for it. Turn 3 is its first turn of control
+# after summoning sickness; the draw is card 8 (Forest), so the top is the Plains (9). "{T}, remove an oil counter: scry 1" (CR 701.22a)
+# keeps the Plains on top. Library 24 - 7 - 1 = 16.
+
+[Bot1 Deck]
+Mox Sapphire
+Glistener Seer
+Forest
+Mountain
+Island
+Plains
+Swamp
+Forest
+Plains
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange(Plains | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Glistener Seer.Toughness = 3
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 16
