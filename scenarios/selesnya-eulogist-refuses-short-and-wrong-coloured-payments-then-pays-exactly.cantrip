@@ -1,0 +1,81 @@
+# Selesnya Eulogist ({2}{G} to cast; its ability {2}{G}: exile target creature card from a graveyard, then populate). Bot1's own Memnite is the
+# creature card: Bolted on turn 1 (Mox Ruby pays R), so it is in Bot1's graveyard. Turn 3 casts the Eulogist from five sources (Pearl, Ruby,
+# Emerald, Plains, Island). Abilities are paid from mana already in the pool, filled in the same step (the pool empties at the end of each step, CR 106.4).
+# Turn 5 (BeginCombat): Emerald is tapped in the main phase; Pearl, Plains and Ruby are untapped: three mana, all wrong colours: the ability
+# is refused for mana (CR 118.3, 602.2). Turn 7: only Emerald is untapped, one mana, short of {2}{G}: refused. Turn 9: Emerald, Pearl and Plains pay {2}{G} exactly, the Memnite is
+# exiled, and the pool is empty afterwards. No creature tokens exist, so populate makes nothing.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Selesnya Eulogist
+Lightning Bolt
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Selesnya Eulogist.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+! Bot1.Battlefield.Selesnya Eulogist.Activate(Bot1.Graveyard.Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+! Bot1.Battlefield.Selesnya Eulogist.Activate(Bot1.Graveyard.Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.BeginCombat]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Selesnya Eulogist.Activate(Bot1.Graveyard.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Exile = Memnite
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Count = 6
