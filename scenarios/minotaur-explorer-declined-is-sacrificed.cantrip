@@ -1,0 +1,25 @@
+# Minotaur Explorer's entry trigger: Bot1 declines the random discard, so the Explorer is sacrificed (CR 608.2c, 118.12, 701.21a).
+[Bot1 Deck]
+Black Lotus
+Minotaur Explorer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Minotaur Explorer.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Minotaur Explorer = (absent)
+Bot1.Graveyard = Minotaur Explorer; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Island
