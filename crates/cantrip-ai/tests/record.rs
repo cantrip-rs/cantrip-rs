@@ -19,21 +19,23 @@ const MODES: [InfoMode; 3] = [InfoMode::Full, InfoMode::Decklist, InfoMode::Hidd
 
 /// Answers the recorder skips, by "kind/why": a step with more options than a position's 128 tokens hold, where the
 /// encoder cuts the options past the cap (`cantrip_obs::encode`) and the one chosen is among those cut, makes no sample
-/// (`docs/known-issues.md`, KI-141). A creature type chosen from all of them (some 300): 166 answers of the whole
-/// corpus's 28,895 scenarios, at present. Cards chosen from hundreds: the permanents Ulamog, the Defiler's annihilator
+/// (`docs/known-issues.md`, KI-141). A creature type chosen from all of them (some 300): 347 answers of the whole
+/// corpus's 37,605 scenarios, at present. Cards chosen from hundreds: the permanents Ulamog, the Defiler's annihilator
 /// sacrifices past 255 (`ulamog-the-defiler-annihilates-past-255-counters-and-permanents`), the cards discarded to hand
-/// size from a hand of 267, the targets of an "any number" slot among 730 creatures and a craft's materials among as many
+/// size from a hand of 267, the targets of an "any number" slot among 730 creatures, a craft's materials among as many and
+/// the order of the 216 triggers of Guide of Souls for tokens entering together
 /// (the past-255 scenarios `scenarios_that_once_failed_record` lists): every pick of the answer that falls past the first
 /// options of its step. A play taken where the naive guess reads it as unpayable (`looks_payable`), which the AI never tries
 /// and so has no place for (`ask_of`): a player may take any play offered and pay it
 /// (`songcrafter-mages-harmonize-casts-spoils-of-war-for-its-defined-x-with-ashling-rimebounds-mana-tapping-nothing`).
-const EXPECTED: [&str; 6] = [
+const EXPECTED: [&str; 7] = [
     "Priority/taken where it looks unpayable",
     "ChooseSubtype/chosen option cut by the cap",
     "ChooseCards/chosen option cut by the cap",
     "DiscardToHandSize/chosen option cut by the cap",
     "ChooseTarget/chosen option cut by the cap",
     "Craft/chosen option cut by the cap",
+    "OrderTriggers/chosen option cut by the cap",
 ];
 
 fn root() -> PathBuf {
@@ -77,6 +79,8 @@ fn temp(name: &str) -> PathBuf {
 /// Records the scenarios `sample`, in a directory of its own (`name`), as the tests run at once.
 fn corpus(name: &str, sample: Vec<PathBuf>) {
     let failures = Mutex::new(Failures::new());
+    // A scenario each failure was seen in, to look at.
+    let seen_in = Mutex::new(std::collections::BTreeMap::<String, String>::new());
     let problems = Mutex::new(Vec::<String>::new());
     let totals = Mutex::new((0usize, 0usize, 0usize));
     let next: [std::sync::atomic::AtomicUsize; 3] = Default::default();
@@ -84,8 +88,8 @@ fn corpus(name: &str, sample: Vec<PathBuf>) {
     let dir = temp(name);
     std::thread::scope(|s| {
         for t in 0..threads {
-            let (sample, failures, problems, totals, next, dir) =
-                (&sample, &failures, &problems, &totals, &next, &dir);
+            let (sample, failures, seen_in, problems, totals, next, dir) =
+                (&sample, &failures, &seen_in, &problems, &totals, &next, &dir);
             std::thread::Builder::new()
                 .stack_size(256 << 20)
                 .spawn_scoped(s, move || {
@@ -101,6 +105,7 @@ fn corpus(name: &str, sample: Vec<PathBuf>) {
                             if mode == InfoMode::Full {
                                 let mut all = failures.lock().unwrap();
                                 for (k, n) in f {
+                                    seen_in.lock().unwrap().entry(k.clone()).or_insert_with(|| name.clone());
                                     *all.entry(k).or_default() += n;
                                 }
                             }
@@ -137,12 +142,13 @@ fn corpus(name: &str, sample: Vec<PathBuf>) {
     let _ = std::fs::remove_dir_all(&dir);
     let (games, samples, shards) = totals.into_inner().unwrap();
     let failures = failures.into_inner().unwrap();
+    let seen_in = seen_in.into_inner().unwrap();
     println!(
         "{} scenarios: {games} games recorded in three modes, {samples} samples, {shards} shards",
         sample.len()
     );
     for (k, n) in &failures {
-        println!("not recorded (Full): {n} x {k}");
+        println!("not recorded (Full): {n} x {k}, as in {}", seen_in[k]);
     }
     let problems = problems.into_inner().unwrap();
     for p in problems.iter().take(30) {
@@ -204,6 +210,9 @@ fn scenarios_that_once_failed_record() {
             "discard-to-hand-size-discards-every-card-past-255-over-the-maximum",
             "rabid-attack-targets-past-255-of-any-number-of-creatures",
             "altar-of-the-wretched-crafts-with-past-255-creatures",
+            // Triggers put on the stack in an order their controller chooses (CR 603.3b), 216 of them at once: the recorder
+            // skips each pick past the first options of its step (KI-141).
+            "guide-of-souls-banks-energy-past-255-and-pays-from-all-of-it",
         ]
         .iter()
         .map(|n| {
