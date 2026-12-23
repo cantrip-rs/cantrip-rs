@@ -1,0 +1,24 @@
+# "Enchant Island" (CR 702.5a, 303.4a): Genju of the Falls cannot target Bot1's Mountain, a permanent that is not an Island, so the
+# cast is refused; it then goes on the Island (CR 601.2c).
+
+[Bot1 Deck]
+Mountain
+Island
+Genju of the Falls
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Genju of the Falls.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Genju of the Falls.Cast(Bot1.Battlefield.Island)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Genju of the Falls.AttachedTo = Island
