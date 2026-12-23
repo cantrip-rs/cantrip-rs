@@ -1,0 +1,70 @@
+# Bot1 controls two Goblin Tokens and a Memnite, and Bot2 controls two Spirit Tokens. Populate chooses "a creature token you control" (CR
+# 701.36a): the Memnite is no token and the Spirits are not Bot1's, so both answers are refused and a Goblin is copied.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Dragon Fodder
+Wake the Reflections
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lingering Souls
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Lingering Souls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Wake the Reflections.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Memnite)
+! Bot1.Choose(Bot2.Battlefield.Spirit Token#1)
+Bot1.Choose(Goblin Token#1)
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot2.Battlefield.Count = 5
