@@ -1,0 +1,33 @@
+# "Deals 1 damage to any target": targeting Bot2's Wall of Stone, the trigger deals 1 to the Wall and Regisaur's 4 combat damage is unblocked,
+# so Bot2 goes from 20 to 16 (CR 115.1, 120.3, 510.2).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Raging Regisaur
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Regisaur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Raging Regisaur)
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Wall of Stone.Damage = 1

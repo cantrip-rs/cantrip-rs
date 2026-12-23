@@ -1,0 +1,8 @@
+{
+  "name": "Raging Regisaur",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, it deals 1 damage to any target."
+}
