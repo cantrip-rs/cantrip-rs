@@ -98,6 +98,20 @@ pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Artifact))
 }
 
+/// "If you would create one or more Treasure tokens" (CR 111.2, 614.1a): the player who creates a token is its controller, so
+/// whose they would be, and what they would be as created - a copy that is a Treasure counts (CR 707.2). The condition of Xorn
+/// and Jolene, the Plunder Queen, with `plus_a_treasure`. `tokens_under_your_control`, narrowed to Treasures.
+pub fn treasure_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    tokens_under_your_control(q, asker, proposal)
+        && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).has_subtype(Subtype::Treasure))
+}
+
+/// "... instead create those tokens plus an additional Treasure token" (CR 614.1a): one Treasure (CR 111.10a) more in the same
+/// event (`plus_one`). Xorn and Jolene, the Plunder Queen print it; each lists `tokens::TREASURE` in its `EXTRA`.
+pub fn plus_a_treasure(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus> {
+    vec![plus_one(q, me, &crate::tokens::TREASURE)]
+}
+
 /// "... those tokens plus a [token] are created instead" (CR 614.1a): one `token` for the event (`Plus::one`), the token
 /// the text of the replacement's source names now. "A token's subtypes and rules text are defined by the spell or ability
 /// that created the token. A text-changing effect that affects a token can change these characteristics" (CR 612.4), and
