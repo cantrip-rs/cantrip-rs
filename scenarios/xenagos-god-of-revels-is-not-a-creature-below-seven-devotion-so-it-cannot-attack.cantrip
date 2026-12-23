@@ -1,0 +1,53 @@
+# Xenagos, God of Revels: "As long as your devotion to red and green is less than seven, Xenagos isn't a creature." Xenagos's own
+# {R}{G} gives devotion 2, so it is not a creature on turn 5 and cannot be declared as an attacker. Ornithopter could attack, so Bot1 is asked for
+# attackers and Xenagos is refused among them.
+
+[Bot1 Deck]
+Xenagos, God of Revels
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Xenagos, God of Revels.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Xenagos, God of Revels.Types = Enchantment
+! Bot1.Attack(Xenagos, God of Revels > Bot2)
+Bot1.Attack()
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
