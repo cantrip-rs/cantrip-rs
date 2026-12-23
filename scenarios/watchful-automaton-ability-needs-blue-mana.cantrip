@@ -1,0 +1,40 @@
+# Watchful Automaton: "{2}{U}: Scry 1." On turn 3 Mox Jet, Mox Ruby, Mox Pearl make enough mana for the cost but none of it
+# blue, so the ability can't be paid for (CR 601.2g, 602.2b). With Mox Sapphire cast and its blue added it can, and the scry
+# puts the Mountain on the bottom.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Watchful Automaton
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Watchful Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Watchful Automaton.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Watchful Automaton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+[Expect]
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 16
