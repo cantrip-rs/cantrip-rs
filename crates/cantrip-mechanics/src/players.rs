@@ -34,6 +34,27 @@ pub fn each_in_turn(
     })
 }
 
+const MAY_SCRY_ONE: Question = Question::new("Scry", "scry 1?", "", "Scry 1", "Don't scry");
+
+/// "Each [of `players`] may scry 1" (CR 101.4, 608.2d, 701.22c): each of them, in the order given (turn order from the active
+/// player) and told what those before chose (CR 101.4b), says whether to; then those who accepted scry their own libraries, in the
+/// same order. Eager Construct ("each player") and Myr Custodian ("each opponent") print it.
+pub fn each_may_scry_one(g: &mut dyn Game, item: &StackItem, players: &[PlayerId]) -> Result<(), Suspend> {
+    let mut accepted: Vec<PlayerId> = Vec::new();
+    each_in_turn(g, players, |g, player| {
+        if crate::effects::ask_may(g, player, item.object, Purpose::Ask(&MAY_SCRY_ONE))? {
+            accepted.push(player);
+        }
+        Ok(())
+    })?;
+    for player in accepted {
+        if reached(g, player) {
+            crate::scry(g, player, item.object, 1)?;
+        }
+    }
+    Ok(())
+}
+
 /// A question asked inside `each_in_turn` that is not told to the other players: one whose meaning rests on a hidden card
 /// (`discard_two_unless_discarding`'s "discard one card of the quality", offered with none in hand too so that being asked
 /// says nothing, CR 400.2): telling which was answered would say what the hand holds. What it leads to - the cards then
