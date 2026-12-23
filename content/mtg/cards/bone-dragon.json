@@ -1,0 +1,11 @@
+{
+  "name": "Bone Dragon",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Dragon Skeleton",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\n{3}{B}{B}, Exile seven other cards from your graveyard: Return this card from your graveyard to the battlefield tapped.",
+  "keywords": [
+    "Flying"
+  ]
+}
