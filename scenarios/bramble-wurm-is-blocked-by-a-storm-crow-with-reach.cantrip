@@ -1,0 +1,55 @@
+# Bramble Wurm {6}{G} (7/6, Reach and Trample): Bot1 casts it on turn 1 with two Black Lotuses and a Forest (life 20 to 25). Bot2 casts
+# Storm Crow (1/2, flying) on turn 2. On turn 4 the Crow attacks Bot1 and the Wurm blocks it: only Reach lets it block a flier, so Bot1
+# takes no damage (stays 25), and the Crow (1/2) dies to the Wurm's 7 power.
+
+[Bot1 Deck]
+Bramble Wurm
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Storm Crow
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bramble Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Storm Crow > Bot1)
+Bot1.Block(Bramble Wurm > Storm Crow)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot2.Graveyard.Storm Crow.Power = 1
+Bot1.Battlefield.Bramble Wurm.Power = 7
