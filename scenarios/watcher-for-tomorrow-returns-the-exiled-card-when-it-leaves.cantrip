@@ -1,0 +1,46 @@
+# Watcher for Tomorrow enters tapped and hides Mox Ruby (hideaway 4, CR 702.75a). Bot2 Bolts the Watcher on turn 4; its "leaves the
+# battlefield" trigger puts the exiled card into Bot1's hand (CR 603.10a, 400.7). Bot1 then casts Mox Ruby from hand on turn 5.
+[Bot1 Deck]
+Island
+Island
+Watcher for Tomorrow
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Watcher for Tomorrow.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Watcher for Tomorrow)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Watcher for Tomorrow
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Exile.Count = 0
