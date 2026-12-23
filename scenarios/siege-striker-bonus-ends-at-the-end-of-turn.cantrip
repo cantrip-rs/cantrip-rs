@@ -1,0 +1,37 @@
+# Siege Striker: the +1/+1 for each creature tapped is until end of turn. Bot1 taps Memnite and Ornithopter on turn 3 and the Striker
+# is a 3/3 in combat (Bot2 20 -> 14); on turn 5 it is a 1/1 again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Siege Striker
+Memnite
+Ornithopter
+Island x17
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Siege Striker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Siege Striker)
+Bot1.Choose(Memnite; Ornithopter)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Siege Striker.Power = 1
+Bot1.Battlefield.Siege Striker.Toughness = 1
+Bot2.Life = 14
