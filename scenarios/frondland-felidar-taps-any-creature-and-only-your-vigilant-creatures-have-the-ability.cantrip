@@ -1,0 +1,67 @@
+# Frondland Felidar (CR 613.1f, 602.2, 702.20): "Creatures you control with vigilance have "{1}, {T}: Tap target creature."" On turn 3 Bot1's
+# Memnite, without vigilance, has no such ability; Felidar, which has vigilance, can't target a land, and taps Bot2's Ornithopter for exactly
+# {1}. On turn 4 Bot2's Alpine Watchdog has vigilance but is not Bot1's, so it has none either. On turn 5 Felidar taps Bot1's own Memnite.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Frondland Felidar
+Memnite
+Island x20
+[Bot2 Deck]
+Plains
+Mox Pearl
+Alpine Watchdog
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frondland Felidar.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Alpine Watchdog.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Ornithopter)
+! Bot1.Battlefield.Frondland Felidar.Activate(Bot2.Battlefield.Plains)
+Bot1.Battlefield.Frondland Felidar.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+? Bot1.Battlefield.Frondland Felidar.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+! Bot2.Battlefield.Alpine Watchdog.Activate(Bot1.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Frondland Felidar.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
