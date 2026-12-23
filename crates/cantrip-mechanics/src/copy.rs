@@ -339,6 +339,23 @@ pub fn copy_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     crate::choose::cast_any_number_free(g, item.controller, item.object, &copies)
 }
 
+/// "X is the mana value of that card", the exiled card (CR 107.3c, 202.3), read as the total cost is determined (CR 601.2f, 602.2b).
+/// With several cards exiled with the source, X is the sum of their mana values (CR 607.3). With none, X is undefined and can't be
+/// paid (the Prototype Portal ruling), which is the ability's condition to state (`triggers::a_card_is_exiled_with_this`). Soul
+/// Foundry and Prototype Portal print it.
+pub fn exiled_card_mana_value(q: &dyn Query, asker: &Asker, _: &[Target]) -> u32 {
+    q.exiled_with(q.linked_to(asker)).iter().map(|&card| q.mana_value(card)).sum()
+}
+
+/// "Create a token that's a copy of the exiled card" (CR 707.2, 111.1): one token of each card exiled with the source (CR 607.2a,
+/// 607.3), all together, for the ability's controller, whether or not the source is still there. Nothing if the card has left exile
+/// (the rulings). Soul Foundry and Prototype Portal print it.
+pub fn create_token_copy_of_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let copies: Vec<(Copiable, PlayerId)> = g.exiled_with(g.linked(item)).into_iter().map(|card| (g.copiable_values(card), item.controller)).collect();
+    g.create_token_copies_together(&copies)?;
+    Ok(())
+}
+
 /// "Create a token that's a copy of target [permanent]" (CR 707.2, 111.1): the copiable values of the first target, for
 /// the ability's or spell's controller. Nothing happens if that target is no longer legal (CR 608.2b). Esika's Chariot,
 /// Octomancer, Three Steps Ahead and Caretaker's Talent print it.
