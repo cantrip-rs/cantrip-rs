@@ -1,0 +1,11 @@
+{
+  "name": "Soul of Theros",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Avatar",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Vigilance\n{4}{W}{W}: Creatures you control get +2/+2 and gain first strike and lifelink until end of turn.\n{4}{W}{W}, Exile this card from your graveyard: Creatures you control get +2/+2 and gain first strike and lifelink until end of turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

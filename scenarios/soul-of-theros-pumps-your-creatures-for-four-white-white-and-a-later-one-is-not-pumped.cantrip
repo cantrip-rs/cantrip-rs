@@ -1,0 +1,101 @@
+# Soul of Theros (6/6 vigilance, {4}{W}{W}): "{4}{W}{W}: Creatures you control get +2/+2 and gain first strike and lifelink until end of
+# turn." Cast on turn 11 with six Plains (a Soul with too little mana, asked on the same turn, is refused). On turn 13 two Savannah Lions
+# are cast with two of seven Plains, leaving five untapped: the pump, which costs six, is refused. On turn 15 six of eight Plains pay for
+# it: Soul is 8/8 and Ornithopter#1 2/4 with first strike, flying and lifelink. An Ornithopter cast after it is 0/2 without them,
+# Bot2's Ornithopter stays 0/2 with flying only, and on turn 17 everything is back to base.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Soul of Theros
+Ornithopter
+Ornithopter
+Savannah Lions
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Hand.Soul of Theros.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Soul of Theros.Activate(Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Soul of Theros.Activate(Mana: short)
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Battlefield.Soul of Theros.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul of Theros.Power = 8
+? Bot1.Battlefield.Soul of Theros.Toughness = 8
+? Bot1.Battlefield.Soul of Theros.Keywords = FirstStrike; Lifelink; Vigilance
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Keywords = FirstStrike; Flying; Lifelink
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T17 Bot1.Main1]
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Soul of Theros.Power = 6
+Bot1.Battlefield.Soul of Theros.Keywords = Vigilance
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#1.Keywords = Flying
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
