@@ -1,0 +1,35 @@
+# Dorothea, Vengeful Victim attacks and deals 4 combat damage; it is still there in the combat damage step, and is
+# sacrificed at end of combat (CR 603.7).
+
+[Bot1 Deck]
+Gleemox x2
+Dorothea, Vengeful Victim
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Dorothea, Vengeful Victim.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dorothea, Vengeful Victim.Keywords = Flying
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Dorothea, Vengeful Victim > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 16
+? Bot1.Battlefield.Dorothea, Vengeful Victim.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Dorothea, Vengeful Victim = (absent)
+Bot1.Graveyard = Dorothea, Vengeful Victim
+Bot2.Life = 16

@@ -1,0 +1,39 @@
+# Dorothea, Vengeful Victim blocks and kills Memnite, survives the combat damage step with 1 damage, and is sacrificed
+# at end of combat.
+
+[Bot1 Deck]
+Gleemox x2
+Dorothea, Vengeful Victim
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Dorothea, Vengeful Victim.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Dorothea, Vengeful Victim > Memnite)
+[T4 Bot2.CombatDamage]
+? Bot1.Battlefield.Dorothea, Vengeful Victim.Damage = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Dorothea, Vengeful Victim
+Bot2.Graveyard = Memnite
+Bot1.Life = 20
