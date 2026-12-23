@@ -1,0 +1,11 @@
+{
+  "name": "Demonic Taskmaster",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nAt the beginning of your upkeep, sacrifice a creature other than this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
