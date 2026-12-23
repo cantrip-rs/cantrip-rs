@@ -3644,6 +3644,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         power: c.power,
         toughness: c.toughness,
         base_power: c.base_power,
+        base_toughness: c.base_toughness,
         keywords: c.keywords,
         toxic: c.toxic,
         // Every quality, whichever Auras an instance spares (`Chars::as_known`).

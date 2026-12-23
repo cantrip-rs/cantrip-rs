@@ -3084,6 +3084,8 @@ pub struct LastKnown {
     pub toughness: Option<i32>,
     /// Its base power as it last had it (`Chars::base_power`).
     pub base_power: Option<i32>,
+    /// Its base toughness as it last had it (`Chars::base_toughness`).
+    pub base_toughness: Option<i32>,
     pub keywords: Keywords,
     /// Its total toxic value as it last had it (CR 702.164b).
     pub toxic: u16,

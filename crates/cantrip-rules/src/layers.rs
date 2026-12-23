@@ -784,6 +784,7 @@ fn noncreature_permanent_pt(state: &GameState, id: ObjectId, stop: Layer, chars:
         chars.power = None;
         chars.toughness = None;
         chars.base_power = None;
+        chars.base_toughness = None;
     }
 }
 
@@ -1391,14 +1392,16 @@ fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
     if layer == Layer::Ability && chars.is(CardType::Battle) {
         intrinsic_siege(cx.cards, chars);
     }
-    // CR 613.4a, 613.4b: layers 7a and 7b are done, and nothing of 7c has applied: this is its base power. A creature neither
-    // they nor its card gave a value is 0/0 (CR 208.5), which its counters and the rest of 7c modify.
+    // CR 613.4a, 613.4b: layers 7a and 7b are done, and nothing of 7c has applied: these are its base power and base
+    // toughness. A creature neither they nor its card gave a value is 0/0 (CR 208.5), which its counters and the rest of 7c
+    // modify.
     if layer == Layer::PtModify {
         if chars.is(CardType::Creature) {
             chars.power.get_or_insert(0);
             chars.toughness.get_or_insert(0);
         }
         chars.base_power = chars.power;
+        chars.base_toughness = chars.toughness;
     }
     if o.has_counters && layer == Layer::PtModify {
         counters(o.obj, chars);
@@ -1817,6 +1820,7 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         toughness: pt.map(|(_, t)| t).or(def.toughness),
         // Until layer 7c notes what 7a and 7b made it (`starting`), and for good on an object nothing acts on (`bare`).
         base_power: pt.map(|(p, _)| p).or(def.power),
+        base_toughness: pt.map(|(_, t)| t).or(def.toughness),
         // CR 612.4: the land type of a token's landwalk is the text's that made it (CR 612.2).
         keywords: Keywords(words.keywords(printed_keywords).0 | extra_keywords.0),
         // CR 612.4: a color word of a token's text is the text's that made it.
@@ -4777,6 +4781,7 @@ mod tests {
             power: Some(1),
             toughness: Some(4),
             base_power: Some(1),
+            base_toughness: Some(4),
             keywords: Keywords::NONE,
             protection: ColorSet::NONE,
             protection_spared: SparedProtection::NONE,

@@ -22,6 +22,8 @@ pub struct Chars {
     /// settled in the finished characteristics and in a read from 7c on; a static ability's read in an earlier layer finds
     /// the copiable value. `None` where `power` is none for having no power at all (CR 208.3).
     pub base_power: Option<i32>,
+    /// Its base toughness, noted with `base_power` and settled where that is.
+    pub base_toughness: Option<i32>,
     pub keywords: Keywords,
     /// Protection from these colors (CR 702.16a), from instances that remove every Aura with the color (CR 702.16c). The
     /// colors of the instances that spare some Auras are `protection_spared`'s; `protection_colors` is every color.
@@ -320,6 +322,7 @@ impl Chars {
         power: None,
         toughness: None,
         base_power: None,
+        base_toughness: None,
         keywords: Keywords::NONE,
         protection: ColorSet::NONE,
         protection_spared: SparedProtection::NONE,
@@ -372,6 +375,7 @@ impl Chars {
         self.power = last.power;
         self.toughness = last.toughness;
         self.base_power = last.base_power;
+        self.base_toughness = last.base_toughness;
         self.keywords = last.keywords;
         self.toxic = last.toxic;
         // What an instance spares matters to an Aura attached to it alone (CR 702.16n), never to what was: its last-known
@@ -400,6 +404,12 @@ impl Chars {
     /// Recruiter print it. An object with no power has neither.
     pub fn power_above_base(&self) -> bool {
         matches!((self.power, self.base_power), (Some(power), Some(base)) if power > base)
+    }
+
+    /// "With base power and toughness [power]/[toughness]" (CR 208.4b): both as `base_power` says, whatever counters and other
+    /// effects have made of its power and toughness since. An object with no power or toughness has neither.
+    pub fn has_base_power_and_toughness(&self, power: i32, toughness: i32) -> bool {
+        self.base_power == Some(power) && self.base_toughness == Some(toughness)
     }
 
     pub fn has(&self, k: Keyword) -> bool {
