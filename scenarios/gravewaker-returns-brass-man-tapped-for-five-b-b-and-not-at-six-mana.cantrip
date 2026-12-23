@@ -1,0 +1,103 @@
+# Gravewaker: "{5}{B}{B}: Return target creature card from your graveyard to the battlefield tapped." Bot2's Lightning Bolt kills
+# Brass Man (a creature card) on turn 2, so it is in Bot1's graveyard. Bot1 casts Gravewaker on turn 7 with six sources (Mox Jet,
+# Mox Sapphire, four Swamps). Its ability is refused with six mana (Mana: short, CR 602.2b, 118.3). On turn 9 a seventh source
+# (Island) pays {5}{B}{B} exactly: Mox Jet and a Swamp give the two black, the rest give the five generic. The pool is empty
+# afterwards, and Brass Man returns tapped (not haste, not untapped).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Brass Man
+Swamp
+Mox Sapphire
+Gravewaker
+Swamp
+Swamp
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x6
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Brass Man.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brass Man)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brass Man
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Gravewaker.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Gravewaker.Power = 5
+? Bot1.Battlefield.Gravewaker.Keywords = Flying
+! Bot1.Battlefield.Gravewaker.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Gravewaker.Activate(Target: Brass Man; Cost: short)
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Gravewaker.Activate(Target: Mox Jet)
+Bot1.Battlefield.Gravewaker.Activate(Target: Brass Man)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 0
+? Bot1.Battlefield.Brass Man.Tapped = True
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Swamp; Swamp; Swamp; Swamp; Island; Gravewaker; Brass Man
+Bot1.Mana =
