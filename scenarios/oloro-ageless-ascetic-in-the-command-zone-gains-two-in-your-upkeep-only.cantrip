@@ -1,0 +1,31 @@
+# With Oloro in the command zone only his third ability functions. Bot1's turn-1 upkeep gains 2 life (40 to 42), once,
+# and the life gained offers no payment. Bot2's upkeep gains nothing.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Oloro, Ageless Ascetic
+
+[Bot1 Deck]
+Gleemox
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 42
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 44
+Bot2.Life = 40
+Bot1.Command = Oloro, Ageless Ascetic
