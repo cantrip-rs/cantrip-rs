@@ -1,0 +1,45 @@
+# "Blue" is a word of Kraken's Eye's text (CR 612.2). Sleight of Mind turns it into red: Bot1's blue spell then puts nothing on the stack, and
+# its red spell (Raging Goblin) does; Bot1 accepts and gains 1 (20 -> 21).
+
+[Bot1 Deck]
+Black Lotus
+Kraken's Eye
+Mox Sapphire
+Mox Ruby
+Sleight of Mind
+Cloud Sprite
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kraken's Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Kraken's Eye)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Hand.Cloud Sprite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21

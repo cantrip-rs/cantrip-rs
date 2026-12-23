@@ -1,0 +1,6 @@
+{
+  "name": "Kraken's Eye",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a blue spell, you may gain 1 life."
+}
