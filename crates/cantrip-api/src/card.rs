@@ -4086,6 +4086,12 @@ pub enum PlayRule {
     /// plot cost the card prints too, each its own option (the card's rulings: "using its own plot cost or the plot cost given
     /// to it by Fblthp"). Offered as the player's own special actions are (`PLAYER_SPECIAL_ACTION`), at sorcery timing.
     LibraryTopPlot,
+    /// "Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to its mana cost reduced by
+    /// {2}" (CR 702.143a, 116.2h): Bohn, Beguiling Balladeer. Foretell's special action is taken on such a card any time its
+    /// owner has priority during their turn, for {2}, and the card is cast on a later turn for that cost, whether or not the
+    /// rule still applies then (the rulings on Dream Devourer). Offered as the player's own special actions are
+    /// (`PLAYER_SPECIAL_ACTION`).
+    HandForetell,
     /// "You may look at the top card of your library any time" (CR 401.2): the player sees it whenever they could look, which
     /// the host shows them. Bolas's Citadel, Mystic Forge, Case of the Locked Hothouse (solved).
     LookAtLibraryTop,

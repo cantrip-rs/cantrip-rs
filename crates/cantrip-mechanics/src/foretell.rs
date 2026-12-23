@@ -4,7 +4,8 @@
 //!
 //! A card with foretell sets `foretell: Some(cost)` and lists `ABILITY`. The card is exiled face down (CR 702.143a; only
 //! its owner may look at it) and its owner may cast it from there for the foretell cost on any later turn, with the card's
-//! ordinary timing. "If this spell was foretold" is `was_foretold`, and "it becomes foretold" is `become_foretold`.
+//! ordinary timing. "If this spell was foretold" is `was_foretold`, and "it becomes foretold" is `become_foretold`. Foretell given
+//! to the cards in a player's hand is a rule of the permanent that gives it (`PlayRule::HandForetell`: Bohn, Beguiling Balladeer).
 
 use cantrip_api::*;
 
