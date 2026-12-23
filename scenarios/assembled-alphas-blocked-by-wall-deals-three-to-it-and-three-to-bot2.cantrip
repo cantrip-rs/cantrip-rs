@@ -1,0 +1,45 @@
+# "Whenever this creature blocks or becomes blocked by a creature, it deals 3 damage to that creature and 3 to its controller": Wall of
+# Stone blocks Alphas, so the trigger deals 3 to the Wall and 3 to Bot2 (20 to 17), and the Wall dies to 5 combat + 3 damage (CR 509.3d,
+# 120.3, 704.5g). Alphas takes nothing from a 0-power Wall.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Assembled Alphas
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Assembled Alphas.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Assembled Alphas)
+Bot2.Block(Wall of Stone > Assembled Alphas)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Damage = 3
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Wall of Stone; Black Lotus
