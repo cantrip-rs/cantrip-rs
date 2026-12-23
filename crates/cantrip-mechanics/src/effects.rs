@@ -3454,6 +3454,22 @@ pub fn may_return_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Re
     Ok(())
 }
 
+/// The question of a "you may put target ... card from your graveyard on top of your library", for a card that does more once it
+/// is answered (Lagonna-Band Storyteller); `may_put_first_target_on_top_of_library` asks it for the others.
+pub const MAY_PUT_TARGET_ON_TOP: Question =
+    Question::new("MayPutTargetOnTop", "put the target card on top of your library?", "", "Put it on top", "Leave it");
+
+/// "You may put target ... card from your graveyard on top of your library" (CR 401.4, 608.2d): asked on resolution; the first
+/// target goes to the top of its owner's library only if it is still a legal target and the answer is yes. Mystic Sanctuary,
+/// Mortuary Mire, Dukhara Scavenger and Bloodwater Entity print it.
+pub fn may_put_first_target_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_PUT_TARGET_ON_TOP))? {
+        g.put_into_library(&[card], LibraryPlace::Top);
+    }
+    Ok(())
+}
+
 /// "Return target [permanent] to its owner's hand" (CR 400.3): the ability's or
 /// spell's first target, nothing at all if it is no longer a legal target (CR 608.2b). A token that is returned ceases to
 /// exist (CR 111.7). Aether Spellbomb, Banishing Knack, Karakas, Mystic Confluence, Brazen Borrower's Petty Theft and
