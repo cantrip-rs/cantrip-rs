@@ -1,0 +1,45 @@
+# Flying Drone: on turn 4 neither the Ornithopter that entered under Bot1's control on turn 1 nor the one that enters under Bot2's
+# control this turn makes the ability cheaper, so {1}{U} is paid. Bot1 draws Shock and discards it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Flying Drone
+Ornithopter
+Swamp
+Swamp
+Swamp
+Swamp
+Shock
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flying Drone.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Flying Drone.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+
+[Expect]
+Bot1.Graveyard = Shock
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp
+Bot1.Battlefield.Flying Drone.Tapped = true

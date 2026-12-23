@@ -1,0 +1,57 @@
+# Flying Drone: with haste from Lightning Greaves it can activate the turn it enters, but its own entering does not make the ability cheaper:
+# it must be another creature. Ornithopter enters and is killed by Shock. It entered this turn all the same, so the ability is free.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Flying Drone
+Lightning Greaves
+Ornithopter
+Shock
+Mountain
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Lightning Greaves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flying Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Bot1.Battlefield.Flying Drone)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Flying Drone.Activate(Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Flying Drone.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Black Lotus)
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Ornithopter; Shock
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Flying Drone.Tapped = true

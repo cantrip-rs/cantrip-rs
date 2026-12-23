@@ -1,0 +1,12 @@
+{
+  "name": "Flying Drone",
+  "manaCost": "{1}{U}",
+  "type": "Artifact Creature — Robot Scout",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying, vigilance\n{1}{U}, {T}: Draw a card, then discard a card. This ability costs {1}{U} less to activate if another creature with flying entered the battlefield under your control this turn.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
