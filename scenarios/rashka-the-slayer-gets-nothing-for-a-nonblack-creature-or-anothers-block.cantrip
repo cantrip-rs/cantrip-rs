@@ -1,0 +1,46 @@
+# Rashka's ability wants Rashka herself to block a black creature. Here she blocks Memnite, a colorless one, while Bot2's own Memnite
+# blocks the black Walking Corpse: nothing triggers, and Rashka stays a 3/3.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Walking Corpse
+Memnite
+Island x16
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Rashka the Slayer
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rashka the Slayer.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Walking Corpse > Bot2; Memnite > Bot2)
+Bot2.Block(Rashka the Slayer > Memnite; Memnite > Walking Corpse)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Rashka the Slayer.Power = 3
+? Bot2.Battlefield.Rashka the Slayer.Toughness = 3
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Memnite; Black Lotus
