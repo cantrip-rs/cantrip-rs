@@ -1,0 +1,53 @@
+# Skull Collector's "black" is a color word in its rules text, so Sleight of Mind can change it (CR 612.2). With it changed
+# to red the upkeep trigger returns a RED creature: the black Skull Collector itself is refused and the red Crimson Kobolds
+# returns.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Skull Collector
+Crimson Kobolds
+Mox Sapphire
+Sleight of Mind
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skull Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Skull Collector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Skull Collector)
+Bot1.Choose(Crimson Kobolds)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Skull Collector.Power = 3

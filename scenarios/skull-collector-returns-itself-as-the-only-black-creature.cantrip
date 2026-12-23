@@ -1,0 +1,39 @@
+# Skull Collector's upkeep trigger chooses "a black creature you control" on resolution (not optional, nothing targeted). It is
+# Bot1's only black creature, so it returns itself to hand at Bot1's upkeep (CR 603.2, 608.2d); the Mox Jet, Mox Pearl and Swamp stay.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Skull Collector
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skull Collector.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Skull Collector)
+[T3 Bot1.Main1]
+? Bot1.Hand.Skull Collector.Power = 3
+
+[Expect]
+Bot1.Hand.Skull Collector.Power = 3
+Bot1.Battlefield = Mox Jet; Mox Pearl; Swamp
