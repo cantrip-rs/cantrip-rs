@@ -1,0 +1,70 @@
+# Death Pits of Rath is cast on turn 7; on turn 9 Memnite is blocked by Bot2's Carrion Wall, which is dealt 1 damage and survives, so its regeneration shield (activated first) is still there when Death Pits destroys it: the shield does not save it.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Death Pits of Rath
+Swamp x8
+
+[Bot2 Deck]
+Carrion Wall
+Swamp x4
+Plains x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Carrion Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Death Pits of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Carrion Wall.Activate
+Bot2.Block(Carrion Wall > Memnite)
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Carrion Wall
