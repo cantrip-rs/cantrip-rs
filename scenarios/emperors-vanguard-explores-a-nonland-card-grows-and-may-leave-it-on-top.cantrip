@@ -1,0 +1,57 @@
+# Emperor's Vanguard explores a nonland card (CR 701.44a) after its 4 combat damage to Bot2 (20 to 16). Bot1's turn-3 draw takes the Island
+# filler, so the Lightning Bolt is on top: nonland, so the Vanguard gets a +1/+1 counter (a 5/4) and Bot1 declines to put the Bolt into the
+# graveyard: it stays on top of the library and nothing reaches the hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Emperor's Vanguard
+Island
+Island
+Island
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Emperor's Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Emperor's Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Lightning Bolt
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Emperor's Vanguard.Power = 5
+Bot1.Battlefield.Emperor's Vanguard.Toughness = 4
+Bot1.Battlefield.Emperor's Vanguard.Counters.PlusOnePlusOne = 1
+Bot1.Revealed = Lightning Bolt
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 0
+Stack.Count = 0

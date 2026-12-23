@@ -1,0 +1,65 @@
+# Emperor's Vanguard (4/3) is blocked by Grizzly Bears (2/2): no combat damage reaches Bot2 (CR 510.1c), so the "deals combat damage to a player"
+# trigger never happens and nothing is revealed. The Bears die to the Vanguard's 4 damage and the Vanguard survives with 2 damage; the Plains under
+# Bot1's turn-3 draw filler stays on top of the library, the hand is just the three Islands, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Emperor's Vanguard
+Island
+Island
+Island
+Plains
+Island x11
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Emperor's Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Emperor's Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Emperor's Vanguard)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Emperor's Vanguard.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 12
+Stack.Count = 0
