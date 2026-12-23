@@ -1,0 +1,31 @@
+# Plow Through Reito ({1}{W}): its target is a creature (CR 115.1), so with no creature on the battlefield it cannot be cast even
+# though Bot1 has the mana: two Plains and Sol Ring are untapped on turn 3, and the cast is refused for want of a target alone.
+# An optional-target break would allow the cast.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Savannah Lions
+Plow Through Reito
+Plains
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Plow Through Reito.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard.Count = 0
