@@ -1,0 +1,8 @@
+{
+  "name": "Oil-Gorger Troll",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Phyrexian Troll Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 3 life. Then if you control a permanent with an oil counter on it, draw a card."
+}

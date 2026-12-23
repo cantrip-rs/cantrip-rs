@@ -1,0 +1,62 @@
+# Oil-Gorger Troll: "When this creature enters, you gain 3 life. Then if you control a permanent with an oil counter on it, draw a
+# card." Urabrask's Forge puts an oil counter on itself at the beginning of Bot1's combat on turn 1, so on turn 3 the Troll gains 3
+# life and Bot1 draws one card (CR 119.3, 608.2c).
+
+[Bot1 Deck]
+Oil-Gorger Troll
+Black Lotus
+Urabrask's Forge
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Forest
+Forest
+Shock
+Grizzly Bears
+Hill Giant
+Lightning Bolt
+Forest x5
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Urabrask's Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Urabrask's Forge.Counters.Oil = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Oil-Gorger Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand = Shock
