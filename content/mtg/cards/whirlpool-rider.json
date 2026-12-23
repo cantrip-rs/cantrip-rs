@@ -1,0 +1,8 @@
+{
+  "name": "Whirlpool Rider",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, shuffle the cards from your hand into your library, then draw that many cards."
+}
