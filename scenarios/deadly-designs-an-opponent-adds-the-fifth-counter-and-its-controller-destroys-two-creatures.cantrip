@@ -1,0 +1,86 @@
+# Deadly Designs: "Any player may activate this ability" and "When there are five or more plot counters on this enchantment, sacrifice it. If you
+# do, destroy up to two target creatures" (CR 602.2, 603.8, 701.21a). Bot1 puts four counters on it and nothing triggers. Bot2 puts the fifth,
+# and the ability is still Bot1's: Bot1 picks the targets. Bot2's Mox and a third creature are refused, and Memnite and Ornithopter are destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Deadly Designs
+Black Lotus
+Black Lotus
+Sol Ring
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Memnite
+Ornithopter
+Grizzly Bears
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deadly Designs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadly Designs.Counters.Plot = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadly Designs.Counters.Plot = 4
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Deadly Designs.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+? Bot1.Battlefield.Deadly Designs.Counters.Plot = 5
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Graveyard = Deadly Designs; Black Lotus
+Bot2.Graveyard = Ornithopter; Memnite
+Bot2.Battlefield.Grizzly Bears.Power = 2
