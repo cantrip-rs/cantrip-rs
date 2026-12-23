@@ -1,0 +1,6 @@
+{
+  "name": "Racecourse Fury",
+  "manaCost": "{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Target creature gains haste until end of turn.\""
+}
