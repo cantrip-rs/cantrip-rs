@@ -1,0 +1,45 @@
+# Cemetery Tampering hides Mox Ruby (hideaway 5, CR 702.75a). Its upkeep trigger lets Bot1 mill three cards and then play the exiled
+# card only if its graveyard has twenty or more cards (CR 603.5, 608.2c). Turn 7 (upkeep, before the draw): Bot1 declines the mill, so the library is untouched.
+# The graveyard is far below twenty, so the play is never offered even after a mill (see the second scenario for the accepted mill).
+[Bot1 Deck]
+Swamp
+Cemetery Tampering
+Swamp
+Swamp
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Cemetery Tampering.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island; Island)
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Turn = 7
+Exile.Count = 1
+Bot1.Library.Count = 20

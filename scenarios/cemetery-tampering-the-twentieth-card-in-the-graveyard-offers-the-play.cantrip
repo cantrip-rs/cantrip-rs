@@ -1,0 +1,44 @@
+# Cemetery Tampering (CR 608.2c, 118.9): Black Lotus, a Shock and six accepted mills of three put exactly twenty cards in Bot1's graveyard, so
+# the exiled Serra Angel is played for free. (One card fewer is cemetery-tampering-nineteen-cards-in-the-graveyard-offer-no-play.)
+
+[Bot1 Deck]
+Black Lotus
+Cemetery Tampering
+Mox Ruby
+Shock
+Island x3
+Serra Angel
+Island x40
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cemetery Tampering.Cast
+Bot1.Arrange(Serra Angel | Island; Island; Island; Island)
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T5 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T11 Bot1.Upkeep]
+Bot1.Accept
+[T13 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Accept
+[T13 Bot1.Draw]
+
+[Expect]
+Turn = 13
+Bot1.Graveyard.Count = 20
+Exile.Count = 0
+Bot1.Battlefield.Serra Angel.Power = 4
