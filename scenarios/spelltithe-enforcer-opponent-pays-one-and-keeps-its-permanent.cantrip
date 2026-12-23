@@ -1,0 +1,42 @@
+# Bot2 casts Black Lotus with its Mountain untapped and pays {1} for the Enforcer's ability, so it sacrifices nothing: the Mountain and the Lotus both stay.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spelltithe Enforcer
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spelltithe Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Black Lotus; Mountain
+Bot2.Mana =
+Bot1.Life = 20
