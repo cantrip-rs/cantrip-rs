@@ -1,0 +1,33 @@
+# Zombie Ogre: "a creature", not one of yours: Bot1's Shock kills Bot2's Memnite on turn 3, and Bot1 ventures at the end step.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zombie Ogre
+Mox Ruby
+Shock
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Dungeon = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.End]
+Bot1.Modes(Tomb of Annihilation)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
