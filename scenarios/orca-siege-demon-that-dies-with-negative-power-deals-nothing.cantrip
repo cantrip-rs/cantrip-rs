@@ -1,0 +1,69 @@
+# Orca, Siege Demon wears Bot2's three Weaknesses (-2/-1 each) and is -1/2 as Lightning Bolt kills it. It deals no damage
+# (CR 107.1b), and as each target would need a share of at least 1 (CR 601.2d), Bot1 is not asked for any: the trigger
+# resolves without a target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Orca, Siege Demon
+Mountain
+Lightning Bolt
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Weakness
+Weakness
+Weakness
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orca, Siege Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Orca, Siege Demon)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Orca, Siege Demon)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Orca, Siege Demon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Orca, Siege Demon.Power = -1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Orca, Siege Demon)
+Bot1.Pass
+Bot2.Pass
+? Stack = Orca, Siege Demon
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Graveyard = Orca, Siege Demon; Lightning Bolt; Black Lotus; Black Lotus
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
