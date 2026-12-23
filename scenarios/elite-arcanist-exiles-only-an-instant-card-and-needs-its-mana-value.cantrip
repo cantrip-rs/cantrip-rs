@@ -1,0 +1,66 @@
+# Elite Arcanist's enters trigger takes an instant card: Boltwave, a sorcery card, and Memnite are refused, and Lightning Strike
+# (mana value 2) is exiled. X is that mana value and not a choice, so on turn 3 the ability is refused with one mana. On turn 5
+# it costs {2}, and the copy deals 3 damage to Bot2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Elite Arcanist
+Boltwave
+Lightning Strike
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Variant]
+Bot1: hand 8
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Elite Arcanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Boltwave)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Lightning Strike)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Elite Arcanist.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Elite Arcanist.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Strike
