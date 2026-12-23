@@ -1,0 +1,43 @@
+# Dawnhart Geist (1/3) is on Bot1's battlefield. On turn 2 Bot2 casts Crusade with Mox Pearl and Plains. Dawnhart Geist triggers only
+# on its controller's enchantment spells, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Dawnhart Geist
+Island x21
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Crusade
+Island x20
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dawnhart Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Crusade.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
