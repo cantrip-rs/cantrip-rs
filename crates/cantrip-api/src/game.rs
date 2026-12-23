@@ -1924,6 +1924,8 @@ pub trait Game: Query {
     fn random(&mut self, bound: u32) -> u32;
     /// `player` rolls a die with this many sides (CR 706.2) and the roll is recorded as `Event::DieRolled`, which
     /// triggers "whenever you roll a die". The natural result is the face, 1 to `sides`; it is the result too.
+    /// An effect may have the player roll more dice and ignore the lowest of them (CR 706.6, `CardDef::dice_rules`): the roll
+    /// returned and recorded is the one not ignored.
     fn roll_die(&mut self, player: PlayerId, sides: u32) -> Roll {
         self.roll_die_modified(player, sides, 0)
     }
