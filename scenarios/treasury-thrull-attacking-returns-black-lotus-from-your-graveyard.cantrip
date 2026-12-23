@@ -1,0 +1,52 @@
+# Treasury Thrull: "Whenever this creature attacks, you may return target artifact, creature, or enchantment card from your graveyard to your
+# hand." Turn 1, Bot1 casts Treasury Thrull from Black Lotus's three white, Mox Jet's black, Mox Pearl and Mox Ruby; Black Lotus is sacrificed
+# for its mana, so it is an artifact card in Bot1's graveyard. Turn 3, Treasury Thrull attacks and Bot1 accepts: Black Lotus returns to hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Treasury Thrull
+Memnite
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treasury Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Attack(Treasury Thrull > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard =
+? Bot1.Hand = Black Lotus; Memnite; Plains; Plains
+
+[Expect]
+Bot1.Hand = Black Lotus; Memnite; Plains; Plains
+Bot1.Graveyard =
+Stack.Count = 0

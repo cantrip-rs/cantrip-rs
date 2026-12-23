@@ -1,0 +1,82 @@
+# Treasury Thrull, "target artifact, creature, or enchantment card from your graveyard": Turn 1 Bot1 casts Treasury Thrull from Black Lotus,
+# Mox Jet, Mox Pearl and Mox Ruby (the Lotus is sacrificed, an artifact card in the graveyard). Bot2 casts Memnite on turn 2. On turn 3
+# Bot1 casts Pacifism on Memnite and Lightning Bolts Memnite: Pacifism goes to Bot1's graveyard. Treasury Thrull attacks; Bot1 targets
+# Pacifism, an enchantment card, and accepts: Pacifism returns to hand. Black Lotus stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Treasury Thrull
+Pacifism
+Lightning Bolt
+Plains
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treasury Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pacifism.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Pacifism; Lightning Bolt; Black Lotus
+Bot1.Attack(Treasury Thrull > Bot2)
+Bot1.Target(Pacifism)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Pacifism
+? Bot1.Graveyard = Lightning Bolt; Black Lotus
+
+[Expect]
+Bot1.Hand = Pacifism
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Stack.Count = 0
