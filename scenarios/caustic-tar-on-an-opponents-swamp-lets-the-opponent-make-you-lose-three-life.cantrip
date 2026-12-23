@@ -1,0 +1,47 @@
+# Caustic Tar on Bot2's Swamp (cast by Bot1 on turn 7). The granted ability belongs to the Swamp, so Bot2 taps it on turn 8 and targets Bot1:
+# Bot1 goes from 20 to 17, and Bot2, the one who tapped it, takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Caustic Tar
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Caustic Tar.Cast(Target: Bot2.Battlefield.Swamp#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Swamp#1.Activate(Ability: loses 3 life; Target: Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Bot2.Life = 20

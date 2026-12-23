@@ -1,0 +1,47 @@
+# Caustic Tar on Bot1's first Swamp (turn 7, Black Lotus for BBB plus three Swamps for {4}{B}{B}). On turn 9 Bot1 taps that Swamp for the granted
+# "{T}: Target player loses 3 life" with Bot2 as the target: Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Caustic Tar
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Caustic Tar.Cast(Bot1.Battlefield.Swamp#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate(Ability: loses 3 life; Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20
