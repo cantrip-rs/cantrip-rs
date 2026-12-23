@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Warleader",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Cat Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking."
+}
