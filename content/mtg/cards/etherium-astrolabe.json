@@ -1,0 +1,9 @@
+{
+  "name": "Etherium Astrolabe",
+  "manaCost": "{2}{U}",
+  "type": "Artifact",
+  "oracleText": "Flash\n{B}, {T}, Sacrifice an artifact: Draw a card.",
+  "keywords": [
+    "Flash"
+  ]
+}
