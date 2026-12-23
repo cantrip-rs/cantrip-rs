@@ -1,0 +1,78 @@
+# Obsessive Stitcher: "{T}: Draw a card, then discard a card." and "{2}{U}{B}, {T}, Sacrifice this creature: Return target creature
+# card from your graveyard to the battlefield." Bot2's Lightning Bolt kills Brass Man on turn 2. Bot1 casts the Stitcher on turn 5, so
+# its {T} loot is refused that turn (CR 302.6). On turn 7 the loot draws an Island and discards Lightning Bolt (CR 701.9a). On turn 9 the
+# Stitcher is sacrificed as a cost, so it is not yet in the graveyard when the target is chosen (CR 601.2c, 602.2b) and cannot be its own
+# target. Brass Man returns untapped for {2}{U}{B} paid exactly from two Islands and two Swamps, with the pool empty afterwards.
+
+[Bot1 Deck]
+Island
+Swamp
+Swamp
+Obsessive Stitcher
+Brass Man
+Island
+Island
+Lightning Bolt
+Forest
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Brass Man.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brass Man)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brass Man
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Obsessive Stitcher.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Obsessive Stitcher.Activate(Ability: Draw a card; Cost: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Obsessive Stitcher.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Bot1.Graveyard = Lightning Bolt; Brass Man
+? Bot1.Battlefield.Obsessive Stitcher.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Obsessive Stitcher.Activate(Ability: Return target creature card; Target: Obsessive Stitcher)
+Bot1.Battlefield.Obsessive Stitcher.Activate(Ability: Return target creature card; Target: Brass Man)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brass Man.Tapped = False
+? Bot1.Graveyard.Count = 2
+? Bot1.Graveyard = Obsessive Stitcher; Lightning Bolt
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Swamp; Swamp; Brass Man
+Bot1.Graveyard = Obsessive Stitcher; Lightning Bolt
+Bot1.Mana =
