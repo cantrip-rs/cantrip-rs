@@ -1,0 +1,42 @@
+# Corpsehatch destroys Bot2's nonblack Llanowar Elves and makes exactly two Eldrazi Spawn tokens for Bot1 (CR 701.8, 111.1): Black Lotus's
+# BBB and two Moxes pay {3}{B}{B}. The Spawn are the two tokens on Bot1's battlefield and the Elves are in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Corpsehatch
+Swamp x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Corpsehatch.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield = Eldrazi Spawn Token; Eldrazi Spawn Token; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Corpsehatch; Black Lotus
