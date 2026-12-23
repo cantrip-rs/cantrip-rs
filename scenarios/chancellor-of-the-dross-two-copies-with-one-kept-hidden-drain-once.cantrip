@@ -1,0 +1,22 @@
+# Each copy in an opening hand is asked about on its own: Bot1 reveals one Chancellor of the Dross and keeps the other hidden, so
+# Bot2 loses 3 life once.
+
+[Bot1 Deck]
+Chancellor of the Dross
+Chancellor of the Dross
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Decline
+[T1 Bot1.Upkeep]
+? Bot1.Revealed = Chancellor of the Dross
+? Stack = Chancellor of the Dross
+[T1 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17

@@ -1,0 +1,47 @@
+# Chancellor of the Dross, cast for {4}{B}{B}{B}, attacks for 6: Memnite can't block it, as it flies, and Bot1 gains 6 life. Kept
+# hidden before the game, it did nothing in the first upkeep.
+
+[Bot1 Deck]
+Chancellor of the Dross
+Black Lotus
+Black Lotus
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Decline
+[T1 Bot1.Upkeep]
+? Stack.Count = 0
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chancellor of the Dross.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chancellor of the Dross)
+! Bot2.Block(Memnite > Chancellor of the Dross)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Life = 26
+Bot2.Life = 14
+Bot1.Battlefield.Chancellor of the Dross.Toughness = 6

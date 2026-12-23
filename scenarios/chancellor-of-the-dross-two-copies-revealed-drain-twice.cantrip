@@ -1,0 +1,25 @@
+# Each copy revealed has its own ability: with two, Bot2 loses 3 life twice and Bot1 gains 3 twice.
+
+[Bot1 Deck]
+Chancellor of the Dross
+Chancellor of the Dross
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Accept
+[T1 Bot1.Upkeep]
+Bot1.Triggers(Chancellor of the Dross; Chancellor of the Dross)
+? Stack = Chancellor of the Dross; Chancellor of the Dross
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 14
