@@ -534,6 +534,7 @@ mod tests {
             "Bard, King of Dale | Bard | not in its text | -",
             "Beast, Erudite Aerialist | Beast | e or more +1/+1 counters on [Beast] this turn, he has flyin | name",
             "Beast, Erudite Aerialist | Beast | rn, he has flying. / Whenever [Beast] deals combat damage to  | name",
+            "Blue, Loyal Raptor | Blue | not in its text | -",
             "Camel | Camel | not in its text | -",
             "Cockatrice | Cockatrice | not in its text | -",
             "Forest | Forest | not in its text | -",
