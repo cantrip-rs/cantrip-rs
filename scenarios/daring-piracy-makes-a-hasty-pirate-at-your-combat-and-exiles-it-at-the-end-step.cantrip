@@ -1,0 +1,48 @@
+# Daring Piracy makes a 1/1 Pirate at the beginning of combat on Bot1's turn; it has haste, so it attacks that turn, and it is exiled at the next end step.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Daring Piracy
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Daring Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Pirate Token.Colors = Red
+? Bot1.Battlefield.Pirate Token.Power = 1
+? Bot1.Battlefield.Pirate Token.Toughness = 1
+Bot1.Attack(Pirate Token > Bot2)
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Pirate Token = (absent)

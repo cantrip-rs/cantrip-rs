@@ -1,0 +1,43 @@
+# The Pirate token has menace (CR 702.111b), so one Ornithopter cannot block it alone: the block is refused and the token deals 1 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Daring Piracy
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Daring Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pirate Token > Bot2)
+! Bot2.Block(Ornithopter > Pirate Token)
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19

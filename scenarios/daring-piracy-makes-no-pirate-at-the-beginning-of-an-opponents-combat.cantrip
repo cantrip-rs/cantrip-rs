@@ -1,0 +1,43 @@
+# Daring Piracy's trigger is "on your turn": on Bot2's turn at the beginning of combat nothing triggers and no Pirate token is made for Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Daring Piracy
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Daring Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.BeginCombat]
+? Stack.Count = 0
+? Bot1.Battlefield.Pirate Token = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Pirate Token = (absent)
