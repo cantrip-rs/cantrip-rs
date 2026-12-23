@@ -1,0 +1,86 @@
+# Narset, Enlightened Exile (power 3) attacks on turn 9 with three cards in Bot1's graveyard: Nascent Metamorph (a nonartifact creature,
+# mana value 2), Lightning Bolt (cast at the Metamorph on turn 5), and Black Lotus (an artifact, mana value 0, sacrificed for the Bolt's
+# red mana on turn 5). The Metamorph is a creature, so it is not a legal target, but the Lotus and the Bolt both are: the trigger
+# asks, Bot1 refuses the Metamorph, then chooses the Bolt. Bot1 casts the Bolt's copy free at Bot2 (3), and prowess makes Narset 4/5
+# for 4 combat damage: Bot2 at 20 - 3 - 4 = 13. The Metamorph and the Lotus stay in the graveyard.
+
+[Bot1 Deck]
+Nascent Metamorph
+Lightning Bolt
+Black Lotus
+Mountain
+Island
+Plains
+Narset, Enlightened Exile
+Mountain
+Island x10
+Mountain x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nascent Metamorph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nascent Metamorph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Narset, Enlightened Exile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Narset, Enlightened Exile > Bot2)
+! Bot1.Target(Bot1.Graveyard.Nascent Metamorph)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Exile = Lightning Bolt
+Bot1.Graveyard = Nascent Metamorph; Black Lotus
