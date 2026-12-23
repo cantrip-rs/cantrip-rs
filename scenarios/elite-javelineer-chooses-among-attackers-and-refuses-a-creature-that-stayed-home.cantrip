@@ -1,0 +1,38 @@
+# Elite Javelineer: "target attacking creature" may be any attacker, not only the one it blocks. Memnite and Ornithopter attack
+# and Savannah Lions stays home, so the Lions are refused (CR 115.1). Javelineer blocks Memnite and deals the 1 to the unblocked
+# Ornithopter (0/2), which lives.
+
+[Bot1 Deck]
+Black Lotus
+Elite Javelineer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Plains
+Savannah Lions
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Javelineer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+Bot1.Block(Elite Javelineer > Memnite)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Damage = 1
