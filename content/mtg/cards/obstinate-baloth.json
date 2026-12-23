@@ -1,0 +1,8 @@
+{
+  "name": "Obstinate Baloth",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 4 life.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard."
+}
