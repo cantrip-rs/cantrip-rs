@@ -1,0 +1,47 @@
+# Sleight of Mind changes the red of Martyr of Ashes's text to blue (CR 612.2): its cost now reveals X blue cards, so with X 1
+# the Crimson Kobolds may not be revealed and Twiddle may. 1 damage kills Bot2's Memnite.
+
+[Bot1 Deck]
+Martyr of Ashes
+Mox Ruby
+Sleight of Mind
+Black Lotus
+Crimson Kobolds
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Martyr of Ashes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Martyr of Ashes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Martyr of Ashes.Activate(X: 1)
+! Bot1.Choose(Crimson Kobolds)
+Bot1.Choose(Twiddle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Martyr of Ashes; Sleight of Mind; Black Lotus
+Bot2.Graveyard = Memnite
