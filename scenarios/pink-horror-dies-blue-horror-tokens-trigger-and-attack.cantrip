@@ -1,0 +1,75 @@
+# Pink Horror: Split makes two 2/2 Blue Horror creature tokens, each with "Whenever you cast an instant or sorcery spell, this token deals
+# 1 damage to any target" (CR 111.4, 120.3). Bot1 kills Pink Horror on turn 7 with its Lightning Bolt (Coruscating Flames deals 2 to it
+# first), so Bot1 gets two Blue Horrors. On turn 9 both Blue Horrors attack Bot2 unblocked (4 damage: 20 to 16), then a second Lightning
+# Bolt at Bot2 (3 damage) triggers each Blue Horror once for 1 more each (16 to 11). A Blue Horror that is not a creature cannot attack.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Mountain
+Pink Horror
+Lightning Bolt
+Lightning Bolt
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pink Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pink Horror)
+Bot1.Target(Bot1.Battlefield.Pink Horror)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Blue Horror#1 > Bot2; Blue Horror#2 > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 20
