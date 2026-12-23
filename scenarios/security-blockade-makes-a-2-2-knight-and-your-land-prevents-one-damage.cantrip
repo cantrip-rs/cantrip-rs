@@ -1,0 +1,56 @@
+# Security Blockade on Bot1's Plains (turn 5, three Plains for {2}{W}). Its enter trigger makes a 2/2 white Knight with vigilance (CR 603.6a).
+# On turn 7 the Knight attacks for 2. On turn 8 Bot2's Elite Vanguard attacks for 2, and Bot1 taps the enchanted Plains for the granted
+# "{T}: Prevent the next 1 damage that would be dealt to you this turn" (CR 615.7): Bot1 takes 1.
+
+[Bot1 Deck]
+Security Blockade
+Plains x30
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Plains x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Security Blockade.Cast(Bot1.Battlefield.Plains#1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Knight Token.Toughness = 2
+? Bot1.Battlefield.Knight Token.Keywords = Vigilance
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Knight Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 20
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Elite Vanguard > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate(Ability: Prevent the next 1 damage)
+[T8 Bot2.Main2]
+? Bot1.Life = 19
