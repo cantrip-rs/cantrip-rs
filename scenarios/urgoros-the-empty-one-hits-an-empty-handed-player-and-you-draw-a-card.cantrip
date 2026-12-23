@@ -1,0 +1,56 @@
+# Urgoros, the Empty One (4/3 flying) attacks Bot2 on turn 3. Bot2 has cast all eight Memnites it drew (each costs {0}), so its
+# hand is empty. No Memnite can block a flyer, so Urgoros connects: Bot2 has no card to discard, so Bot1 draws a card instead
+# (CR 510.2, 701.9b). Bot1 goes from 5 cards to 6; Bot2 keeps 0 cards and takes 4 (16 life).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Urgoros, the Empty One
+Swamp x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Urgoros, the Empty One.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 0
+Bot1.Attack(Urgoros, the Empty One > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 0
+Bot1.Hand.Count = 6

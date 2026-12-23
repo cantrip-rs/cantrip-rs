@@ -1,0 +1,45 @@
+# Urgoros, the Empty One, controlled by Bot2, hits Bot1, whose Tamiyo, Collector of Tales keeps abilities its opponents
+# control from causing it to discard (CR 101.2). "If the player can't, you draw a card": Bot1 keeps its three cards and
+# Bot2 draws, from six to seven.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Sol Ring
+Tamiyo, Collector of Tales
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Urgoros, the Empty One
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tamiyo, Collector of Tales.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Urgoros, the Empty One.Cast
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 6
+Bot2.Attack(Urgoros, the Empty One > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 0
+Bot2.Hand.Count = 7
