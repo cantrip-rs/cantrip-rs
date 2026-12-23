@@ -1,0 +1,61 @@
+# Final Showdown's first mode ({1}{W}, all creatures lose all abilities until end of turn) on turn 4, while Bot1's Wayfaring
+# Temple is 3/3 (two Spirits and itself). The Temple's power and toughness are characteristic-defining (CR 604.3),
+# so losing all abilities (CR 613.1f, layer 6) takes that definition away before layer 7a, and its lost fallback is 0/0 (CR 208.2a),
+# so it is put into the graveyard as a state-based action (CR 704.5f). The Spirit tokens stay, and lose flying with the rest.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Forest
+Lingering Souls
+Wayfaring Temple
+Island x20
+
+[Bot2 Deck]
+Plains
+Island
+Final Showdown
+Island x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wayfaring Temple.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Final Showdown.Cast
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wayfaring Temple = (absent)
+Bot1.Graveyard = Wayfaring Temple; Lingering Souls
+Bot2.Graveyard = Final Showdown
+Bot2.Battlefield.Count = 2
