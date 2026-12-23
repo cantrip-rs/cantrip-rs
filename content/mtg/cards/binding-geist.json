@@ -1,0 +1,16 @@
+{
+  "name": "Binding Geist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, target creature an opponent controls gets -2/-0 until end of turn.\nDisturb {1}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Spectral Binding",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nEnchanted creature gets -2/-0.\nIf Spectral Binding would be put into a graveyard from anywhere, exile it instead."
+  }
+}
