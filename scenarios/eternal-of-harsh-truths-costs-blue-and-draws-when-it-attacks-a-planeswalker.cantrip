@@ -1,0 +1,64 @@
+# Eternal of Harsh Truths costs {2}{U}: Mox Ruby, Emerald and Pearl cannot pay; Mox Sapphire and two others do. On turn 3 it
+# attacks Bot2's planeswalker and isn't blocked: Bot1 still draws a card (two in hand, one from the draw step, one from the
+# trigger).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Eternal of Harsh Truths
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Eternal of Harsh Truths.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eternal of Harsh Truths.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Eternal of Harsh Truths > Bot2.Battlefield.Ajani Resolute)
+[T3 Bot1.DeclareBlockers]
+? Bot1.Hand.Count = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 4
