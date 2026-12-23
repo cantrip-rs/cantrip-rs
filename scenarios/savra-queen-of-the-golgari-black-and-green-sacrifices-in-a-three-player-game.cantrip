@@ -1,0 +1,82 @@
+# Bot1 has Savra. Sacrificing Llanowar Elves (green) to Carrion Feeder, Bot1 may gain 2 life and does, 20 to 22, and
+# nobody else sacrifices. The Feeder (black) then sacrifices itself: Bot1 pays 2 life (22 to 20), Bot2 chooses to
+# sacrifice Memnite and keeps Ornithopter, and Bot3 its only creature, Llanowar Elves, not its Gleemox.
+# Bot1 sacrifices nothing.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Savra, Queen of the Golgari
+Carrion Feeder
+Llanowar Elves
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Gleemox
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Savra, Queen of the Golgari.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Green)
+[T4 Bot1.Main1]
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Carrion Feeder.Activate(Sacrifice: Llanowar Elves)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Bot1.Life = 22
+? Bot2.Battlefield.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Carrion Feeder.Activate(Sacrifice: Carrion Feeder)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot2.Choose(Memnite)
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Llanowar Elves
+Bot3.Battlefield = Gleemox
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Savra, Queen of the Golgari.Power = 2
