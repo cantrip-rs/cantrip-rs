@@ -1,0 +1,40 @@
+# Chaos Shrine's Black Crystal (CR 700.4, 603.10a): "a nontoken creature you control" - Bot2's Memnite dies to Bot2's own Bolt on
+# turn 2 while Bot1 controls the Crystal. Nothing is exiled, and Bot1 is not asked anything at its upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Chaos Shrine's Black Crystal
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chaos Shrine's Black Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Memnite; Lightning Bolt

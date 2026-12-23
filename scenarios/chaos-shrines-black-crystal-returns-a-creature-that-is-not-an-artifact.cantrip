@@ -1,0 +1,46 @@
+# Chaos Shrine's Black Crystal (CR 700.4, 603.10a, 400.7e, 607.2a, 603.5, 122.6): Bot1 casts Llanowar Elves on turn 1, a creature that is not an artifact
+# (Memnite is an artifact creature, so it cannot tell the creature filter from an artifact one). Bot2 Bolts it on turn 2, so it is exiled with the
+# Crystal. At Bot1's turn-3 upkeep Bot1 may put a creature card exiled with the Crystal onto the battlefield with a finality counter; Bot1 says yes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Chaos Shrine's Black Crystal
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chaos Shrine's Black Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Llanowar Elves.Counters.Finality = 1
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mountain
