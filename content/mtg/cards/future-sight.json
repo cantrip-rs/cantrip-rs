@@ -1,0 +1,6 @@
+{
+  "name": "Future Sight",
+  "manaCost": "{2}{U}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Play with the top card of your library revealed.\nYou may play lands and cast spells from the top of your library."
+}
