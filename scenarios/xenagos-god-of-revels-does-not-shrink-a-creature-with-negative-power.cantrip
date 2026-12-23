@@ -1,0 +1,49 @@
+# Xenagos, God of Revels (CR 107.1b): X is "that creature's power", and a negative power is used as 0. Bot2 casts Befuddle
+# (-4/-0) on Memnite in Bot1's main phase on turn 3, so its power is -3 as the trigger resolves. Memnite gains haste and stays
+# -3/1; with -3/-3 it would die.
+
+[Bot1 Deck]
+Xenagos, God of Revels
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Sol Ring
+Befuddle
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenagos, God of Revels.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Befuddle.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = -3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Haste

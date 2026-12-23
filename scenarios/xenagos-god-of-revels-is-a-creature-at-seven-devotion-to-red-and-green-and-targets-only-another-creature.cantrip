@@ -1,0 +1,79 @@
+# Xenagos, God of Revels (CR 700.5, 603.3d, 608.2h): "As long as your devotion to red and green is less than seven, Xenagos isn't a creature."
+# and "At the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn." Bot1 has seven
+# red and green pips on the battlefield at turn 7: Verduran Enchantress {1}{G}{G} (2 green), Rubblebelt Rioters {1}{R}{G}, Xenagos {3}{R}{G}, and
+# Llanowar Elves {G} (1 green). Red pips are 2 and green pips are 5, so only the sum of the two colors reaches seven. Xenagos is a 6/5 creature
+# then, and its trigger may not target Xenagos itself. Elves (power 1) becomes 2/2 with haste.
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Verduran Enchantress
+Rubblebelt Rioters
+Xenagos, God of Revels
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Verduran Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rubblebelt Rioters.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xenagos, God of Revels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Verduran Enchantress)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Xenagos, God of Revels)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Xenagos, God of Revels.Power = 6
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Battlefield.Xenagos, God of Revels.Power = 6
+Bot1.Battlefield.Xenagos, God of Revels.Toughness = 5

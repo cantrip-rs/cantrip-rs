@@ -1,0 +1,71 @@
+# Xenagos, God of Revels at six devotion to red and green: Verduran Enchantress {1}{G}{G} gives 2 green, Rubblebelt Rioters {1}{R}{G} gives
+# 1 red and 1 green, and Xenagos {3}{R}{G} gives 1 red and 1 green, so red is 2 and green is 4, six in all. Xenagos is not a creature (the
+# rule is "less than seven"), so it cannot be declared as an attacker on turn 7. Its beginning-of-combat trigger still targets Verduran
+# Enchantress on turn 5, and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Verduran Enchantress
+Rubblebelt Rioters
+Xenagos, God of Revels
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Verduran Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rubblebelt Rioters.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xenagos, God of Revels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Verduran Enchantress)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Verduran Enchantress)
+[T7 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Xenagos, God of Revels.Types = Enchantment
+! Bot1.Attack(Xenagos, God of Revels > Bot2)
+Bot1.Attack()
+[T7 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
