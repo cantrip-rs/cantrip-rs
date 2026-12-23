@@ -2075,6 +2075,24 @@ pub fn damage_subject_controller<const N: u32>(g: &mut dyn Game, item: &StackIte
     ping_subject_controller::<N>(g, item)
 }
 
+/// "Its controller loses N life" (CR 119.3), the controller of the permanent a trigger fired about (its subject), as it
+/// was when the ability resolves or last existed if it has left the battlefield (CR 608.2h). Contaminated Ground,
+/// Corrupted Roots and Pooling Venom print it (2).
+pub fn lose_life_subject_controller<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(subject) = item.subject.object() {
+        g.lose_life(g.controller(subject), N);
+    }
+    Ok(())
+}
+
+/// "When enchanted land becomes tapped, destroy it" (CR 608.2, 701.8a): destroys the land the trigger is about, if it is
+/// still on the battlefield. Blight, Spreading Algae and Uncontrolled Infestation print it.
+pub fn destroy_the_land_that_became_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let objects = item.subject.object().into_iter().collect::<Vec<ObjectId>>();
+    g.destroy_all(&objects);
+    Ok(())
+}
+
 /// "This source deals 1 damage to you" (CR 120.3, 608.2h): use the ability's controller.
 /// City of Brass, Serendib Efreet, Mana Vault, Callous Inspector and Chandra's emblem print it.
 pub fn source_deals_one_to_controller(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -3337,6 +3355,20 @@ const RETURN_TO_HAND: Question = Question::new("ReturnToHand", "return it from y
 pub fn may_return_this_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if ask_may_this_card(g, item, Purpose::Ask(&RETURN_TO_HAND))? {
         g.return_to_hand(&[item.object]);
+    }
+    Ok(())
+}
+
+/// "When enchanted permanent is put into a graveyard, you may return this card from your graveyard to your hand" (CR 603.6c,
+/// 400.7). The Aura's ability triggers while the Aura is still on the battlefield, so its object is the Aura as it was there.
+/// The enchanted permanent goes first; the Aura follows it into the graveyard as a state-based action, and the card returned
+/// is the object the Aura became (CR 400.7f), if it is still there and the graveyard is the ability's controller's own: an Aura
+/// another player owns went to that player's. The five Genju print it.
+pub fn may_return_this_card_from_graveyard_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let yours = Zone::graveyard(item.controller);
+    let Some(card) = g.found_all_after_move(item.object).into_iter().find(|&card| g.obj(card).zone == yours) else { return Ok(()) };
+    if ask_may(g, item.controller, card, Purpose::Ask(&RETURN_TO_HAND))? {
+        g.return_to_hand(&[card]);
     }
     Ok(())
 }

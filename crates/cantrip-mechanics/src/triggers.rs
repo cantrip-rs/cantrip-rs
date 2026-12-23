@@ -2386,6 +2386,24 @@ pub fn attached_creature_dies_about_it(q: &dyn Query, source: ObjectId, event: &
     attached_creature_that_died(q, source, event).and_then(|(old, _)| Fired::about(Target::Object(old)))
 }
 
+/// "When enchanted permanent is put into a graveyard", for a permanent of any type, a land included (CR 603.6c, 603.10a).
+/// Only the Aura's host leaving the battlefield counts; the host's card types are not asked. Genju of the Cedars, the Fens,
+/// the Fields and the Falls print it: each returns itself from the graveyard to the hand.
+pub fn attached_permanent_put_into_graveyard(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && q.obj(source).attached_to == Some(*old) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// `attached_permanent_put_into_graveyard` as the trigger of an Aura (CR 603.6c): Genju of the Cedars, the Fens, the Fields and the
+/// Falls print it.
+pub const ATTACHED_PERMANENT_PUT_INTO_GRAVEYARD: Trigger = when(EventMask::ZONE_CHANGE, attached_permanent_put_into_graveyard);
+
 /// "When this leaves the battlefield" (CR 603.6c, 603.10a), looked back on whichever zone it goes to. Animate Dead and
 /// Cryogen Relic print it.
 pub fn this_leaves(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {

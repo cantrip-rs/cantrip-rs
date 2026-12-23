@@ -1491,7 +1491,7 @@ pub fn creature_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker:
 /// "Target [creature type]" (CR 115.1, 109.5, 205.3m): a permanent on the battlefield under any player's control that has the creature
 /// type `SUBTYPE` as the layers made it, a changeling included. The type is read through the words of the card that asks (CR 612.2).
 /// Aquatic Incursion's and Daughter of the Deep's "target Merfolk can't be blocked this turn" and River Heralds' Boon's "up to one
-/// target Merfolk" print it.
+/// target Merfolk" print it, and "Enchant [land type]" is it on an Aura (CR 702.5a): Spreading Algae and Genju of the Cedars.
 pub fn permanent_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE)))
 }

@@ -4,6 +4,26 @@ use cantrip_api::*;
 
 use crate::{choose, select, targets};
 
+/// "That player attaches this Aura to a land of their choice" (Steam Vines, `count` exactly one) and "That land's controller may
+/// attach this Aura to a land of their choice" (Kudzu, `count` up to one): `player` chooses among the lands on the battlefield
+/// this Aura may enchant (CR 303.4d, 701.3a) and it is attached to the one chosen. With none to choose, it stays unattached,
+/// and state-based actions put it into its owner's graveyard (CR 704.5m).
+pub fn attach_to_a_land_of_their_choice(g: &mut dyn Game, item: &StackItem, player: PlayerId, count: select::Count) -> Result<(), Suspend> {
+    let aura = item.object;
+    if !g.is_on_battlefield(aura) {
+        return Ok(());
+    }
+    let mut lands = g.state().battlefield().to_vec();
+    lands.retain(|&land| g.chars(land).is(CardType::Land) && g.can_attach_to(aura, land));
+    if let Some(&host) = choose::select(g, player, aura, Purpose::Choose, lands, select::land_cards(count))?.first() {
+        instruction(g, |g| {
+            g.attach(aura, host);
+        });
+        g.end_sentence();
+    }
+    Ok(())
+}
+
 /// "Attach this to target creature you control": the effect of equip, and of an attach ability at any speed.
 pub fn attach_to_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.target_legal(item, 0)
@@ -305,6 +325,18 @@ pub fn exile_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<()
         && targets::permanent(g, creature)
     {
         g.exile(creature);
+    }
+    Ok(())
+}
+
+/// "Destroy enchanted land" (CR 701.8a): the land the Aura is attached to as the ability resolves, or, if the Aura has left the
+/// battlefield by then, the one it was attached to as it left (CR 608.2h), destroyed only if it is still on the battlefield
+/// (CR 400.7). Orcish Mine and Pooling Venom print it.
+pub fn destroy_enchanted_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(land) = g.obj(item.object).attached_to
+        && targets::permanent(g, land)
+    {
+        g.destroy(land);
     }
     Ok(())
 }

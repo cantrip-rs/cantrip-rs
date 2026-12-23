@@ -421,6 +421,50 @@ pub fn enchanted_lands_controller_adds_one_mana_of_any_color(g: &mut dyn Game, i
     Ok(())
 }
 
+/// "... its controller adds an additional {G}" (CR 605.1b, 605.4a): the controller of the land in the trigger's subject
+/// (`enchanted_permanent_tapped_for_mana`) adds one green mana at once. Wild Growth and Wolfwillow Haven print it.
+pub fn enchanted_lands_controller_adds_green(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(land) = item.subject {
+        g.add_mana(g.controller(land), Mana::G, 1);
+    }
+    Ok(())
+}
+
+/// "... its controller adds an additional two mana in any combination of colors" (CR 605.1b, 605.4a, 106.4): the land's
+/// controller chooses each mana, as `add_in_any_combination` asks, and the two are added at once. Market Festival and
+/// Dawn's Reflection print it.
+pub fn enchanted_lands_controller_adds_two_in_any_combination(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(land) = item.subject else { return Ok(()) };
+    let asker = g.item_asker(item, g.controller(land));
+    add_in_any_combination(g, &asker, ColorSet(0b11111), 2)
+}
+
+/// "Enchanted land has "{T}: Add one mana of any color."" (CR 613.1f, 605.1a): the land is granted the mana ability, which is
+/// the Aura's delayed ability at index 0 (`TAP_ADD_ANY_COLOR_ONE`). Urban Utopia, Abundant Growth and Unbridled Growth print it.
+pub const ENCHANTED_LAND_HAS_TAP_ADD_ANY_COLOR_ONE: StaticDef = static_ability(
+    Layer::Ability,
+    crate::attach::attached_object,
+    crate::statics::grant_delayed_ability,
+    "Enchanted land has \"{T}: Add one mana of any color.\"",
+);
+
+/// "{T}: Add one mana of any color." as the delayed ability of the Aura that grants it (CR 605.1a). See
+/// `ENCHANTED_LAND_HAS_TAP_ADD_ANY_COLOR_ONE`.
+pub const TAP_ADD_ANY_COLOR_ONE: AbilityDef = mana_ability(TAP, add_any_color(1), "{T}: Add one mana of any color.");
+
+/// "Enchanted land has "{T}: Add two mana of any one color."" (CR 613.1f, 605.1a): the land is granted the mana ability, which is
+/// the Aura's delayed ability at index 0 (`TAP_ADD_TWO_ANY_ONE_COLOR`). Gift of Paradise, New Horizons and Sheltered Aerie print it.
+pub const ENCHANTED_LAND_HAS_TAP_ADD_TWO_ANY_ONE_COLOR: StaticDef = static_ability(
+    Layer::Ability,
+    crate::attach::attached_object,
+    crate::statics::grant_delayed_ability,
+    "Enchanted land has \"{T}: Add two mana of any one color.\"",
+);
+
+/// "{T}: Add two mana of any one color." as the delayed ability of the Aura that grants it (CR 605.1a). See
+/// `ENCHANTED_LAND_HAS_TAP_ADD_TWO_ANY_ONE_COLOR`.
+pub const TAP_ADD_TWO_ANY_ONE_COLOR: AbilityDef = mana_ability(TAP, add_any_color(2), "{T}: Add two mana of any one color.");
+
 /// "Whenever you tap a creature for mana" (CR 605.1b), the player in `data[0]` for `that_player_adds_an_additional`. Badgermole
 /// Cub prints it.
 pub fn you_tap_a_creature_for_mana(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {

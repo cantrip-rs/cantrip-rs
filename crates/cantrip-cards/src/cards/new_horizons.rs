@@ -1,6 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics::grant_delayed_ability;
-use cantrip_mechanics::{attach, effects, targets, triggers};
+use cantrip_mechanics::{effects, mana, targets, triggers};
 use cantrip_oracle as oracle;
 
 pub static CARD: CardDef = CardDef {
@@ -10,8 +9,8 @@ pub static CARD: CardDef = CardDef {
         "When this Aura enters, put a +1/+1 counter on target creature you control.",
     )
     .targets(&[targets::CREATURE_YOU_CONTROL])],
-    statics: &[static_ability(Layer::Ability, attach::attached_object, grant_delayed_ability, "Enchanted land has \"{T}: Add two mana of any one color.\"")],
-    delayed: &[mana_ability(TAP, add_any_color(2), "{T}: Add two mana of any one color.")],
+    statics: &[mana::ENCHANTED_LAND_HAS_TAP_ADD_TWO_ANY_ONE_COLOR],
+    delayed: &[mana::TAP_ADD_TWO_ANY_ONE_COLOR],
     enchant: Some(targets::LAND),
     ..oracle::NEW_HORIZONS
 };
