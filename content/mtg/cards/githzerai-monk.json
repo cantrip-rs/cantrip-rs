@@ -1,0 +1,12 @@
+{
+  "name": "Githzerai Monk",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Gith Monk",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying\nPsychic Defense — When this creature enters, tap all creatures you don't control.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
