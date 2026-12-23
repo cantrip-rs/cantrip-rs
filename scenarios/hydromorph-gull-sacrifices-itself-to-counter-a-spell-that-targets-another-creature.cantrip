@@ -1,0 +1,67 @@
+# Hydromorph Gull: "{U}, Sacrifice this creature: Counter target spell that targets a creature you control." Turn 5 Bot1 casts the Gull with
+# Plains, Mox Ruby, Mox Emerald, Mox Sapphire and an Island, leaving the second Island untapped. Soulsworn Jury is on the battlefield since
+# turn 3. On turn 6 Bot2 casts Lightning Bolt at the Jury; Bot1 pays {U} with the untapped Island and sacrifices the Gull. The Bolt is
+# countered into Bot2's graveyard; the Jury survives and Bot1 stays at 20 life.
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Hydromorph Gull
+Soulsworn Jury
+Island x14
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Soulsworn Jury.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Hydromorph Gull.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soulsworn Jury)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Hydromorph Gull.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Hydromorph Gull
+Bot1.Battlefield.Soulsworn Jury.Power = 1
