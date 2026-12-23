@@ -1,0 +1,53 @@
+# Dawnfluke has flash: Bot1 evokes it for {W} with exactly one mana in response to Bot2's Shock (CR 702.8a, 702.74a) and
+# targets itself with the enters trigger. The shield of 3 (CR 615.7) prevents the Shock's 2, then 1 of a Lightning Bolt's 3,
+# and is used up: Bot1 is at 18. Dawnfluke was sacrificed before the shield was made.
+
+[Bot1 Deck]
+Dawnfluke
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dawnfluke.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(prevent; sacrifice)
+Bot1.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Dawnfluke
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Prevented = 2 Shock > Bot1 by Dawnfluke
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Prevented = 2 Shock > Bot1 by Dawnfluke; 1 Lightning Bolt > Bot1 by Dawnfluke

@@ -1,0 +1,50 @@
+# Dawnfluke cast for {3}{W} with exactly four mana (CR 601.2h) in response to Bot2's Shock on Bot1's Llanowar Elves. Its
+# enters trigger targets the Elves, and the Shock's 2 damage is prevented (CR 615.7). Not evoked, Dawnfluke is not
+# sacrificed (CR 702.74a) and stays, a 0/3 with flash.
+
+[Bot1 Deck]
+Dawnfluke
+Mox Pearl
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dawnfluke.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Dawnfluke; Llanowar Elves; Mox Emerald; Mox Pearl
+Bot1.Battlefield.Llanowar Elves.Damage = 0
+Bot1.Battlefield.Dawnfluke.Power = 0
+Bot1.Battlefield.Dawnfluke.Toughness = 3
+Bot1.Battlefield.Dawnfluke.Keywords = Flash
+Prevented = 2 Shock > Llanowar Elves by Dawnfluke
