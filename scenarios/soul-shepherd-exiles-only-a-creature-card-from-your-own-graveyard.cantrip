@@ -1,0 +1,61 @@
+# Soul Shepherd: "{W}, Exile a creature card from your graveyard: You gain 1 life." On turn 2 Lightning Bolts put Bot1's
+# Memnite and Ornithopter and Bot2's Phyrexian Walker into their graveyards. On turn 7 the ability is refused with {U}. With
+# {U}{W} it is activated: a Lightning Bolt and Bot2's Walker are refused, Memnite is exiled and Bot1 goes from 20 to 21; {U} is
+# left over.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island
+Soul Shepherd
+Black Lotus
+Plains
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+[T5 Bot1.Main1]
+? Bot2.Graveyard = Phyrexian Walker
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soul Shepherd.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Soul Shepherd.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Soul Shepherd.Activate
+! Bot1.Choose(Bot1.Graveyard.Lightning Bolt#1)
+! Bot1.Choose(Bot2.Graveyard.Phyrexian Walker)
+Bot1.Choose(Memnite)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Exile = Memnite
+Bot1.Graveyard = Black Lotus; Lightning Bolt; Ornithopter; Lightning Bolt; Lightning Bolt; Black Lotus
