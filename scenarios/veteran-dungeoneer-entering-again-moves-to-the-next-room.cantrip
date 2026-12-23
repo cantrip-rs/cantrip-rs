@@ -1,0 +1,52 @@
+# Veteran Dungeoneer: a second one moves the venture marker on in the dungeon Bot1 is already in, along an arrow (CR
+# 309.5a, 701.49b): from the Trapped Entry to the Veils of Fear. Bot2, who
+# ventures with its own, enters a dungeon of its own.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Veteran Dungeoneer
+Black Lotus
+Veteran Dungeoneer
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Veteran Dungeoneer
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Veteran Dungeoneer#1.Cast
+Bot1.Modes(Tomb of Annihilation)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Veteran Dungeoneer.Cast
+Bot2.Modes(Dungeon of the Mad Mage)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Veteran Dungeoneer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Veils of Fear)
+Bot1.Decline
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Veils of Fear
+Bot2.Dungeon = Dungeon of the Mad Mage: Yawning Portal
+Bot1.Life = 17
+Bot2.Life = 18

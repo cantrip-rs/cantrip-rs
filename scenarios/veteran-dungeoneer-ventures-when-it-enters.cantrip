@@ -1,0 +1,31 @@
+# Veteran Dungeoneer enters and Bot1 chooses which dungeon to enter (CR 701.49a): here Tomb of
+# Annihilation, whose first room's ability then goes on the stack (CR 309.4c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Veteran Dungeoneer
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Veteran Dungeoneer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tomb of Annihilation)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Battlefield.Veteran Dungeoneer.Power = 3
+Stack.Count = 0
