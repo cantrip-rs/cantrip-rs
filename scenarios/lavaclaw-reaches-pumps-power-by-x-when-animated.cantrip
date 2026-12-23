@@ -1,0 +1,56 @@
+# Lavaclaw Reaches enters tapped on turn 1. On turn 11 Swamp, Mountain and Swamp pay {1}{B}{R} and it becomes a 2/2
+# black-and-red Elemental. The last Mountain and Swamp pay {X} with X = 2, giving +2/+0 until end of turn: it attacks as a 4/2
+# and Bot2 takes 4.
+
+[Bot1 Deck]
+Lavaclaw Reaches
+Swamp
+Mountain
+Swamp
+Mountain
+Swamp
+Mountain
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lavaclaw Reaches.Play
+? Bot1.Battlefield.Lavaclaw Reaches.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Lavaclaw Reaches.Activate(Ability: {1}{B}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Lavaclaw Reaches.Types = Land; Creature
+? Bot1.Battlefield.Lavaclaw Reaches.Subtypes = Elemental
+? Bot1.Battlefield.Lavaclaw Reaches.Toughness = 2
+? Bot1.Battlefield.Lavaclaw Reaches.Colors = Black; Red
+? Bot1.Battlefield.Lavaclaw Reaches.Power = 2
+Bot1.Battlefield.Lavaclaw Reaches.Activate(Ability: #3; X: 2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lavaclaw Reaches.Power = 4
+? Bot1.Battlefield.Lavaclaw Reaches.Toughness = 2
+Bot1.Attack(Lavaclaw Reaches > Bot2)
+[T11 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Turn = 11
+Bot2.Life = 16
