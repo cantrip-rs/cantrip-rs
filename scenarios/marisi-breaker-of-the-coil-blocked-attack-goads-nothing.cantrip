@@ -1,0 +1,73 @@
+# Marisi, Breaker of the Coil: Bot1 casts it on turn 4 (Mountain R, Plains W, Black Lotus GGG). On turn 7 Marisi attacks Bot2 and Bot2
+# blocks it with Memnite, so Marisi deals no combat damage to a player and its trigger does not fire. Bot3's Ornithopter is not
+# goaded: nothing is goaded by a blocked attack.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Marisi, Breaker of the Coil
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Marisi, Breaker of the Coil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Marisi, Breaker of the Coil > Bot2)
+Bot2.Block(Memnite > Bot1.Battlefield.Marisi, Breaker of the Coil)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot3.Battlefield.Ornithopter.GoadedBy = (absent)
