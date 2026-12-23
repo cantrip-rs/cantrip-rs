@@ -1,0 +1,51 @@
+# Debtor's Pulpit on Bot2's Plains (cast by Bot1 on turn 7). The granted ability belongs to the Plains, so Bot2 taps it on its own turn 8 to tap
+# Bot1's Memnite. Bot1 casts the Aura and gets nothing from it.
+
+[Bot1 Deck]
+Black Lotus
+Debtor's Pulpit
+Memnite
+Plains
+Plains
+Plains
+Plains x30
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Debtor's Pulpit.Cast(Target: Bot2.Battlefield.Plains#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Plains#1.Activate(Ability: Tap target creature; Target: Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Life = 20

@@ -1,0 +1,6 @@
+{
+  "name": "Debtor's Pulpit",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Tap target creature.\""
+}

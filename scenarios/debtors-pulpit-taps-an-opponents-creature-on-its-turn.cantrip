@@ -1,0 +1,49 @@
+# Debtor's Pulpit on Bot1's Plains (turn 7, Black Lotus for WWW plus two Plains for {4}{W}). On turn 9 Bot1 taps the enchanted Plains for
+# "{T}: Tap target creature" and taps Bot2's Memnite; the Memnite's state goes to tapped (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Debtor's Pulpit
+Plains
+Plains
+Plains
+Plains
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Plains x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Debtor's Pulpit.Cast(Bot1.Battlefield.Plains#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Debtor's Pulpit.AttachedTo = Plains
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate(Ability: Tap target creature; Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Hand.Count = 5
