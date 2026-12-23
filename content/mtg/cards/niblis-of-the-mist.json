@@ -1,0 +1,11 @@
+{
+  "name": "Niblis of the Mist",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, you may tap target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

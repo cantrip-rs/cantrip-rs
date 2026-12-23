@@ -1,0 +1,33 @@
+# Niblis of the Mist: "When this creature enters, you may tap target creature." Bot1 casts it with Pearl, Jet and Ruby. The target is Bot2's Ornithopter, chosen as
+# the ability goes on the stack; it resolves and asks Bot1 whether to tap it. Bot1 answers Accept.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Niblis of the Mist
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Niblis of the Mist.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Niblis of the Mist.Keywords = Flying
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
