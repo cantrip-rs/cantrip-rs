@@ -1,0 +1,43 @@
+# Demon's Disciple {2}{B}, 3/1: "When this creature enters, each player sacrifices a creature or planeswalker of their choice."
+# Bot2 casts Ornithopter on turn 2, so when Bot1's Disciple enters both players have exactly one creature. Each is taken without a
+# choice (CR 701.21a): Bot1 sacrifices the Disciple and Bot2 sacrifices its Ornithopter. Both graveyards hold the card.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Demon's Disciple
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon's Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Demon's Disciple = (absent)
+Bot1.Graveyard = Demon's Disciple
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Ornithopter
