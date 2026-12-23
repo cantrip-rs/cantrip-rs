@@ -1,0 +1,8 @@
+{
+  "name": "Quicksmith Spy",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, target artifact you control gains \"{T}: Draw a card\" for as long as you control this creature."
+}

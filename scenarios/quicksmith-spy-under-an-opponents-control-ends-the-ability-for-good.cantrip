@@ -1,0 +1,60 @@
+# Quicksmith Spy: Bot2's Act of Treason takes the Spy on turn 2, so Mox Pearl loses "{T}: Draw a card" at once, and does not
+# get it back on turn 3 though the Spy has come back (CR 611.2b).
+
+[Bot1 Deck]
+Quicksmith Spy
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Shock
+Forest
+Mountain
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quicksmith Spy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Quicksmith Spy)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Quicksmith Spy.Power = 2
+! Bot1.Battlefield.Mox Pearl.Activate(Ability: Draw a card)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Quicksmith Spy.Power = 2
+! Bot1.Battlefield.Mox Pearl.Activate(Ability: Draw a card)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Hand.Count = 3

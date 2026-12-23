@@ -1,0 +1,53 @@
+# Quicksmith Spy: "target artifact you control gains '{T}: Draw a card' for as long as you control this creature." Mox Pearl
+# draws on turn 1 and, with the Spy still there, again on turn 3; Mox Ruby, not targeted, has no such ability (CR 611.2b).
+
+[Bot1 Deck]
+Quicksmith Spy
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Shock
+Forest
+Mountain
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quicksmith Spy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mox Ruby.Activate(Ability: Draw a card)
+Bot1.Battlefield.Mox Pearl.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Mountain; Shock
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate(Ability: Draw a card)
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Mountain; Plains; Shock; Swamp
