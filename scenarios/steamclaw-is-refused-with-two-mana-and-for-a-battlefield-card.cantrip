@@ -1,0 +1,46 @@
+# Steamclaw {2}: on turn 5 Bot1 has only two Islands (no land drop), so the {3} ability is offered but short of mana and is refused.
+# The sacrifice ability is refused for an Island on the battlefield, which is not in a graveyard, with its {1} ready and the Bolt a legal target
+# beside it. Nothing is exiled, and Steamclaw stays untapped with the Bolt in Bot2's graveyard.
+
+[Bot1 Deck]
+Steamclaw
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Steamclaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Steamclaw.Activate(Ability: #1; Bot2.Graveyard.Lightning Bolt; Mana: short)
+! Bot1.Battlefield.Steamclaw.Activate(Ability: #2; Bot2.Battlefield.Island)
+? Bot1.Battlefield.Steamclaw.Tapped = false
+? Bot2.Graveyard = Lightning Bolt
+
+[Expect]
+Exile =
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Count = 3
