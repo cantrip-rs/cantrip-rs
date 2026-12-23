@@ -1,0 +1,55 @@
+# Council Guardian: "protection from each color with the most votes". Sleight of Mind on the spell makes "blue" "red" (CR 612.2), so the
+# options are red, black, red and green. Bot1 votes for the first (red), Bot2 for the third (red) and Bot3 for black: red has two votes to
+# black's one, so the Guardian has protection from red alone (CR 701.38a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Council Guardian
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Council Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Sleight of Mind.Cast(Stack.Council Guardian)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Colors(Blue)
+Bot3.Colors(Red)
+Bot1.Modes(1)
+Bot2.Modes(3)
+Bot3.Modes(2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Council Guardian.ProtectionFrom = Red
