@@ -1,0 +1,37 @@
+# Kami of the Tended Garden: only green mana pays {G}. On turn 3 Bot1 has a red mana from its Mountain, is refused, and the Kami is
+# sacrificed. No Spirit card but the Kami, of mana value 4, is in the graveyard, so soulshift 3 has no target.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Kami of the Tended Garden
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kami of the Tended Garden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mountain
+Bot1.Graveyard = Kami of the Tended Garden; Black Lotus

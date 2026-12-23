@@ -1,0 +1,63 @@
+# Kami of the Tended Garden: "At the beginning of your upkeep, sacrifice this creature unless you pay {G}." Nothing happens in Bot2's
+# upkeep. On turn 3 Bot1 pays {G} and keeps it; on turn 5 Bot1 declines though it could pay (CR 118.12a), and soulshift 3 returns
+# Gnarled Mass.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Kami of the Tended Garden
+Mox Jet
+Entomb
+Swamp x2
+Swamp x3
+Gnarled Mass
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Gnarled Mass)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kami of the Tended Garden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Kami of the Tended Garden.Power = 4
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+? Bot1.Mana =
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kami of the Tended Garden.Power = 4
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Hand = Gnarled Mass; Swamp; Swamp
+Bot1.Graveyard = Kami of the Tended Garden; Black Lotus; Entomb
