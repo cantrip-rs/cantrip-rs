@@ -1,0 +1,67 @@
+# Vigil for the Lost ({3}{W}): "Whenever a creature you control dies, you may pay {X}. If you do, you gain X life." Bot1 casts Savannah Lions
+# (2/1, not an artifact) with the first Mox Pearl, then casts Vigil on turn 1 with the other three Moxen and a Plains. Turn 3 Bot1's Lions
+# attacks and Bot2's Lions blocks: both die in combat damage. Bot1's Lions dying triggers Vigil: Bot1 pays X = 2 from two untapped Mox
+# Pearls and gains 2 (20 -> 22). Bot2's Lions does not. An artifact-type check on the dying creature would gain nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Vigil for the Lost
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vigil for the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Savannah Lions > Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
