@@ -1,0 +1,30 @@
+# No Pitchstone Wall is on the battlefield (Bot1 only plays an Island) when Bot1 discards Brush with Death to Duress. Nothing triggers,
+# nothing is asked, and the discarded card stays in the graveyard.
+
+[Bot1 Deck]
+Pitchstone Wall
+Brush with Death
+Island x20
+
+[Bot2 Deck]
+Duress
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard = Brush with Death
+Bot2.Graveyard = Duress

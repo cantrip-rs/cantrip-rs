@@ -1,0 +1,45 @@
+# Bot1 casts Basking Rootwalla by its madness for {0}. Bot1 may still sacrifice the Wall, but the discarded card is on the battlefield and
+# not in the graveyard, so it stays there.
+
+[Bot1 Deck]
+Black Lotus
+Pitchstone Wall
+Mox Jet
+Mox Pearl
+Island
+One with Nothing
+Basking Rootwalla
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Pitchstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Pitchstone Wall; Basking Rootwalla)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Battlefield = Basking Rootwalla; Island; Mox Jet; Mox Pearl
+Bot1.Graveyard = Pitchstone Wall; One with Nothing; Black Lotus

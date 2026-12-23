@@ -1,0 +1,11 @@
+{
+  "name": "Pitchstone Wall",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Wall",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Defender (This creature can't attack.)\nWhenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand.",
+  "keywords": [
+    "Defender"
+  ]
+}

@@ -1,0 +1,43 @@
+# Bot2 empties Bot1's graveyard with Tormod's Crypt while the trigger is on the stack. Bot1 may still sacrifice the Wall, but the discarded
+# card is not in the graveyard any more (CR 400.7) and stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Pitchstone Wall
+Brush with Death
+Island x20
+
+[Bot2 Deck]
+Duress
+Swamp
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Pitchstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Pitchstone Wall
+Bot1.Hand.Count = 4
+Exile = Brush with Death; Black Lotus

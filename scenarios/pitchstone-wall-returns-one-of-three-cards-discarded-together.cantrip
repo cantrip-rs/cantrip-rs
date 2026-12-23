@@ -1,0 +1,40 @@
+# One with Nothing discards three Islands: the Wall triggers for each. The first trigger sacrifices it and returns its own Island; for the
+# other two there is no Wall left to sacrifice, so nothing is asked and two Islands stay.
+
+[Bot1 Deck]
+Black Lotus
+Pitchstone Wall
+Mox Jet
+One with Nothing
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Pitchstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Pitchstone Wall; Pitchstone Wall; Pitchstone Wall)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 5
