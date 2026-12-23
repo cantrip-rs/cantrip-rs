@@ -1,0 +1,71 @@
+# Ghoulish Impetus on Bot2's Memnite (Black Lotus, Black): "+1/+1, deathtouch, and goaded" for Bot1. Bot1's Lightning Bolt (Mountain)
+# kills the enchanted Memnite on turn 4; the Aura goes to the graveyard, and at the beginning of that turn's end step it returns to
+# the battlefield (under Bot1's control, who chooses what it enchants, CR 110.2a, 303.4f). Bot3's Memnite is the only creature there, so the Aura
+# returns onto it: 2/2 with deathtouch.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Black Lotus
+Ghoulish Impetus
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghoulish Impetus.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Keywords = Deathtouch
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot3.Battlefield.Memnite.Power = 2
+Bot3.Battlefield.Memnite.Toughness = 2
+Bot3.Battlefield.Memnite.Keywords = Deathtouch
+Bot1.Graveyard = Lightning Bolt; Black Lotus
