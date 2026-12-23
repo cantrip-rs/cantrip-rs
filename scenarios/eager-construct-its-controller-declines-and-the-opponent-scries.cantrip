@@ -1,0 +1,37 @@
+# Eager Construct: Bot1 declines and its Forest stays on top. Bot2 accepts and puts the Plains of its own library on the bottom
+# (CR 701.22a): the Forest beneath is its new top card.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Eager Construct
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x7
+Plains
+Forest
+Island x15
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eager Construct.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Accept
+Bot2.Arrange( | Plains)
+[Expect]
+Bot1.Library.Top = Forest
+Bot2.Library.Top = Forest
+Bot1.Library.Count = 17
+Bot2.Library.Count = 17
