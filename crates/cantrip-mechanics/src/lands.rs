@@ -785,6 +785,39 @@ pub fn becomes_creature_with_ability_until_end_of_turn(
     crate::animate(g, item.object, item.object, &animation, Duration::EndOfTurn);
 }
 
+/// The Genju Auras' animation (CR 613.1d, 613.4b): "{2}: Enchanted Forest becomes a P/T [colors] [subtype] creature with
+/// [keywords] until end of turn. It's still a land." The Aura is the source of the effect, and the land it is attached to
+/// is the permanent animated, the last one it was attached to if the Aura has left (CR 608.2h). The colors and the creature
+/// type are words of the Aura's text (CR 612.2): the caller passes the printed ones, and `None` where the text names no color
+/// and the land keeps its own (Genju of the Realm). `ability` is the granted ability, as in
+/// `becomes_creature_with_ability_until_end_of_turn`. The five Genju print it.
+pub fn enchanted_land_becomes_creature_until_end_of_turn(
+    g: &mut dyn Game,
+    item: &StackItem,
+    (power, toughness): (i32, i32),
+    colors: Option<ColorSet>,
+    subtype: Subtype,
+    keywords: Keywords,
+    ability: Option<AbilityRef>,
+) {
+    let Some(land) = g.obj(item.object).attached_to else {
+        return;
+    };
+    let words = g.words(item.object);
+    let animation = crate::Animation {
+        power,
+        toughness,
+        colors: colors.map(|colors| words.colors(colors)),
+        types: TypeSet::NONE,
+        subtypes: &[words.subtype(subtype)],
+        all_creature_types: false,
+        replaces_creature_types: false,
+        keywords,
+        ability,
+    };
+    crate::animate(g, item.object, land, &animation, Duration::EndOfTurn);
+}
+
 /// What "[player] may search their library for a basic land card, put it onto the battlefield, then shuffle" asks.
 pub const FETCH_BASIC: Question = Question::new(
     "SearchLibrary",
