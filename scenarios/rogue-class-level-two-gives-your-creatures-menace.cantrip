@@ -1,0 +1,60 @@
+# Level 2 of Rogue Class gives its controller's creatures menace (CR 702.111b, 717.2a): on turn 3, at level 1, a single Memnite
+# blocks Bot1's Memnite; on turn 5, at level 2, Ornithopter alone may not block the other, whose damage exiles one card. Bot2's
+# creature dealing combat damage to Bot1 on turn 8 exiles nothing.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Sapphire
+Mox Jet
+Rogue Class
+Memnite
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rogue Class.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Exile.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Rogue Class.Activate(Ability: Level 2)
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Exile.Count = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block()
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Exile.Count = 1

@@ -1,0 +1,52 @@
+# Rogue Class: "as though it were mana of any color" (CR 609.4b), and colorless is no color (CR 105.1): on turn 5 two untapped
+# Islands cannot pay {1}{C} for It That Heralds the End, exiled from Bot2's library; on turn 7 Sol Ring's {C}{C} can.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Sapphire
+Mox Jet
+Rogue Class
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x8
+It That Heralds the End
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rogue Class.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Rogue Class.Activate(Ability: Level 2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Rogue Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.It That Heralds the End.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.It That Heralds the End.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.It That Heralds the End.Power = 2
+Exile.Count = 0

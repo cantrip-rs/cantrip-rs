@@ -1,0 +1,68 @@
+# Rogue Class: each creature that deals combat damage to a player exiles that player's top card face down (CR 406.3, 510.2), two
+# for the two Memnites of turn 3. Below level 3 they can't be played. At level 3 (turn 5) Bot1 plays the Forest as its land for
+# the turn and casts Grizzly Bears, {1}{G}, with two blue mana (CR 609.4b).
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Sapphire
+Mox Jet
+Rogue Class
+Memnite
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x8
+Forest
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rogue Class.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Library.Count = 10
+? Exile = (face down); (face down)
+? Exile.FaceDown = Forest; Grizzly Bears
+! Bot1.Exile.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Rogue Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rogue Class.ClassLevel = 2
+? Bot1.Mana = {C}
+! Bot1.Exile.Forest.Play
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Rogue Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana = {U}{U}
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Exile.Count = 0
+Bot1.Battlefield = Forest; Grizzly Bears; Island; Island; Memnite; Memnite; Mox Jet; Mox Sapphire; Rogue Class; Sol Ring
+Bot2.Life = 18
