@@ -1482,6 +1482,15 @@ pub static CAT: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 2/2 green Cat creature token (CR 111). Esika's Chariot and Jolrael, Mwonvuli Recluse create this exact token.
+pub static CAT_GREEN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Cat)
+};
+
 /// "Create [COUNT] 1/1 white Cat creature tokens with lifelink" (CR 701.7, 111.1): every token is made at once, as one event,
 /// under the ability's controller, the card file listing `CAT_LIFELINK` in its `EXTRA`. Basri, Tomorrow's Champion makes one;
 /// Cubwarden and Regal Caracal make two.

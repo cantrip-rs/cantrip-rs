@@ -645,6 +645,28 @@ pub fn creatures_you_control_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mu
     Ok(())
 }
 
+/// "Permanents you control gain [keywords] until end of turn" (CR 109.2, 611.2c, 702): `creatures_you_control_gain_until_end_of_turn`
+/// for the permanents of every type `item`'s controller controls as it resolves, and none that enters later. Boros Charm, Ultimate
+/// Magic: Holy and Soul of New Phyrexia (indestructible), Heroic Intervention and Restoration Magic (hexproof and indestructible)
+/// print it.
+pub fn permanents_you_control_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    permanents_you_control_where_gain_set(g, item, Keywords(KEYWORDS), |_, _| true);
+    Ok(())
+}
+
+/// "All creatures gain [keywords] until end of turn" (CR 611.2, 611.2c, 702): every creature on the battlefield as it resolves,
+/// whoever controls it, and none that enters later. Kenrith, the Returned King (trample and haste) and Towering Titan (trample)
+/// print it.
+pub fn all_creatures_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = creatures_on_the_battlefield(&*g);
+    instruction(g, |g| {
+        for id in creatures {
+            g.add_effect(item.object, id, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+        }
+    });
+    Ok(())
+}
+
 /// "Other creatures you control gain [keywords] until end of turn" (CR 611.2, 611.2c, 702): `creatures_you_control_gain` for the
 /// creatures `item`'s controller controls but its source, and no creature that enters later. Blood-Sport Champion's "if it was
 /// kicked, other creatures you control gain deathtouch until end of turn" prints it.
@@ -4712,18 +4734,24 @@ pub fn pump_self<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem)
     this_gets::<P, T>(g, item)
 }
 
-/// "Creatures you control have base power and toughness X/X until end of turn" (CR 613.4b, 611.2c, 107.3a): the creatures the
-/// controller has as it resolves each get a layer 7b setting effect with the X of the spell or ability, and no creature that
-/// enters later does; counters and pumps still count on top. Biomass Mutation and Katara, Water Tribe's Hope print it.
+/// "Creatures you control have base power and toughness X/X until end of turn" (CR 613.4b, 611.2c, 107.3a), X the one chosen for
+/// the spell or ability: `creatures_you_control_have_base_pt` with it. Biomass Mutation and Katara, Water Tribe's Hope print it.
 pub fn creatures_you_control_have_base_pt_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = item.x as i32;
+    creatures_you_control_have_base_pt(g, item, item.x as i32);
+    Ok(())
+}
+
+/// "Creatures you control have base power and toughness `x`/`x` until end of turn" (CR 613.4b, 611.2c): the creatures the
+/// controller has as it resolves each get a layer 7b setting effect with `x` as it is then, and no creature that enters later
+/// does; counters and pumps still count on top. Biomass Mutation sets the X paid, Jolrael, Mwonvuli Recluse the number of cards
+/// in its controller's hand.
+pub fn creatures_you_control_have_base_pt(g: &mut dyn Game, item: &StackItem, x: i32) {
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
     instruction(g, |g| {
         for id in creatures {
             g.add_effect(item.object, id, EffectKind::SetPt(x, x), Duration::EndOfTurn);
         }
     });
-    Ok(())
 }
 
 /// "Target creature has base power and toughness P/T until end of turn" (CR 613.4b, 611.2a): the first target,

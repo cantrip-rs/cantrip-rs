@@ -105,6 +105,21 @@ fn creature_other_than_the_one_named(q: &dyn Query, _: &Asker, about: Target, id
     about != Target::Object(id) && q.chars(id).is(CardType::Creature)
 }
 
+/// "[Wanted] creatures banded with [`creature`] gain [`keyword`] until end of turn" (CR 702.22c, 611.2c): the other creatures of
+/// `creature`'s attacking band that `wanted` accepts as `item` resolves, read from last-known information if `creature` has left
+/// (CR 608.2h), and none that joins or enters later. Icatian Skirmishers ("all creatures banded with it gain first strike") and
+/// Urza's Engine ("attacking creatures banded with this creature gain trample") print it.
+pub fn creatures_banded_with_gain(g: &mut dyn Game, item: &StackItem, creature: ObjectId, keyword: Keyword, wanted: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let banded = g.creatures_banded_with(creature);
+    let gaining: Vec<ObjectId> =
+        crate::effects::creatures_on_the_battlefield(&*g).into_iter().filter(|id| banded.contains(id) && wanted(&*g, *id)).collect();
+    instruction(g, |g| {
+        for id in gaining {
+            crate::effects::gain_until_end_of_turn(g, item.object, id, keyword);
+        }
+    });
+}
+
 /// "An unblocked creature" (CR 509.1h, 508.4d): an attacking creature that is not blocked, from the declare blockers step on -
 /// before blockers are declared an attacking creature is neither blocked nor unblocked. Veteran Bodyguard, Kjeldoran Royal Guard
 /// and Forcefield print it, and ninjutsu and sneak return one (`unblocked_attacker_you_control`).

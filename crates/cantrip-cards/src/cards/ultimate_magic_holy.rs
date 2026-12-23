@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// be dealt to you this turn." (CR 702.12b, 611.2a; CR 601.2a for the zone it was cast from, CR 615.1 for the prevention). Foretell
 /// {2}{W} (CR 702.143a).
 fn ultimate_magic_holy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::permanents_you_control_where_gain(g, item, &[Keyword::Indestructible], |_, _| true);
+    effects::permanents_you_control_gain_until_end_of_turn::<{ Keywords::of(&[Keyword::Indestructible]).0 }>(g, item)?;
     g.end_sentence();
     if zone_cast_from(g, item.object) == Some(ZoneKind::Exile) {
         prevention::this_turn(g, item, Target::Player(item.controller), 0, Shield::All);
