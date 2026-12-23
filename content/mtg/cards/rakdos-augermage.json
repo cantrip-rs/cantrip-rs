@@ -1,0 +1,11 @@
+{
+  "name": "Rakdos Augermage",
+  "manaCost": "{B}{B}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "First strike\n{T}: Reveal your hand and discard a card of target opponent's choice. Then that player reveals their hand and discards a card of your choice. Activate only as a sorcery.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
