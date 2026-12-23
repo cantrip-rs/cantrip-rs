@@ -1,0 +1,11 @@
+{
+  "name": "Eagle of Deliverance",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, put an indestructible counter on another target creature you control. Draw a card if that creature's power is 2 or less.",
+  "keywords": [
+    "Flying"
+  ]
+}

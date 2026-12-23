@@ -1,0 +1,50 @@
+# Eagle of Deliverance: "put an indestructible counter on another target creature you control. Draw a card if that creature's power
+# is 2 or less." Ornithopter has power 0, so the counter is placed (CR 122.1) and the draw happens as the trigger resolves (CR 608.2h).
+# Seven mana: Black Lotus paid as WWW, Mox Pearl, then lands. The only other creature is the Ornithopter, so the trigger targets it.
+
+[Bot1 Deck]
+Eagle of Deliverance
+Ornithopter
+Black Lotus
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eagle of Deliverance.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.Indestructible = 1
+Bot1.Hand = Lightning Bolt
+Bot1.Library = Shock; Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest

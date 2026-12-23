@@ -1,0 +1,58 @@
+# Eagle of Deliverance: "put an indestructible counter on another target creature you control. Draw a card if that creature's power is 2 or
+# less." Grizzly Bears (power 2, the boundary case) is cast on turn 1 with Mox Emerald and Island; on turn 3 the Eagle's trigger puts the
+# counter on it and draws Lightning Bolt (CR 122.1, 608.2b, 608.2h). The turn-3 land is the Forest drawn that turn.
+
+[Bot1 Deck]
+Eagle of Deliverance
+Grizzly Bears
+Black Lotus
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Forest
+Lightning Bolt
+Shock
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eagle of Deliverance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.Indestructible = 1
+Bot1.Hand = Lightning Bolt
