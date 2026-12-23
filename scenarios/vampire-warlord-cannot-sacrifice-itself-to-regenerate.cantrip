@@ -1,0 +1,43 @@
+# Vampire Warlord: "Sacrifice another creature: Regenerate this creature." (CR 701.19a). Memnite stays in hand, so the Warlord is the only creature Bot1 controls.
+# With no other creature the regeneration is not offered: on turn 4 Bot2's Shock kills the Warlord (2 damage on 2 toughness) and it goes to the graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Vampire Warlord
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Hand.Vampire Warlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Vampire Warlord)
+! Bot1.Battlefield.Vampire Warlord.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Vampire Warlord = (absent)
+Bot1.Graveyard = Vampire Warlord
