@@ -1,0 +1,59 @@
+# Martyrs' Tomb: each activation is its own shield of the next 1 damage (CR 615.7), so two activations on turn 9 (paying 4 life) prevent both
+# points of the Savannah Lions' damage to Bot2's Gutter Skulk, and the Skulk survives. Bot1 ends at 16 and the Lions still die to the Skulk's 2 damage.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Swamp
+Martyrs' Tomb
+Plains
+Swamp
+Plains
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Martyrs' Tomb.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Martyrs' Tomb.Activate(Gutter Skulk)
+Bot1.Battlefield.Martyrs' Tomb.Activate(Gutter Skulk)
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Gutter Skulk > Savannah Lions)
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Gutter Skulk.Damage = 0
+
+[Expect]
+Bot1.Life = 16
+Bot1.Graveyard = Savannah Lions
+Bot2.Battlefield = Gutter Skulk
