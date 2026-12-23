@@ -1,0 +1,55 @@
+# Furnace Gremlin (1/2) is shrunk to power -1 and toughness 1 by Bot2's Weakness on turn 4, then Bot2's Lightning Bolt kills it. Its
+# power as it last existed is -1, which is no power (CR 107.1b), so the incubate X is 0: an Incubator with no counters (CR 701.53a).
+# A Gremlin of power one would have incubated one, so the Incubator's counters tell the two apart. Turn 5 transforms it: with no
+# counters it is a 0/0 Phyrexian that dies at once (CR 704.5f), leaving two Mountains; with one counter it would live as a 1/1.
+
+[Bot1 Deck]
+Mountain x4
+Furnace Gremlin
+Island x20
+
+[Bot2 Deck]
+Swamp
+Weakness
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Furnace Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Furnace Gremlin)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Furnace Gremlin)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Furnace Gremlin
+Bot1.Battlefield = Mountain; Mountain
+Bot1.Battlefield.Count = 2

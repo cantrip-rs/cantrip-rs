@@ -1,0 +1,34 @@
+# Furnace Gremlin stays on the battlefield with its printed power 1: the incubate only happens when it dies, so no Incubator Token appears.
+
+[Bot1 Deck]
+Mountain x4
+Furnace Gremlin
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Furnace Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Furnace Gremlin.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Furnace Gremlin.Power = 1
+Bot1.Battlefield.Incubator Token = (absent)
+Bot1.Battlefield.Count = 3
