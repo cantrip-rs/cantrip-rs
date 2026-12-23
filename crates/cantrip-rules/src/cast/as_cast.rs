@@ -388,11 +388,7 @@ impl<'a> WithWords<'a> {
             EffectKind::Replacement { into, .. } => into,
             _ => Target::None,
         };
-        let player = match e.kind {
-            EffectKind::ReplacementRule { player, .. } => player,
-            _ => None,
-        };
-        WithWords { q, source: e.source, words: e.words, into, value: e.kind.replacement_value(), player }
+        WithWords { q, source: e.source, words: e.words, into, value: e.kind.replacement_value(), player: e.kind.replacement_player() }
     }
 }
 
@@ -1283,7 +1279,7 @@ mod view_text_tests {
         let face = g.cards.id_of(&BEAR);
         let mut c = cx(&mut g);
         c.own_text(true, |cx| {
-            cx.g.effect_words.set(Some((source, Words::NONE, 0)));
+            cx.g.effect_words.set(Some((source, Words::NONE, 0, None)));
             let cx: &Cx = cx;
             let watching = Watching { alike: Default::default(), told: Default::default(), reads_x: Default::default() };
             let link = Linked { object: source, text: face, acquired: Acquired::OWN };

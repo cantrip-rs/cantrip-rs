@@ -2096,7 +2096,8 @@ pub enum EffectKind {
     /// A prevention effect (CR 615) a resolving spell or ability made, for as long as its duration lasts: the nth of the
     /// `granted_preventions` of `card`, the card whose spell or ability made it (the face that was up, for a double-faced
     /// permanent that transforms later), which says what damage it watches for. `to` is whom that damage is dealt to:
-    /// an object (its `affected` object too, so the effect ends with it, CR 400.7), a player, or `Target::None` for damage
+    /// an object (its `affected` object too, so the effect ends with it, CR 400.7; or, where its `affected` object is another,
+    /// that is the source of the damage, which it outlives, `EffectKind::outlives`), a player, or `Target::None` for damage
     /// to anyone ("prevent all combat damage that would be dealt this turn"), when it is about no object and outlives its
     /// `affected` object, which is only the source. `shield` is how much it has left to prevent (CR 615.7).
     Prevention { card: CardId, index: u8, to: Target, shield: Shield },
@@ -2126,7 +2127,8 @@ pub enum EffectKind {
     /// library". Its card's functions read it (`Query::replacement_value`). 0 for every other replacement effect.
     Replacement { card: CardId, index: u8, to: Target, into: Target, value: u32 },
     /// The same, about a player or the game and not an object ("if a card would be put into your graveyard from
-    /// anywhere this turn, exile it instead"): its `affected` object is only the source, and it outlives it. `value` is
+    /// anywhere this turn, exile it instead"): its `affected` object is only the source, or the permanent its words target
+    /// (Words of War), and it outlives it. `value` is
     /// `Replacement`'s. `player` is the player the effect's words name as it is made (CR 608.2h), which its card's functions
     /// read (`Query::replacement_player`): Lightning, Army of One's "that player", whom each of its effects is about. `None`
     /// for every other replacement effect.
@@ -2329,12 +2331,28 @@ impl EffectKind {
             || matches!(self, EffectKind::Replacement { to, .. } if to != Target::None)
     }
 
+    /// `outlives_affected`, for an effect about this `affected` object: a prevention effect that names whom the damage is dealt
+    /// to and is about another object is about the source of that damage, chosen as it was made, and refers to it "even if that
+    /// object is no longer in the zone it used to be in" (CR 609.7a).
+    pub fn outlives(self, affected: ObjectId) -> bool {
+        self.outlives_affected() || matches!(self, EffectKind::Prevention { to, .. } if to.object() != Some(affected))
+    }
+
     /// The number a lasting replacement effect's words fixed as it was made (`Replacement`'s `value`, CR 608.2h); 0 for
     /// every other effect.
     pub const fn replacement_value(self) -> u32 {
         match self {
             EffectKind::Replacement { value, .. } | EffectKind::ReplacementRule { value, .. } | EffectKind::SpellCostChange { value, .. } => value,
             _ => 0,
+        }
+    }
+
+    /// The player a lasting replacement rule's words named as it was made (`ReplacementRule`'s `player`, CR 608.2h); `None`
+    /// for every other effect.
+    pub const fn replacement_player(self) -> Option<PlayerId> {
+        match self {
+            EffectKind::ReplacementRule { player, .. } => player,
+            _ => None,
         }
     }
 }

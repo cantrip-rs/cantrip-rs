@@ -868,7 +868,8 @@ pub trait Query {
     }
 
     /// The player the lasting replacement effect whose function is being asked names (`EffectKind::ReplacementRule`'s
-    /// `player`, CR 608.2h): Lightning, Army of One's "that player", each of its effects its own. `None` outside such an
+    /// `player`, CR 608.2h): Lightning, Army of One's "that player", each of its effects its own. Answered for its
+    /// `applies` and `apply` and, through `Game`, its `then` (Words of War's targeted player); `None` outside such an
     /// effect's functions.
     fn replacement_player(&self) -> Option<PlayerId> {
         None

@@ -868,7 +868,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
                 if let Proposal::Damage(d) = proposal
                     && preventable
                     && (to == Target::None || to == d.target)
-                    && (to.object().is_none() || live(cx.s(), e.affected))
+                    && (e.kind.outlives(e.affected) || live(cx.s(), e.affected))
                     && !applied.contains(&(e.source, index, Origin::GrantedPrevention(e.timestamp)))
                 {
                     let def = &cards.get(card).granted_preventions[index as usize];
@@ -3034,7 +3034,7 @@ pub(crate) fn shields(cx: &Cx, d: &DamageEvent) -> Option<(ObjectId, u32)> {
     let mut found: Option<(ObjectId, u32)> = None;
     for e in &cx.s().effects {
         let EffectKind::Prevention { card, index, to, shield: Shield::Next(left) } = e.kind else { continue };
-        if !(to == Target::None || to == d.target) || (to.object().is_some() && !live(cx.s(), e.affected)) {
+        if !(to == Target::None || to == d.target) || !(e.kind.outlives(e.affected) || live(cx.s(), e.affected)) {
             continue;
         }
         let def = &cx.cards().get(card).granted_preventions[index as usize];
@@ -4607,6 +4607,39 @@ mod tests {
         assert_eq!(damage(&mut cx, ME), 4, "a second effect names its own player");
         assert_eq!(damage(&mut cx, PlayerId(1)), 4, "the second effect names another player, so only the first applies");
     }
+    fn named_player_loses_life(g: &mut dyn cantrip_api::Game, _: &Asker, _: ObjectId, _: &[Replaced]) -> Vec<Together> {
+        if let Some(named) = g.replacement_player() {
+            g.lose_life(named, 3);
+        }
+        Vec::new()
+    }
+    fn your_draw(_: &dyn Query, a: &Asker, _: ObjectId, p: &Proposal) -> bool {
+        matches!(p, Proposal::Draw(d) if d.player == a.controller)
+    }
+    static NAMED_THEN: CardDef = CardDef {
+        name: "Named player follow-up probe", types: TypeSet::of(&[CardType::Enchantment]),
+        granted_replacements: &[granted_replacement(ReplacementKind::Draw, your_draw, skip_draw, "the named player loses 3 life").then(named_player_loses_life).once()],
+        ..CardDef::BLANK
+    };
+    /// What a replacement rule does besides (`then`) reads the player it names as its `applies` does, each effect its own.
+    #[test]
+    fn a_replacement_rules_follow_up_reads_the_player_it_names() {
+        let mut g = game(&[(&NAMED_THEN, Zone::BATTLEFIELD)], vec![Answer::Index(1)]);
+        let source = g.state.battlefield()[0];
+        let card = g.cards.id_of(&NAMED_THEN);
+        let frame = g.state.agenda.len() - 1;
+        let mut cx = Cx { g: &mut g, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        for named in [ME, PlayerId(1)] {
+            cantrip_api::Game::add_player_effect(&mut cx, ME, source, EffectKind::ReplacementRule { card, index: 0, value: 0, player: Some(named) }, Duration::EndOfTurn);
+        }
+        assert_eq!(cx.replacement_player(), None, "no effect's follow-up is running");
+        let life = |g: &crate::Game| [ME, PlayerId(1)].map(|p| g.state.player(p).life);
+        assert_eq!(life(&g), [20, 20]);
+        draw(&mut g, 1);
+        assert_eq!(life(&g), [20, 17], "the second effect was chosen, which names the opponent");
+        draw(&mut g, 1);
+        assert_eq!(life(&g), [17, 17], "the first is left, which names the drawing player");
+    }
     fn any_mana(_: &dyn Query, _: &Asker, _: ObjectId, p: &Proposal) -> bool {
         matches!(p, Proposal::ManaProduction(_))
     }
@@ -4721,7 +4754,7 @@ mod tests {
         let table: &'static CardTable =
             Box::leak(Box::new(CardTable::new([&FILLER, &DOUBLER, &GAINER, &GRAVE_GAINER, &LIMITER, &DENIER, &PEACE, &LASTING_DENIER, &LASTING_ONCE, &LASTING_MANA, &PRINTED_DAMAGE, &LASTING_DAMAGE, &ONCE_DAMAGE, &LASTING_TOKENS,
                 &COUNT_BOOSTER, &COUNT_SAME, &COUNT_OPTIONAL, &FIRST_DOUBLER,
-                &CAPTURE, &PRIVATE, &CAPTURE_NESTED, &CAPTURE_MANA, &CAPTURE_DAMAGE, &NAMED_PLAYER, &CAPTURE_CHOICE])));
+                &CAPTURE, &PRIVATE, &CAPTURE_NESTED, &CAPTURE_MANA, &CAPTURE_DAMAGE, &NAMED_PLAYER, &NAMED_THEN, &CAPTURE_CHOICE])));
         let deck: Vec<CardId> = std::iter::repeat_n(table.id_of(&FILLER), 17).collect();
         let mut game = Game::new(table, &crate::Setup { decks: vec![deck, Vec::new()], ..Default::default() });
         for &(def, to) in cards {

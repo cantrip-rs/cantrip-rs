@@ -537,6 +537,10 @@ pub use validate::{as_asked, check as check_answer, default_name, distribution_p
 pub use turn::{counted_mulligans, eligible_companions};
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
+/// The text a run reads where it is not the resolving ability's (`Game::effect_words`): its source, its words, and the number
+/// and the player a lasting effect's words fixed as it was made (0 and `None` for any other text).
+pub(crate) type EffectText = (ObjectId, Words, u32, Option<PlayerId>);
+
 /// One game: the state, what has happened, and the card table it is played with.
 pub struct Game {
     pub state: GameState,
@@ -568,12 +572,12 @@ pub struct Game {
     /// static ability (`Query::others_text`) - in the middle of them: those are their own text, the source's now.
     /// Bookkeeping of a call, not of the game.
     pub(crate) own_text: std::cell::Cell<bool>,
-    /// The text being read where it is not the resolving ability's: its source, its words, and the number a resolved
-    /// replacement or prevention effect fixed as it was made (`EffectKind::Replacement`'s `value`,
-    /// `Query::replacement_value`), whose follow-up instructions are running; or an ability taken up from its source
+    /// The text being read where it is not the resolving ability's: its source, its words, and the number and the player a
+    /// resolved replacement or prevention effect fixed as it was made (`EffectKind::Replacement`'s `value`,
+    /// `Query::replacement_value`; `EffectKind::ReplacementRule`'s `player`, `Query::replacement_player`), whose follow-up instructions are running; or an ability taken up from its source
     /// (`Cx::ability_text`) - offered, announced, paid for, resolving without the stack - in the words of the text that gave
     /// it. Bookkeeping of a call only; other abilities asked during it read their own text, as with a resolving stack ability.
-    pub(crate) effect_words: std::cell::Cell<Option<(ObjectId, Words, u32)>>,
+    pub(crate) effect_words: std::cell::Cell<Option<EffectText>>,
     /// The event under way - the innermost, where one is made in the middle of another - with what its replacement and
     /// prevention effects have left to do once it has happened (`replace::event`, CR 121.7, 615.5). Bookkeeping of a call, not
     /// of the game.
@@ -788,7 +792,7 @@ impl Game {
     /// A copy made by `hypothetical`, its state rolled back to where it was made, readied for another run from there: the
     /// bookkeeping of a call as `hypothetical` begins it, what the call it was made in was reading (`own_text`,
     /// `effect_words`) as it was then, and the state triggers standing as `check` (`speculate::Trial`).
-    pub(crate) fn hypothetical_again(&mut self, own_text: bool, effect_words: Option<(ObjectId, Words, u32)>, check: StateCheck) {
+    pub(crate) fn hypothetical_again(&mut self, own_text: bool, effect_words: Option<EffectText>, check: StateCheck) {
         self.tree = tree::Tree::new();
         self.at = tree::NodeId::ROOT;
         self.check = check;
@@ -2677,7 +2681,7 @@ impl<'a> Cx<'a> {
     fn begin_effect(&mut self, source: ObjectId, affected: ObjectId, kind: EffectKind, duration: Duration) {
         // An object that has changed zones is a new object the effect knows nothing of (CR 400.7, 611.2c), and "for as long
         // as [the source] remains on the battlefield" is over before it begins once the source has left (CR 611.2b).
-        if !(live(&self.g.state, affected) || kind.outlives_affected()) {
+        if !(live(&self.g.state, affected) || kind.outlives(affected)) {
             return;
         }
         // A player who has left the game controls nothing: an effect that would give them control ends as they leave, so one
@@ -2688,7 +2692,7 @@ impl<'a> Cx<'a> {
             return;
         }
         // A phased-out permanent is in no set of objects an effect affects, even one naming it (CR 702.26e).
-        if self.g.state.obj(affected).zone.is(ZoneKind::PhasedOut) && !kind.outlives_affected() {
+        if self.g.state.obj(affected).zone.is(ZoneKind::PhasedOut) && !kind.outlives(affected) {
             return;
         }
         // "During its controller's next turn" counts from the turn it begins in, which the core reads, never the card.
@@ -3199,7 +3203,7 @@ impl<'a> Cx<'a> {
         let mut scope = AbilityText { own: &self.g.own_text, text: &self.g.effect_words, outer: None };
         if self.g.state.text_changed {
             let words = words();
-            scope.outer = Some((self.g.own_text.replace(true), self.g.effect_words.replace(Some((source, words, 0)))));
+            scope.outer = Some((self.g.own_text.replace(true), self.g.effect_words.replace(Some((source, words, 0, None)))));
         }
         scope
     }
@@ -3211,7 +3215,7 @@ impl<'a> Cx<'a> {
             return f(self);
         }
         self.own_text(true, |cx| {
-            cx.g.effect_words.set(Some((source, words, 0)));
+            cx.g.effect_words.set(Some((source, words, 0, None)));
             f(cx)
         })
     }
@@ -3219,7 +3223,7 @@ impl<'a> Cx<'a> {
     /// Execute the remaining instructions of a resolved effect using its creation text.
     pub(crate) fn effect_text<T>(&mut self, effect: &ContinuousEffect, f: impl FnOnce(&mut Self) -> T) -> T {
         self.own_text(true, |cx| {
-            cx.g.effect_words.set(Some((effect.source, effect.words, effect.kind.replacement_value())));
+            cx.g.effect_words.set(Some((effect.source, effect.words, effect.kind.replacement_value(), effect.kind.replacement_player())));
             f(cx)
         })
     }
@@ -3277,8 +3281,8 @@ impl<'a> Cx<'a> {
 /// Reads one ability's text while it lives (`Cx::ability_text`), and puts back what was read before as it drops.
 pub(crate) struct AbilityText<'a> {
     own: &'a std::cell::Cell<bool>,
-    text: &'a std::cell::Cell<Option<(ObjectId, Words, u32)>>,
-    outer: Option<(bool, Option<(ObjectId, Words, u32)>)>,
+    text: &'a std::cell::Cell<Option<EffectText>>,
+    outer: Option<(bool, Option<EffectText>)>,
 }
 
 impl Drop for AbilityText<'_> {
@@ -3412,7 +3416,12 @@ impl Query for Game {
 impl Query for Cx<'_> {
     /// A lasting replacement effect's `then` reads the number it fixed (`Cx::effect_text`).
     fn replacement_value(&self) -> u32 {
-        self.g.effect_words.get().map_or(0, |(_, _, value)| value)
+        self.g.effect_words.get().map_or(0, |(_, _, value, _)| value)
+    }
+
+    /// A lasting replacement rule's `then` reads the player it names (`Cx::effect_text`).
+    fn replacement_player(&self) -> Option<PlayerId> {
+        self.g.effect_words.get().and_then(|(_, _, _, player)| player)
     }
 
     fn can_attach_to(&self, attachment: ObjectId, host: ObjectId) -> bool {
@@ -3566,7 +3575,7 @@ impl Query for Cx<'_> {
     fn words(&self, id: ObjectId) -> Words {
         if self.g.own_text.get() {
             match self.g.effect_words.get() {
-                Some((source, words, _)) if source == id => return words,
+                Some((source, words, ..)) if source == id => return words,
                 Some(_) => {}
                 None => {
                     if let Some(item) = self.resolving()
