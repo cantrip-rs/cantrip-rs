@@ -1,0 +1,45 @@
+# Genju of the Fens and the Swamp it made a creature are destroyed by one Nevinyrral's Disk, at the same time. The trigger looks back in time
+# (CR 603.10a), so the Aura still sees its land put into a graveyard, and it is returned from the graveyard it went to with the land.
+
+[Bot1 Deck]
+Swamp
+Genju of the Fens
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Nevinyrral's Disk
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Genju of the Fens.Cast(Bot1.Battlefield.Swamp)
+Bot1.Battlefield.Swamp.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Nevinyrral's Disk.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Genju of the Fens.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swamp.Power = 2
+Bot1.Pass
+Bot2.Battlefield.Nevinyrral's Disk.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Count = 0
+? Bot1.Graveyard = Mox Jet; Mox Sapphire; Swamp
+? Bot1.Hand.Genju of the Fens.Colors = Black

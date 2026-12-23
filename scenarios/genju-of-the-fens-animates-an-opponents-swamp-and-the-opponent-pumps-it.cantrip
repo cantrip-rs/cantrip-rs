@@ -1,0 +1,52 @@
+# Genju of the Fens on Bot2's Swamp: Bot1 pays {2} on turn 5 and Bot2's Swamp becomes a 2/2 black Spirit until end of turn. The granted
+# "{B}: This creature gets +1/+1" belongs to the Swamp, so its controller, Bot2, pays {B} from its second Swamp and makes it 3/3.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Genju of the Fens
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Genju of the Fens.Cast(Target: Bot2.Battlefield.Swamp)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Genju of the Fens.AttachedTo = Swamp
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Genju of the Fens.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Swamp#1.Power = 2
+? Bot2.Battlefield.Swamp#1.Toughness = 2
+? Bot2.Battlefield.Swamp#1.Types = Land; Creature
+? Bot2.Battlefield.Swamp#1.Colors = Black
+? Bot2.Battlefield.Swamp#1.Subtypes = Spirit; Swamp
+Bot2.Battlefield.Swamp#1.Activate(Ability: This creature gets +1/+1)
+Bot2.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Swamp#1.Power = 3
+? Bot2.Battlefield.Swamp#1.Toughness = 3
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Swamp#1.Power = (absent)
+? Bot2.Battlefield.Swamp#1.Types = Land
