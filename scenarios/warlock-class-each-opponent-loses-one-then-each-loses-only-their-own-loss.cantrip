@@ -1,0 +1,74 @@
+# Warlock Class in a game of three. On turn 4 Bot3's Memnite dies, so at Bot1's end step each opponent loses 1 (19 and 19). On turn 7
+# nothing dies and only Bot2 is dealt 3 (16): at level 3 each opponent loses the life they themselves lost this turn, so Bot2 loses 3
+# more (13) and Bot3, whose loss was three turns ago, loses nothing.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Sol Ring
+Black Lotus
+Warlock Class
+Lightning Bolt
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Warlock Class.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Graveyard = Memnite
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Warlock Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Arrange(Swamp | Swamp; Swamp)
+[T7 Bot1.Main1]
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 16
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Warlock Class.Activate(Ability: Level 3)
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Warlock Class.ClassLevel = 3
+
+[Expect]
+Bot2.Life = 13
+Bot3.Life = 19
