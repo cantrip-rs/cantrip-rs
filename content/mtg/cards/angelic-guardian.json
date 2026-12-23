@@ -1,0 +1,11 @@
+{
+  "name": "Angelic Guardian",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever one or more creatures you control attack, they gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "keywords": [
+    "Flying"
+  ]
+}
