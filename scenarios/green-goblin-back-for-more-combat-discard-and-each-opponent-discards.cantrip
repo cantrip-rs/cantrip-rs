@@ -1,0 +1,38 @@
+# Green Goblin, Back for More at the beginning of combat on Bot1's turn 3: Bot1 discards a Swamp, then Bot2 discards an Island.
+# Bot1 holds Lotus and Goblin in the opening seven, draws on turn 3 and casts Goblin with Lotus (BBB) and two Swamps, leaving four cards;
+# after the discard it holds three. Bot2 draws to eight on turn 2 and discards to seven in its cleanup step (CR 514.1), so one Island
+# is already in its graveyard; the combat discard makes two.
+
+[Bot1 Deck]
+Black Lotus
+Green Goblin, Back for More
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Green Goblin, Back for More.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Choose(Swamp)
+Bot2.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Swamp; Black Lotus
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 2

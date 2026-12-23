@@ -1,0 +1,53 @@
+# Green Goblin, Back for More, mayhem {3}{B}{B}: Cunning Lethemancer makes each player discard at Bot1's turn-7 upkeep, and Bot1 discards the
+# Goblin (it holds the Goblin and three Swamps then). In its main phase that same turn Bot1 casts the Goblin from the graveyard for mayhem,
+# paid with Black Lotus (BBB) and two Swamps. Its beginning-of-combat "may discard" is declined. Bot2 discards to seven in cleanup on turns
+# 2, 4 and 6, so four cards are in its graveyard after the upkeep discard.
+
+[Bot1 Deck]
+Black Lotus
+Cunning Lethemancer
+Green Goblin, Back for More
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Cunning Lethemancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Choose(Green Goblin, Back for More)
+Bot2.Choose(Island)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Graveyard.Green Goblin, Back for More.Cast(Ability: Mayhem)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Black Lotus
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Green Goblin, Back for More.Keywords = Flying; Menace

@@ -1,0 +1,39 @@
+# Green Goblin, Back for More, mayhem: "if you discarded it this turn" (CR 702.187b). Bot1 discards the Goblin to
+# Cunning Lethemancer on turn 7. On turn 9 it has five untapped Swamps, the whole {3}{B}{B}, but discarded only a Swamp
+# that turn, so the Goblin can't be cast from the graveyard.
+
+[Bot1 Deck]
+Cunning Lethemancer
+Green Goblin, Back for More
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Cunning Lethemancer.Cast
+[T7 Bot1.Upkeep]
+Bot1.Choose(Green Goblin, Back for More)
+Bot2.Choose(Island)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Upkeep]
+Bot1.Choose(Swamp)
+Bot2.Choose(Island)
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Green Goblin, Back for More.Cast(Ability: Mayhem)
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Swamp; Green Goblin, Back for More
