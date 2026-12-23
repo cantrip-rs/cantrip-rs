@@ -1,0 +1,11 @@
+{
+  "name": "Varis, Silverymoon Ranger",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Human Elf Ranger",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach, ward {1}\nWhenever you cast a creature or planeswalker spell, venture into the dungeon. This ability triggers only once each turn. (To venture into the dungeon, enter the first room or advance to the next room.)\nWhenever you complete a dungeon, create a 2/2 green Wolf creature token.",
+  "keywords": [
+    "Reach"
+  ]
+}
