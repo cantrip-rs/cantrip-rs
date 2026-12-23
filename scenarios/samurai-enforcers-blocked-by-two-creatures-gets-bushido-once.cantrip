@@ -1,0 +1,37 @@
+# Samurai Enforcers: bushido 2 triggers once as it becomes blocked (CR 702.45a), however many creatures block it (CR
+# 509.3c). Bot1's Samurai Enforcers (4/4) attacks on turn 3 and Bot2's two Ornithopters (0/2) both block it: one trigger, a
+# 6/6 that turn, back to 4/4 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Samurai Enforcers
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Samurai Enforcers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Samurai Enforcers > Bot2)
+Bot2.Block(Ornithopter#1 > Samurai Enforcers; Ornithopter#2 > Samurai Enforcers)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Samurai Enforcers.Power = 6
+? Bot1.Battlefield.Samurai Enforcers.Toughness = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Samurai Enforcers.Power = 4
+Bot1.Battlefield.Samurai Enforcers.Toughness = 4
