@@ -1,0 +1,46 @@
+# Frontier Guide: {3}{G}, {T} - a basic land is found and put onto the battlefield tapped; the Guide stays, so the battlefield holds four lands, the Guide and the found land (Count 6).
+# The Guide is cast on turn 3 and activated on turn 7, when four lands can pay {3}{G}.
+
+[Bot1 Deck]
+Forest
+Forest
+Frontier Guide
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+Mountain
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Frontier Guide.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Frontier Guide.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Mountain.Tapped = true
