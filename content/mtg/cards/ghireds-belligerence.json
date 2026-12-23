@@ -1,0 +1,6 @@
+{
+  "name": "Ghired's Belligerence",
+  "manaCost": "{X}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Ghired's Belligerence deals X damage divided as you choose among any number of target creatures. Whenever a creature dealt damage this way dies this turn, populate. (Create a token that's a copy of a creature token you control.)"
+}

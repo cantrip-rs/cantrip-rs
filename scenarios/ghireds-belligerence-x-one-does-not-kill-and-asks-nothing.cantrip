@@ -1,0 +1,64 @@
+# Ghired's Belligerence with X = 1 deals its single damage to Bot2's Grizzly Bears (2/2), which survives. No creature dealt damage this
+# way dies, so the populate trigger never happens: Bot1 is not asked which token to copy (CR 603.7b, 701.36a). Bot2 keeps its Bears.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Plains
+Lingering Souls
+Ghired's Belligerence
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghired's Belligerence.Cast(X: 1)
+Bot1.Divide(Bot2.Battlefield.Grizzly Bears: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Count = 3
+Bot2.Battlefield.Grizzly Bears.Power = 2

@@ -1,0 +1,87 @@
+# Ghired's Belligerence with X = 1 deals 1 damage to Grizzly Bears, which lives. Bot1 then kills Memnite, which was not dealt damage this
+# way: no populate. Lightning Bolt then kills the Bears, later in the same turn: that creature was dealt damage this way, so Bot1
+# populates (CR 603.7b) and chooses between its two Goblin Tokens.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Dragon Fodder
+Ghired's Belligerence
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Grizzly Bears
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Ghired's Belligerence.Cast(X: 1)
+Bot1.Divide(Bot2.Battlefield.Grizzly Bears: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 4
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 3
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Goblin Token#3.Power = 1

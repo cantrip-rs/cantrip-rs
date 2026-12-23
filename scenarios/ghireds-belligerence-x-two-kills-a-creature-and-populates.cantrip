@@ -1,0 +1,67 @@
+# Ghired's Belligerence with X = 2 (paid with Mountain and Mox Ruby for RR, Mox Pearl and Plains for the 2) divides its 2 damage onto
+# Bot2's Grizzly Bears, a 2/2, which dies. Bot1 has two Spirit Tokens from Lingering Souls (turn 1), so the dies trigger populates and
+# asks which to copy (CR 701.36a). Bot2 keeps its two Forests.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Plains
+Lingering Souls
+Ghired's Belligerence
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ghired's Belligerence.Cast(X: 2)
+Bot1.Divide(Bot2.Battlefield.Grizzly Bears: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 8
