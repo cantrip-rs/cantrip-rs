@@ -1,0 +1,41 @@
+# Confessor, declined: the same upkeep discard by Cunning Lethemancer (each player discards) makes two Confessor triggers, and Bot1
+# declines both "may gain 1 life". Bot1 stays at 20; the discards still happen.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Confessor
+Cunning Lethemancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Confessor.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cunning Lethemancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+Bot1.Choose(Swamp)
+Bot2.Choose(Island)
+Bot1.Decline
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Confessor",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a player discards a card, you may gain 1 life."
+}
