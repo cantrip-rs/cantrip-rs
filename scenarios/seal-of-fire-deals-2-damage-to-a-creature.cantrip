@@ -1,0 +1,30 @@
+# Seal of Fire, "Sacrifice this enchantment: It deals 2 damage to any target": Bot2's Yoked Ox (0/4) is marked with
+# exactly 2 (CR 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Seal of Fire
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Seal of Fire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Seal of Fire.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot2.Life = 20
+Bot1.Graveyard = Seal of Fire

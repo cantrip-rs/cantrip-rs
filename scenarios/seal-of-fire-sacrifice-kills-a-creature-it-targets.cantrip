@@ -1,0 +1,35 @@
+# Seal of Fire ({R}): its ability targets a creature Bot2 controls, not a player. Memnite (1/1) is Bot2's, cast on Bot2's
+# turn 2; on Bot1's turn 3 the sacrificed Seal of Fire deals 2 damage to it, so Memnite dies and Bot2's life is untouched
+# (CR 120.3, 704.5g).
+
+[Bot1 Deck]
+Mox Ruby
+Seal of Fire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Seal of Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seal of Fire.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Seal of Fire
