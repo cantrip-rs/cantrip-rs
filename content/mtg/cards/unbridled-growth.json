@@ -1,0 +1,6 @@
+{
+  "name": "Unbridled Growth",
+  "manaCost": "{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Add one mana of any color.\"\nSacrifice this Aura: Draw a card."
+}
