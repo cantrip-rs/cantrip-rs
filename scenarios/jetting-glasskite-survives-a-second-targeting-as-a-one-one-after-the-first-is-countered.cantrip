@@ -1,0 +1,69 @@
+# Jetting Glasskite: "Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that
+# spell or ability" (CR 603.2, 701.6a). Bot1 casts it on turn 1 with six sources. On turn 2 Moment of Craving targets it first and
+# is countered; Last Gasp then targets it a second time and makes no trigger. Moment's countering gains Bot2 no life. Last Gasp's
+# -3/-3 makes it a 1/1 for the rest of the turn; on turn 3 it is a 4/4 again.
+
+[Bot1 Deck]
+Jetting Glasskite
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Moment of Craving
+Last Gasp
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jetting Glasskite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Jetting Glasskite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Jetting Glasskite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Jetting Glasskite.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jetting Glasskite.Power = 4
+Bot1.Battlefield.Jetting Glasskite.Toughness = 4
+Bot2.Life = 20
+Bot2.Graveyard = Last Gasp; Moment of Craving

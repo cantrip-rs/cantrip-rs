@@ -1,0 +1,67 @@
+# Jetting Glasskite's trigger counters only the spell or ability that is the first of a turn to target it (CR 603.2, 701.6a). Bot1
+# casts Jetting Glasskite on turn 5 with six mana. On turn 6 Bot2 casts Lightning Bolt at the 4/4: the trigger counters it. Bot2
+# then casts a second Bolt at it the same turn: it is not countered and deals 3, so the 4/4 survives with 3 damage.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Jetting Glasskite
+Island x13
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jetting Glasskite.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jetting Glasskite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jetting Glasskite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Jetting Glasskite.Power = 4
+Bot1.Battlefield.Jetting Glasskite.Damage = 3
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

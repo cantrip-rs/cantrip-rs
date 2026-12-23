@@ -1,0 +1,11 @@
+{
+  "name": "Jetting Glasskite",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.",
+  "keywords": [
+    "Flying"
+  ]
+}
