@@ -1,0 +1,39 @@
+# Ankle Shanker: "Whenever this creature attacks, creatures you control gain first strike and deathtouch until end of turn." Turn 1:
+# two Black Lotus and a Mox Jet pay {2}{R}{W}{B}; Memnite and Ornithopter cost nothing. Turn 3: only Memnite attacks and the Shanker
+# stays home, so the Shanker's trigger does not fire: Memnite gains no first strike or deathtouch. 20 - 1 = 19.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Ankle Shanker
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ankle Shanker.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Ankle Shanker.Keywords = Haste
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Keywords = (absent)

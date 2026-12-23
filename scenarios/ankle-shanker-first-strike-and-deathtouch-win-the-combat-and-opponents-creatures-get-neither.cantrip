@@ -1,0 +1,42 @@
+# Ankle Shanker: "creatures you control gain first strike and deathtouch until end of turn" (CR 702.7b, 702.2b). On turn 3 the
+# Shanker (2/2) and Memnite (1/1) attack. Bot2's Memnite, which gains neither keyword, blocks Bot1's and dies to first strike
+# before it deals damage, so Bot1's lives. Bot2's Phyrexian Walker (0/3) blocks the Shanker and dies to 2 deathtouch damage.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Ankle Shanker
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ankle Shanker.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ankle Shanker > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; FirstStrike
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Block(Memnite > Memnite; Phyrexian Walker > Ankle Shanker)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Phyrexian Walker = (absent)
+
+[Expect]
+Bot2.Life = 20
