@@ -1,0 +1,8 @@
+{
+  "name": "Jaddi Lifestrider",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 8,
+  "oracleText": "When this creature enters, you may tap any number of untapped creatures you control. You gain 2 life for each creature tapped this way."
+}

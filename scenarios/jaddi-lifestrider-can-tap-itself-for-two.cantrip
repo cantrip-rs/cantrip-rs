@@ -1,0 +1,46 @@
+# Jaddi Lifestrider: the creatures offered include Jaddi itself, untapped as it enters. Bot1 chooses only Jaddi: it taps (an effect,
+# not its {T} ability), Memnite and Ornithopter stay untapped, and Bot1 gains 2 for the one creature tapped (20 -> 22).
+
+[Bot1 Deck]
+Jaddi Lifestrider
+Black Lotus
+Memnite
+Ornithopter
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jaddi Lifestrider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Jaddi Lifestrider)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Jaddi Lifestrider.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Ornithopter.Tapped = false

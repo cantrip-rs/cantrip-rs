@@ -1,0 +1,41 @@
+# Jaddi Lifestrider: "you may tap any number of untapped creatures you control". Bot1's Memnite attacked this turn and is
+# tapped, so it can't be chosen; the untapped Ornithopter can, and Bot1 gains 2 for it (20 -> 22).
+
+[Bot1 Deck]
+Jaddi Lifestrider
+Memnite
+Ornithopter
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jaddi Lifestrider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Jaddi Lifestrider.Tapped = false
