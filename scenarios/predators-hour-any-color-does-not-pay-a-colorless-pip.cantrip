@@ -1,0 +1,59 @@
+# Predators' Hour: "you may spend mana as though it were mana of any color to cast that spell" - colorless is not a color (CR 105.1), so
+# the {C} of Eldritch Immunity, Bot2's exiled top card, needs colorless mana (CR 107.4c). After combat on turn 5 Bot1 is refused with
+# Mox Pearl's white; then it casts Sol Ring, whose {C} pays for it.
+
+[Bot1 Deck]
+Forest
+Swamp
+Grizzly Bears
+Predators' Hour
+Mox Pearl
+Sol Ring
+Mox Emerald
+Mountain x30
+
+[Bot2 Deck]
+Mountain x9
+Eldritch Immunity
+Mountain x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Predators' Hour.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+? Exile.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Exile.Eldritch Immunity.Cast(Bot1.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.Eldritch Immunity.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile.Count = 0
+Bot2.Graveyard.Count = 3
