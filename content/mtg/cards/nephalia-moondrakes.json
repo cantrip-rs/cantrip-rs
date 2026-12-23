@@ -1,0 +1,11 @@
+{
+  "name": "Nephalia Moondrakes",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Drake",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, target creature gains flying until end of turn.\n{4}{U}{U}, Exile this card from your graveyard: Creatures you control gain flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
