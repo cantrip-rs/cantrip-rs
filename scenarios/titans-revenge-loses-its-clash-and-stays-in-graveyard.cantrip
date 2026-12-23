@@ -1,0 +1,44 @@
+# Titan's Revenge with X = 1 deals 1 damage to Bot2 whatever the clash. Bot1 reveals Island (mana value 0) against Bot2's Shock (1): Bot1
+# loses, so the spell stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Titan's Revenge
+Mountain
+Island
+Island
+Island
+Island
+Grizzly Bears
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Titan's Revenge.Cast(Bot2; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Island
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Titan's Revenge
+Bot1.Library = Island; Grizzly Bears
