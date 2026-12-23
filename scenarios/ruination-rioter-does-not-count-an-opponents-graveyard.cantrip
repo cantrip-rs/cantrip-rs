@@ -1,0 +1,43 @@
+# Ruination Rioter: "the number of land cards in your graveyard" (CR 109.5). Bot2's Strip Mine destroys Bot1's Mountain on turn 2: a land card in
+# each graveyard. Bot1 Bolts the Rioter on turn 3 and accepts: it deals 1 to Bot2 and not 2 (20 to 19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Ruination Rioter
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ruination Rioter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ruination Rioter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
