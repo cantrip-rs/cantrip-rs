@@ -1,0 +1,74 @@
+# Orzhov Pontiff enters and Bot1 chooses the first mode: its creatures, the Pontiff too, get +1/+1, Bot2's Sengir
+# Vampire does not, and Ornithopter, which enters later, does not (CR 611.2c). The Pontiff dies haunting Memnite; as
+# Memnite dies Bot1 chooses again, the second mode: only the Vampire gets -1/-1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Orzhov Pontiff
+Memnite
+Ornithopter
+Murder
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Sengir Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sengir Vampire)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Orzhov Pontiff.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orzhov Pontiff.Power = 2
+? Bot1.Battlefield.Orzhov Pontiff.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Sengir Vampire.Power = 4
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Orzhov Pontiff; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Orzhov Pontiff
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Sengir Vampire.Power = 3
+? Bot2.Battlefield.Sengir Vampire.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Sengir Vampire.Power = 4
+Bot2.Battlefield.Sengir Vampire.Toughness = 4
