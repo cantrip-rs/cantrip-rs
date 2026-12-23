@@ -181,6 +181,11 @@ pub const fn exile_from_hand(n: u32, filter: ObjectFilter) -> Cost {
     Cost { parts: crate::pay::PayParts::one_filtered(&crate::pay::chosen::EXILE_FROM_HAND, n, filter), ..Cost::NONE }
 }
 
+/// "Put N cards from your hand on top of your library", other than this one (CR 118.3, 401.4; `pay::chosen::LIBRARY_TOP_FROM_HAND`).
+pub const fn put_cards_from_hand_on_top_of_library(n: u32) -> Cost {
+    part(&crate::pay::chosen::LIBRARY_TOP_FROM_HAND, n)
+}
+
 /// "Remove N [kind] counters from this permanent": a part of its own (`pay::source::REMOVE_COUNTERS`).
 pub const fn remove_counters(kind: CounterKind, n: u8) -> Cost {
     Cost { parts: crate::pay::PayParts::one_of(&crate::pay::source::REMOVE_COUNTERS, n as u32, kind), ..Cost::NONE }
