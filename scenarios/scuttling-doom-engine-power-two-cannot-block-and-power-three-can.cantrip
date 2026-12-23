@@ -1,0 +1,53 @@
+# Scuttling Doom Engine: "This creature can't be blocked by creatures with power 2 or less" (CR 509.1b). Bot2 has Grizzly Bears (2/2) and
+# Bristlepack Sentry (3/3) when the 6/6 attacks on turn 3. The Bears' block is refused, the Sentry's is not: it takes the 6 damage and dies,
+# the Engine is dealt 3, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Scuttling Doom Engine
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Bristlepack Sentry
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scuttling Doom Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Bristlepack Sentry.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scuttling Doom Engine > Bot2)
+! Bot2.Block(Grizzly Bears > Scuttling Doom Engine)
+Bot2.Block(Bristlepack Sentry > Scuttling Doom Engine)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Scuttling Doom Engine.Damage = 3
+Bot2.Life = 20
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Bristlepack Sentry = (absent)
