@@ -1,0 +1,46 @@
+# Well-Laid Plans prevents damage between two different creatures that share a color, not damage a creature deals to itself. Bot1's blue
+# Prodigal Sorcerer (1/1) taps to deal 1 damage to itself on turn 5: the damage is not prevented, so the Sorcerer dies. A mutant that prevented
+# self-damage would keep it alive.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Well-Laid Plans
+Prodigal Sorcerer
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Well-Laid Plans.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Graveyard = Prodigal Sorcerer
+Bot1.Life = 20

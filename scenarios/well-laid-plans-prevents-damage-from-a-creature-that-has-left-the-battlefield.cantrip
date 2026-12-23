@@ -1,0 +1,49 @@
+# Well-Laid Plans: Fanatical Firebrand is in the graveyard when the ability it was sacrificed for deals its 1 damage, and still a red creature as a
+# source (CR 609.7c, 608.2h): the damage to Bot2's red Raging Goblin is prevented, and the second Firebrand's to the white Savannah Lions is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Well-Laid Plans
+Fanatical Firebrand
+Fanatical Firebrand
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Raging Goblin
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Well-Laid Plans.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fanatical Firebrand#1.Activate(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Raging Goblin.Damage = 0
+Bot1.Battlefield.Fanatical Firebrand.Activate(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Raging Goblin; Mox Pearl; Mox Ruby
+Bot2.Graveyard = Savannah Lions
