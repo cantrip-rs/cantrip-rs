@@ -1,0 +1,51 @@
+# Herald of the Pantheon (2/2): on turn 1 Bot1 casts Herald with Black Lotus (green), with no land in play. On turn 4 Plains is the only
+# untapped source, so Ghostly Prison ({2}{W}, Herald takes its generic {1} off: {1}{W}) is not offered: Plains alone cannot pay it, and a
+# reduction of two (to {W}) would be offered. Mox Pearl then makes a second source, so exactly two mana (Plains and Mox Pearl) pay the reduced
+# {1}{W}: the cast resolves and gains Bot1 1 life from Herald, 20 to 21. Were Herald's reduction on artifacts instead of enchantments, the
+# unreduced {2}{W} could not be paid from those two sources and the cast would fail.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Herald of the Pantheon
+Ghostly Prison
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Herald of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Ghostly Prison.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ghostly Prison.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 20
