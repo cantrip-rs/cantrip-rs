@@ -1,0 +1,101 @@
+# Invasion of Arcavios finds an instant or sorcery card outside the game (CR 400.11b): Memnite there is refused, Shock is
+# taken, and the library is neither searched nor shuffled. Seven defense go to a Lightning Bolt and Ball Lightning. Its back
+# face, Invocation of the Founders, lets Bot1 copy an instant or sorcery cast from hand, with a new target (CR 707.10c):
+# Shock deals 2 to Bot2 and the copy kills Memnite. The copy of Faithless Looting is declined; its flashback cast, from the
+# graveyard, and a creature spell do not trigger.
+
+[Bot1 Deck]
+Invasion of Arcavios
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Pearl
+Lightning Bolt
+Mountain
+Faithless Looting
+Mountain
+Mountain
+Mountain
+Ornithopter
+Mountain x20
+
+[Bot1 Sideboard]
+Shock
+Memnite
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Invasion of Arcavios.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Shock)
+[T2 Bot2.Main1]
+? Bot1.Hand = Ball Lightning; Lightning Bolt; Shock
+? Bot1.Library.Count = 26
+? Bot1.Revealed = Shock
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Invasion of Arcavios)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Invasion of Arcavios.Counters.Defense = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Arcavios)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot2.Graveyard = Memnite; Island
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot1.Choose(Mountain; Mountain)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+? Stack.Count = 1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Exile = Faithless Looting
+Bot1.Battlefield.Invocation of the Founders.Types = Enchantment
+Bot1.Sideboard = Memnite
