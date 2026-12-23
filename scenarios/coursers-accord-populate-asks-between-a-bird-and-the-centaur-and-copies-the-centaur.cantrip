@@ -1,0 +1,65 @@
+# Coursers' Accord: on turn 1 Bot1 casts Eyes in the Skies (a Bird, and its populate copies that Bird). On turn 3 Bot1 pays six for the
+# Accord: the Centaur it makes is a third creature token beside the two Birds, so populate asks which to copy (CR 701.36a), and Bot1
+# chooses the Centaur. The copy is a 3/3 Centaur; both Birds are unchanged. Ten permanents: six Gleemox, two Birds, two Centaurs.
+
+[Bot1 Deck]
+Eyes in the Skies
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Coursers' Accord
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Eyes in the Skies.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Coursers' Accord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Centaur Token)
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Centaur Token#1.Power = 3
+Bot1.Battlefield.Centaur Token#2.Power = 3
+Bot1.Battlefield.Centaur Token#2.Toughness = 3
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#2.Power = 1
+Bot1.Battlefield.Bird Token#3 = (absent)

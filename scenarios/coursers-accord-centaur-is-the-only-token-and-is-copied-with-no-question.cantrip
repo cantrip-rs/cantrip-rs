@@ -1,0 +1,52 @@
+# Coursers' Accord: "Create a 3/3 green Centaur creature token, then populate." On turn 1 Bot1 pays six for the Accord with six Gleemox.
+# The Centaur is the only creature token Bot1 controls when populate resolves, so populate copies it with no question (CR 701.36a).
+# Six Gleemox, a 3/3 Centaur and its 3/3 copy: eight permanents.
+
+[Bot1 Deck]
+Coursers' Accord
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Coursers' Accord.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Centaur Token#1.Power = 3
+Bot1.Battlefield.Centaur Token#2.Power = 3
+Bot1.Battlefield.Centaur Token#2.Toughness = 3
+Bot1.Battlefield.Centaur Token#3 = (absent)
