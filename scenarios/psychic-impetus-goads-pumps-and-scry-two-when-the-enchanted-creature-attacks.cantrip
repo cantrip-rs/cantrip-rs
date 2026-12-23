@@ -1,0 +1,75 @@
+# Psychic Impetus on Bot2's Ornithopter (Black Lotus, Blue): "+2/+2 and is goaded" (Ornithopter 2/4, must attack Bot3 not Bot1).
+# When the enchanted creature attacks, the Aura's controller (Bot1) scries 2. Bot1 draws Mountain and Swamp before the attack
+# (the library's first two cards), so the two cards on top at the attack are Plains then Island. Bot1 keeps Island on top and
+# bottoms Plains.
+
+[Bot1 Deck]
+Black Lotus
+Psychic Impetus
+Island
+Island
+Island
+Forest
+Forest
+Mountain
+Swamp
+Plains
+Island x19
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Impetus.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Ornithopter.GoadedBy = Bot1
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot2.Battlefield.Memnite.GoadedBy = (absent)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Ornithopter > Bot1)
+Bot2.Attack(Memnite > Bot3; Ornithopter > Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Library.Top = Plains
+Bot1.Arrange(Island | Plains)
+? Bot1.Library.Top = Island
+
+[Expect]
+Bot1.Library.Top = Island
+Bot2.Battlefield.Ornithopter.GoadedBy = Bot1
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot2.Battlefield.Memnite.GoadedBy = (absent)
