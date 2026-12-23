@@ -1,0 +1,35 @@
+# Hidden Horror leaves the battlefield before its entry trigger resolves: Bot1 may still discard a creature card; the Horror is not on the battlefield to sacrifice, and returns to hand (CR 608.2c, 118.12, 701.9a).
+[Bot1 Deck]
+Island
+Black Lotus
+Hidden Horror
+Grizzly Bears
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hidden Horror.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Hidden Horror)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Hidden Horror = (absent)
+Bot1.Hand.Hidden Horror.Power = 4
+Bot1.Hand = Hidden Horror; Island; Island
+Bot1.Graveyard = Grizzly Bears; Unsummon; Black Lotus
