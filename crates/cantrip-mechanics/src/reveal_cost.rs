@@ -5,6 +5,7 @@
 
 use cantrip_api::pay::{chosen, Act, Does, PayPart, PayParts, PayRule, Take, Zones};
 use cantrip_api::*;
+use crate::select;
 
 /// Reveals N cards of the payer's hand that pass the part's filter, the spell being cast apart (CR 601.2a). The whole hand is
 /// shown in the question. The cards chosen are revealed as the cost is paid and stay in the hand (CR 701.20a, 701.20b); they
@@ -28,5 +29,13 @@ static REVEAL_FROM_HAND: PayRule = PayRule {
 /// question ("creature card"). Induce Despair prints it.
 pub const fn reveal_a_card(filter: ObjectFilter, quality: &'static str) -> Cost {
     let part = PayPart { filter: Some(filter), called: quality, ..PayPart::new(&REVEAL_FROM_HAND, 1) };
+    Cost { parts: PayParts::of(part), ..Cost::NONE }
+}
+
+/// "Reveal N cards from your hand that [a rule of the cards together]" as a cost (CR 602.2b, 601.2h): `rule` is the set rule every
+/// card chosen must keep with the others (`PayPart::together`), and a hand with no such N cards can't pay (CR 118.3). Illuminated
+/// Folio prints it with two cards that share a color.
+pub const fn reveal_cards_together(n: u32, rule: &'static select::Part) -> Cost {
+    let part = PayPart { together: Some(rule), called: "cards", ..PayPart::new(&REVEAL_FROM_HAND, n) };
     Cost { parts: PayParts::of(part), ..Cost::NONE }
 }

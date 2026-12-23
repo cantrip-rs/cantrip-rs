@@ -292,6 +292,16 @@ pub fn target_creature_gets_then_draw_a_card<const P: i32, const T: i32>(g: &mut
     draw(g, item, 1)
 }
 
+/// "Target creature gets +`power`/+`toughness` and gains `keyword` until end of turn. Draw a card." (CR 611.2a, 121.1): two sentences,
+/// the creature being the ability's first target; if it is no longer a legal target as the ability resolves, the ability does not
+/// resolve and nothing, the draw included, happens (CR 608.2b). Basilica Skullbomb (+2/+2, flying) and Maze Skullbomb (+3/+3,
+/// trample) print it.
+pub fn target_creature_gets_and_gains_then_draw_a_card(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
+    target_creature_gets_and_gains(g, item, power, toughness, keyword)?;
+    g.end_sentence();
+    draw(g, item, 1)
+}
+
 /// "Target creature gets +`P`/+`T` and gains `keyword` until end of turn" (CR 611.2a): one instruction of two continuous effects,
 /// the creature being the ability's first target; nothing if it is no longer a legal target as the spell or ability resolves
 /// (CR 608.2b). The body of the `target_creature_gets_and_gains_*` effects, and Streambed Aquitects' whose landwalk is read through
@@ -1491,13 +1501,37 @@ pub fn discard_any_number_then_draw(g: &mut dyn Game, player: PlayerId, source: 
     Ok(())
 }
 
-/// "Each player draws `N` cards" (CR 121.1, 121.2c): every player still in the game draws them, in turn order from the active
-/// player. Winter, Misanthropic Guide prints it for two.
-pub fn each_player_draws<const N: u32>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+/// "Each player draws" `n` cards, a number read as the ability resolves (CR 121.1, 121.2c, 608.2h): every player still in the game
+/// draws them, in turn order from the active player. Folio of Fancies (X) and Otherworld Atlas (its charge counters) print it, and
+/// it is the body of `each_player_draws`.
+pub fn each_player_draws_that_many(g: &mut dyn Game, n: u32) {
     for player in g.state().apnap().collect::<Vec<_>>() {
-        g.draw(player, N);
+        g.draw(player, n);
     }
+}
+
+/// "Each player draws `N` cards" (CR 121.1, 121.2c): `each_player_draws_that_many` for a printed number. Winter, Misanthropic Guide
+/// prints it for two.
+pub fn each_player_draws<const N: u32>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    each_player_draws_that_many(g, N);
     Ok(())
+}
+
+/// "Draw a card for each `KIND` counter on [this permanent]" (CR 121.1, 122.1): counted as the ability resolves. A source that has
+/// left the battlefield - sacrificed to pay the ability's cost, or dead - is counted as it last existed there (CR 608.2h), and one
+/// with no such counter draws nothing. Culling Dais and Barrin's Codex (sacrificed as the cost) and Marketback Walker (as it dies)
+/// print it.
+pub fn draw_for_each_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::ALL[KIND]).max(0) as u32;
+    draw(g, item, counters)
+}
+
+/// "Put a `KIND` counter on [this permanent], then draw a card for each `KIND` counter on it" (CR 122.1, 121.1, 608.2c): the counters
+/// are counted after the new one is put, so the first time draws one card. A source that has left the battlefield gets no counter
+/// and is counted as it last existed there (CR 608.2h). The One Ring (burden) and Insight Engine (charge) print it.
+pub fn put_a_counter_on_this_then_draw_for_each<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    counters_on_self::<KIND, 1>(g, item)?;
+    draw_for_each_counter_on_this::<KIND>(g, item)
 }
 
 /// "Each player draws a card" (CR 121.1, 121.2c): `each_player_draws` for one. Faerie Mastermind and Geier Reach Sanitarium
