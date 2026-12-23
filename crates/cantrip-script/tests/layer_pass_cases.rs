@@ -472,6 +472,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
     ),
     (
+        "Evin, Waterdeep Opportunist",
+        "its effect counts the Treasures its controller controls, and the synthetic boards hold none; its scenarios show the +2/+0 for each, with one and with two of them",
+    ),
+    (
         "Outcaster Greenblade",
         "its effect counts the Deserts its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for a Desert it controls, and none for an opponent's Desert or a land that is no Desert",
     ),
