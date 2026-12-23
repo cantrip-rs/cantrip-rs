@@ -1,0 +1,31 @@
+# Fountain of Renewal ({1}): "At the beginning of your upkeep, you gain 1 life." Bot1 casts Mox Sapphire and pays the {1} for the Fountain with it on
+# turn 1; at its turn 3 upkeep the Fountain gains 1 (20 -> 21).
+
+[Bot1 Deck]
+Mox Sapphire
+Fountain of Renewal
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fountain of Renewal.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
