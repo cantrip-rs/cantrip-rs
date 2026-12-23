@@ -1,0 +1,39 @@
+# Phyrexian Slayer's trigger needs a white blocker. Bot2's Dancing Scimitar is a colourless 1/5 flier, so it can block the flying Slayer
+# and is not white: the trigger does not destroy it. The Scimitar has toughness 5, so it survives the Slayer's 2 combat damage
+# (CR 509.3d, 701.19c). The Scimitar is still on the battlefield with 2 damage marked.
+# Memnite, which has neither flying nor reach, cannot block the Slayer (CR 702.9b).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Phyrexian Slayer
+Swamp x20
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Dancing Scimitar
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Slayer.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Dancing Scimitar.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Slayer > Bot2)
+! Bot2.Block(Memnite > Phyrexian Slayer)
+Bot2.Block(Dancing Scimitar > Phyrexian Slayer)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Dancing Scimitar.Damage = 2
+Bot1.Battlefield.Phyrexian Slayer.Damage = 1
