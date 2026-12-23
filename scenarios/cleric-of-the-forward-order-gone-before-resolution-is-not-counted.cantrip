@@ -1,0 +1,43 @@
+# Cleric of the Forward Order counts creatures with its name as the ability resolves (CR 608.2c). The first Cleric gains 2
+# for itself (20 -> 22). The second is returned to its owner's hand by Unsummon in response to its own ability: only the
+# first is counted (22 -> 24).
+
+[Bot1 Deck]
+Cleric of the Forward Order
+Cleric of the Forward Order
+Unsummon
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cleric of the Forward Order.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Hand.Cleric of the Forward Order.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Cleric of the Forward Order#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
