@@ -1,0 +1,61 @@
+# Righteous Aura, "{W}, Pay 2 life: The next time a source of your choice would deal damage to you this turn, prevent that
+# damage" (CR 609.7a, 615.8). On turn 4 Mox Sapphire can't pay {W} (CR 118.3) with Mox Pearl tapped in the upkeep. On turn
+# 6 Bot1 pays with Mox Pearl and 2 life (20 to 18) and chooses Bot2's Walking Ballista: its first damage is prevented, its
+# second dealt.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Righteous Aura
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Righteous Aura.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Righteous Aura.Activate(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Righteous Aura.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Walking Ballista)
+? Bot1.Life = 18
+Bot2.Battlefield.Walking Ballista.Activate(Bot1; Ability: Remove)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Battlefield.Walking Ballista.Activate(Bot1; Ability: Remove)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
