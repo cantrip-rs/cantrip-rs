@@ -23,8 +23,8 @@ Bot1.Hand.Lightning Bolt.Cast(Bot2)
 Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Hand.Tempt with Mayhem.Cast(Lightning Bolt)
 Bot2.Accept
-Bot3.Decline
 Bot2.Target(Bot1)
+Bot3.Decline
 Bot1.Target(Bot3)
 Bot1.Target(Bot2)
 [T1 Bot1.Main2]

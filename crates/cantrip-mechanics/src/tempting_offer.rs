@@ -1,7 +1,8 @@
 //! The opponents' half of a tempting offer ("Tempting offer — ... Each opponent may ..."): each opponent in turn order starting
 //! on the controller's left, each knowing the decisions before them (ruling 2013-10-17), says yes or no to the offer. The card
 //! does what the offer gives to the accepting opponents itself, and whatever the controller does for each of them.
-//! Tempt with Discovery, Immortality, Mayhem, Reflections, Vengeance, Bunnies and Glory print it.
+//! Tempt with Discovery, Immortality, Reflections, Vengeance, Bunnies and Glory print it;
+//! Tempt with Mayhem, whose copies are made one opponent at a time, does not use it (its ruling).
 
 use cantrip_api::*;
 use crate::players;
