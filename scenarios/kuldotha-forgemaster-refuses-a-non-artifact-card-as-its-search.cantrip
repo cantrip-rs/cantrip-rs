@@ -1,0 +1,65 @@
+# Kuldotha Forgemaster: a Forest on the battlefield is no artifact and cannot be one of the three sacrificed (refused). Its search
+# is for an artifact card - a Forest (a land, not an artifact) is refused, and Sol Ring is found after the three Ornithopters are
+# sacrificed. Same setup as the sacrifice scenario: Kuldotha is cast on turn 9 and activated on turn 11.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Ornithopter
+Ornithopter
+Kuldotha Forgemaster
+Forest
+Forest
+Forest x12
+Sol Ring
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Kuldotha Forgemaster.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Kuldotha Forgemaster.Activate(Ability: Search your library)
+! Bot1.Choose(Forest)
+Bot1.Choose(Ornithopter; Ornithopter; Ornithopter)
+! Bot1.Search(Forest)
+Bot1.Search(Sol Ring)
+
+[Expect]
+Bot1.Graveyard.Count = 3
