@@ -1,0 +1,38 @@
+# Igneous Inspiration (CR 120.3, 701.48a): 3 damage to Bot2 (20 -> 17), then learn: Bot1 discards an Island and draws. Paid with
+# the three Moxen on turn 3 ({2}{R}: Mox Ruby for R, Mox Pearl and Mox Sapphire for the generic part).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Igneous Inspiration
+Island x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Igneous Inspiration.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Igneous Inspiration; Island
