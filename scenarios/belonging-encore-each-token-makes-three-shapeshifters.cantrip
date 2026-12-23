@@ -1,0 +1,85 @@
+# Encore {6}{W}{W} (CR 702.141a), three players: Entomb puts Belonging into Bot1's graveyard. Mox Jet pays for Entomb. Two Black
+# Lotus and two moxes give exactly eight mana, WWWW and GGGG, enough for the encore and no blue. Two hasty 6/6 tokens attack each opponent. Each token
+# enters with the card's own "enters" ability, so each makes three Shapeshifters: six in all, which do not attack (no haste). At the
+# end step the two tokens are sacrificed; the Shapeshifters stay.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Entomb
+Black Lotus
+Black Lotus
+Island
+Island
+Island
+Island
+Belonging
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Belonging)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{W}{W}{W}{G}{G}{G}{G}
+Bot1.Graveyard.Belonging.Activate(Ability: Encore)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Triggers(Belonging; Belonging)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Belonging#1.Token = true
+? Bot1.Battlefield.Belonging#2.Token = true
+? Bot1.Battlefield.Belonging#3 = (absent)
+? Bot1.Battlefield.Belonging#1.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Belonging#1 > Bot2; Belonging#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 14
+? Bot3.Life = 14
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Belonging = (absent)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Delayed.Count = 0
+Exile = Belonging
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Emerald; Shapeshifter Token; Shapeshifter Token; Shapeshifter Token; Shapeshifter Token; Shapeshifter Token; Shapeshifter Token
+Bot1.Graveyard = Black Lotus; Black Lotus; Entomb
+Bot2.Life = 14
+Bot3.Life = 14
