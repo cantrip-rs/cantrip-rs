@@ -1,0 +1,31 @@
+# Cackling Imp ({2}{B}{B} 2/2 Flying): "{T}: Target player loses 1 life." Turn 1: Black Lotus (BBB) and a Swamp pay the cast, and the Imp resolves. Its {T} is
+# refused the turn it is cast; Bot2 stays at 20 and the Imp stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Cackling Imp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cackling Imp.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cackling Imp.Activate(Ability: loses 1 life; Cost: short; Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Cackling Imp.Tapped = false

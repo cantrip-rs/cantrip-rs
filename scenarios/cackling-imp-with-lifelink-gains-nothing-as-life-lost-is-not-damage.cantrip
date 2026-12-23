@@ -1,0 +1,53 @@
+# Cackling Imp wearing Basilisk Collar has lifelink, but its ability makes a player lose life, which is not damage (CR 119.3, 120.3f): Bot2
+# goes to 19 and Bot1 gains nothing.
+
+[Bot1 Deck]
+Cackling Imp
+Basilisk Collar
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cackling Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Target: Bot1.Battlefield.Cackling Imp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cackling Imp.Keywords = Deathtouch; Flying; Lifelink
+Bot1.Battlefield.Cackling Imp.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
