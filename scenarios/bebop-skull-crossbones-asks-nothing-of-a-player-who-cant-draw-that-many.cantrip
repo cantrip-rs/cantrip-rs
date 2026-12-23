@@ -1,0 +1,93 @@
+# "You may draw X cards" with two counters on Bebop, while Bot2's Narset, Parter of Veils says each opponent can't draw more than
+# one card each turn. A player who can't draw that many can't choose to (CR 121.2b, 121.3), so when Bebop connects on turn 5
+# Bot1 is asked nothing, draws nothing and loses no life: 20 and 3 from lifelink. On turn 3, with no counters, X is 0 and
+# nothing is asked either.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Bebop, Skull & Crossbones
+Faithless Looting
+Alchemist's Assistant
+Swamp
+Mountain
+Black Lotus
+Memnite
+Rocksteady, Mutant Marauder
+Swamp
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Narset, Parter of Veils
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bebop, Skull & Crossbones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Alchemist's Assistant; Swamp)
+[T3 Bot1.Main1]
+Bot1.Attack(Bebop, Skull & Crossbones > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Alchemist's Assistant.Activate(Bot1.Battlefield.Bebop, Skull & Crossbones)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bebop, Skull & Crossbones.Counters.Lifelink = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rocksteady, Mutant Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bebop, Skull & Crossbones)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bebop, Skull & Crossbones.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Narset, Parter of Veils.Cast
+[T5 Bot1.Main1]
+? Bot1.Library.Count = 15
+Bot1.Attack(Bebop, Skull & Crossbones > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 15
+Bot1.Life = 23

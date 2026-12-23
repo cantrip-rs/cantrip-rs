@@ -6,14 +6,13 @@ const ASK: Question = Question::new("Draw", "draw cards equal to the number of c
 
 /// "You may draw X cards, where X is the number of counters on Bebop. If you do, you lose X life." (CR 121.1, 122.1, 119.3): X is
 /// worked out once, as the ability resolves (CR 608.2h), from counters of every kind, of Bebop as it last was if it has left the
-/// battlefield. Drawing no cards is not a draw (CR 121.2), so with no counters nothing is asked.
+/// battlefield. Drawing no cards is not a draw (CR 121.2), so with no counters nothing is asked, nor of a player who can't draw
+/// that many (CR 121.2b, 121.3).
 fn may_draw_x_and_lose_x_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = effects::counters_on(g, item.object);
-    if x == 0 || !effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
-        return Ok(());
+    if x > 0 && effects::may_draw(g, item.controller, item.object, x, &ASK)? {
+        g.lose_life(item.controller, x as i32);
     }
-    g.draw(item.controller, x);
-    g.lose_life(item.controller, x as i32);
     Ok(())
 }
 
