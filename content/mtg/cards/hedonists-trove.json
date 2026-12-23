@@ -1,0 +1,6 @@
+{
+  "name": "Hedonist's Trove",
+  "manaCost": "{5}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, exile target opponent's graveyard.\nYou may play lands from among cards exiled with this enchantment.\nYou may cast spells from among cards exiled with this enchantment. You can't cast more than one spell this way each turn."
+}
