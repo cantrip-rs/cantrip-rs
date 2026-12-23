@@ -1,0 +1,66 @@
+# Spellbinder, the same turn-5 hit as spellbinder-equipped-creature-hit-copies-the-imprinted-helix-and-casts-it-free, with Bot1 declining the copy
+# prompt (CR 707.12, "you may"). Bot2 takes only the 2 combat damage (18), Bot1 stays at 20, and Lightning Helix stays exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Spellbinder
+Lightning Helix
+Mountain
+Forest
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spellbinder.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Helix)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Spellbinder.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Life = 20
+Exile = Lightning Helix
+Stack.Count = 0

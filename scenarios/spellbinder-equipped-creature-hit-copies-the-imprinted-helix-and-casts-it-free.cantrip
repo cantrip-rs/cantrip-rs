@@ -1,0 +1,72 @@
+# Spellbinder (CR 607.2a, 510.2): Bot1 imprints Lightning Helix on turn 1 (the Bolt in Bot2's hand is not Bot1's to exile, and "Choose(Lightning Bolt)"
+# is refused). Grizzly Bears, cast on turn 3, is equipped with Spellbinder for {4} on turn 5 and deals 2 combat damage to Bot2. Bot1 accepts the copy
+# prompt, copies the Helix and casts the copy for free at Bot2: 3 damage, 3 life for Bot1. The Helix card stays exiled (CR 707.10a, 704.5e).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Spellbinder
+Lightning Helix
+Mountain
+Forest
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spellbinder.Cast
+Bot1.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Lightning Helix)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Spellbinder.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Helix)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Life = 23
+Exile = Lightning Helix
+Stack.Count = 0
