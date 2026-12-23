@@ -1,0 +1,44 @@
+# Mortician Beetle, "you may": the same Sheoldred's Edict on Bot2's Ornithopter, and Bot1 declines the counter. Bot2 still sacrifices;
+# the Beetle stays 1/1 with no counter (CR 603.5).
+
+[Bot1 Deck]
+Swamp
+Mortician Beetle
+Sheoldred's Edict
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mortician Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Sheoldred's Edict.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Mortician Beetle.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mortician Beetle.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Mortician Beetle.Power = 1
+Bot1.Battlefield.Mortician Beetle.Counters.PlusOnePlusOne = (absent)

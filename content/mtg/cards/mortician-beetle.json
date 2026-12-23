@@ -1,0 +1,8 @@
+{
+  "name": "Mortician Beetle",
+  "manaCost": "{B}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a player sacrifices a creature, you may put a +1/+1 counter on this creature."
+}
