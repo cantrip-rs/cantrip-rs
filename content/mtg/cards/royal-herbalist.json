@@ -1,0 +1,8 @@
+{
+  "name": "Royal Herbalist",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}, Exile the top card of your library: You gain 1 life."
+}

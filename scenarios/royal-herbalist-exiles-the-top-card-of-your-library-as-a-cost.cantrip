@@ -1,0 +1,35 @@
+# Royal Herbalist: "{2}, Exile the top card of your library: You gain 1 life." On turn 3 the Swamp on top of Bot1's library is
+# exiled as the ability is activated, before it resolves, and the Forest below it is the new top card. Bot1 goes from 20 to 21.
+# Bot2's library isn't touched.
+
+[Bot1 Deck]
+Royal Herbalist
+Plains x7
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Royal Herbalist.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+? Bot2.Library.Count = 12
+Bot1.Battlefield.Royal Herbalist.Activate
+? Bot1.Life = 20
+? Exile = Swamp
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Exile = Swamp
+Bot1.Library.Top = Forest
+Bot2.Library.Count = 12
