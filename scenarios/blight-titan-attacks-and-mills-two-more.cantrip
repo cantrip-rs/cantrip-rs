@@ -1,0 +1,58 @@
+# Blight Titan's attack trigger on turn 3 mills Memnite and Grizzly Bears (two more creature cards), and the Titan's 6 damage is
+# unblocked, so Bot2 goes from 20 to 14. Its enters trigger on turn 1 milled two Islands, so the graveyard holds Black Lotus, the
+# Islands and then the two creatures: 5 cards. X is 0 for
+# the first Incubator and 2 for the second: the Memnite in Bot2's graveyard is not counted ("your graveyard").
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Blight Titan
+Island
+Island
+Island
+Island
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blight Titan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.DeclareAttackers]
+? Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Attack(Blight Titan > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Incubator Token#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Incubator Token#2.Counters.PlusOnePlusOne = 2
