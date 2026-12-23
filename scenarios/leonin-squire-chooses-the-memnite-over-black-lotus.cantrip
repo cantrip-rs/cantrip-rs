@@ -1,0 +1,50 @@
+# Leonin Squire: "When this creature enters, return target artifact card with mana value 1 or less from your graveyard to your hand."
+# Turn 1: Memnite is free, and Black Lotus pays for the Lightning Bolt that kills it. Black Lotus (mana value 0 artifact) is also in the graveyard,
+# so two artifacts qualify and Squire asks for its target: Bot1.Target(Memnite) returns the Memnite, Black Lotus stays.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Memnite
+Lightning Bolt
+Leonin Squire
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Leonin Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Memnite
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Leonin Squire.Power = 2

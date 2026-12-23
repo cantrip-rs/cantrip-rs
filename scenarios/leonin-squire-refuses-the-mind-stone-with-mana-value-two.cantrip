@@ -1,0 +1,67 @@
+# Leonin Squire: "return target artifact card with mana value 1 or less from your graveyard". Mind Stone (mana value 2, an artifact) is in
+# the graveyard after its draw ability, and Black Lotus (mana value 0) and Memnite (mana value 0) qualify. Bot1 cannot target Mind Stone;
+# the choice is Memnite, so Plains and Memnite return to hand. Turn 1: Mox Ruby and Plains pay for Mind Stone. Turn 3: Bolt kills Memnite,
+# Plains pays the Mind Stone draw. Turn 5: Black Lotus pays for Squire and is sacrificed into the graveyard.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mind Stone
+Memnite
+Lightning Bolt
+Leonin Squire
+Plains
+Black Lotus
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Leonin Squire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Mind Stone)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Memnite
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Leonin Squire.Power = 2

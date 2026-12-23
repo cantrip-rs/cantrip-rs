@@ -1,0 +1,51 @@
+# Leonin Squire: "When this creature enters, return target artifact card with mana value 1 or less from your graveyard to your hand."
+# Turn 1: Memnite and Mox Ruby are cast for free. Turn 3: Mox Ruby pays for Lightning Bolt on Memnite, two Plains pay for Squire.
+# Lightning Bolt (mana value 1, not an artifact) is in the graveyard too, and Mox Ruby stays on the battlefield, so Memnite
+# (an artifact creature of mana value 0) is the only legal target: no choice is asked and Memnite returns to hand.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Memnite
+Lightning Bolt
+Leonin Squire
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Leonin Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Memnite
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Leonin Squire.Power = 2
+Bot1.Battlefield.Leonin Squire.Toughness = 2
