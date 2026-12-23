@@ -1,0 +1,35 @@
+# Swords to Plowshares exiles Seraph of the Scales: it did not die (CR 702.135a), so there is no Spirit.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Seraph of the Scales
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Seraph of the Scales.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Seraph of the Scales; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Seraph of the Scales
+Bot1.Battlefield = Omniscience
