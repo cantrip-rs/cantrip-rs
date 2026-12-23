@@ -1,0 +1,11 @@
+{
+  "name": "Glen Elendra Pranksters",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a spell during an opponent's turn, you may return target creature you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
