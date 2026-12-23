@@ -1,0 +1,53 @@
+# Wolf of Devil's Breach: {1}{R} is two mana with one red, and Bot1 has only one untapped land on turn 3 (its Mountain; no land is played),
+# so the payment is short and cannot be accepted (the refusal). Bot1 declines, and Bot2's Ornithopter survives. Wolf is unblocked for 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Wolf of Devil's Breach
+Serra Angel
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wolf of Devil's Breach.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wolf of Devil's Breach > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot2.Battlefield = Memnite; Ornithopter; Swamp

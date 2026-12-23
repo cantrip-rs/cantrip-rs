@@ -1,0 +1,8 @@
+{
+  "name": "Wolf of Devil's Breach",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Elemental Wolf",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Whenever this creature attacks, you may pay {1}{R} and discard a card. If you do, this creature deals damage to target creature or planeswalker equal to the discarded card's mana value."
+}

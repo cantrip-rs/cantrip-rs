@@ -1,0 +1,52 @@
+# Wolf of Devil's Breach: "you may pay {1}{R} and discard a card" with no card in hand. The discard can't be made, so the payment
+# is not offered (CR 118.3, 118.12) even with {R}{R} in the pool: no damage is dealt to Ornithopter, and both Mountains' mana is
+# Bot1's to lose. Wolf deals 5 unblocked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Wolf of Devil's Breach
+Memnite
+Memnite
+Memnite
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wolf of Devil's Breach.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wolf of Devil's Breach > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Graveyard = Black Lotus
