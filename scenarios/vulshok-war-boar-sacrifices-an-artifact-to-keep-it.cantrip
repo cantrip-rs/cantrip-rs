@@ -1,0 +1,31 @@
+# Vulshok War Boar's entry trigger: Bot1 pays by sacrificing the Black Lotus in play, which is an artifact, so the Boar
+# stays. The first Lotus pays {2}{R}{R} with its red mana and a Mountain (CR 608.2c, 118.12, 701.21a).
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Vulshok War Boar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vulshok War Boar.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Black Lotus)
+
+[Expect]
+Bot1.Battlefield.Vulshok War Boar.Power = 5
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Hand = Island; Island; Island

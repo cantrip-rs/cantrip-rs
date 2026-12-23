@@ -1,0 +1,33 @@
+# Vulshok War Boar: "an artifact" is one you control, of any other type too (CR 205.2b, 701.21a). Bot2's Memnite is refused; Bot1's
+# Darksteel Citadel, an artifact land, pays, indestructible or not.
+
+[Bot1 Deck]
+Darksteel Citadel
+Black Lotus
+Vulshok War Boar
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Darksteel Citadel.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Darksteel Citadel.Activate
+Bot1.Hand.Vulshok War Boar.Cast
+Bot1.PayCost
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Vulshok War Boar.Power = 5
+Bot1.Graveyard = Darksteel Citadel; Black Lotus
+Bot2.Battlefield = Memnite

@@ -1,0 +1,39 @@
+# Bot1 bounces Vulshok War Boar with Unsummon in response to its entry trigger. The trigger still asks for an artifact to
+# sacrifice; the third Black Lotus pays, and the Boar is in hand (CR 608.2c, 113.7a, 701.21a). The second Lotus's blue
+# pays Unsummon.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Vulshok War Boar
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vulshok War Boar.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Vulshok War Boar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Black Lotus)
+
+[Expect]
+Bot1.Battlefield.Vulshok War Boar = (absent)
+Bot1.Hand = Vulshok War Boar; Island
+Bot1.Graveyard = Black Lotus; Unsummon; Black Lotus; Black Lotus
