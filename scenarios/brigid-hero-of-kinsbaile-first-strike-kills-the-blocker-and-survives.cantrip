@@ -1,0 +1,73 @@
+# Brigid (2/3 with first strike, cast on turn one with Black Lotus and two Plains) attacks on turn three. Bot2's Barony Vampire (3/2, cast on
+# turn two) blocks. Brigid's first strike deals 2 and kills the Vampire before it deals damage, so Brigid survives. Without first strike the
+# Vampire's 3 damage would kill Brigid (toughness 3) and the Vampire would die too.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Brigid, Hero of Kinsbaile
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Barony Vampire
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Brigid, Hero of Kinsbaile.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Barony Vampire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Brigid, Hero of Kinsbaile > Bot2)
+Bot2.Block(Barony Vampire > Brigid, Hero of Kinsbaile)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Brigid, Hero of Kinsbaile
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
+Bot2.Battlefield = Swamp
+Bot2.Graveyard = Barony Vampire; Black Lotus
+Bot2.Life = 20

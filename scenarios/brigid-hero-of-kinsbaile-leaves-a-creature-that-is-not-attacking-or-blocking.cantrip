@@ -1,0 +1,66 @@
+# Brigid's ability on turn three targets Bot2, whose Savannah Lions is on the battlefield but neither attacking nor blocking: each
+# attacking or blocking creature Bot2 controls is the empty set, so the Lions takes no damage and survives.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Brigid, Hero of Kinsbaile
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Brigid, Hero of Kinsbaile.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Brigid, Hero of Kinsbaile.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Brigid, Hero of Kinsbaile
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield = Plains; Savannah Lions
+Bot2.Life = 20
+Bot1.Life = 20
