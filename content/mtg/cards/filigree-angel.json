@@ -1,0 +1,11 @@
+{
+  "name": "Filigree Angel",
+  "manaCost": "{5}{W}{W}{U}",
+  "type": "Artifact Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you gain 3 life for each artifact you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
