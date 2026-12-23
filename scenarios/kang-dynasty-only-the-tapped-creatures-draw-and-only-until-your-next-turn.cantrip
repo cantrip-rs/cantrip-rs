@@ -1,0 +1,56 @@
+# Kang Dynasty: "Until your next turn, whenever any of those creatures deals combat damage to a player, draw a card." Chapter I taps Bot2's
+# Llanowar Elves and not its Memnite. On turn 5 both hit Bot3: Bot1 draws one card. On turn 7 Bot1 chooses no creature for chapter II, so
+# when the Elves hits Bot3 again on turn 8 the first watch is over and Bot1 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Kang Dynasty
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kang Dynasty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 6
+[T5 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot3; Memnite > Bot3)
+[T5 Bot2.Main2]
+? Bot3.Life = 18
+? Bot1.Hand.Count = 7
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Kang Dynasty.Counters.Lore = 2
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot3)
+[T8 Bot2.Main2]
+? Bot3.Life = 17
+? Bot1.Hand.Count = 7
