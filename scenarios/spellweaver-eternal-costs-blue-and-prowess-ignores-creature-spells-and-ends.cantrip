@@ -1,0 +1,57 @@
+# Spellweaver Eternal costs {1}{U}: Mox Ruby and Mox Emerald cannot pay, Mox Sapphire and Ruby do. Prowess (CR 702.108a):
+# Memnite, a creature spell, does not trigger it; Mox Pearl, a noncreature spell, makes it 3/2 until end of turn. On turn 4 it
+# is 2/1 again, and Bot2's Mox Jet does not trigger it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Spellweaver Eternal
+Memnite
+Mox Pearl
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Spellweaver Eternal.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spellweaver Eternal.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spellweaver Eternal.Power = 2
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Spellweaver Eternal.Power = 3
+? Bot1.Battlefield.Spellweaver Eternal.Toughness = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Spellweaver Eternal.Power = 2
+? Bot1.Battlefield.Spellweaver Eternal.Toughness = 1
+Bot2.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Spellweaver Eternal.Power = 2
+Bot1.Battlefield.Spellweaver Eternal.Toughness = 1

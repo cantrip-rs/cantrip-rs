@@ -1,0 +1,45 @@
+# Prowess (CR 702.108a): Ancestral Recall, a noncreature spell, makes Spellweaver Eternal 3/2 until end of turn. Unblocked, it
+# deals 3 to Bot2, which goes from 20 to 17, and afflict does not trigger.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Spellweaver Eternal
+Ancestral Recall
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spellweaver Eternal.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ancestral Recall.Cast(Target: Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Spellweaver Eternal.Power = 3
+Bot1.Attack(Spellweaver Eternal > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
