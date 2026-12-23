@@ -1,0 +1,50 @@
+# In a game of three the opponent is chosen for each clash: Bot1 beats Bot3's land with Shock, repeats the process, and then clashes with
+# Bot2, whose Hill Giant beats Grizzly Bears.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Hoarder's Greed
+Island x5
+Shock
+Swamp
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Swamp
+
+[Bot3 Deck]
+Island x7
+Swamp x2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hoarder's Greed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Decline
+Bot3.Decline
+Bot1.ChoosePlayer(Bot2)
+Bot1.Decline
+Bot2.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand = Island; Island; Island; Island; Island; Shock; Swamp
+Bot1.Library = Grizzly Bears; Plains
+Bot2.Library.Top = Hill Giant
