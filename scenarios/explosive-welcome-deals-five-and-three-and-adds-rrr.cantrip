@@ -1,0 +1,52 @@
+# Explosive Welcome {7}{R}, an instant: 5 damage to Bot2 (20 to 15) and 3 to Bot1 itself, the other target, (20 to 17), then {R}{R}{R} is
+# added (CR 120.3, 106.4). Black Lotus, a Mountain and four Moxes pay the eight mana in turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mountain
+Explosive Welcome
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explosive Welcome.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+? Bot2.Life = 15
+? Bot1.Life = 17
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 17
+Bot1.Graveyard = Explosive Welcome; Black Lotus
