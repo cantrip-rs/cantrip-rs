@@ -707,6 +707,17 @@ pub fn add_a_counter_for_each(q: &dyn Query, asker: &Asker, proposal: &mut Propo
     }
 }
 
+/// "If a creature you control would explore" (CR 614.1a, 701.44): the creature, even one that has left the battlefield by the time
+/// it explores (CR 701.44c), under the controller it had. A permanent that is not a creature as it explores still explores (the
+/// rulings), but it is not a creature you control, so its explore is not replaced. Twists and Turns and Topography Tracker print it.
+pub fn your_creature_would_explore(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Explore(e) if q.state().obj(e.creature).controller == asker.controller && q.chars(e.creature).is(CardType::Creature))
+}
+
+/// "... instead [something else happens and] it explores": the explore itself goes on as it was, and what is added to it is the
+/// replacement's `then` (CR 614.6). Twists and Turns scries first, Topography Tracker explores once more.
+pub fn the_explore_goes_on(_: &dyn Query, _: &Asker, _: &mut Proposal) {}
+
 /// Mana output by the basic land types named in a single replacement effect (CR 106.12b, 614.5).
 /// Naked Singularity and Reality Twist let the tapping player choose among all matching types; every mana has that type.
 pub fn land_type_mana(q: &dyn Query, asker: &Asker, permanent: ObjectId, mapping: &[(Subtype, Mana)]) -> Vec<Mana> {
