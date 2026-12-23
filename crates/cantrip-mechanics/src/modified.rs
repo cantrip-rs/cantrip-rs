@@ -37,3 +37,14 @@ fn modified_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target)
 
 /// "Target modified creature you control" (CR 115.1, 700.9). Silver Sable, Mercenary Leader prints it.
 pub const MODIFIED_CREATURE_YOU_CONTROL: TargetSpec = target(modified_creature_you_control_filter);
+
+/// Whether `id` is modified, or was as it last was on the battlefield if it has left or phased out since (CR 700.9, 608.2h): "if it's
+/// modified", asked again of the source of an ability as that ability resolves (CR 603.4, 113.7a). An ability that looks back as
+/// the permanent leaves asks `is_modified`, of the game just before the event. Ian the Reckless prints it.
+pub fn is_or_was_modified(q: &dyn Query, id: ObjectId) -> bool {
+    let s = q.state();
+    match s.last_known(id).or_else(|| s.phased_last_known(id)) {
+        Some(last) => last.modified,
+        None => is_modified(q, id),
+    }
+}
