@@ -1,0 +1,6 @@
+{
+  "name": "Arcane Subtraction",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -4/-0 until end of turn.\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)"
+}
