@@ -1,0 +1,66 @@
+# Promise of Aclazotz on Bot1's side, with Eyes in the Skies (two Birds on turn 3) and a Demon Wall (an artifact creature with the Demon
+# subtype, cast on turn 5). At Bot1's turn 5 end step the trigger asks for a non-Demon creature to sacrifice (CR 205.3m): the Demon Wall is
+# refused, so the choice is a Bird, which is sacrificed; populate then copies the remaining Bird (the only creature token). Two Birds and
+# the Demon Wall remain: nine permanents (five Gleemox, Promise, Demon Wall, two Birds).
+
+[Bot1 Deck]
+Promise of Aclazotz
+Eyes in the Skies
+Demon Wall
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Promise of Aclazotz.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Eyes in the Skies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Demon Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Demon Wall)
+Bot1.Choose(Bird Token#1)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Demon Wall.Power = 3
+Bot1.Battlefield.Bird Token#2.Keywords = Flying
+Bot1.Battlefield.Bird Token#3 = (absent)

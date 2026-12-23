@@ -1,0 +1,35 @@
+# Foul Rebirth (the Adventure of Promise of Aclazotz) cast with no creature on Bot1's side: "Sacrifice a non-Demon creature. If you do,
+# create a 4/3 Vampire Demon." Nothing is sacrificed, so no Vampire Demon token is created. Three Gleemox pay {2}{B}; the Gleemox stay.
+
+[Bot1 Deck]
+Promise of Aclazotz
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Promise of Aclazotz.Cast(Ability: Adventure)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Vampire Demon Token = (absent)
+Bot1.Battlefield.Promise of Aclazotz = (absent)
+Stack.Count = 0

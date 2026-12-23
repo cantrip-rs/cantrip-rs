@@ -1,0 +1,32 @@
+# Promise of Aclazotz with no creature on Bot1's side: at the turn 1 end step there is no non-Demon creature to sacrifice, so the "you may"
+# question is not asked and populate does not happen. Bot1 has two Gleemox (Black and Blue pay for Promise) and nothing else on the battlefield.
+
+[Bot1 Deck]
+Promise of Aclazotz
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Promise of Aclazotz.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Stack.Count = 0

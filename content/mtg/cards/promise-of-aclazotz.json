@@ -1,0 +1,12 @@
+{
+  "name": "Promise of Aclazotz",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, you may sacrifice a non-Demon creature. If you do, populate. (Create a token that's a copy of a creature token you control.)",
+  "adventure": {
+    "name": "Foul Rebirth",
+    "manaCost": "{2}{B}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Sacrifice a non-Demon creature. If you do, create a 4/3 white and black Vampire Demon creature token with flying."
+  }
+}

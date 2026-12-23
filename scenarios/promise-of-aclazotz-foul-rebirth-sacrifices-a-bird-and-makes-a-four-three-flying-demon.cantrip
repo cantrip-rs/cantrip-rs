@@ -1,0 +1,59 @@
+# Foul Rebirth with a Bird on Bot1's side: Eyes in the Skies on turn 1 makes two Birds. On turn 3 Foul Rebirth ({2}{B}, paid with three Gleemox)
+# sacrifices one Bird (Bot1 chooses it: two Birds) and, since a creature was sacrificed, creates a 4/3 white and black Vampire Demon with flying.
+# Five Gleemox, one Bird and the Demon: seven permanents. The card is exiled on its adventure (CR 716.3d).
+
+[Bot1 Deck]
+Eyes in the Skies
+Promise of Aclazotz
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Eyes in the Skies.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Promise of Aclazotz.Cast(Ability: Adventure)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bird Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Promise of Aclazotz
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Vampire Demon Token.Power = 4
+Bot1.Battlefield.Vampire Demon Token.Toughness = 3
+Bot1.Battlefield.Vampire Demon Token.Keywords = Flying
+Bot1.Battlefield.Bird Token.Power = 1
