@@ -1,0 +1,36 @@
+# "Blue" is a color word of the Aura's text (CR 612.2): after Sleight of Mind changes it to red, the ability makes the Island a red Spirit.
+
+[Bot1 Deck]
+Island
+Genju of the Falls
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Genju of the Falls.Cast(Bot1.Battlefield.Island)
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Genju of the Falls)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Battlefield.Genju of the Falls.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Colors = Red
+? Bot1.Battlefield.Island.Subtypes = Island; Spirit
+? Bot1.Battlefield.Island.Keywords = Flying
