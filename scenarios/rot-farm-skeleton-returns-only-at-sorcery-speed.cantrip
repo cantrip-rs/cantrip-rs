@@ -1,0 +1,29 @@
+# "Activate only as a sorcery": on Bot2's turn, with the mana in the pool and a full library, the return is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Swamp x4
+Rot Farm Skeleton
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Rot Farm Skeleton)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Graveyard.Rot Farm Skeleton.Activate
+
+[Expect]
+Bot1.Mana = {B}{G}{G}{G}
+Bot1.Library.Count = 20
