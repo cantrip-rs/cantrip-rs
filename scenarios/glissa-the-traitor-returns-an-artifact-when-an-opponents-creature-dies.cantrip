@@ -1,0 +1,67 @@
+# Glissa, the Traitor (CR 603.2): Bot2's Llanowar Elves dies to Lightning Bolt on turn 3 and Bot1 returns a Black Lotus, one of three
+# artifact cards in its graveyard, to hand. Glissa costs {B}{G}{G}, paid on turn 1 from two of the Lotuses.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Glissa, the Traitor
+Lightning Bolt
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Glissa, the Traitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Glissa, the Traitor; Swamp
+Bot1.Hand.Count = 3
+Bot1.Hand = Black Lotus; Island; Island
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Llanowar Elves

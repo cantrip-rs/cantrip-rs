@@ -1,0 +1,43 @@
+# Glissa, the Traitor triggers only when a creature an OPPONENT controls dies. On turn 1 Bot1's own Llanowar Elves is killed by
+# Lightning Bolt while two Black Lotus (artifact cards) sit in Bot1's graveyard: no trigger, no question, nothing returns.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Glissa, the Traitor
+Llanowar Elves
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glissa, the Traitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Glissa, the Traitor; Mountain
+Bot1.Graveyard.Count = 4
+Bot1.Hand.Count = 1
