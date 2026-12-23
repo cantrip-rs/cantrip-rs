@@ -1,0 +1,8 @@
+{
+  "name": "Genestealer Locus",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Tyranid Human",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Neurotraumal Rod — Whenever a creature attacks you, it gets -1/-0 until end of turn.\nWhenever a creature attacks one of your opponents, it gets +0/+1 until end of turn."
+}
