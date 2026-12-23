@@ -1,0 +1,28 @@
+# Transplant Theorist: "Whenever this creature or another artifact you control enters, you may draw a card. If you do, discard a card."
+# Black Lotus (blue) and Mox Sapphire pay {3}{U}. On entering, Bot1 accepts, draws an Island, and discards an Island; the Lotus is also in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Transplant Theorist
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Transplant Theorist.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2

@@ -1,0 +1,36 @@
+# Transplant Theorist: "{2}: Put target card from your graveyard on the bottom of your library." Bot1 casts both Black Lotuses and Mox Sapphire,
+# and uses the first Lotus and the Mox to pay {3}{U} for Transplant Theorist. It declines the ETB draw. The second Lotus pays {2}, and the
+# graveyard card Black Lotus is put on the bottom of the library: the library gains one card and the graveyard keeps one Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Transplant Theorist
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Transplant Theorist.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Transplant Theorist.Activate(Bot1.Graveyard.Black Lotus#1)
+? Bot1.Mana = {U}
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 21
