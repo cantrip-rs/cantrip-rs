@@ -1,0 +1,11 @@
+{
+  "name": "Aerial Caravan",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Human Soldier",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\n{1}{U}{U}: Exile the top card of your library. Until end of turn, you may play that card. (Reveal the card as you exile it.)",
+  "keywords": [
+    "Flying"
+  ]
+}
