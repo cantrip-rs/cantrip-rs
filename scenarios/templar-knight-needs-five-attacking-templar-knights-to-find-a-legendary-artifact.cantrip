@@ -1,0 +1,94 @@
+# Templar Knight: "{W}, Tap five untapped attacking creatures you control named Templar Knight: Search your library for a
+# legendary artifact card, put it onto the battlefield, then shuffle." On turn 9 four Knights and Hovermyr attack and the fifth
+# Knight stays home: neither Hovermyr (untapped, as it has vigilance too, but of another name) nor the Knight at home (not
+# attacking) can be tapped for it, so the ability is refused. On turn 11 it is refused in the main phase, when none attacks; then
+# all five attack, untapped thanks to vigilance (CR 702.20b), and pay. A nonlegendary artifact, a legendary land and two cards at
+# once are refused, and Umezawa's Jitte enters untapped. With the Knights tapped the ability can't be activated again, though a
+# Plains is untapped.
+
+[Life]
+Bot2: 110
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plains
+Templar Knight
+Templar Knight
+Templar Knight
+Templar Knight
+Plains
+Templar Knight
+Hovermyr
+Swamp x5
+Sol Ring
+Karakas
+Umezawa's Jitte
+Mox Amber
+Swamp x5
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Templar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Hovermyr.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Templar Knight#1 > Bot2; Templar Knight#2 > Bot2; Templar Knight#3 > Bot2; Templar Knight#4 > Bot2; Hovermyr > Bot2)
+! Bot1.Battlefield.Templar Knight#1.Activate(Cost: short)
+[T11 Bot1.Main1]
+! Bot1.Battlefield.Templar Knight#1.Activate(Cost: short)
+Bot1.Attack(Templar Knight#1 > Bot2; Templar Knight#2 > Bot2; Templar Knight#3 > Bot2; Templar Knight#4 > Bot2; Templar Knight#5 > Bot2)
+? Bot1.Battlefield.Templar Knight#1.Tapped = false
+Bot1.Battlefield.Templar Knight#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Karakas)
+! Bot1.Search(Umezawa's Jitte; Mox Amber)
+Bot1.Search(Umezawa's Jitte)
+! Bot1.Battlefield.Templar Knight#1.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Umezawa's Jitte.Tapped = false
+Bot1.Battlefield.Templar Knight#1.Tapped = true
+Bot1.Battlefield.Templar Knight#5.Tapped = true
+Bot1.Battlefield.Hovermyr.Tapped = false
+Bot1.Shuffles = 1
