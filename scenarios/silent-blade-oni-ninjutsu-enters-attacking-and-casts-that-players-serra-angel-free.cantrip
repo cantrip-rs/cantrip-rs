@@ -1,0 +1,59 @@
+# Silent-Blade Oni's ninjutsu {4}{U}{B} (CR 702.49a) is paid exactly on turn 3 by Black Lotus (GGG), Mox Pearl, Mox Sapphire, the only
+# blue, and a Swamp, the only black. The Oni deals 6 (20 to 14) and Bot1 looks at Bot2's hand. A land is no spell and only one spell
+# may be cast, so an Island and two cards are refused; Serra Angel is cast with no mana (CR 118.9) and enters under Bot1. Lightning
+# Bolt stays in the hand.
+
+[Bot1 Deck]
+Memnite
+Silent-Blade Oni
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Serra Angel
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silent-Blade Oni.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+! Bot1.Choose(Serra Angel; Lightning Bolt)
+Bot1.Choose(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield = Island
+Bot2.Hand = Lightning Bolt; Island; Island; Island; Island; Island
+Bot1.Hand = Memnite; Swamp; Swamp
+Bot1.Battlefield = Swamp; Mox Sapphire; Mox Pearl; Silent-Blade Oni; Serra Angel

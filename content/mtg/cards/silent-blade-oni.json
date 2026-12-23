@@ -1,0 +1,8 @@
+{
+  "name": "Silent-Blade Oni",
+  "manaCost": "{3}{U}{U}{B}{B}",
+  "type": "Creature — Demon Ninja",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Ninjutsu {4}{U}{B} ({4}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, look at that player's hand. You may cast a spell from among those cards without paying its mana cost."
+}
