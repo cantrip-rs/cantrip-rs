@@ -1,0 +1,37 @@
+# Dwarven Berserker blocked by one Ornithopter: +3/+0 and trample until end of turn, so its 4 power assigns 2 to the 0/2 blocker and
+# 2 to Bot2 (CR 509.3c, 702.19b).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Dwarven Berserker
+Mountain x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Berserker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dwarven Berserker > Bot2)
+Bot2.Block(Ornithopter > Dwarven Berserker)
+? Bot1.Battlefield.Dwarven Berserker.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwarven Berserker.Power = 4
+? Bot1.Battlefield.Dwarven Berserker.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dwarven Berserker.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dwarven Berserker.Power = 1
