@@ -1,0 +1,8 @@
+{
+  "name": "Clockwork Hydra",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Hydra",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with four +1/+1 counters on it.\nWhenever this creature attacks or blocks, remove a +1/+1 counter from it. If you do, it deals 1 damage to any target.\n{T}: Put a +1/+1 counter on this creature."
+}
