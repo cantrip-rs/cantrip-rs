@@ -1,0 +1,21 @@
+{
+  "name": "Invasion of Zendikar",
+  "manaCost": "{3}{G}",
+  "type": "Battle — Siege",
+  "defense": 3,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+  "backFace": {
+    "name": "Awakened Skyclave",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Elemental",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Vigilance, haste\nAs long as this creature is on the battlefield, it's a land in addition to its other types.\n{T}: Add one mana of any color.",
+    "keywords": [
+      "Vigilance",
+      "Haste"
+    ]
+  }
+}

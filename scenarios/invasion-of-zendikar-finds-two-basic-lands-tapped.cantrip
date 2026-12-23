@@ -1,0 +1,51 @@
+# Invasion of Zendikar enters: up to two basic land cards from the library go onto the battlefield tapped (CR 701.23a). A
+# nonbasic Taiga and a third basic are refused. Four mana without green do not pay {3}{G}.
+
+[Bot1 Deck]
+Invasion of Zendikar
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Plains
+Taiga
+Forest
+Swamp
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Zendikar.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Zendikar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Search(Taiga)
+! Bot1.Search(Forest; Swamp; Mountain)
+Bot1.Search(Forest; Swamp)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Battlefield.Invasion of Zendikar.Counters.Defense = 3
+Bot1.Library.Count = 22

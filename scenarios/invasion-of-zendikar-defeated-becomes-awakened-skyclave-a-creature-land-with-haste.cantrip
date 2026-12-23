@@ -1,0 +1,61 @@
+# Defeated by Ball Lightning, Invasion of Zendikar is cast as Awakened Skyclave, 4/4 with vigilance and haste, on the
+# battlefield a land in addition to its other types (CR 205.1b, 113.6). With haste it taps for blue the turn it enters (CR
+# 302.6, 702.10c), and that is just enough for Ancestral Recall. On turn 5 it attacks and stays untapped.
+
+[Bot1 Deck]
+Invasion of Zendikar
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Emerald
+Mox Jet
+Ancestral Recall
+Mountain
+Forest
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Zendikar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Search()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Zendikar)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Awakened Skyclave.Types = Creature; Land
+Bot1.Battlefield.Awakened Skyclave.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Attack(Awakened Skyclave > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Awakened Skyclave.Tapped = false
+Bot1.Battlefield.Awakened Skyclave.Keywords = Haste; Vigilance
+Bot1.Graveyard = Ball Lightning; Ancestral Recall
