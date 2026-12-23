@@ -1,0 +1,8 @@
+{
+  "name": "Hisoka, Minamo Sensei",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{U}, Discard a card: Counter target spell if it has the same mana value as the discarded card."
+}

@@ -1,0 +1,46 @@
+# Hisoka, Minamo Sensei, "{2}{U}, Discard a card: Counter target spell if it has the same mana value as the discarded card." (CR
+# 202.3, 701.6a): on turn 2, summoning sick or not (there is no {T} in the cost), Bot1 discards Ancestral Recall, mana value 1,
+# and Bot2's Lightning Bolt, mana value 1, is countered. The three mana are all spent.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Hisoka, Minamo Sensei
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hisoka, Minamo Sensei.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Hisoka, Minamo Sensei.Activate(Stack.Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Ancestral Recall; Black Lotus
+Bot2.Graveyard = Lightning Bolt
