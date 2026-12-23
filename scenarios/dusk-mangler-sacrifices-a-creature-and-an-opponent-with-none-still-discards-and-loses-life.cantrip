@@ -1,0 +1,44 @@
+# Dusk Mangler: "As an additional cost to cast this spell, sacrifice a creature, discard a card, or pay 4 life." Bot1
+# sacrifices its Memnite and keeps its Swamps and its life. Bot2 has no creature to sacrifice; it discards a card and loses 4
+# life all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Memnite
+Dusk Mangler
+Swamp x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dusk Mangler.Cast
+Bot1.Modes(Sacrifice a creature)
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 1
+Bot2.Hand.Count = 6
+Bot2.Life = 16
