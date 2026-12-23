@@ -1,0 +1,54 @@
+# Eumidian Wastewaker attacks Bot2 in a three-player game: Bot1 chooses first and Bot2, the defending player, second;
+# Bot3 is asked nothing. Bot1 sacrifices the Swamp it controls and Bot2 discards a Mountain. Nothing has moved while
+# Bot2 is asked. Both are land cards put into a graveyard this way, so Bot1 draws two cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Eumidian Wastewaker
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eumidian Wastewaker.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Eumidian Wastewaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Sacrifice a permanent)
+Bot1.Choose(Swamp)
+? Bot1.Battlefield.Swamp.Tapped = false
+Bot2.Modes(Discard a card)
+Bot2.Choose(Mountain)
+? Bot1.Hand.Count = 7
+? Bot2.Graveyard = Mountain
+? Bot1.Graveyard = Swamp; Black Lotus
+? Bot3.Hand.Count = 7
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 20
+Bot2.Battlefield = Memnite
