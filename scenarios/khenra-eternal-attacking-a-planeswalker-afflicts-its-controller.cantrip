@@ -1,0 +1,52 @@
+# Khenra Eternal attacks Bot2's planeswalker and is blocked by Memnite. Afflict makes the defending player lose the life (CR
+# 702.130a, 508.5): Bot2 goes to 19, and Ajani Resolute, which was attacked, keeps its loyalty of 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Khenra Eternal
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Ajani Resolute
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Khenra Eternal.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Khenra Eternal > Bot2.Battlefield.Ajani Resolute)
+Bot2.Block(Memnite > Khenra Eternal)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 2

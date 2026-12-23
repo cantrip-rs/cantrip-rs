@@ -1,0 +1,34 @@
+# Afflict triggers only when the creature becomes blocked (CR 702.130a): unblocked, Khenra Eternal deals its 2 combat damage
+# to Bot2 and nothing else, so Bot2 is at 18, not 17.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Khenra Eternal
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Khenra Eternal.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Khenra Eternal > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
