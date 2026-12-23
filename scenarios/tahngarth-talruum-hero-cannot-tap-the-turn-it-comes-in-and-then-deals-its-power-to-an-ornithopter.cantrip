@@ -1,0 +1,49 @@
+# Tahngarth ({1}{R}, {T}) is refused its tap cost on the turn it is cast (summoning sickness, Cost: short) with red mana open; on Bot1's next turn it deals 4 to Bot2's 0/2 Ornithopter, which dies and deals 0 back (CR 302.6, 602.5a, 608.2h).
+[Bot1 Deck]
+Tahngarth, Talruum Hero
+Black Lotus
+Mox Ruby x3
+Mountain x2
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Tahngarth, Talruum Hero.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tahngarth, Talruum Hero.Activate(Bot1.Battlefield.Tahngarth, Talruum Hero; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Tahngarth, Talruum Hero.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Tahngarth, Talruum Hero.Tapped = true
+Bot1.Battlefield.Tahngarth, Talruum Hero.Damage = 0
