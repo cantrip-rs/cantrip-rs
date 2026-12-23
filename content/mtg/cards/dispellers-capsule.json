@@ -1,0 +1,6 @@
+{
+  "name": "Dispeller's Capsule",
+  "manaCost": "{W}",
+  "type": "Artifact",
+  "oracleText": "{2}{W}, {T}, Sacrifice this artifact: Destroy target artifact or enchantment."
+}
