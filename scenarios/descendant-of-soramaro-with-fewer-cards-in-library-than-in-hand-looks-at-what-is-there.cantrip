@@ -1,0 +1,47 @@
+# Descendant of Soramaro has three cards in hand on turn 3 (Plains, Island, and the drawn Island), but only two cards are left in
+# the library. Its ability looks at both, puts them back as Swamp, Forest, and does not ask for more cards than there are.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Descendant of Soramaro
+Plains
+Island
+Island
+Forest
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Descendant of Soramaro.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Descendant of Soramaro.Activate
+Bot1.Arrange(Swamp; Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Island; Island
+Bot1.Library = Swamp; Forest
+Bot1.Revealed = (absent)
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Jet; Mox Ruby; Descendant of Soramaro
