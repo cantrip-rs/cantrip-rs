@@ -1,0 +1,58 @@
+# Brine Comber makes a 1/1 white Spirit with flying as it enters, and another as Holy Strength, an Aura spell, targets
+# it, before that spell resolves (CR 603.2). Giant Growth, no Aura, makes none.
+
+[Bot1 Deck]
+Gleemox x5
+Brine Comber
+Holy Strength
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Brine Comber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Spirit Token#2 = (absent)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Brine Comber)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Brine Comber)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Brine Comber.Power = 5
+Bot1.Battlefield.Spirit Token#2.Colors = White
+Bot1.Battlefield.Spirit Token#3 = (absent)
