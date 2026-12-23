@@ -1,0 +1,68 @@
+# Magus of the Arena: Bot2 chooses its Memnite and returns it to hand in response. Bot1's Phyrexian Walker, still a legal
+# target, is tapped, but no damage is dealt (the ruling of 2007-02-01, CR 701.14b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Magus of the Arena
+Phyrexian Walker
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magus of the Arena.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Magus of the Arena.Activate
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Phyrexian Walker.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Tapped = true
+Bot1.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Hand.Memnite.Power = 1
