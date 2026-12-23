@@ -1,0 +1,47 @@
+# Semblance Anvil exiles Grizzly Bears, a creature card. Mind Stone {2} shares no type and costs its two mana. White Knight {W}{W} is a
+# creature spell but has no generic mana to take off (CR 118.7a). Bot2's Grizzly Bears cost Bot2 their {1}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Semblance Anvil
+Grizzly Bears
+Mox Pearl
+Mind Stone
+White Knight
+Plains
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Semblance Anvil.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mind Stone.Cast(Mana: short)
+! Bot1.Hand.White Knight.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.White Knight.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Grizzly Bears.Cast(Mana: short)
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield = Semblance Anvil; Mox Pearl; Plains; White Knight
+Bot2.Battlefield = Mox Emerald; Forest; Grizzly Bears

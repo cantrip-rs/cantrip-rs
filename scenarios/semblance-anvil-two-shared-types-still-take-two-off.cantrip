@@ -1,0 +1,39 @@
+# Semblance Anvil exiles Memnite, an artifact creature card (CR 607.2a, 601.2f). Juggernaut {4} shares both types and costs {2}, not {0}:
+# one mana is short of it, two pay for it. Grizzly Bears {1}{G} share one type, and only their generic {1} comes off.
+
+[Bot1 Deck]
+Black Lotus
+Semblance Anvil
+Memnite
+Mox Emerald
+Mox Ruby
+Juggernaut
+Island
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Semblance Anvil.Cast
+! Bot1.Choose(Island)
+Bot1.Choose(Memnite)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Juggernaut.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juggernaut.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield = Semblance Anvil; Mox Emerald; Mox Ruby; Juggernaut; Grizzly Bears
