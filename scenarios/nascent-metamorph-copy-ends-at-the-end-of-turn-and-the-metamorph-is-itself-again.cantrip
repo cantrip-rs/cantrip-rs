@@ -1,0 +1,61 @@
+# Nascent Metamorph (1/1, {1}{U}): cast on turn 3 with two Islands. On turn 5 it attacks; the attack trigger has one legal target (Bot2),
+# and the reveal stops at Ornithopter (0/2), so Metamorph becomes a copy of it until end of turn. On turn 7, after the cleanup step, it
+# is a 1/1 Nascent Metamorph again: the copy effect did not last past turn 5.
+
+[Bot1 Deck]
+Island
+Island
+Nascent Metamorph
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x9
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nascent Metamorph.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Nascent Metamorph > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Nascent Metamorph.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Nascent Metamorph.Power = 1
