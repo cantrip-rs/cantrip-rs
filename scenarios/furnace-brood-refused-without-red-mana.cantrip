@@ -1,0 +1,35 @@
+# Furnace Brood: "{R}: Target creature can't be regenerated this turn." (CR 118.3). Mox Ruby is tapped in the upkeep of turn 3, so the main phase has {B}, {G} and {W} but no {R}: the activation is
+# refused for its mana.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Furnace Brood
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Furnace Brood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Furnace Brood.Activate(Bot2.Battlefield.Memnite; Mana: short)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Tapped = false
