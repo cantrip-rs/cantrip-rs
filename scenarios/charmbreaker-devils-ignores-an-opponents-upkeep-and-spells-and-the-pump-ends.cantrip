@@ -1,0 +1,57 @@
+# "Your upkeep", "you cast": Bot2's upkeep and Bot2's Lightning Bolt trigger nothing. In Bot1's upkeep on turn 3 the Bolt returns; casting
+# it makes the Devils 8/4, and on turn 4 they are 4/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Charmbreaker Devils
+Mox Jet
+Entomb
+Mox Ruby
+Island x20
+Lightning Bolt
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Charmbreaker Devils.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Lightning Bolt)
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Charmbreaker Devils.Power = 4
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charmbreaker Devils.Power = 8
+? Stack.Count = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Life = 18
+Bot1.Battlefield.Charmbreaker Devils.Power = 4

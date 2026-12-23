@@ -1,0 +1,46 @@
+# Charmbreaker Devils (CR 611.2a): "Whenever you cast an instant or sorcery spell, this creature gets +4/+0 until end of turn." Turn 1 Bot1
+# casts Charmbreaker Devils for six mana from Black Lotuses. On turn 3 the upkeep trigger finds no instant in the graveyard and does nothing. Bot1
+# then casts a Lightning Bolt at Bot2: the cast trigger resolves first, so Charmbreaker is 8/4 and attacks for eight after the Bolt's three.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Charmbreaker Devils
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charmbreaker Devils.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charmbreaker Devils.Power = 8
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Attack(Charmbreaker Devils > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 9
+Bot1.Battlefield.Charmbreaker Devils.Power = 8
+Bot1.Battlefield.Charmbreaker Devils.Toughness = 4
