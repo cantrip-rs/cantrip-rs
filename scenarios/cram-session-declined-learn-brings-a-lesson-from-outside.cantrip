@@ -1,0 +1,36 @@
+# Cram Session gains 4 life (20 -> 24); learn is declined, so Bot1 may reveal Firebending Lesson from outside the game and put it
+# into hand (CR 701.48a, 400.11b). Nothing is discarded. Hand: four Islands plus Firebending Lesson.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Cram Session
+Island x4
+Island x10
+
+[Bot1 Sideboard]
+Firebending Lesson
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Cram Session.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Choose(Firebending Lesson)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Cram Session
+Bot1.Sideboard = Lightning Bolt
+Bot1.Hand = Firebending Lesson; Island; Island; Island; Island
