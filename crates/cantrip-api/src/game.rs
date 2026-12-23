@@ -1876,6 +1876,10 @@ pub trait Game: Query {
     /// `g.copiable_values(spell).nonlegendary().with_loyalty(x)`. A copy of a permanent spell becomes a token with them as it
     /// resolves (CR 707.10f).
     fn copy_spell_as(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool, values: Copiable) -> Result<Option<ObjectId>, Suspend>;
+    /// `copy_spell`, the copy targeting `to` whatever the spell targets ("the copy targets the chosen player or permanent"): each
+    /// target the spell has is `to` for the copy. No copy is made if `to` isn't a legal target for one of them (CR 115.7a judges a
+    /// change the same way), or the spell has no target.
+    fn copy_spell_targeting(&mut self, spell: ObjectId, copier: PlayerId, to: Target) -> Result<Option<ObjectId>, Suspend>;
     /// Copies the activated or triggered ability on the stack that `ability` names (`Target::Ability`) for `copier` (CR
     /// 707.10), with the original's source; an activated one that has left the stack is copied as it last was there. With
     /// `new_targets` the copier may choose new targets (CR 707.10c). The copy's serial, or nothing.
@@ -2308,6 +2312,10 @@ pub trait Game: Query {
     /// did not enter face down: a card that changed zones since it was chosen (CR 400.7), or one a rule or effect kept off
     /// the battlefield or sent elsewhere, which keeps its own characteristics (CR 701.40f, 701.58f).
     fn put_onto_battlefield_face_down(&mut self, object: ObjectId, controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Option<ObjectId>, Suspend>;
+    /// `put_onto_battlefield_face_down`, untapped, by an effect that lists what the permanent is while face down (CR 708.2a):
+    /// `values` (`Query::card_id`), a definition of the card's `EXTRA` that is `CardDef::face_down`. It has no way to be turned
+    /// face up but those `values` lists.
+    fn put_onto_battlefield_face_down_as(&mut self, object: ObjectId, controller: PlayerId, values: CardId) -> Result<Option<ObjectId>, Suspend>;
     /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, so each sees the others
     /// enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend>;
@@ -2810,6 +2818,10 @@ pub trait Game: Query {
     /// as it last existed (CR 608.2h). The copy is a copy of a card, which ceases to exist as a state-based action unless it
     /// is cast (CR 707.10a, 704.5e). None for a player who has left the game, who would own it (CR 800.4d).
     fn create_copy_in_exile(&mut self, of: ObjectId, player: PlayerId) -> Option<ObjectId>;
+
+    /// "Create a copy of the card with the noted name" (CR 707.12): `create_copy_in_exile` for a card known by its name alone, with the
+    /// values printed on it.
+    fn create_copy_of_card_in_exile(&mut self, card: CardId, player: PlayerId) -> Option<ObjectId>;
     /// Each way the resolving effect's controller could cast `card` now (CR 608.2g), the faces it offers judged one at a time
     /// (CR 709.3a, 716.3a): a split card's halves, an aftermath half only from a graveyard (CR 702.127a); an Adventurer or omen card as itself
     /// and as its Adventure or Omen; a modal double-faced card's two faces. A fused cast of a fuse card in a hand (CR 702.102a,

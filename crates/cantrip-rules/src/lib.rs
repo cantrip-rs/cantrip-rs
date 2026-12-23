@@ -4024,6 +4024,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::put_onto_battlefield_face_down(self, object, controller, how, tapped).map_err(|_| Suspend)
     }
 
+    fn put_onto_battlefield_face_down_as(&mut self, object: ObjectId, controller: PlayerId, values: CardId) -> Result<Option<ObjectId>, Suspend> {
+        ops::put_onto_battlefield_face_down_as(self, object, controller, values).map_err(|_| Suspend)
+    }
+
     fn put_all_onto_battlefield_face_down(&mut self, objects: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Vec<Option<ObjectId>>, Suspend> {
         ops::put_all_onto_battlefield_face_down(self, objects, controller, how, tapped).map_err(|_| Suspend)
     }
@@ -4297,6 +4301,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn copy_spell_as(&mut self, spell: ObjectId, copier: PlayerId, new_targets: bool, values: Copiable) -> Result<Option<ObjectId>, Suspend> {
         ops::copy_spell_as(self, spell, copier, new_targets, Some(values)).map_err(|_| Suspend)
+    }
+
+    fn copy_spell_targeting(&mut self, spell: ObjectId, copier: PlayerId, to: Target) -> Result<Option<ObjectId>, Suspend> {
+        ops::copy_spell_targeting(self, spell, copier, to).map_err(|_| Suspend)
     }
 
     fn copy_ability(&mut self, ability: Target, copier: PlayerId, new_targets: bool) -> Result<Option<u32>, Suspend> {
@@ -5101,6 +5109,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn create_copy_in_exile(&mut self, of: ObjectId, player: PlayerId) -> Option<ObjectId> {
         ops::copy_card_into(self, of, player, Zone::exile(player))
+    }
+
+    fn create_copy_of_card_in_exile(&mut self, card: CardId, player: PlayerId) -> Option<ObjectId> {
+        ops::copy_values_into(self, Copiable::of(card), player, Zone::exile(player))
     }
 
     fn allow_play(&mut self, card: ObjectId, player: PlayerId, grant: PlayGrant) {

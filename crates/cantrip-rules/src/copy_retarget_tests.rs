@@ -685,3 +685,52 @@ fn target_availability_preserves_empty_optional_slots_and_unannounced_x() {
     // X can be zero; its slot is not a required minimum before X is announced.
     assert!(has_targets(&mut g, &[target(creature).counted(), target(creature)]));
 }
+
+/// A copy of `spell` that `YOU` make target `to`: its targets, or None with no copy made.
+fn copy_targeting(g: &mut Game, spell: ObjectId, to: Target) -> Option<Vec<Target>> {
+    let before = g.state.stack.len();
+    let copy = ops::copy_spell_targeting(&mut cx(g), spell, YOU, to).expect("nothing is asked");
+    assert_eq!(g.state.stack.len(), before + usize::from(copy.is_some()), "a copy that isn't made is not on the stack");
+    assert_eq!(g.state.zone(Zone::STACK).len(), g.state.stack.iter().filter(|i| i.kind == StackKind::Spell).count());
+    let item = g.state.stack.iter().find(|i| Some(i.object) == copy)?;
+    assert_eq!(item.controller, YOU);
+    Some(g.state.targets(item).to_vec())
+}
+
+#[test]
+fn a_copy_made_to_target_something_targets_it_or_is_not_made() {
+    let mut g = game();
+    let mine = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let theirs = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let hexproof = put(&mut g, &HEXPROOF, THEM, Zone::BATTLEFIELD);
+    let spell = on_stack(&mut g, &SPELL, YOU, mine);
+    assert_eq!(copy_targeting(&mut g, spell, Target::Object(theirs)), Some(vec![Target::Object(theirs)]));
+    assert_eq!(copy_targeting(&mut g, spell, Target::Object(mine)), Some(vec![Target::Object(mine)]));
+    assert_eq!(copy_targeting(&mut g, spell, Target::Object(hexproof)), None);
+    assert_eq!(copy_targeting(&mut g, spell, Target::Player(THEM)), None);
+    let original = g.state.stack.iter().find(|i| i.object == spell).unwrap();
+    assert_eq!(g.state.targets(original), &[Target::Object(mine)], "the spell copied keeps its target");
+}
+
+#[test]
+fn a_copy_made_to_target_something_has_it_for_each_of_its_targets() {
+    let mut g = game();
+    let mine = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let theirs = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    // The second target must be another creature than the first.
+    let spell = two_target_spell(&mut g, mine, mine);
+    assert_eq!(copy_targeting(&mut g, spell, Target::Object(theirs)), None);
+    // Two instances of "target" that can be the same creature: the second is judged with the first already changed.
+    let id = put(&mut g, &DEPENDENT_TARGETS, YOU, Zone::STACK);
+    let mut item = stack_item(StackKind::Spell, id, AbilityRef { card: g.cards.id_of(&DEPENDENT_TARGETS), index: u8::MAX }, YOU, &[Target::Object(mine), Target::Object(mine)]);
+    item.inline_spec_of[1] = 1;
+    g.state.stack_push(item);
+    assert_eq!(copy_targeting(&mut g, id, Target::Object(theirs)), Some(vec![Target::Object(theirs); 2]));
+    // Both targets of one instance of "target" can't be the same creature (CR 115.3).
+    let mut item = *g.state.stack.last().unwrap();
+    item.inline_spec_of[1] = 0;
+    let at = g.state.stack.len() - 1;
+    let object = item.object;
+    g.state.stack_set(at, item);
+    assert_eq!(copy_targeting(&mut g, object, Target::Object(mine)), None);
+}

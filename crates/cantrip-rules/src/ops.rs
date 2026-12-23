@@ -1420,7 +1420,18 @@ pub fn put_onto_battlefield_face_down(cx: &mut Cx, id: ObjectId, controller: Pla
 /// `put_onto_battlefield_face_down` for several objects at once (CR 110.2a): they enter together, each face down, so each
 /// sees the others enter (CR 603.6a). For each object, the permanent it became, or None if it did not enter face down.
 pub fn put_all_onto_battlefield_face_down(cx: &mut Cx, ids: &[ObjectId], controller: PlayerId, how: FaceDown, tapped: bool) -> R<Vec<Option<ObjectId>>> {
-    let values = Copiable::of(cx.cards().face_down_values(how));
+    put_all_onto_battlefield_face_down_as(cx, ids, controller, cx.cards().face_down_values(how), tapped)
+}
+
+/// `put_onto_battlefield_face_down`, the permanent being face down what the effect says it is (CR 708.2a): `values`, a definition
+/// that is `CardDef::face_down`.
+pub fn put_onto_battlefield_face_down_as(cx: &mut Cx, id: ObjectId, controller: PlayerId, values: CardId) -> R<Option<ObjectId>> {
+    debug_assert!(cx.card(values).face_down, "the characteristics of a face-down permanent");
+    Ok(put_all_onto_battlefield_face_down_as(cx, &[id], controller, values, false)?.first().copied().flatten())
+}
+
+fn put_all_onto_battlefield_face_down_as(cx: &mut Cx, ids: &[ObjectId], controller: PlayerId, values: CardId, tapped: bool) -> R<Vec<Option<ObjectId>>> {
+    let values = Copiable::of(values);
     // CR 708.2b: a face-down permanent can't be turned face down; an object that changed zones is no longer the one
     // chosen (CR 400.7).
     let moving: Vec<(ObjectId, Option<Copiable>)> = ids
@@ -4211,10 +4222,15 @@ pub fn copy_card(cx: &mut Cx, card: ObjectId, controller: PlayerId) -> Option<Ob
 /// as a token copy does (`create_token_copies`). None for a player who has left the game, who would own it: an object of
 /// theirs isn't created in any zone (CR 800.4d).
 pub fn copy_card_into(cx: &mut Cx, card: ObjectId, controller: PlayerId, zone: Zone) -> Option<ObjectId> {
+    let values = cantrip_api::Query::copiable_values(&*cx, card);
+    copy_values_into(cx, values, controller, zone)
+}
+
+/// `copy_card_into` for copiable values that are no object's: a card an effect names (CR 707.12).
+pub fn copy_values_into(cx: &mut Cx, values: Copiable, controller: PlayerId, zone: Zone) -> Option<ObjectId> {
     if !cx.s().in_game(controller) {
         return None;
     }
-    let values = cantrip_api::Query::copiable_values(&*cx, card);
     let turn = cx.s().turn.number;
     let timestamp = cx.st().timestamp();
     let mut obj = Obj::new(values.card, controller, zone);
@@ -4296,6 +4312,44 @@ pub fn copy_spell(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: b
 /// starting loyalty X"). They are the copy's from the moment it is created, on the stack and as the token a copy of a
 /// permanent spell becomes (CR 707.10f), and a copy of it copies them (CR 707.9b).
 pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: bool, values: Option<Copiable>) -> R<Option<ObjectId>> {
+    copy_spell_with(cx, spell, copier, if new_targets { CopyTargets::MayChooseNew } else { CopyTargets::Same }, values)
+}
+
+/// `copy_spell`, the copy targeting `to` ("copy that spell, and the copy targets the chosen player or permanent"): each target
+/// the spell has is `to` for the copy, and none is chosen. No copy is made where `to` isn't a legal target for each of them, one
+/// instance of "target" can't have it twice (CR 115.3), or the spell has no target.
+pub fn copy_spell_targeting(cx: &mut Cx, spell: ObjectId, copier: PlayerId, to: Target) -> R<Option<ObjectId>> {
+    copy_spell_with(cx, spell, copier, CopyTargets::This(to), None)
+}
+
+/// What the copy of a spell targets (CR 707.10, 707.10c).
+#[derive(Clone, Copy)]
+enum CopyTargets {
+    /// What the spell does.
+    Same,
+    /// Its copier may choose new targets.
+    MayChooseNew,
+    /// This, for each target the spell has.
+    This(Target),
+}
+
+/// The targets of `item`, each one it has changed to `to`, if they are then all legal (CR 115.7a judges a change the same way).
+fn all_targets_changed_to(cx: &Cx, item: &StackItem, to: Target) -> Option<Vec<Target>> {
+    let changed: Vec<Target> = cx.s().targets(item).iter().map(|&t| if t == Target::None { t } else { to }).collect();
+    let of = cx.s().spec_of(item);
+    let chosen: Vec<usize> = (0..changed.len()).filter(|&slot| changed[slot] != Target::None).collect();
+    let asker = crate::resolve::item_targeting_asker(cx, item);
+    let legal = chosen.iter().all(|&slot| {
+        crate::resolve::slot_spec(cx.cards(), cx.s(), item, slot).is_some_and(|(spec, slot_player)| {
+            crate::targets::item_target_candidates(cx, &asker, &spec, &changed[..slot], item, slot_player).contains(&to)
+                && fits_together(cx, item, &changed, slot, &spec, to)
+        })
+    });
+    let distinct = chosen.iter().enumerate().all(|(n, &slot)| chosen[..n].iter().all(|&other| of[other] != of[slot]));
+    (!chosen.is_empty() && legal && distinct).then_some(changed)
+}
+
+fn copy_spell_with(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets: CopyTargets, values: Option<Copiable>) -> R<Option<ObjectId>> {
     // A spell that has left the stack is copied as it last was on it (CR 707.10, 608.2h): the copy keeps its targets,
     // X and modes.
     let mut item = match cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == spell) {
@@ -4365,13 +4419,24 @@ pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets
     item.since = cx.g.log.len() as u32;
     // A copy is not cast (CR 707.10).
     item.cast_known = u32::MAX;
-    if new_targets {
-        item = retarget(cx, item, spell, copier)?;
-        // A copier who conceded as they were asked has left the game: the copy is not put onto the stack under their control
-        // (CR 800.4b), and one they would own isn't created (CR 800.4d).
-        if !cx.s().in_game(copier) {
-            cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
-            return Ok(None);
+    match new_targets {
+        CopyTargets::Same => {}
+        CopyTargets::MayChooseNew => {
+            item = retarget(cx, item, spell, copier)?;
+            // A copier who conceded as they were asked has left the game: the copy is not put onto the stack under their control
+            // (CR 800.4b), and one they would own isn't created (CR 800.4d).
+            if !cx.s().in_game(copier) {
+                cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
+                return Ok(None);
+            }
+        }
+        CopyTargets::This(to) => {
+            let Some(changed) = all_targets_changed_to(cx, &item, to) else {
+                cx.st().update_obj(copy, |o| o.zone = Zone::GONE);
+                return Ok(None);
+            };
+            let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+            cx.st().set_item_targets(&mut item, &changed, &of, &shares);
         }
     }
     // The copy is put onto the stack only after its targets are chosen (CR 707.10c).
