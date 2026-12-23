@@ -1,0 +1,44 @@
+# Hornet Cannon: "the NEXT end step" is whoever's comes first (CR 603.7b). Bot1 makes the Hornet on Bot2's turn 2, with two Moxes and an Island. It is
+# destroyed in Bot2's end step, and Bot1 has none on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Hornet Cannon
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hornet Cannon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Hornet Cannon.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hornet.Power = 1
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hornet = (absent)
+Bot1.Battlefield.Count = 6
