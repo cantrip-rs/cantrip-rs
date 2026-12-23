@@ -1,0 +1,32 @@
+# Sacred Prey becomes blocked when Bot2's Ornithopter blocks it, so Bot1 gains 1 life (20 -> 21). Ornithopter has no power, so Bot1 takes nothing and Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Sacred Prey
+Forest x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sacred Prey.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sacred Prey)
+Bot2.Block(Ornithopter > Sacred Prey)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

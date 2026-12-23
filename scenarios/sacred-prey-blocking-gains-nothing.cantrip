@@ -1,0 +1,34 @@
+# Sacred Prey blocks Bot2's Memnite: it is the blocker, not the blocked creature, so its becomes-blocked trigger does not apply. Bot1 stays at 20, nothing is on the stack, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Sacred Prey
+Forest x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sacred Prey.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Sacred Prey > Memnite)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

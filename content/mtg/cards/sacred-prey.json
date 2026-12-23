@@ -1,0 +1,8 @@
+{
+  "name": "Sacred Prey",
+  "manaCost": "{G}",
+  "type": "Creature — Horse",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, you gain 1 life."
+}
