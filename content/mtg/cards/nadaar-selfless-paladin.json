@@ -1,0 +1,11 @@
+{
+  "name": "Nadaar, Selfless Paladin",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Dragon Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\nWhenever Nadaar enters or attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\nOther creatures you control get +1/+1 as long as you've completed a dungeon.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,33 @@
+# Nadaar, Selfless Paladin enters and Bot1 ventures; he attacks on turn 3 and Bot1 ventures again, and with vigilance he
+# stays untapped. No dungeon is completed yet, so Bot1's Memnite stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Nadaar, Selfless Paladin
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nadaar, Selfless Paladin.Cast
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nadaar, Selfless Paladin > Bot2)
+Bot1.Modes(Veils of Fear)
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Veils of Fear
+Bot1.Battlefield.Nadaar, Selfless Paladin.Tapped = false
+Bot2.Life = 14
