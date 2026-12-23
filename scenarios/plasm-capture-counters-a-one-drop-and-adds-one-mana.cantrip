@@ -1,0 +1,42 @@
+# Plasm Capture {G}{G}{U}{U} counters Lightning Bolt (mana value 1, CR 608.2h): at the beginning of Bot1's next first main phase (CR
+# 603.7, 505.1a) one mana of a color Bot1 chooses is added. The value is 1, so exactly one mana, not zero and not two.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Plasm Capture
+Island x20
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plasm Capture.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Colors(Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Plasm Capture; Black Lotus

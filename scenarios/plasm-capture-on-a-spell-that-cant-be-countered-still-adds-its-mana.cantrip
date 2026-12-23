@@ -1,0 +1,53 @@
+# Plasm Capture: the second sentence doesn't depend on the first. Abrupt Decay (mana value 2) can't be countered, so it still destroys
+# Bot1's Mox Emerald, and Bot1 still adds two mana at the beginning of its next first main phase, here one black and one white.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Plasm Capture
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Abrupt Decay
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Abrupt Decay.Cast(Bot1.Battlefield.Mox Emerald)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plasm Capture.Cast(Stack.Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Forest
+[T3 Bot1.Main1]
+Bot1.Colors(White; Black)
+? Bot1.Mana = {W}{B}
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Mox Emerald; Plasm Capture; Black Lotus
+Bot2.Graveyard = Abrupt Decay
