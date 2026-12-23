@@ -1,0 +1,40 @@
+# Steel-Plume Marshal: "Whenever this creature attacks, other attacking creatures you control with flying get +2/+2 until end of turn."
+# Turn 1: two Black Lotus pay {3}{W}{W}. Turn 3: the Marshal (3/3), Ornithopter (0/2, flying) and Memnite (1/1, no flying) attack.
+# Only the other flying attacker is pumped: the Ornithopter is 2/4, the Marshal stays 3/3 and Memnite 1/1. 20 - 3 - 2 - 1 = 14.
+
+[Bot1 Deck]
+Black Lotus x2
+Steel-Plume Marshal
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steel-Plume Marshal.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Steel-Plume Marshal > Bot2; Ornithopter > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Steel-Plume Marshal.Keywords = Flying
+? Bot1.Battlefield.Steel-Plume Marshal.Power = 3
+? Bot1.Battlefield.Steel-Plume Marshal.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 14
+Bot1.Battlefield.Ornithopter.Toughness = 2
