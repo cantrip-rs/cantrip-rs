@@ -1,0 +1,65 @@
+# Encircling Fissure for awaken 2, {4}{W}, at the beginning of combat on Bot2's turn 4: paid exactly. The Forest gets two
+# +1/+1 counters and becomes a 0/0 Elemental land with haste; Bot2's Plains is no land Bot1 controls. Bot2 attacks with
+# Grizzly Bears and Memnite and the Forest blocks the Bears: combat damage by Bot2's creatures is prevented, the Forest's is
+# not, so the Bears die and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Mox Ruby
+Encircling Fissure
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Encircling Fissure.Cast(Ability: Awaken)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+? Turn = 4
+Bot1.Pass
+Bot2.Pass
+Bot2.Attack(Grizzly Bears; Memnite)
+Bot1.Block(Forest > Grizzly Bears)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Forest.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Forest)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Forest.Power = 2
+Bot1.Battlefield.Forest.Toughness = 2
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot1.Battlefield.Mountain.Types = Land

@@ -1,0 +1,53 @@
+# Encircling Fissure is cast in Bot2's upkeep on turn 4. The Raging Goblin Bot2 casts after it is a creature the target
+# controls as it deals damage, so its combat damage is prevented; the 1 damage of Bot2's Prodigal Sorcerer, a creature's but
+# no combat damage, is dealt. On turn 6 the Goblin deals its 1: the effect lasted for turn 4 alone.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Ruby
+Encircling Fissure
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Prodigal Sorcerer
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Encircling Fissure.Cast(Ability: #1; Bot2)
+? Bot1.Mana =
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Attack(Raging Goblin)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+? Bot1.Life = 19
+[T6 Bot2.Main1]
+Bot2.Attack(Raging Goblin)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
