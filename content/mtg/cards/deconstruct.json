@@ -1,0 +1,6 @@
+{
+  "name": "Deconstruct",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact. Add {G}{G}{G}."
+}

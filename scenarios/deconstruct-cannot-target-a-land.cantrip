@@ -1,0 +1,32 @@
+# Deconstruct destroys an artifact only (CR 115.1, 601.2c): on turn 3 Bot1 has paid for it with Black Lotus, and the cast at Bot2's
+# Island is refused, with the target named. Bot2's Island stays on the battlefield and the mana stays in the pool.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Deconstruct
+Island
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Deconstruct.Cast(Bot2.Battlefield.Island)
+? Bot1.Mana = {G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 0
