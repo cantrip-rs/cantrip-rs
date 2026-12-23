@@ -1,0 +1,6 @@
+{
+  "name": "Citizen's Arrest",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, exile target creature or planeswalker an opponent controls until this enchantment leaves the battlefield."
+}
