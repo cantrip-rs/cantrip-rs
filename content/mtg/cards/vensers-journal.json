@@ -1,0 +1,6 @@
+{
+  "name": "Venser's Journal",
+  "manaCost": "{5}",
+  "type": "Artifact — Book",
+  "oracleText": "You have no maximum hand size.\nAt the beginning of your upkeep, you gain 1 life for each card in your hand."
+}

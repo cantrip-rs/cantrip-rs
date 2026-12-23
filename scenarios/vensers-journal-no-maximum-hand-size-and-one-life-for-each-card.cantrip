@@ -1,0 +1,41 @@
+# Venser's Journal: "You have no maximum hand size" (CR 402.2). Bot1 plays no land: with Ancestral Recall it has six cards at its turn 3 upkeep
+# (20 -> 26), seven at its turn 5 upkeep (-> 33), and ends turn 5 with eight and discards none. Bot2, who has no Journal, is down to seven
+# cards after its turn 2. Bot2's upkeeps gain nothing, and Bot1's turn 7 upkeep gains 8 (-> 41).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Venser's Journal
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Venser's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+? Bot1.Life = 26
+? Bot2.Hand.Count = 7
+[T4 Bot2.Main1]
+? Bot1.Life = 26
+[T5 Bot1.Main1]
+? Bot1.Life = 33
+? Bot1.Hand.Count = 8
+[T6 Bot2.Main1]
+? Bot1.Hand.Count = 8
+? Bot1.Graveyard.Count = 3
+[T7 Bot1.Main1]
+? Bot1.Life = 41
+
+[Expect]
+Bot1.Life = 41
