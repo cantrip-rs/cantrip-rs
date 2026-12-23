@@ -1,0 +1,8 @@
+{
+  "name": "Charmbreaker Devils",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Devil",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand.\nWhenever you cast an instant or sorcery spell, this creature gets +4/+0 until end of turn."
+}

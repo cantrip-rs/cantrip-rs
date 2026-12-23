@@ -1,0 +1,38 @@
+# Charmbreaker Devils (CR 603.2c): "return an instant or sorcery card at random from your graveyard to your hand." Turn 1 Bot1 sacrifices two
+# Black Lotuses for six mana and casts Charmbreaker Devils; the graveyard holds only the two Lotuses, which are artifacts, so there is no
+# instant or sorcery to return. Turn 3's upkeep trigger resolves and returns nothing, and Bot1's hand gains no card.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Charmbreaker Devils
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charmbreaker Devils.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charmbreaker Devils.Power = 4
+? Bot1.Graveyard = Black Lotus; Black Lotus
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot2.Life = 20

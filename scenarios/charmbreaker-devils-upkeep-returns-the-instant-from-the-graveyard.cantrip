@@ -1,0 +1,42 @@
+# Charmbreaker Devils (CR 603.2c, 400.7): "At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to
+# your hand." Turn 1: Bot1 casts a Lightning Bolt at Bot2 (17), then sacrifices two Black Lotuses for six mana and casts Charmbreaker Devils.
+# The Bolt is the only instant in the graveyard, so "at random" has one outcome: on turn 3's upkeep the trigger returns it to Bot1's hand.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Charmbreaker Devils
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charmbreaker Devils.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charmbreaker Devils.Power = 4
+? Bot1.Graveyard = Black Lotus; Black Lotus; Lightning Bolt
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Graveyard = Black Lotus; Black Lotus
