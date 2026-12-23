@@ -1,0 +1,53 @@
+# Sauron, the Lidless Eye in a game of three: Bot1 casts it on turn 1 with two Black Lotus, so its enters trigger has no opponent creature to take
+# and does nothing. On turn 7 Bot1 pays {1}{B}{R} with a Swamp, a Mountain and a Forest: Sauron becomes 6/4 and each opponent loses 2 (Bot2 and
+# Bot3 go to 18); Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sauron, the Lidless Eye
+Swamp
+Mountain
+Forest
+Swamp
+Swamp
+Mountain
+Forest
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sauron, the Lidless Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sauron, the Lidless Eye.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Life = 20
+? Bot1.Battlefield.Sauron, the Lidless Eye.Power = 6
+? Bot1.Battlefield.Sauron, the Lidless Eye.Toughness = 4

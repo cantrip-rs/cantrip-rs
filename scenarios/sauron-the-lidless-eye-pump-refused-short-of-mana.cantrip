@@ -1,0 +1,35 @@
+# Sauron, the Lidless Eye: its {1}{B}{R} pump is refused with only a Swamp and a Mountain (two mana, three needed), so no creature gets +2/+0
+# and neither player loses life. Bot1 casts Sauron on turn 1 with two Black Lotus; its enters trigger has no opponent creature to take.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sauron, the Lidless Eye
+Swamp
+Mountain
+Forest
+Swamp
+Swamp
+Mountain
+Forest
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sauron, the Lidless Eye.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Sauron, the Lidless Eye.Activate(Mana: short)
+
+? Bot2.Life = 20
+? Bot1.Life = 20
+? Bot1.Battlefield.Sauron, the Lidless Eye.Power = 4
