@@ -1,0 +1,57 @@
+# Dermotaxi (CR 614.1c, 607.2a, 707.2): as it enters Bot1 exiles a creature card from any graveyard - Bot2's Serra Angel, not the
+# Shock beside it. Its ability taps two untapped creatures, those that came in this turn too, and it is a copy of the Angel that is
+# also a Vehicle artifact. It attacks for 4 in the air. The next turn it is a 0/0 Vehicle again.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Dermotaxi
+Memnite
+Ornithopter
+Mox Jet
+Grizzly Bears
+Island
+Island x25
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dermotaxi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Serra Angel)
+? Exile = Serra Angel
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dermotaxi.Activate(Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Dermotaxi.Activate(Tap: Memnite; Tap: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Serra Angel.Types = Creature; Artifact
+? Bot1.Battlefield.Serra Angel.Subtypes = Angel; Vehicle
+? Bot1.Battlefield.Serra Angel.Power = 4
+? Bot1.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+Bot1.Attack(Serra Angel > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Exile = Serra Angel
+Bot1.Battlefield.Dermotaxi.Types = Artifact
+Bot1.Battlefield.Dermotaxi.Subtypes = Vehicle
+Bot2.Graveyard = Island; Shock

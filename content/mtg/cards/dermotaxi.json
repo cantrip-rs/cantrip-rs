@@ -1,0 +1,8 @@
+{
+  "name": "Dermotaxi",
+  "manaCost": "{2}",
+  "type": "Artifact — Vehicle",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Imprint — As this Vehicle enters, exile a creature card from a graveyard.\nTap two untapped creatures you control: Until end of turn, this Vehicle becomes a copy of the exiled card, except it's a Vehicle artifact in addition to its other types."
+}

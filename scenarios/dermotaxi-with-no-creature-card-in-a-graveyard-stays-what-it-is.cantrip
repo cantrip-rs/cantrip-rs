@@ -1,0 +1,26 @@
+# Dermotaxi enters with no creature card in any graveyard, so nothing is exiled. Its ability can still be activated - two creatures are
+# tapped - but there is no card to copy (CR 607.2a), and it stays a Vehicle that is no creature.
+
+[Bot1 Deck]
+Black Lotus
+Dermotaxi
+Memnite
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dermotaxi.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Dermotaxi.Activate(Tap: Memnite; Tap: Ornithopter)
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Dermotaxi.Types = Artifact

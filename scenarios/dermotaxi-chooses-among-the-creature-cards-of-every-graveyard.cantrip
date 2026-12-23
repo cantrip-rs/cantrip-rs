@@ -1,0 +1,36 @@
+# Dermotaxi: "exile a creature card from a graveyard" (CR 614.12a). Bot1's graveyard holds Grizzly Bears, Bot2's Serra Angel and Shock:
+# Bot1 may choose either creature card, but not the Shock, and must choose one.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Thought Scour
+Black Lotus
+Dermotaxi
+Island
+Island
+Grizzly Bears
+Island
+Island x25
+
+[Bot2 Deck]
+Island x7
+Serra Angel
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Hand.Dermotaxi.Cast
+! Bot1.Choose(Shock)
+! Bot1.Choose()
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Exile = Grizzly Bears
+Bot2.Graveyard = Shock; Serra Angel
