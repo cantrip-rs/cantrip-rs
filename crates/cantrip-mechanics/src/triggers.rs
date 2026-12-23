@@ -1577,6 +1577,14 @@ macro_rules! ward_words {
 /// What ward's discard cost asks the player whose spell or ability targeted, the question on that spell or ability.
 static WARD_DISCARD: WardWords = ward_words! { verb: "DiscardUnlessCountered", pay: "Discard a card", yes: "Discard a card", amount: 0 };
 
+/// What "counter that spell unless its controller discards a card" asks where no ward says it.
+static DISCARD_OR_COUNTERED: WardWords = ward_words! {
+    verb: "DiscardUnlessCountered", pay: "Discard a card", on: "{source}", yes: "Discard a card", amount: 0, default: false,
+    countered: ("What it targeted counters it otherwise", "Let it be countered"),
+    uncountered: "Declining counters nothing",
+    gone: ("? {source} has left the stack", "? {source}'s ability has left the stack"),
+};
+
 /// What ward's discard-at-random cost asks: the payer chooses to pay, not which card goes.
 static WARD_DISCARD_AT_RANDOM: WardWords =
     ward_words! { verb: "DiscardAtRandomUnlessCountered", pay: "Discard a card at random", yes: "Discard a card at random", amount: 0 };
@@ -1696,11 +1704,15 @@ pub const fn ward_waterbend<const N: u8>(text: &'static str) -> AbilityDef {
 /// Collector of Tales's ruling: "something happens unless you discard" can't be paid); one who can is asked whether to, and
 /// then which card - or, `at_random`, none: the card is taken at random (CR 701.9b).
 fn ward_discard_paid(g: &mut dyn Game, item: &StackItem, by: ObjectId, at_random: bool) -> Result<bool, Suspend> {
+    discard_paid(g, item, by, at_random, if at_random { &WARD_DISCARD_AT_RANDOM } else { &WARD_DISCARD })
+}
+
+/// `ward_discard_paid` in the words given.
+fn discard_paid(g: &mut dyn Game, item: &StackItem, by: ObjectId, at_random: bool, words: &'static WardWords) -> Result<bool, Suspend> {
     let payer = PlayerId(item.data[0] as u8);
     if g.state().zone(Zone::hand(payer)).is_empty() || !may_cause(&*g, item.controller, payer, CauseKind::Discard) {
         return Ok(false);
     }
-    let words: &'static WardWords = if at_random { &WARD_DISCARD_AT_RANDOM } else { &WARD_DISCARD };
     let question = words.now(&*g, item.subject);
     if matches!(g.ask(payer, RequestKind::May { source: by, purpose: Purpose::Ask(question) })?, Answer::Yes) {
         if at_random {
@@ -1715,6 +1727,16 @@ fn ward_discard_paid(g: &mut dyn Game, item: &StackItem, by: ObjectId, at_random
 
 fn ward_discard_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !ward_discard_paid(g, item, ward_targeted_by(item), false)? {
+        ward_counter(g, item);
+    }
+    Ok(())
+}
+
+/// "counter that spell unless its controller discards a card" (CR 118.12a, 701.9a) where the ability isn't ward: the effect of a
+/// trigger with ward's subject and data (`ward_matches`), paid as ward's discard is and asked without the word ward. Reality
+/// Smasher prints it.
+pub fn counter_unless_its_controller_discards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if !discard_paid(g, item, ward_targeted_by(item), false, &DISCARD_OR_COUNTERED)? {
         ward_counter(g, item);
     }
     Ok(())
