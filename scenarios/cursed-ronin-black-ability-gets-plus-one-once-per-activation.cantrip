@@ -1,0 +1,41 @@
+# Cursed Ronin: "{B}: This creature gets +1/+1 until end of turn" (CR 611.2a). Cast on turn 1 for two Black Lotus; a third
+# Lotus gives {W}{W}{W} on turn 3, which does not pay {B}, and a fourth does. Bot1's Cursed Ronin (1/1) pays {B} in its main
+# phase: a 2/2 that turn, and it attacks Bot2 (no creatures): Bot2 takes 2. Back to 1/1 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Cursed Ronin
+Swamp x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cursed Ronin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Cursed Ronin.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Cursed Ronin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cursed Ronin.Power = 2
+? Bot1.Battlefield.Cursed Ronin.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cursed Ronin > Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Cursed Ronin.Power = 1
+Bot1.Battlefield.Cursed Ronin.Toughness = 1
