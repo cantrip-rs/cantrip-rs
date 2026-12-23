@@ -3,10 +3,10 @@ use cantrip_mechanics::{effects, mutate, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever this creature deals combat damage to a player, return target creature card with mutate from your graveyard to your
-/// hand" (CR 115.1, 702.140a): a card has mutate when its own printed ways list it.
+/// hand" (CR 115.1, 702.140a): one that has mutate now, so none where cards in graveyards lose all abilities (CR 613.1f).
 fn creature_card_with_mutate_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     targets::card_in_your_graveyard(q, asker, t, &[CardType::Creature])
-        && matches!(t, Target::Object(id) if q.card(q.obj(id).card).ways.iter().any(|w| w.kind == WayKind::Mutate))
+        && matches!(t, Target::Object(id) if q.chars(id).keywords.has(Keyword::Mutate))
 }
 
 pub static CARD: CardDef = CardDef {
