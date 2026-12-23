@@ -459,6 +459,66 @@ pub fn must_attack_and_destroy_if_it_doesnt(g: &mut dyn Game, item: &StackItem, 
     crate::delayed::at_next_end_step(g, item, 0, Target::Object(creature));
 }
 
+/// The question of `may_deal_its_power_to_target_creature_then_assign_no_combat_damage`, asked as its ability resolves (CR 118.12).
+const DEAL_ITS_POWER_TO_TARGET_CREATURE: Question = Question::new(
+    "DealDamage",
+    "have this creature deal damage equal to its power to target creature?",
+    "If you do, it assigns no combat damage this turn",
+    "Deal damage",
+    "Don't",
+)
+.no_default();
+
+/// "You may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn."
+/// (CR 118.12, 120.3, 510.1a, 608.2h): the choice is asked as the ability resolves, and the damage is its power then, or the power it
+/// last had if it has left the battlefield (CR 113.7a); a power of zero or less deals none (CR 120.8). Choosing it, whatever the damage
+/// then does, stops the creature assigning combat damage this turn (CR 118.12: the choice counts). Dwarven Vigilantes and Laccolith
+/// Warrior, Whelp, Titan and Grunt print it; the trigger is the card's own (`this_attacks_and_isnt_blocked` or `this_becomes_blocked`).
+pub fn may_deal_its_power_to_target_creature_then_assign_no_combat_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&DEAL_ITS_POWER_TO_TARGET_CREATURE))? {
+        let power = crate::targets::power_or_last_known(g, item.object).max(0) as u32;
+        crate::damage_target(g, item, 0, power);
+        g.end_sentence();
+        instruction(g, |g| {
+            g.add_effect(item.object, item.object, EffectKind::NoCombatDamageAssignment, Duration::EndOfTurn);
+        });
+    }
+    Ok(())
+}
+
+/// "The player or planeswalker it's attacking" (CR 508.5): what `attacker` attacks now, or, once it is no longer attacking, what it was
+/// attacking before it was removed from combat (the last declaration or assignment of its target). `Target::None` if it was attacking
+/// nothing or never attacked. Read by the ability as it resolves (CR 608.2h).
+pub fn attacked_target(q: &dyn Query, attacker: ObjectId) -> Target {
+    if let Some(now) = q.state().attackers.iter().find(|a| a.id == attacker) {
+        return now.target;
+    }
+    q.history()
+        .all()
+        .iter()
+        .rev()
+        .find_map(|r| match r.event {
+            Event::Attacks { attacker: a, defender, .. } | Event::AttackAssigned { attacker: a, defender, .. } if a == attacker => Some(defender),
+            _ => None,
+        })
+        .unwrap_or(Target::None)
+}
+
+/// "[This creature] deals N damage to the player or planeswalker it's attacking" (CR 120.3, 508.5, 310.9b): `attacked` is what the
+/// creature attacks, as `attacked_target` gives it. A player is dealt the damage; a planeswalker is, as long as it still is one (see
+/// `Query::chars`), and a battle is not (CR 310.9b), so nothing is dealt to it. Myr Battlesphere, Scorch Spitter, Rakdos Roustabout and Hellrider
+/// print it: a trigger of the creature's own attack carries its defender (`THIS_ATTACKS_DEFENDER`), the others read `attacked_target`.
+pub fn damage_the_player_or_planeswalker_attacked(g: &mut dyn Game, source: ObjectId, attacked: Target, amount: u32) {
+    let hit = match attacked {
+        Target::Player(p) => Some(Target::Player(p)),
+        Target::Object(id) if crate::targets::permanent(g, id) && g.chars(id).is(CardType::Planeswalker) => Some(Target::Object(id)),
+        _ => None,
+    };
+    if let Some(target) = hit {
+        g.damage(source, target, amount);
+    }
+}
+
 /// "Choose target [compel target]. That creature attacks this turn if able. Destroy it at the beginning of the next end step if
 /// it didn't attack this turn." as an ability's effect, over `COMPEL_TARGET`. Nettling Imp and Norritt print it.
 pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
