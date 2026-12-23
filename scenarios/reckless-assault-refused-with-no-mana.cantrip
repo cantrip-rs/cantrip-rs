@@ -1,0 +1,42 @@
+# Reckless Assault ({2}{B}{R}): refused on turn 1 with its {1} unpayable, every Mox already tapped for the cast (CR 118.3,
+# 601.2h). Bot1 keeps its 20 life, and the life is paid only when the ability is actually activated.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Reckless Assault
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reckless Assault.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Reckless Assault.Activate(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Reckless Assault.Tapped = false
