@@ -16,12 +16,6 @@ fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Create two 1/1 white Bird creature tokens with flying" (CR 111.2).
-fn create_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::BIRD, 2)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -31,7 +25,7 @@ pub static CARD: CardDef = CardDef {
         ),
         ability(
             cost("{1}{U}{R}{W}, {T}").and(SACRIFICE_THIS),
-            create_tokens,
+            tokens::create_birds::<2>,
             "{1}{U}{R}{W}, {T}, Sacrifice this artifact: Create two 1/1 white Bird creature tokens with flying. Activate only as a sorcery.",
         )
         .sorcery_speed(),

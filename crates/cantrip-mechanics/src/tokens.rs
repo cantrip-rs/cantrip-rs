@@ -331,6 +331,13 @@ pub fn investigate(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend
     Ok(())
 }
 
+/// "Investigate twice" as an effect (CR 701.16a): two investigations, one after the other, each making one Clue. Detective's Satchel,
+/// Ezrim, Agency Chief, Constable Odo and Wavesifter print it.
+pub fn investigate_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    investigate(g, item.controller)?;
+    investigate(g, item.controller)
+}
+
 fn put_plus_one_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(creature) = item.target(0) {
         g.add_counters(creature, CounterKind::PlusOne, 1);
@@ -1898,6 +1905,13 @@ pub static BIRD: CardDef = CardDef {
     text: "Flying",
     ..token!(Bird)
 };
+
+/// "Create `COUNT` 1/1 white Bird creature tokens with flying" as an effect (CR 111.1): `BIRD`s under the controller of the resolving
+/// spell or ability. Jeskai Monument and Soul of Migration (two), Wingblade Disciple and Knight of Doves (one) print it.
+pub fn create_birds<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &BIRD, COUNT)?;
+    Ok(())
+}
 
 /// The 2/2 blue Bird creature token with flying. Swan Song, Strix Serenade, Radagast, Wizard of Wilds and Song of Eärendil
 /// make it. It shares its name with the 1/1 white [`BIRD`].
