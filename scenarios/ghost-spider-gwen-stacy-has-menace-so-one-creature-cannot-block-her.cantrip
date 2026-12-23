@@ -1,0 +1,34 @@
+# Ghost-Spider, Gwen Stacy (4/4) has menace: Memnite alone can't block her, but Memnite and Ornithopter together can (CR
+# 702.111b). Her trigger dealt 1 to Bot2 for the one attacking creature (20 to 19), and blocked she deals Bot2 no combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Ghost-Spider, Gwen Stacy
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghost-Spider, Gwen Stacy.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ghost-Spider, Gwen Stacy > Bot2)
+! Bot2.Block(Memnite > Ghost-Spider, Gwen Stacy)
+Bot2.Block(Memnite > Ghost-Spider, Gwen Stacy; Ornithopter > Ghost-Spider, Gwen Stacy)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

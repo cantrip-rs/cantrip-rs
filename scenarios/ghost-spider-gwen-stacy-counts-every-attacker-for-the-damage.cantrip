@@ -1,0 +1,47 @@
+# Ghost-Spider, Gwen Stacy: "Whenever Ghost-Spider attacks, she deals X damage to defending player, where X is the number of
+# attacking creatures." Bot1 casts Ghost-Spider on turn 3 with Sol Ring and Black Lotus, then attacks on turn 5 with Ghost-Spider
+# and a hasty Raging Goblin. X is 2 as the trigger resolves, so Bot2 takes 2 from the trigger (20 to 18); the attackers, unblocked,
+# then deal 4 + 1 (18 to 13). Bot1's own creatures are not damaged.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Mountain
+Ghost-Spider, Gwen Stacy
+Raging Goblin
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ghost-Spider, Gwen Stacy.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ghost-Spider, Gwen Stacy > Bot2; Raging Goblin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
