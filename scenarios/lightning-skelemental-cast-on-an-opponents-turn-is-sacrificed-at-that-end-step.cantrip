@@ -1,0 +1,34 @@
+# Lightning Skelemental, "At the beginning of the end step": Bot1, whose spells have flash from Leyline of Anticipation,
+# casts it on Bot2's turn 2, and it is sacrificed at that turn's end step, not at Bot1's next one.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Black Lotus
+Black Lotus
+Lightning Skelemental
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T2 Bot2.BeginCombat]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lightning Skelemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Leyline of Anticipation; Lightning Skelemental
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot1.Battlefield = Leyline of Anticipation
+
+[Expect]
+Bot1.Graveyard.Count = 3
