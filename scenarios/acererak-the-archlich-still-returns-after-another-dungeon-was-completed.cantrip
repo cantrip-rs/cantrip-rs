@@ -1,0 +1,44 @@
+# Acererak the Archlich: "if you haven't completed Tomb of Annihilation": Bot1 has completed the Lost Mine of
+# Phandelver, not the Tomb, so he goes back to hand and Bot1 ventures.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x4
+Black Lotus
+Acererak the Archlich
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Lost Mine of Phandelver)
+Bot1.Arrange(Island | )
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Mine Tunnels)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Dark Pool)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: White)
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+? Bot1.Life = 33
+? Bot2.Life = 19
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Acererak the Archlich.Cast
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry

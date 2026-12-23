@@ -1,0 +1,48 @@
+# Acererak the Archlich attacks in a three-player game: Bot2 keeps Memnite and Bot3 has no creature to sacrifice, so
+# Bot1 creates a Zombie for each of them, two in all.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Black Lotus
+Acererak the Archlich
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.DungeonsCompleted = 1
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Acererak the Archlich.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Acererak the Archlich > Bot3)
+Bot2.Decline
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = The Atropal; Acererak the Archlich; Zombie Token; Zombie Token
+Bot3.Life = 14

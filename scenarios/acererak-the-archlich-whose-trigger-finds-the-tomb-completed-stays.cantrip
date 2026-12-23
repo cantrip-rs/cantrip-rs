@@ -1,0 +1,48 @@
+# Acererak the Archlich: the "if" is checked again as the trigger resolves (CR 603.4). It triggers with Bot1 in the
+# Oubliette; in response the last Radiant Solar completes the Tomb, so Acererak stays and nobody ventures.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Black Lotus
+Acererak the Archlich
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Acererak the Archlich.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Acererak the Archlich.Toughness = 5
+Bot1.Dungeon = (absent)
