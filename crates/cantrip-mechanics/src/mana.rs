@@ -563,3 +563,31 @@ pub fn reveal_from_hand_and_add_for_each(g: &mut dyn Game, asker: &Asker, rule: 
     }
     Ok(())
 }
+
+/// "Destroy target [permanent]. Add [mana]." (CR 701.8a, 106.4, 608.2c): the target is destroyed, then `N` mana of the kind `M`
+/// (`Mana::R as u8`) goes into the spell's controller's pool, whether or not the permanent could be destroyed. A spell whose only
+/// target is illegal doesn't resolve (CR 608.2b), so it adds none. Seismic Spike ({R}{R}), Deconstruct ({G}{G}{G}) and Liturgy of
+/// Blood ({B}{B}{B}) print it.
+pub fn destroy_first_target_then_add<const M: u8, const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::effects::destroy_first_target(g, item)?;
+    g.end_sentence();
+    g.add_mana(item.controller, Mana::ALL[M as usize], N);
+    Ok(())
+}
+
+/// "Add {W}{U}{B}{R}{G}" as a spell or ability that uses the stack resolves (CR 106.4): one mana of each color, in the order
+/// printed. Channel the Suns and Iridescent Tiger print it.
+pub fn add_one_of_each_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    for mana in [Mana::W, Mana::U, Mana::B, Mana::R, Mana::G] {
+        g.add_mana(item.controller, mana, 1);
+    }
+    Ok(())
+}
+
+/// "Add `N` mana of any one color" as a spell or ability that uses the stack resolves (CR 106.4, 608.2d): its controller chooses
+/// the color then, and all `N` are of it. Apex of Power (ten), Traitorous Greed and Culber and Stamets, Star-Crossed (two) print it.
+pub fn add_of_any_one_color<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let color = crate::choose_color_for(g, item.controller, item.object, ColorUse::AddMana)?;
+    g.add_mana(item.controller, color.mana(), N);
+    Ok(())
+}
