@@ -1,27 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever an opponent casts a black spell" (CR 603.2).
-fn when_opponent_casts_black_spell(
-    q: &dyn Query,
-    asker: &Asker,
-    event: &Event,
-) -> Option<Fired> {
-    let Event::SpellCast { spell, player, .. } = event else { return None };
-    let id = *spell;
-    let subject = Target::Object(id);
-    if q
-        .state()
-        .opponents(asker.controller)
-        .collect::<Vec<PlayerId>>()
-        .contains(&*player)
-        && q.chars(id).colors.has(q.words(asker.source).color(Color::Black))
-    {
-        return Fired::about(subject);
-    }
-    None
-}
 
 /// "Whenever an opponent casts a black spell, you may pay {G}{G}. If you do, you draw a card." (CR 608.2, 121.1, 118.1).
 fn pay_g_g_if_do(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -51,7 +30,7 @@ static PAY_QUESTION: Question = Question::new(
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::SPELL_CAST, when_opponent_casts_black_spell),
+            when_asked(EventMask::SPELL_CAST, triggers::an_opponent_casts_a_spell_of_color::<{ Color::Black as u8 }>),
             pay_g_g_if_do,
             "Whenever an opponent casts a black spell, you may pay {G}{G}. If you do, you draw a card.",
         ),
