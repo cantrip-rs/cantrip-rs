@@ -1,0 +1,39 @@
+# Voice of Many: "for each opponent who controls fewer creatures than you". Bot2's artifacts are not creatures, so Bot2
+# controls fewer creatures than Bot1 and one card is drawn.
+
+[Bot1 Deck]
+Voice of Many
+Black Lotus
+Mox Pearl
+Forest
+Lightning Bolt
+Shock
+Grizzly Bears
+Forest
+Hill Giant
+Forest x5
+[Bot2 Deck]
+Mox Pearl
+Island x19
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Voice of Many.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Lightning Bolt; Shock; Grizzly Bears; Hill Giant

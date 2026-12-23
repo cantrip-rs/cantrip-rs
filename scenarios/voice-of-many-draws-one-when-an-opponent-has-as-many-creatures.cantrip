@@ -1,0 +1,45 @@
+# Voice of Many: "When this creature enters, draw a card for each opponent who controls fewer creatures than you." Bot2 controls one
+# creature, as many as Bot1's one creature, so Bot2 is not fewer; only Bot3 (no creatures) gives Bot1 a card (CR 603.2). Bot1 has drawn
+# Lightning Bolt on turn 1 and a Forest on turn 3, so the one card from Voice leaves four Forests.
+
+[Bot1 Deck]
+Voice of Many
+Black Lotus
+Mox Emerald
+Island
+Shock
+Grizzly Bears
+Hill Giant
+Lightning Bolt
+Forest x6
+[Bot2 Deck]
+Ornithopter
+Island x23
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Voice of Many.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Voice of Many
+Bot1.Library = Forest; Forest; Forest; Forest
+Bot2.Battlefield = Ornithopter
