@@ -1,0 +1,46 @@
+# Bot1 sacrifices Memnite to Carrion Feeder, so Kels triggers for a sacrifice she didn't ask for. Bot1 could pay {U/B} with
+# its Mox Sapphire but declines, and draws no card. A Black Lotus sacrificed on turn 3 is no creature, and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Kels, Fight Fixer
+Mox Sapphire
+Mox Jet
+Carrion Feeder
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kels, Fight Fixer.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand =
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Carrion Feeder.Power = 2
