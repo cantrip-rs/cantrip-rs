@@ -792,7 +792,8 @@ pub const CREATURE_OF_AN_OPPONENTS_CHOICE_THEY_CONTROL: TargetSpec = target(crea
 
 /// "For each opponent, ... up to one target creature that player controls" (CR 601.2c, 115.1, 115.1d): a slot for each
 /// opponent, in seat order, of a creature that opponent controls, none chosen allowed. A card words its own prompt with
-/// `.labelled(..)`. Tri-Sentinel, Act of Vengeance, Hapatra, the Desert Frost and In the Darkness Bind Them print it.
+/// `.labelled(..)`. Tri-Sentinel, Act of Vengeance, Hapatra, the Desert Frost, Juvenile Mist Dragon and In the Darkness Bind
+/// Them print it.
 pub const UP_TO_ONE_CREATURE_OF_EACH_OPPONENT: TargetSpec =
     target(creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
 
