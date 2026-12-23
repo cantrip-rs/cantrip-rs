@@ -1,0 +1,45 @@
+# Liliana's Standard Bearer: "draw X cards, where X is the number of creatures that died under your control this turn" (CR 700.4, 121.1). Bolt kills the
+# Ornithopter (power 0, toughness 2) under your control, so the Bearer's flash entry draws one card (CR 608.2h).
+
+[Bot1 Deck]
+Liliana's Standard Bearer
+Ornithopter
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Liliana's Standard Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Shock
+Bot1.Library = Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest

@@ -1,0 +1,49 @@
+# Liliana's Standard Bearer: only creatures "that died under your control" count. Bot2's Memnite dies on Bot2's turn 2, and
+# the Bearer, cast with flash that same turn, draws Bot1 nothing.
+
+[Bot1 Deck]
+Liliana's Standard Bearer
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Liliana's Standard Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand.Count = 0
+Bot2.Graveyard = Memnite

@@ -1,0 +1,37 @@
+# Liliana's Standard Bearer: "draw X cards, where X is the number of creatures that died under your control this turn" (CR 700.4). No creature of yours has
+# died this turn, so the entry trigger draws nothing (CR 608.2h).
+
+[Bot1 Deck]
+Liliana's Standard Bearer
+Ornithopter
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Liliana's Standard Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Ornithopter; Lightning Bolt; Mox Ruby
+Bot1.Library = Shock; Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest

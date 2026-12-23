@@ -1,0 +1,11 @@
+{
+  "name": "Liliana's Standard Bearer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Knight",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flash\nWhen this creature enters, draw X cards, where X is the number of creatures that died under your control this turn.",
+  "keywords": [
+    "Flash"
+  ]
+}
