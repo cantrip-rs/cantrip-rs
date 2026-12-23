@@ -1,0 +1,43 @@
+# Lash Out deals 3 to Bot1's own Memnite, which dies. Bot1 reveals Grizzly Bears (mana value 2) against Bot2's Shock (1) and wins, so the
+# 3 damage also goes to Memnite's controller: Bot1 itself, who goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Island
+Lash Out
+Island
+Island
+Plains
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lash Out.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard = Memnite; Lash Out
+Bot1.Library = Grizzly Bears; Island

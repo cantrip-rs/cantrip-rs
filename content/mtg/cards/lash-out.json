@@ -1,0 +1,6 @@
+{
+  "name": "Lash Out",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Lash Out deals 3 damage to target creature. Clash with an opponent. If you win, Lash Out deals 3 damage to that creature's controller. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)"
+}

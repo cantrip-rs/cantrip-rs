@@ -1,0 +1,55 @@
+# Lash Out kills Bot2's Memnite, but Bot1 reveals Plains (mana value 0) against Bot2's Shock (1). Bot1 loses, so Bot2 takes no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Island
+Lash Out
+Island
+Island
+Plains
+Swamp
+Forest
+Plains
+Island
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Shock
+Shock
+Plains
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lash Out.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Lash Out
+Bot1.Hand = Forest; Island; Plains; Swamp
+Bot1.Library = Plains; Island
+Bot2.Library = Plains; Shock
