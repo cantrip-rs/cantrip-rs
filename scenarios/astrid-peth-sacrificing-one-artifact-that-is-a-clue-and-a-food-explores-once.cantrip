@@ -1,0 +1,76 @@
+# Astrid Peth: "Whenever you sacrifice a Clue or Food, Astrid Peth explores." Candy Trail is an Artifact - Food Clue. Bot2 sacrificing its own on turn 2
+# does nothing for Bot1. Bot1 sacrificing one triggers the ability once, not once for each type (CR 603.2c): the explore reveals the Swamp, a land, which goes
+# to Bot1's hand, and Astrid gets no counter. Then the Trail's own ability gains 3 life and draws the Plains; the Forest stays on top.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Astrid Peth
+Candy Trail
+Island
+Island
+Island
+Swamp
+Plains
+Forest
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Candy Trail
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Astrid Peth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Candy Trail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Swamp | )
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Candy Trail.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Island; Island | )
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Candy Trail.Activate
+? Bot2.Graveyard = Candy Trail; Black Lotus
+? Stack.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Revealed = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Candy Trail.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Revealed = Swamp
+Bot1.Hand = Island; Island; Island; Swamp; Plains
+Bot1.Library.Top = Forest
+Bot1.Battlefield.Astrid Peth.Counters.PlusOnePlusOne = (absent)
+Bot1.Life = 23
+Stack.Count = 0

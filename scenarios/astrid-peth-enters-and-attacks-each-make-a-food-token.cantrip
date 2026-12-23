@@ -1,0 +1,37 @@
+# Astrid Peth {1}{W} (2/2 legendary): "Whenever Astrid Peth enters or attacks, create a Food token." Turn 1 Bot1 casts Astrid with
+# Mox Pearl and an Island: the enter trigger makes one Food. On turn 3 Astrid attacks Bot2 unblocked: the attack trigger makes a
+# second Food, and Bot2 takes 2 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Astrid Peth
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Astrid Peth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Astrid Peth > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Pearl; Island; Astrid Peth; Food Token; Food Token
+Bot1.Battlefield.Astrid Peth.Power = 2
