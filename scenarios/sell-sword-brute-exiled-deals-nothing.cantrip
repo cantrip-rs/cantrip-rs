@@ -1,0 +1,36 @@
+# Sell-Sword Brute: "When this creature dies" (CR 700.4): exiled by Swords to Plowshares it doesn't die, so nothing triggers. Bot1 only
+# gains the 2 life Swords gives the Brute's controller (20 to 22).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sell-Sword Brute
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sell-Sword Brute.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Sell-Sword Brute)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Exile = Sell-Sword Brute

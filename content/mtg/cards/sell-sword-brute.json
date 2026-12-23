@@ -1,0 +1,8 @@
+{
+  "name": "Sell-Sword Brute",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Mercenary",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, it deals 2 damage to you."
+}
