@@ -1,0 +1,44 @@
+# "{2}{G}, {T}: Target creature gets +X/+X until end of turn, where X is that creature's power" (CR 608.2h): on turn 7 Bot1's
+# Nantuko Mentor (1/1) taps for {2}{G} to pump its own Grizzly Bears (2/2). X is the Bears' power, 2, so the Bears are 4/4 and
+# the Mentor stays 1/1 (its own power would have given 3). The pump wears off by turn 9.
+
+[Bot1 Deck]
+Nantuko Mentor
+Forest x6
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nantuko Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Nantuko Mentor.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Nantuko Mentor.Power = 1
+? Bot1.Battlefield.Nantuko Mentor.Tapped = true
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2

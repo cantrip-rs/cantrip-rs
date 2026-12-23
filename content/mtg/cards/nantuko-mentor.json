@@ -1,0 +1,8 @@
+{
+  "name": "Nantuko Mentor",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Insect Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{G}, {T}: Target creature gets +X/+X until end of turn, where X is that creature's power."
+}

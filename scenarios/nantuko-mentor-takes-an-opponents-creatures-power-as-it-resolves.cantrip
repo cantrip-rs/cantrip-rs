@@ -1,0 +1,38 @@
+# Nantuko Mentor's X is the target's power as the ability resolves (CR 608.2h). Giant Growth in response makes Bot2's Memnite
+# 4/4, so it gets +4/+4 and is 8/8. The Mentor's own power is not used.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Nantuko Mentor
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nantuko Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Nantuko Mentor.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 8
+? Bot2.Battlefield.Memnite.Toughness = 8

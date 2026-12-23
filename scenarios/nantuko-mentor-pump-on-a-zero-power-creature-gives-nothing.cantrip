@@ -1,0 +1,40 @@
+# "{2}{G}, {T}: Target creature gets +X/+X ..., where X is that creature's power" (CR 608.2h, 107.1b): Bot1's Nantuko Mentor pumps its
+# Wall of Roots, which has power 0 (0/5). X is zero, so the Wall stays 0/5 and the Mentor is tapped for nothing.
+
+[Bot1 Deck]
+Nantuko Mentor
+Forest x6
+Wall of Roots
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wall of Roots.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nantuko Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Nantuko Mentor.Activate(Bot1.Battlefield.Wall of Roots)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Roots.Power = 0
+? Bot1.Battlefield.Wall of Roots.Toughness = 5
+? Bot1.Battlefield.Nantuko Mentor.Tapped = true
