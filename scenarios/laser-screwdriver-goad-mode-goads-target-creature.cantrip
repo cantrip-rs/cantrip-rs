@@ -1,0 +1,59 @@
+# Laser Screwdriver: "{3}, {T}: Goad target creature." (CR 701.15a, 701.15b). Black Lotus pays the Screwdriver on turn 1. Turn 2 Bot2
+# casts Grizzly Bears with Black Lotus. On turn 5 Bot1 pays {3} with Plains, Island, and Mountain, taps the Screwdriver, and goads the
+# Bears (the only creature). The goad lasts until Bot1's next turn (turn 7), so on turn 6 the Bears must attack Bot1: Bot1 goes to 18.
+
+[Bot1 Deck]
+Black Lotus
+Laser Screwdriver
+Plains
+Island
+Mountain
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Laser Screwdriver.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Laser Screwdriver.Activate(Ability: Goad; Target: Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.CombatDamage]
+? Bot1.Life = 18
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

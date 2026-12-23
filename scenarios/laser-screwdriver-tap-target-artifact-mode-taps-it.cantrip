@@ -1,0 +1,44 @@
+# Laser Screwdriver: "{1}, {T}: Tap target artifact." (CR 701.26a). Turn 2 Bot2 plays Forest and casts Sol Ring with it. On turn 3
+# Bot1 pays {1} with Plains and taps the Screwdriver, targeting Bot2's Sol Ring (the Screwdriver itself is the other artifact offered).
+# Sol Ring is tapped, and so is the Screwdriver, for the cost.
+
+[Bot1 Deck]
+Black Lotus
+Laser Screwdriver
+Plains
+Island
+Mountain
+Mountain
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Sol Ring
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Laser Screwdriver.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Laser Screwdriver.Activate(Ability: Tap target artifact; Target: Sol Ring)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Sol Ring.Tapped = true
+? Bot1.Battlefield.Laser Screwdriver.Tapped = true
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
