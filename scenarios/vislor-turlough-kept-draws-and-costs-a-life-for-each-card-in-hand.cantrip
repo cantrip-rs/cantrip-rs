@@ -1,0 +1,34 @@
+# Bot1 keeps Vislor. At its end step it draws first and then loses life for the cards in hand, the new one included: 4 and 1 make 5.
+# Bot2's end step gives nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Vislor Turlough
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vislor Turlough.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Vislor Turlough.GoadedBy = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 20
+Bot1.Hand.Count = 6
