@@ -1,0 +1,74 @@
+# Bot2, the target, puts the Forest from its hand on top of its library rather than discarding, so nothing is discarded and the
+# ability deals no damage: Savannah Lions survives and both players stay at 20. The library's top card is the Forest.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Tainted Specter
+Swamp
+Mox Jet
+Plains
+Plains
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tainted Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tainted Specter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Put a card from hand on top)
+Bot2.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Tainted Specter
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Savannah Lions
+Bot2.Hand.Count = 5
+Bot2.Library = Forest; Island; Island; Island; Island; Island; Island; Island; Island
+Bot2.Life = 20

@@ -1,0 +1,78 @@
+# Bot2 lets Tainted Specter make it discard, but its Tamiyo, Collector of Tales says an opponent's ability can't cause that. Its
+# hand stays whole, no card was discarded "this way" and no damage is dealt.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Tainted Specter
+Swamp
+Mox Jet
+Plains
+Plains
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island
+Black Lotus
+Tamiyo, Collector of Tales
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tainted Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Tamiyo, Collector of Tales.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tainted Specter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Discard a card)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Island; Tamiyo, Collector of Tales
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Black Lotus
