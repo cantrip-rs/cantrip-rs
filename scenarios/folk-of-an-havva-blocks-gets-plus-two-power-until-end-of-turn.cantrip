@@ -1,0 +1,39 @@
+# Folk of An-Havva (1/1, {G}): "Whenever this creature blocks, it gets +2/+0 until end of turn." Bot2's Hill Giant (3/3, no flying) attacks on turn 4 and
+# Folk blocks: Folk is 3/1, so its 3 damage kills the Giant, and the Giant's 3 damage kills Folk. With only 2 power Folk would leave the
+# 3-toughness Giant alive.
+
+[Bot1 Deck]
+Black Lotus
+Folk of An-Havva
+Forest x22
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Mountain x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Folk of An-Havva.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Folk of An-Havva > Hill Giant)
+[T4 Bot2.Main2]
+? Bot2.Graveyard.Count = 2
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Folk of An-Havva; Black Lotus
