@@ -1,0 +1,96 @@
+# Level 2 of Fighter Class: equip abilities its controller activates cost {2} less (CR 601.2f, 717.2a). At level 1 Swiftfoot
+# Boots' equip {1} can't be activated without mana. At level 2 it is (a cost never goes below nothing, CR 118.7a), and Loxodon Warhammer's equip {3}
+# costs {1}: one of Sol Ring's two is left. Millstone's ability, which is no equip ability, still costs {2}, and Bot2's own
+# Swiftfoot Boots still {1}.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Mox Ruby
+Mox Pearl
+Fighter Class
+Swiftfoot Boots
+Memnite
+Black Lotus
+Millstone
+Plains x4
+Loxodon Warhammer
+Plains x8
+
+[Bot2 Deck]
+Island
+Sol Ring
+Swiftfoot Boots
+Memnite
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fighter Class.Cast
+Bot1.Search(Loxodon Warhammer)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Swiftfoot Boots.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Swiftfoot Boots.Activate(Bot1.Battlefield.Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Swiftfoot Boots.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Fighter Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fighter Class.ClassLevel = 2
+Bot1.Battlefield.Swiftfoot Boots.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swiftfoot Boots.AttachedTo = Memnite
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Loxodon Warhammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Loxodon Warhammer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Memnite.Power = 4
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Swiftfoot Boots.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+? Bot2.Battlefield.Swiftfoot Boots.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Millstone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Millstone.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot2.Graveyard = Island; Island
