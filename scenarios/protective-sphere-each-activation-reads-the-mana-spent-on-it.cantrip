@@ -1,0 +1,57 @@
+# Protective Sphere: Bot1 activates it with white mana and, in response, with black mana. The one above resolves first and offers a black source
+# only (Gutter Skulk, not Savannah Lions), the one below a white source only: each reads its own mana (CR 601.2h, 602.2b). Both attackers'
+# damage is prevented on turn 4 (20 less the 2 life paid); on turn 6 the preventions are over and both deal their 2 (14).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Protective Sphere
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Savannah Lions
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Protective Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Gutter Skulk.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1; Gutter Skulk > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Protective Sphere.Activate
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Protective Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Savannah Lions)
+Bot1.Choose(Gutter Skulk)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Gutter Skulk)
+Bot1.Choose(Savannah Lions)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+[T6 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1; Gutter Skulk > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 14

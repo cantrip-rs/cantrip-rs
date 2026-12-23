@@ -1,0 +1,47 @@
+# Protective Sphere: with blue mana Bot1 chooses Bot2's Prodigal Sorcerer. Then Purelace makes the Sorcerer white: as its damage would be dealt it
+# no longer shares a color with the mana spent, so the prevention does not apply (CR 609.7b) and Bot1 loses 1 to the cost and 1 to the damage.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Protective Sphere
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Mox Pearl
+Purelace
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Protective Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Protective Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prodigal Sorcerer)
+[T4 Bot2.Main1]
+? Bot1.Life = 19
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Purelace.Cast(Prodigal Sorcerer)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Prodigal Sorcerer.Colors = White
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

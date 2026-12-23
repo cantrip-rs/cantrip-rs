@@ -1,0 +1,60 @@
+# Protective Sphere ({2}{W}; {1}, pay 1 life: prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with
+# the mana spent on this activation cost): on turn 7 Bot1 casts Sphere with three Plains, leaving one untapped. On turn 8 Bot2's white Savannah
+# Lions attack; Bot1 pays {1} and 1 life with the untapped Plains (white) and chooses the Lions. Bot1 pays 1 life, and the Lions' damage is prevented:
+# Bot1 ends at 19.
+
+[Bot1 Deck]
+Protective Sphere
+Plains
+Plains
+Plains
+Plains
+Island x16
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Protective Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Protective Sphere.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Savannah Lions.Power = 2

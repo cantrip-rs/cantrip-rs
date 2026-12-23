@@ -1,0 +1,66 @@
+# Protective Sphere is a white enchantment, so Bot2's Gloom makes its ability cost {3} more: three mana is short, black, blue and two colorless pay it.
+# A source that shares any of those colors may be chosen: Gutter Skulk (black), not Savannah Lions (white). Only the Lions' 2 is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Sapphire
+Island
+Protective Sphere
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Savannah Lions
+Mox Pearl
+Mox Pearl
+Gutter Skulk
+Gloom
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Protective Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gloom.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+! Bot1.Battlefield.Protective Sphere.Activate(Mana: short)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1; Gutter Skulk > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Protective Sphere.Activate(Spend: B, U, C, C)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Savannah Lions)
+Bot1.Choose(Gutter Skulk)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
