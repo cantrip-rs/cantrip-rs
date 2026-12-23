@@ -1,0 +1,80 @@
+# Encampment Keeper (1/1 first strike, {W}): "{7}{W}, {T}, Sacrifice this creature: Creatures you control get +2/+2 until end of turn."
+# Cast on turn 1. On turn 3 with two Plains the sacrifice is refused. On turn 15, eight Plains pay the cost: Keeper goes to the graveyard
+# and Ornithopter#1 is 2/4 with flying. Ornithopter#2, drawn that turn and cast after the pump resolves, is 0/2. Bot2's Ornithopter stays 0/2.
+# Turn 17: Ornithopter#1 is back to 0/2.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Encampment Keeper
+Ornithopter
+Plains x5
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Encampment Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Encampment Keeper.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Encampment Keeper.Keywords = FirstStrike
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Battlefield.Plains#7.Activate
+Bot1.Battlefield.Plains#8.Activate
+Bot1.Battlefield.Encampment Keeper.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Graveyard.Encampment Keeper.Power = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T17 Bot1.Main1]
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#1.Toughness = 2
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
