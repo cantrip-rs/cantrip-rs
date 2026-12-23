@@ -1,0 +1,70 @@
+# Moratorium Stone, second ability: "Exile target nonland card from a graveyard, all other cards from graveyards with the same name as that card,
+# and all permanents with that name" (CR 201.2a, 701.13a). By turn 3 a Memnite is in each graveyard and one is on each battlefield. Bot2's
+# Mountain, destroyed by Strip Mine, is a land card and is refused beside the Memnite. Four white mana are refused as short of the {B};
+# with a Mox Jet's mana the cost is paid, and one white is left. All four Memnites are exiled, whoever owns or controls them. Cards of other
+# names stay in both graveyards, and Bot2's Ornithopter and Mox Ruby stay on the battlefield. The Stone was sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Moratorium Stone
+Memnite
+Memnite
+Plains
+Strip Mine
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moratorium Stone.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite#1)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: #2; Bot2.Battlefield.Mountain)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Mountain; Lightning Bolt; Memnite; Lightning Bolt
+? Bot1.Graveyard = Strip Mine; Memnite
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Moratorium Stone.Activate(Ability: #2; Bot2.Graveyard.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Moratorium Stone.Activate(Ability: #2; Bot2.Graveyard.Mountain)
+Bot1.Battlefield.Moratorium Stone.Activate(Ability: #2; Bot2.Graveyard.Memnite)
+? Bot1.Mana = {W}
+? Bot1.Graveyard = Moratorium Stone; Black Lotus; Strip Mine; Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Memnite; Memnite; Memnite; Memnite
+Bot1.Graveyard = Moratorium Stone; Black Lotus; Strip Mine
+Bot2.Graveyard = Mountain; Lightning Bolt; Lightning Bolt
+Bot1.Battlefield = Plains; Mox Jet
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Ornithopter.Tapped = false

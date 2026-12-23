@@ -1,0 +1,6 @@
+{
+  "name": "Moratorium Stone",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: Exile target card from a graveyard.\n{2}{W}{B}, {T}, Sacrifice this artifact: Exile target nonland card from a graveyard, all other cards from graveyards with the same name as that card, and all permanents with that name."
+}
