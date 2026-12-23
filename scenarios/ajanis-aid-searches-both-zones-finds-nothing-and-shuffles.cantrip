@@ -1,0 +1,42 @@
+# Ajani's Aid: Bot1 searches library and graveyard. Neither has a card named Ajani, Valiant Protector (Savannah Lions can't be taken), so nothing is
+# found, and the library is shuffled because it was searched (CR 701.23b, 701.24): the "shuffle" turns it over, so the Forest at its bottom is on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ajani's Aid
+Island
+Island
+Island
+Island
+Savannah Lions
+Island x10
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Aid.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Savannah Lions
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Savannah Lions)
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 12
+Bot1.Graveyard = Black Lotus
