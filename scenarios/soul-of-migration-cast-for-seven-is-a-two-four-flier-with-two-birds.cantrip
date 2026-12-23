@@ -1,0 +1,45 @@
+# Soul of Migration cast for {5}{W}{W} (CR 601.2): Black Lotus (white, three) plus Mox Pearl, Mox Jet, Mox Ruby and Mox Sapphire
+# pay exactly seven, the Lotus and Pearl supplying the two white. Not evoked, it stays as a 2/4 flier, and its enters trigger
+# makes two Birds.
+
+[Bot1 Deck]
+Soul of Migration
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soul of Migration.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Mox Sapphire; Soul of Migration; Bird Token; Bird Token
+Bot1.Battlefield.Soul of Migration.Power = 2
+Bot1.Battlefield.Soul of Migration.Toughness = 4
+Bot1.Battlefield.Soul of Migration.Keywords = Flying
+Stack.Count = 0

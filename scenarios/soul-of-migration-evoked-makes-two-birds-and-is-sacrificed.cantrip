@@ -1,0 +1,46 @@
+# Soul of Migration evoked for {3}{W} (CR 702.74a, 118.9): Mox Pearl (white), Mox Jet, Mox Ruby and Mox Sapphire pay exactly four.
+# Its enters trigger creates two 1/1 white Bird tokens with flying; the evoke trigger then sacrifices Soul of Migration.
+# The Birds stay.
+
+[Bot1 Deck]
+Soul of Migration
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soul of Migration.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Triggers(sacrifice; create)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul of Migration.Power = 2
+? Bot1.Battlefield.Bird Token#2.Power = 1
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Soul of Migration
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Mox Sapphire; Bird Token; Bird Token
+Stack.Count = 0
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#1.Toughness = 1
+Bot1.Battlefield.Bird Token#1.Keywords = Flying
+Bot1.Battlefield.Bird Token#2.Colors = White
