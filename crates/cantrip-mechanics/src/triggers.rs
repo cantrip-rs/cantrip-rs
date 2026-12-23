@@ -3227,6 +3227,23 @@ pub fn this_or_another_creature_you_control_leaves_without_dying(q: &dyn Query, 
     creature_you_control_leaving_without_dying(q, me, Which::ThisOrAnother, event)
 }
 
+/// "Whenever another creature you control leaves the battlefield" (CR 603.6c, 603.10a), looked back on: a creature other than
+/// the source, under its controller's control as it last was on the battlefield, to whichever zone it went. Dying counts too
+/// (unlike `another_creature_you_control_leaves_without_dying`). Aang at the Crossroads and Lunarch Veteran print it.
+pub fn another_creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. }
+            if *old != me.source
+                && from.is(ZoneKind::Battlefield)
+                && q.chars(*old).is(CardType::Creature)
+                && q.obj(*old).controller == me.controller =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever one or more other creatures you control leave the battlefield without dying" (CR 603.6c, 603.10a): the creatures
 /// other than the source; add `.once_per_batch()` for "one or more". Dour Port Mage prints it.
 pub fn another_creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -4068,6 +4085,7 @@ pub const ANOTHER_ARTIFACT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::Z
 pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enters);
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
+pub const ANOTHER_CREATURE_YOU_CONTROL_LEAVES: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_leaves);
 pub const ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_with_flying_enters);
 pub const CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, creature_dies);
 /// "Whenever this creature or another creature dies" (CR 700.7): Blood Artist.
