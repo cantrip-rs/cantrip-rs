@@ -1,0 +1,8 @@
+{
+  "name": "Havoc Jester",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Devil",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Whenever you sacrifice a permanent, this creature deals 1 damage to any target."
+}
