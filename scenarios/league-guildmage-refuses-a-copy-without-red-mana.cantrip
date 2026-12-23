@@ -1,0 +1,45 @@
+# League Guildmage's {X}{R} ability copies target instant or sorcery spell you control with mana value X. On turn 3 Mox Ruby
+# pays for Bot1's Boltwave, which has mana value 1. With X = 1 the ability is refused with {U}{U}{B} in the pool, as none of
+# it is red. Boltwave resolves once: 20 to 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+League Guildmage
+Boltwave
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.League Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.League Guildmage.Activate(Ability: {X}{R}; X: 1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.League Guildmage.Tapped = false
