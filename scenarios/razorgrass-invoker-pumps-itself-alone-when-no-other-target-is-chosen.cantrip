@@ -1,0 +1,78 @@
+# Razorgrass Invoker (4/3 vigilance, {3}{G}): "{8}: This creature and up to one other target creature each get +3/+3 until end of
+# turn." With no other target chosen (fewer than the text allows) on turn 15, only Razorgrass Invoker gets +3/+3: 7/6. Bot2's Ornithopter stays 0/2.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Ornithopter
+Ornithopter
+Razorgrass Invoker
+Forest x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Razorgrass Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Razorgrass Invoker.Activate(Mana: short)
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Battlefield.Razorgrass Invoker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Razorgrass Invoker.Power = 7
+? Bot1.Battlefield.Razorgrass Invoker.Toughness = 6
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T17 Bot1.Main1]
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Razorgrass Invoker.Power = 4
+Bot1.Battlefield.Razorgrass Invoker.Toughness = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2

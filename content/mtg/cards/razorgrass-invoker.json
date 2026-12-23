@@ -1,0 +1,11 @@
+{
+  "name": "Razorgrass Invoker",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)\n{8}: This creature and up to one other target creature each get +3/+3 until end of turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
