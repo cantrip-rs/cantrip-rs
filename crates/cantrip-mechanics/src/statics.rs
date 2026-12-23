@@ -157,6 +157,14 @@ pub fn creatures_with_flying(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, so_fa
     so_far.is(CardType::Creature) && so_far.has(Keyword::Flying)
 }
 
+/// "Other creatures you control with flying" (CR 702.9a, 613.1f, 613.8a) as `StaticDef::affects`: flying as the layers and the
+/// entries applied so far leave the creature, so one that gains flying in layer 6 is taken in and one that loses it is not; the
+/// source's own flying never takes in the source. Sephara, Sky's Blade (layer 6), Empyrean Eagle and Sprite Noble (layer 7c)
+/// print it.
+pub fn other_creatures_you_control_with_flying(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    other_creatures_you_control(view, source, affected, so_far) && so_far.has(Keyword::Flying)
+}
+
 /// "Creatures without flying" (CR 702.9a, 613.1f): the creatures `creatures_with_flying` does not take, judged the same way.
 /// Gravitational Shift (layer 7c) and Chaosphere (layer 6) use it as `StaticDef::affects`.
 pub fn creatures_without_flying(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, so_far: &Chars) -> bool {
