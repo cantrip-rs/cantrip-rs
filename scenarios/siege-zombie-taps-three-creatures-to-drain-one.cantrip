@@ -1,0 +1,44 @@
+# Siege Zombie ({1}{B} 2/2): "Tap three untapped creatures you control: Each opponent loses 1 life." No {T} in the cost, so the summoning sickness of the Urchins does not
+# stop it. Turn 1: Mox Jet and a Swamp pay the cast. Turn 3: two Bile Urchins are cast, then the Zombie and the two Urchins are tapped: Bot2 20 -> 19.
+
+[Bot1 Deck]
+Mox Jet
+Siege Zombie
+Bile Urchin
+Bile Urchin
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Siege Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Siege Zombie.Activate(Ability: Each opponent loses 1 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
