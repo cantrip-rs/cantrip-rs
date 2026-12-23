@@ -1,0 +1,47 @@
+# Protection Racket {2}{B}: "At the beginning of your upkeep, repeat the following process for each opponent in turn order. Reveal the
+# top card of your library. That player may pay life equal to that card's mana value. If they do, exile that card. Otherwise, put it
+# into your hand." Bot1 casts it on turn 1 off a Swamp and two moxen (Mox Jet and Mox Ruby). On Bot1's turn-3 upkeep the top card is
+# Juggernaut (mana value 4). Bot2 is asked to pay 4 life and declines, so Juggernaut goes into Bot1's hand and Bot2 keeps 20 life.
+
+[Bot1 Deck]
+Protection Racket
+Swamp
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Protection Racket.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Life = 20
+? Bot1.Library.Top = Island
+? Bot1.Hand = Island; Island; Island; Juggernaut
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Protection Racket.Tapped = false
+Bot1.Revealed = Juggernaut

@@ -1,0 +1,47 @@
+# Protection Racket: "repeat the following process for each opponent in turn order", and each time the top card is a new
+# one. In a three-player game Bot1's upkeep on turn 4 reveals Juggernaut (mana value 4) for Bot2, which pays 4 life, so it
+# is exiled; then Grizzly Bears (mana value 2) for Bot3, which declines, so Bot1 has them in hand.
+
+[Bot1 Deck]
+Protection Racket
+Swamp
+Mox Jet
+Mox Ruby
+Island x4
+Juggernaut
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Protection Racket.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+? Bot2.Life = 16
+? Exile = Juggernaut
+Bot3.Decline
+? Bot1.Hand = Island; Island; Island; Island; Grizzly Bears
+[T4 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 20
+Exile = Juggernaut
+Bot1.Library.Count = 9
