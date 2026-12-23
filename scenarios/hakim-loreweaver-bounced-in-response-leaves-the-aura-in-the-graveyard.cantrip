@@ -1,0 +1,55 @@
+# Hakim, Loreweaver is returned to Bot1's hand (Unsummon) in response to its ability: there is no Hakim for Holy Strength to be
+# attached to, not even another creature, so the card stays in the graveyard (CR 303.4i).
+
+[Bot1 Deck]
+Hakim, Loreweaver
+Black Lotus x3
+Careful Study
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Unsummon
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hakim, Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Hakim, Loreweaver.Activate(Bot1.Graveyard.Holy Strength; Ability: Return target Aura)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Hakim, Loreweaver)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard = Black Lotus; Careful Study; Island; Holy Strength; Black Lotus; Black Lotus
+Bot2.Battlefield = Island; Memnite
