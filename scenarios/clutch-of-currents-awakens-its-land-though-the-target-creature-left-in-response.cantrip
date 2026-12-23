@@ -1,0 +1,61 @@
+# Clutch of Currents for awaken 3: Bot2 returns its Grizzly Bears, the first target, to hand with Unsummon in response. That
+# target is illegal and Clutch of Currents returns nothing; the land is still legal and is awakened all the same (CR 608.2b).
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Mox Ruby
+Clutch of Currents
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Plains
+Mox Emerald
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clutch of Currents.Cast(Ability: Awaken)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Forest.Power = 3
+Bot1.Battlefield.Forest.Toughness = 3
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot1.Battlefield.Mountain.Types = Land
+Bot2.Battlefield.Memnite.Power = 1
