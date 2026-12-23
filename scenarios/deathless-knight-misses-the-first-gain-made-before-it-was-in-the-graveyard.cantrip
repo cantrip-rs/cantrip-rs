@@ -1,0 +1,46 @@
+# "When you gain life for the first time each turn": Bot1 gains 2 from Radiant Fountain before Entomb puts the Knight into the graveyard.
+# The 2 from Zuran Orb are the second gain of the turn, so nothing triggers. On Bot2's turn 4 Bot1's first gain returns the Knight: each
+# turn is any player's.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Zuran Orb
+Radiant Fountain
+Island x20
+Deathless Knight
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Radiant Fountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Deathless Knight)
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Radiant Fountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 26
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Island; Radiant Fountain; Entomb
+Bot1.Hand.Count = 4

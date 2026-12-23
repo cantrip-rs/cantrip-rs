@@ -1,0 +1,27 @@
+# Deathless Knight (4/2) has haste: cast on turn 1 with two Black Lotus (hybrid {B/G} paid by black mana), it attacks at once for 4
+# (20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Deathless Knight
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathless Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Deathless Knight > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Deathless Knight
+Bot1.Battlefield.Deathless Knight.Keywords = Haste
