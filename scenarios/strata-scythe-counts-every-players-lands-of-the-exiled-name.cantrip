@@ -1,0 +1,45 @@
+# Strata Scythe (CR 607.2a, 201.2, 613.4c): the search takes a land - Memnite is refused - and the library is shuffled. Two Forests of Bot1 and
+# one of Bot2 have the exiled card's name, so the equipped Memnite gets +3/+3. Bot2's Mountain does not count.
+
+[Bot1 Deck]
+Black Lotus
+Strata Scythe
+Forest
+Forest
+Memnite
+Black Lotus
+Island
+Memnite
+Forest
+Island x25
+
+[Bot2 Deck]
+Forest
+Mountain
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Strata Scythe.Cast
+! Bot1.Search(Memnite)
+Bot1.Search(Forest)
+? Bot1.Shuffles = 1
+? Exile = Forest
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Strata Scythe.Activate(Battlefield.Memnite; Ability: Equip)
+
+[Expect]
+Bot1.Battlefield.Strata Scythe.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4

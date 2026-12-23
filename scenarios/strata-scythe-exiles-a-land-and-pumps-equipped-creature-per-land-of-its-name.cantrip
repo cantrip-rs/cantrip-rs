@@ -1,0 +1,60 @@
+# Strata Scythe (CR 607.2a, 613.4c): Bot1 casts it on turn 3 with three Moxen and searches for a Forest, exiling it. On turn 5 it is equipped to
+# Grizzly Bears. Only the Forest on the battlefield shares the exiled card's name, so the Bears get +1/+1 (3/3), not +2 or +3 for the Mountain and Plains.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Emerald
+Strata Scythe
+Grizzly Bears
+Mountain
+Plains
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strata Scythe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Strata Scythe.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+
+[Expect]
+Turn = 5
+Exile = Forest
+Exile.Count = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Stack.Count = 0
