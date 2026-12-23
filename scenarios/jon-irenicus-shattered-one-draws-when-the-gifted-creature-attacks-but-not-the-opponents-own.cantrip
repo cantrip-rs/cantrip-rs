@@ -1,0 +1,78 @@
+# Jon Irenicus, Shattered One: "Whenever a creature you own but don't control attacks, you draw a card." Bot1 gives Grizzly Bears (owned
+# by Bot1) to Bot2 at its end step. On Bot2's turn both Llanowar Elves (owned and controlled by Bot2) and the gifted Grizzly Bears attack
+# Bot1. Only the Bears is owned by Bot1 and controlled by someone else, so Bot1 draws exactly one card; the Elves draws nothing. The
+# goaded Bears must attack Bot1 (no other player can be attacked), and Bot1 takes 5 unblocked: Life 15.
+[Bot1 Deck]
+Forest
+Forest
+Island
+Swamp
+Grizzly Bears
+Jon Irenicus, Shattered One
+Plains x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jon Irenicus, Shattered One.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 9
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1; Grizzly Bears > Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 8
+[T8 Bot2.Main2]
+? Bot1.Hand.Count = 5
+? Bot1.Life = 15
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
