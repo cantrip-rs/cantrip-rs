@@ -1,0 +1,8 @@
+{
+  "name": "Rogue Kavu",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Kavu",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks alone, it gets +2/+0 until end of turn."
+}
