@@ -1,0 +1,55 @@
+# Arcanist's Owl has flying, so Bot2's ground Grizzly Bears cannot block it on T3 (CR 702.9b); the Owl's three damage goes through.
+[Bot1 Deck]
+Arcanist's Owl
+Black Lotus
+Mox Sapphire
+Island
+Island
+Island
+Island
+Mox Ruby
+Grizzly Bears
+Mox Jet
+Island
+Island
+Island
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Arcanist's Owl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Mox Ruby | Grizzly Bears; Mox Jet; Island)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arcanist's Owl > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Arcanist's Owl)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
