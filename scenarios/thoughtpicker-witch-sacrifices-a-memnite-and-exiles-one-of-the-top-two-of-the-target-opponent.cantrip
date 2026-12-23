@@ -1,0 +1,70 @@
+# Thoughtpicker Witch's "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library, then exile one of them"
+# (CR 118.3, 701.21, CR 608.2d). Bot1 casts the Witch on turn 1 and, on turn 4, pays {1} from an Island and sacrifices Memnite,
+# targeting Bot2. Bot2's top two cards are Forest and Mountain; Bot1 exiles Forest and Mountain stays on top of Bot2's library.
+# A non-creature Island cannot be the sacrifice. Looking reveals nothing.
+
+[Bot1 Deck]
+Swamp
+Thoughtpicker Witch
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Plains x20
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Swamp
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtpicker Witch.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Thoughtpicker Witch.Activate(Target: Bot2)
+! Bot1.Choose(Island)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Looked = Forest; Mountain
+Bot1.Revealed = (absent)
+Bot1.Graveyard = Memnite
+Exile = Forest
+Bot2.Library.Top = Mountain
+Bot2.Library.Count = 21
+Bot1.Battlefield.Thoughtpicker Witch.Tapped = false
