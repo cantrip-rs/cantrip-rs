@@ -5,7 +5,8 @@ use cantrip_oracle as oracle;
 /// "You may play lands and cast noncreature spells from among cards you exiled that have fetch counters on them" (CR 305.1, 601.3):
 /// Haldan's controller, any card in exile with a fetch counter, whoever owns it and however long before Haldan entered it was exiled
 /// (the rulings). A land that is also a creature is played, not cast. A creature card's noncreature Adventure is asked about as the
-/// spell it would be, and is allowed (the rulings). Who exiled the card is read from who put its fetch counter on it: every
+/// spell it would be, and is allowed (the rulings), and so is the land back of a modal double-faced one, as the land it would be
+/// played as (CR 712.9). Who exiled the card is read from who put its fetch counter on it: every
 /// instruction that puts one exiles the card too, so they are the same player.
 fn allows(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> bool {
     let chars = q.chars(card);

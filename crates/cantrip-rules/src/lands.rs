@@ -27,24 +27,27 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     let forbidden = |id: ObjectId, face: CardId| !bans.is_empty() && crate::static_rules::land_play_forbidden(cx, &bans, player, id, face);
     // A land card is played as itself; a modal double-faced card whose back face is a land may be played as that
     // (CR 712.9), from wherever a land could be played. A card a resolved rule says this player can't play isn't, as either
-    // (CR 101.2, 701.18b: Firestorm Phoenix).
-    let offer = |id: ObjectId, by: Option<Grant>, options: &mut Vec<ActionOption>| {
+    // (CR 101.2, 701.18b: Firestorm Phoenix). `given`: the permission that says which cards it lets be played, asked of each
+    // face as the land it would be played as (CR 712.9; Witch Enchanter's ruling: "any face that fits the criteria").
+    let offer_judged = |id: ObjectId, by: Option<Grant>, given: Option<&Given<ExileCast>>, options: &mut Vec<ActionOption>| {
         if (!bans.is_empty() && crate::static_rules::enter_banned(cx, &bans, id)) || crate::static_rules::play_forbidden(cx, cx.cards(), id, player) {
             return;
         }
         // A card exiled face down is judged as the land it would be (CR 406.3a).
         let _face_up = layers::judged_face_up(cx.s(), id);
         let card = cx.s().obj(id).card;
-        if cx.chars(id).is(CardType::Land) && !forbidden(id, card) {
+        if cx.chars(id).is(CardType::Land) && !forbidden(id, card) && given.is_none_or(|c| c.allows(cx, id, player)) {
             options.push(ActionOption { granted_by: by, ..ActionOption::on(ActionKind::PlayLand, id, 0) });
         }
         if let Some(back) = cx.card(card).back
             && cx.card(card).back_land
             && !forbidden(id, cx.card_id(back))
+            && given.is_none_or(|c| c.allows(&QueryAsFace { q: cx, cards: cx.cards(), spell: id, face: cx.card_id(back) }, id, player))
         {
             options.push(ActionOption { granted_by: by, ..ActionOption::on(ActionKind::PlayLand, id, WAY_BACK_FACE) });
         }
     };
+    let offer = |id: ObjectId, by: Option<Grant>, options: &mut Vec<ActionOption>| offer_judged(id, by, None, options);
     if let Some(top) = cx.s().library_top(player) {
         for &by in &top_lands {
             offer(top, Some(by), options);
@@ -77,8 +80,8 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
                 continue;
             }
             for c in exile_casts.get_or_insert_with(|| exile_casts_of(cx.cards(), cx.s(), &cx.g.log)).iter() {
-                if c.what.lands && c.allows(cx, id, player) {
-                    offer(id, Some(c.grant), options);
+                if c.what.lands {
+                    offer_judged(id, Some(c.grant), Some(c), options);
                 }
             }
         }
@@ -89,8 +92,8 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     for zone in cx.s().seats().map(Zone::exile).chain([Zone::graveyard(player)]) {
         for &id in cx.s().zone(zone) {
             for c in own_zone_casts(cx.cards(), cx.s(), &cx.g.log, id, player).iter() {
-                if c.what.lands && c.allows(cx, id, player) {
-                    offer(id, Some(c.grant), options);
+                if c.what.lands {
+                    offer_judged(id, Some(c.grant), Some(c), options);
                 }
             }
         }

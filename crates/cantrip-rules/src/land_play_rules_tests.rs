@@ -44,6 +44,32 @@ static PARAGON: CardDef = CardDef {
     granted_ways: &[GrantedWay { text: "Play a land from your graveyard.", cost: |_, _, _, _| Some(Cost::NONE), lands: true, permission: true, ..GrantedWay::CAST }],
     ..CardDef::BLANK
 };
+const FROM_EXILE: ExileCast = ExileCast {
+    text: "Play from exile",
+    from: ZoneKind::Exile,
+    allows: |_, asker, _, player| player == asker.controller,
+    additional: Cost::NONE,
+    any_type: false,
+    any_color: false,
+    lands: true,
+    life_for_mana_value: false,
+    instead: None,
+    spell_replacement: None,
+};
+/// "You may play lands from among cards in exile."
+static LANDS_ONLY: CardDef = CardDef {
+    name: "Land Play Test Lands Only",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    exile_casts: &[ExileCast { allows: |q, asker, card, player| player == asker.controller && q.chars(card).is(CardType::Land), ..FROM_EXILE }],
+    ..CardDef::BLANK
+};
+/// "You may play sorcery cards from exile."
+static SORCERIES_ONLY: CardDef = CardDef {
+    name: "Land Play Test Sorceries Only",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    exile_casts: &[ExileCast { allows: |q, asker, card, player| player == asker.controller && q.chars(card).is(CardType::Sorcery), ..FROM_EXILE }],
+    ..CardDef::BLANK
+};
 static WASTE: CardDef = CardDef { name: "Land Play Test Waste", types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 static VALE: CardDef = CardDef { name: "Land Play Test Vale", types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 /// A modal double-faced card: a sorcery whose back face is the Vale.
@@ -60,7 +86,7 @@ static CASTER: CardDef = CardDef { name: "Land Play Test Caster", types: TypeSet
 /// `active`'s precombat main phase, with nothing on the battlefield.
 fn game(active: PlayerId) -> (Game, &'static CardTable) {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&WARDEN, &NAMER, &CRUCIBLE, &PARAGON, &WASTE, &VALE, &MODAL, &CASTER])));
+        Box::leak(Box::new(CardTable::new([&WARDEN, &NAMER, &CRUCIBLE, &PARAGON, &WASTE, &VALE, &MODAL, &CASTER, &LANDS_ONLY, &SORCERIES_ONLY])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     game.state.update_turn(|t| {
         t.active = active;
@@ -87,6 +113,21 @@ fn cx(game: &mut Game) -> Cx<'_> {
 fn plays(game: &mut Game, player: PlayerId, land: ObjectId) -> Vec<u8> {
     let mut cx = cx(game);
     priority_options(&mut cx, player).iter().filter(|o| o.kind == ActionKind::PlayLand && o.source == Some(land)).map(|o| o.index).collect()
+}
+
+/// A permission to play cards from exile that says which is asked of each face of a modal double-faced card (CR 712.9; Witch
+/// Enchanter's ruling: "any face that fits the criteria of that effect"), the land back it is played as and not its front.
+#[test]
+fn a_permission_to_play_from_exile_judges_the_face_played() {
+    for (permission, modal_plays, land_plays) in [(&LANDS_ONLY, vec![WAY_BACK_FACE], vec![0]), (&SORCERIES_ONLY, vec![], vec![])] {
+        let (mut game, table) = game(YOU);
+        let modal = put(&mut game, table, &MODAL, THEM, Zone::exile(THEM));
+        let land = put(&mut game, table, &WASTE, THEM, Zone::exile(THEM));
+        assert!(plays(&mut game, YOU, modal).is_empty(), "nothing lets it be played yet");
+        put(&mut game, table, permission, YOU, Zone::BATTLEFIELD);
+        assert_eq!(plays(&mut game, YOU, modal), modal_plays, "{}", permission.name);
+        assert_eq!(plays(&mut game, YOU, land), land_plays, "{}", permission.name);
+    }
 }
 
 /// The opponent of the Warden's controller may play lands from their graveyard by their Crucible, but not while the Warden is

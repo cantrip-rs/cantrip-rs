@@ -1,0 +1,55 @@
+# Pako exiles Witch Enchanter, a creature whose back face is the land Witch-Blessed Meadow, from Bot2's library. "You may play
+# lands and cast noncreature spells from among cards you exiled" is judged by the face played (CR 712.9; the ruling: "any face
+# that fits the criteria of that effect"): the creature can't be cast, and the land is played, paying 3 life to enter untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Haldan, Avid Arcanist
+Mox Sapphire
+Mox Pearl
+Dryad Arbor
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Island x7
+Witch Enchanter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Haldan, Avid Arcanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Witch Enchanter.Cast
+Bot1.Exile.Witch Enchanter.Play
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 17
+Exile = Dryad Arbor
+Bot1.Battlefield.Witch-Blessed Meadow.Tapped = false
