@@ -535,6 +535,7 @@ mod tests {
             "Beast, Erudite Aerialist | Beast | e or more +1/+1 counters on [Beast] this turn, he has flyin | name",
             "Beast, Erudite Aerialist | Beast | rn, he has flying. / Whenever [Beast] deals combat damage to  | name",
             "Blue, Loyal Raptor | Blue | not in its text | -",
+            "Brushwagg | Brushwagg | not in its text | -",
             "Camel | Camel | not in its text | -",
             "Cockatrice | Cockatrice | not in its text | -",
             "Coward | Coward | ock this turn and becomes a [Coward] in addition to its othe | type",
