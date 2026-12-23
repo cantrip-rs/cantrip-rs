@@ -1,0 +1,29 @@
+# Acolyte of Xathrid ({B} 0/1): "{1}{B}, {T}: Target player loses 1 life." Turn 1: a Swamp pays {B} for the Acolyte. Turn 3: two Swamps pay {1}{B} and the
+# Acolyte taps to make Bot2 lose 1 life: 20 -> 19.
+
+[Bot1 Deck]
+Acolyte of Xathrid
+Swamp x6
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Acolyte of Xathrid.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Acolyte of Xathrid.Tapped = true

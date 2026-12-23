@@ -1,0 +1,8 @@
+{
+  "name": "Acolyte of Xathrid",
+  "manaCost": "{B}",
+  "type": "Creature — Human Cleric",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{1}{B}, {T}: Target player loses 1 life."
+}
