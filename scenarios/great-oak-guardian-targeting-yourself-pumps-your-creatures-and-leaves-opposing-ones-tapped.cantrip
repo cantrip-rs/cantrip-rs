@@ -1,0 +1,55 @@
+# Great Oak Guardian: targeting its own controller pumps and untaps only that player's creatures. Bot1's Ornithopter, tapped from
+# attacking, untaps as a 2/4 and the Guardian (4/5) becomes 6/7; Bot2's Ornithopter, which attacked on turn 4, stays tapped and
+# 0/2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Ornithopter
+Forest
+Island
+Great Oak Guardian
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Great Oak Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Great Oak Guardian.Power = 6
+Bot1.Battlefield.Great Oak Guardian.Toughness = 7
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Ornithopter.Power = 0
