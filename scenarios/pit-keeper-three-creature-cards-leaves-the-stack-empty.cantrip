@@ -1,0 +1,52 @@
+# Pit Keeper (intervening "if"): with only three creature cards in the graveyard the trigger is not put on the stack at all. Right after
+# Pit Keeper resolves the stack is empty. A wrong threshold (three) would put the trigger on the stack, and the stack count shows it.
+# Entropic Decay mills three Grizzly Bears and a Swamp, one Bears is drawn.
+
+[Bot1 Deck]
+Pit Keeper
+Gray Slaad
+Swamp x5
+Grizzly Bears x4
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Pit Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Hand = Swamp; Swamp; Swamp; Grizzly Bears
+Bot1.Battlefield.Pit Keeper.Power = 2

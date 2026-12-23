@@ -1,0 +1,70 @@
+# Pit Keeper with four or more creature cards: Memnite (killed by Lightning Bolt on turn 3) plus the four Grizzly Bears milled by Gray Slaad
+# are creature cards. Lightning Bolt is a non-creature card in the same graveyard (Mox Ruby is only tapped, it stays out). The return target
+# must be a creature card, so Bot1 cannot target Lightning Bolt; it returns a Grizzly Bears. Gray Slaad is exiled after its mill.
+# Hand at the end: Swamp and the returned Grizzly Bears. Graveyard: Memnite, Lightning Bolt, and three Bears.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Gray Slaad
+Pit Keeper
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Pit Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Lightning Bolt)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp; Grizzly Bears
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Pit Keeper.Power = 2

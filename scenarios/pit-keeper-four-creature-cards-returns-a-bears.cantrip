@@ -1,0 +1,53 @@
+# Pit Keeper (intervening "if"): Entropic Decay mills four Grizzly Bears on turn 3, one more Bears is drawn, so four creature cards are
+# in the graveyard when Pit Keeper enters on turn 5. Its "if" holds, the "may" is accepted, and one Bears returns to hand.
+
+[Bot1 Deck]
+Pit Keeper
+Gray Slaad
+Swamp x5
+Grizzly Bears x5
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Pit Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Hand = Swamp; Swamp; Swamp; Grizzly Bears; Grizzly Bears
+Bot1.Battlefield.Pit Keeper.Power = 2
