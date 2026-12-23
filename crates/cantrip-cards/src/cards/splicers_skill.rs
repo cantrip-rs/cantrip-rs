@@ -4,16 +4,9 @@ use cantrip_oracle as oracle;
 
 /// "Create a 3/3 colorless Phyrexian Golem artifact creature token."
 fn create_a_golem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &GOLEM, 1)?;
+    tokens::create(g, item.controller, &tokens::PHYREXIAN_GOLEM, 1)?;
     Ok(())
 }
-
-static GOLEM: CardDef = CardDef {
-    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    ..token!(Phyrexian Golem)
-};
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], create_a_golem),
@@ -21,4 +14,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::SPLICERS_SKILL
 };
 
-pub static EXTRA: &[&CardDef] = &[&GOLEM];
+pub static EXTRA: &[&CardDef] = &[&tokens::PHYREXIAN_GOLEM];
