@@ -1,0 +1,6 @@
+{
+  "name": "Mire's Malice",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards two cards.\nAwaken 3—{5}{B} (If you cast this spell for {5}{B}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)"
+}
