@@ -1,0 +1,29 @@
+# Winter Soldier, Bucky Barnes: "Winter Soldier enters tapped" (CR 614.1d) replaces only its own entering: it enters tapped for {W}.
+# An Ornithopter cast on turn 1 is untapped, so the line names this creature and no other.
+
+[Bot1 Deck]
+Ornithopter
+Plains
+Winter Soldier, Bucky Barnes
+Plains x4
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Winter Soldier, Bucky Barnes.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Winter Soldier, Bucky Barnes.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = false
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Ornithopter; Plains; Winter Soldier, Bucky Barnes
+Bot1.Battlefield.Winter Soldier, Bucky Barnes.Tapped = true
