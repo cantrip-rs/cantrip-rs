@@ -1,0 +1,29 @@
+# Wispmare's evoke cost {W} asks for one white mana (CR 107.4a, 601.2h, 702.74a). Bot1's untapped sources make two mana,
+# enough in all, but none of it white, so the cost can't be paid.
+
+[Bot1 Deck]
+Wispmare
+Mox Sapphire
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wispmare.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Wispmare = (absent)
+Bot1.Hand.Wispmare.Colors = White
+Stack.Count = 0

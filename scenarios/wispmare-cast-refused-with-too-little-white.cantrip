@@ -1,0 +1,30 @@
+# Wispmare's mana cost {2}{W} asks for one white mana (CR 107.4a, 601.2h). Bot1's untapped sources make three mana, enough
+# in all, but none of it white, so the cost can't be paid.
+
+[Bot1 Deck]
+Wispmare
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wispmare.Cast(Ability: #1; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Wispmare = (absent)
+Bot1.Hand.Wispmare.Colors = White
+Stack.Count = 0
