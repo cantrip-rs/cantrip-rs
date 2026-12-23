@@ -1,0 +1,59 @@
+# Meletis Charlatan ({2}{U}, {T}) copies Bot2's Lightning Bolt, aimed at Bot1, on turn 4. The copy belongs to Bot2, the spell's
+# controller, who may choose new targets for it (CR 707.10c): Bot2 aims the copy at itself. Both Bolts then deal 3: Bot1 20 to 17,
+# Bot2 20 to 17.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Meletis Charlatan
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Meletis Charlatan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Meletis Charlatan.Activate(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Stack.Count = 0
