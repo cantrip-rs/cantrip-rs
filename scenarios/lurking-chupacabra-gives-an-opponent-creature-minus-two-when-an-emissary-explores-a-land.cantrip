@@ -1,0 +1,78 @@
+# Lurking Chupacabra (2/3): "Whenever a creature you control explores, target creature an opponent controls gets -2/-2 until end of turn."
+# Turn 1 Bot1 casts four moxen and Chupacabra. Bot2 casts Grizzly Bears on turn 2 (2/2). On turn 3 Bot1 draws the Island filler, plays
+# an Island, and casts Emissary of Sunrise; its explore reveals the Plains (a land, to hand). Chupacabra's trigger targets Grizzly Bears
+# (the only creature an opponent controls) and it dies to -2/-2. Emissary is Bot1's own creature: it is not the target and keeps its 2/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lurking Chupacabra
+Emissary of Sunrise
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lurking Chupacabra.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Emissary of Sunrise.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Emissary of Sunrise.Power = 2
+Bot1.Battlefield.Emissary of Sunrise.Toughness = 1
+Bot1.Battlefield.Emissary of Sunrise.Counters.PlusOnePlusOne = (absent)
+Bot1.Revealed = Plains
+Bot1.Hand = Island; Plains
+Bot1.Library.Count = 12
+Stack.Count = 0
