@@ -1,0 +1,11 @@
+{
+  "name": "Silklash Spider",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Spider",
+  "power": 2,
+  "toughness": 7,
+  "oracleText": "Reach\n{X}{G}{G}: This creature deals X damage to each creature with flying.",
+  "keywords": [
+    "Reach"
+  ]
+}
