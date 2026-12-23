@@ -1,0 +1,35 @@
+# A regeneration shield (Welding Jar, sacrificed in response) saves Mox Sapphire from Seal of Primordium's destroy, which the card does not forbid: the Mox stays and the Jar is in the graveyard (CR 701.8a, 701.19a).
+[Bot1 Deck]
+Seal of Primordium
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Welding Jar
+Mox Sapphire
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seal of Primordium.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Seal of Primordium.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Welding Jar
+Bot2.Battlefield = Mox Sapphire
+Bot1.Graveyard = Seal of Primordium

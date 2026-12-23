@@ -1,0 +1,39 @@
+# Seal of Primordium's ability costs only its sacrifice: it destroys the opponent's Mox Sapphire (an artifact) with no mana spent, and refuses a creature that is neither an artifact nor an enchantment (CR 602.2, 701.8, 115.1a).
+[Bot1 Deck]
+Seal of Primordium
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seal of Primordium.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Seal of Primordium.Activate(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Battlefield = Forest; Mox Emerald; Seal of Primordium
+Bot1.Battlefield.Seal of Primordium.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Mox Sapphire
+Bot1.Graveyard = Seal of Primordium
+Bot2.Battlefield = Forest; Llanowar Elves
