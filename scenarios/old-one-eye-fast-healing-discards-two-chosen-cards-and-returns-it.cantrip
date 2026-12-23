@@ -1,0 +1,33 @@
+# Fast Healing - "At the beginning of your first main phase, you may discard two cards. If you do, return this card": Bot1 says yes on turn
+# 3 and picks Lightning Bolt and Shock. Bot2's main phase on turn 2 triggers nothing.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Lightning Bolt
+Shock
+Island x20
+Old One Eye
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Old One Eye)
+[T2 Bot2.Main1]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Bolt; Shock)
+? Bot1.Hand = Island; Island; Island; Island; Old One Eye
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 3

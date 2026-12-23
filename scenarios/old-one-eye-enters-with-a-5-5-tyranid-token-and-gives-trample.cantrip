@@ -1,0 +1,38 @@
+# Old One Eye (CR 603.6a): its enters trigger creates a 5/5 green Tyranid creature token. Cast for {5}{G} with two Black Lotus (G and B),
+# it stays on the battlefield as a 6/6, so the Fast Healing trigger (graveyard only) does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Old One Eye
+Lightning Bolt
+Lightning Bolt
+Swamp
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Old One Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Old One Eye.Power = 6
+Bot1.Battlefield.Old One Eye.Toughness = 6
+Bot1.Battlefield.Tyranid Token.Power = 5
+Bot1.Battlefield.Tyranid Token.Toughness = 5
+Bot1.Battlefield.Tyranid Token.Keywords = Trample
+Bot1.Battlefield.Tyranid Token.Colors = Green
+Bot1.Hand.Count = 4

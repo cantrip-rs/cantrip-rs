@@ -1,0 +1,37 @@
+# Fast Healing - "you may discard two cards": with exactly two cards in hand, Lightning Bolt and the drawn Island, Bot1 may, and only the
+# returned Old One Eye is in hand afterwards.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Island x20
+Old One Eye
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Old One Eye)
+[T3 Bot1.Main1]
+? Bot1.Hand = Lightning Bolt; Island
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Hand = Old One Eye
+Bot1.Graveyard.Count = 3
