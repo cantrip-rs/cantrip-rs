@@ -1,0 +1,60 @@
+# Behemoth's Herald sacrifices "a red creature, a green creature, and a white creature": three creatures. Figure of Destiny is red and
+# white, but fills only one of the two slots: with the Herald and Llanowar Elves (both green) it is refused, one slot being empty. With
+# Fanatical Firebrand as the red creature it is the white one, whichever order they are named in.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Behemoth's Herald
+Figure of Destiny
+Llanowar Elves
+Fanatical Firebrand
+Island x5
+Godsire
+Island x10
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Behemoth's Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Behemoth's Herald.Activate(Ability: Search your library)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Choose(Figure of Destiny; Behemoth's Herald; Llanowar Elves)
+Bot1.Choose(Figure of Destiny; Behemoth's Herald; Fanatical Firebrand)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Godsire)
+
+[Expect]
+Bot1.Battlefield = Godsire; Llanowar Elves; Mox Emerald; Mox Pearl; Mox Ruby
+Bot1.Graveyard.Count = 3
