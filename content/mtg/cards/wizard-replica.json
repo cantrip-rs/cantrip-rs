@@ -1,0 +1,11 @@
+{
+  "name": "Wizard Replica",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\n{U}, Sacrifice this creature: Counter target spell unless its controller pays {2}.",
+  "keywords": [
+    "Flying"
+  ]
+}
