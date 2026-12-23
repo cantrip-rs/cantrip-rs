@@ -1,0 +1,8 @@
+{
+  "name": "Old Man Willow",
+  "manaCost": "{2}{B}{G}",
+  "type": "Legendary Creature — Treefolk",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Old Man Willow's power and toughness are each equal to the number of lands you control.\nWhenever Old Man Willow attacks, you may sacrifice another creature or a token. When you do, target creature an opponent controls gets -2/-2 until end of turn."
+}
