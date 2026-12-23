@@ -1,0 +1,8 @@
+{
+  "name": "Fauna Shaman",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, {T}, Discard a creature card: Search your library for a creature card, reveal it, put it into your hand, then shuffle."
+}
