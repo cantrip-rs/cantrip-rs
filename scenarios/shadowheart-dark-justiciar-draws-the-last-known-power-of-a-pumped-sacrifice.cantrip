@@ -1,0 +1,41 @@
+# Shadowheart, Dark Justiciar: X is the power the sacrificed creature had as it last existed on the battlefield (CR 608.2h). Memnite with
+# Giant Growth is a 4/4 when it is sacrificed: Bot1 draws four cards, not the one of the Memnite card, nor Shadowheart's own three.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Shadowheart, Dark Justiciar
+Memnite
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadowheart, Dark Justiciar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Shadowheart, Dark Justiciar.Activate
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Memnite = (absent)

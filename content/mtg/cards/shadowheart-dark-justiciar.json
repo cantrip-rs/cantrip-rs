@@ -1,0 +1,8 @@
+{
+  "name": "Shadowheart, Dark Justiciar",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Human Elf Cleric",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power.\nChoose a Background (You can have a Background as a second commander.)"
+}

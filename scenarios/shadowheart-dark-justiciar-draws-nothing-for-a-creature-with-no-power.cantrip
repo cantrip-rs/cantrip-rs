@@ -1,0 +1,51 @@
+# Shadowheart, Dark Justiciar: X is the sacrificed creature's power, so a creature with power 0 draws no card. Bot1 casts Ornithopter (a 0/2
+# creature) on turn 1, then on turn 3 pays {1}{B}, taps Shadowheart and sacrifices the Ornithopter: Bot1's hand stays at three cards
+# and the Ornithopter is gone. Shadowheart can only be activated once here, because the ability's {T} is paid.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Shadowheart, Dark Justiciar
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadowheart, Dark Justiciar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Shadowheart, Dark Justiciar.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Shadowheart, Dark Justiciar.Tapped = true
+Bot1.Life = 20
