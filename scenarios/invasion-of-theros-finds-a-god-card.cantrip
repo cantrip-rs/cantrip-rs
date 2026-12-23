@@ -1,0 +1,48 @@
+# Invasion of Theros searches for an Aura, God, or Demigod card (CR 701.23a, 205.3): Glorious Anthem, an enchantment that is
+# none of them, and Shivan Dragon are refused; Purphoros, God of the Forge, a God, is revealed and put into the hand. Three
+# mana without white don't pay for the Siege.
+
+[Bot1 Deck]
+Invasion of Theros
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Plains
+Swamp
+Swamp
+Glorious Anthem
+Shivan Dragon
+Purphoros, God of the Forge
+Purphoros, God of the Forge
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Theros.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Theros.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Search(Glorious Anthem)
+! Bot1.Search(Shivan Dragon)
+! Bot1.Search(Purphoros, God of the Forge; Purphoros, God of the Forge)
+Bot1.Search(Purphoros, God of the Forge)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Purphoros, God of the Forge; Swamp; Swamp
+Bot1.Revealed = Purphoros, God of the Forge
+Bot1.Library.Count = 23
+Bot1.Battlefield.Invasion of Theros.Counters.Defense = 4
