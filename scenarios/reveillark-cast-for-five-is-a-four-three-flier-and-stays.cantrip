@@ -1,0 +1,39 @@
+# Reveillark cast for {4}{W} (CR 601.2): Mox Pearl (white), Mox Jet and a Black Lotus (white) pay exactly five. Not evoked, it
+# is not sacrificed: it stays as a 4/3 flier.
+
+[Bot1 Deck]
+Reveillark
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Reveillark.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Reveillark
+Bot1.Battlefield.Reveillark.Power = 4
+Bot1.Battlefield.Reveillark.Toughness = 3
+? Bot1.Battlefield.Reveillark.Keywords = Flying
+Bot1.Graveyard = Black Lotus
+Stack.Count = 0

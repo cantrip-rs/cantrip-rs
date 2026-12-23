@@ -1,0 +1,75 @@
+# Reveillark evoked for {5}{W} (CR 702.74a, 118.9) on turn 7 makes Reveillark leave. Its leaves-the-battlefield trigger is "up to
+# two target creature cards" (CR 603.3d, 601.2c): Bot1 chooses none, Count: 0, which a one-target minimum would refuse. Savannah
+# Lions (power 2) is a real candidate in the graveyard, so the choice is not empty by construction. Setup as in the power-two
+# return scenario: Savannah Lions killed by evoked Spitebellows on turn 1, then Reveillark evoked on turn 7 with exactly {5}{W}.
+
+[Bot1 Deck]
+Reveillark
+Spitebellows
+Black Lotus
+Mox Emerald
+Savannah Lions
+Mox Pearl
+Mox Jet
+Island
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spitebellows.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Reveillark.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Count: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard.Count = 4
+Bot1.Graveyard.Savannah Lions.Power = 2
+Stack.Count = 0

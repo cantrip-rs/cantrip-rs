@@ -1,0 +1,89 @@
+# Reveillark evoked for {5}{W} with exactly six mana (CR 702.74a). Its leaves-the-battlefield trigger is asked for creature
+# cards with power 2 or less in Bot1's graveyard. Reveillark itself (power 4, there by then), Spitebellows (power 6) and
+# Bot2's Llanowar Elves (power 1, but in Bot2's graveyard) are refused. Savannah Lions (power 2) returns.
+
+[Bot1 Deck]
+Reveillark
+Spitebellows
+Black Lotus
+Mox Emerald
+Savannah Lions
+Mox Pearl
+Mox Jet
+Island
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spitebellows.Cast(Ability: Evoke)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reveillark.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Reveillark)
+! Bot1.Target(Bot1.Graveyard.Spitebellows)
+! Bot1.Target(Bot2.Graveyard.Llanowar Elves)
+Bot1.Target(Bot1.Graveyard.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Savannah Lions
+Bot1.Graveyard = Reveillark; Spitebellows; Black Lotus
+Stack.Count = 0
