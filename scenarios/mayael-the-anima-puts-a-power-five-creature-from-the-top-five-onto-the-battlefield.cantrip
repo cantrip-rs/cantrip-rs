@@ -1,0 +1,59 @@
+# Mayael, cast on turn 1 off Mox Ruby, Mox Emerald and Plains, has six mana on turn 3 (four Moxen, Plains, and the Island played
+# that turn) for its {3}{R}{G}{W}. The top five after the draw are Brontotherium (power 5), Alpine Grizzly (power 4), Forest,
+# Swamp and Island. Bot1 may put Brontotherium onto the battlefield, and puts the other four on the bottom in the order it chooses.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mayael the Anima
+Plains
+Island
+Island
+Brontotherium
+Alpine Grizzly
+Forest
+Swamp
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mayael the Anima.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mayael the Anima.Activate
+Bot1.Choose(Brontotherium)
+Bot1.Arrange(Alpine Grizzly; Forest; Swamp; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Ruby; Mox Emerald; Mox Jet; Mox Sapphire; Island; Mayael the Anima; Brontotherium
+Bot1.Looked = Brontotherium; Alpine Grizzly; Forest; Swamp; Island
+Bot1.Hand = Island
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Alpine Grizzly; Forest; Swamp; Island
+Bot1.Battlefield.Brontotherium.Tapped = false
