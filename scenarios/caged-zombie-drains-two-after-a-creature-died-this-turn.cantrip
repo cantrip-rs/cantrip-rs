@@ -1,0 +1,50 @@
+# Caged Zombie ({2}{B} 2/3): "{1}{B}, {T}: Each opponent loses 2 life. Activate only if a creature died this turn." Turn 1: Black Lotus pays the cast. Turn 3:
+# Bile Urchin is cast and sacrificed (Bot2 20 -> 19), so a creature died this turn; Mox Jet and a Swamp pay {1}{B} and the Zombie drains Bot2 for two: 19 -> 17.
+
+[Bot1 Deck]
+Black Lotus
+Caged Zombie
+Bile Urchin
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Caged Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bile Urchin.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Caged Zombie.Activate(Ability: Each opponent loses 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Caged Zombie.Tapped = true
