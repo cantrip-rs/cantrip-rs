@@ -1,0 +1,42 @@
+# Liturgy of Blood ("Destroy target creature. Add {B}{B}{B}."): on turn 3 Bot1 pays {3}{B}{B} with Black Lotus's three black, Mox Jet's
+# black and a Swamp, and targets Bot2's Memnite. The creature is destroyed (CR 701.8a), and the spell then adds exactly {B}{B}{B}.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Liturgy of Blood
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Liturgy of Blood.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Liturgy of Blood; Black Lotus
