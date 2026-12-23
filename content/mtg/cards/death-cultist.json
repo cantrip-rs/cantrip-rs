@@ -1,0 +1,8 @@
+{
+  "name": "Death Cultist",
+  "manaCost": "{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Target player loses 1 life and you gain 1 life."
+}
