@@ -1,0 +1,8 @@
+{
+  "name": "Dreamscape Artist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{U}, {T}, Discard a card, Sacrifice a land: Search your library for up to two basic land cards, put them onto the battlefield, then shuffle."
+}

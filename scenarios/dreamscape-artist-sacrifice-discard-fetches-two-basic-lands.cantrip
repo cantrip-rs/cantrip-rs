@@ -1,0 +1,57 @@
+# Dreamscape Artist: {2}{U}, {T}, discard a card, sacrifice a Forest - up to two basic lands (a Mountain and a Plains) are put onto the battlefield untapped, and the Artist stays: four lands less one sacrificed plus two found, and the Artist, make six.
+# The Artist is cast on turn 3 and activated on turn 7 with four lands in play. The Mountain found, the only red source, pays for Lightning Bolt the same turn.
+
+[Bot1 Deck]
+Island
+Island
+Dreamscape Artist
+Forest
+Lightning Bolt
+Forest x12
+Volcanic Island
+Island x20
+Mountain
+Plains
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dreamscape Artist.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Dreamscape Artist.Activate(Ability: Search your library; Sacrifice: Forest)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Choose(Forest)
+Bot1.Search(Mountain; Plains)
+? Bot1.Battlefield.Mountain.Tapped = false
+? Bot1.Battlefield.Plains.Tapped = false
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Graveyard = Lightning Bolt; Forest; Forest
+Bot1.Shuffles = 1
+Bot1.Battlefield.Count = 6
