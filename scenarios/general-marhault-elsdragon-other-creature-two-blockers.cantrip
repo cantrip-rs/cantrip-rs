@@ -1,0 +1,46 @@
+# Grizzly Bears, a creature you control, is blocked by two Ornithopters: Marhault's ability triggers once and gives it +3/+3 for each
+# blocker, +6/+6 (CR 509.3c, 608.2h), so the 2/2 Bears becomes 8/8.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+General Marhault Elsdragon
+Grizzly Bears
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.General Marhault Elsdragon.Cast
+Bot1.Battlefield.Forest#1.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter#1 > Grizzly Bears; Ornithopter#2 > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 8
+? Bot1.Battlefield.Grizzly Bears.Toughness = 8
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

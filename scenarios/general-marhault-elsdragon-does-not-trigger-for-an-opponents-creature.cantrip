@@ -1,0 +1,43 @@
+# General Marhault Elsdragon looks at creatures its controller controls. Bot2's Grizzly Bears become blocked by Bot1's
+# Ornithopter: nothing triggers and the Bears stay 2/2.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+General Marhault Elsdragon
+Ornithopter
+Mountain x22
+
+[Bot2 Deck]
+Mox Emerald x2
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.General Marhault Elsdragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Ornithopter > Grizzly Bears)
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
