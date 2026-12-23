@@ -1,0 +1,55 @@
+# Call of the Wild {2}{G}{G}: "{2}{G}{G}: Reveal the top card of your library. If it's a creature card, put it onto the battlefield.
+# Otherwise, put it into your graveyard." Turn 1 plays the Forest and casts the enchantment with Forest and Emerald as the two green
+# sources (of five mana). Line 8 is an Island, drawn by the turn-3 draw step; the turn-3 activation reveals Juggernaut (line 9), a
+# creature card, which enters the battlefield with no haste and no sacrifice: it is still there at the turn-3 end.
+
+[Bot1 Deck]
+Call of the Wild
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Forest
+Island
+Juggernaut
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Call of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Call of the Wild.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Graveyard.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Juggernaut.Tapped = false
+Bot1.Revealed = Juggernaut
