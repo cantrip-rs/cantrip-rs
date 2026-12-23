@@ -1,0 +1,74 @@
+# Seifer, Balamb Rival: "Whenever a creature attacking one of your opponents becomes blocked by two or more creatures, that attacking
+# creature gains deathtouch until end of turn." The creature may be anyone's. On turn 5 Bot2 attacks Bot3, an opponent of Bot1, with
+# Phyrexian Walker and Bot1 with Memnite. Three creatures block the Walker, which triggers the ability once and gains deathtouch. Two
+# block Memnite, which is not attacking an opponent of Bot1 and gains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Seifer, Balamb Rival
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Memnite
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seifer, Balamb Rival.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot3; Memnite > Bot1)
+[T5 Bot2.DeclareBlockers]
+Bot3.Block(Memnite#1 > Phyrexian Walker; Memnite#2 > Phyrexian Walker; Ornithopter > Phyrexian Walker)
+Bot1.Block(Seifer, Balamb Rival > Memnite; Ornithopter > Memnite)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Phyrexian Walker.Keywords = Deathtouch
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot3.Life = 20
