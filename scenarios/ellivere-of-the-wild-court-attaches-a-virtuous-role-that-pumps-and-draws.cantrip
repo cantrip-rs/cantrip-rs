@@ -1,0 +1,48 @@
+# Ellivere of the Wild Court (CR 603.2): when it enters on turn 3, it creates a Virtuous Role token attached to Savannah Lions.
+# Virtuous gives +1/+1 for each enchantment its controller controls: the Role itself, so Lions is 3/2 (CR 613.4c). On turn 5
+# Lions attacks, deals 3 combat damage to Bot2, and Ellivere's second trigger draws Bot1 a card.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Ellivere of the Wild Court
+Forest
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ellivere of the Wild Court.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Library.Count = 11
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2

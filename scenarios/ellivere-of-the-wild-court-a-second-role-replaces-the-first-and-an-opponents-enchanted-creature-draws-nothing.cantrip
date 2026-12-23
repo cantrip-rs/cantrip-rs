@@ -1,0 +1,70 @@
+# On turn 4 Bot2's Savannah Lions, enchanted with Holy Strength, deals 3 combat damage to Bot1: it is no creature of Bot1's, so nothing
+# is drawn. On turn 5 Ellivere attacks alone and puts a second Virtuous Role on Bot1's Lions: the older one goes to the graveyard
+# (CR 303.7a), so the Lions are 3/2, enchanted by one Role with one enchantment to count. Ellivere is not enchanted: no card either.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Ellivere of the Wild Court
+Memnite
+Island x16
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Holy Strength
+Plains x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ellivere of the Wild Court.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Bot2.Battlefield.Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+? Bot1.Library.Count = 13
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Count = 5
+Bot1.Attack(Ellivere of the Wild Court > Bot2)
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Library.Count = 12
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
