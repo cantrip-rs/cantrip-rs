@@ -1,0 +1,36 @@
+# "You may play lands from the top of your library." On turn 1 Memnite is on top and may not be cast from there. On turn 3, with
+# Memnite drawn, the Mountain under it is on top and is played; that was the land for the turn, so the Forest now on top is
+# refused.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Radha, Heart of Keld
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Memnite
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Radha, Heart of Keld.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Memnite
+! Bot1.Library.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Mountain
+Bot1.Library.Mountain.Play
+? Bot1.Battlefield.Count = 3
+? Bot1.Library.Top = Forest
+! Bot1.Library.Forest.Play

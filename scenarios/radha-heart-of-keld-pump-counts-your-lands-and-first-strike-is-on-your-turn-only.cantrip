@@ -1,0 +1,92 @@
+# Radha, Heart of Keld: "{4}{R}{G}: Radha gets +X/+X until end of turn, where X is the number of lands you control." and "During
+# your turn, Radha has first strike." Bot1 plays a Mountain from the top of the library on turn 7 (a land drop) and refuses a second
+# land from hand that turn. Five lands cannot pay {4}{R}{G}; with six lands Radha is 9/9 on turn 11 and first strike is on during
+# Bot1's turn only (the pump ends at the end of the turn, so Radha is 3/3 again on turn 12).
+
+[Bot1 Deck]
+Forest
+Mountain
+Forest
+Mountain
+Radha, Heart of Keld
+Forest
+Mountain
+Forest
+Mountain
+Island
+Mountain
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Radha, Heart of Keld.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Library.Mountain.Play
+! Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Radha, Heart of Keld.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Radha, Heart of Keld.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Radha, Heart of Keld.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Radha, Heart of Keld.Power = 9
+? Bot1.Battlefield.Radha, Heart of Keld.Toughness = 9
+? Bot1.Battlefield.Radha, Heart of Keld.Keywords = FirstStrike
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+? Bot1.Battlefield.Radha, Heart of Keld.Power = 3
+? Bot1.Battlefield.Radha, Heart of Keld.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
