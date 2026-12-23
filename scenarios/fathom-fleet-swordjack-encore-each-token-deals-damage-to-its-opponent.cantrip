@@ -1,0 +1,75 @@
+# Encore {5}{R}: with {U} six times it can't be paid, and Mox Ruby makes it payable, leaving {U}. The two tokens
+# attack Bot2 and Bot3; Bot1 controls Mox Jet, three Mox Sapphires and Mox Ruby, five artifacts, so each trigger deals
+# 5 to the opponent its token attacks, and each token 4 more. Both tokens are sacrificed at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Island x20
+Fathom Fleet Swordjack
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Fathom Fleet Swordjack)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Graveyard.Fathom Fleet Swordjack.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Fathom Fleet Swordjack.Activate(Ability: Encore)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Swordjack > Bot2; Fathom Fleet Swordjack#2 > Bot3)
+Bot1.Triggers(Fathom Fleet Swordjack; Fathom Fleet Swordjack)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 15
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 15
+[T1 Bot1.Main2]
+[T1 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Fathom Fleet Swordjack#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Fathom Fleet Swordjack = (absent)
+
+[Expect]
+Bot2.Life = 11
+Bot3.Life = 11
