@@ -1,0 +1,44 @@
+# Bot1 attacks with only Elite Vanguard, which is not historic: "whenever you attack" has no legal target and is not put on the stack
+# (CR 603.3d). Bot2's own attack on turn 4 with Memnite is not Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Tegan Jovanka
+Elite Vanguard
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tegan Jovanka.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard)
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 19
