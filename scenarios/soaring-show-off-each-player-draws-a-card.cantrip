@@ -1,0 +1,22 @@
+# Soaring Show-Off: "Flying. When this creature enters, each player draws a card." Black Lotus (blue) pays {2}{U}. Bot1 and Bot2 each
+# draw one card; Bot2 has seven plus one.
+
+[Bot1 Deck]
+Black Lotus
+Soaring Show-Off
+Island x5
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Soaring Show-Off.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 8
