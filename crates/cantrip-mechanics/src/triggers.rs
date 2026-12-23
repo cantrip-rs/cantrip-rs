@@ -179,6 +179,28 @@ pub fn your_creature_targeted_by_an_opponent(q: &dyn Query, me: &Asker, event: &
 /// `your_creature_targeted_by_an_opponent` as a trigger condition.
 pub const YOUR_CREATURE_TARGETED_BY_AN_OPPONENT: Trigger = when_asked(EventMask::BECAME_TARGET, your_creature_targeted_by_an_opponent);
 
+/// "Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls" (CR 115.1, 603.2c):
+/// the source's controller is the target as a player, or a permanent they control on the battlefield is the target, and the
+/// spell or ability naming it is an opponent's. Each thing named is its own event, so each triggers it. The subject is that
+/// spell, or the ability (`Target::Ability`); `data` holds its controller and its object, as ward's trigger does, so the
+/// effect can ask that controller to pay. Leovold, Emissary of Trest and Unsettled Mariner print it.
+pub fn you_or_your_permanent_targeted_by_an_opponent(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let Event::BecameTarget { target, by, controller, ability, serial } = event else { return None };
+    let you = q.controller(source);
+    if *controller == you {
+        return None;
+    }
+    let yours = match target {
+        Target::Player(p) => *p == you,
+        Target::Object(id) => crate::targets::permanent(q, *id) && q.controller(*id) == you,
+        _ => false,
+    };
+    if !yours {
+        return None;
+    }
+    Some(Fired { subject: if *ability { Target::Ability(*serial) } else { Target::Object(*by) }, data: [controller.0 as u32, by.0] })
+}
+
 /// Valiant: "Whenever this creature becomes the target of a spell or ability you control for the first time each turn"
 /// (CR 115.1, 603.2): the creature became the target of something its controller controls, and no earlier event this turn
 /// made it the target of something they control - the history is as it was just before this event, so it holds the earlier
