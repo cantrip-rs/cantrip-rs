@@ -1,0 +1,64 @@
+# Nightshade Seer: "Reveal any number of black cards in your hand" may be none (CR 107.1c): on turn 3 Bot1 reveals nothing with
+# Dark Ritual in hand, and Phyrexian Walker stays 0/3. On turn 5 Sleight of Mind has changed the Nightshade Seer's "black" to
+# "green" (CR 612.2), so Dark Ritual may not be revealed and Grizzly Bears may: the Walker gets -1/-1 until the turn ends.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Nightshade Seer
+Dark Ritual
+Sleight of Mind
+Grizzly Bears
+Phyrexian Walker
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nightshade Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Nightshade Seer.Activate(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Nightshade Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Nightshade Seer.Activate(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Dark Ritual)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Revealed = Grizzly Bears
+? Bot1.Battlefield.Phyrexian Walker.Power = -1
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 2
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
