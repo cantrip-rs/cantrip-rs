@@ -2343,6 +2343,16 @@ pub static TREEFOLK: CardDef = CardDef {
     ..token!(Treefolk)
 };
 
+/// The X/X green Treefolk creature token (CR 111.4): the generic definition, 0/0, its size given as it is made with `create_sized` or
+/// `sized_values` (CR 707.2), so it is never a 0/0 for a moment. Assemble the Entmoot and Arboreal Alliance make it.
+pub static TREEFOLK_X_X_GREEN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(0),
+    ..token!(Treefolk)
+};
+
 /// "Create a 1/1 green Elf creature token" as an ability's whole effect (CR 111.1, 701.7a): one, under its controller. Down in the
 /// Valley's Saga ability, Thranduil the Strategist and Thranduil, Sindarin Liege print it.
 pub fn create_an_elf(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
