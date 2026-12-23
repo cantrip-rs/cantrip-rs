@@ -1,0 +1,12 @@
+{
+  "name": "Archwing Dragon",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nAt the beginning of the end step, return this creature to its owner's hand.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
