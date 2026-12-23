@@ -1,0 +1,52 @@
+# Bot2 Lightning Bolts Auriok while its ability is on the stack. The ability still resolves: X is Auriok's power as it last was on the
+# battlefield, 1 (CR 113.7a, 608.2h), so Bot1's Grizzly Bears goes from 2/2 to 3/3 and not 4/4. Auriok itself is in the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Forest
+Auriok Bladewarden
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Auriok Bladewarden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Auriok Bladewarden.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Auriok Bladewarden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+
+[Expect]
+Bot1.Graveyard = Auriok Bladewarden
+Bot1.Battlefield = Mox Pearl; Plains; Forest; Grizzly Bears
+Bot2.Graveyard = Lightning Bolt
