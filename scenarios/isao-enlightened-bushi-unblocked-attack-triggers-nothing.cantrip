@@ -1,0 +1,27 @@
+# Isao, Enlightened Bushi: bushido 2 is a triggered ability that needs a block (CR 702.45a). Bot1's Isao, Enlightened Bushi
+# (2/1) attacks on turn 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Isao, Enlightened Bushi
+# stays 2/1, and Bot2 loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Isao, Enlightened Bushi
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Isao, Enlightened Bushi.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isao, Enlightened Bushi > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Isao, Enlightened Bushi.Power = 2
+? Bot1.Battlefield.Isao, Enlightened Bushi.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Isao, Enlightened Bushi.Power = 2
+Bot1.Battlefield.Isao, Enlightened Bushi.Toughness = 1

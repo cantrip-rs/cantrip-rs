@@ -1,0 +1,47 @@
+# Isao, Enlightened Bushi: "{2}: Regenerate target Samurai." (CR 701.19a). Isao targets itself and is paid with the two
+# Forests on turn 4; a cost of {3} would not be payable from two lands. Bot2's Lightning Bolt is lethal, so the shield taps
+# the 2/1 instead.
+
+[Bot1 Deck]
+Black Lotus
+Isao, Enlightened Bushi
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Isao, Enlightened Bushi.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isao, Enlightened Bushi)
+Bot2.Pass
+Bot1.Battlefield.Isao, Enlightened Bushi.Activate(Bot1.Battlefield.Isao, Enlightened Bushi)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isao, Enlightened Bushi.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Isao, Enlightened Bushi.Power = 2
+Bot2.Graveyard = Lightning Bolt

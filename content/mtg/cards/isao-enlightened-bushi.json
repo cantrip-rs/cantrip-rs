@@ -1,0 +1,11 @@
+{
+  "name": "Isao, Enlightened Bushi",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This spell can't be countered.\nBushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)\n{2}: Regenerate target Samurai.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

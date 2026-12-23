@@ -1,0 +1,51 @@
+# Isao, Enlightened Bushi: "{2}: Regenerate target Samurai" says Samurai, not Samurai creature. Firdoch Core, a Kindred
+# artifact with changeling, is one (CR 702.73a); Memnite is not and cannot be the target. With the Core's one mana {2}
+# cannot be paid; with a Forest as well it can. Bot2's Shatter would destroy the Core, which regenerates instead (CR
+# 701.19a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Isao, Enlightened Bushi
+Firdoch Core
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Shatter
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Isao, Enlightened Bushi.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Isao, Enlightened Bushi.Activate(Bot1.Battlefield.Firdoch Core; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Isao, Enlightened Bushi.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Color: Green)
+Bot1.Battlefield.Isao, Enlightened Bushi.Activate(Bot1.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Firdoch Core)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Shatter
+
+[Expect]
+Bot1.Battlefield = Isao, Enlightened Bushi; Firdoch Core; Memnite; Forest
+Bot1.Graveyard = Black Lotus; Black Lotus
