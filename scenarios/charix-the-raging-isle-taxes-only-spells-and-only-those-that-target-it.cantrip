@@ -1,0 +1,71 @@
+# "Spells your opponents cast that target Charix cost {2} more to cast." On turn 4 Bot2's Nantuko Mentor targets Charix with its
+# ability for the printed {2}{G}, since an ability is not a spell, and Bot2's Giant Growth on its own Memnite costs just {G}:
+# the pool is empty after each. A second Giant Growth on Charix needs {2}{G}: with {G}{G} it cannot be paid for, with {G}{G}{G} it is
+# paid.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Charix, the Raging Isle
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Black Lotus
+Black Lotus
+Nantuko Mentor
+Giant Growth
+Giant Growth
+Forest
+Mox Emerald
+Forest x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Charix, the Raging Isle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Nantuko Mentor.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Nantuko Mentor.Activate(Bot1.Battlefield.Charix, the Raging Isle)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Charix, the Raging Isle)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+? Bot2.Mana = {G}{G}
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Charix, the Raging Isle)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Charix, the Raging Isle.Power = 3

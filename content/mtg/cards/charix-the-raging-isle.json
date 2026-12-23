@@ -1,0 +1,8 @@
+{
+  "name": "Charix, the Raging Isle",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Creature — Leviathan Crab",
+  "power": 0,
+  "toughness": 17,
+  "oracleText": "Spells your opponents cast that target Charix cost {2} more to cast.\n{3}: Charix gets +X/-X until end of turn, where X is the number of Islands you control."
+}
