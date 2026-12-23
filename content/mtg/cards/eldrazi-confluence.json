@@ -1,0 +1,6 @@
+{
+  "name": "Eldrazi Confluence",
+  "manaCost": "{2}{C}{C}",
+  "type": "Instant",
+  "oracleText": "Choose three. You may choose the same mode more than once.\n• Target creature gets +3/-3 until end of turn.\n• Exile target nonland permanent, then return it to the battlefield tapped under its owner's control.\n• Create a 1/1 colorless Eldrazi Scion creature token with \"Sacrifice this token: Add {C}.\""
+}
