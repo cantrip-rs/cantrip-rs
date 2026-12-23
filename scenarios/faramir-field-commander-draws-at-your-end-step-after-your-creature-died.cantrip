@@ -1,0 +1,49 @@
+# Faramir, Field Commander ({3}{W}, 3/3): "At the beginning of your end step, if a creature died under your control this turn, draw a card."
+# Bot1's Memnite dies to its own Lightning Bolt on turn 1, so at its end step Bot1 draws: the seven-card opening hand with five cards
+# cast from it is two cards, then three. On turn 3 nothing dies and the end step gives nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Faramir, Field Commander
+Memnite
+Lightning Bolt
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faramir, Field Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+[T3 Bot1.End]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 11
+Bot1.Battlefield.Faramir, Field Commander.Power = 3
