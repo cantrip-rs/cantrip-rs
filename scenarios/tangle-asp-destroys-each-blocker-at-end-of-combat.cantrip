@@ -1,0 +1,44 @@
+# Tangle Asp is blocked by Aegis Turtle and Steel Wall: its ability triggers once for each (CR 509.3d). Both are still
+# on the battlefield as combat damage is dealt and are destroyed at end of combat (CR 603.7).
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Tangle Asp
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Steel Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tangle Asp.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steel Wall.Cast
+? Bot2.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tangle Asp > Bot2)
+Bot2.Block(Aegis Turtle > Tangle Asp; Steel Wall > Tangle Asp)
+Bot1.Triggers(Tangle Asp; Tangle Asp)
+? Stack.Count = 2
+[T3 Bot1.Damage]
+? Bot2.Battlefield.Aegis Turtle.Toughness = 5
+? Bot2.Battlefield.Steel Wall.Toughness = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Steel Wall; Aegis Turtle
