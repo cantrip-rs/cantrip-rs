@@ -1,0 +1,37 @@
+# Grave Peril: "sacrifice this enchantment. If you do, destroy that creature" (CR 608.2c, 701.21a). Bot2 destroys it with Disenchant while the
+# trigger is on the stack, so it can't be sacrificed and Bot2's Memnite lives.
+
+[Bot1 Deck]
+Grave Peril
+Swamp
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Memnite
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grave Peril.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Grave Peril)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Grave Peril
+Bot2.Battlefield = Plains; Mox Pearl; Memnite

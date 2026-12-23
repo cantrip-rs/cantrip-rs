@@ -1,0 +1,35 @@
+# Grave Peril triggers only on a nonblack creature: Vampire Hexmage, black, enters under Bot1's control and nothing is sacrificed or destroyed (CR 603.6a, 105.2).
+[Bot1 Deck]
+Grave Peril
+Vampire Hexmage
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grave Peril.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Hexmage.Toughness = 1
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Swamp; Grave Peril; Vampire Hexmage; Mox Jet
