@@ -1,0 +1,58 @@
+# Leafdrake Roost on Bot1's first Forest (turn 9, five lands for {3}{G}{U}). On turn 11 Bot1 taps that Forest as the granted ability's
+# cost and pays {G}{U} from its other Forest and a fourth Island, making a 2/2 green and blue Drake with flying.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Island
+Forest
+Leafdrake Roost
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Leafdrake Roost.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leafdrake Roost.AttachedTo = Forest
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate(Ability: Create a 2/2 green and blue Drake)
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drake Token.Power = 2
+? Bot1.Battlefield.Drake Token.Toughness = 2
+? Bot1.Battlefield.Drake Token.Keywords = Flying
+? Bot1.Battlefield.Drake Token.Colors = Blue; Green
