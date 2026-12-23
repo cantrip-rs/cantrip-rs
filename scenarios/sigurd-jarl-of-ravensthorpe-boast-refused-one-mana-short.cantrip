@@ -1,0 +1,42 @@
+# Sigurd's boast costs {1}. On turn 3 he has attacked and Bot1 controls a Saga, but its mana sources were tapped before combat, so the
+# boast can't be paid for. The Saga keeps its two lore counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mountain
+Sigurd, Jarl of Ravensthorpe
+Kumano Faces Kakkazan
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sigurd, Jarl of Ravensthorpe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Attack(Sigurd, Jarl of Ravensthorpe > Bot2)
+! Bot1.Battlefield.Sigurd, Jarl of Ravensthorpe.Activate(Mana: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 2
