@@ -1,0 +1,58 @@
+# Goblin Gardener ({3}{R}, 2/1): "When this creature dies, destroy target land." The target is mandatory. Bot1's only land is its own
+# Mountain (Bot2 has no land), so the only land it can pick is its own: it must be picked and is destroyed.
+# Bot1 casts Goblin Gardener on turn 1 (Black Lotus for three red and the Mountain), then Terminates it on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mox Jet
+Mox Ruby
+Goblin Gardener
+Terminate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Goblin Spelunkers
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Gardener.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Terminate.Cast(Bot1.Battlefield.Goblin Gardener)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mountain; Terminate; Goblin Gardener; Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Ruby

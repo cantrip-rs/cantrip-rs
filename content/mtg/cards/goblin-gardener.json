@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Gardener",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, destroy target land."
+}
