@@ -1,0 +1,57 @@
+# Cavalier of Flame: "X damage to each opponent and each planeswalker they control". Of three players, Bot1 has discarded a
+# Mountain, so X is 1 as Terminate kills the Cavalier on turn 4. Bot2 and Bot3 are dealt 1 each (20 to 19); Bot1 and its own Tezzeret, Cruel
+# Captain (loyalty 4) nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Cavalier of Flame
+Mountain
+Tezzeret, Cruel Captain
+Terminate
+Terminate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cavalier of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Mountain)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tezzeret, Cruel Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terminate.Cast(Cavalier of Flame)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 4
+Bot2.Life = 19
+Bot3.Life = 19
