@@ -254,7 +254,8 @@ pub fn token_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Opt
 }
 
 /// "Whenever a creature token you control enters" (CR 603.6a): `token_you_control_enters` for a token that entered as a creature
-/// (CR 111.1, 205.2a). The event's subject is the token. Anointer Priest and Securitron Squadron print it.
+/// (CR 111.1, 205.2a). The event's subject is the token. Anointer Priest, Securitron Squadron and Nesting
+/// Dovehawk print it.
 pub fn creature_token_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, .. } if q.chars(*new).is(CardType::Creature) => token_you_control_enters(q, me, event),
@@ -269,7 +270,7 @@ pub const CREATURE_TYPE: u8 = CardType::Creature as u8;
 /// "Whenever a nontoken [artifact or creature] you control enters" (CR 603.6a): a permanent of card type `TYPE`
 /// (`ARTIFACT_TYPE`, `CREATURE_TYPE`) that is not a token, under the source's controller's control as it entered. It
 /// includes the source itself when that enters as such a permanent. The entering permanent is the event's subject.
-/// Weapons Manufacturing and Conquest Mission (artifacts) print it.
+/// Weapons Manufacturing and Conquest Mission (artifacts) and Life Finds a Way (creatures with power 4 or greater) print it.
 pub fn nontoken_you_control_enters<const TYPE: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
