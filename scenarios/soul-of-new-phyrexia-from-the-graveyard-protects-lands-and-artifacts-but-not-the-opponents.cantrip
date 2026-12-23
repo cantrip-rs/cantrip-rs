@@ -1,0 +1,72 @@
+# Soul of New Phyrexia: "{5}, Exile this card from your graveyard: Permanents you control gain indestructible until end of turn."
+# Every permanent of Bot1's, not only creatures: its Swamp, its Mox and its Memnite have indestructible, a Mox cast afterwards and
+# Bot2's Memnite do not. The card is exiled as the cost, on turn 3, paid with exactly five mana.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mana Vault
+Mox Ruby
+Swamp
+Memnite
+Mox Emerald
+Soul of New Phyrexia
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Soul of New Phyrexia)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Soul of New Phyrexia.Activate
+? Bot1.Mana =
+? Exile = Soul of New Phyrexia
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swamp.Keywords = Indestructible
+? Bot1.Battlefield.Mox Ruby.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Entomb
+Bot1.Battlefield.Swamp.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

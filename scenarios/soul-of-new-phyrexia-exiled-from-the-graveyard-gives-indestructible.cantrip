@@ -1,0 +1,60 @@
+# Soul of New Phyrexia: "{5}, Exile this card from your graveyard: Permanents you control gain indestructible until end of turn."
+# Discarded to Ghost Tactician on turn 11 and exiled for {5} on turn 13: Ghost Tactician is indestructible until the turn ends.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Ghost Tactician
+Soul of New Phyrexia
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Ghost Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Ghost Tactician.Activate
+Bot1.Choose(Soul of New Phyrexia)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Soul of New Phyrexia.Power = 6
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Graveyard.Soul of New Phyrexia.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghost Tactician.Keywords = Indestructible
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Ghost Tactician.Keywords = (absent)
+Exile.Count = 1
