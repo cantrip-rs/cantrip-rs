@@ -1,0 +1,61 @@
+# Rushwood Herbalist: "{G}, {T}, Discard a card: Regenerate target creature." (CR 118.3). On turn 5 Bot1 taps both green sources (Mox Emerald and Forest),
+# so on turn 6 the {G} cannot be paid: the activation is refused, and Bot2's Shock kills the Herbalist for good.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Jet
+Mox Pearl
+Forest
+Rushwood Herbalist
+Island
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rushwood Herbalist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Rushwood Herbalist)
+! Bot1.Battlefield.Rushwood Herbalist.Activate(Bot1.Battlefield.Rushwood Herbalist; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 6
+Bot1.Battlefield.Rushwood Herbalist = (absent)
+Bot1.Graveyard = Rushwood Herbalist

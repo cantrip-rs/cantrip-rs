@@ -1,0 +1,64 @@
+# Rushwood Herbalist: "{G}, {T}, Discard a card: Regenerate target creature." (CR 701.19a). Bot1 casts Memnite on turn 5; on turn 6 Bot2's Shock kills Memnite,
+# and the Herbalist regenerates it for {G} and a discarded Island. Memnite survives tapped with no damage, and the Herbalist itself is tapped.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Jet
+Mox Pearl
+Forest
+Rushwood Herbalist
+Island
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rushwood Herbalist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Rushwood Herbalist.Activate(Bot1.Battlefield.Memnite)
+Bot1.Choose(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 6
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Rushwood Herbalist.Tapped = true
+Bot1.Graveyard = Island

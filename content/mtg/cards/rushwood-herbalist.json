@@ -1,0 +1,8 @@
+{
+  "name": "Rushwood Herbalist",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Spellshaper",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, {T}, Discard a card: Regenerate target creature."
+}
