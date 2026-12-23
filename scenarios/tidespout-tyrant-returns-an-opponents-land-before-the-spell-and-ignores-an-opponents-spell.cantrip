@@ -1,0 +1,61 @@
+# Tidespout Tyrant triggers on spells its controller casts: Bot2's Memnite puts no trigger on the stack. When Bot1 casts Mox
+# Jet it may target any permanent, here Bot2's Island; the trigger resolves before the Mox, and the Island is in Bot2's hand
+# while the Mox is still on the stack.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mana Crypt
+Mox Pearl
+Island
+Tidespout Tyrant
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Forest
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tidespout Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Target(Bot2.Battlefield.Forest)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Mox Jet
+? Bot2.Hand.Forest.Colors.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Mox Jet.Tapped = false

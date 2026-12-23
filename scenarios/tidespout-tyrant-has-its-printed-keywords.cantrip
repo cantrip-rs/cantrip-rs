@@ -1,0 +1,48 @@
+# Tidespout Tyrant: its printed keywords are on the battlefield after it is cast on turn 15 with 8 Island (one land played each turn, all tapped for mana).
+
+[Bot1 Deck]
+Island x3
+Tidespout Tyrant
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.End]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T10 Bot2.End]
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T12 Bot2.End]
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T14 Bot2.End]
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tidespout Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tidespout Tyrant.Keywords = Flying
