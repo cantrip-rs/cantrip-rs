@@ -1,0 +1,35 @@
+# Moonlit Strider may be its own target, for targets are chosen before costs are paid (CR 601.2c, 601.2h). Then it is sacrificed, the target
+# is gone, and the ability does nothing: no color is chosen (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Moonlit Strider
+Plains x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moonlit Strider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Moonlit Strider.Activate(Moonlit Strider)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+Bot1.Battlefield = Memnite; Mox Pearl
+Bot1.Graveyard = Moonlit Strider; Black Lotus
