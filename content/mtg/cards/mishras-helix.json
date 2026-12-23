@@ -1,0 +1,6 @@
+{
+  "name": "Mishra's Helix",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "{X}, {T}: Tap X target lands."
+}
