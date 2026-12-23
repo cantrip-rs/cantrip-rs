@@ -1,0 +1,53 @@
+# "At the beginning of your upkeep, if this creature is in your graveyard": nothing triggers in Bot2's upkeep, though
+# Genesis itself could be the target. In Bot1's, Bot2's Memnite and
+# Bot1's Black Lotus, no creature card, are refused; Bot1 targets Grizzly Bears, pays {2}{G} and it returns, while Genesis stays in the
+# graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Entomb
+Black Lotus
+Island x20
+Genesis
+Grizzly Bears
+
+[Bot2 Deck]
+Swamp
+Entomb
+Swamp x20
+Memnite
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Genesis)
+[T2 Bot2.Upkeep]
+? Bot1.Graveyard = Entomb; Genesis
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Memnite)
+[T3 Bot1.Upkeep]
+! Bot1.Target(Bot2.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Graveyard = Black Lotus; Entomb; Black Lotus; Entomb; Genesis
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
