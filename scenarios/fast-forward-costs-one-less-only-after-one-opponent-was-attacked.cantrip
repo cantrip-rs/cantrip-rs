@@ -1,0 +1,62 @@
+# Fast Forward: one opponent attacked (Bot2) on turn four, so the spell costs {3}{R}. Before the attack
+# it costs five, and Bot1's Black Lotus and Mountain, worth four mana, can't pay for it; after the attack they can. Goad all reaches Bot2's Memnite, which Bot1
+# attacked, and Bot3's Memnite, which Bot1 did not attack.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Fast Forward
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Memnite
+Forest x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Fast Forward.Cast
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T4 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fast Forward.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+? Bot3.Battlefield.Memnite.GoadedBy = Bot1
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot3.Battlefield.Memnite.GoadedBy = Bot1
+Bot1.Battlefield.Black Lotus = (absent)
