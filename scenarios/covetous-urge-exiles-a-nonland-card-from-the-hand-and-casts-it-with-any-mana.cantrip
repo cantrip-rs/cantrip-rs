@@ -1,0 +1,47 @@
+# Covetous Urge: "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand and exile it. You may
+# cast that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell." Turn 1:
+# Black Lotus (three black) and a Swamp pay the {U/B} x4. Bot2's hand holds a Lightning Bolt and six Islands: choosing an Island is refused,
+# the Bolt is exiled. Mox Pearl's white pays the {R} of the Bolt cast from exile, which hits Bot2 (17). The Bolt is then in Bot2's
+# graveyard.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Pearl
+Covetous Urge
+Island x14
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Covetous Urge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Lightning Bolt)
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 7
+Exile.Count = 0
+Bot1.Graveyard = Covetous Urge; Black Lotus

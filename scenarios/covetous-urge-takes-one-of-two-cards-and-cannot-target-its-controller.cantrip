@@ -1,0 +1,48 @@
+# Covetous Urge targets an opponent only: Bot1 cannot aim it at itself (refused). Bot2's hand holds two Lightning Bolts and five Islands, so
+# two nonland cards are eligible. Bot1 chooses one Bolt, and the other stays in Bot2's hand: Bot2's hand is 7 after its turn-2 draw (6 after
+# the exile). Mox Pearl's white pays the {R} of the Bolt cast from exile, which hits Bot2 (17). Black Lotus (three black) and a Swamp pay the
+# {U/B} x4 of Covetous Urge.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Pearl
+Covetous Urge
+Island x14
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Covetous Urge.Cast(Bot1)
+Bot1.Hand.Covetous Urge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Bot2.Hand.Count = 6
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 7
+Exile.Count = 0
+Bot1.Graveyard = Covetous Urge; Black Lotus
