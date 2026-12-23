@@ -1,0 +1,8 @@
+{
+  "name": "Lurking Informant",
+  "manaCost": "{1}{U/B}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "({U/B} can be paid with either {U} or {B}.)\n{2}, {T}: Look at the top card of target player's library. You may put that card into that player's graveyard."
+}

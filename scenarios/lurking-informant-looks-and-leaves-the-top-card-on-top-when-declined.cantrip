@@ -1,0 +1,52 @@
+# Lurking Informant's "You may put that card into that player's graveyard": on turn 3 Bot1 pays {2} from Mox Sapphire and Mox Jet,
+# targets Bot2, and declines. Forest is looked at and stays on top of Bot2's library, and Bot2's graveyard stays empty (CR 608.2b).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Lurking Informant
+Plains
+Island
+Forest
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Mountain
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Informant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lurking Informant.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Looked = Forest
+Bot1.Revealed = (absent)
+Bot2.Library.Top = Forest
+Bot2.Library.Count = 22
+Bot1.Battlefield.Lurking Informant.Tapped = true
