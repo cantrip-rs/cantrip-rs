@@ -1,0 +1,8 @@
+{
+  "name": "Jolene, the Plunder Queen",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a player attacks one or more of your opponents, that attacking player creates a Treasure token.\nIf you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.\nSacrifice five Treasures: Put five +1/+1 counters on Jolene."
+}
