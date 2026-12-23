@@ -1,0 +1,54 @@
+# Devourer of Memory's "{1}{U}{B}: Mill a card" (CR 701.17a) on turn 3 puts Plains into Bot1's graveyard from its library, so
+# "one or more cards are put into your graveyard from your library" gives it +1/+1 and can't be blocked this turn (CR 611.2a). It
+# attacks as a 3/2 and deals 3: Bot2 goes to 17. The pump ends at cleanup.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Devourer of Memory
+Mox Ruby
+Lightning Bolt
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Devourer of Memory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Devourer of Memory.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Devourer of Memory > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Plains
+Bot1.Library.Top = Plains
+Bot1.Battlefield.Count = 5
+Stack.Count = 0

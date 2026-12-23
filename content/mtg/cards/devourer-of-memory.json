@@ -1,0 +1,8 @@
+{
+  "name": "Devourer of Memory",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Nightmare",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever one or more cards are put into your graveyard from your library, this creature gets +1/+1 until end of turn and can't be blocked this turn.\n{1}{U}{B}: Mill a card."
+}
