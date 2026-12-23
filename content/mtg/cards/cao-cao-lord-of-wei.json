@@ -1,0 +1,8 @@
+{
+  "name": "Cao Cao, Lord of Wei",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}: Target opponent discards two cards. Activate only during your turn, before attackers are declared."
+}
