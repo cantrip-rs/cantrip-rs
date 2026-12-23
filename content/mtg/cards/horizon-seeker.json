@@ -1,0 +1,8 @@
+{
+  "name": "Horizon Seeker",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Boast — {1}{G}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle. (Activate only if this creature attacked this turn and only once each turn.)"
+}

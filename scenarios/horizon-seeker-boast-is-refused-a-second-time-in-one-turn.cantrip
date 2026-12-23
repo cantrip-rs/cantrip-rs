@@ -1,0 +1,56 @@
+# Horizon Seeker's boast is once each turn. Turn 5: the combat boast resolves and searches out the Forest. In the second main phase
+# the Forest is played and Mox #3 (untapped) plus the Forest pay {1}{G} again; only the once-each-turn limit refuses it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Horizon Seeker
+Plains
+Plains
+Plains
+Swamp
+Swamp
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Horizon Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Horizon Seeker#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Horizon Seeker#1 > Bot2)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Horizon Seeker#1.Activate
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Forest#1.Activate
+! Bot1.Battlefield.Horizon Seeker#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Forest.Tapped = true
