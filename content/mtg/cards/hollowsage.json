@@ -1,0 +1,8 @@
+{
+  "name": "Hollowsage",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes untapped, you may have target player discard a card."
+}
