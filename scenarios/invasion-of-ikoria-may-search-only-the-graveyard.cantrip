@@ -1,0 +1,44 @@
+# "Library and/or graveyard" (CR 701.23a): with X = 0 Bot1 searches only the graveyard and returns Memnite rather than
+# Ornithopter; the library, which holds another Memnite, is neither searched nor shuffled, so Swamp is still on top (CR
+# 701.24a).
+
+[Bot1 Deck]
+Invasion of Ikoria
+Mox Ruby
+Black Lotus
+Faithless Looting
+Mountain
+Mountain
+Mountain
+Memnite
+Ornithopter
+Swamp
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasion of Ikoria.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot1.Choose(Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Black Lotus; Faithless Looting; Ornithopter
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 22

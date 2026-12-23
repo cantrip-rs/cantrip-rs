@@ -1,0 +1,85 @@
+# Defeated by Ball Lightning, Invasion of Ikoria is cast as Zilortha, 8/8 with reach. All of Bot1's attackers are blocked.
+# For each non-Human creature Bot1 may have it assign its combat damage as though it weren't blocked (CR 510.1c): Bot1 says
+# yes for Grizzly Bears, which deal 2 to Bot2 and leave Memnite alive, and no for Zilortha, which kills its blocker. Elite
+# Vanguard, a Human, is not asked about and kills its blocker. Bot2's Memnite, attacking and blocked, is not Bot1's
+# creature: nothing is asked and Bot1 takes no damage.
+
+[Bot1 Deck]
+Invasion of Ikoria
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Pearl
+Elite Vanguard
+Mountain
+Grizzly Bears
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Llanowar Elves
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasion of Ikoria.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Ikoria)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Zilortha, Apex of Ikoria.Power = 8
+? Bot1.Battlefield.Zilortha, Apex of Ikoria.Toughness = 8
+? Bot1.Battlefield.Zilortha, Apex of Ikoria.Keywords = Reach
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Elite Vanguard; Grizzly Bears; Zilortha, Apex of Ikoria > Bot2)
+Bot2.Block(Llanowar Elves > Elite Vanguard; Memnite > Grizzly Bears; Ornithopter > Zilortha, Apex of Ikoria)
+Bot1.Accept
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot2.Battlefield = Forest; Memnite
+? Bot1.Battlefield.Grizzly Bears.Damage = 1
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Grizzly Bears > Memnite)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Forest
+Bot1.Battlefield.Grizzly Bears.Damage = 1
