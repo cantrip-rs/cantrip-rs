@@ -1,0 +1,47 @@
+# "Your first outlaw spell each turn" (CR 603.2): on turn 3 Ornithopter, no outlaw, is cast first and does not use it up; the first
+# Agate-Blade Assassin draws a card and costs 1 life; the second Assassin of the turn does nothing.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Discreet Retreat
+Ornithopter
+Agate-Blade Assassin
+Agate-Blade Assassin
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Discreet Retreat.Cast(Bot1.Battlefield.Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+Bot1.Battlefield.Swamp#1.Activate(Ability: Add two mana; Color: Black)
+Bot1.Hand.Agate-Blade Assassin#1.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+? Bot1.Life = 19
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Agate-Blade Assassin.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+? Bot1.Life = 19

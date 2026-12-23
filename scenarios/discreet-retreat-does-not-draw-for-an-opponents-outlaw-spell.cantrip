@@ -1,0 +1,57 @@
+# Discreet Retreat's "Whenever you cast your first outlaw spell each turn" is the Aura's controller's cast only (CR 603.2, 700.12a).
+# Bot1 puts Discreet Retreat on a Swamp on turn 3; on turn 4 Bot2 casts an Agate-Blade Assassin (an outlaw). Bot1 does not
+# draw and does not lose life: Bot1 stays at 20 with the 4 cards it had after the Aura was cast. The Assassin costs {1}{B}, so Bot2 casts it on turn 4 with two Swamps.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Discreet Retreat
+Agate-Blade Assassin
+Accursed Centaur
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Agate-Blade Assassin
+Swamp
+Agate-Blade Assassin
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Discreet Retreat.Cast(Bot1.Battlefield.Swamp#1)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Agate-Blade Assassin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot2.Battlefield.Agate-Blade Assassin.Power = 1
+Bot1.Battlefield.Discreet Retreat.AttachedTo = Swamp
