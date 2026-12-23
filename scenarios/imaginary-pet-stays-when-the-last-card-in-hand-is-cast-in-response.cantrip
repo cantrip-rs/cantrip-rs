@@ -1,0 +1,49 @@
+# Imaginary Pet's "if you have a card in hand" is asked again as the trigger resolves (CR 603.4). At turn 3's upkeep Jump is
+# Bot1's one card, so the trigger goes on the stack; Bot1 casts Jump in response, the hand is empty and the Pet stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Imaginary Pet
+Mox Jet
+Mox Ruby
+Mox Pearl
+Jump
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imaginary Pet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jump.Cast(Bot1.Battlefield.Imaginary Pet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Imaginary Pet.Power = 4
