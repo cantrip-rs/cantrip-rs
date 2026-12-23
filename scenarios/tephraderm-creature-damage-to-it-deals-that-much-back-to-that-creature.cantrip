@@ -1,0 +1,80 @@
+# Tephraderm: "Whenever a creature deals damage to this creature, this creature deals that much damage to that creature." Bot1 casts the 4/5 on
+# turn 5 with three Mountains and three moxen. On turn 9 it attacks Bot2, and Bot2's Fortress Crab (1/6, cast on turn 8 with four Islands)
+# blocks. Tephraderm deals 4 combat damage to the Crab; the Crab's 1 combat damage triggers Tephraderm for 1 back. The Crab takes 4 + 1 = 5
+# and survives with toughness 6 (exactly 5 damage, so a +1 would show 6 and kill it). Tephraderm is left with 1 damage.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Tephraderm
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Fortress Crab
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tephraderm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Hand.Fortress Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Tephraderm > Bot2)
+Bot2.Block(Fortress Crab > Tephraderm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fortress Crab.Damage = 5
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Fortress Crab.Damage = 5
+Bot1.Battlefield.Tephraderm.Damage = 1
