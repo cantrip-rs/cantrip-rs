@@ -1,0 +1,8 @@
+{
+  "name": "Rusted Slasher",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Phyrexian Horror",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "Sacrifice an artifact: Regenerate this creature."
+}
