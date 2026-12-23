@@ -1,0 +1,38 @@
+# Militia Bugler: of the top four, no creature has power two or less (Serra Angel and Hill Giant are not eligible, and two Islands). Grizzly
+# Bears (power two) is the fifth card, which Bugler does not look at: taking it is refused, and nothing is put into hand. The four go to the bottom
+# and the library goes from six cards to six; its top card is Grizzly Bears.
+
+[Bot1 Deck]
+Militia Bugler
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Serra Angel
+Hill Giant
+Island
+Island
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Militia Bugler.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 6
+Bot1.Library.Top = Grizzly Bears
