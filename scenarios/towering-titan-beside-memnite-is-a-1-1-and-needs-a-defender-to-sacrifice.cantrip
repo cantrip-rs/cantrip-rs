@@ -1,0 +1,43 @@
+# Towering Titan: "This creature enters with X +1/+1 counters on it, where X is the total toughness of other creatures you
+# control." Bot1 has only Memnite (1/1), so the Titan is a 1/1; Bot2's Ornithopter (toughness 2) is not counted. "Sacrifice a
+# creature with defender" is refused: neither creature has it.
+
+[Bot1 Deck]
+Island
+Memnite
+Black Lotus x2
+Towering Titan
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Towering Titan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Towering Titan.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Towering Titan.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Towering Titan.Power = 1
+Bot1.Battlefield.Towering Titan.Toughness = 1
