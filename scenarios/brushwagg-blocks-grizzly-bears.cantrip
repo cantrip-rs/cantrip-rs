@@ -1,0 +1,35 @@
+# Brushwagg blocks Grizzly Bears: it gets -2/+2 until end of turn, so it is 1/4 while blocking (CR 509.1g, 603.2, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Brushwagg
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Brushwagg.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Brushwagg > Grizzly Bears)
+? Bot1.Battlefield.Brushwagg.Power = 3
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Brushwagg.Power = 1
+? Bot1.Battlefield.Brushwagg.Toughness = 4
