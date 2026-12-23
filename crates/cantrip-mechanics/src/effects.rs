@@ -155,7 +155,8 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
 
 /// "Target creature gets +X/+0 until end of turn" (`P` 1, `T` 0) or "-X/-X" (both -1) (CR 107.3a, 611.2a): `P` and `T` times the X
 /// announced for the spell or ability, whichever cost was paid; nothing if the target is no longer legal as it resolves (CR 608.2b).
-/// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it.
+/// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it, and with the X a cost chose - cards revealed from
+/// a hand or exiled from a graveyard - Martyr of Spores and Painbringer; Cackling Witch pays {X}.
 pub fn target_creature_gets_x_times<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
         let x = i32::try_from(item.x).unwrap_or(i32::MAX);
@@ -238,6 +239,37 @@ pub fn target_creature_gets_plus_x_plus_0_for_this_power(g: &mut dyn Game, item:
 pub fn this_gets_plus_x_x_for_this_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = crate::targets::power_or_last_known(g, item.object).max(0);
     crate::pump(g, item.object, item.object, x, x);
+    Ok(())
+}
+
+/// "This creature gets +X/+0 until end of turn, where X is the sacrificed creature's power" or "the power of the creature tapped this
+/// way" (CR 608.2h, 611.2a): X is read once, as the ability resolves, from the one creature its cost sacrificed or tapped
+/// (`Query::cost_objects`): the power it has then, or the power it last had on the battlefield once it has left; a negative power
+/// gives zero (CR 107.1b). The pump is on the ability's own source, so it does nothing once that has left the battlefield (CR 400.7).
+/// Dina, Soul Steeper and Impelled Giant print it.
+pub fn this_gets_plus_x_plus_0_for_the_cost_creatures_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(&creature) = g.cost_objects(item).first() else { return Ok(()) };
+    let x = crate::targets::power_or_last_known(g, creature).max(0);
+    crate::pump(g, item.object, item.object, x, 0);
+    Ok(())
+}
+
+/// "This creature gets +X/+0 until end of turn, where X is the number of artifacts you control" (CR 608.2h, 611.2a): X is counted once,
+/// as the ability resolves, the creature itself included when it is an artifact. It does nothing once the creature has left the
+/// battlefield (CR 400.7). Hellkite Igniter and Aerid Konstrari (after it creates a Heartwood token) print it.
+pub fn this_gets_plus_x_plus_0_for_artifacts_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = crate::artifacts_you_control(g, item.controller) as i32;
+    crate::pump(g, item.object, item.object, x, 0);
+    Ok(())
+}
+
+/// "Target creature gets +X/+X until end of turn, where X is the number of creatures you control" (CR 608.2h, 611.2a): X is counted
+/// once, as the spell or ability resolves; with the target illegal nothing happens (CR 608.2b). Elder of Laurels and Frontline Rush
+/// print it.
+pub fn target_creature_gets_plus_x_x_for_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = crate::creatures_you_control(g, item.controller) as i32;
+    crate::pump(g, item.object, creature, x, x);
     Ok(())
 }
 
