@@ -1,0 +1,8 @@
+{
+  "name": "Woodwraith Strangler",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Plant Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Exile a creature card from your graveyard: Regenerate this creature."
+}
