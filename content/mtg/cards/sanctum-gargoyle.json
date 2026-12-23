@@ -1,0 +1,11 @@
+{
+  "name": "Sanctum Gargoyle",
+  "manaCost": "{3}{W}",
+  "type": "Artifact Creature — Gargoyle",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you may return target artifact card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
