@@ -1,0 +1,31 @@
+# "You may put an Aura card ... If you don't, exile this creature": Bot1 may decline with Unholy Strength in hand, and Evershrike is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Unholy Strength
+Swamp x3
+Evershrike
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Evershrike)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Evershrike.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Exile = Evershrike
+Bot1.Hand = Unholy Strength; Swamp; Swamp; Swamp
+Bot1.Graveyard = Black Lotus; Entomb

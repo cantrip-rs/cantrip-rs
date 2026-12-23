@@ -1,0 +1,35 @@
+# {W/B} may be paid with white (CR 107.4e): Mox Pearl and a Plains pay {X}{W/B}{W/B} for X = 0, once Bot1 has both. No Aura of mana value 0
+# is in hand (Unholy Strength's is 1), so Evershrike returns and is exiled with no choice.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Entomb
+Unholy Strength
+Plains x3
+Evershrike
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Evershrike)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Graveyard.Evershrike.Activate(X: 0; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{W}
+Bot1.Graveyard.Evershrike.Activate(X: 0)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile = Evershrike
+Bot1.Hand = Unholy Strength; Plains; Plains

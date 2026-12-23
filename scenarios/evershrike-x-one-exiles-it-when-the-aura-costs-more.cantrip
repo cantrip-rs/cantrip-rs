@@ -1,0 +1,83 @@
+# Evershrike, as in the X = 2 scenario, is killed on turn 6 and returns on turn 7 for X = 1 ({1}{W/B}{W/B}, three mana). Pacifism has
+# mana value 2, more than X, so it is not offered (CR 107.3a, 303.4i), and Evershrike is exiled because Bot1 did not put an Aura
+# onto it ("If you don't, exile this creature."). Pacifism stays in hand, and the pool is empty afterwards (CR 106.4). Nothing is
+# offered for the Aura, so the choice never comes up.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Evershrike
+Pacifism
+Swamp
+Plains
+Swamp
+Swamp
+Swamp
+Swamp
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Evershrike.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Evershrike)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Graveyard.Evershrike.Activate(X: 1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 0
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Mox Jet.Tapped = False
+? Bot1.Battlefield.Swamp#3.Tapped = False
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Swamp; Plains; Swamp; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Mana =
