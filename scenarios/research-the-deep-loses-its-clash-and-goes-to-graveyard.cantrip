@@ -1,0 +1,43 @@
+# Research the Deep draws Grizzly Bears, then Bot1 reveals Plains (mana value 0) and Bot2 Shock (1). Bot1 loses, so the spell stays
+# in the graveyard. Bot1 keeps the Plains on top.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Research the Deep
+Island
+Island
+Island
+Island
+Grizzly Bears
+Plains
+Island
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Research the Deep.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Island; Island; Island
+Bot1.Graveyard = Research the Deep
+Bot1.Library = Plains; Island
+Bot2.Library = Swamp; Shock
