@@ -1,0 +1,76 @@
+# Rise of Extus (CR 115.1, 608.2b): its second target must be an instant or sorcery in a graveyard. Bot1 holds an unplayed Lightning Bolt
+# (an instant in hand, drawn on turn 3), so targeting it is refused and Rise still exiles Grizzly Bears and Channeled Dragonfire from
+# Bot2's side.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Rise of Extus
+Swamp
+Swamp
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Forest
+Grizzly Bears
+Channeled Dragonfire
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Channeled Dragonfire.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rise of Extus.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Hand.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Channeled Dragonfire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Grizzly Bears; Channeled Dragonfire
+Bot1.Graveyard = Rise of Extus; Island
+Bot1.Hand = Lightning Bolt; Island
+Bot2.Life = 20
+Bot1.Life = 18
+Stack.Count = 0
