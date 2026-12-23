@@ -1,0 +1,89 @@
+# Teferi Akosa of Zhalfir's -2 gives Bot1 an emblem: Knights they control get +1/+0 and have ward {1} (CR 114.1, 702.21a).
+# The Knight tokens are 3/2 and Bot1's Memnite stays 1/1; Bot2's Knight, Knight of New Benalia, stays 3/1. Bot2's first
+# Shock at a Knight is countered, as Bot2 has no mana for {1}; for the second Bot2 has exactly {1} left, pays it and the
+# Knight dies.
+
+[Bot1 Deck]
+Invasion of New Phyrexia
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Pearl
+Mox Sapphire
+Memnite
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Mountain
+Knight of New Benalia
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of New Phyrexia.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Knight of New Benalia.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of New Phyrexia)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Teferi Akosa of Zhalfir.Activate(Ability: −2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Emblems.Count = 1
+? Bot1.Battlefield.Teferi Akosa of Zhalfir.Counters.Loyalty = 2
+? Bot1.Battlefield.Knight Token#1.Power = 3
+? Bot1.Battlefield.Knight Token#1.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Knight of New Benalia.Power = 3
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Knight Token#1)
+! Bot2.PayCost
+Bot2.Hand.Mountain.Play
+? Bot2.Graveyard = Shock
+? Bot1.Battlefield.Knight Token#2.Power = 3
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Knight Token#1)
+Bot2.PayCost
+? Bot2.Mana =
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Shock; Shock
+Bot1.Battlefield.Knight Token.Power = 3
+Bot1.Battlefield.Knight Token#2 = (absent)
