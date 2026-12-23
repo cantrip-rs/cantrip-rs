@@ -1,0 +1,72 @@
+# The Beamtown Bullies: "{T}: Target opponent whose turn it is puts target nonlegendary creature card from your graveyard onto the
+# battlefield under their control. It gains haste. Goad it. At the beginning of the next end step, exile it." Entomb puts Llanowar
+# Elves into Bot1's graveyard on turn 1. On turn 6, Bot2's turn, Bot1 taps the Bullies so Bot2 puts the Elves onto the battlefield
+# under Bot2's control, with haste and goaded by Bot1 (CR 701.15a). It must attack Bot1, the only other player it can attack
+# (CR 701.15b), and it is exiled at the beginning of Bot2's end step on turn 6 (CR 603.7).
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mountain
+Forest
+Black Lotus
+The Beamtown Bullies
+Island
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Beamtown Bullies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Beamtown Bullies.Keywords = Haste; Vigilance
+? Bot1.Graveyard = Black Lotus; Entomb; Llanowar Elves
+[T6 Bot2.Main1]
+Bot1.Battlefield.The Beamtown Bullies.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Graveyard.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+? Bot2.Battlefield.Llanowar Elves.Keywords = Haste
+? Bot1.Battlefield.The Beamtown Bullies.Tapped = true
+Bot2.Attack(Llanowar Elves > Bot1)
+[T6 Bot2.DeclareBlockers]
+[T6 Bot2.CombatDamage]
+[T6 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Exile = Llanowar Elves
+Bot1.Battlefield.The Beamtown Bullies.Tapped = true
