@@ -1696,6 +1696,15 @@ pub fn exile_top_two_choose_one_play_until_end_of_next_turn(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "Exile the top `N` cards of your library, then choose one of them. You may play that card this turn" (CR 701.13a, 514.2): the
+/// chosen card, a land under the ordinary land-play rules, until the cleanup step. Magmatic Channeler and Fireglass Mentor print
+/// it with two; Case of the Burning Masks with three.
+pub fn exile_top_choose_one_play_this_turn<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let grant = PlayGrant { lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+    exile_top_choose_one_may_play(g, item.controller, item.object, N, grant)?;
+    Ok(())
+}
+
 /// "Exile the top `count` cards of your library. You may play [it / those cards] this turn" (`exile_top_may_play`): the grant
 /// is to play, not only cast, a land among them under the ordinary land-play rules, until the cleanup step (CR 514.2). The
 /// cards still in exile. Laelia, the Blade Reforged, Emberheart Challenger and Experimental Synthesizer (one card each) print it.
