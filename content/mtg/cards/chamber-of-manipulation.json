@@ -1,0 +1,6 @@
+{
+  "name": "Chamber of Manipulation",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}, Discard a card: Gain control of target creature until end of turn.\""
+}
