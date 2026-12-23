@@ -1,0 +1,66 @@
+# Vitu-Ghazi Guildmage: on turn 3 Bot1 pays six for the 3/3 green Centaur token. On turn 5 Bot1 pays {2}{G}{W} to populate: the
+# Centaur is the only creature token Bot1 controls, so populate copies it with no question (CR 701.36a). The copy is a 3/3 Centaur
+# token and the Guildmage is still a 2/2; nine permanents.
+
+[Bot1 Deck]
+Vitu-Ghazi Guildmage
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Vitu-Ghazi Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Vitu-Ghazi Guildmage.Activate(Ability: Create a 3/3)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Vitu-Ghazi Guildmage.Activate(Ability: Populate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Centaur Token#2.Power = 3
+Bot1.Battlefield.Centaur Token#2.Toughness = 3
+Bot1.Battlefield.Centaur Token#3 = (absent)
+Bot1.Battlefield.Vitu-Ghazi Guildmage.Power = 2
