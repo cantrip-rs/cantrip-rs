@@ -1,0 +1,11 @@
+{
+  "name": "Rubblebelt Rioters",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Human Berserker",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Haste\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among creatures you control.",
+  "keywords": [
+    "Haste"
+  ]
+}
