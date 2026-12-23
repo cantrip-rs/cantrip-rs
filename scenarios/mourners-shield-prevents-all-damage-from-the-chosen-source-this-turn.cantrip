@@ -1,0 +1,60 @@
+# Mourner's Shield exiles a Shock from Bot2's graveyard (CR 607.2a, 609.7a, 615.1). In Bot2's combat Bot1 chooses its Hill Giant, red like
+# the card - its Grizzly Bears share no color and can't be chosen. The Giant's damage is prevented; the Bears deal their 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mourner's Shield
+Mox Jet
+Mox Pearl
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Mox Emerald
+Hill Giant
+Grizzly Bears
+Forest
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mourner's Shield.Cast
+Bot1.Target(Shock)
+Bot1.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1; Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mourner's Shield.Activate
+! Bot1.Choose(Battlefield.Grizzly Bears)
+Bot1.Choose(Battlefield.Hill Giant)
+[T6 Bot2.Main2]
+
+[Expect]
+Exile = Shock
+Bot1.Life = 16
+Prevented = 3 Hill Giant > Bot1 by Mourner's Shield

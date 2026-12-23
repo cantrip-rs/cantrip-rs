@@ -1,0 +1,58 @@
+# Mourner's Shield: the chosen source is one Hill Giant; Bot2's Lightning Bolt, just as red, is not it and deals 3. The shield ends with the
+# turn (CR 514.2): the Giant's next attack deals its 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mourner's Shield
+Mox Jet
+Mox Pearl
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Mox Emerald
+Hill Giant
+Lightning Bolt
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mourner's Shield.Cast
+Bot1.Target(Shock)
+Bot1.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mourner's Shield.Activate
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T6 Bot2.DeclareAttackers]
+? Bot1.Life = 15
+Bot2.Attack(Hill Giant > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 12
+Prevented = 3 Hill Giant > Bot1 by Mourner's Shield

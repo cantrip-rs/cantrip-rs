@@ -1,0 +1,44 @@
+# Mourner's Shield: the exile is optional (CR 603.5). Bot1 declines, so the Shock stays in Bot2's graveyard, and with no exiled card no
+# source shares a color with it: Bot2's second Shock is not stopped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mourner's Shield
+Mox Jet
+Mox Pearl
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Shock
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mourner's Shield.Cast
+Bot1.Target(Shock)
+Bot1.Decline
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mourner's Shield.Activate
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Shock; Shock
+Bot1.Life = 16
