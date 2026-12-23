@@ -1,0 +1,45 @@
+# Crumbling Ashes: "target creature with a -1/-1 counter on it" has no controller limit, so Bot1 may target its own creature. Bot1 casts Encumbered
+# Reejerey on turn 3; it enters with three -1/-1 counters. At Bot1's upkeep on turn 5 its own Reejerey is the only legal target and is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Crumbling Ashes
+Mox Pearl
+Plains
+Encumbered Reejerey
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crumbling Ashes.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Encumbered Reejerey.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Encumbered Reejerey
+Bot1.Battlefield = Mox Jet; Swamp; Mox Pearl; Plains; Crumbling Ashes
