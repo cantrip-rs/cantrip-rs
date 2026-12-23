@@ -3495,6 +3495,16 @@ pub fn creature_you_control_with_flying_deals_combat_damage_to_player(q: &dyn Qu
     }
 }
 
+/// "Whenever one or more artifact creatures you control deal combat damage to a player" (CR 510.2, 603.2c): the
+/// creature that dealt the damage is an artifact as the layers make it now. Written with `.sums_per_subject()`, one trigger for
+/// each player the batch damaged. Thopter Spy Network and Jurati, Cordial Queen print it.
+pub fn artifact_creature_you_control_deals_combat_damage_to_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: from, .. } if q.chars(*from).is(CardType::Artifact) => creature_you_control_deals_combat_damage_to_player(q, me, event),
+        _ => None,
+    }
+}
+
 /// "Whenever you commit a crime" (CR 700.13): the ability's controller cast a spell, activated an ability or put a
 /// triggered ability on the stack that targets an opponent, anything an opponent controls and/or a card in an opponent's
 /// graveyard - once for that spell or ability, however many such targets it has. Magda, the Hoardmaster, Raven of Fell

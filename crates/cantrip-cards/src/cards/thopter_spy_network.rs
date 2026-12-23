@@ -1,16 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::{self, creature_you_control_deals_combat_damage_to_player};
+use cantrip_mechanics::triggers::{self, artifact_creature_you_control_deals_combat_damage_to_player};
 use cantrip_mechanics::{artifacts_you_control, effects, tokens};
 use cantrip_oracle as oracle;
-
-/// "Whenever one or more artifact creatures you control deal combat damage to a player" (CR 510.2, 603.2c): the source an
-/// artifact creature as it dealt the damage; with `.sums_per_subject()` one trigger for each player the batch damaged.
-fn artifact_creature_you_control_deals_combat_damage_to_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { source: from, .. } if q.chars(*from).is(CardType::Artifact) => creature_you_control_deals_combat_damage_to_player(q, me, event),
-        _ => None,
-    }
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
