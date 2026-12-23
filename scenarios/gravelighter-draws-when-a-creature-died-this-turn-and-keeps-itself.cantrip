@@ -1,0 +1,47 @@
+# Gravelighter {2}{B}, 2/2 Flying: "When this creature enters, draw a card if a creature died this turn. Otherwise, each player sacrifices
+# a creature of their choice." Bot1's Scythe Tiger has no land to pay for it and dies this turn, so when Gravelighter resolves a creature
+# died: Bot1 draws and keeps its Gravelighter as the only creature it controls.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Swamp
+Scythe Tiger
+Gravelighter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scythe Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravelighter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gravelighter.Power = 2
+Bot1.Graveyard = Scythe Tiger
+Bot1.Library.Count = 18

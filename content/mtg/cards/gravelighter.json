@@ -1,0 +1,11 @@
+{
+  "name": "Gravelighter",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, draw a card if a creature died this turn. Otherwise, each player sacrifices a creature of their choice.",
+  "keywords": [
+    "Flying"
+  ]
+}
