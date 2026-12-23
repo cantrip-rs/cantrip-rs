@@ -1,0 +1,52 @@
+# Advanced Reconstruction: at the beginning of Bot1's first main phase it mills a card, then exiles a card at random from its
+# graveyard (fixed by [Dice]), which it may play this turn. Turn 3: Mountain, the second card there, is played as a land.
+# Turn 5: Memnite is exiled and left there. Turn 7: it can't be cast any more, and Black Lotus, the first card, exiled now, can.
+
+[Dice]
+2; 2; 1
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Advanced Reconstruction
+Island x5
+Mountain
+Island
+Memnite
+Island
+Opt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Advanced Reconstruction.Cast
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Mountain
+? Bot1.Graveyard = Black Lotus
+Bot1.Exile.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Opt
+! Bot1.Exile.Memnite.Cast
+Bot1.Exile.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Advanced Reconstruction; Black Lotus; Mountain; Mox Ruby
+Exile = Memnite
+Bot2.Life = 20

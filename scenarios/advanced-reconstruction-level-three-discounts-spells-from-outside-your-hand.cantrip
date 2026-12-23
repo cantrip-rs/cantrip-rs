@@ -1,0 +1,57 @@
+# Level 3 of Advanced Reconstruction: spells Bot1 casts from anywhere other than its hand cost {2} less (CR 601.2f, 717.2a). On turn
+# 3 the exiled Alpha Myr, {2}, is cast at level 3 with an empty pool and no permanent tapped, while the Alpha Myr in Bot1's hand
+# takes both of Sol Ring's mana.
+
+[Dice]
+2
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Mox Ruby
+Mox Ruby
+Black Lotus
+Advanced Reconstruction
+Alpha Myr
+Mountain
+Alpha Myr
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Advanced Reconstruction.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Advanced Reconstruction.Activate(Ability: Level 2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Advanced Reconstruction.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot1.Battlefield.Sol Ring.Tapped = false
+? Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Advanced Reconstruction; Alpha Myr; Alpha Myr; Mountain; Mox Ruby; Mox Ruby; Sol Ring
+Bot1.Battlefield.Advanced Reconstruction.ClassLevel = 3
+Bot2.Life = 18
