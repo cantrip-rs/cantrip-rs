@@ -1,0 +1,49 @@
+# Rosecot Knight: of the top six, Pacifism is an enchantment and Bot1 takes it, so Rosecot gets no counter and stays a 3/4. The other five go to
+# the bottom in the order Bot1 chose; the library goes from eleven cards to ten and its top card is an Island.
+
+[Bot1 Deck]
+Rosecot Knight
+Black Lotus
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Island
+Pacifism
+Grizzly Bears
+Hill Giant
+Serra Angel
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Rosecot Knight.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Pacifism | Grizzly Bears; Hill Giant; Serra Angel; Forest; Island)
+
+[Expect]
+Bot1.Battlefield.Rosecot Knight.Power = 3
+Bot1.Battlefield.Rosecot Knight.Toughness = 4
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10
+Bot1.Revealed = Pacifism
+Bot1.Library.Top = Island
