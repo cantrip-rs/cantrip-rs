@@ -1,0 +1,8 @@
+{
+  "name": "Imposing Sovereign",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Noble",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Creatures your opponents control enter tapped."
+}
