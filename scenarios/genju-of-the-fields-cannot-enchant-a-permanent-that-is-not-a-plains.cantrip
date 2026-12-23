@@ -1,0 +1,24 @@
+# "Enchant Plains" (CR 702.5a, 303.4a): Genju of the Fields cannot target Bot1's Forest, a permanent that is not a Plains, so the cast
+# is refused; it then goes on the Plains (CR 601.2c).
+
+[Bot1 Deck]
+Forest
+Plains
+Genju of the Fields
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Genju of the Fields.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Genju of the Fields.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Genju of the Fields.AttachedTo = Plains

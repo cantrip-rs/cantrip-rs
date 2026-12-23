@@ -1,0 +1,43 @@
+# The ruling on Genju of the Fields: activated twice, the Plains has the granted trigger twice, and each gains the 2 life (CR 603.2). The
+# Plains is still a 2/5, so Bot2 takes 2 while Bot1 gains 4.
+
+[Bot1 Deck]
+Plains
+Mountain
+Genju of the Fields
+Island
+Mox Jet
+Mox Ruby
+Island x30
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Genju of the Fields.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Genju of the Fields.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Genju of the Fields.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Plains > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 24
