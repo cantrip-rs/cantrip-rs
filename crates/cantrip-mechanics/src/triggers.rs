@@ -789,6 +789,15 @@ fn to_this(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
     dealt.target == Target::Object(me.source)
 }
 
+/// "Whenever this creature is dealt combat damage, you gain that much life" (CR 120.2a, 510.2): fires only on combat damage dealt
+/// to this creature, which is the subject; `.damage_amount()` gives "that much". Pious Warrior and Wall of Essence print it.
+/// Noncombat damage does not count.
+pub const THIS_DEALT_COMBAT_DAMAGE: Trigger = when_dealt_damage(to_this_in_combat);
+
+fn to_this_in_combat(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    dealt.combat && dealt.target == Target::Object(me.source)
+}
+
 /// "Whenever a source deals damage to this [permanent]" (CR 120.2, 603.2): any source, creature or not, whoever controls it,
 /// and the source is the trigger's subject (`Target::Object`) for "that source's controller"; damage of zero is not dealt. Rona,
 /// Tolarian Obliterator, Phyrexian Obliterator and Reaper of Sheoldred print it. The `listens` mask is `EventMask::DAMAGE`.
