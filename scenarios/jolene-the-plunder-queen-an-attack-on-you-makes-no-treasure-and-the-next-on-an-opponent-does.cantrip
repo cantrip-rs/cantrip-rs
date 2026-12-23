@@ -1,0 +1,77 @@
+# Jolene, the Plunder Queen: "a player attacks one or more of your opponents" (CR 508.1m) is not an attack on Jolene's
+# controller. Turn 4 Bot1 attacks Bot3 with Jolene: Bot1 gets two Treasures (trigger and replacement). Turn 5 Bot2's Grizzly Bears
+# attacks Bot1, which is not an opponent of Bot1: no trigger, so Bot2 gets nothing. Turn 8 the same Bears attacks Bot3, an opponent
+# of Bot1: Bot2 gets one Treasure. Jolene is still tapped on turn 5 (she attacked on turn 4 and untaps only in Bot1's untap
+# step), so Bot1 has no untapped blocker to declare.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Jolene, the Plunder Queen
+Island x2
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x5
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jolene, the Plunder Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Attack(Jolene, the Plunder Queen > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T5 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Mox Jet; Mox Pearl; Jolene, the Plunder Queen; Treasure Token; Treasure Token
+Bot2.Battlefield = Mox Emerald; Island; Grizzly Bears; Treasure Token

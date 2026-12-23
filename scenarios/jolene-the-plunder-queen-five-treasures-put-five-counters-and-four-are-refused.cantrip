@@ -1,0 +1,70 @@
+# Jolene, the Plunder Queen: "Sacrifice five Treasures: Put five +1/+1 counters on Jolene." Each of Bot1's attacks on Bot3 makes two
+# Treasures (the trigger and Jolene's replacement). After the turn 4 and turn 7 attacks Bot1 has four, and the ability is refused
+# at cost. After the turn 10 attack there are six; sacrificing five puts five +1/+1 counters on Jolene (7/7) and leaves one
+# Treasure. The ability is about Jolene, so the counters land on her, not on a Treasure. Nobody has a creature to block.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Jolene, the Plunder Queen
+Island x2
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jolene, the Plunder Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Attack(Jolene, the Plunder Queen > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Attack(Jolene, the Plunder Queen > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+! Bot1.Battlefield.Jolene, the Plunder Queen.Activate(Cost: short)
+[T10 Bot1.Main1]
+Bot1.Attack(Jolene, the Plunder Queen > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T10 Bot1.Main2]
+Bot1.Battlefield.Jolene, the Plunder Queen.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Mox Jet; Mox Pearl; Jolene, the Plunder Queen; Treasure Token
+Bot1.Battlefield.Jolene, the Plunder Queen.Power = 7
+Bot1.Battlefield.Jolene, the Plunder Queen.Toughness = 7
+Bot1.Battlefield.Jolene, the Plunder Queen.Counters.PlusOnePlusOne = 5

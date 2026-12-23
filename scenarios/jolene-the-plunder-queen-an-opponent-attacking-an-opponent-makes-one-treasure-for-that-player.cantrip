@@ -1,0 +1,65 @@
+# Jolene, the Plunder Queen is Bot1's, so the attacking player's treasure is not Jolene's to double: Bot2 attacks Bot3 (an
+# opponent of Bot1) with Grizzly Bears on turn 5, and the trigger makes exactly one Treasure, for Bot2 (CR 111.2, the player
+# who creates it). Bot2 casts the Bears on turn 2 with Mox Emerald and an Island ({1}{G}). Bot1 casts Jolene on turn 1 with four
+# Moxen and does not attack, so no Treasure is Bot1's.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Jolene, the Plunder Queen
+Island x2
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x5
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jolene, the Plunder Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Mox Jet; Mox Pearl; Jolene, the Plunder Queen
+Bot2.Battlefield = Mox Emerald; Island; Grizzly Bears; Treasure Token
+Bot2.Battlefield.Grizzly Bears.Tapped = true

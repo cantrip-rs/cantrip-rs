@@ -1,0 +1,37 @@
+# Jolene, the Plunder Queen: "attacks one or more of your opponents" is one trigger for the whole declaration. Jolene attacks Bot2 and
+# Memnite attacks Bot3, and Bot1 creates one Treasure, plus the additional one: two, not four.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Jolene, the Plunder Queen
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jolene, the Plunder Queen.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Jolene, the Plunder Queen > Bot2; Memnite > Bot3)
+? Stack.Count = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Mox Jet; Mox Pearl; Memnite; Jolene, the Plunder Queen; Treasure Token; Treasure Token
+Bot2.Life = 18
+Bot3.Life = 19
