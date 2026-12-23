@@ -1,0 +1,69 @@
+# Martyr of Ashes ({2}, Reveal X red cards from your hand, Sacrifice this creature) with X 2 reveals two of Bot1's three red
+# cards; the Mountain is not red and may not be one of them. It deals 2 damage to each creature without flying: Bot2's Memnite
+# and Bot1's own Raging Goblin die, Phyrexian Walker (0/3) survives with 2, and the flying Ornithopter is dealt none. The cards
+# revealed stay in Bot1's hand and no player is dealt damage. X 4 is refused: there are three red cards to reveal.
+
+[Bot1 Deck]
+Martyr of Ashes
+Mox Ruby
+Black Lotus
+Raging Goblin
+Crimson Kobolds
+Crookshank Kobolds
+Kobolds of Kher Keep
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Martyr of Ashes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Martyr of Ashes.Activate(X: 2)
+! Bot1.Battlefield.Martyr of Ashes.Activate(X: 4)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Crimson Kobolds; Kobolds of Kher Keep)
+? Bot1.Mana = {U}
+? Bot1.Graveyard = Martyr of Ashes; Black Lotus
+? Bot1.Hand = Mountain; Crimson Kobolds; Crookshank Kobolds; Kobolds of Kher Keep
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Crimson Kobolds; Crookshank Kobolds; Kobolds of Kher Keep
+Bot1.Battlefield = Mox Ruby
+Bot1.Graveyard = Raging Goblin; Martyr of Ashes; Black Lotus
+Bot1.Life = 20
+Bot2.Battlefield = Phyrexian Walker; Ornithopter
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
