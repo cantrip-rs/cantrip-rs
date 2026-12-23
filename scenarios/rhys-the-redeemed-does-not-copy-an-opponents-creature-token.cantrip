@@ -1,0 +1,90 @@
+# Rhys the Redeemed's second ability copies creature tokens you control. Bot2 has a Thopter token from Aviation Pioneer, and it
+# isn't copied: Bot1 gets a second Elf Warrior only. Rhys is tapped then, so with mana in the pool the first ability is refused.
+# An Elf Warrior token is an Elf and a Warrior, green and white, and so is its copy.
+
+[Bot1 Deck]
+Rhys the Redeemed
+Plains
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Island
+Aviation Pioneer
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rhys the Redeemed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aviation Pioneer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Thopter Token.Token = true
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {2}{G/W})
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {4}{G/W}{G/W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {2}{G/W}; Cost: short)
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains; Plains; Rhys the Redeemed
+Bot1.Battlefield.Elf Warrior Token#2.Subtypes = Elf; Warrior
+Bot1.Battlefield.Elf Warrior Token#2.Colors = Green; White
+Bot2.Battlefield = Aviation Pioneer; Island; Mox Jet; Mox Sapphire; Thopter Token

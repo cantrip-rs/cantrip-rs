@@ -1,0 +1,45 @@
+# Rhys the Redeemed: "{2}{G/W}, {T}: Create a 1/1 green and white Elf Warrior creature token." (CR 111.1, 602.2, 302.6). Turn 3 has
+# two Plains, too little for {2}{G/W}, so the ability is refused for mana. Turn 5 has three: the ability is paid from them, makes an
+# Elf Warrior Token that is a 1/1, and taps Rhys, so with no mana and Rhys tapped a second activation is refused.
+
+[Bot1 Deck]
+Rhys the Redeemed
+Plains x19
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rhys the Redeemed.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield = Plains; Rhys the Redeemed
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {2}{G/W}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {2}{G/W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Rhys the Redeemed.Tapped = true
+? Bot1.Battlefield.Elf Warrior Token.Power = 1
+? Bot1.Battlefield.Elf Warrior Token.Toughness = 1
+? Bot1.Battlefield.Elf Warrior Token.Colors = Green; White
+! Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {2}{G/W}; Cost: short)
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Plains; Plains; Plains; Rhys the Redeemed
+Bot1.Battlefield.Count = 5

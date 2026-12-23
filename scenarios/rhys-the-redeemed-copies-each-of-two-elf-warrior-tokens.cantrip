@@ -1,0 +1,73 @@
+# Rhys the Redeemed, "{4}{G/W}{G/W}, {T}: For each creature token you control, create a token that's a copy of that creature." (CR 111.1,
+# 707.2). Turns 3 and 5: Rhys's first ability makes two Elf Warrior Tokens. Turn 7: the second ability copies each of them, so two
+# copies are made and four Elf Warrior Tokens stand, the copies counted as made from the tokens that existed as it resolved.
+
+[Bot1 Deck]
+Rhys the Redeemed
+Mox Pearl
+Plains
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Thraben Inspector
+Plains x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhys the Redeemed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {2}{G/W})
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {2}{G/W})
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Rhys the Redeemed.Activate(Ability: {4}{G/W}{G/W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Rhys the Redeemed.Tapped = true
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token; Elf Warrior Token; Elf Warrior Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains; Rhys the Redeemed
+Bot1.Battlefield.Count = 11
