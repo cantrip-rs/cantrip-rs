@@ -1,0 +1,8 @@
+{
+  "name": "Centaur Peacemaker",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Centaur Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, each player gains 4 life."
+}
