@@ -1,0 +1,42 @@
+# Imperious Oligarch costs {W}{B}. On turn 1 Mox Sapphire and Mox Jet cannot pay for it (no white). On turn 3, Mox Jet's mana
+# spent in the upkeep, Mox Pearl and Mox Sapphire cannot either (no black). On turn 5 Mox Pearl and Mox Jet pay for it exactly.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Imperious Oligarch
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Imperious Oligarch.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Imperious Oligarch.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Imperious Oligarch.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Imperious Oligarch.Power = 2
+Bot1.Battlefield.Imperious Oligarch.Toughness = 1
+Bot1.Battlefield.Mox Sapphire.Tapped = false

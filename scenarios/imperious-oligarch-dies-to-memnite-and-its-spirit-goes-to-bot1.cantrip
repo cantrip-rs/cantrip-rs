@@ -1,0 +1,49 @@
+# Imperious Oligarch (2/1) is blocked by Memnite (1/1): the Memnite's 1 damage kills it, and its afterlife (CR 702.135a) gives
+# one Spirit to its controller, Bot1. The Memnite dies too and gives Bot2 nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Imperious Oligarch
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Imperious Oligarch.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Imperious Oligarch > Bot2)
+Bot2.Block(Memnite > Imperious Oligarch)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield =
+Bot1.Battlefield = Mox Jet; Mox Pearl; Spirit Token
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = Black; White
+Bot1.Battlefield.Spirit Token.Keywords = Flying

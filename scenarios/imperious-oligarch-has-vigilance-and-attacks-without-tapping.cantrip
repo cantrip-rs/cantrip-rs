@@ -1,0 +1,39 @@
+# Imperious Oligarch (2/1, vigilance) attacks Bot2, which has no creature to block it: Bot2 loses 2 and the Oligarch stays
+# untapped, because vigilance means attacking does not cause it to tap (CR 702.20b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Imperious Oligarch
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Imperious Oligarch.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Imperious Oligarch.Keywords = Vigilance
+Bot1.Attack(Imperious Oligarch > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Imperious Oligarch.Tapped = false
