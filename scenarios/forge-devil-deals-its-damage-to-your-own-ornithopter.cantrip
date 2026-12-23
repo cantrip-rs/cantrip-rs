@@ -1,0 +1,36 @@
+# Forge Devil: its target may be a creature you control. Bot1's Ornithopter (0/2) takes 1 and survives with 1 damage marked,
+# and Bot1 takes the 1 to itself, so Bot1 is at 19 and the Ornithopter is still on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Ornithopter
+Forge Devil
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forge Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Damage = 1
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Mountain; Ornithopter; Forge Devil
