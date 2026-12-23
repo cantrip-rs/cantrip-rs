@@ -1,0 +1,57 @@
+# Forked-Branch Garami: each of its two soulshift abilities triggers and chooses a target (CR 702.46b), and both may choose the same card.
+# Hana Kami is the only Spirit card in Bot1's graveyard, so both target it. The first returns it to the hand; the second finds its target
+# gone and does nothing (CR 608.2b).
+
+[Bot1 Deck]
+Swamp
+Entomb
+Black Lotus
+Black Lotus
+Forked-Branch Garami
+Memnite
+Memnite
+Hana Kami
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Hana Kami)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forked-Branch Garami.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Forked-Branch Garami)
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Forked-Branch Garami; Forked-Branch Garami)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Hand = Hana Kami; Memnite; Memnite
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Hand = Hana Kami; Memnite; Memnite
+Bot1.Graveyard = Forked-Branch Garami; Black Lotus; Black Lotus; Entomb
