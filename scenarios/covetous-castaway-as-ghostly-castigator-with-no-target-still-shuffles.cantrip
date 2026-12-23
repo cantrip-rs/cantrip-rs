@@ -1,0 +1,52 @@
+# Ghostly Castigator's enter trigger is put on the stack with no target ("up to three"). Bot1 is asked all the same as it
+# resolves, and a yes shuffles the library (CR 701.24d), its second shuffle after Entomb's search, though no card joins its 20.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Island
+Island
+Covetous Castaway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Covetous Castaway)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Covetous Castaway.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ghostly Castigator.Power = 3
+Bot1.Battlefield.Ghostly Castigator.Toughness = 4
+Bot1.Battlefield.Ghostly Castigator.Keywords = Flying
+Bot1.Library.Count = 20
+Bot1.Shuffles = 2
+Bot1.Graveyard = Black Lotus; Entomb
