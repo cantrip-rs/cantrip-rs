@@ -1,0 +1,56 @@
+# Thrull Parasite: which kind of counter comes off a permanent with two kinds is its controller's choice as the ability
+# resolves (CR 608.2d). Nesting Grounds moves a mining counter from Gemstone Mine onto Walking Ballista, beside its
+# +1/+1 counter; Bot1 takes off the mining counter, and the +1/+1 counter stays.
+
+[Bot1 Deck]
+Nesting Grounds
+Mox Jet
+Mox Ruby
+Mox Emerald
+Walking Ballista
+Thrull Parasite
+Gemstone Mine
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrull Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Gemstone Mine)
+Bot1.Target(Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.Mining = 1
+Bot1.Battlefield.Thrull Parasite.Activate(Bot1.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(mining)
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Walking Ballista.Counters.Mining = (absent)
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
