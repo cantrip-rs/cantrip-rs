@@ -1,0 +1,90 @@
+# Oros, the Avenger (6/6 flying): "Whenever Oros deals combat damage to a player, you may pay {2}{W}. If you do, Oros deals 3 damage to each
+# nonwhite creature." Bot1 casts Oros on turn 7 with four lands and three moxen. On turn 9 Oros attacks Bot2 (20 to 14); Grizzly Bears (2/2)
+# cannot block it, since Oros flies, and Bot1 pays {2}{W}: Grizzly Bears takes 3 and dies, and so does Bristlepack Sentry (3/3, which takes exactly 3 and
+# needs it). Oros is white, so it takes none and stays. Bot2's Glacial Wall (0/7 defender, nonwhite, cast on turn 8) takes exactly 3 and shows Damage = 3.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Plains
+Mox Jet
+Swamp
+Mox Pearl
+Oros, the Avenger
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Bristlepack Sentry
+Glacial Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Bristlepack Sentry.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oros, the Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Glacial Wall.Cast
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Oros, the Avenger > Bot2)
+! Bot2.Block(Grizzly Bears > Oros, the Avenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Glacial Wall.Damage = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Bristlepack Sentry = (absent)
+Bot1.Battlefield.Oros, the Avenger.Damage = 0
