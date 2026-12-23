@@ -1,0 +1,58 @@
+# Suture Spirit: "{W/B}{W/B}{W/B}: Regenerate target creature." (CR 701.19a, 107.4e, 118.3). Mox Pearl (W), Mox Jet (B) and Swamp (B) pay the three hybrid symbols on turn 4.
+# Bot2's Shock on the 1/1 Spirit is answered by targeting itself. It survives tapped and undamaged. Bot1 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Suture Spirit
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Suture Spirit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Suture Spirit)
+Bot1.Battlefield.Suture Spirit.Activate(Bot1.Battlefield.Suture Spirit)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Suture Spirit.Tapped = true
+Bot1.Battlefield.Suture Spirit.Damage = 0
+Bot1.Battlefield.Suture Spirit.Power = 1
+Bot1.Graveyard.Count = 0

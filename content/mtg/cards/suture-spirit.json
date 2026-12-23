@@ -1,0 +1,11 @@
+{
+  "name": "Suture Spirit",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{W/B}{W/B}{W/B}: Regenerate target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

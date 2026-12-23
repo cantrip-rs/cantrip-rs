@@ -1,0 +1,54 @@
+# Suture Spirit: "{W/B}{W/B}{W/B}" (CR 107.4e, 118.3): Swamp is spent on turn 3 but Mox Pearl and Mox Jet stay untapped, so on turn 4 only two hybrid sources are
+# available for three hybrid symbols. The regeneration is refused and Bot2's Shock destroys the Spirit. Bot1 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Suture Spirit
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Suture Spirit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Suture Spirit)
+! Bot1.Battlefield.Suture Spirit.Activate(Bot1.Battlefield.Suture Spirit; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Suture Spirit = (absent)
+Bot1.Graveyard = Suture Spirit

@@ -1,0 +1,44 @@
+# Suture Spirit: "Flying" (CR 702.9b): a creature without flying or reach cannot block it. On turn 3 the Spirit attacks; Bot2's Memnite (no flying) is refused as a blocker,
+# and its Ornithopter (flying, 0 power) blocks. The Spirit takes no damage and the Ornithopter takes 1. Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Suture Spirit
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Suture Spirit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Suture Spirit > Bot2)
+! Bot2.Block(Memnite > Suture Spirit)
+Bot2.Block(Ornithopter > Suture Spirit)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Suture Spirit.Damage = 0
+Bot1.Battlefield.Suture Spirit.Power = 1
+Bot2.Battlefield.Ornithopter.Damage = 1
