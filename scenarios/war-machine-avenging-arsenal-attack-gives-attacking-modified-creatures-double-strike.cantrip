@@ -1,0 +1,61 @@
+# War Machine, Avenging Arsenal: "Whenever War Machine attacks, attacking modified creatures you control gain double strike until end
+# of turn." (CR 611.2c, 702.4, 700.9). Turn 1: two Black Lotus (Red) and Mox Ruby pay {4}{R} plus Skullclamp {1} and its equip {1}.
+# The Skullclamp is on the Ornithopter, which makes it a modified 1/1 flier. On turn 5 a Bonesplitter goes on Phyrexian Walker,
+# which stays home. War Machine (3/5 flying), the Ornithopter and Memnite (1/1, unmodified) attack. Only the Ornithopter gains
+# double strike: the Walker is modified but not attacking. 3 + 2 + 1 = 6, so 20 - 6 = 14.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+War Machine, Avenging Arsenal
+Skullclamp
+Ornithopter
+Memnite
+Bonesplitter
+Phyrexian Walker
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.War Machine, Avenging Arsenal.Cast
+Bot1.Hand.Skullclamp.Cast
+Bot1.Battlefield.Skullclamp.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Phyrexian Walker; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(War Machine, Avenging Arsenal > Bot2; Ornithopter > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Keywords = DoubleStrike; Flying
+? Bot1.Battlefield.War Machine, Avenging Arsenal.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Power = 2
+? Bot1.Battlefield.Phyrexian Walker.Keywords = (absent)
+? Bot2.Life = 14
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Life = 14
+Bot1.Battlefield.Ornithopter.Keywords = Flying
