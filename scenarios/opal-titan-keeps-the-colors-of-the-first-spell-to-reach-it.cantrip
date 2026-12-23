@@ -1,0 +1,45 @@
+# Opal Titan, "if this permanent is an enchantment" (CR 603.4): Bot2 casts Savannah Lions and, with that trigger on the stack, Ambush Viper, which
+# has flash. Both casts trigger the ability. The Viper's trigger resolves first and makes a creature with protection from green; the Lions'
+# trigger then finds no enchantment and does nothing, so white is not added and green stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Opal Titan
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Savannah Lions
+Ambush Viper
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Opal Titan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ambush Viper.Cast
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Titan.ProtectionFrom = Green
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Opal Titan.ProtectionFrom = Green
+Bot1.Battlefield.Opal Titan.Power = 4

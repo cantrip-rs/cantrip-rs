@@ -1,0 +1,56 @@
+# Opal Titan: Bot2 casts Kitchen Finks, a green and white creature spell. The Titan becomes a 4/4 Giant creature, no enchantment, with
+# protection from green and from white: Swords to Plowshares can't target it, Lightning Bolt can. It stays so when the turn ends.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Opal Titan
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Kitchen Finks
+Swords to Plowshares
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Opal Titan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+? Bot1.Battlefield.Opal Titan.Types = Enchantment
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kitchen Finks.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Titan.Types = Creature
+? Bot1.Battlefield.Opal Titan.Subtypes = Giant
+? Bot1.Battlefield.Opal Titan.Power = 4
+? Bot1.Battlefield.Opal Titan.Toughness = 4
+? Bot1.Battlefield.Opal Titan.ProtectionFrom = Green; White
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Opal Titan)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Opal Titan; Spend: R)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Titan.Damage = 3
+[T3 Bot1.Main1]
+Bot1.Attack(Opal Titan > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Opal Titan.ProtectionFrom = Green; White
