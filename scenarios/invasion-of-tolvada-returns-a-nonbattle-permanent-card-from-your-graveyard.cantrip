@@ -1,0 +1,67 @@
+# Invasion of Tolvada returns a nonbattle permanent card from Bot1's graveyard to the battlefield (CR 115.1, 110.4a). A
+# battle card, an instant card and Bot2's artifact card are refused; of Memnite and Shivan Dragon Bot1 returns the Dragon.
+# Five mana without black do not pay {3}{W}{B}.
+
+[Bot1 Deck]
+Invasion of Tolvada
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Memnite
+Faithless Looting
+Shivan Dragon
+Invasion of Gobakhan
+Shock
+Plains
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Shivan Dragon; Invasion of Gobakhan)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Invasion of Tolvada.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Tolvada.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Invasion of Gobakhan)
+! Bot1.Target(Bot1.Graveyard.Shock)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Shivan Dragon)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Bot1.Graveyard = Memnite; Shock; Faithless Looting; Invasion of Gobakhan
+Bot1.Battlefield.Invasion of Tolvada.Counters.Defense = 5
