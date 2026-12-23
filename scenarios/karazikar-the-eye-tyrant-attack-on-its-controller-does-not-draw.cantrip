@@ -1,0 +1,38 @@
+# Karazikar, the Eye Tyrant: the second ability needs an opponent attacking another opponent (CR 508.1m, 603.2). On turn 5 Bot2 attacks
+# Bot1, the player Karazikar's controller is, with its Ornithopter. The defender is not one of Bot1's other opponents, so no trigger
+# happens and no one draws or loses life.
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Karazikar, the Eye Tyrant
+Swamp
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Karazikar, the Eye Tyrant.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot2.DeclareBlockers]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
