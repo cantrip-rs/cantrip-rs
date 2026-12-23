@@ -1,0 +1,58 @@
+# Killian, Decisive Mentor: its draw needs an Aura YOU control (CR 508.1m, 603.2). Turn 6 Bot2 casts its own Rancor on Killian: the
+# enchantment is not Bot1's, so Killian's enchantment trigger does not go on the stack, and on turn 7 Killian attacks enchanted by
+# Bot2's Aura with no draw. Killian, enchanted by Rancor, deals 4 (2 power, +2).
+
+[Bot1 Deck]
+Plains
+Swamp
+Forest
+Killian, Decisive Mentor
+Rancor
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Rancor
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Killian, Decisive Mentor.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Rancor.Cast(Bot1.Battlefield.Killian, Decisive Mentor)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Killian, Decisive Mentor.Power = 4
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Killian, Decisive Mentor > Bot2)
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 5
