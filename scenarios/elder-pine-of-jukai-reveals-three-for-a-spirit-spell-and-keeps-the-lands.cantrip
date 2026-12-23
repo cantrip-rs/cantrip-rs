@@ -1,0 +1,55 @@
+# Elder Pine of Jukai: "Whenever you cast a Spirit or Arcane spell, reveal the top three cards of your library. Put all land cards revealed
+# this way into your hand and the rest on the bottom of your library in any order" (CR 401.4). The Pine itself and Memnite give nothing.
+# Wandering Ones, a Spirit, does: the Island goes to the hand, Hill Giant and Grizzly Bears to the bottom in the order Bot1 arranges,
+# below Mesa Pegasus, the fourth card. Bot2's Wandering Ones is not Bot1's spell.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Elder Pine of Jukai
+Mox Sapphire
+Wandering Ones
+Forest
+Forest
+Island
+Grizzly Bears
+Hill Giant
+Mesa Pegasus
+
+[Bot2 Deck]
+Island
+Wandering Ones
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elder Pine of Jukai.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Hill Giant; Grizzly Bears)
+? Stack.Count = 1
+? Bot1.Revealed = Island; Grizzly Bears; Hill Giant
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+? Stack.Count = 1
+
+[Expect]
+Turn = 2
+Bot1.Hand = Forest; Forest; Island
+Bot1.Library = Mesa Pegasus; Hill Giant; Grizzly Bears
