@@ -1,0 +1,54 @@
+# Foul Spirit has flying (its Oracle text): Bot2's Grizzly Bears, a creature with no flying or reach, can't block it.
+# Bot1 has no land to sacrifice on entry (three Moxen pay the cost), so Foul Spirit stays. On turn 5 Foul Spirit attacks Bot2 and
+# Bot2's Bears may not block it: Bot2 takes 3 and goes to 17.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Foul Spirit
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Foul Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Foul Spirit > Bot2)
+! Bot2.Block(Grizzly Bears > Foul Spirit)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Foul Spirit.Power = 3
