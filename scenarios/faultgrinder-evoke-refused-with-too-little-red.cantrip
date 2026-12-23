@@ -1,0 +1,32 @@
+# Faultgrinder's evoke cost {4}{R} asks for one red mana (CR 107.4a, 601.2h, 702.74a). Bot1's untapped sources make five
+# mana, enough in all, but none of it red, so the cost can't be paid.
+
+[Bot1 Deck]
+Faultgrinder
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Faultgrinder.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Faultgrinder = (absent)
+Bot1.Hand.Faultgrinder.Colors = Red
+Stack.Count = 0

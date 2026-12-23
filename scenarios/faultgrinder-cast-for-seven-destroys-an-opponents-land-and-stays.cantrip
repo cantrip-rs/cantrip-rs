@@ -1,0 +1,62 @@
+# Faultgrinder cast for {6}{R} with exactly seven mana (CR 601.2h). Both players have a land and Moxen. The enters trigger
+# refuses Bot2's Mox Emerald, which is no land, and destroys Bot2's Island. Not evoked, Faultgrinder is not sacrificed (CR
+# 702.74a): it stays, a 4/4 with trample.
+
+[Bot1 Deck]
+Faultgrinder
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Faultgrinder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Battlefield = Llanowar Elves; Mox Emerald
+Bot1.Battlefield = Faultgrinder; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Battlefield.Faultgrinder.Power = 4
+Bot1.Battlefield.Faultgrinder.Toughness = 4
+Bot1.Battlefield.Faultgrinder.Keywords = Trample
+Stack.Count = 0
