@@ -1,5 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::hideaway;
+use cantrip_mechanics::history::damage_dealt_to_player_this_turn;
 use cantrip_mechanics::hideaway_play::play_exiled_card;
 use cantrip_mechanics::mana;
 use cantrip_mechanics::triggers::THIS_ENTERS;
@@ -13,10 +14,7 @@ fn hide_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// "An opponent was dealt 7 or more damage this turn" (CR 120.2): the damage one opponent of `you` was dealt this turn by all
 /// sources together, counted as the ability resolves.
 fn an_opponent_was_dealt_seven_or_more_this_turn(q: &dyn Query, you: PlayerId) -> bool {
-    q.state().opponents_ever(you).any(|opponent| {
-        let dealt: u32 = q.history().damage_dealt().filter(|d| d.target == Target::Player(opponent)).map(|d| d.amount).sum();
-        dealt >= 7
-    })
+    q.state().opponents_ever(you).any(|opponent| damage_dealt_to_player_this_turn(q.history(), opponent) >= 7)
 }
 
 /// "You may play the exiled card without paying its mana cost if an opponent was dealt 7 or more damage this turn" (CR 118.9,
