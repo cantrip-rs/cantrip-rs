@@ -1,0 +1,54 @@
+# "Other creatures you control get +1/+1": Bot1's Memnite is 2/2, Ravos stays 2/2 and Bot2's Memnite 1/1. Bot2's upkeep triggers nothing. In
+# Bot1's the target must be a creature card, so Black Lotus is refused, and Bot1 returns Llanowar Elves rather than Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ravos, Soultender
+Entomb
+Mox Jet
+Entomb
+Memnite
+Island x20
+Grizzly Bears
+Llanowar Elves
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ravos, Soultender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+? Bot1.Graveyard = Entomb; Grizzly Bears; Black Lotus; Black Lotus
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Ravos, Soultender.Power = 2
+[T3 Bot1.Upkeep]
+! Bot1.Target(Black Lotus)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Hand = Llanowar Elves
