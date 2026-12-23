@@ -1,0 +1,55 @@
+# Sadistic Hypnotist's ability is activated only as a sorcery (CR 602.5d): refused with a spell on the stack, in Bot1's own
+# declare attackers step and in Bot2's main phase, allowed in Bot1's next main phase, where it sacrifices itself and makes its
+# own controller discard two cards.
+[Bot1 Deck]
+Sadistic Hypnotist
+Black Lotus
+Mox Jet
+Mox Pearl
+Memnite
+Ornithopter
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sadistic Hypnotist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+! Bot1.Battlefield.Sadistic Hypnotist.Activate(Bot1)
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Sadistic Hypnotist.Activate(Bot1)
+? Step = Attackers
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+! Bot1.Battlefield.Sadistic Hypnotist.Activate(Bot1)
+? Turn = 4
+? Step = Main1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sadistic Hypnotist.Activate(Bot1)
+Bot1.Choose(Sadistic Hypnotist)
+? Turn = 5
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Unsummon)
+? Bot1.Graveyard = Unsummon; Shock; Sadistic Hypnotist; Black Lotus
+? Bot1.Hand = Plains

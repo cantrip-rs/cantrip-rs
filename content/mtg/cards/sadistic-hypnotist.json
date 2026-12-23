@@ -1,0 +1,8 @@
+{
+  "name": "Sadistic Hypnotist",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Human Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice a creature: Target player discards two cards. Activate only as a sorcery."
+}

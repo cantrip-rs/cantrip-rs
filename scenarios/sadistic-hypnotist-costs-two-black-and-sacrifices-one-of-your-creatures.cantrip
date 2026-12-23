@@ -1,0 +1,54 @@
+# Sadistic Hypnotist costs {3}{B}{B}: five moxen of which only Mox Jet is black refuse the cast, and with a Swamp the five mana
+# are exact. Its ability costs a creature of Bot1's: not Mox Pearl, not Bot2's Ornithopter. Bot2 chooses the two cards it
+# discards.
+[Bot1 Deck]
+Sadistic Hypnotist
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Swamp
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Ornithopter
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sadistic Hypnotist.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sadistic Hypnotist.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sadistic Hypnotist.Activate(Bot2)
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+? Bot1.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Unsummon)
+? Bot2.Graveyard = Unsummon; Shock
+? Turn = 3
