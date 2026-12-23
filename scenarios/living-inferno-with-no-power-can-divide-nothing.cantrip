@@ -1,0 +1,78 @@
+# Living Inferno wears Bot2's four Weaknesses (-2/-1 each) and is 0/1. Each target would have to be dealt at least 1 (CR
+# 601.2d), so Bot1 is not asked to divide anything and the ability has no target: Memnite does not strike the Inferno, which
+# would die of 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Living Inferno
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Weakness
+Weakness
+Weakness
+Weakness
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Living Inferno.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Living Inferno)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Living Inferno)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Living Inferno)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Living Inferno)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Living Inferno.Power = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Living Inferno.Activate
+? Stack = Living Inferno
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Living Inferno.Tapped = true
+Bot1.Battlefield.Living Inferno.Damage = 0
