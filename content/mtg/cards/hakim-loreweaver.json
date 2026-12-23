@@ -1,0 +1,11 @@
+{
+  "name": "Hakim, Loreweaver",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\n{U}{U}: Return target Aura card from your graveyard to the battlefield attached to Hakim. Activate only during your upkeep and only if Hakim isn't enchanted.\n{U}{U}, {T}: Destroy all Auras attached to Hakim.",
+  "keywords": [
+    "Flying"
+  ]
+}

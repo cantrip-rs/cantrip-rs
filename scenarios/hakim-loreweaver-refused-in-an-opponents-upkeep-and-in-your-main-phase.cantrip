@@ -1,0 +1,45 @@
+# Hakim, Loreweaver isn't enchanted, {U}{U} is there and Holy Strength is in Bot1's graveyard, but the ability is refused in
+# Bot2's upkeep, which is not Bot1's, and in Bot1's main phase, which is no upkeep.
+
+[Bot1 Deck]
+Hakim, Loreweaver
+Black Lotus x3
+Careful Study
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hakim, Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Hakim, Loreweaver.Activate(Bot1.Graveyard.Holy Strength; Ability: Return target Aura)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Hakim, Loreweaver.Activate(Bot1.Graveyard.Holy Strength; Ability: Return target Aura)
+
+[Expect]
+Bot1.Battlefield = Island; Island; Hakim, Loreweaver
+Bot1.Battlefield.Hakim, Loreweaver.Power = 2

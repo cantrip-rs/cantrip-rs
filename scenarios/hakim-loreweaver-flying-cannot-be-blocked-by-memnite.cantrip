@@ -1,0 +1,35 @@
+# Hakim, Loreweaver (2/4 flying) attacks on turn three. Bot2's Memnite cannot block it, so Bot2 goes to 18.
+
+[Bot1 Deck]
+Hakim, Loreweaver
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hakim, Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Hakim, Loreweaver > Bot2)
+! Bot2.Block(Memnite > Hakim, Loreweaver)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Memnite
