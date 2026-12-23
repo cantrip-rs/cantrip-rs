@@ -1,0 +1,68 @@
+# Cylian Sunsinger: "{R}{G}{W}: This creature and each other creature with the same name as it get +3/+3 until end of turn." On
+# turn 3 red, green and blue mana does not pay it, so it is refused; with Mox Pearl it is paid. Bot2 exiles the source with Swords
+# to Plowshares in response: its name is read as it last was (CR 608.2h), and the other Sunsinger gets +3/+3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cylian Sunsinger x2
+Memnite
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cylian Sunsinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cylian Sunsinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cylian Sunsinger#1.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Cylian Sunsinger#1.Activate
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Cylian Sunsinger#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Cylian Sunsinger
+Bot1.Battlefield.Cylian Sunsinger.Power = 5
+Bot1.Battlefield.Cylian Sunsinger.Toughness = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Cylian Sunsinger",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}{G}{W}: This creature and each other creature with the same name as it get +3/+3 until end of turn."
+}
