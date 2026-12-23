@@ -1,0 +1,47 @@
+# Mammoth Umbra: "Enchanted creature gets +3/+3 and has vigilance." Grizzly Bears attacks as a 5/5 without tapping. Terror says the
+# creature can't be regenerated, but umbra armor (CR 702.89a) is no regeneration (the ruling): the Aura is destroyed instead, and the
+# Bears, neither tapped nor removed from combat, still deal their 2 damage.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Mammoth Umbra
+Forest
+Plains
+Plains x13
+[Bot2 Deck]
+Mox Jet
+Terror
+Swamp x18
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mammoth Umbra.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Attack(Grizzly Bears > Bot2)
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Mammoth Umbra; Black Lotus
+Bot2.Graveyard = Terror
+Bot2.Life = 18
