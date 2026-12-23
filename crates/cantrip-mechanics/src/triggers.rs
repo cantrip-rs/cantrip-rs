@@ -2498,10 +2498,19 @@ pub fn your_first_main_phase(q: &dyn Query, me: &Asker, event: &Event) -> Option
     your_step(q, me, event, Step::PrecombatMain)
 }
 
-/// "At the beginning of your second main phase" (CR 505.1a, 603.2): the postcombat main phase of a turn of the controller's,
-/// the only second main phase a turn has (an additional combat phase is followed by that one main phase, CR 500.8). Fireglass
-/// Mentor and Kona, Rescue Beastie print it.
+/// "At the beginning of your second main phase" (CR 505.1a, 603.2): of a turn of the controller's, the main phase before which
+/// exactly one other began this turn (the history holds the steps before the one being matched). A third, which an effect added
+/// (Aggravated Assault, CR 500.8), is a postcombat main phase and not the second one. Fireglass Mentor, Kona, Rescue Beastie and
+/// Lost Monarch of Ifnir print it.
 pub fn your_second_main_phase(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = each_of_your_postcombat_main_phases(q, me, event)?;
+    let before = q.history().this_turn().iter().filter(|r| matches!(r.event, Event::StepBegan { step } if step.is_main())).count();
+    (before == 1).then_some(fired)
+}
+
+/// "At the beginning of each of your postcombat main phases" (CR 505.1a, 603.2): every main phase but the first of a turn of the
+/// controller's, one an effect added included. Neheb, the Eternal prints it.
+pub fn each_of_your_postcombat_main_phases(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     your_step(q, me, event, Step::PostcombatMain)
 }
 
@@ -3979,6 +3988,7 @@ pub const THIS_ENTERS_OR_YOUR_UPKEEP: Trigger = when_asked(EventMask(EventMask::
 pub const YOUR_DRAW_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_draw_step);
 pub const YOUR_FIRST_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_first_main_phase);
 pub const YOUR_SECOND_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_second_main_phase);
+pub const EACH_OF_YOUR_POSTCOMBAT_MAIN_PHASES: Trigger = when_asked(EventMask::STEP_BEGAN, each_of_your_postcombat_main_phases);
 pub const EACH_OPPONENTS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, each_opponents_upkeep);
 pub const BEGINNING_OF_YOUR_COMBAT: Trigger = when_asked(EventMask::STEP_BEGAN, beginning_of_your_combat);
 pub const YOUR_END_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_end_step);
