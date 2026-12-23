@@ -1,0 +1,55 @@
+# Cryptek: "Choose another target artifact creature you control. When that creature dies this turn, return it to the battlefield tapped
+# under your control." Bot1 takes Bot2's Ornithopter with Claim the Firstborn, chooses it (Cryptek itself is refused) and kills it: it
+# returns tapped under Bot1's control, though Bot2 owns it, and stays after the turn (CR 110.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Cryptek
+Swamp
+Mox Ruby
+Claim the Firstborn
+Lightning Bolt
+Black Lotus x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cryptek.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Claim the Firstborn.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Cryptek.Activate(Bot1.Battlefield.Cryptek)
+Bot1.Battlefield.Cryptek.Activate(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot2.Graveyard.Count = 0
