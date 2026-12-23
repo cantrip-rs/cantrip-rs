@@ -1,0 +1,41 @@
+# Arcane Subtraction (CR 611.2a, 701.48a): Bot2's Memnite (1/1) is the only creature, so it is the target. The spell gives it
+# -4/-0, so its power is -3 (toughness unchanged). Then learn: Bot1 discards an Island and draws, so Island is in the graveyard.
+# Bot1 pays {1}{U} exactly with Mox Sapphire (U) and Mox Pearl (generic).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Arcane Subtraction
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Arcane Subtraction.Cast(Bot2)
+Bot1.Hand.Arcane Subtraction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -3
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = -3
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Arcane Subtraction; Island
+Bot2.Life = 20
