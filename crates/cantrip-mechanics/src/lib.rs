@@ -333,6 +333,21 @@ pub fn exile_chosen_from_hand(g: &mut dyn Game, player: PlayerId, source: Object
     Ok(chosen)
 }
 
+/// "Each opponent exiles a card from their hand" (CR 101.4, 608.2d): each opponent of `controller` still in the game, in turn
+/// order from the active player, chooses a card of their own hand (nothing is asked of an empty hand), then every chosen card
+/// is exiled together. The cards as they are now, one a replacement sent elsewhere among them (CR 614.1a). Lightstall
+/// Inquisitor and Mindleech Ghoul print it.
+pub fn each_opponent_exiles_a_card_from_hand(g: &mut dyn Game, controller: PlayerId, source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != controller).collect();
+    let mut chosen = Vec::new();
+    players::each_in_turn(g, &opponents, |g, opponent| {
+        let hand = g.state().zone(Zone::hand(opponent)).to_vec();
+        chosen.extend(choose::card(g, opponent, source, Purpose::Exile, hand)?);
+        Ok(())
+    })?;
+    Ok(g.exile_all(&chosen))
+}
+
 /// The cards a player chooses from their own hand for a discard, without discarding them yet.
 pub fn choose_from_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: u32) -> Result<Vec<ObjectId>, Suspend> {
     let hand = g.state().zone(Zone::hand(player)).to_vec();
