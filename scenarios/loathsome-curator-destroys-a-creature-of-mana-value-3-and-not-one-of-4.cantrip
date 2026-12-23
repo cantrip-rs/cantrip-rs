@@ -1,0 +1,79 @@
+# "Mana value 3 or less": Bot2 controls Rodeo Pyromancers (mana value 4), Wall of Stone (3) and Ornithopter (0). Loathsome
+# Curator's exploit trigger can't target the Pyromancers; it targets the Wall and destroys it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Loathsome Curator
+Swamp
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain
+Rodeo Pyromancers
+Wall of Stone
+Ornithopter
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Rodeo Pyromancers.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loathsome Curator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+! Bot1.Target(Bot2.Battlefield.Rodeo Pyromancers)
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Wall of Stone
+Bot2.Battlefield = Mox Sapphire; Mox Pearl; Mox Ruby; Mountain; Mountain; Ornithopter; Rodeo Pyromancers
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Swamp; Island; Loathsome Curator
