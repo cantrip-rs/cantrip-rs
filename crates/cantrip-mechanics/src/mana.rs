@@ -18,6 +18,14 @@ pub fn opponents_land_colors(q: &dyn Query, me: &Asker) -> ColorSet {
     colors
 }
 
+/// "You don't lose unspent red mana as steps and phases end" (CR 106.4, 500.5): the red mana of the permanent's controller,
+/// restricted or not, stays in their pool while the permanent is on the battlefield; once it leaves, it is lost as the step or
+/// phase that is under way ends. "Red" is a color word, read through the permanent's words (CR 612.1, 612.2): a text change makes
+/// it another color's mana that is kept. A card's `mana_kept`: Electro, Assaulting Battery and Leyline Tyrant print it.
+pub fn your_unspent_red_mana(q: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana) -> bool {
+    player == asker.controller && mana == q.words(asker.source).color(Color::Red).mana()
+}
+
 /// "Add one mana of any type that a land you control could produce" (CR 106.7, 106.1b): the type, chosen by the ability's
 /// controller where there are more than one, among those the abilities of the lands they control could produce now -
 /// through the layers and replacement effects, never minding their costs, whether they can be activated or whether the land

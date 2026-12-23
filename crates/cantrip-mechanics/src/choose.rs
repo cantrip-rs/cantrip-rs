@@ -257,6 +257,15 @@ fn ask_player(g: &mut dyn Game, chooser: PlayerId, ask: RequestKind) -> Result<O
     }
 }
 
+/// "As this creature enters, choose a player" (CR 614.12a): its controller chooses among every player still in the game, themselves
+/// included, before anyone receives priority; remembered as the permanent's chosen player (`Entering::chosen_player`). `verb` says what
+/// the choice does, as hint text. True-Name Nemesis and Saskia the Unyielding print it.
+pub fn a_player_as_enters(g: &mut dyn Game, entering: &mut Entering, verb: &'static str) -> Result<(), Suspend> {
+    let candidates = g.state().apnap().collect();
+    entering.chosen_player = player(g, entering.controller, entering.object, candidates, verb, 0)?;
+    Ok(())
+}
+
 /// "As this permanent enters, choose an opponent" (CR 614.12a, 608.2d): asked of the entering permanent's controller and
 /// remembered as the permanent's chosen player (`Entering::chosen_player`), for the damage dealt to that player at the beginning
 /// of their upkeep. Black Vise and The Rack print it.
