@@ -1,0 +1,41 @@
+# Gilt-Leaf Ambush clashes with Island (mana value 0) on both sides. A tie is not a win, so the elves keep no deathtouch.
+# Both players put their card on the bottom (Accept), which leaves each library with one card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Gilt-Leaf Ambush
+Plains x4
+Island
+[Bot2 Deck]
+Island x9
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gilt-Leaf Ambush.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Island
+? Bot1.Sees.Bot2.LibraryTop = Island
+Bot1.Accept
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token#1.Keywords = (absent)
+Bot1.Battlefield.Elf Warrior Token#2.Keywords = (absent)
+Bot1.Graveyard = Gilt-Leaf Ambush
+Bot1.Library = Island

@@ -1,0 +1,38 @@
+# Bot1 wins the clash of Gilt-Leaf Ambush, Grizzly Bears (mana value 2) against Island (0). "Those creatures" are the two tokens it made: Bot1's
+# Llanowar Elves gets no deathtouch. The tokens have it until end of turn (CR 514.2) and not on turn 4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Gilt-Leaf Ambush
+Plains x3
+Grizzly Bears
+
+[Bot2 Deck]
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gilt-Leaf Ambush.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+? Bot1.Battlefield.Elf Warrior Token#1.Keywords = Deathtouch
+? Bot1.Battlefield.Elf Warrior Token#2.Keywords = Deathtouch
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token#1.Keywords = (absent)
+Bot1.Battlefield.Elf Warrior Token#2.Keywords = (absent)

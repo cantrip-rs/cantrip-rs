@@ -1,0 +1,44 @@
+# Gilt-Leaf Ambush makes two Elf Warriors, then clashes: Bot1 reveals Island (mana value 0) against Bot2's Shock (1).
+# Bot1 loses, so the elves keep no deathtouch.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Gilt-Leaf Ambush
+Plains x4
+Island
+[Bot2 Deck]
+Island x8
+Shock
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gilt-Leaf Ambush.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Island
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token#1.Keywords = (absent)
+Bot1.Battlefield.Elf Warrior Token#2.Keywords = (absent)
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Gilt-Leaf Ambush
+Bot1.Library = Island
+Bot2.Library = Shock
