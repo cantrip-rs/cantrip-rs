@@ -1,0 +1,60 @@
+# Freelance Muscle (CR 608.2h): X is the greatest "power and/or toughness among other creatures you control". Bot1's only
+# other creature is Wall of Wood (0/3), so X is its toughness, 3. The Muscle attacks as a 7/7 and Bot2 goes from 20 to 13.
+
+[Bot1 Deck]
+Wall of Wood
+Forest
+Sol Ring
+Freelance Muscle
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Freelance Muscle.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Freelance Muscle > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Freelance Muscle.Power = 7
+[T7 Bot1.Main2]
+? Bot2.Life = 13
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Freelance Muscle.Power = 7
+Bot1.Battlefield.Freelance Muscle.Toughness = 7
