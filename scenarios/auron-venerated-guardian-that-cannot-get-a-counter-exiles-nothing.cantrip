@@ -1,0 +1,53 @@
+# On turn 3 Auron gets a counter and exiles Memnite. On turn 4 Bot2 casts Solemnity, so on turn 5 no counter can be put
+# on Auron: he keeps the one he has, "when you do" does not trigger (CR 603.12), and Ornithopter stays.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Auron, Venerated Guardian
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Solemnity
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Auron, Venerated Guardian.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Auron, Venerated Guardian > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot2.Block()
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Solemnity.Cast
+? Bot2.Mana =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Auron, Venerated Guardian > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Auron, Venerated Guardian.Counters.PlusOnePlusOne = 1
+Bot2.Life = 14
