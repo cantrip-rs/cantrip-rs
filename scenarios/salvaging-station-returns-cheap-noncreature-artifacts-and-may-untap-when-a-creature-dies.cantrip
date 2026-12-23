@@ -1,0 +1,90 @@
+# Salvaging Station: "Return target noncreature artifact card with mana value 1 or less from your graveyard to the battlefield" (CR 202.3).
+# On turn 1 Bot1's graveyard holds the spent Black Lotus and Thought Scour with the Mind Stone and Memnite it milled. Mind Stone (mana value
+# 2), Memnite (a creature) and Thought Scour (no artifact) are refused; the Lotus (0) returns. On turn 2 Bot2's Lightning Bolts kill two
+# of its own creatures: Bot1 declines the first untap and accepts the second (CR 608.2d). On turn 3 a second Thought Scour mills Sol Ring
+# (mana value 1), which returns.
+[Bot1 Deck]
+Salvaging Station
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Thought Scour
+Island
+Mind Stone
+Memnite
+Thought Scour
+Island
+Sol Ring
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Salvaging Station.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Salvaging Station.Activate(Bot1.Graveyard.Mind Stone)
+! Bot1.Battlefield.Salvaging Station.Activate(Bot1.Graveyard.Memnite)
+! Bot1.Battlefield.Salvaging Station.Activate(Bot1.Graveyard.Thought Scour)
+Bot1.Battlefield.Salvaging Station.Activate(Bot1.Graveyard.Black Lotus)
+? Bot1.Battlefield.Salvaging Station.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Salvaging Station.Tapped = true
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Salvaging Station.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Salvaging Station.Activate(Bot1.Graveyard.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Salvaging Station.Tapped = true

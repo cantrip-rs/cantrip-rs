@@ -1,0 +1,6 @@
+{
+  "name": "Salvaging Station",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "{T}: Return target noncreature artifact card with mana value 1 or less from your graveyard to the battlefield.\nWhenever a creature dies, you may untap this artifact."
+}
