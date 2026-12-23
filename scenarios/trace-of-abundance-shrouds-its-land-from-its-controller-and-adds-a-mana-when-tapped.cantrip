@@ -1,0 +1,43 @@
+# Trace of Abundance on Bot1's Forest (turn 3). Its shroud stops Bot1's own Stone Rain from targeting the Forest (CR 702.18a), so the
+# refusal shows it. Tapping the Forest by hand on turn 5 adds G plus one mana of any colour (the trigger), and that pool helps pay
+# for Stone Rain aimed at Bot2's Island.
+
+[Bot1 Deck]
+Forest
+Mountain
+Trace of Abundance
+Stone Rain
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Trace of Abundance.Cast(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trace of Abundance.AttachedTo = Forest
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Stone Rain.Cast(Target: Bot1.Battlefield.Forest)
+Bot1.Battlefield.Forest.Activate
+? Stack.Count = 0
+Bot1.Hand.Stone Rain.Cast(Target: Bot2.Battlefield.Island)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 0
