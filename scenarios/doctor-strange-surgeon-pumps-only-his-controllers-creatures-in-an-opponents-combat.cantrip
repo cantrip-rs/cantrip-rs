@@ -1,0 +1,63 @@
+# Bot1 starts at 30, ten above the starting life total, and has Doctor Strange and Memnite. At Bot2's combat on turn 2
+# both get +2/+2 and vigilance until end of turn: 4/7 and 3/3. Bot2's Ornithopter stays 0/2, and Bot2 gaining 2 life
+# with Zuran Orb gains just 2. On turn 3 the bonus is gone.
+
+[Life]
+Bot1: 30
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Doctor Strange, Surgeon
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Zuran Orb
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Doctor Strange, Surgeon.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+[T2 Bot2.BeginCombat]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+? Bot1.Battlefield.Doctor Strange, Surgeon.Power = 4
+? Bot1.Battlefield.Doctor Strange, Surgeon.Toughness = 7
+? Bot1.Battlefield.Doctor Strange, Surgeon.Keywords = Lifelink; Vigilance
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Doctor Strange, Surgeon.Power = 2
+Bot1.Battlefield.Doctor Strange, Surgeon.Toughness = 5
+Bot1.Battlefield.Doctor Strange, Surgeon.Keywords = Lifelink
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Life = 30
+Bot2.Life = 22

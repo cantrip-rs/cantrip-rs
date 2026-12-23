@@ -1,0 +1,52 @@
+# Bot1 is at 30, ten above the starting life total, as turn 3's combat begins, so Doctor Strange's ability triggers. In
+# response Bot2's Lightning Bolt takes Bot1 to 27: the condition is false on resolution (CR 603.4) and Doctor Strange
+# stays 2/5.
+
+[Life]
+Bot1: 30
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Doctor Strange, Surgeon
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Doctor Strange, Surgeon.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 27
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 27
+Bot1.Battlefield.Doctor Strange, Surgeon.Power = 2
+Bot1.Battlefield.Doctor Strange, Surgeon.Keywords = Lifelink

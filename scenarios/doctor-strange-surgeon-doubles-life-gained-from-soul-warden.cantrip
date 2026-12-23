@@ -1,0 +1,61 @@
+# Doctor Strange (2/5 lifelink) is cast on turn 1 with Plains, Mox Pearl and Black Lotus (five mana). Soul Warden is cast on turn 4. When
+# Bot2's Spectral Sailor enters on turn 5, Soul Warden's trigger gains Bot1 1, which Doctor Strange doubles to 2 (20 to 22).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Doctor Strange, Surgeon
+Soul Warden
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Doctor Strange, Surgeon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Doctor Strange, Surgeon.Power = 2
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 22
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20

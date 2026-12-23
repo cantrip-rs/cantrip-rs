@@ -1,0 +1,73 @@
+# Doctor Strange, Surgeon is cast on turn 1 (Plains, Mox Pearl and Black Lotus: five mana) and Bot1 starts at 30, ten above its starting
+# life of 20. At the beginning of Bot1's turn-4 combat it has at least 10 life more than its starting life total, so creatures Bot1
+# controls get +2/+2 and vigilance until end of turn: Doctor Strange is 4/7 and attacks Bot2, which has no creature. Its lifelink deals
+# 4, and "if you would gain life, you gain twice that much": Bot1 gains 8 (30 to 38), Bot2 goes to 16.
+
+[Life]
+Bot1: 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Doctor Strange, Surgeon
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Doctor Strange, Surgeon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Doctor Strange, Surgeon.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Doctor Strange, Surgeon.Power = 4
+? Bot1.Battlefield.Doctor Strange, Surgeon.Toughness = 7
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Doctor Strange, Surgeon > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 16
+? Bot1.Life = 38
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 38
+Bot2.Life = 16
+Bot3.Life = 20
