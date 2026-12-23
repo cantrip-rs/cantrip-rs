@@ -1,0 +1,41 @@
+# Besmirch: "target creature" (CR 115.1, 701.15a). Its ruling: it can target a creature its caster already controls. Bot1 plays three
+# Mountains and casts Grizzly Bears with its Black Lotus on turn 1. On turn 5 Bot1 casts Besmirch targeting its own Bears (not Bot2's),
+# which untaps, gains haste, and is goaded so it must attack Bot2: 2 damage.
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Besmirch
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Besmirch.Cast(Target: Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
