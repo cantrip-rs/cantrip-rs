@@ -87,6 +87,18 @@ pub const fn from_each_color(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, itself, from_each_color_apply, text)
 }
 
+/// "Protection from multicolored" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the target of,
+/// enchanted or equipped by, blocked by, or dealt damage by a source that is two or more colors (CR 105.2b, 702.16b-e,
+/// `Chars::protection_multicolored`). The phrase prints no color word (CR 612.2).
+pub fn from_multicolored_apply(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.protection_multicolored = true;
+}
+
+/// The permanent's own "protection from multicolored" (CR 702.16a): Soldier of the Pantheon and Spectrum Sentinel print it.
+pub const fn from_multicolored(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, itself, from_multicolored_apply, text)
+}
+
 /// "Protection from mana value N or greater" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`: it can't be the
 /// target of, enchanted or equipped by, blocked by, or dealt damage by a source whose mana value (CR 202.3) is `LEAST` or more
 /// (CR 702.16b-e, `Chars::protection_mana_value`). With more than one, the least rules. Mistmeadow Skulk prints it.

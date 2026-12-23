@@ -1,7 +1,8 @@
 //! Protection from a creature type and from a mana value (CR 702.16a-f): what the creature that has it can't be - the target of,
 //! equipped by, blocked by, dealt damage by - judged against a source of that type or of that mana value, over test cards. The
 //! Equipment path (CR 702.16d) is here because no printed Equipment is a creature type that a printed protection names. Those
-//! qualities and protection from colored spells granted by a resolved effect in layer 6 are here too (Concerted Effort).
+//! qualities, protection from colored spells and protection from multicolored granted by a resolved effect in layer 6 are here
+//! too (Concerted Effort).
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -36,6 +37,13 @@ static RED_INSTANT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
     ..CardDef::BLANK
 };
+/// A creature of each number of colors that "multicolored" (CR 105.2b) tells apart: one, two and five.
+const fn colored(name: &'static str, colors: ColorSet) -> CardDef {
+    CardDef { name, types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), colors: Some(colors), ..CardDef::BLANK }
+}
+static ONE_COLOR: CardDef = colored("One Color Test Creature", ColorSet::of(Color::Red));
+static TWO_COLORS: CardDef = colored("Two Colors Test Creature", ColorSet(1 << Color::Red as u8 | 1 << Color::White as u8));
+static FIVE_COLORS: CardDef = colored("Five Colors Test Creature", ColorSet(0b11111));
 static DRAGON_WARDED: CardDef = CardDef {
     name: "Dragon Warded Test Creature",
     types: TypeSet::of(&[CardType::Creature]),
@@ -92,6 +100,9 @@ fn game() -> Game {
             &CHEAP_EQUIPMENT,
             &PLAIN_CREATURE,
             &RED_INSTANT,
+            &ONE_COLOR,
+            &TWO_COLORS,
+            &FIVE_COLORS,
         ])));
     Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() })
 }
@@ -188,6 +199,22 @@ fn losing_all_abilities_takes_granted_protection_from_a_subtype_a_mana_value_and
     let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let q: &dyn Query = &cx;
     assert!(!q.chars(bear).has_protection(), "CR 613.1f: what is granted before the loss goes with it");
+}
+
+#[test]
+fn protection_from_multicolored_covers_two_or_more_colors_and_goes_with_all_abilities() {
+    let mut game = game();
+    let bear = put(&mut game, &PLAIN_CREATURE, 0);
+    let lost = put(&mut game, &PLAIN_CREATURE, 0);
+    let sources = [&PLAIN_CREATURE, &ONE_COLOR, &TWO_COLORS, &FIVE_COLORS].map(|def| put(&mut game, def, 1));
+    grant(&mut game, bear, EffectKind::ProtectionFromMulticolored);
+    grant(&mut game, lost, EffectKind::ProtectionFromMulticolored);
+    grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    let q: &dyn Query = &cx;
+    assert!(q.chars(bear).has_protection() && !q.chars(lost).has_protection(), "CR 613.1f: what is granted before the loss goes with it");
+    let judged = sources.map(|source| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1)));
+    assert_eq!(judged, [false, false, true, true], "colorless, one color, two colors, five colors (CR 105.2)");
 }
 
 #[test]

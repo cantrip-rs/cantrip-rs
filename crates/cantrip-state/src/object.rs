@@ -1810,6 +1810,8 @@ pub enum EffectKind {
     ProtectionFromManaValueAtLeast(u32),
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn's quality, layer 6.
     ProtectionFromColoredSpells,
+    /// Protection from objects that are two or more colors (CR 702.16a, 105.2b): "protection from multicolored", layer 6.
+    ProtectionFromMulticolored,
     /// Hexproof from these qualities (CR 702.11d-h), layer 6: "gains hexproof from [the color of your choice]" (Mondo Gecko; Veil of
     /// Summer's "hexproof from blue and from black" prints the same). The qualities add to any it has (CR 702.11f).
     HexproofFrom(HexproofFrom),
@@ -3097,6 +3099,8 @@ pub struct LastKnown {
     pub protection_mana_value: Option<u32>,
     pub spell: bool,
     pub protection_colored_spells: bool,
+    /// Its protection from multicolored as it last had it (`Chars::protection_multicolored`).
+    pub protection_multicolored: bool,
     pub protection_everything: bool,
     pub hexproof_from: HexproofFrom,
     pub must_attack: u32,

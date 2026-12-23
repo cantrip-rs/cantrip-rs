@@ -883,6 +883,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   3 or greater" is `3`), absent when it has none; `ProtectionFromColoredSpells`, `true` for protection from spells that are
   one or more colors (Emrakul, the Aeons Torn), absent otherwise
 - `BotN.Battlefield.<Name>.Monstrous`, `true` for a monstrous permanent (CR 701.37b) and absent otherwise
+- `BotN.Battlefield.<Name>.ProtectionFromMulticolored`, `true` for protection from multicolored (Soldier of the Pantheon) and
+  absent otherwise
 - `BotN.Battlefield.<Name>.Solved`, `true` for a solved permanent (a Case, CR 720.3b) and absent otherwise
 - `BotN.Battlefield.<Name>.Suspected`, `true` for a suspected permanent (CR 701.60b) and absent otherwise
 - `BotN.Battlefield.<Name>.RingBearer`, `true` for its controller's Ring-bearer (CR 701.54b) and absent otherwise
