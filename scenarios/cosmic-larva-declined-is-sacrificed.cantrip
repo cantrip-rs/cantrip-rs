@@ -1,0 +1,43 @@
+# Cosmic Larva's upkeep trigger (CR 118.12, 701.21a): Bot1 has two Mountains and declines to sacrifice them, so Cosmic Larva itself is
+# sacrificed. The graveyard then holds the Black Lotus (sacrificed for mana on turn 3) and Cosmic Larva, and both Mountains stay on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Black Lotus
+Cosmic Larva
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cosmic Larva.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Cosmic Larva; Black Lotus
+Bot1.Battlefield = Mountain; Mountain

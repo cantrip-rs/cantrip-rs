@@ -1,0 +1,11 @@
+{
+  "name": "Cosmic Larva",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Beast",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "Trample\nAt the beginning of your upkeep, sacrifice this creature unless you sacrifice two lands.",
+  "keywords": [
+    "Trample"
+  ]
+}
