@@ -1,0 +1,43 @@
+# Ranger's Hawk {3}, {T}, Tap another untapped creature you control: with the Hawk alone the cost can't be paid (CR
+# 118.3). A Memnite cast this turn can be tapped for it, as it is not that creature's {T} (CR 302.6), and Bot1 ventures.
+
+[Bot1 Deck]
+Mox Pearl
+Ranger's Hawk
+Black Lotus
+Black Lotus
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ranger's Hawk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Ranger's Hawk.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ranger's Hawk.Activate(Mana: short)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Ranger's Hawk.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ranger's Hawk.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Life = 19
