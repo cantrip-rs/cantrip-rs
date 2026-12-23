@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Souls",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\nWhenever this creature is dealt combat damage, it deals that much damage to target opponent or planeswalker.",
+  "keywords": [
+    "Defender"
+  ]
+}

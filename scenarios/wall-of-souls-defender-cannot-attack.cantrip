@@ -1,0 +1,33 @@
+# Wall of Souls has defender (CR 702.3b): it can't attack. Cast on turn 1 off Mox Jet and Mox Ruby, it is no longer summoning sick on
+# turn 3. Memnite, cast on turn 1 for no mana, attacks on turn 3 and the Wall's attack is refused in the same step. Only the Memnite's
+# 1 damage reaches Bot2, which has no creature to block it (20 to 19), and the Wall stays untapped.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Wall of Souls
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Souls > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Wall of Souls.Tapped = false
