@@ -1,0 +1,46 @@
+# Arcum Dagsson: Bot2 answers the ability with Lightning Bolt on its own Memnite. The only target is gone, so the ability doesn't
+# resolve (CR 608.2b) and nobody is asked to search (the 2020-08-07 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Arcum Dagsson
+Island x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain x8
+Sol Ring
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Arcum Dagsson)
+Bot2.Choose(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arcum Dagsson.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot2.Accept
+! Bot1.Accept
+
+[Expect]
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot2.Searches = 0
+Bot1.Battlefield.Arcum Dagsson.Tapped = true
