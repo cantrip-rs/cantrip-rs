@@ -1,0 +1,39 @@
+# Myr Welder (CR 607.3, 613.1f): it exiles Black Lotus on turn 3 and, from Bot2's graveyard, Mind Stone on turn 5. On turn 7 it has the
+# Stone's "{T}: Add {C}" and on turn 9
+# still the Lotus's ability.
+
+[Bot1 Deck]
+Black Lotus
+Myr Welder
+Mox Sapphire
+Thought Scour
+Island x25
+
+[Bot2 Deck]
+Island x7
+Mind Stone
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Myr Welder.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Myr Welder.Activate(Grizzly Bears)
+Bot1.Battlefield.Myr Welder.Activate(Black Lotus)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Myr Welder.Activate(Mind Stone; Ability: Exile target)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Myr Welder.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Myr Welder.Activate(Ability: Add three; Color: Red)
+
+[Expect]
+Exile = Black Lotus; Mind Stone
+Bot1.Mana = {R}{R}{R}
+Bot1.Graveyard = Myr Welder; Thought Scour
