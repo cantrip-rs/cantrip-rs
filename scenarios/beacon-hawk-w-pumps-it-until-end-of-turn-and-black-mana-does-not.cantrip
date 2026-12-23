@@ -1,0 +1,39 @@
+# Beacon Hawk (CR 602.1, 613.4c, 514.2): "{W}: This creature gets +0/+1 until end of turn." The black mana of Mox Jet can't pay for it. On
+# turn 3 one Plains does, and the pool is empty after; the 1/1 Hawk is 1/2 for the rest of that turn and 1/1 again on turn 4.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Jet
+Beacon Hawk
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Beacon Hawk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Beacon Hawk.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Beacon Hawk.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beacon Hawk.Power = 1
+? Bot1.Battlefield.Beacon Hawk.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Beacon Hawk.Toughness = 1
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Beacon Hawk.Toughness = 1

@@ -1,0 +1,49 @@
+# Beacon Hawk (CR 603.3d, 115.1): "you may untap target creature", whoever controls it. On turn 3 the Hawk and Ornithopter attack; the
+# trigger can't target the tapped Plains and untaps Bot1's Ornithopter, and the Hawk stays tapped. Bot2's Ornithopter attacks on turn 4, and
+# on turn 5 the Hawk's trigger untaps that one.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Beacon Hawk
+Ornithopter
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Beacon Hawk.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Attack(Beacon Hawk > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Bot1.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Tapped = false
+? Bot1.Battlefield.Beacon Hawk.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Attack(Beacon Hawk > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Beacon Hawk.Tapped = true
+Bot2.Life = 18

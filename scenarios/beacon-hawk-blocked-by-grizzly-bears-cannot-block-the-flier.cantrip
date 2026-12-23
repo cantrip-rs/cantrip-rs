@@ -1,0 +1,53 @@
+# Beacon Hawk ({1}{W}, 1/1 flying) (CR 509.1b, 702.9): Grizzly Bears has no flying or reach, so it cannot block Beacon Hawk. The Hawk attacks on
+# turn 5 (20 to 19), the block is refused, its trigger targets the Hawk itself, and Bot1 declines the untap, so the attacking Hawk stays tapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Beacon Hawk
+Island x20
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Beacon Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Beacon Hawk > Bot2)
+! Bot2.Block(Grizzly Bears > Beacon Hawk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Beacon Hawk)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Beacon Hawk.Tapped = true
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Beacon Hawk.Tapped = true
