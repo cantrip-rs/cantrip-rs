@@ -1,0 +1,55 @@
+# The cast is a "may": Bot1 declines, and Divination stays in Bot2's graveyard. On turn 3 the 5/7 Chancellor of the Spires attacks,
+# and Memnite can't block it, as it flies.
+
+[Bot1 Deck]
+Chancellor of the Spires
+Black Lotus
+Black Lotus
+Mox Sapphire
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Shock
+Divination
+Island x20
+
+[Actions]
+Bot1.Accept
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chancellor of the Spires.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Divination)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Hand.Count = 3
+? Bot2.Graveyard.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chancellor of the Spires)
+! Bot2.Block(Memnite > Chancellor of the Spires)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Chancellor of the Spires.Toughness = 7
