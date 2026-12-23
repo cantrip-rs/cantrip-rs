@@ -1,0 +1,28 @@
+# Price of Glory: "Whenever a player taps a land for mana" is any player, its controller too. Bot1 taps its Mountain on Bot2's turn 2, and the
+# Mountain is destroyed (CR 603.2, 603.4).
+
+[Bot1 Deck]
+Price of Glory
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Price of Glory.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Mountain; Black Lotus
+Bot1.Battlefield = Price of Glory

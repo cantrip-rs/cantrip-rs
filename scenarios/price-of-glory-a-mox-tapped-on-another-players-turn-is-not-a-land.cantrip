@@ -1,0 +1,26 @@
+# Price of Glory: "Whenever a player taps a land for mana". Mox Ruby is an artifact, not a land: tapped for mana on
+# Bot2's turn it makes no trigger and stays on the battlefield (CR 605.1a, 603.2).
+[Bot1 Deck]
+Price of Glory
+Black Lotus
+Mox Ruby
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Price of Glory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Count = 2

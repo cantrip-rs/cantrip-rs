@@ -1,0 +1,36 @@
+# Price of Glory: "Whenever a player taps a land for mana, if it's not that player's turn, destroy that land" (CR 603.2, 603.4). Bot2
+# taps its Island on Bot1's turn 3 and the trigger destroys it. On its own turn 4 Bot2 taps another Island, which stays.
+[Bot1 Deck]
+Price of Glory
+Black Lotus
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Price of Glory.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Island
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 1
