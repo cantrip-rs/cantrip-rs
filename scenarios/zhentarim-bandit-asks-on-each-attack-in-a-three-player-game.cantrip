@@ -1,0 +1,49 @@
+# Zhentarim Bandit: "whenever" - each attack asks again (CR 603.2). Turn 4 Bot1 attacks Bot3 and pays 1 life for a Treasure (20 -> 19).
+# Turn 7 Bot1 attacks Bot2 and declines (stays at 19). So two attacks, one Treasure, and one life lost: the second attack made no
+# payment. Turn 2 and turn 5 belong to Bot2 and Bot3, which have nothing to do.
+
+[Bot1 Deck]
+Mox Jet
+Zhentarim Bandit
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Zhentarim Bandit.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Attack(Zhentarim Bandit > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T4 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Attack(Zhentarim Bandit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Mox Jet; Island; Zhentarim Bandit; Treasure Token

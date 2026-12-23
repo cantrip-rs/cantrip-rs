@@ -1,0 +1,8 @@
+{
+  "name": "Zhentarim Bandit",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Halfling Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, you may pay 1 life. If you do, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
