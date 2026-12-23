@@ -1,0 +1,36 @@
+# Ant-Man's Air Force (2/1 flying): its attack trigger targets Bot2's Memnite and gives it -1/-0 until end of turn (1/1 -> 0/1). The
+# flying attacker is unblockable by Memnite, so Bot2 20 -> 18.
+# On turn 4 the Memnite is 1/1 again.
+
+[Bot1 Deck]
+Mox Sapphire
+Ant-Man's Air Force
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ant-Man's Air Force.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ant-Man's Air Force)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 18
+Bot1.Battlefield.Ant-Man's Air Force.Power = 2

@@ -1,0 +1,11 @@
+{
+  "name": "Ant-Man's Air Force",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Insect",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, up to one target creature gets -1/-0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
