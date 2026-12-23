@@ -1,0 +1,47 @@
+# Gang of Elk blocked by two Ornithopters: each blocker adds +2/+2, so two give +4/+4 until end of turn (CR 509.3c, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Gang of Elk
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gang of Elk.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Gang of Elk > Bot2)
+Bot2.Block(Ornithopter#1 > Gang of Elk; Ornithopter#2 > Gang of Elk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gang of Elk.Power = 9
+? Bot1.Battlefield.Gang of Elk.Toughness = 8
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Gang of Elk.Power = 5
+
+[Expect]
+Bot1.Battlefield.Gang of Elk.Power = 5
+Bot1.Battlefield.Gang of Elk.Toughness = 4
