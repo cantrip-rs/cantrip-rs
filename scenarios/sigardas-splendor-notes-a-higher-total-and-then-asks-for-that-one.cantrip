@@ -1,0 +1,49 @@
+# Sigarda's Splendor notes the new total when life went up too. It notes 20 as it enters; a white spell makes it 21, so the
+# turn 3 upkeep draws and notes 21. Bot2's Memnite takes 1 on turn 4: 20 was enough at first but is below 21 now, so the turn
+# 5 upkeep draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Sigarda's Splendor
+Plains
+Savannah Lions
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sigarda's Splendor.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Life = 20
