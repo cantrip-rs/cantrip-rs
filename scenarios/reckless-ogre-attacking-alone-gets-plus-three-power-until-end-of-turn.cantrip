@@ -1,0 +1,41 @@
+# Reckless Ogre (3/2, {3}{R}): "Whenever this creature attacks alone, it gets +3/+0 until end of turn." Black Lotus's RRR and a Mountain
+# pay {3}{R} on turn 1; a Memnite (no cost) stays home on turn 3. The Ogre attacks alone, so it is 6/2 and Bot2 takes 6 (20 to 14).
+# On turn 5 it is a 3/2 again: the bonus ended with turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Reckless Ogre
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reckless Ogre.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Reckless Ogre > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reckless Ogre.Power = 6
+? Bot1.Battlefield.Reckless Ogre.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Reckless Ogre.Power = 3
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Reckless Ogre.Power = 3
+Bot1.Battlefield.Reckless Ogre.Toughness = 2

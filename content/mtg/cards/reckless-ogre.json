@@ -1,0 +1,8 @@
+{
+  "name": "Reckless Ogre",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Ogre",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks alone, it gets +3/+0 until end of turn."
+}

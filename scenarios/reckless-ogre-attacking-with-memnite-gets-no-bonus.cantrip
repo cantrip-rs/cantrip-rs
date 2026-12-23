@@ -1,0 +1,39 @@
+# Reckless Ogre (3/2): "Whenever this creature attacks alone" is a limit: with a Memnite attacking beside it the trigger does not happen.
+# Turn 3 both attack Bot2 (no blockers): the Ogre stays 3/2 and the Memnite 1/1, so Bot2 takes 4 (20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Reckless Ogre
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reckless Ogre.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Reckless Ogre; Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Reckless Ogre.Power = 3
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Reckless Ogre.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
