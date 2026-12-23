@@ -1,0 +1,38 @@
+# Two Knowledge Pools (CR 607.2a, 608.2c, 603.2): Bot1's Memnite from hand is swapped for a second Pool. Bot2's Ornithopter then
+# triggers both. The first to resolve exiles it and Bot2 casts a card from that Pool; the second finds it gone, so "If the
+# player does" is not met and nothing more is cast.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Knowledge Pool
+Memnite
+Island x3
+Knowledge Pool
+Island
+Island
+Serra Angel
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Knowledge Pool.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Choose(Knowledge Pool)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Choose(Serra Angel)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Serra Angel
