@@ -1,0 +1,75 @@
+# Rise of Extus (CR 115.1, 701.48a): Bot2 casts Lightning Bolt at Bot1 on turn 2 and Grizzly Bears on turn 4. On turn 5 Bot1 pays {4}{B}{B} with three
+# Swamps and three Moxen and targets Grizzly Bears and Lightning Bolt in Bot2's graveyard: both are exiled. For the learn Bot1
+# discards an Island and draws one: its hand stays two Islands and one more.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Rise of Extus
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Forest
+Grizzly Bears
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rise of Extus.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Grizzly Bears; Lightning Bolt
+Bot1.Graveyard = Rise of Extus; Island
+Bot1.Hand = Island; Island
+Bot2.Graveyard =
+Bot2.Life = 20
+Bot1.Life = 17
+Stack.Count = 0

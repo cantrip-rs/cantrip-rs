@@ -1,0 +1,6 @@
+{
+  "name": "Rise of Extus",
+  "manaCost": "{4}{W/B}{W/B}",
+  "type": "Sorcery",
+  "oracleText": "Exile target creature. Exile up to one target instant or sorcery card from a graveyard.\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)"
+}
