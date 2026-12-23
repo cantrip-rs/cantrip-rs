@@ -1,0 +1,11 @@
+{
+  "name": "Giant Adephage",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Insect",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nWhenever this creature deals combat damage to a player, create a token that's a copy of this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

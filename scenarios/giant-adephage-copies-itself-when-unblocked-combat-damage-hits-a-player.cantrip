@@ -1,0 +1,58 @@
+# Giant Adephage (7/7, trample): "Whenever this creature deals combat damage to a player, create a token that's a copy of this creature."
+# Bot1 pays {5}{G}{G} on turn 7 with four Forests and Black Lotus (GGG, sacrificed) and attacks on turn 9 into an empty board: 7 damage
+# to Bot2 (20 to 13), then a 7/7 token copy of Giant Adephage joins the card.
+
+[Bot1 Deck]
+Black Lotus
+Giant Adephage
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Giant Adephage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Giant Adephage > Bot2)
+[T9 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Giant Adephage; Giant Adephage
