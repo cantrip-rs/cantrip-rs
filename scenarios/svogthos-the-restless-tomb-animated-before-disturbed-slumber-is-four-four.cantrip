@@ -1,0 +1,52 @@
+# The other order: Svogthos, the Restless Tomb is animated as a 1/1, then Disturbed Slumber makes it a 4/4 Dinosaur. The later
+# effect sets its power and toughness (CR 613.4b, 613.7), and it stays a black and green Plant Zombie too. On Bot2's turn both
+# have ended.
+
+[Bot1 Deck]
+Svogthos, the Restless Tomb
+Disturbed Slumber
+Entomb
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Svogthos, the Restless Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 1
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Toughness = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Svogthos, the Restless Tomb)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 4
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Toughness = 4
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Subtypes = Dinosaur; Plant; Zombie
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Colors = Black; Green
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Svogthos, the Restless Tomb.Types = Land

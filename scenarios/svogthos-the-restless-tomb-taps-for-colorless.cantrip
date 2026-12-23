@@ -1,0 +1,16 @@
+# Svogthos, the Restless Tomb enters untapped, taps for {C} and is no creature.
+
+[Bot1 Deck]
+Svogthos, the Restless Tomb
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Svogthos, the Restless Tomb.Play
+Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Svogthos, the Restless Tomb.Types = Land
