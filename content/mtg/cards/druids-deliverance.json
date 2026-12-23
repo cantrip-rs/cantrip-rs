@@ -1,0 +1,6 @@
+{
+  "name": "Druid's Deliverance",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Prevent all combat damage that would be dealt to you this turn. Populate. (Create a token that's a copy of a creature token you control.)"
+}

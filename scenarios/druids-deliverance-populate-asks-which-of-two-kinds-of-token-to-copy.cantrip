@@ -1,0 +1,57 @@
+# Druid's Deliverance: "Populate" with two kinds of creature token on Bot1's side asks Bot1 which token to copy (CR 701.36a: a choice
+# made as the spell resolves, not a target). Bot1 makes two Spirit Tokens with Lingering Souls on turn 1, and two Goblin Tokens with
+# Dragon Fodder on turn 3, then casts Druid's Deliverance and chooses a Spirit Token: the copy is a Spirit, the Goblins are unchanged.
+# Bot2 has no creatures, so the prevention has nothing to stop.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Lingering Souls
+Dragon Fodder
+Forest
+Druid's Deliverance
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Druid's Deliverance.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Spirit Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#3.Subtypes = Spirit
