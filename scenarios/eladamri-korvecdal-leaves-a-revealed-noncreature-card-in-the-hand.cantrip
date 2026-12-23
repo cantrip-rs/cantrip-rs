@@ -1,0 +1,48 @@
+# Bot1 reveals Shock from the hand with Eladamri, Korvecdal's ability. It is not a creature card, so it stays in the hand.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Eladamri, Korvecdal
+Ornithopter
+Brontotherium
+Shock
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eladamri, Korvecdal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eladamri, Korvecdal.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(A card from your hand)
+Bot1.Choose(Shock)
+
+[Expect]
+Bot1.Revealed = Shock
+Bot1.Hand = Brontotherium; Shock
+Bot1.Battlefield.Brontotherium = (absent)
