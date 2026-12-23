@@ -1,0 +1,11 @@
+{
+  "name": "Kapsho Kitefins",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Fish",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature or another creature you control enters, tap target creature an opponent controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
