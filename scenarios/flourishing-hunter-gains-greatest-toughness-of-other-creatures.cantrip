@@ -1,0 +1,46 @@
+# Flourishing Hunter: "When this creature enters, you gain life equal to the greatest toughness among other creatures you control"
+# (CR 119.3, 608.2h). Bot1 has Memnite (toughness 1) and Ornithopter (toughness 2) out when the Hunter enters on turn 7, so it gains 2.
+# The Hunter's own toughness (6) is not counted. Hunter costs {4}{G}{G}: Black Lotus (GGG) and three Forests (3 generic) pay 6.
+
+[Bot1 Deck]
+Flourishing Hunter
+Black Lotus
+Memnite
+Ornithopter
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flourishing Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
