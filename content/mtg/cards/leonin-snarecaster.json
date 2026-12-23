@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Snarecaster",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may tap target creature."
+}
