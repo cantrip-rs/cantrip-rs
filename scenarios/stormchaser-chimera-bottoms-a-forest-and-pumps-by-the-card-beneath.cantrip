@@ -1,0 +1,58 @@
+# Stormchaser Chimera: Bot1 scries the Forest to the bottom, so the revealed top card is Grizzly Bears (mana value 2): the Chimera gets +2/+0
+# and goes from 2 power to 4, and the Bears stay on top of the library.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Stormchaser Chimera
+Island
+Island
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stormchaser Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Stormchaser Chimera.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+
+[Expect]
+Bot1.Battlefield.Stormchaser Chimera.Power = 4
+Bot1.Battlefield.Stormchaser Chimera.Toughness = 3
+Bot1.Battlefield.Stormchaser Chimera.Keywords = Flying
+Bot1.Library.Top = Grizzly Bears

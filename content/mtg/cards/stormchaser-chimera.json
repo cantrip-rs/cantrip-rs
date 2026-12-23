@@ -1,0 +1,11 @@
+{
+  "name": "Stormchaser Chimera",
+  "manaCost": "{2}{U}{R}",
+  "type": "Creature — Chimera",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{U}{R}: Scry 1, then reveal the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+  "keywords": [
+    "Flying"
+  ]
+}

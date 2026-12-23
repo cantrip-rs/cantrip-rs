@@ -1,0 +1,48 @@
+# Stormchaser Chimera's scry-and-reveal ability on turn 3, when the library is empty: the Island, Mountain and two Moxen pay {2}{U}{R}.
+# The turn 3 draw takes the last card, so there is no top card to reveal and no mana value to add: the Chimera stays 2/3.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Stormchaser Chimera
+Mountain
+Island
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stormchaser Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Stormchaser Chimera.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stormchaser Chimera.Power = 2
+Bot1.Library.Count = 0
+Bot1.Revealed = (absent)
