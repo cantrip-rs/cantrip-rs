@@ -1,0 +1,6 @@
+{
+  "name": "Steam Vines",
+  "manaCost": "{1}{R}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nWhen enchanted land becomes tapped, destroy it and this Aura deals 1 damage to that land's controller. That player attaches this Aura to a land of their choice."
+}

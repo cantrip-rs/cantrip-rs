@@ -1,0 +1,27 @@
+# With no land left to choose, Steam Vines isn't attached to anything and is put into its owner's graveyard (CR 704.5m). The land is
+# destroyed and the damage dealt all the same.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Steam Vines
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Steam Vines.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steam Vines.AttachedTo = Mountain
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 0
+? Bot1.Graveyard = Steam Vines; Mountain; Black Lotus

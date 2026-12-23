@@ -1,0 +1,39 @@
+# Steam Vines: "When enchanted land becomes tapped, destroy it and this Aura deals 1 damage to that land's controller. That player
+# attaches this Aura to a land of their choice" (CR 603.2, 701.8a, 303.4). Bot1 taps its Mountain on turn 5: it is destroyed, Bot1
+# takes 1, and Bot1 (the destroyed land's controller) attaches the Aura to its Forest.
+
+[Bot1 Deck]
+Steam Vines
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Steam Vines.Cast(Bot1.Battlefield.Mountain#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Forest)
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Battlefield.Steam Vines.AttachedTo = Forest
+? Bot1.Battlefield.Mountain#1 = (absent)
+
+[Expect]
+Bot1.Battlefield.Steam Vines.AttachedTo = Forest
