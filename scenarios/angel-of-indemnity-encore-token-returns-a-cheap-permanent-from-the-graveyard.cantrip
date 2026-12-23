@@ -1,0 +1,77 @@
+# Encore {6}{W}{W} (CR 702.141a), two players: Angel of Indemnity goes to Bot1's graveyard on turn 1, paid for by one Black Lotus, whose
+# three black mana pay for three Entomb. The second and third Entomb put Baneslayer Angel (mana value 5, a permanent card) and Abyssal
+# Specter (mana value 4, a permanent card) in the graveyard too. On turn 3 two Black Lotus make six white mana, Mox Pearl one more, and the
+# Plains drawn that turn one more: exactly eight, the encore cost, all white. The token's enters trigger refuses Baneslayer Angel (mana
+# value 5) and Entomb (mana value 1, but no permanent card) and returns Abyssal Specter (mana value exactly 4) from Bot1's graveyard to
+# the battlefield; the Angel token is sacrificed at the end step, and the Specter stays.
+[Bot1 Deck]
+Mox Pearl
+Entomb
+Entomb
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Plains
+Angel of Indemnity
+Baneslayer Angel
+Abyssal Specter
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+? Bot1.Hand = Mox Pearl; Entomb; Entomb; Entomb; Black Lotus; Black Lotus; Black Lotus
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Angel of Indemnity)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Baneslayer Angel)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Abyssal Specter)
+[T3 Bot1.Main1]
+? Bot1.Hand = Black Lotus; Black Lotus; Plains
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{W}{W}{W}{W}{W}{W}{W}
+Bot1.Graveyard.Angel of Indemnity.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Baneslayer Angel)
+! Bot1.Target(Bot1.Graveyard.Entomb#1)
+Bot1.Target(Bot1.Graveyard.Abyssal Specter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel of Indemnity.Keywords = Flying; Haste; Lifelink
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Mox Pearl; Plains; Abyssal Specter
+? Bot1.Graveyard = Black Lotus; Black Lotus; Entomb; Entomb; Baneslayer Angel; Entomb; Black Lotus
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Abyssal Specter
+Exile = Angel of Indemnity
