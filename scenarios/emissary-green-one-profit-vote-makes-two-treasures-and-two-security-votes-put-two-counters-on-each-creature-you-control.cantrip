@@ -1,0 +1,49 @@
+# Emissary Green (3/3), three players: Bot1 and Bot3 vote security and Bot2 votes profit. Twice the one profit vote is two Treasures, for
+# Bot1 whoever voted, and each creature Bot1 controls gets two +1/+1 counters: the Emissary (5/5) and Memnite (3/3), not Bot2's Ornithopter.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Emissary Green
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Emissary Green.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Emissary Green > Bot3)
+Bot1.Modes(security)
+? Bot1.Chose = security
+Bot2.Modes(profit)
+Bot3.Modes(security)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Emissary Green; Memnite; Treasure Token; Treasure Token
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Emissary Green.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot3.Life = 15
