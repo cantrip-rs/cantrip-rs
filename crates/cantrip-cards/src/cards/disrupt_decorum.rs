@@ -2,25 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::goad;
 use cantrip_oracle as oracle;
 
-/// "Goad all creatures you don't control." (CR 701.15a): every creature on the battlefield controlled by another
-/// player is goaded by this spell's controller until that player's next turn. The caster's own creatures are not.
-fn goad_all(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && g.controller(id) != item.controller)
-        .collect();
-    g.one_instruction(&mut |g| {
-        for &creature in &creatures {
-            goad::goad(g, item, creature);
-        }
-        Ok(())
-    })
-}
-
+/// "Goad all creatures you don't control." (CR 701.15a): the shared `goad::goad_each_opposing_creature`; the caster's own
+/// creatures are not goaded.
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[], goad_all),
+    spell: spell(&[], goad::goad_each_opposing_creature),
     ..oracle::DISRUPT_DECORUM
 };
