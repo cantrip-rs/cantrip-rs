@@ -1,0 +1,41 @@
+# Masked Admirers is on the battlefield when Llanowar Elves is cast: its cast trigger works only from the graveyard, so nothing is asked
+# and Masked Admirers stays where it is.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Masked Admirers
+Lightning Bolt
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Masked Admirers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Hand = Lightning Bolt; Island
+Bot1.Graveyard.Count = 2

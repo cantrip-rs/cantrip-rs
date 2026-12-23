@@ -1,0 +1,48 @@
+# Same line as the accepted Masked Admirers scenario, but Bot1 declines the {G}{G} payment: Masked Admirers stays in the graveyard and
+# Bot1's hand holds only the Island it drew from Masked Admirers' enter trigger.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Masked Admirers
+Lightning Bolt
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Masked Admirers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Masked Admirers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Forest; Llanowar Elves
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 5

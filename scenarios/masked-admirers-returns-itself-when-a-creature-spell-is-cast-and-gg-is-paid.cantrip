@@ -1,0 +1,48 @@
+# Masked Admirers dies to Lightning Bolt on turn 1, so it is in the graveyard when Llanowar Elves (a creature spell) is cast. Bot1 pays
+# {G}{G} from the pool that Forest and two Black Lotus left over, and Masked Admirers returns to hand.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Masked Admirers
+Lightning Bolt
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Masked Admirers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Masked Admirers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Forest; Llanowar Elves
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 4
