@@ -1,0 +1,70 @@
+# Oracle en-Vec leaves the battlefield (Bot2's Unsummon) after its ability resolved: the rules it made for Bot2's turn stay.
+# Bot2 chose Memnite and Ornithopter and taps the Memnite with Twiddle, so it isn't able to attack. Ornithopter attacks,
+# Phyrexian Walker still can't, and at the beginning of the end step the Memnite, which didn't attack, is destroyed. The Walker
+# was not chosen and stays.
+
+[Bot1 Deck]
+Oracle en-Vec
+Mox Pearl
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Ornithopter
+Mox Sapphire
+Unsummon
+Twiddle
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oracle en-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Oracle en-Vec.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Ornithopter)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Oracle en-Vec)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Twiddle.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Phyrexian Walker > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Count = 5
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot2.Battlefield = Island; Mox Sapphire; Phyrexian Walker; Ornithopter
+Bot2.Graveyard = Memnite; Twiddle; Unsummon
