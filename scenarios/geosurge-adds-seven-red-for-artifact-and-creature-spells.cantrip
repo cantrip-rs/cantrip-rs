@@ -1,0 +1,42 @@
+# Geosurge ("Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells."): Black Lotus (three red)
+# and a Mountain pay for Geosurge itself. The seven red then pay for Sol Ring (an artifact, {1}, leaving six) and
+# Dwarven Trader (a creature, {R}, leaving five). Lightning Bolt, an instant with a legal target and the red it needs,
+# is refused: only the restriction stops it.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Geosurge
+Sol Ring
+Dwarven Trader
+Lightning Bolt
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Geosurge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R} (ArtifactOrCreatureSpells)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R} (ArtifactOrCreatureSpells)
+Bot1.Hand.Dwarven Trader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R} (ArtifactOrCreatureSpells)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Dwarven Trader.Power = 1
+Bot1.Battlefield.Dwarven Trader.Toughness = 1
+Bot1.Hand = Lightning Bolt; Mountain
