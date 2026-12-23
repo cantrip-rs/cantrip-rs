@@ -1,0 +1,38 @@
+# Floriferous Vinewall: of the top six, two lands (Forest and Mountain) are there. Taking both is refused, since it takes one at most.
+# Bot1 can decline: all six go to the bottom, and the card left on top is Mox Ruby.
+[Bot1 Deck]
+Floriferous Vinewall
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island
+Forest
+Grizzly Bears
+Mountain
+Serra Angel
+Island
+Mox Ruby
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Floriferous Vinewall.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Forest; Mountain | Grizzly Bears; Island; Serra Angel; Island)
+Bot1.Arrange( | Island; Forest; Grizzly Bears; Mountain; Serra Angel; Island)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 8
+Bot1.Library.Top = Mox Ruby
+Bot1.Battlefield.Count = 1
