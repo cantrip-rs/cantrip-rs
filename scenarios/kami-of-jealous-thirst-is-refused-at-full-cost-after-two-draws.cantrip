@@ -1,0 +1,47 @@
+# Kami of Jealous Thirst: after two cards are drawn this turn the {4}{B} ability is not discounted. Turn 1: Black Lotus pays for the Kami
+# and Mox Sapphire is cast. Turn 3: the draw step and Opt (paid by Mox Sapphire) draw two; then one Swamp is the only mana, so the
+# full {4}{B} is refused (Mana: short) and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Kami of Jealous Thirst
+Mox Sapphire
+Opt
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kami of Jealous Thirst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kami of Jealous Thirst.Activate(Ability: Each opponent loses 2 life; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Kami of Jealous Thirst.Keywords = Deathtouch

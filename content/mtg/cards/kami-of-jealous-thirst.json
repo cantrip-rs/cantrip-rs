@@ -1,0 +1,11 @@
+{
+  "name": "Kami of Jealous Thirst",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Deathtouch\n{4}{B}: Each opponent loses 2 life and you gain 2 life. This ability costs {4}{B} less to activate if you've drawn three or more cards this turn. Activate only once each turn.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
