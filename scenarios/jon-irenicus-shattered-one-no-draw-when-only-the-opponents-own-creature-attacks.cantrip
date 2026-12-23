@@ -1,0 +1,75 @@
+# Jon Irenicus, Shattered One: "Whenever a creature you own but don't control attacks, you draw a card." Nothing is handed over at Bot1's
+# end step (Bot1 chooses the opponent and no creature), so Llanowar Elves is owned and controlled by Bot2 and attacks alone on Bot2's
+# turn. It is not a creature Bot1 owns, so no trigger goes on the stack and Bot1 draws nothing: Library stays at 9, Life goes 20 to 19.
+# Bot1's Grizzly Bears and Jon stay home. Two of Bot1's creatures are legal choices at the end step, so the "up to one" choice of none is
+# real.
+[Bot1 Deck]
+Forest
+Forest
+Island
+Swamp
+Grizzly Bears
+Jon Irenicus, Shattered One
+Plains x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jon Irenicus, Shattered One.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 9
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+? Stack.Count = 0
+[T8 Bot2.Main2]
+? Bot1.Library.Count = 9
+? Bot1.Life = 19
+? Bot1.Battlefield.Grizzly Bears.Power = 2
