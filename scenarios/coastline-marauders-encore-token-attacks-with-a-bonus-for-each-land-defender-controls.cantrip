@@ -1,0 +1,60 @@
+# Encore {4}{R}{R} (CR 702.141a), two players: Entomb puts Coastline Marauders (0/3) into Bot1's graveyard on turn 1, and Bot1 plays an
+# Island and casts Memnite. Bot2 plays an Island on each of turns 2 and 4. On turn 5 two Black Lotus make six red mana. The token and
+# Memnite attack Bot2. The token's attack trigger gives the token alone +1/+0 for each of the two lands Bot2 controls, so it deals 2 and
+# Memnite 1: Bot2 goes from 20 to 17.
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Memnite
+Island x2
+Coastline Marauders
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Coastline Marauders)
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Coastline Marauders.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+? Exile = Coastline Marauders
+? Bot1.Battlefield.Coastline Marauders.Keywords = Haste; Trample
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Coastline Marauders#1 > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Coastline Marauders.Power = 2
+? Bot1.Battlefield.Coastline Marauders.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Coastline Marauders
+Bot1.Battlefield.Coastline Marauders = (absent)
