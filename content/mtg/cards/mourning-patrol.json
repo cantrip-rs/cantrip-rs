@@ -1,0 +1,25 @@
+{
+  "name": "Mourning Patrol",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Vigilance\nDisturb {3}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "keywords": [
+    "Vigilance"
+  ],
+  "backFace": {
+    "name": "Morning Apparition",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Spirit Soldier",
+    "power": 2,
+    "toughness": 1,
+    "oracleText": "Flying, vigilance\nIf Morning Apparition would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying",
+      "Vigilance"
+    ]
+  }
+}
