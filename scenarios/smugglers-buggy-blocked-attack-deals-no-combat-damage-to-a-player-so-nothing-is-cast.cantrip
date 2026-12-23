@@ -1,0 +1,69 @@
+# Smuggler's Buggy (CR 510.2): Bot2's Grizzly Bears blocks the crewed Vehicle, so it deals no combat damage to a player and its trigger never
+# happens. Mox Ruby stays exiled, the Vehicle stays on the battlefield, and Bot2 keeps 20 life. The Bears (2 toughness) die to 5 damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Smuggler's Buggy
+Mountain
+Grizzly Bears
+Forest
+Mox Ruby
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smuggler's Buggy.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Smuggler's Buggy.Activate(Ability: Crew)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Smuggler's Buggy > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Smuggler's Buggy)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Exile.Count = 1
+Bot1.Hand.Count = 1
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Smuggler's Buggy.Tapped = true
