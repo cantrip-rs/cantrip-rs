@@ -1,0 +1,53 @@
+# Arwen Undómiel {G}{U}, 2/2: "Whenever you scry, put a +1/+1 counter on target creature." Turn 1 Moxen pay {G}{U}. Turn 3 Glistener
+# Seer ({U}) enters; on turn 5 its "{T}, remove an oil counter: scry 1" scries the Forest (10). The trigger's target is Arwen, so Arwen
+# is 3/3 (CR 603.2, 608.2b). Library 24 - 7 - 2 = 15; the Forest stays on top.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Arwen Undómiel
+Glistener Seer
+Forest
+Island
+Plains
+Mountain
+Swamp
+Forest
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arwen Undómiel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange(Forest | )
+Bot1.Target(Bot1.Battlefield.Arwen Undómiel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arwen Undómiel.Power = 3
+Bot1.Battlefield.Arwen Undómiel.Toughness = 3
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 15

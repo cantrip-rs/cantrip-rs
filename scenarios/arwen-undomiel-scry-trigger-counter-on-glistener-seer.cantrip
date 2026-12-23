@@ -1,0 +1,52 @@
+# Same board as the Arwen scenario, but the trigger targets the Glistener Seer (0/3 base) and the scry 1 bottoms the Forest (10).
+# Glistener is 1/4 and Arwen stays 2/2. The new top is the Island (11). Library 15 (CR 603.2, 608.2b, 701.22a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Arwen Undómiel
+Glistener Seer
+Forest
+Island
+Plains
+Mountain
+Swamp
+Forest
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arwen Undómiel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange( | Forest)
+Bot1.Target(Bot1.Battlefield.Glistener Seer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Glistener Seer.Toughness = 4
+Bot1.Battlefield.Arwen Undómiel.Power = 2
+Bot1.Library.Top = Island
+Bot1.Library.Count = 15

@@ -1,0 +1,65 @@
+# Arwen Undómiel {G}{U}: "{4}{G}{U}: Scry 2." Six mana is exactly enough and five is not. Mox Emerald stays in hand until after
+# the refusal, so turn 7 first has five mana (Forest, Island, Plains, Mountain, Mox Sapphire) and the ability is refused; then
+# Mox Emerald is cast and makes the sixth. Scry 2 keeps the Plains then the Forest on top. Library 24 - 7 - 3 draws = 14.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Arwen Undómiel
+Forest
+Island
+Plains
+Mountain
+Island
+Swamp
+Island
+Plains
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arwen Undómiel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Arwen Undómiel.Activate(Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Arwen Undómiel.Activate
+Bot1.Arrange(Plains; Forest | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 14
