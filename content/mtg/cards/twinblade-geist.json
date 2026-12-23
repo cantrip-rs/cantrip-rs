@@ -1,0 +1,19 @@
+{
+  "name": "Twinblade Geist",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike\nDisturb {2}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "keywords": [
+    "DoubleStrike"
+  ],
+  "backFace": {
+    "name": "Twinblade Invocation",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nEnchanted creature has double strike.\nIf Twinblade Invocation would be put into a graveyard from anywhere, exile it instead."
+  }
+}

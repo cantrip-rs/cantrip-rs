@@ -1,0 +1,27 @@
+# Twinblade Geist cast from hand for {1}{W} is a 1/1 creature with double strike (its printed keyword, not the Aura's grant).
+
+[Bot1 Deck]
+Gleemox x2
+Twinblade Geist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Twinblade Geist.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Twinblade Geist.Power = 1
+Bot1.Battlefield.Twinblade Geist.Toughness = 1
+Bot1.Battlefield.Twinblade Geist.Keywords = DoubleStrike
