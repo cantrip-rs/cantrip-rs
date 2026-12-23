@@ -1,0 +1,55 @@
+# Lucius the Eternal: if the target creature leaves the battlefield before the ability resolves, the ability does nothing: Lucius is
+# neither exiled nor returned (CR 608.2b, the ruling). On turn 2 Bot2 Terminates Lucius, whose ability targets Bot2's Memnite, and Bot2
+# Unsummons the Memnite with the ability on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Lucius the Eternal
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Memnite
+Terminate
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lucius the Eternal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Lucius the Eternal)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Lucius the Eternal; Black Lotus
+Bot2.Graveyard = Unsummon; Terminate
