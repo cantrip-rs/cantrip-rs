@@ -1,0 +1,37 @@
+# Farsight Adept: "you and target opponent each draw a card." In a three-player game Bot1 picks Bot3: Bot1 and Bot3 each
+# draw, Bot2 doesn't.
+
+[Bot1 Deck]
+Farsight Adept
+Black Lotus
+Shock x5
+Mountain
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Farsight Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Plains; Shock; Shock; Shock; Shock; Shock
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 8

@@ -1,0 +1,8 @@
+{
+  "name": "Farsight Adept",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Kor Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you and target opponent each draw a card."
+}
