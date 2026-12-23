@@ -1,0 +1,40 @@
+# Legacy Weapon: "If Legacy Weapon would be put into a graveyard from anywhere, reveal Legacy Weapon and shuffle it into its owner's library instead"
+# (CR 614.1a, 701.20a, 701.24a). On turn 2 Bot2's Shatter destroys it: Bot1 reveals it and shuffles, its library is one card larger, and only the
+# Black Lotuses are in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Legacy Weapon
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Legacy Weapon.Cast
+[T2 Bot2.Main1]
+? Bot1.Library.Count = 10
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Legacy Weapon)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Revealed = Legacy Weapon
+Bot1.Shuffles = 1
+Bot1.Library.Count = 11
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Battlefield = Mox Ruby
+Exile.Count = 0

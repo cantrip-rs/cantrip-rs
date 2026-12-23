@@ -1,0 +1,6 @@
+{
+  "name": "Legacy Weapon",
+  "manaCost": "{7}",
+  "type": "Legendary Artifact",
+  "oracleText": "{W}{U}{B}{R}{G}: Exile target permanent.\nIf Legacy Weapon would be put into a graveyard from anywhere, reveal Legacy Weapon and shuffle it into its owner's library instead."
+}

@@ -1,0 +1,23 @@
+# Legacy Weapon: "from ANYWHERE" (CR 614.1a) works from the hand. Bot1 keeps it, draws an eighth card on turn 3 and discards the Weapon in its
+# cleanup step: it is revealed and shuffled into the library, and the graveyard stays empty. Library: 17 - 7 - 1 + 1.
+
+[Bot1 Deck]
+Legacy Weapon
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Discard(Legacy Weapon)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot1.Revealed = Legacy Weapon
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 10
