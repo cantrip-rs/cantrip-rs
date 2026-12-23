@@ -1,0 +1,48 @@
+# Woebringer Demon belongs to Bot2. At the beginning of Bot1's upkeep (turn 3) Bot1 controls two creatures, Grizzly Bears and Llanowar Elves, and chooses Grizzly Bears (CR 701.21a, 603.2).
+# Only the chosen creature is sacrificed, so Llanowar Elves stays. Bot2's graveyard holds its two Lotuses only.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Woebringer Demon
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Woebringer Demon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield = Llanowar Elves
+Bot2.Battlefield = Woebringer Demon
