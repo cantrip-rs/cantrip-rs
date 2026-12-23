@@ -1,0 +1,77 @@
+# Mnemonic Betrayal: Dampen Thought put four of Bot2's cards into its graveyard on turn 1. On turn 3 Bot1 exiles them, may cast spells
+# from among them, but not play the Mountain (CR 305.9), and mana of any type pays: white and red pay the {1}{C} of It That Heralds the
+# End, blue pays the {R} of Lightning Bolt. At the end step the two cards still in exile go back to Bot2's graveyard, on top of the
+# Bolt; Mnemonic Betrayal exiled itself and stays there.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Dampen Thought
+Mnemonic Betrayal
+Island x20
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Mountain
+It That Heralds the End
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dampen Thought.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mnemonic Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+? Bot2.Graveyard.Count = 0
+! Bot1.Exile.Mountain.Play
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.It That Heralds the End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Lightning Bolt
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.It That Heralds the End.Power = 2
+Exile = Mnemonic Betrayal
+Bot2.Graveyard = Mountain; Grizzly Bears; Lightning Bolt
+Bot1.Graveyard = Dampen Thought

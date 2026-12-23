@@ -1,0 +1,66 @@
+# Mnemonic Betrayal: "if any of those cards remain exiled" - Bot1 casts Memnite from exile and Swords to Plowshares exiles it again. That is a
+# new object (CR 400.7), not one of those cards, so it stays in exile. The other three, never cast, go back to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Dampen Thought
+Mnemonic Betrayal
+Swords to Plowshares
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Mox Jet
+Memnite
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dampen Thought.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mnemonic Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 5
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Exile = Memnite; Mnemonic Betrayal
+Bot2.Graveyard = Mox Jet; Memnite; Mox Jet

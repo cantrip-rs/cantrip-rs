@@ -136,8 +136,8 @@ pub fn if_you_cast_it(q: &dyn Query, asker: &Asker) -> bool {
 }
 
 /// "If there are cards exiled with this" (CR 607.2a), a `condition`: a card its linked ability exiled is still in exile (CR 400.7).
-/// Valakut Exploration and Evercoat Ursine print it as an intervening "if" (CR 603.4); Soul Foundry's and Prototype Portal's
-/// "{X}, where X is the exiled card's mana value" can't be paid without one (the Prototype Portal ruling).
+/// Valakut Exploration, Evercoat Ursine and Mnemonic Betrayal print it as an intervening "if" (CR 603.4); Soul Foundry's and
+/// Prototype Portal's "{X}, where X is the exiled card's mana value" can't be paid without one (the Prototype Portal ruling).
 pub fn a_card_is_exiled_with_this(q: &dyn Query, asker: &Asker) -> bool {
     !q.exiled_with(q.linked_to(asker)).is_empty()
 }
