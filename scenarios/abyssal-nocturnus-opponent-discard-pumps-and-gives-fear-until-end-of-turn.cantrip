@@ -1,0 +1,64 @@
+# Abyssal Nocturnus, "Whenever an opponent discards a card, this creature gets +2/+2 and gains fear until end of turn." Bot1 casts it on
+# turn 3 with Black Lotus (BBB). On turn 7 Bot1's Raven Man ability makes Bot2 discard a card (Bot2 chooses an Island), so Nocturnus is a
+# 4/4 with fear that turn and attacks for 4: 20 to 16. Bot2 discards to seven in its cleanup on turns 2, 4 and 6, so before the ability it
+# has three Islands in its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Abyssal Nocturnus
+The Raven Man
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abyssal Nocturnus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.The Raven Man.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.The Raven Man.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+Bot2.Choose(Island)
+? Bot2.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Abyssal Nocturnus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Abyssal Nocturnus.Keywords = Fear
+Bot1.Battlefield.Abyssal Nocturnus.Power = 4
+Bot1.Battlefield.Abyssal Nocturnus.Toughness = 4

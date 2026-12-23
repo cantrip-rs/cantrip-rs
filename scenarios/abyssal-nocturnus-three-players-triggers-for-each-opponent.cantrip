@@ -1,0 +1,51 @@
+# Abyssal Nocturnus, three players: The Raven Man makes each opponent discard a card, and each of the two discards gives
+# Nocturnus +2/+2, so the 2/2 is a 6/6 this turn. The pumps from the opponents' own cleanup discards on turns 2 and 3
+# have ended.
+
+[Bot1 Deck]
+Black Lotus
+Abyssal Nocturnus
+The Raven Man
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.The Raven Man.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abyssal Nocturnus.Cast
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Abyssal Nocturnus.Power = 2
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.The Raven Man.Activate
+Bot2.Choose(Island)
+Bot3.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Abyssal Nocturnus.Power = 4
+[T4 Bot1.BeginCombat]
+
+[Expect]
+Bot1.Battlefield.Abyssal Nocturnus.Power = 6
+Bot1.Battlefield.Abyssal Nocturnus.Toughness = 6
+Bot1.Battlefield.Abyssal Nocturnus.Keywords = Fear
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 6

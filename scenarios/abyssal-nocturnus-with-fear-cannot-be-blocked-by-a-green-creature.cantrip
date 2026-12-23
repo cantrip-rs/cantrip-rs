@@ -1,0 +1,45 @@
+# Abyssal Nocturnus gains fear from the discard The Raven Man causes: it can't be blocked except by artifact and/or
+# black creatures (CR 702.36b). Bot2's Llanowar Elves may not block it, and the 4/4 deals 4 damage (20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Abyssal Nocturnus
+The Raven Man
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.The Raven Man.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abyssal Nocturnus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.The Raven Man.Activate
+Bot2.Choose(Island)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Abyssal Nocturnus > Bot2)
+! Bot2.Block(Llanowar Elves > Abyssal Nocturnus)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
