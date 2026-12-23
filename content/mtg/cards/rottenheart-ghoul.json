@@ -1,0 +1,8 @@
+{
+  "name": "Rottenheart Ghoul",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature dies, target player discards a card."
+}

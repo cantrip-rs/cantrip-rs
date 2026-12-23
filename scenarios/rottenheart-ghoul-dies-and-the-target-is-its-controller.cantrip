@@ -1,0 +1,54 @@
+# Rottenheart Ghoul dies to two Lightning Bolts from Bot2; its trigger targets Bot1, its own controller, which
+# chooses a Swamp to discard. Bot1 holds five cards after casting it and four after the discard; Bot3 keeps its seven.
+
+[Bot1 Deck]
+Black Lotus
+Rottenheart Ghoul
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rottenheart Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rottenheart Ghoul)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rottenheart Ghoul)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Target(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Swamp
+Bot3.Hand.Count = 7
