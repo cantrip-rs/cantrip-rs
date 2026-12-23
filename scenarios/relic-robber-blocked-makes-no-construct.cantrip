@@ -1,0 +1,48 @@
+# Relic Robber: the token comes only from combat damage to a player. Bot2 blocks Relic Robber with Grizzly Bears on turn 7; both are
+# 2/2s and both die, no combat damage reaches Bot2, so Bot2 stays at 20 and gets no Goblin Construct.
+
+[Bot1 Deck]
+Mountain x3
+Relic Robber
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Relic Robber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Relic Robber > Bot2)
+Bot2.Block(Grizzly Bears > Relic Robber)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Forest; Island
+Bot2.Graveyard = Grizzly Bears

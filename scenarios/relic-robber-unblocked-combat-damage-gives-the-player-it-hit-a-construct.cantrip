@@ -1,0 +1,43 @@
+# Relic Robber: "Whenever this creature deals combat damage to a player, that player creates a 0/1 colorless Goblin Construct artifact
+# creature token." Bot1 casts Relic Robber on turn 5 with three Mountains (haste) and attacks Bot2 on turn 7. Bot2 has no blocker,
+# so Bot2 takes 2 (20 to 18) and the 0/1 Goblin Construct is Bot2's, not Bot1's.
+
+[Bot1 Deck]
+Mountain x3
+Relic Robber
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Relic Robber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Relic Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Forest; Goblin Construct Token
+Bot1.Battlefield = Mountain; Mountain; Mountain; Relic Robber
