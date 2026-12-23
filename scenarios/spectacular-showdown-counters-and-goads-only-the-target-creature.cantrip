@@ -1,0 +1,56 @@
+# Spectacular Showdown (CR 122.1b, 701.15a): "Put a double strike counter on target creature, then goad each creature that had a
+# double strike counter put on it this way." Bot1 pays {1}{R} with Black Lotus and a Mountain (four red, two left in the pool).
+# A Forest is refused (not a creature). Bot2's Llanowar Elves is the one target, so it alone gets the counter and is goaded by Bot1;
+# Bot3's Llanowar Elves gets nothing. The counter (CR 122.1b) gives the Elves double strike.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Ornithopter
+Spectacular Showdown
+Mountain x16
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x18
+
+[Bot3 Deck]
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Spectacular Showdown.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Spectacular Showdown.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Llanowar Elves.Counters.DoubleStrike = 1
+Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+Bot3.Battlefield.Llanowar Elves.Counters.DoubleStrike = (absent)
+Bot3.Battlefield.Llanowar Elves.GoadedBy = (absent)
+Bot1.Battlefield.Ornithopter.GoadedBy = (absent)
