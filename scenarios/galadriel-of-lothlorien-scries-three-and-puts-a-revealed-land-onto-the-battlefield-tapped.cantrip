@@ -1,0 +1,55 @@
+# Galadriel of Lothlórien ({1}{G}{U}, 3/3): "Whenever the Ring tempts you, if you chose a creature other than Galadriel as your Ring-bearer, scry
+# 3. Whenever you scry, you may reveal the top card of your library. If a land card is revealed this way, put it onto the battlefield tapped."
+# Birthday Escape draws Swamp and tempts Bot1, which chooses Memnite. It looks at Counterspell, Forest and Lightning Bolt, keeps Forest
+# on top and Counterspell below it, and puts Lightning Bolt on the bottom. It reveals Forest, which enters tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Galadriel of Lothlórien
+Memnite
+Birthday Escape
+Island
+Swamp
+Counterspell
+Forest
+Lightning Bolt
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Galadriel of Lothlórien.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Counterspell | Lightning Bolt)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Revealed = Forest
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Library.Top = Counterspell
+Bot1.Library.Count = 8
+Bot1.Hand = Island; Swamp
