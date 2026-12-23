@@ -1,0 +1,55 @@
+# Psychic Surgery: "Whenever an opponent shuffles their library, you may look". Bot1's own shuffle for Evolving Wilds on
+# turn 1 doesn't trigger it. Bot2's on turn 2 does, and Bot1 declines: no card is looked at and the order stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Psychic Surgery
+Evolving Wilds
+Island x16
+
+[Bot2 Deck]
+Evolving Wilds
+Island x7
+Shock
+Lightning Bolt
+Giant Growth
+Swamp
+Island x8
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychic Surgery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+? Bot1.Shuffles = 1
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Swamp)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Looked = (absent)
+Exile.Count = 0
+Bot2.Library.Top = Shock
+Stack.Count = 0

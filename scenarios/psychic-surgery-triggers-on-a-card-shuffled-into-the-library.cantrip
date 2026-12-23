@@ -1,0 +1,50 @@
+# Psychic Surgery: a card shuffled into its owner's library shuffles that library too. On turn 2 Bot2 discards Darksteel
+# Colossus to Faithless Looting, and it is shuffled into the library instead (here it ends up on top). The trigger waits
+# until the Looting has resolved. Bot1 looks at the Colossus and the Shock under it, and exiles the Colossus.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Psychic Surgery
+Evolving Wilds
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Darksteel Colossus
+Swamp x4
+Island x3
+Shock
+Island x9
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychic Surgery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Darksteel Colossus; Swamp)
+? Bot2.Graveyard = Faithless Looting; Swamp
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Darksteel Colossus)
+
+[Expect]
+Bot1.Looked = Darksteel Colossus; Shock
+Exile = Darksteel Colossus
+Bot2.Library.Top = Shock
