@@ -1,0 +1,8 @@
+{
+  "name": "Syndicate Heavy",
+  "manaCost": "{2}{W/B}{W/B}",
+  "type": "Creature — Giant Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nAt the beginning of each end step, if you gained 4 or more life this turn, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}

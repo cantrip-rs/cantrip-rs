@@ -1,0 +1,77 @@
+# Syndicate Heavy: "At the beginning of each end step, if you gained 4 or more life this turn, investigate." Turn 1 Bot1 plays Plains, casts
+# Black Lotus and taps Lotus (white) and Plains for Syndicate Heavy's {2}{W/B}{W/B}. Turn 3 Bot1 plays Plains and casts four Moxen; each cast
+# triggers extort, paid from the mana pool, so Bot1 gains 4 life (20 to 24) and Bot2 goes to 16. At Bot1's end step the intervening
+# "if" is true, so Bot1 investigates: a Clue token enters.
+
+[Bot1 Deck]
+Black Lotus
+Syndicate Heavy
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Syndicate Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 24
+? Bot2.Life = 16
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield = Syndicate Heavy; Mox Pearl; Mox Jet; Mox Ruby; Mox Emerald; Plains; Plains; Clue Token
+Stack.Count = 0
