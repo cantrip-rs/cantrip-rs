@@ -1,0 +1,53 @@
+# "{3}{G}, {T}: Target creature gets +X/+X ..." (CR 602.2b): on turn 9 Bot1 taps two of its five Forests for mana that empties when
+# the main phase ends, leaving three untapped: one mana short of {3}{G}, so the ability is refused and the Grizzly Bears stay 2/2.
+
+[Bot1 Deck]
+Viridian Lorebearers
+Forest x6
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viridian Lorebearers.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Viridian Lorebearers.Activate(Bot1.Battlefield.Grizzly Bears; Cost: short)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Viridian Lorebearers.Tapped = false
