@@ -1,0 +1,39 @@
+# Popular Entertainer gives the ability to commander creatures alone (CR 903.3): with Isamaru still in the command zone, Bot1's Memnite
+# hits Bot2 on turn 3 and nothing triggers.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Memnite
+Popular Entertainer
+Mountain x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Popular Entertainer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 39
+Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
