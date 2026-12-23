@@ -1,0 +1,26 @@
+# Nezumi Ronin: bushido 1 is a triggered ability that needs a block (CR 702.45a). Bot1's Nezumi Ronin (3/1) attacks on turn
+# 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Nezumi Ronin stays 3/1, and Bot2 loses 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Nezumi Ronin
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nezumi Ronin.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nezumi Ronin > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Nezumi Ronin.Power = 3
+? Bot1.Battlefield.Nezumi Ronin.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Nezumi Ronin.Power = 3
+Bot1.Battlefield.Nezumi Ronin.Toughness = 1
