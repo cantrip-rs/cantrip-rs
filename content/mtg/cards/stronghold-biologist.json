@@ -1,0 +1,8 @@
+{
+  "name": "Stronghold Biologist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}{U}, {T}, Discard a card: Counter target creature spell."
+}
