@@ -1,0 +1,56 @@
+# Prime Speaker Vannifar: its search is for a creature with mana value 1 more than the sacrificed Ornithopter's (0) - Memnite, a creature of mana value 0, is not offered - Dawntreader Elk (mana value 2) is refused and Llanowar Elves (mana value 1) is the creature found.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Prime Speaker Vannifar
+Island
+Forest
+Island
+Forest
+Forest x12
+Memnite
+Llanowar Elves
+Dawntreader Elk
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Prime Speaker Vannifar.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Prime Speaker Vannifar.Activate(Ability: Search your library; Sacrifice: Ornithopter)
+! Bot1.Search(Memnite)
+! Bot1.Search(Dawntreader Elk)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Bot1.Graveyard = Ornithopter
