@@ -1,0 +1,56 @@
+# Chronicler of Heroes: "draw a card if you control a creature with a +1/+1 counter on it." Turn 1, Federation Field Medic puts its
+# mode-one counter on Ornithopter (CR 122.1). On turn 3 Chronicler enters while Ornithopter still carries the counter, so its
+# trigger draws the top card of the library (CR 121.1, 608.2h). The turn-3 draw step puts Lightning Bolt in hand first.
+
+[Bot1 Deck]
+Federation Field Medic
+Ornithopter
+Chronicler of Heroes
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Federation Field Medic.Cast
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Chronicler of Heroes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Shock
+Bot1.Library = Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest

@@ -1,0 +1,8 @@
+{
+  "name": "Chronicler of Heroes",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Centaur Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, draw a card if you control a creature with a +1/+1 counter on it."
+}
