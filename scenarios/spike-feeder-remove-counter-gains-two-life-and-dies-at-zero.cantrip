@@ -1,0 +1,42 @@
+# Spike Feeder {1}{G}{G} enters with two +1/+1 counters; "Remove a +1/+1 counter: You gain 2 life." Two removals take Bot1 from 20 to 24, and removing the
+# last counter (the Feeder becomes 0/0 and dies) still resolves its life gain.
+
+[Bot1 Deck]
+Black Lotus
+Spike Feeder
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spike Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spike Feeder.Activate(Ability: Remove a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Battlefield.Spike Feeder.Activate(Ability: Remove a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 1

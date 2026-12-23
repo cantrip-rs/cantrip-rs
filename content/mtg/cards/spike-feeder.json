@@ -1,0 +1,8 @@
+{
+  "name": "Spike Feeder",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Spike",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with two +1/+1 counters on it.\n{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.\nRemove a +1/+1 counter from this creature: You gain 2 life."
+}
