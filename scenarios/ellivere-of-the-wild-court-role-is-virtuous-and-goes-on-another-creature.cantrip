@@ -1,0 +1,62 @@
+# Ellivere's trigger attaches a Virtuous Role (not a Monster Role: no trample on Savannah Lions) to "another target creature you
+# control" (CR 111.10p, 303.7). Ellivere itself and Bot2's Memnite are refused as its target: "another" excludes Ellivere, and "you
+# control" excludes the opponent's creature. Savannah Lions and Grizzly Bears are the two legal targets, so the engine asks for a
+# choice (with one legal target it would pick it without asking). Savannah Lions is chosen.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Ellivere of the Wild Court
+Forest
+Island
+Grizzly Bears
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ellivere of the Wild Court.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Ellivere of the Wild Court)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
