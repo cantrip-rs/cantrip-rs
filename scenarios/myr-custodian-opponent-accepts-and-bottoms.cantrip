@@ -1,0 +1,40 @@
+# Same setup as the decline scenario. Bot2 accepts its scry 1 and bottoms the Island it sees, and its library still holds 17
+# cards. Bot1's top is still the Forest (10) and Bot1's library is 17 (CR 608.2c, 701.22a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Myr Custodian
+Plains
+Forest
+Island
+Mountain
+Swamp
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Myr Custodian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain; Swamp)
+Bot2.Accept
+Bot2.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 17
+Bot2.Library.Count = 17
