@@ -1,0 +1,40 @@
+# Triumphant Adventurer (1/1): it attacks on turn 3 and Bot1 ventures. Hill Giant blocks; with first strike in Bot1's
+# turn and deathtouch the Adventurer kills it and takes no damage (CR 702.7b, 702.2b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Triumphant Adventurer
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Triumphant Adventurer.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Triumphant Adventurer.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Triumphant Adventurer > Bot2)
+Bot1.Modes(Tomb of Annihilation)
+Bot2.Block(Hill Giant > Triumphant Adventurer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Triumphant Adventurer.Damage = 0
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot2.Life = 19

@@ -1,0 +1,34 @@
+# Triumphant Adventurer: first strike only "during your turn". Blocking Memnite in Bot2's turn it deals and takes damage
+# at the same time, and both die.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Triumphant Adventurer
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Triumphant Adventurer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Triumphant Adventurer.Keywords = Deathtouch; FirstStrike
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Triumphant Adventurer.Keywords = Deathtouch
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Triumphant Adventurer > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Triumphant Adventurer
+Bot2.Graveyard = Memnite
+Bot1.Dungeon = (absent)
