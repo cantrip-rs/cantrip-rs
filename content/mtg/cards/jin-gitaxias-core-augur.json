@@ -1,0 +1,11 @@
+{
+  "name": "Jin-Gitaxias, Core Augur",
+  "manaCost": "{8}{U}{U}",
+  "type": "Legendary Creature — Phyrexian Praetor",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flash\nAt the beginning of your end step, draw seven cards.\nEach opponent's maximum hand size is reduced by seven.",
+  "keywords": [
+    "Flash"
+  ]
+}
