@@ -1,0 +1,8 @@
+{
+  "name": "Toph, Greatest Earthbender",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Human Warrior Ally",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Toph enters, earthbend X, where X is the amount of mana spent to cast her.\nLand creatures you control have double strike."
+}
