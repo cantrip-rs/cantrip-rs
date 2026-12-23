@@ -1,0 +1,62 @@
+# Bot1 has gained no life this turn, so X is 0. In its turn-5 end step it pays {1}{W/B} with black mana: Llanowar Elves
+# (mana value 1) is no target, and Memnite (0) returns. On turn 7 Bot1 declines to pay and nothing returns.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Rodolf Duskbringer
+Buried Alive
+Mountain
+Memnite
+Llanowar Elves
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Rodolf Duskbringer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Hand.Buried Alive.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Search(Llanowar Elves; Memnite; Ornithopter)
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.PayCost
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.End]
+? Stack.Count = 0
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 4
+Bot1.Life = 20

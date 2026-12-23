@@ -1,0 +1,79 @@
+# On turn 3 Bot1 puts Grizzly Bears, Memnite and Vampire Nighthawk into its graveyard. On turn 5 it gains 2 life with
+# Zuran Orb, which makes Rodolf indestructible for the turn, and loses 2 to Bot2's Shock. In its end step it pays {1}{W/B}
+# with white mana: X is the 2 life gained, whatever was lost, so Vampire Nighthawk (mana value 3) is no target and Grizzly
+# Bears (2) returns.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Rodolf Duskbringer
+Buried Alive
+Zuran Orb
+Swamp
+Grizzly Bears
+Memnite
+Vampire Nighthawk
+Swamp x20
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Rodolf Duskbringer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Buried Alive.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Search(Grizzly Bears; Memnite; Vampire Nighthawk)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Rodolf Duskbringer.Keywords = Deathtouch; Flying; Lifelink
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Rodolf Duskbringer.Keywords = Deathtouch; Flying; Indestructible; Lifelink
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.PayCost
+! Bot1.Target(Vampire Nighthawk)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Rodolf Duskbringer.Keywords = Deathtouch; Flying; Lifelink
+Bot1.Graveyard.Count = 5
+Bot1.Life = 20
