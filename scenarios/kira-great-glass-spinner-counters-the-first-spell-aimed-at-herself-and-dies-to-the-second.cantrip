@@ -1,0 +1,57 @@
+# Kira, Great Glass-Spinner: she is a creature you control, so she has her own granted trigger (CR 113.6, 603.2). On turn 2 Bot2 targets
+# her with Moment of Craving: the trigger counters it, so Kira is not shrunk. Then Last Gasp (-3/-3) targets her a second time in the same
+# turn: no trigger is made, so Last Gasp resolves and Kira (2/2) dies.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Kira, Great Glass-Spinner
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Moment of Craving
+Last Gasp
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kira, Great Glass-Spinner.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Kira, Great Glass-Spinner)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Kira, Great Glass-Spinner)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Last Gasp; Moment of Craving
+Bot1.Graveyard = Kira, Great Glass-Spinner

@@ -1,0 +1,56 @@
+# Kira, Great Glass-Spinner gives Bot1's Memnite its trigger, "a spell or ability for the first time each turn" (CR 603.2,
+# 701.6a): on turn 4 Prodigal Sorcerer's ability targets it and is countered; on turn 6 Lightning Bolt is the first to target it
+# that turn and is countered as well, whatever happened on turn 4.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Kira, Great Glass-Spinner
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Prodigal Sorcerer
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kira, Great Glass-Spinner.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Memnite.Damage = 0
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield.Prodigal Sorcerer.Tapped = false
+Bot2.Graveyard = Lightning Bolt
