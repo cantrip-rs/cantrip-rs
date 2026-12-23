@@ -1,0 +1,65 @@
+# Dragonrage {2}{R}: cast in the declare attackers step with Memnite and one of two Ornithopters attacking. It adds {R} for each
+# of Bot1's two attackers, and each gains "{R}: This creature gets +1/+0 until end of turn." The Ornithopter that stayed home
+# gains nothing. Bot1 spends one {R} to pump Memnite to 2 power before damage: Bot2 takes 2 (Ornithopter has 0 power). On turn 5
+# the pump and the granted ability are both gone (CR 514.2).
+
+[Bot1 Deck]
+Memnite
+Ornithopter x2
+Mox Ruby
+Mox Pearl
+Mox Jet
+Dragonrage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Ornithopter#1 > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragonrage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+! Bot1.Battlefield.Ornithopter#2.Activate(Ability: +1/+0)
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Memnite.Activate(Ability: +1/+0)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Dragonrage

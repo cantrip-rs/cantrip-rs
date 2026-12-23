@@ -1,0 +1,48 @@
+# Dragonrage {2}{R}: Bot2 attacks Bot1 with Memnite, and Bot1 has no attacking creature of its own. The spell counts only creatures
+# Bot1 controls, so it adds no mana, and Bot2's Memnite gains no pump ability. Memnite deals its printed 1 to Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Dragonrage
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragonrage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+! Bot2.Battlefield.Memnite.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Dragonrage
+Bot2.Battlefield.Memnite.Power = 1
