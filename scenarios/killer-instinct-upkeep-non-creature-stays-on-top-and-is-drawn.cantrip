@@ -1,0 +1,52 @@
+# Killer Instinct: "reveal the top card of your library. If it's a creature card, put it onto the battlefield." An Island on top is
+# not a creature card, so nothing enters and it stays on top of the library (CR 701.20a). The turn-3 draw step then draws it into
+# Bot1's hand, so the hand holds the Island and the graveyard stays empty. Turn-1 mana is the same as the creature scenario.
+
+[Bot1 Deck]
+Killer Instinct
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Island
+Juggernaut
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Killer Instinct.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 0
+Bot2.Life = 20
+Bot1.Revealed = Island
