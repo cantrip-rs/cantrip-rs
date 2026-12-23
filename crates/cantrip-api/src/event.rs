@@ -99,6 +99,9 @@ pub struct MillResult {
 pub enum Together {
     /// `player` sacrifices `permanent` (CR 701.21a), judged as `Game::sacrifice_each` judges it.
     Sacrifice { player: PlayerId, permanent: ObjectId },
+    /// `permanent` is destroyed (CR 701.8a), judged as `Game::destroy_all` judges it: an indestructible one isn't (CR 702.12b), and
+    /// a regeneration shield may replace it. Named twice, it is destroyed once.
+    Destroy { permanent: ObjectId },
     /// `card` is discarded by its owner (CR 701.9), judged as `Game::discard_together` judges it.
     Discard { card: ObjectId },
     /// `player`'s life changes by `amount`, signed (CR 119.3). Each is its own occurrence, never added to another: a player who
