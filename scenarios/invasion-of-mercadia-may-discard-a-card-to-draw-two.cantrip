@@ -1,0 +1,46 @@
+# "You may discard a card. If you do, draw two cards" (CR 608.2c): the first Invasion of Mercadia has Bot1 discard nothing
+# and nothing is drawn; for the second Memnite is discarded and two cards are drawn. Two mana without red do not pay {1}{R}.
+
+[Bot1 Deck]
+Invasion of Mercadia
+Invasion of Mercadia
+Memnite
+Mox Jet
+Mox Ruby
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Invasion of Mercadia.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invasion of Mercadia.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+[T1 Bot1.Main2]
+? Bot1.Hand = Invasion of Mercadia; Memnite; Mountain
+? Bot1.Battlefield.Invasion of Mercadia.Counters.Defense = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invasion of Mercadia.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Mountain; Plains; Plains; Plains
+Bot1.Graveyard = Memnite
