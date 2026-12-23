@@ -1,0 +1,69 @@
+# Mordant Dragon: "{1}{R}: This creature gets +1/+0 until end of turn." and "Whenever this creature deals combat damage to a player, you may
+# have it deal that much damage to target creature that player controls." Bot1 casts the 5/5 on turn 5 with three Mountains and three
+# moxen (6 mana). On turn 7 it pays {1}{R} in its main phase to pump itself to 6/5, then attacks Bot2 and deals 6 combat damage (20 to 14).
+# Bot1 accepts: the 6 goes to the 0/2 Ornithopter, the only creature Bot2 controls, which dies.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mordant Dragon
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mordant Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mordant Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mordant Dragon.Toughness = 5
+Bot1.Attack(Mordant Dragon > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot2.Battlefield.Ornithopter = (absent)
