@@ -1,0 +1,74 @@
+# Rabble Rousing (CR 508.1, 111.1, 118.9, 608.2c): as in the scenario without ten creatures, turn 7 attacks with four Ornithopters
+# and makes four Citizen tokens. On turn 9 the four Ornithopters and the four Citizens attack together: eight more Citizens are made,
+# so Bot1 controls sixteen creatures. Then the exiled Mox Ruby is offered and played without paying its mana cost.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Rabble Rousing
+Island
+Island
+Island
+Mox Ruby
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Rabble Rousing.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island; Island)
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot2; Ornithopter#3 > Bot2; Ornithopter#4 > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot2; Ornithopter#3 > Bot2; Ornithopter#4 > Bot2; Citizen Token#1 > Bot2; Citizen Token#2 > Bot2; Citizen Token#3 > Bot2; Citizen Token#4 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Exile.Count = 0
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Citizen Token#12.Tapped = false
+Bot2.Life = 16

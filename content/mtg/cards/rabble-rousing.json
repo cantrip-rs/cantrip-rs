@@ -1,0 +1,6 @@
+{
+  "name": "Rabble Rousing",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment",
+  "oracleText": "Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nWhenever you attack with one or more creatures, create that many 1/1 green and white Citizen creature tokens. Then if you control ten or more creatures, you may play the exiled card without paying its mana cost."
+}

@@ -1,0 +1,60 @@
+# Rabble Rousing (CR 508.1, 111.1, 118.9): Bot1 casts Mox Pearl and four Ornithopters on turn 1, then on turn 7 casts Rabble Rousing
+# with four lands and Mox Pearl. Hideaway exiles Mox Ruby from the top five (CR 702.75a). Attacking with four Ornithopters makes four
+# Citizen tokens; the creatures controlled are then eight, fewer than ten, so the exiled Mox Ruby is not offered (CR 608.2c).
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Rabble Rousing
+Island
+Island
+Island
+Mox Ruby
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Rabble Rousing.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island; Island)
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot2; Ornithopter#3 > Bot2; Ornithopter#4 > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile.Count = 1
+Bot2.Life = 20
+Bot1.Battlefield.Citizen Token#4.Tapped = false
