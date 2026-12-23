@@ -1,0 +1,36 @@
+# Crovax enters with four +1/+1 counters. At Bot1's upkeep it may sacrifice one creature: Memnite and Ornithopter together
+# are refused, and for the Memnite alone Crovax gets a fifth counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Crovax the Cursed
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crovax the Cursed.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crovax the Cursed.Counters.PlusOnePlusOne = 4
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield = Crovax the Cursed; Ornithopter
+Bot1.Battlefield.Crovax the Cursed.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Crovax the Cursed.Power = 5
+Bot1.Battlefield.Crovax the Cursed.Toughness = 5
