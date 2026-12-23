@@ -1,0 +1,65 @@
+# Defeated by Ball Lightning, Invasion of Kaladesh is cast as Aetherwing, Golden-Scale Flagship, whose power is the number
+# of artifacts Bot1 controls (CR 604.3): Mox Ruby, Mox Sapphire, Ornithopter, the Thopter and itself, not Bot2's Mox Jet.
+# Crew 1 (CR 702.122a): Ornithopter's power 0 is too little, the Thopter's 1 is enough. When Dress Down takes the creature's
+# abilities away it is a 0/4 without flying.
+
+[Bot1 Deck]
+Invasion of Kaladesh
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Sapphire
+Ornithopter
+Dress Down
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Kaladesh.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Kaladesh)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Activate(Ability: Crew)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Thopter Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token.Tapped = true
+? Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Types = Artifact; Creature
+? Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Power = 5
+? Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Toughness = 4
+? Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Keywords = Flying
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Power = 0
+Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Toughness = 4
+Bot1.Battlefield.Aetherwing, Golden-Scale Flagship.Keywords = (absent)

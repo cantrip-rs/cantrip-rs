@@ -1,0 +1,32 @@
+# Invasion of Kaladesh makes a 1/1 colorless Thopter artifact creature token with flying (CR 111.4). Two blue mana do not
+# pay {U}{R}.
+
+[Bot1 Deck]
+Invasion of Kaladesh
+Island
+Mox Sapphire
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+! Bot1.Hand.Invasion of Kaladesh.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invasion of Kaladesh.Cast
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1
+Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+Bot1.Battlefield.Thopter Token.Colors = (absent)
+Bot1.Battlefield.Thopter Token.Keywords = Flying
+Bot1.Battlefield.Thopter Token#2 = (absent)
+Bot1.Battlefield.Invasion of Kaladesh.Counters.Defense = 4
