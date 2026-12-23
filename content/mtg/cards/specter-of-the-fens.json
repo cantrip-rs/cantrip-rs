@@ -1,0 +1,11 @@
+{
+  "name": "Specter of the Fens",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{5}{B}: Target opponent loses 2 life and you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
