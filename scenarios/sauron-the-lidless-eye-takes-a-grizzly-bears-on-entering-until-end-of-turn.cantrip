@@ -1,0 +1,54 @@
+# Sauron, the Lidless Eye: its enters trigger gains Bot1 control of Bot2's Grizzly Bears until end of turn and untaps it. Bot2 casts Grizzly Bears
+# on turn 4 with its two Forests; on turn 5 Bot1 pays Sauron with two Black Lotus and the Bears is Bot1's, untapped, until the end of the turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sauron, the Lidless Eye
+Swamp
+Mountain
+Forest
+Swamp
+Swamp
+Mountain
+Forest
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Forest x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sauron, the Lidless Eye.Cast
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Sauron, the Lidless Eye.Power = 4

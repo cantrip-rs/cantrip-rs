@@ -1,0 +1,38 @@
+# Sauron, the Lidless Eye: "{1}{B}{R}: Creatures you control get +2/+0 until end of turn. Each opponent loses 2 life." Turn 1 Bot1 casts Sauron with
+# two Black Lotuses (BBB then RRR). On turn 3 Bot1 pays {1}{B}{R} with a Lotus (B and the 1) and a Mountain (R), with no green source on the
+# battlefield at all: Sauron is 6/4 and Bot2 drops to 18 (Forest in hand is not played). Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sauron, the Lidless Eye
+Swamp
+Mountain
+Forest
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sauron, the Lidless Eye.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sauron, the Lidless Eye.Activate(Ability: Creatures you control get)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 20
+? Bot1.Battlefield.Sauron, the Lidless Eye.Power = 6
+? Bot1.Battlefield.Sauron, the Lidless Eye.Toughness = 4

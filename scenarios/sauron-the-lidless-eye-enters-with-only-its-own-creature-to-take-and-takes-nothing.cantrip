@@ -1,0 +1,40 @@
+# Sauron, the Lidless Eye: "When Sauron enters, gain control of target creature an opponent controls." Bot1's only creature is its own Grizzly Bears,
+# which attacks Bot2 on turn 3 and is tapped. Bot2 has no creature, so Sauron's enters trigger has no legal target and does nothing: the Bears stays
+# tapped (an own creature may not be the target). Bot2 drops to 18; Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Grizzly Bears
+Sauron, the Lidless Eye
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Grizzly Bears > Bot2)
+[Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sauron, the Lidless Eye.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Life = 18
+? Bot1.Life = 20
