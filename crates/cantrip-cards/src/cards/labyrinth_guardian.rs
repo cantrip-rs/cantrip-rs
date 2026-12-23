@@ -1,20 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, embalm};
+use cantrip_mechanics::{effects, embalm, triggers};
 use cantrip_oracle as oracle;
-
-/// "When this creature becomes the target of a spell" (CR 115.1, 603.2): the creature became the target of a spell, whoever
-/// controls it. An ability that targets it does not count (`ability` is false only for a spell, CR 113.3).
-fn targeted_by_a_spell(_q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::BecameTarget { target: Target::Object(t), ability: false, .. } if *t == source => Fired::PLAIN,
-        _ => None,
-    }
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when(EventMask::BECAME_TARGET, targeted_by_a_spell),
+            when(EventMask::BECAME_TARGET, triggers::this_becomes_the_target_of_a_spell),
             effects::sacrifice_self,
             "When this creature becomes the target of a spell, sacrifice it.",
         ),

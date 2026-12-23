@@ -2025,6 +2025,15 @@ pub fn this_becomes_the_target(_: &dyn Query, source: ObjectId, event: &Event) -
     }
 }
 
+/// "Whenever this [permanent] becomes the target of a spell" (CR 603.2, 115.10): of any player's spell, not of an ability. Dream Strix
+/// and Labyrinth Guardian print it.
+pub fn this_becomes_the_target_of_a_spell(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameTarget { target: Target::Object(id), ability: false, .. } if *id == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a colorless spell" (CR 603.2): judged on the spell as it is on the stack, not by its mana cost. Forsaken
 /// Monument, Ugin, Eye of the Storms, Kozilek's Sentinel, Nettle Drone and Thought Harvester print it.
 pub fn colorless_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
