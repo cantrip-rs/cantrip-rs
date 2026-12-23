@@ -1,0 +1,43 @@
+# Frost Titan: "counter that spell or ability unless its controller pays {2}" (CR 118.12a). Bot2 aims Unsummon at the Titan and
+# declines to pay, though it could: Unsummon is countered and the Titan stays.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Show and Tell
+Frost Titan
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frost Titan)
+Bot2.Choose(Island)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Frost Titan)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Unsummon
+Bot1.Battlefield.Frost Titan.Power = 6
+Bot2.Battlefield.Island#1.Tapped = false

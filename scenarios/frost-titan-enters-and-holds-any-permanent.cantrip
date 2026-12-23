@@ -1,0 +1,32 @@
+# Frost Titan: "Whenever this creature enters ..., tap target permanent", a land here; a player is refused (CR 115.1). Bot2's
+# Island is still tapped after the untap step of turn 2 (CR 502.3) and untaps on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Show and Tell
+Frost Titan
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frost Titan)
+Bot2.Choose(Island)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Battlefield.Island.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = false
