@@ -1,0 +1,6 @@
+{
+  "name": "Leafdrake Roost",
+  "manaCost": "{3}{G}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{G}{U}, {T}: Create a 2/2 green and blue Drake creature token with flying.\""
+}
