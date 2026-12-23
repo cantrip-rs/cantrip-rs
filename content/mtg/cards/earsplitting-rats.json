@@ -1,0 +1,8 @@
+{
+  "name": "Earsplitting Rats",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Rat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each player discards a card.\nDiscard a card: Regenerate this creature."
+}

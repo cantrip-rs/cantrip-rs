@@ -1,0 +1,59 @@
+# Earsplitting Rats: "When this creature enters, each player discards a card." (CR 603.6a). Bot1 plays its Island and casts five cards, so its hand is empty when the
+# Rats enter: Bot1 discards nothing, Bot2 discards its Island. "Discard a card: Regenerate this creature." (CR 701.19a, 118.3) cannot be paid with an empty hand,
+# so on turn 2 Bot2's Shock kills the Rats outright.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Earsplitting Rats
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Earsplitting Rats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot2.Choose(Island)
+? Bot2.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Earsplitting Rats)
+! Bot1.Battlefield.Earsplitting Rats.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Earsplitting Rats = (absent)
+Bot1.Graveyard = Earsplitting Rats
+Bot1.Hand.Count = 0
+Bot2.Graveyard.Count = 2
