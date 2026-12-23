@@ -83,6 +83,28 @@ pub fn exile_chosen_nonland_from_revealed_hand(g: &mut dyn Game, item: &StackIte
     exile_chosen_from_revealed_hand_of_kind(g, item, player, "nonland", |q, c| !q.chars(c).is(CardType::Land))
 }
 
+/// "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand and exile it. You may cast
+/// that card for as long as it remains exiled, and you may spend mana as though it were mana of any color to cast that spell" (CR
+/// 701.20a, 701.13a, 609.4b): the item's controller chooses one nonland card among the revealed hand and the graveyard, if there is
+/// one, and may cast the card it becomes in exile (CR 400.7) for its own costs and timing. Mana of any color pays colored costs only,
+/// so {C} still needs colorless mana (CR 107.4c). An exile replaced to another zone gives no permission. Covetous Urge and Psychic
+/// Intrusion print it.
+pub fn exile_nonland_from_revealed_hand_or_graveyard_may_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let hand = g.state().zone(Zone::hand(opponent)).to_vec();
+    if !hand.is_empty() {
+        g.reveal(opponent, &hand);
+    }
+    g.end_sentence();
+    let shown: Vec<ObjectId> = hand.into_iter().chain(g.state().graveyard_cards(opponent)).collect();
+    let rule = Selection::of(crate::select::as_many_as_can(1), &[crate::select::NONLAND]).called("nonland");
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::Exile, shown, rule)?;
+    for card in g.exile_all(&chosen) {
+        g.allow_play(card, item.controller, PlayGrant { any_color: true, ..PlayGrant::CAST });
+    }
+    Ok(())
+}
+
 /// "[Target opponent] reveals their hand. You choose a nonland card from it. That player discards that card." (CR 701.9a): the
 /// hand is revealed, and when no nonland card is there to take there is no choice to make, so none is asked (CR 608.2d), as for any
 /// `choose_from_revealed_hand`. Grief, Humiliate and
