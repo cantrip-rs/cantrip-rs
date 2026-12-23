@@ -1,0 +1,46 @@
+# Satyr Firedancer triggers only on instants and sorceries its controller controls. Bot2's own Lightning Bolt hits Bot1 (Satyr's controller)
+# for 3 on turn 4 (20 to 17); Bot1 is not an opponent of the Satyr's controller, so nothing happens. Bot2's 0/2 Ornithopter survives.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Satyr Firedancer
+Mountain
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Satyr Firedancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Mountain; Satyr Firedancer
+Bot2.Battlefield = Mountain; Island; Ornithopter
