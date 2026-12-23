@@ -1,0 +1,41 @@
+# Talruum Champion blocks Bot2's White Knight (CR 509.3b): the Knight loses first strike, and the Champion keeps its own.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Talruum Champion
+Mountain x23
+
+[Bot2 Deck]
+Mox Pearl x2
+White Knight
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Talruum Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(White Knight > Bot1)
+Bot1.Block(Talruum Champion > White Knight)
+? Bot2.Battlefield.White Knight.Keywords = FirstStrike
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.White Knight.Keywords = (absent)
+? Bot1.Battlefield.Talruum Champion.Keywords = FirstStrike

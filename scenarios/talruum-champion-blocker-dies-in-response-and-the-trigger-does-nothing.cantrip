@@ -1,0 +1,48 @@
+# White Knight blocks Talruum Champion and dies to Lightning Bolt in response to the trigger: "that creature" is gone, so the ability
+# resolves without doing anything (CR 400.7), and the Champion keeps first strike and stays blocked.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Talruum Champion
+Lightning Bolt
+Mountain x22
+
+[Bot2 Deck]
+Mox Pearl x2
+White Knight
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Talruum Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Talruum Champion > Bot2)
+Bot2.Block(White Knight > Talruum Champion)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = White Knight
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Talruum Champion.Keywords = FirstStrike
+[T3 Bot1.Main2]
+? Bot2.Life = 20

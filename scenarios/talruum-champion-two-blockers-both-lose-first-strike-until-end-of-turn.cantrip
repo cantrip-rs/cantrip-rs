@@ -1,0 +1,53 @@
+# Talruum Champion blocked by two White Knights: it triggers once for each creature blocking it (CR 509.3d), and each Knight
+# loses first strike. The Champion's 3 first-strike damage kills one Knight; the other has first strike again on the next turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Talruum Champion
+Mountain x23
+
+[Bot2 Deck]
+Mox Pearl x4
+White Knight x2
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Talruum Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Talruum Champion > Bot2)
+Bot2.Block(White Knight#1 > Talruum Champion; White Knight#2 > Talruum Champion)
+Bot1.Triggers(Talruum Champion; Talruum Champion)
+? Stack.Count = 2
+? Bot2.Battlefield.White Knight#1.Keywords = FirstStrike
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.White Knight#1.Keywords = (absent)
+? Bot2.Battlefield.White Knight#2.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Graveyard = White Knight
+? Bot2.Battlefield.White Knight.Keywords = FirstStrike

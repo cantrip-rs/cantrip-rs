@@ -1,0 +1,11 @@
+{
+  "name": "Talruum Champion",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Minotaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nWhenever this creature blocks or becomes blocked by a creature, that creature loses first strike until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

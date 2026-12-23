@@ -1,0 +1,28 @@
+# Talruum Champion attacks unblocked: no creature is blocking, so nothing loses first strike and Bot2 takes 3 (CR 509.1, 510.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mountain
+Talruum Champion
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Talruum Champion.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Talruum Champion > Bot2)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 17
