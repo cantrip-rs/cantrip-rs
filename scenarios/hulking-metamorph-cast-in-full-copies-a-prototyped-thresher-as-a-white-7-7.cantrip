@@ -1,0 +1,86 @@
+# Combat Thresher is prototyped on turn 1 for {2}{W}: a white 1/1 with mana value 3. On turn 3 Hulking Metamorph is cast in full
+# for {9} and enters as a copy of it. A copy of a prototyped permanent is prototyped too (CR 719.3d), so the copy is white with
+# mana value 3 and double strike, but its power and toughness are the Metamorph's own 7/7. The opponent's Memnite can't be chosen.
+# The copy has the enters trigger, which draws a card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Combat Thresher
+Hulking Metamorph
+Plains
+Swamp
+Island x23
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Combat Thresher.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Hulking Metamorph
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hulking Metamorph.Cast
+? Stack.Hulking Metamorph.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Combat Thresher)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp
+Bot1.Battlefield.Combat Thresher#1.Power = 1
+Bot1.Battlefield.Combat Thresher#1.Toughness = 1
+Bot1.Battlefield.Combat Thresher#2.Power = 7
+Bot1.Battlefield.Combat Thresher#2.Toughness = 7
+Bot1.Battlefield.Combat Thresher#2.Colors = White
+Bot1.Battlefield.Combat Thresher#2.ManaValue = 3
+Bot1.Battlefield.Combat Thresher#2.Prototyped = true
+Bot1.Battlefield.Combat Thresher#2.Types = Artifact; Creature
+Bot1.Battlefield.Combat Thresher#2.Keywords = DoubleStrike

@@ -1,0 +1,48 @@
+# Hulking Metamorph prototyped for {2}{U}{U} is a blue 3/3. Grizzly Bears (a non-artifact creature you control, cast on turn 1 with Forest G
+# and Mox Jet) is chosen, which makes the Metamorph a copy of Grizzly Bears: an artifact
+# creature in addition to its other types, with the Metamorph's own 3/3 P/T (CR 707.9b). Black Lotus UUU and Mox Jet B pay exactly four.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Grizzly Bears
+Black Lotus
+Hulking Metamorph
+Island
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hulking Metamorph.Cast(Ability: Prototype)
+? Stack.Hulking Metamorph.ManaValue = 4
+? Stack.Hulking Metamorph.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield = Forest; Grizzly Bears; Grizzly Bears; Mox Jet
+Bot1.Battlefield.Grizzly Bears#2.Power = 3
+Bot1.Battlefield.Grizzly Bears#2.Toughness = 3
+Bot1.Battlefield.Grizzly Bears#2.Types = Creature; Artifact
