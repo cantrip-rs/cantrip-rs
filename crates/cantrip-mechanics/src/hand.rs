@@ -132,6 +132,34 @@ pub fn target_opponent_discards_chosen_nonland_permanent(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "[Player] reveals `count` cards from their hand and you choose one of them. That player discards that card." (CR 608.2d, 701.9a,
+/// 701.20a): the player whose hand it is chooses which cards to reveal, the whole hand when it holds no more than `count`; then the
+/// ability's controller chooses one of the cards revealed, and it is discarded, still revealed. A `count` of zero or an empty hand
+/// reveals nothing, and nothing is asked. Cabal Interrogator (X cards), Klaw, Sonic Subjugator and Acquisitions Expert print it.
+pub fn reveals_some_you_choose_one_to_discard(g: &mut dyn Game, item: &StackItem, player: PlayerId, count: u32) -> Result<(), Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    if hand.is_empty() || count == 0 {
+        return Ok(());
+    }
+    let rule = crate::select::cards(crate::select::as_many_as_can(count));
+    let revealed = choose::select(g, player, item.object, Purpose::Reveal, hand, rule)?;
+    g.reveal(player, &revealed);
+    let chosen = choose::select(g, item.controller, item.object, Purpose::TakeFromHand, revealed, crate::select::CARD)?;
+    g.discard_revealed(&chosen);
+    Ok(())
+}
+
+/// "Look at [player]'s hand and choose [cards] from it. That player discards [those cards]." (CR 608.2d, 701.9a, 701.20e): only the
+/// ability's controller sees the hand, `rule` says how many cards they choose, and those are discarded together. Thrull Surgeon (a
+/// card), Mind Warp (X cards) and Discordant Dirge (up to X cards) print it.
+pub fn look_at_hand_and_discard_chosen(g: &mut dyn Game, item: &StackItem, player: PlayerId, rule: Selection) -> Result<(), Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    g.look_at(item.controller, &hand);
+    let chosen = choose::select(g, item.controller, item.object, Purpose::TakeFromHand, hand, rule)?;
+    g.discard_together(&chosen);
+    Ok(())
+}
+
 /// "Look at target player's hand": Glasses of Urza and Gitaxian Probe.
 /// The ability's controller alone sees the target's current hand.
 pub fn look_at_target_players_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
