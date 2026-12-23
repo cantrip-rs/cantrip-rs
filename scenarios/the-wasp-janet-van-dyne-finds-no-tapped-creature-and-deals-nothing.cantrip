@@ -1,0 +1,42 @@
+# The Wasp, Janet Van Dyne: its enters trigger needs a tapped creature an opponent controls. Bot2's Llanowar Elves is on the
+# battlefield untapped on turn 3, so the trigger has no legal target, is removed, and nothing is damaged.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+The Wasp, Janet Van Dyne
+Island x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Elvish Mystic
+Forest x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.The Wasp, Janet Van Dyne.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Forest; Mox Emerald; Llanowar Elves
+Bot2.Life = 20

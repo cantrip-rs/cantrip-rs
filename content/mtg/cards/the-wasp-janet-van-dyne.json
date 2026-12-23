@@ -1,0 +1,11 @@
+{
+  "name": "The Wasp, Janet Van Dyne",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Hero",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen The Wasp enters, she deals 4 damage to target tapped creature an opponent controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
