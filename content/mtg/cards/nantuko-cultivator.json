@@ -1,0 +1,8 @@
+{
+  "name": "Nantuko Cultivator",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Insect Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may discard any number of land cards. Put that many +1/+1 counters on this creature and draw that many cards."
+}
