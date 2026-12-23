@@ -1123,7 +1123,7 @@ impl EventMask {
     /// A library was shuffled (CR 701.24a), which an ability may trigger on.
     pub const SHUFFLED: EventMask = EventMask(1 << 54);
     pub const RANDOMIZED: EventMask = EventMask(1 << 55);
-    /// A permanent phased out (CR 702.26): recorded in the history; no ability triggers on it yet.
+    /// A permanent phased out (CR 702.26b): what "when [it] phases out" triggers on, looking back (CR 603.10b).
     pub const PHASED_OUT: EventMask = EventMask(1 << 56);
     /// An optional cost to attack was paid (CR 508.1g, 508.1j).
     pub const PAID_TO_ATTACK: EventMask = EventMask(1 << 57);
@@ -1185,6 +1185,8 @@ impl EventMask {
     pub const CLASHED: EventMask = EventMask(1 << 85);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
+    /// A permanent phased in (CR 702.26c): what "when [it] phases in" triggers on.
+    pub const PHASED_IN: EventMask = EventMask(1 << 88);
 
     /// An event's kind as the history files it: every event has one. `of` is what triggers listen for, which leaves
     /// out the records no ability triggers on.
@@ -1210,7 +1212,6 @@ impl EventMask {
             Event::Entered { .. } => EventMask::ENTERED,
             Event::Shown { .. } => EventMask::SHOWN,
             Event::Randomized { .. } => EventMask::RANDOMIZED,
-            Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PlayerControlled { .. } => EventMask::PLAYER_CONTROLLED,
             Event::CouldAttack { .. } => EventMask::COULD_ATTACK,
             Event::Chose { .. } => EventMask::CHOSE,
@@ -1219,8 +1220,7 @@ impl EventMask {
     }
 
     /// The events a triggered ability can look back on (CR 603.10, `CardTable::looks_back`): every kind `looks_back` says
-    /// yes to, so an ability listening for one is among the permanents taken as they were before (`settle::Then`). Phasing
-    /// out is filed in the history only (`of_history`); no ability triggers on it yet.
+    /// yes to, so an ability listening for one is among the permanents taken as they were before (`settle::Then`).
     pub const LOOKS_BACK: EventMask = EventMask(
         EventMask::ZONE_CHANGE.0
             | EventMask::CONTROL_CHANGED.0
@@ -1253,6 +1253,8 @@ impl EventMask {
             Event::Resolved { .. } => EventMask::RESOLVED,
             Event::PaidToAttack { .. } => EventMask::PAID_TO_ATTACK,
             Event::Exerted { .. } => EventMask::EXERTED,
+            Event::PhasedOut { .. } => EventMask::PHASED_OUT,
+            Event::PhasedIn { .. } => EventMask::PHASED_IN,
             Event::ClassLevel { .. } => EventMask::CLASS_LEVEL,
             Event::Searched { .. } => EventMask::SEARCHED,
             Event::Shuffled { .. } => EventMask::SHUFFLED,

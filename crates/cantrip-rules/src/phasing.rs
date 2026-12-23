@@ -17,13 +17,13 @@ pub fn still_on_battlefield(s: &GameState, id: ObjectId) -> bool {
 }
 
 /// The permanents attached to any of `hosts`, and those attached to them, found in `list`.
-fn attached_to_any(s: &GameState, list: &[ObjectId], hosts: &[ObjectId], only: impl Fn(&Obj) -> bool) -> Vec<ObjectId> {
+fn attached_to_any(s: &GameState, list: &[ObjectId], hosts: &[ObjectId], only: impl Fn(ObjectId, &Obj) -> bool) -> Vec<ObjectId> {
     let mut found: Vec<ObjectId> = Vec::new();
     let mut frontier: Vec<ObjectId> = hosts.to_vec();
     while let Some(host) = frontier.pop() {
         for &id in list {
             let obj = s.obj(id);
-            if obj.attached_to == Some(host) && only(obj) && !found.contains(&id) && !hosts.contains(&id) {
+            if obj.attached_to == Some(host) && only(id, obj) && !found.contains(&id) && !hosts.contains(&id) {
                 found.push(id);
                 frontier.push(id);
             }
@@ -37,26 +37,44 @@ fn attached_to_any(s: &GameState, list: &[ObjectId], hosts: &[ObjectId], only: i
 /// 702.26g); one that would phase out both ways phases out only indirectly (CR 702.26h). Each is removed from combat (CR
 /// 506.4). `until_leaves` is "phases out until [that permanent] leaves the battlefield" (CR 610.4): nothing phases out if
 /// it has already left (CR 610.4b; Oubliette's ruling), and what does phases in only once it has (`phase_in_returning`),
-/// tapped if `tapped_as_it_returns`.
+/// tapped if `tapped_as_it_returns`. One that can't phase out (CR 101.2, `static_rules::cant_phase_out`) stays, and with it
+/// what is attached to it.
 pub fn phase_out(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<ObjectId>, tapped_as_it_returns: bool) {
     // Expiring effects, moving every permanent and settling control form one phasing instruction.
-    cx.instruction(|cx| phase_out_event(cx, permanents, until_leaves, tapped_as_it_returns), |_| true);
+    cx.instruction(|cx| as_one_event(cx, true, |cx| phase_out_event(cx, permanents, until_leaves, tapped_as_it_returns)), |_| true);
 }
 
-fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<ObjectId>, tapped_as_it_returns: bool) {
-    if until_leaves.is_some_and(|by| !still_on_battlefield(cx.s(), by)) {
+/// Phases permanents in, out or both by `phase`, which records and returns what phased, and looks for what that triggers as
+/// one event once it is done (CR 603.2c, 603.3). An ability that triggers on a permanent phasing out looks back: it is asked
+/// of the game just before, its own source among the permanents phased in then (CR 603.10b), so `phases_out` says whether any
+/// may phase out. One that triggers on a permanent phasing in is asked of the permanents phased in afterwards.
+fn as_one_event(cx: &mut Cx, phases_out: bool, phase: impl FnOnce(&mut Cx) -> Vec<Event>) {
+    let before = phases_out.then(|| (cx.s().battlefield().to_vec(), crate::settle::Then::now(cx)));
+    let start = cx.g.log.len();
+    let events = phase(cx);
+    if events.is_empty() {
         return;
+    }
+    let before = before.as_ref().map(|(battlefield, then)| crate::settle::Before { battlefield, then, seen_by_all: &[] });
+    crate::settle::collect_batch(cx, &events, before, start);
+    // The completed board can satisfy a state trigger too (CR 603.8).
+    cx.state_changed();
+}
+
+fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<ObjectId>, tapped_as_it_returns: bool) -> Vec<Event> {
+    if until_leaves.is_some_and(|by| !still_on_battlefield(cx.s(), by)) {
+        return Vec::new();
     }
     let mut direct: Vec<ObjectId> = Vec::new();
     for &id in permanents {
-        if live(cx.s(), id) && cx.s().obj(id).zone.is(ZoneKind::Battlefield) && !direct.contains(&id) {
+        if live(cx.s(), id) && cx.s().obj(id).zone.is(ZoneKind::Battlefield) && !direct.contains(&id) && !crate::static_rules::cant_phase_out(&*cx, id) {
             direct.push(id);
         }
     }
     if direct.is_empty() {
-        return;
+        return Vec::new();
     }
-    let indirect = attached_to_any(cx.s(), cx.s().battlefield(), &direct, |_| true);
+    let indirect = attached_to_any(cx.s(), cx.s().battlefield(), &direct, |id, _| !crate::static_rules::cant_phase_out(&*cx, id));
     direct.retain(|id| !indirect.contains(id));
     let all: Vec<(ObjectId, bool)> = direct.iter().map(|&id| (id, false)).chain(indirect.iter().map(|&id| (id, true))).collect();
     // CR 608.2h, 702.26b,d,g: every source's information is captured against the same phased-in board, attachments
@@ -77,6 +95,7 @@ fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Ob
             cx.state_changed();
         }
     }
+    let mut events = Vec::with_capacity(all.len());
     for (id, indirect, snapshot) in snapshots {
         // CR 723.3c, 702.26f: the old prepare copy's "for as long as" exemption ends for good. The permanent keeps
         // the designation while phased out; phasing back in prepared creates a fresh copy, even before the next SBA.
@@ -96,7 +115,9 @@ fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Ob
             o.zone = Zone::PHASED_OUT;
             o.marks.phased = Some(phased);
         });
-        cx.record(Event::PhasedOut { permanent: id, controller, indirect });
+        let event = Event::PhasedOut { permanent: id, controller, indirect };
+        cx.record(event);
+        events.push(event);
     }
     // CR 702.26f: so does an effect "for as long as [its source] remains on the battlefield" whose source phased out, and
     // what it gave or took is settled at once (CR 611.2b, 613.1b): a permanent it gave control of goes back now.
@@ -105,8 +126,7 @@ fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Ob
     if cx.s().permissions.iter().any(|p| p.grant.expiry.controlled().is_some_and(leaving)) {
         cx.st().end_lapsed_permissions();
     }
-    // Phasing records history but does not emit an event; the completed board can satisfy a state trigger.
-    cx.state_changed();
+    events
 }
 
 /// Phases in, all at once (CR 702.26c), each of `permanents` that phased out directly, and with each everything that phased
@@ -115,7 +135,7 @@ fn phase_out_event(cx: &mut Cx, permanents: &[ObjectId], until_leaves: Option<Ob
 /// game; otherwise it phases in unattached, for the state-based actions to deal with (CR 702.26i, 704.5m, 704.5n). A
 /// permanent goes back to whoever its control-changing effects now say controls it (CR 613.1b: the rulings on one that
 /// expired while it was phased out).
-fn phase_in(cx: &mut Cx, permanents: &[ObjectId]) {
+fn phase_in(cx: &mut Cx, permanents: &[ObjectId]) -> Vec<Event> {
     let direct: Vec<ObjectId> = permanents
         .iter()
         .copied()
@@ -128,10 +148,10 @@ fn phase_in(cx: &mut Cx, permanents: &[ObjectId]) {
         })
         .collect();
     if direct.is_empty() {
-        return;
+        return Vec::new();
     }
     let list = cx.s().zone(Zone::PHASED_OUT).to_vec();
-    let indirect = attached_to_any(cx.s(), &list, &direct, |o| o.marks.phased.is_some_and(|p| p.indirect));
+    let indirect = attached_to_any(cx.s(), &list, &direct, |_, o| o.marks.phased.is_some_and(|p| p.indirect));
     let all: Vec<ObjectId> = direct.iter().chain(indirect.iter()).copied().collect();
     for &id in &all {
         let tapped = cx.s().obj(id).marks.phased.is_some_and(|p| p.tapped_as_it_returns);
@@ -162,15 +182,19 @@ fn phase_in(cx: &mut Cx, permanents: &[ObjectId]) {
     // Control is settled for every permanent: one that phased in may decide another's controller (an Aura that gives
     // control phasing in on its own, CR 702.26).
     crate::ops::settle_control(cx);
+    let mut events = Vec::with_capacity(all.len());
     for &id in &all {
         // CR 723.3c: phasing in prepared creates a fresh copy; phase_out expired the old one.
         if cx.s().obj(id).prepared {
             crate::ops::prepared_copy(cx, id);
         }
-        cx.record(Event::PhasedIn { permanent: id });
+        let event = Event::PhasedIn { permanent: id };
+        cx.record(event);
+        events.push(event);
         // It is controlled again, maybe by a player who did not control it since it hid a card (CR 702.26b, 702.75a).
         crate::ops::hidden_shown_to_controller(cx, id);
     }
+    events
 }
 
 /// The untap step's first turn-based action (CR 502.1, 702.26a, 703.4a): "before the active player untaps permanents, all
@@ -199,12 +223,21 @@ pub fn untap_step(cx: &mut Cx, active: PlayerId) {
             s.obj(id).marks.phased.is_some_and(|p| !p.indirect && p.until_leaves.is_none() && (p.under == active || would_have_begun(p.under)))
         })
         .collect();
-    // Phasing in and out are simultaneous turn-based actions. Defer no-event state checks until both are done.
-    cx.instruction(|cx| {
-        phase_in(cx, &due);
-        phase_out(cx, &phasing, None, false);
-        if !due.is_empty() { cx.state_changed(); }
-    }, |_| true);
+    if due.is_empty() && phasing.is_empty() {
+        return;
+    }
+    // Phasing in and out are simultaneous turn-based actions (CR 502.1): what they trigger is looked for, and the state
+    // checked, once both are done.
+    cx.instruction(
+        |cx| {
+            as_one_event(cx, !phasing.is_empty(), |cx| {
+                let mut events = phase_in(cx, &due);
+                events.extend(phase_out_event(cx, &phasing, None, false));
+                events
+            });
+        },
+        |_| true,
+    );
 }
 
 /// CR 610.4: a permanent phased out "until [a permanent] leaves the battlefield" phases in, as a one-shot effect that
@@ -224,10 +257,9 @@ pub fn phase_in_returning(cx: &mut Cx) -> bool {
     if due.is_empty() {
         return false;
     }
-    phase_in(cx, &due);
-    // Phasing in records history without emitting an event. The returned board can make a state trigger true during
-    // an ongoing resolution, before its next instruction changes that board again (CR 603.8, 610.4).
-    cx.state_changed();
+    // The returned board can make a state trigger true during an ongoing resolution, before its next instruction changes
+    // that board again (CR 603.8, 610.4).
+    as_one_event(cx, false, |cx| phase_in(cx, &due));
     true
 }
 
@@ -370,6 +402,140 @@ mod tests {
         assert_eq!(cx.s().obj(aura).attached_to, Some(phaser));
         untap_step(&mut cx, PlayerId(0));
         assert_eq!(cx.s().zone(Zone::PHASED_OUT), &[phaser, aura]);
+    }
+
+    fn on_phasing(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+        match event {
+            Event::PhasedOut { permanent, .. } if *permanent == source => Some(Fired { subject: Target::None, data: [1, 0] }),
+            Event::PhasedIn { permanent } if *permanent == source => Some(Fired { subject: Target::None, data: [2, 0] }),
+            // Any other permanent, in or out, that the watcher is phased in to see.
+            Event::PhasedOut { permanent, .. } | Event::PhasedIn { permanent } if q.obj(source).attached_to.is_none() => Fired::about(Target::Object(*permanent)),
+            _ => None,
+        }
+    }
+    const PHASING: Trigger = when(EventMask(EventMask::PHASED_OUT.0 | EventMask::PHASED_IN.0), on_phasing);
+    static LISTENER: CardDef = CardDef { name: "Phasing Test Listener", abilities: &[triggered(PHASING, nothing, "Whenever a permanent phases, do nothing.")], ..PHASER };
+    static LISTENING_AURA: CardDef = CardDef { name: "Phasing Test Listening Aura", abilities: &[triggered(PHASING, nothing, "Whenever a permanent phases, do nothing.")], ..AURA };
+
+    fn board(defs: &[&'static CardDef]) -> (Game, Vec<ObjectId>) {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &PHASER, &AURA, &LISTENER, &LISTENING_AURA, &WARDEN])));
+        let mut game = Game::new(table, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        let ids = defs
+            .iter()
+            .map(|def| {
+                let id = game.state.push_obj(Obj::new(table.id_of(def), PlayerId(0), Zone::BATTLEFIELD));
+                game.state.zone_push(Zone::BATTLEFIELD, id);
+                id
+            })
+            .collect();
+        (game, ids)
+    }
+
+    /// The triggers waiting, each as its source, whom it is about and what it saw, taken off the list.
+    fn waiting(cx: &mut Cx) -> Vec<(ObjectId, Target, u32)> {
+        let mut found: Vec<_> = cx.s().triggers.iter().map(|t| (t.source, t.subject, t.data[0])).collect();
+        cx.st().triggers.clear();
+        found.sort_by_key(|&(source, subject, seen)| (source, subject.object(), seen));
+        found
+    }
+
+    /// CR 702.26, 603.10b: phasing out triggers the permanent's own ability, looking back, though it is no longer there; so does
+    /// phasing in, and phasing out by an effect.
+    #[test]
+    fn a_permanent_sees_itself_phase_out_and_phase_in() {
+        let (mut game, ids) = board(&[&LISTENER]);
+        let me = ids[0];
+        let mut cx = cx(&mut game);
+        untap_step(&mut cx, PlayerId(0));
+        assert!(cx.s().obj(me).zone.is(ZoneKind::PhasedOut));
+        assert_eq!(waiting(&mut cx), [(me, Target::None, 1)]);
+        untap_step(&mut cx, PlayerId(1));
+        assert_eq!(waiting(&mut cx), []);
+        untap_step(&mut cx, PlayerId(0));
+        assert_eq!(waiting(&mut cx), [(me, Target::None, 2)]);
+        phase_out(&mut cx, &[me], None, false);
+        assert_eq!(waiting(&mut cx), [(me, Target::None, 1)]);
+    }
+
+    /// CR 603.10b, 502.1: of permanents phasing at once, one that phases out sees each other one that does, and one that phases in
+    /// sees those that phase in with it; the one phased out before is not asked about what phases out, nor the one that goes
+    /// about what comes.
+    #[test]
+    fn permanents_that_phase_together_see_each_other() {
+        let (mut game, ids) = board(&[&LISTENER, &BEAR, &LISTENER]);
+        let (first, bear, second) = (ids[0], ids[1], ids[2]);
+        let about = Target::Object;
+        let mut cx = cx(&mut game);
+        phase_out(&mut cx, &[first, bear], None, false);
+        assert_eq!(waiting(&mut cx), [(first, Target::None, 1), (first, about(bear), 0), (second, about(first), 0), (second, about(bear), 0)]);
+        untap_step(&mut cx, PlayerId(0));
+        assert!(cx.s().obj(second).zone.is(ZoneKind::PhasedOut));
+        assert_eq!(waiting(&mut cx), [(first, Target::None, 2), (first, about(bear), 0), (second, Target::None, 1)]);
+    }
+
+    /// CR 702.26g: what phases out indirectly phases out, and phases in with what it is attached to.
+    #[test]
+    fn an_aura_sees_itself_phase_with_its_creature() {
+        let (mut game, ids) = board(&[&BEAR, &LISTENING_AURA]);
+        let (bear, aura) = (ids[0], ids[1]);
+        game.state.update_obj(aura, |o| o.attached_to = Some(bear));
+        let mut cx = cx(&mut game);
+        phase_out(&mut cx, &[bear], None, false);
+        assert_eq!(waiting(&mut cx), [(aura, Target::None, 1)]);
+        untap_step(&mut cx, PlayerId(0));
+        assert_eq!(waiting(&mut cx), [(aura, Target::None, 2)]);
+    }
+
+    /// CR 610.4: phasing in as the other permanent leaves is phasing in too.
+    #[test]
+    fn a_permanent_returning_as_another_leaves_sees_itself_phase_in() {
+        let (mut game, ids) = board(&[&LISTENER, &WARDEN]);
+        let (me, warden) = (ids[0], ids[1]);
+        let mut cx = cx(&mut game);
+        phase_out(&mut cx, &[me], Some(warden), false);
+        assert_eq!(waiting(&mut cx), [(me, Target::None, 1)]);
+        crate::ops::move_to(&mut cx, warden, Zone::graveyard(PlayerId(0)));
+        assert!(phase_in_returning(&mut cx));
+        assert_eq!(waiting(&mut cx), [(me, Target::None, 2)]);
+    }
+
+    fn banned(game: &mut Game, id: ObjectId) {
+        let timestamp = game.state.timestamp();
+        game.state.effect_push(ContinuousEffect { source: id, controller: PlayerId(0), timestamp,
+            affected: id, kind: EffectKind::CantPhaseOut, duration: Duration::EndOfTurn, words: Words::NONE });
+    }
+
+    /// CR 101.2: one that can't phase out stays in its controller's untap step and against an effect, and triggers nothing; what
+    /// would go with it stays too, and another permanent still goes. Once the effect has ended it phases out again.
+    #[test]
+    fn a_permanent_that_cant_phase_out_stays_until_the_effect_ends() {
+        let (mut game, ids) = board(&[&LISTENER, &AURA, &BEAR]);
+        let (me, aura, bear) = (ids[0], ids[1], ids[2]);
+        game.state.update_obj(aura, |o| o.attached_to = Some(me));
+        banned(&mut game, me);
+        let mut cx = cx(&mut game);
+        untap_step(&mut cx, PlayerId(0));
+        assert_eq!(cx.s().battlefield(), &[me, aura, bear]);
+        assert_eq!(waiting(&mut cx), []);
+        phase_out(&mut cx, &[me, bear], None, false);
+        assert_eq!(cx.s().battlefield(), &[me, aura]);
+        assert_eq!(cx.s().zone(Zone::PHASED_OUT), &[bear]);
+        cx.st().effects_retain(|_| false);
+        untap_step(&mut cx, PlayerId(0));
+        assert_eq!(cx.s().zone(Zone::PHASED_OUT), &[me, aura]);
+    }
+
+    /// CR 101.2, 702.26g: nor does one phase out indirectly.
+    #[test]
+    fn an_aura_that_cant_phase_out_stays_as_its_creature_goes() {
+        let (mut game, ids) = board(&[&BEAR, &AURA]);
+        let (bear, aura) = (ids[0], ids[1]);
+        game.state.update_obj(aura, |o| o.attached_to = Some(bear));
+        banned(&mut game, aura);
+        let mut cx = cx(&mut game);
+        phase_out(&mut cx, &[bear], None, false);
+        assert_eq!(cx.s().battlefield(), &[aura]);
+        assert_eq!(cx.s().zone(Zone::PHASED_OUT), &[bear]);
     }
 
     #[test]
