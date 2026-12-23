@@ -1,0 +1,45 @@
+# Whirlpool Warrior: "Each player shuffles the cards from their hand into their library, then draws that many cards." Bot2's
+# hand changes, and the Warrior, sacrificed as a cost, is gone.
+
+[Bot1 Deck]
+Whirlpool Warrior
+Island
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Memnite
+Island x16
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Whirlpool Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Whirlpool Warrior.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Mox Ruby
+Bot2.Hand != Lightning Bolt; Shock; Grizzly Bears; Hill Giant; Memnite; Island; Island
