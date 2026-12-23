@@ -1,0 +1,8 @@
+{
+  "name": "Valakut Fireboar",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Elemental Boar",
+  "power": 1,
+  "toughness": 7,
+  "oracleText": "Whenever this creature attacks, switch its power and toughness until end of turn."
+}
