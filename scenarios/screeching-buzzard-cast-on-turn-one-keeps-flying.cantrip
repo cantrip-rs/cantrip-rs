@@ -1,0 +1,27 @@
+# Screeching Buzzard, {3}{B} (CR 702.9b): it has flying. Bot1 pays {3}{B} with Black Lotus (BBB) and a Swamp on turn 1 and it is a 2/2 flier.
+
+[Bot1 Deck]
+Black Lotus
+Screeching Buzzard
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Screeching Buzzard.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Screeching Buzzard.Keywords = Flying
+Bot1.Battlefield.Screeching Buzzard.Power = 2
