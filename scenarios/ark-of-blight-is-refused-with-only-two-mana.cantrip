@@ -1,0 +1,44 @@
+# Ark of Blight's ability costs {3}. On turn 5 Bot1 taps its two Plains and the ability is refused as short by {1}
+# (the land is a legal target); after the third Plains is played and tapped, the ability is paid and Bot2's Island is destroyed.
+[Bot1 Deck]
+Plains
+Ark of Blight
+Plains x30
+
+[Bot2 Deck]
+Island
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ark of Blight.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Ark of Blight.Activate(Bot2.Battlefield.Island; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ark of Blight.Activate(Bot2.Battlefield.Island)
+? Bot1.Mana =
+? Bot1.Graveyard = Ark of Blight
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot1.Graveyard = Ark of Blight
