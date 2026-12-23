@@ -1,0 +1,57 @@
+# Dragon's Herald: the three sacrificed creatures pay the cost and the search finds a card named Hellkite Overlord. Two copies are in
+# the library: both at once are refused ("a card"), one enters untapped, and the library is shuffled (CR 701.23).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Island
+Dragon's Herald
+Bog Rats
+Llanowar Elves
+Island x5
+Hellkite Overlord
+Hellkite Overlord
+Island x10
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon's Herald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dragon's Herald.Activate(Ability: Search your library)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hellkite Overlord; Hellkite Overlord)
+Bot1.Search(Hellkite Overlord)
+
+[Expect]
+Bot1.Battlefield.Hellkite Overlord.Tapped = false
+Bot1.Battlefield.Hellkite Overlord#2 = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 3
+Bot1.Shuffles = 1

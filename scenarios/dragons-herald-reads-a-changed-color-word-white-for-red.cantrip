@@ -1,0 +1,68 @@
+# Sleight of Mind changes Dragon's Herald's color word from red to white (CR 612.2): its cost now asks for a black, a white and a
+# green creature. Bog Rats (black), Savannah Lions (white) and Llanowar Elves (green) are sacrificed, and the search finds nothing.
+
+[Bot1 Deck]
+Mountain
+Dragon's Herald
+Swamp
+Plains
+Bog Rats
+Savannah Lions
+Forest
+Llanowar Elves
+Island x30
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Sleight of Mind
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Dragon's Herald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Dragon's Herald)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Red)
+Bot2.Colors(White)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Bog Rats.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Dragon's Herald.Activate(Ability: Search your library)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Choose(Bog Rats; Savannah Lions; Llanowar Elves)
+! Bot1.Search(Island)
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Dragon's Herald.Tapped = true
