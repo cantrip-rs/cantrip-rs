@@ -1,0 +1,52 @@
+# Vohar, Vodalian Desecrator: on turn 5 the loot discards Lightning Bolt (an instant) into the graveyard, so Bot2 loses 1 and Bot1 gains 1.
+# Then, as a sorcery, Bot1 pays {2} and sacrifices Vohar to let itself cast the Bolt from the graveyard this turn; with a Mountain it casts
+# it at Bot2 for 3 (Bot2 20 to 19 to 16). The Bolt is exiled as it leaves the stack, and Vohar is in the graveyard.
+
+[Bot1 Deck]
+Island
+Swamp
+Vohar, Vodalian Desecrator
+Island
+Swamp
+Lightning Bolt
+Mountain
+Island
+Swamp
+Mountain
+Island x5
+Lightning Bolt x2
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vohar, Vodalian Desecrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Vohar, Vodalian Desecrator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Vohar, Vodalian Desecrator.Activate(Ability: {2}; Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Life = 16
+? Bot1.Life = 21
+? Bot1.Graveyard = Vohar, Vodalian Desecrator

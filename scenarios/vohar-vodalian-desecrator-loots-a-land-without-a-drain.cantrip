@@ -1,0 +1,42 @@
+# Vohar, Vodalian Desecrator in a game of two: the loot discards a Swamp, which is not an instant or sorcery, so nothing drains and
+# both players stay at 20. Turn 3 Bot1 casts Vohar with an Island and a Swamp; turn 5 it loots (the draw is a Mountain) and discards a Swamp.
+
+[Bot1 Deck]
+Island
+Swamp
+Vohar, Vodalian Desecrator
+Island
+Swamp
+Lightning Bolt
+Mountain
+Island
+Swamp
+Mountain
+Island x5
+Lightning Bolt x2
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vohar, Vodalian Desecrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vohar, Vodalian Desecrator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Life = 20
+? Bot1.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Vohar, Vodalian Desecrator",
+  "manaCost": "{U}{B}",
+  "type": "Legendary Creature — Phyrexian Merfolk Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Draw a card, then discard a card. If you discarded an instant or sorcery card this way, each opponent loses 1 life and you gain 1 life.\n{2}, Sacrifice Vohar: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery."
+}

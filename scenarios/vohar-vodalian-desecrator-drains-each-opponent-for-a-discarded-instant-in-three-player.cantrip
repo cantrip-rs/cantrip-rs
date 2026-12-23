@@ -1,0 +1,52 @@
+# Vohar, Vodalian Desecrator in a game of three: looting away Lightning Bolt (an instant) makes each opponent lose 1 and Bot1 gain 1,
+# so Bot2 and Bot3 go to 19 and Bot1 to 21. Turn 1 Bot1 plays an Island; turn 4 it plays a Swamp and casts Vohar with the Island and
+# the Swamp; turn 7 it plays an Island and loots. The loot draws a Mountain and Bot1 discards Lightning Bolt.
+
+[Bot1 Deck]
+Island
+Swamp
+Vohar, Vodalian Desecrator
+Island
+Swamp
+Lightning Bolt
+Mountain
+Island
+Swamp
+Mountain
+Island x5
+Lightning Bolt x2
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vohar, Vodalian Desecrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Vohar, Vodalian Desecrator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Life = 21
