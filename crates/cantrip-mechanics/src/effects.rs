@@ -3018,18 +3018,41 @@ pub fn tap_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem) -
 /// "Tap [up to N] target [permanents]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a,
 /// 608.2b): the targets still legal are tapped together, then each is held tapped through the next untap step of whoever controls
 /// it as that step comes, one already tapped included; with none chosen it does nothing.
+/// Frost Lynx, Frost Titan (any permanent), Stensia Innkeeper (a land) and other creatures print it as an enters ability.
 /// Tamiyo, Compleated Sage (up to one artifact or creature), Tamiyo, Field Researcher (up to two nonland permanents), Chilling
 /// Grasp, Permafrost Trap and Snow Day (up to two creatures), Ojutai's Breath and Abominable Treefolk (one creature) and Berg Strider (if snow
 /// mana was spent) print it.
 pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
-    g.tap_together(&permanents);
+    tap_these_and_keep_them_tapped(g, item, &permanents);
+    Ok(())
+}
+
+/// "Tap [these permanents]. They don't untap during their controllers' next untap steps." (CR 701.26a, 502.3, 611.2a): the
+/// permanents the card gathers are tapped together, then each is held tapped through the next untap step of whoever controls
+/// it as that step comes, one already tapped included. Breaching Leviathan (all nonblue creatures) and Dragon Turtle (itself
+/// and its target) print it; `tap_and_keep_tapped` does it to the targets.
+pub fn tap_these_and_keep_them_tapped(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId]) {
+    g.tap_together(permanents);
     g.end_sentence();
     instruction(g, |g| {
-        for &permanent in &permanents {
+        for &permanent in permanents {
             g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
         }
     });
+}
+
+/// "Tap all other creatures" (CR 701.26a): every creature on the battlefield but this one, whoever controls it, tapped
+/// together. Shrieking Mogg and Thundermare print it.
+pub fn tap_all_other_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| id != item.object && g.chars(id).is(CardType::Creature))
+        .collect();
+    g.tap_together(&creatures);
     Ok(())
 }
 
@@ -3046,6 +3069,29 @@ pub fn tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub fn untap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
     g.untap_together(&permanents);
+    Ok(())
+}
+
+/// "Tap target creature. It doesn't untap during its controller's untap step for as long as you control [this creature]."
+/// (CR 502.3, 611.2b): it ends the first time this creature is gone or another player controls it, and never comes back (the
+/// rulings); if it has already left or changed hands as this resolves, the target is still tapped but untaps normally. With no
+/// target chosen ("up to one") it does nothing. Ty Lee, Chi Blocker, Tidebinder Mage and Dungeon Geists print it.
+pub fn tap_target_while_you_control_source(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.tap(creature);
+    g.end_sentence();
+    g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::WhileSourceControlled);
+    Ok(())
+}
+
+/// "You may tap target creature" (CR 608.2d, 608.2b): the target is read as the ability resolves, and only if it is still legal
+/// is its controller asked whether to tap it (a plain "you may"). Nothing is asked when no target was chosen or it is gone.
+/// Niblis of the Mist, Somnomancer and Leonin Snarecaster print it.
+pub fn may_tap_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may_this_card(g, item, Purpose::Optional)? {
+        g.tap(creature);
+    }
     Ok(())
 }
 

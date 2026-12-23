@@ -1540,11 +1540,11 @@ static WARD_DISCARD_AT_RANDOM: WardWords =
 pub use cantrip_api::intrinsic::ward;
 
 /// Ward's mana and life cost, paid or not (CR 702.21a, 118.12a): the payer may pay `mana` generic mana and `life` life
-/// when they have that much life (CR 119.4), in one payment, and the spell or ability that targeted is countered unless
-/// they do.
+/// when they have that much life (CR 119.4; 0 life can always be paid, CR 119.4b), in one payment, and the spell or ability that
+/// targeted is countered unless they do.
 fn ward_pay_mana_and_life(g: &mut dyn Game, item: &StackItem, mana: u32, life: u32) -> Result<(), Suspend> {
     let payer = PlayerId(item.data[0] as u8);
-    let paid = g.state().player(payer).life >= life as i32
+    let paid = (life == 0 || g.state().player(payer).life >= life as i32)
         && g.may_pay_worded(g.item_asker(item, payer), ward_targeted_by(item), Cost::mana(generic(mana)).plus_life(life), crate::countered_unless_paid(item.subject))?;
     if !paid {
         ward_counter(g, item);
@@ -1554,6 +1554,13 @@ fn ward_pay_mana_and_life(g: &mut dyn Game, item: &StackItem, mana: u32, life: u
 
 fn ward_pay_life(g: &mut dyn Game, item: &StackItem, life: u32) -> Result<(), Suspend> {
     ward_pay_mana_and_life(g, item, 0, life)
+}
+
+/// "Counter that spell or ability unless its controller pays {N}" (CR 118.12a, 701.6a) after a trigger on "becomes the target of
+/// a spell or ability an opponent controls" whose event carries what `ward_matches` does: ward's payment and counter on a card
+/// that does not print ward. Diffusion Sliver and Frost Titan print it with {2}.
+pub fn counter_that_spell_or_ability_unless_its_controller_pays<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    ward_pay_mana_and_life(g, item, u32::from(N), 0)
 }
 
 fn ward_mana_and_life_effect<const MANA: u8, const LIFE: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
