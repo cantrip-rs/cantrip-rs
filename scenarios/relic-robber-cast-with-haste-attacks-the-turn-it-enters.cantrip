@@ -1,0 +1,42 @@
+# Relic Robber (2/2 haste, {2}{R}): cast on turn 5 with three Mountains, it is not summoning sick and attacks the same turn. Bot2 has no blocker,
+# so it takes 2 (20 to 18) and the 0/1 Goblin Construct token is Bot2's. Without haste the attack would be refused.
+
+[Bot1 Deck]
+Mountain x3
+Relic Robber
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Relic Robber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Relic Robber.SummoningSick = false
+Bot1.Attack(Relic Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Forest; Goblin Construct Token

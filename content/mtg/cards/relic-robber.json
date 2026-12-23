@@ -1,0 +1,11 @@
+{
+  "name": "Relic Robber",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhenever this creature deals combat damage to a player, that player creates a 0/1 colorless Goblin Construct artifact creature token with \"This token can't block\" and \"At the beginning of your upkeep, this token deals 1 damage to you.\"",
+  "keywords": [
+    "Haste"
+  ]
+}
