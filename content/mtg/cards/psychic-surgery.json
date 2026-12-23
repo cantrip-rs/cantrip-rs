@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Surgery",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent shuffles their library, you may look at the top two cards of that library. You may exile one of those cards. Then put the rest on top of that library in any order."
+}

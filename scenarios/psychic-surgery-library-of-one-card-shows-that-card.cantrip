@@ -1,0 +1,43 @@
+# Psychic Surgery: Bot2's library holds a Swamp and a Shock when it searches with Evolving Wilds, so one card is left
+# after the shuffle. Bot1 looks at that one card (CR 609.3) and exiles it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Psychic Surgery
+Evolving Wilds
+Island x16
+
+[Bot2 Deck]
+Evolving Wilds
+Island x7
+Shock
+Swamp
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychic Surgery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Swamp)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Shock)
+
+[Expect]
+Bot1.Looked = Shock
+Exile = Shock
+Bot2.Library.Count = 0
