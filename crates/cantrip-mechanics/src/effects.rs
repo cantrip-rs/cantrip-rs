@@ -350,6 +350,16 @@ pub fn target_creature_explores(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+/// "It explores" or "that creature explores" of the creature a trigger is about (CR 701.44a), "whenever a creature you control
+/// enters" for one: it explores even if it has left the battlefield by then (CR 701.44c). Path of Discovery and Captain Kathryn
+/// Janeway print it.
+pub fn subject_explores(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject {
+        crate::explore(g, creature)?;
+    }
+    Ok(())
+}
+
 /// "Target creature gets +`P`/+`T` and gains haste until end of turn" (CR 611.2a, 702.10): one instruction, the creature
 /// being the ability's first target; nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Wild Ride
 /// (+3/+0), Fame (+2/+0) and Kavaron Turbodrone (+1/+1) print it.
