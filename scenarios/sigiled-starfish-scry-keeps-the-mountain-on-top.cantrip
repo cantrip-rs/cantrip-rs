@@ -1,0 +1,38 @@
+# Sigiled Starfish {1}{U}, 0/3: "{T}: Scry 1." Mox Sapphire and Mox Jet pay for it on turn 1. On turn 3 Bot1 draws the Forest, then
+# taps the Starfish: the top card is the Mountain, and Bot1 keeps it on top (CR 701.22a). Library 22 after the draw.
+
+[Bot1 Deck]
+Sigiled Starfish
+Mox Sapphire
+Mox Jet
+Island x4
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sigiled Starfish.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sigiled Starfish.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+
+[Expect]
+Bot1.Battlefield.Sigiled Starfish.Toughness = 3
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 22
+Bot1.Hand.Count = 5
