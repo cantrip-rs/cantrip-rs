@@ -1,0 +1,42 @@
+# Charge Across the Araba: "any number" of Plains includes none (CR 608.2d). Bot1 returns none, and Memnite stays 1/1.
+
+[Bot1 Deck]
+Plains
+Memnite
+Black Lotus
+Mox Pearl
+Sol Ring
+Charge Across the Araba
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Charge Across the Araba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Plains; Memnite; Mox Pearl; Sol Ring
+Bot1.Graveyard = Charge Across the Araba; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
