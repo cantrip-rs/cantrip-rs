@@ -1,0 +1,44 @@
+# Willow Geist #1 is bolted on turn 2, so its death gains Bot1 1 life (20 -> 21). Bot2's Tormod's Crypt then exiles Bot1's graveyard (Willow #1) on turn 4, and Willow #2 gets one +1/+1 counter: it is a 2/2 (CR 603.2c, 122.1).
+[Bot1 Deck]
+Forest
+Willow Geist
+Willow Geist
+Forest x18
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Tormod's Crypt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Willow Geist)
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Willow Geist.Power = 2
+Bot1.Battlefield.Willow Geist.Toughness = 2

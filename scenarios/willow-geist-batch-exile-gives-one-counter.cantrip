@@ -1,0 +1,64 @@
+# Two cards leave Bot1's graveyard in one batch: Tormod's Crypt exiles Willow Geist #1 and Savannah Lions together on turn 6. Willow Geist #2 gets ONE +1/+1 counter for the batch (CR 603.10a), so it is a 2/2, not a 3/3. Willow #1's bolt death also gives Bot1 1 life (20 -> 21).
+
+[Bot1 Deck]
+Forest
+Plains
+Willow Geist
+Willow Geist
+Savannah Lions
+Forest x17
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Tormod's Crypt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Willow Geist)
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Willow Geist.Power = 2
+Bot1.Battlefield.Willow Geist.Toughness = 2
