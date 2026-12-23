@@ -1,0 +1,43 @@
+# Ouphe Vandals, "Counter target activated ability from an artifact source" (CR 113.7, 115.1): Prodigal Sorcerer is no artifact,
+# so with green mana ready its ability can't be targeted, and it deals 1 damage to Bot1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Ouphe Vandals
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ouphe Vandals.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Ouphe Vandals.Activate(Stack.Prodigal Sorcerer)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Ouphe Vandals.Types = Creature
