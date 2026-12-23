@@ -1,0 +1,25 @@
+# Shambling Vent enters tapped on turn 1. On turn 3 it is an untapped land and no creature, and it taps for {W}.
+
+[Bot1 Deck]
+Shambling Vent
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Shambling Vent.Play
+? Bot1.Battlefield.Shambling Vent.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shambling Vent.Activate(Color: White)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Shambling Vent.Types = Land
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Shambling Vent.Types = Land
+Bot2.Life = 20

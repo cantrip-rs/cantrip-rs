@@ -1,0 +1,48 @@
+# Shambling Vent enters tapped on turn 1. On turn 3 it taps for {B}. On turn 7 Plains, Swamp and Plains pay {1}{W}{B} and it
+# attacks as a 2/3 white-and-black Elemental with lifelink: Bot2 takes 2 and Bot1 gains 2 (20 to 22). On turn 9 it is only a
+# land again.
+
+[Bot1 Deck]
+Shambling Vent
+Plains
+Swamp
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Shambling Vent.Play
+? Bot1.Battlefield.Shambling Vent.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Shambling Vent.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Shambling Vent.Activate(Ability: {1}{W}{B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Shambling Vent.Types = Land; Creature
+? Bot1.Battlefield.Shambling Vent.Subtypes = Elemental
+? Bot1.Battlefield.Shambling Vent.Colors = Black; White
+? Bot1.Battlefield.Shambling Vent.Power = 2
+? Bot1.Battlefield.Shambling Vent.Toughness = 3
+? Bot1.Battlefield.Shambling Vent.Keywords = Lifelink
+Bot1.Attack(Shambling Vent > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Shambling Vent.Types = Land
+
+[Expect]
+Turn = 9
+Bot2.Life = 18
+Bot1.Life = 22
