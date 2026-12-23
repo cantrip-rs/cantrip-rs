@@ -1,0 +1,59 @@
+# Eldrazi Confluence with modes 1, 2 and 3: Wall of Stone (0/8) gets +3/-3 until end of turn and is a 3/5 (CR 613.4c), and is 0/8 again
+# on the next turn (CR 514.2). The untapped Mox Pearl is exiled and returns tapped as a new object (CR 400.7). A four-mode choice is
+# refused first (CR 700.2d: exactly three modes; a mode may repeat).
+
+[Bot1 Deck]
+Mountain x2
+Wastes x2
+Mox Pearl
+Wall of Stone
+Eldrazi Confluence
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Wastes#1.Activate
+Bot1.Battlefield.Wastes#2.Activate
+Bot1.Hand.Eldrazi Confluence.Cast
+! Bot1.Modes(1; 2; 3; 3)
+Bot1.Modes(1; 2; 3)
+Bot1.Target(Wall of Stone)
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Stone.Power = 3
+? Bot1.Battlefield.Wall of Stone.Toughness = 5
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Wall of Stone.Power = 0
+Bot1.Battlefield.Wall of Stone.Toughness = 8
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Eldrazi Confluence
+Exile.Count = 0
