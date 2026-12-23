@@ -1,0 +1,38 @@
+# Silhana Wayfinder: of the top four, Serra Angel (a creature) and Island (a land) are eligible, and Opt and Mox Ruby are not. Savannah Lions
+# (a creature) is the fifth card, which Silhana does not look at, so choosing it is refused. Bot1 puts Serra Angel on top; the rest go to the
+# bottom in random order, so the library keeps its six cards with Serra Angel on top.
+
+[Bot1 Deck]
+Silhana Wayfinder
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Opt
+Serra Angel
+Island
+Mox Ruby
+Savannah Lions
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Silhana Wayfinder.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Savannah Lions)
+Bot1.Choose(Serra Angel)
+
+[Expect]
+Bot1.Library = Serra Angel; Savannah Lions; Forest; Mox Ruby; Opt; Island
+Bot1.Library.Count = 6
+Bot1.Revealed = Serra Angel
+Bot1.Hand.Count = 5
