@@ -563,6 +563,15 @@ pub fn you_gain_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> 
     }
 }
 
+/// "Whenever you complete a dungeon" (CR 309.7): this ability's controller completes one, which happens as the dungeon card is removed
+/// from the game, its last room's ability having left the stack (CR 704.5t). Loot Dispute and Dungeon Crawler print it.
+fn you_complete_a_dungeon(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::DungeonCompleted { player } if *player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you get one or more {E}" (CR 107.14, 122.1, 603.2): one trigger for each time energy counters are put on the
 /// source's controller - each placement is one `Event::PlayerCountersPut` of energy, however many it puts, as many as the
 /// replacement effects left (CR 614.1a) - and none when none are put. Paying {E} (CR 107.14) is not getting it, and an
@@ -3824,6 +3833,8 @@ pub const A_PLAYER_DRAWS_A_CARD: Trigger = when_asked(EventMask::DREW, a_player_
 pub const YOU_GAIN_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_gain_life);
 pub const YOU_LOSE_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_lose_life);
 pub const YOU_GAIN_OR_LOSE_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_gain_or_lose_life);
+/// "Whenever you complete a dungeon" (`you_complete_a_dungeon`).
+pub const YOU_COMPLETE_A_DUNGEON: Trigger = when_asked(EventMask::DUNGEON_COMPLETED, you_complete_a_dungeon);
 /// "Whenever you get one or more {E}" (`you_get_energy`).
 pub const YOU_GET_ENERGY: Trigger = when_asked(EventMask::PLAYER_COUNTERS, you_get_energy);
 /// "Whenever you put one or more +1/+1 counters on this creature" (`you_put_plus_one_counters_on_this`).
