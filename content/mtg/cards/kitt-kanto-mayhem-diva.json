@@ -1,0 +1,8 @@
+{
+  "name": "Kitt Kanto, Mayhem Diva",
+  "manaCost": "{1}{R}{G}{W}",
+  "type": "Legendary Creature — Cat Bard Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Kitt Kanto enters, create a 1/1 green and white Citizen creature token.\nAt the beginning of combat on each player's turn, you may tap two untapped creatures you control. When you do, target creature that player controls gets +2/+2 and gains trample until end of turn. Goad that creature."
+}
