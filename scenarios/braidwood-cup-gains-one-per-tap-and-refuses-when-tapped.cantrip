@@ -1,0 +1,46 @@
+# Braidwood Cup ({3}): "{T}: You gain 1 life." Bot1 casts three moxes and the Cup on turn 1, taps it (20 -> 21), and is refused a second tap while
+# it is tapped. Untapped again on turn 3, the Cup gains 1 more (-> 22).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Braidwood Cup
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Braidwood Cup.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Braidwood Cup.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+! Bot1.Battlefield.Braidwood Cup.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Braidwood Cup.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
