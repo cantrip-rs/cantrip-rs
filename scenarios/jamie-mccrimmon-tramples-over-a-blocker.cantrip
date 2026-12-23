@@ -1,0 +1,35 @@
+# Jamie, a 2/2 with trample, is blocked by the 1/1 Memnite: 1 damage is enough for it and 1 goes to Bot2 (CR 702.19b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Jamie McCrimmon
+Forest x16
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jamie McCrimmon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jamie McCrimmon)
+Bot2.Block(Memnite > Jamie McCrimmon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
