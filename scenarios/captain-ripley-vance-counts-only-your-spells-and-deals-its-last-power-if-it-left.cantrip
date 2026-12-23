@@ -1,0 +1,59 @@
+# Captain Ripley Vance: on turn 2 Bot2 casts three spells; they are not Bot1's and nothing triggers. On turn 3 Bot1's third
+# spell triggers Ripley, whom Bot2 returns to hand in response: no counter, and 3 damage, her power as she last existed on
+# the battlefield (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Captain Ripley Vance
+Memnite
+Memnite
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Ornithopter
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Captain Ripley Vance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Captain Ripley Vance)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Captain Ripley Vance.Power = 3
