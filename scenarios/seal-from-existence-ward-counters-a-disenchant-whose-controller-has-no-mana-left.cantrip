@@ -1,0 +1,47 @@
+# Ward {3} (CR 702.21a): when Bot2 targets the enchantment with Disenchant, Bot2 must pay {3} or the Disenchant is countered. Bot2 spent its only
+# two mana on turn 4 on the Disenchant itself, so it can't pay and the enchantment stays on the battlefield.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Ruby
+Ornithopter
+Seal from Existence
+Plains x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seal from Existence.Cast
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Seal from Existence)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Plains; Plains; Mox Pearl; Mox Ruby; Ornithopter; Seal from Existence
+Bot2.Graveyard = Disenchant
