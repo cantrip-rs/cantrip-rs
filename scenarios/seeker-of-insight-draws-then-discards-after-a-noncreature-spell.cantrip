@@ -1,0 +1,46 @@
+# Seeker of Insight, "{T}: Draw a card, then discard a card. Activate only if you've cast a noncreature spell this turn." Turn 1 Bot1 casts
+# Mox Sapphire, then the Seeker with Mox Sapphire and an Island. On turn 3 Bot1 casts Mox Jet (a noncreature spell, CR 601.2i) and then taps
+# the Seeker: it draws Lightning Bolt and discards Giant Growth (CR 121.1, 701.9a, 602.5b).
+
+[Bot1 Deck]
+Seeker of Insight
+Island
+Island
+Mox Sapphire
+Mox Jet
+Forest
+Mountain
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Seeker of Insight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Seeker of Insight.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth)
+
+[Expect]
+Bot1.Battlefield = Island; Island; Mox Jet; Mox Sapphire; Seeker of Insight
+Bot1.Graveyard = Giant Growth
+Bot1.Hand = Forest; Lightning Bolt; Mountain
+Bot1.Life = 20
