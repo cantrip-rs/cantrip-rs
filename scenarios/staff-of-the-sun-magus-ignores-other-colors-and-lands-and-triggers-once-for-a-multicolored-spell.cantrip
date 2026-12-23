@@ -1,0 +1,50 @@
+# Staff of the Sun Magus: a Mountain entering and a red spell (Raging Goblin) put nothing on the stack.
+# Hallowed Fountain is a nonbasic land with the Plains type: it enters on turn 3 and gains 1 (20 -> 21).
+# Dryad Militant is white and green, one white spell: cast on turn 5 it triggers once and gains 1 (-> 22).
+
+[Bot1 Deck]
+Black Lotus
+Staff of the Sun Magus
+Mox Ruby
+Mountain
+Raging Goblin
+Dryad Militant
+Hallowed Fountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Staff of the Sun Magus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Hand.Hallowed Fountain.Play
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T5 Bot1.Main1]
+Bot1.Battlefield.Hallowed Fountain.Activate(Ability: {W})
+Bot1.Hand.Dryad Militant.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
