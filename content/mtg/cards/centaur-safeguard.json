@@ -1,0 +1,8 @@
+{
+  "name": "Centaur Safeguard",
+  "manaCost": "{2}{G/W}",
+  "type": "Creature — Centaur Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "({G/W} can be paid with either {G} or {W}.)\nWhen this creature dies, you may gain 3 life."
+}
