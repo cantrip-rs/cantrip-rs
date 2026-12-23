@@ -1,0 +1,84 @@
+# Lurking Chupacabra (2/3): "Whenever a creature you control explores, target creature an opponent controls gets -2/-2 until end of turn."
+# Turn 1 Bot1 casts four moxen and Chupacabra, as in the Grizzly Bears case. Bot2 casts Alquist Proft (3/3, {1}{W}{U}) on turn 2 with its
+# three moxen, so Bot2's only creature is a 3/3. On turn 3 Bot1's Emissary explores (a land to hand), Chupacabra's trigger gives Alquist
+# -2/-2: it survives as a 1/1, and on turn 4 it is a 3/3 again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lurking Chupacabra
+Emissary of Sunrise
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Alquist Proft, Master Sleuth
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lurking Chupacabra.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Alquist Proft, Master Sleuth.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Emissary of Sunrise.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Alquist Proft, Master Sleuth.Power = 1
+? Bot2.Battlefield.Alquist Proft, Master Sleuth.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Alquist Proft, Master Sleuth.Power = 3
+Bot2.Battlefield.Alquist Proft, Master Sleuth.Toughness = 3
+Bot2.Graveyard.Count = 0
+Bot1.Revealed = Plains
+Bot1.Battlefield.Emissary of Sunrise.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

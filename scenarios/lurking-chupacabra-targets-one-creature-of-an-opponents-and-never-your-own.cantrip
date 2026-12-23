@@ -1,0 +1,51 @@
+# Lurking Chupacabra: "target creature an opponent controls". Enter the Unknown makes Memnite explore the Swamp; the trigger cannot take Bot1's own Memnite, and of
+# Bot2's two creatures it takes the Ornithopter (0/2), which dies, while Bot2's Memnite (1/1) lives.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Memnite
+Lurking Chupacabra
+Enter the Unknown
+Island
+Island
+Swamp
+Island x11
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lurking Chupacabra.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Enter the Unknown.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Stack.Count = 0
