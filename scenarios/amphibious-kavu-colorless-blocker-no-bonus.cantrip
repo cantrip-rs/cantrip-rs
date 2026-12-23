@@ -1,0 +1,27 @@
+# Amphibious Kavu blocked by Ornithopter (colourless): the bonus needs a blue or black creature, so it stays 2/2 (CR 509.1h, 613.4c).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Amphibious Kavu
+Forest x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Amphibious Kavu.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amphibious Kavu > Bot2)
+Bot2.Block(Ornithopter > Amphibious Kavu)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amphibious Kavu.Power = 2

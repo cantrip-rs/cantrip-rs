@@ -1,0 +1,34 @@
+# Amphibious Kavu blocked by Bay Falcon (blue): +3/+3 until end of turn, so it is 5/5 while blocked (CR 509.1h, 603.2, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Amphibious Kavu
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Island
+Bay Falcon
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Amphibious Kavu.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Bay Falcon.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amphibious Kavu > Bot2)
+Bot2.Block(Bay Falcon > Amphibious Kavu)
+? Bot1.Battlefield.Amphibious Kavu.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amphibious Kavu.Power = 5
+? Bot1.Battlefield.Amphibious Kavu.Toughness = 5

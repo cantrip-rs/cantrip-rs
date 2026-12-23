@@ -1,0 +1,45 @@
+# Both color words of Amphibious Kavu's text can be changed (CR 612.2). Bot1 changes "blue" to "white" with Sleight of Mind, and
+# the Kavu, blocked by Savannah Lions (white), gets +3/+3.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Amphibious Kavu
+Mox Sapphire
+Sleight of Mind
+Forest x22
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Amphibious Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Amphibious Kavu)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(White)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amphibious Kavu > Bot2)
+Bot2.Block(Savannah Lions > Amphibious Kavu)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amphibious Kavu.Power = 5
+? Bot1.Battlefield.Amphibious Kavu.Toughness = 5

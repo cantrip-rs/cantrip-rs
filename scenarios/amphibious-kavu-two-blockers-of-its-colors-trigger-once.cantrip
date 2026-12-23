@@ -1,0 +1,46 @@
+# Amphibious Kavu blocked by Muck Rats (black) and Flying Men (blue): "one or more blue or black creatures" triggers once for
+# the whole block, so it gets +3/+3 once and is 5/5. It is 2/2 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Amphibious Kavu
+Forest x24
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Muck Rats
+Flying Men
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Amphibious Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+Bot2.Hand.Flying Men.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amphibious Kavu > Bot2)
+Bot2.Block(Muck Rats > Amphibious Kavu; Flying Men > Amphibious Kavu)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Amphibious Kavu.Power = 5
+? Bot1.Battlefield.Amphibious Kavu.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Amphibious Kavu.Power = 2
+? Bot1.Battlefield.Amphibious Kavu.Toughness = 2
