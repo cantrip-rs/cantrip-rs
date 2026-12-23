@@ -1,0 +1,48 @@
+# Silklash Spider's ability ({X}{G}{G}) has no {T}, so it is activated on the turn the Spider is cast; {U}{U}{U} pays no
+# {G}{G}. With X 1 it deals 1 damage to each creature with flying: Bot1's own Ornithopter is dealt 1, the Spider none.
+
+[Bot1 Deck]
+Silklash Spider
+Black Lotus x3
+Mox Emerald
+Forest
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Silklash Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Silklash Spider.Activate(X: 1; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Silklash Spider.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Silklash Spider.Damage = 0
+Bot1.Life = 20
