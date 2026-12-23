@@ -1,0 +1,11 @@
+{
+  "name": "Viashino Cutthroat",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Lizard",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Haste\nAt the beginning of the end step, return this creature to its owner's hand.",
+  "keywords": [
+    "Haste"
+  ]
+}
