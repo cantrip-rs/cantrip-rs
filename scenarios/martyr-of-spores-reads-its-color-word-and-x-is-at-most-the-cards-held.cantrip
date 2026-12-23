@@ -1,0 +1,49 @@
+# Sleight of Mind changes Martyr of Spores's "green" to "black" (CR 612.2). With two Dark Rituals and a Grizzly Bears in hand X
+# = 3 is refused, since only the two black cards can be revealed. With X = 1 the Bears may not be the card revealed; a Dark
+# Ritual is, and Memnite is 2/2 until the turn ends.
+
+[Bot1 Deck]
+Forest
+Martyr of Spores
+Memnite
+Sleight of Mind
+Dark Ritual
+Dark Ritual
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Martyr of Spores.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Martyr of Spores)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Martyr of Spores.Activate(X: 1; Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Martyr of Spores.Activate(X: 3; Bot1.Battlefield.Memnite)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Dark Ritual)
+? Bot1.Revealed = Dark Ritual
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
