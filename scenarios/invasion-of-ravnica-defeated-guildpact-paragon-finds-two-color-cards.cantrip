@@ -1,0 +1,83 @@
+# Defeated by Ball Lightning, Invasion of Ravnica is cast as Guildpact Paragon, 5/5. A spell of one color (Shock) does
+# nothing; Lightning Helix, red and white, lets Bot1 look at the top six cards and take a card of exactly two colors (CR
+# 105.2, 701.20a): the green Grizzly Bears is refused, only one of two Watchwolves may be taken, and it is revealed; the
+# other five go to the bottom. For a second Helix Bot1 takes nothing, though a third Watchwolf is there.
+
+[Bot1 Deck]
+Invasion of Ravnica
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Pearl
+Lightning Helix
+Mountain
+Shock
+Grizzly Bears
+Watchwolf
+Forest
+Forest
+Watchwolf
+Memnite
+Lightning Helix
+Watchwolf
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasion of Ravnica.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Ravnica)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+! Bot1.Arrange(Grizzly Bears | Watchwolf; Forest; Forest; Watchwolf; Memnite)
+! Bot1.Arrange(Watchwolf; Watchwolf | Grizzly Bears; Forest; Forest; Memnite)
+Bot1.Arrange(Watchwolf | Grizzly Bears; Forest; Forest; Watchwolf; Memnite)
+[T5 Bot1.Main2]
+? Bot1.Revealed = Watchwolf
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot1.Arrange(| Watchwolf; Plains; Plains; Plains; Plains; Plains)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Watchwolf
+Bot2.Life = 12
+Bot1.Battlefield.Guildpact Paragon.Power = 5
+Bot1.Battlefield.Guildpact Paragon.Toughness = 5
