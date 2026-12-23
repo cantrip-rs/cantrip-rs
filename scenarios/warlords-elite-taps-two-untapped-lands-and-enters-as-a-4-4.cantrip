@@ -1,0 +1,54 @@
+# Warlord's Elite ({2}{W}, 4/4): "As an additional cost to cast this spell, tap two untapped artifacts, creatures, and/or lands
+# you control." (CR 601.2b, 118.3). On turn 9 Bot1 has five Plains. Three are tapped for the {2}{W}, and the other two, both
+# untapped, are the cost, so the Elite comes in as a 4/4 with those two tapped.
+
+[Bot1 Deck]
+Plains x5
+Warlord's Elite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Warlord's Elite.Cast
+Bot1.Choose(Plains#4; Plains#5)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Warlord's Elite.Power = 4
+Bot1.Battlefield.Warlord's Elite.Toughness = 4
+Bot1.Battlefield.Plains#4.Tapped = true
+Bot1.Battlefield.Plains#5.Tapped = true
