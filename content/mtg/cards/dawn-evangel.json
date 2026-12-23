@@ -1,0 +1,8 @@
+{
+  "name": "Dawn Evangel",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever a creature dies, if an Aura you controlled was attached to it, return target creature card with mana value 2 or less from your graveyard to your hand."
+}

@@ -1,0 +1,51 @@
+# "Whenever a creature dies" is any player's: Bot1's Holy Strength is on Bot2's Memnite when Lightning Bolt kills it. The target is a card
+# in Bot1's graveyard, so Memnite in Bot2's is refused and Grizzly Bears returns.
+
+[Bot1 Deck]
+Black Lotus
+Dawn Evangel
+Black Lotus
+Buried Alive
+Holy Strength
+Mox Ruby
+Lightning Bolt
+Grizzly Bears
+Elvish Mystic
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Dawn Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears; Elvish Mystic)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Grizzly Bears
+Bot2.Graveyard = Memnite
