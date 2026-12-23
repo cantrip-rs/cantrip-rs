@@ -1,0 +1,57 @@
+# Bot1 loses 2 life, draws two cards and wins the clash (Grizzly Bears against a land), so it does it all again: 2 more life, the kept
+# Bears and Hill Giant drawn. The second clash is a tie of lands, and the process ends. {W}{R}{G}{U} can't pay {3}{B};
+# {W}{R}{G}{B} pays it exactly.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Hoarder's Greed
+Island x4
+Grizzly Bears
+Hill Giant
+Plains x2
+
+[Bot2 Deck]
+Island x8
+Swamp x3
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hoarder's Greed.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hoarder's Greed.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Hand.Count = 4
+Bot1.Decline
+Bot2.Accept
+? Bot1.Life = 16
+Bot1.Accept
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand = Island; Island; Island; Island; Grizzly Bears; Hill Giant
+Bot1.Library = Plains; Plains
+Bot1.Graveyard = Hoarder's Greed
+Bot2.Library = Swamp; Swamp; Swamp
