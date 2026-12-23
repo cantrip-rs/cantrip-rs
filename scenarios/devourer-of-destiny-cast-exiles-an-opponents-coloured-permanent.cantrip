@@ -1,0 +1,74 @@
+# Kept hidden, Devourer of Destiny looks at nothing. On turn 3 seven coloured mana can't pay {5}{C}{C}; with Sol Ring's {C}{C}
+# they can. Casting it exiles target permanent that's one or more colors, while the 6/6 is still on the stack: Forest, Memnite and
+# Mox Jet have no color, and of Llanowar Elves and Exploration Bot1 takes Bot2's Exploration.
+
+[Bot1 Deck]
+Devourer of Destiny
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Sol Ring
+Llanowar Elves
+Plains x20
+
+[Bot2 Deck]
+Forest
+Exploration
+Memnite
+Island x20
+
+[Actions]
+Bot1.Decline
+[T1 Bot1.Upkeep]
+? Stack.Count = 0
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+! Bot1.Hand.Devourer of Destiny.Cast(Mana: short)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Devourer of Destiny.Cast
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Exploration)
+? Stack = Devourer of Destiny; Devourer of Destiny
+Bot1.Pass
+Bot2.Pass
+? Exile = Exploration
+? Stack = Devourer of Destiny
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Devourer of Destiny.Power = 6
+Bot1.Battlefield.Devourer of Destiny.Toughness = 6
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield = Forest; Memnite
