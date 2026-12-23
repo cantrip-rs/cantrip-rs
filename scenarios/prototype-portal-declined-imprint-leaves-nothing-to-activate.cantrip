@@ -1,0 +1,29 @@
+# Prototype Portal: Bot1 exiles nothing. "X is the mana value of the exiled card" then defines no X (CR 107.3c, 607.2a), and the ability
+# can't be activated, whatever mana there is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Prototype Portal
+Mind Stone
+Mountain
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prototype Portal.Cast
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Prototype Portal.Activate
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield.Prototype Portal.Tapped = false

@@ -1,0 +1,6 @@
+{
+  "name": "Prototype Portal",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Imprint — When this artifact enters, you may exile an artifact card from your hand.\n{X}, {T}: Create a token that's a copy of the exiled card. X is the mana value of that card."
+}
