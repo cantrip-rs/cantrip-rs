@@ -1,0 +1,49 @@
+# Lagonna-Band Elder: "When this creature enters, if you control an enchantment, you gain 3 life" (CR 603.4). Bot1 casts Pacifism on Bot2's
+# Memnite on turn 5, so Bot1 controls an enchantment when the Elder enters on turn 7: the intervening "if" is true and Bot1 gains 3 (20 -> 23).
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Pacifism
+Lagonna-Band Elder
+Plains x5
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pacifism.Cast(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lagonna-Band Elder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Tapped = false
