@@ -1,0 +1,44 @@
+# Rotwidow Pack's ability exiles a creature card from the graveyard as part of its cost. Turn 1 Bot1 declines Rank Officer's discard, so
+# Grizzly Bears stays in hand and no creature card reaches the graveyard. On turn 3 Bot1 casts Rotwidow Pack. On turn 5 Bot1 has {3}{B}{G}
+# to spend, but the graveyard holds only Black Lotuses, so the ability is refused for its cost. Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rank Officer
+Grizzly Bears
+Rotwidow Pack
+Swamp
+Forest
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rank Officer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rotwidow Pack.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Rotwidow Pack.Activate(Cost: short)
+? Bot2.Life = 20
