@@ -1,0 +1,66 @@
+# Helmut Zemo's power is 2. Bot1's graveyard holds Lightning Bolt and Volcanic Hammer (mana values 1 and 2), legal, and Sizzle
+# (mana value 3), refused. Bot1 casts the Hammer for its {1}{R}; it is exiled instead of going to the graveyard, and Helmut Zemo
+# gets a +1/+1 counter: 20 - 5 x 3 = 5.
+
+[Bot1 Deck]
+Black Lotus
+Helmut Zemo, Mastermind
+Mountain
+Mox Ruby
+Volcanic Hammer
+Sizzle
+Black Lotus
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sizzle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Helmut Zemo, Mastermind.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Helmut Zemo, Mastermind > Bot2)
+! Bot1.Target(Bot1.Graveyard.Sizzle)
+Bot1.Target(Bot1.Graveyard.Volcanic Hammer)
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 1
+? Bot1.Mana =
+? Bot1.Battlefield.Helmut Zemo, Mastermind.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Volcanic Hammer
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mountain#2.Tapped = true
+Bot1.Battlefield.Helmut Zemo, Mastermind.Power = 3
+Bot2.Life = 5
