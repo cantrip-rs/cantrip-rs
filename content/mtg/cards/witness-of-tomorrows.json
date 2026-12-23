@@ -1,0 +1,11 @@
+{
+  "name": "Witness of Tomorrows",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment Creature — Sphinx",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\n{3}{U}: Scry 1.",
+  "keywords": [
+    "Flying"
+  ]
+}

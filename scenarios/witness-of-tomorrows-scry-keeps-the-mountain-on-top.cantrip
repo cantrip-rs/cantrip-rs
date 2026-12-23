@@ -1,0 +1,54 @@
+# Witness of Tomorrows {4}{U}, 3/4 flier: "{3}{U}: Scry 1." Turn 1 Bot1 casts it: Island (U), Mox Jet pays Sol Ring, Sol Ring (2),
+# Mox Pearl (W) and Mox Sapphire (U) pay {4}{U}. Turn 3 Bot1 draws the Forest; {3}{U} is paid from the untapped lands and
+# Sol Ring, and the top card, the Mountain, is kept on top (CR 701.22a).
+
+[Bot1 Deck]
+Witness of Tomorrows
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Island
+Island
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Witness of Tomorrows.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Witness of Tomorrows.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+
+[Expect]
+Bot1.Battlefield.Witness of Tomorrows.Power = 3
+Bot1.Battlefield.Witness of Tomorrows.Toughness = 4
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 22
