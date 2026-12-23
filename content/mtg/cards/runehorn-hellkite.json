@@ -1,0 +1,11 @@
+{
+  "name": "Runehorn Hellkite",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\n{5}{R}, Exile this card from your graveyard: Each player discards their hand, then draws seven cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
