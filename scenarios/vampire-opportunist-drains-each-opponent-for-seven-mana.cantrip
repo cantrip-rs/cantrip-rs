@@ -1,0 +1,40 @@
+# Vampire Opportunist: "{6}{B}: Each opponent loses 2 life and you gain 2 life." Turn 1 Bot1 casts Vampire Opportunist ({1}{B}) with Mox Jet and
+# Mox Pearl and keeps two Black Lotuses on the battlefield. On turn 3 Bot1 taps both Lotuses (six black) and Swamp#1 for seven mana, then
+# activates: Bot2 drops from 20 to 18 and Bot1 rises from 20 to 22.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Vampire Opportunist
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vampire Opportunist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Vampire Opportunist.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
