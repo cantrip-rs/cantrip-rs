@@ -1,0 +1,53 @@
+# Ian the Reckless (2/1) with Bonesplitter has power 4 as he attacks and targets Bot2. Bot2 returns him to hand with Unsummon in
+# response. He was modified, with power 4, as he last was on the battlefield (CR 603.4, 608.2h, 113.7a), so Bot1 may still have
+# him deal 4 to Bot1 and to Bot2.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Ian the Reckless
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ian the Reckless.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Ian the Reckless)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ian the Reckless > Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ian the Reckless)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16

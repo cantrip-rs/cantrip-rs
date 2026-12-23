@@ -1,0 +1,37 @@
+# Ian the Reckless with no counter, Equipment or Aura is not modified (CR 700.9), so the "if it's modified" intervening if (CR 603.4)
+# stops the attack trigger: nothing goes on the stack when Ian attacks, and no target is asked for. Ian's 2 combat damage hits Bot2.
+# Expect: Bot1 20, Bot2 18.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Ian the Reckless
+Island x20
+
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ian the Reckless.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ian the Reckless > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18

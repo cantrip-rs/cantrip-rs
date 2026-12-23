@@ -1,0 +1,55 @@
+# Ian the Reckless (2/1), modified by Lightning Greaves, attacks and targets Bot2. Bot2 answers with Marsh Gas (all creatures get
+# -2/-0), so his power is 0 as the trigger resolves (CR 608.2h). Bot1 accepts and Ian deals no damage to either player (CR 120.8),
+# then or in combat.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ian the Reckless
+Lightning Greaves
+Island x20
+
+[Bot2 Deck]
+Swamp
+Marsh Gas
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ian the Reckless.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Greaves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lightning Greaves.Activate(Ian the Reckless)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ian the Reckless > Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Marsh Gas.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ian the Reckless.Power = 0
+Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
