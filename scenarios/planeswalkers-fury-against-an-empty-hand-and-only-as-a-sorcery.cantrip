@@ -1,0 +1,60 @@
+# Planeswalker's Fury: "Activate only as a sorcery" (CR 602.5d) - Bot1 may not activate it in its upkeep on turn 3, with
+# the mana for it. In its main phase it may, but Bot2 has played out its hand: nothing is revealed and no damage is dealt
+# (CR 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Planeswalker's Fury
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Mox Pearl
+Mox Jet
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Planeswalker's Fury.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+? Bot2.Hand.Count = 0
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Planeswalker's Fury.Activate(Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Planeswalker's Fury.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = (absent)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
