@@ -1,0 +1,6 @@
+{
+  "name": "Staff of the Sun Magus",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast a white spell or a Plains you control enters, you gain 1 life."
+}
