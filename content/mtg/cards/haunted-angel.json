@@ -1,0 +1,11 @@
+{
+  "name": "Haunted Angel",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature dies, exile it and each other player creates a 3/3 black Angel creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
