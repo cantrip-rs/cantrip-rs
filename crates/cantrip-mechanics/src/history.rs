@@ -983,6 +983,18 @@ pub fn attacked_this_combat(q: &dyn Query, object: ObjectId) -> bool {
     this_combat(q).iter().any(|r| matches!(r.event, Event::Attacks { attacker, .. } if attacker == object))
 }
 
+/// "If this creature attacked or blocked this combat" (CR 603.4) as an intervening "if" (`AbilityDef::condition`): it was declared
+/// as an attacker or as a blocker in this combat phase (`this_combat`), whether or not it is still in combat; a creature put
+/// onto the battlefield attacking or blocking was never declared (CR 508.4, 509.4). Clockwork Avian, Clockwork Beast and
+/// Kjeldoran Home Guard print it.
+pub fn attacked_or_blocked_this_combat(q: &dyn Query, me: &Asker) -> bool {
+    this_combat(q).iter().any(|r| match r.event {
+        Event::Attacks { attacker, .. } => attacker == me.source,
+        Event::Blocks { blocker, declared: true, .. } => blocker == me.source,
+        _ => false,
+    })
+}
+
 /// "If it's the first combat phase of the turn" (CR 603.4, 500.8) as an intervening "if" (`AbilityDef::condition`): the turn's
 /// beginning of combat steps are in its history, and the first combat phase is the only one of them so far. It is asked as the
 /// ability triggers and again as it resolves. Raph & Leo, Sibling Rivals and Genji Glove print it.
