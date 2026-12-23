@@ -1,0 +1,55 @@
+# Combustible Gearhulk: Bot2 accepts, so Bot1 draws three cards: Grizzly Bears, Hill Giant and Llanowar Elves (the third one is the
+# one a draw of two would leave in the library). Bot2 takes no damage.
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Combustible Gearhulk
+Mountain
+Mountain
+Grizzly Bears
+Hill Giant
+Llanowar Elves
+Mountain x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Combustible Gearhulk.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 10
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Hill Giant.Power = 3
+Bot1.Hand.Llanowar Elves.Power = 1
