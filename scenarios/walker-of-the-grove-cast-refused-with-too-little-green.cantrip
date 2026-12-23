@@ -1,0 +1,39 @@
+# Walker of the Grove's mana cost {6}{G}{G} asks for two green mana (CR 107.4a, 601.2h). Bot1's untapped sources make eight
+# mana, enough in all, but only one of it green, so the cost can't be paid.
+
+[Bot1 Deck]
+Walker of the Grove
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Mountain
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Walker of the Grove.Cast(Ability: #1; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Walker of the Grove = (absent)
+Bot1.Hand.Walker of the Grove.Colors = Green
+Stack.Count = 0

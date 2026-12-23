@@ -1,0 +1,32 @@
+# Walker of the Grove's evoke cost {4}{G} asks for one green mana (CR 107.4a, 601.2h, 702.74a). Bot1's untapped sources make
+# five mana, enough in all, but none of it green, so the cost can't be paid.
+
+[Bot1 Deck]
+Walker of the Grove
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Walker of the Grove.Cast(Ability: Evoke; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Walker of the Grove = (absent)
+Bot1.Hand.Walker of the Grove.Colors = Green
+Stack.Count = 0
