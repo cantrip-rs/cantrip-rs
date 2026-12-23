@@ -1,0 +1,43 @@
+# Aven Gagglemaster is returned to its owner's hand by Unsummon while its enters ability is on the stack. The count is made
+# as the ability resolves (CR 608.2c): only Ornithopter still flies, the Gagglemaster is gone and Memnite has no flying. Bot1
+# gains 2 (20 -> 22).
+
+[Variant]
+Bot1: hand 7
+
+[Bot1 Deck]
+Aven Gagglemaster
+Memnite
+Ornithopter
+Unsummon
+Mox Sapphire
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Gagglemaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Aven Gagglemaster)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Aven Gagglemaster
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22

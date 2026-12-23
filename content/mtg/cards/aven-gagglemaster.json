@@ -1,0 +1,11 @@
+{
+  "name": "Aven Gagglemaster",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Bird Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you gain 2 life for each creature you control with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
