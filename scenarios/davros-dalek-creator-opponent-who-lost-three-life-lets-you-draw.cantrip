@@ -1,0 +1,48 @@
+# Davros, Dalek Creator: the same Lightning Bolt on turn 3 puts Bot2 at the villainous choice. Bot2 accepts ("You draw a card"), so Bot1
+# draws the next card of its deck, a Swamp, and Bot2 keeps its hand. The Dalek token is still made.
+
+[Bot1 Deck]
+Black Lotus
+Davros, Dalek Creator
+Lightning Bolt
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot2.Accept
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 7
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Dalek Token.Colors = Black
+Bot1.Battlefield.Dalek Token.Types = Artifact; Creature
+Bot1.Battlefield.Dalek Token.Keywords = Menace
+Bot1.Battlefield.Dalek Token.Power = 3
+Bot1.Battlefield.Dalek Token.Toughness = 3
+Bot1.Battlefield.Davros, Dalek Creator.Keywords = Menace

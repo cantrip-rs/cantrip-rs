@@ -1,0 +1,52 @@
+# Davros, Dalek Creator, three players: Lightning Bolts take 3 life from Bot2 and from Bot3 on turn 4. One Dalek is
+# made, not one for each. Bot2 faces the villainous choice first and lets Bot1 draw, which is done before Bot3 faces its
+# own (CR 701.55d) and discards.
+
+[Bot1 Deck]
+Black Lotus
+Davros, Dalek Creator
+Lightning Bolt
+Lightning Bolt
+Mox Jet
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+[T4 Bot1.End]
+? Bot1.Hand.Count = 2
+Bot2.Accept
+? Bot1.Hand.Count = 3
+Bot3.Decline
+Bot3.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Swamp; Island; Mox Jet; Davros, Dalek Creator; Dalek Token
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 6
+Bot3.Graveyard = Island; Island
