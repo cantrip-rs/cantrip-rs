@@ -1,0 +1,66 @@
+# Nelly Borca, Impulsive Accuser: "Then goad all suspected creatures." On turn 4 Nelly's attack suspects and goads Bot2's first Llanowar
+# Elves (#1). On turn 5 Bot2 taps that Elves for mana to cast the second one (#2), so Elves #1 cannot attack. Goad from turn 4 lasts
+# until Bot1's next turn (turn 7), so at turn 7 Elves #1 is no longer goaded. Nelly's turn-7 attack targets Elves #2 only, yet
+# goading all suspected creatures goads Elves #1 again: it is suspected from turn 4 and was not the target.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Nelly Borca, Impulsive Accuser
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nelly Borca, Impulsive Accuser.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Nelly Borca, Impulsive Accuser > Bot2)
+Bot1.Target(Llanowar Elves)
+[T4 Bot1.Main2]
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+[T5 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Nelly Borca, Impulsive Accuser > Bot2)
+Bot1.Target(Llanowar Elves#2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Llanowar Elves#1.Suspected = true
+Bot2.Battlefield.Llanowar Elves#1.GoadedBy = Bot1
+Bot2.Battlefield.Llanowar Elves#2.Suspected = true
+Bot2.Battlefield.Llanowar Elves#2.GoadedBy = Bot1
