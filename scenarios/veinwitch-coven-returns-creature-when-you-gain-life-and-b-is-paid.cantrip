@@ -1,0 +1,58 @@
+# Veinwitch Coven {2}{B} 3/3 menace: "Whenever you gain life, you may pay {B}. If you do, return target creature card from your
+# graveyard to your hand." Turn 1, three Black Lotuses: green casts Llanowar Elves, red Lightning Bolt kills it (it is a creature
+# card in the graveyard), black casts Veinwitch Coven. Brush with Death (sorcery: target opponent loses 2, you gain 2) then gains
+# Bot1 life, the trigger asks for {B}, and Bot1 pays it from the pool; Llanowar Elves returns to hand. Bot2 (the target) goes 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Llanowar Elves
+Lightning Bolt
+Veinwitch Coven
+Brush with Death
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Veinwitch Coven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Brush with Death.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.PayCost
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield = Veinwitch Coven
+Bot1.Hand = Island; Llanowar Elves
+Bot1.Graveyard.Count = 5

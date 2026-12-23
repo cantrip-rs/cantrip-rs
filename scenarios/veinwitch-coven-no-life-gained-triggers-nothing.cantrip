@@ -1,0 +1,48 @@
+# Veinwitch Coven on the battlefield with no life gained: Llanowar Elves (killed by Lightning Bolt) is a creature card in the
+# graveyard, but nothing asks for {B} and nothing returns. Brush with Death stays in hand, and no life changes.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Llanowar Elves
+Lightning Bolt
+Veinwitch Coven
+Brush with Death
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Veinwitch Coven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield = Veinwitch Coven
+Bot1.Hand = Brush with Death; Island
+Bot1.Graveyard.Count = 5
