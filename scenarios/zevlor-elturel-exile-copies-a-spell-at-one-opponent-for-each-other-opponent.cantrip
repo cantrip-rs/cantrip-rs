@@ -1,0 +1,127 @@
+# Zevlor, Elturel Exile: with every source tapped "{2}, {T}" is refused for want of mana. It has haste, so once Bot1 has
+# {R}{R}{R} it can be activated on the turn it was cast, which leaves {R}. Bot1 activates it with a Mox Pearl spell on the
+# stack, which stays there below everything else. Lightning Bolt at Bot2 triggers it: Bot1 chooses Bot3, and for Bot4 the
+# Memnite (not Bot2, whom the spell targets, and not Bot1). Each copy targets what was chosen: Bot2 and Bot3 go from 20 to
+# 17, and the Memnite dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Zevlor, Elturel Exile
+Lightning Bolt
+Mox Pearl
+Island x23
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Bot3 Deck]
+Memnite
+Island x25
+
+[Bot4 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot4.Main1]
+Bot4.Hand.Memnite.Cast
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zevlor, Elturel Exile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Zevlor, Elturel Exile.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Zevlor, Elturel Exile.Activate
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+! Bot1.Target(Bot1)
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot4)
+Bot1.Target(Bot3)
+! Bot1.Target(Bot3)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot4.Battlefield.Memnite)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+
+[Expect]
+Bot1.Battlefield.Zevlor, Elturel Exile.Tapped = true
+Bot2.Life = 17
+Bot3.Life = 17
+Bot4.Life = 20
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Memnite
+Bot4.Graveyard = Memnite
