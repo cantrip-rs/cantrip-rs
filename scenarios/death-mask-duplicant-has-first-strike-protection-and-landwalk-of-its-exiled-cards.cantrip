@@ -1,0 +1,53 @@
+# Death-Mask Duplicant exiles White Knight (first strike, protection from black) and Bog Raiders (swampwalk): it has all three
+# (CR 702.14a, 702.16a). Bot2's Murder is black and can't target it, and with a Swamp on Bot2's side its Memnite can't block it. That
+# Memnite can block the other attacker.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Black Lotus
+Black Lotus
+Death-Mask Duplicant
+Memnite
+White Knight
+Bog Raiders
+Island x25
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Murder
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Death-Mask Duplicant.Cast
+Bot1.Battlefield.Death-Mask Duplicant.Activate(White Knight)
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Bog Raiders)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot2.Hand.Murder.Cast(Death-Mask Duplicant)
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Death-Mask Duplicant.ProtectionFrom = Black
+Bot1.Attack(Death-Mask Duplicant > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Death-Mask Duplicant)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = White Knight; Bog Raiders
+Bot2.Life = 15

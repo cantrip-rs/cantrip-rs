@@ -1,0 +1,48 @@
+# Death-Mask Duplicant (CR 607.2a, 607.3, 613.1f): {1} exiles Serra Angel, {1} exiles Boros Swiftblade, from Bot1's graveyard. It has flying
+# from one and double strike from the other, but not the Angel's vigilance, which is not in the list.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Black Lotus
+Black Lotus
+Death-Mask Duplicant
+Island
+Serra Angel
+Boros Swiftblade
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Death-Mask Duplicant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Death-Mask Duplicant.Activate(Thought Scour)
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Death-Mask Duplicant.Keywords = Flying
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Boros Swiftblade)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Death-Mask Duplicant.Keywords = DoubleStrike; Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Death-Mask Duplicant > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Serra Angel; Boros Swiftblade
+Bot2.Life = 10
+Bot1.Battlefield.Death-Mask Duplicant.Tapped = true
