@@ -1,0 +1,37 @@
+# Dream Fighter and the Ornithopter that blocked it phase out. The Ornithopter phases in as Bot2 begins the next turn's untap
+# step, while the Fighter stays phased out until Bot1's own (CR 702.26a).
+
+[Bot1 Deck]
+Black Lotus
+Island
+Dream Fighter
+Island x24
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dream Fighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dream Fighter > Bot2)
+Bot2.Block(Ornithopter > Dream Fighter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dream Fighter = (absent)
+? Bot2.Battlefield.Ornithopter = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot1.PhasedOut.Count = 1
+[T5 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+? Bot1.Battlefield.Dream Fighter.Power = 1
