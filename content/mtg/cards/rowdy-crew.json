@@ -1,0 +1,11 @@
+{
+  "name": "Rowdy Crew",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature enters, draw three cards, then discard two cards at random. If two cards that share a card type are discarded this way, put two +1/+1 counters on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
