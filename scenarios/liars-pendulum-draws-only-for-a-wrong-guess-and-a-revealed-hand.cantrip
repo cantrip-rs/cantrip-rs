@@ -1,0 +1,70 @@
+# Liar's Pendulum: "Choose a card name. Target opponent guesses whether a card with that name is in your hand. You may reveal your
+# hand. If you do and your opponent guessed wrong, draw a card." (CR 201.4, 701.20a) Turn 1: Storm Crow is in hand and Bot2 guesses
+# it is not, but Bot1 doesn't reveal: no card. Turn 3: Bot2 guesses rightly that it is, Bot1 reveals: no card. Turn 5: Bot2 guesses
+# that Lightning Bolt is in hand, wrongly, Bot1 reveals: a card.
+
+[Bot1 Deck]
+Liar's Pendulum
+Black Lotus
+Mox Pearl
+Mox Ruby
+Storm Crow
+Forest
+Swamp
+Plains
+Mountain
+Grizzly Bears
+Watchwolf
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Liar's Pendulum.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{W}
+Bot1.Battlefield.Liar's Pendulum.Activate(Bot2)
+? Bot1.Mana =
+? Bot1.Battlefield.Liar's Pendulum.Tapped = True
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Storm Crow)
+Bot2.Decline
+Bot1.Decline
+? Bot1.Hand = Forest; Mox Pearl; Mox Ruby; Storm Crow; Swamp
+? Bot1.Revealed = (absent)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Liar's Pendulum.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Storm Crow)
+Bot2.Accept
+Bot1.Accept
+? Bot1.Hand = Forest; Plains; Storm Crow; Swamp
+? Bot1.Revealed = Forest; Plains; Storm Crow; Swamp
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Liar's Pendulum.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Watchwolf)
+Bot2.Accept
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Forest; Grizzly Bears; Mountain; Plains; Storm Crow; Swamp
