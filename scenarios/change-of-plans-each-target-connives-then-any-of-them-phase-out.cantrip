@@ -1,0 +1,71 @@
+# Change of Plans with X = 2, paid with exactly {2}{1}{U}: Ornithopter and Memnite connive one at a time, in the order Bot1
+# chooses (CR 701.50c). Memnite goes first and discards Lightning Bolt (a counter); the Ornithopter then discards an Island
+# (none). Only then does Bot1 choose which phase out: Bot2's Memnite, no target, can't be chosen; Bot1's Memnite is, and leaves
+# with its counter, while the Ornithopter stays. It phases back in on Bot1's next turn (CR 702.26a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Change of Plans
+Mox Ruby
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Change of Plans.Cast(X: 2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Island)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Memnite)
+? Turn = 2
+? Bot1.PhasedOut = Memnite
+? Bot1.PhasedOut.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+? Bot1.Graveyard = Change of Plans; Island; Lightning Bolt
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
