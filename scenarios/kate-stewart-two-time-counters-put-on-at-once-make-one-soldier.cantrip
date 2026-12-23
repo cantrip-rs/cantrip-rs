@@ -1,0 +1,43 @@
+# Kate Stewart: "Whenever you put one or more time counters on a permanent you control" (CR 603.2c). On turn 3 Bot1 casts
+# Dreamtide Whale, which enters with two time counters (vanishing 2, CR 702.63a). They are put on at once, by Bot1 (CR 122.6),
+# so there is one Soldier, not two. On turn 5 a time counter comes off, and that makes no Soldier.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Kate Stewart
+Dreamtide Whale
+Plains x25
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kate Stewart.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dreamtide Whale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 2
+? Bot1.Battlefield.Soldier Token.Power = 1
+? Bot1.Battlefield.Soldier Token#2 = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 1
+
+[Expect]
+Bot1.Battlefield.Soldier Token#2 = (absent)

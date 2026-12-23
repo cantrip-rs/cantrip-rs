@@ -1,0 +1,59 @@
+# Kate Stewart: "Whenever you put one or more time counters on a permanent you control". Bot1's Time Bomb, cast on turn 3, gets
+# a time counter from Bot1 in the turn-5 upkeep: one Soldier. On turn 6 Bot2 puts a second time counter on that Time Bomb with
+# Clockspinning. Bot2 put it there, not Bot1, so Kate does not trigger and Bot1 still has one Soldier (CR 603.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Kate Stewart
+Time Bomb
+Plains
+Island
+Mountain
+Plains x25
+
+[Bot2 Deck]
+Clockspinning
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kate Stewart.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Time Bomb.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Time Bomb.Counters.Time = 1
+? Bot1.Battlefield.Soldier Token.Power = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clockspinning.Cast(Bot1.Battlefield.Time Bomb)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put another of those counters on it)
+? Bot1.Battlefield.Time Bomb.Counters.Time = 2
+? Bot1.Battlefield.Soldier Token#2 = (absent)
+
+[Expect]
+Bot1.Battlefield.Time Bomb.Counters.Time = 2
+Bot1.Battlefield.Soldier Token#2 = (absent)

@@ -1,0 +1,89 @@
+# Kate Stewart (3/3): "Whenever Kate Stewart attacks, you may pay {8}. If you do, attacking creatures get +X/+X until end of
+# turn, where X is the number of time counters among permanents you control." (CR 118.12, 611.2c). On turn 7 each player's Time
+# Bomb has two time counters. Kate and Memnite attack and Bot1 pays {8} with the last eight mana it has
+# (Mox Jet is tapped before combat): X is 2, Bot1's counters alone, so Kate is 5/5 and
+# Memnite 3/3. The Soldiers Bot1 made in its upkeeps stay home as 1/1s. 20 - 5 - 3 = 12. On turn 8 both are back to base.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Kate Stewart
+Time Bomb
+Plains
+Memnite
+Black Lotus
+Plains x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Time Bomb
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kate Stewart.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Time Bomb.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Time Bomb.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Battlefield.Kate Stewart.Power = 3
+? Bot1.Battlefield.Time Bomb.Counters.Time = 2
+? Bot2.Battlefield.Time Bomb.Counters.Time = 2
+Bot1.Attack(Kate Stewart > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pay
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Kate Stewart.Power = 5
+? Bot1.Battlefield.Kate Stewart.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot2.Life = 12
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Kate Stewart.Power = 3
+? Bot1.Battlefield.Kate Stewart.Toughness = 3
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Memnite.Power = 1

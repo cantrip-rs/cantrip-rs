@@ -1,0 +1,50 @@
+# Kate Stewart: "Whenever you put one or more time counters on a permanent you control..." Bot2's Time Bomb gets its upkeep counter on
+# turn 4, placed by Bot2 on a permanent Bot2 controls. Kate's controller (Bot1) is not the one who put it, so Bot1 makes no Soldier (CR 603.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Kate Stewart
+Plains x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Time Bomb
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kate Stewart.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Time Bomb.Cast
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Time Bomb.Counters.Time = 1
+? Bot1.Battlefield.Soldier Token = (absent)
+
+[Expect]
+Bot2.Battlefield.Time Bomb.Counters.Time = 1
+Bot1.Battlefield.Soldier Token = (absent)
