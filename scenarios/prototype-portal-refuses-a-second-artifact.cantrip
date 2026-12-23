@@ -1,0 +1,47 @@
+# Prototype Portal's enters trigger (CR 607.2a): "you may exile an artifact card from your hand" is one card. Mox Pearl and Memnite are both
+# artifacts in hand; choosing both is refused, and choosing Mox Pearl alone exiles it. Its mana value is 0, so the {X}, {T} ability is free.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Prototype Portal
+Mox Pearl
+Mountain
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prototype Portal.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Pearl; Memnite)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prototype Portal.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Mox Pearl
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Prototype Portal.Tapped = true
+Bot1.Hand.Count = 2
