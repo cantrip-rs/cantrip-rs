@@ -1,0 +1,47 @@
+# Mishra's Helix: "{X}, {T}: Tap X target lands" (CR 107.3a, 601.2c). On turn 7 Bot2 has three Islands and a Memnite. With X = 2, all the
+# mana Bot1 has made, a single land is refused, and so are Memnite and Mox Pearl; the two chosen Islands are tapped and the third is not.
+[Bot1 Deck]
+Mishra's Helix
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mishra's Helix.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mishra's Helix.Activate(X: 2)
+! Bot1.Target(Bot2.Battlefield.Island#1)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Island#1; Bot2.Battlefield.Island#2)
+? Bot1.Mana =
+? Bot1.Battlefield.Mishra's Helix.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Island#1.Tapped = true
+Bot2.Battlefield.Island#2.Tapped = true
+Bot2.Battlefield.Island#3.Tapped = false
