@@ -1,0 +1,56 @@
+# Vesperlark evoked for {1}{W} (CR 702.74a, 118.9) on turn 3 while the graveyard holds only power-2 creature cards: Savannah Lions
+# (power 2, killed on turn 1 by Spitebellows) and Vesperlark itself (power 2). Vesperlark's leaves-the-battlefield trigger needs a
+# creature card with power 1 or less, so it has no legal target and nothing returns. Mox Pearl (white) and Mox Jet pay exactly two.
+
+[Bot1 Deck]
+Vesperlark
+Spitebellows
+Black Lotus
+Mox Emerald
+Savannah Lions
+Mox Pearl
+Mox Jet
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spitebellows.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vesperlark.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Emerald
+Bot1.Graveyard = Vesperlark; Savannah Lions; Spitebellows; Black Lotus
+Stack.Count = 0

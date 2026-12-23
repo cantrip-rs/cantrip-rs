@@ -1,0 +1,78 @@
+# Vesperlark evoked for {1}{W} with exactly two mana (CR 702.74a). Three other evoked creatures are in graveyards by then.
+# The trigger, asked for a creature card with power 1 or less in Bot1's graveyard, refuses Inner-Flame Acolyte (power 2),
+# Vesperlark itself (power 2) and Bot2's Wispmare. Dawnfluke (power 0) and Bot1's Wispmare (power 1) may be chosen: the
+# Wispmare returns, and as it was not cast its evoke cost was not paid, so it stays.
+
+[Bot1 Deck]
+Vesperlark
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Wispmare
+Dawnfluke
+Inner-Flame Acolyte
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Wispmare
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Wispmare.Cast(Ability: Evoke)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Dawnfluke.Cast(Ability: Evoke)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(prevent; sacrifice)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inner-Flame Acolyte.Cast(Ability: Evoke)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wispmare.Cast(Ability: Evoke)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vesperlark.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Inner-Flame Acolyte)
+! Bot1.Target(Bot1.Graveyard.Vesperlark)
+! Bot1.Target(Bot2.Graveyard.Wispmare)
+Bot1.Target(Bot1.Graveyard.Wispmare)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Mox Ruby; Wispmare
+Bot1.Graveyard = Vesperlark; Inner-Flame Acolyte; Dawnfluke
+Bot2.Graveyard = Wispmare
+Stack.Count = 0
