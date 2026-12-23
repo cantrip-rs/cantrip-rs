@@ -1,0 +1,46 @@
+# Jedit Ojanen of Efrava's forestwalk decoy: Bot2 controls no Forest (its deck has none), so Thraben Inspector may block Jedit (no refusal).
+# Thraben Inspector dies to Jedit's 5 damage, and Bot2 takes nothing (stays at 20). The attack trigger still makes its Cat Warrior.
+
+[Bot1 Deck]
+Black Lotus x2
+Jedit Ojanen of Efrava
+Plains x21
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jedit Ojanen of Efrava.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Jedit Ojanen of Efrava > Bot2)
+Bot2.Block(Thraben Inspector > Jedit Ojanen of Efrava)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Thraben Inspector
+Bot1.Battlefield.Cat Warrior Token.Power = 2
