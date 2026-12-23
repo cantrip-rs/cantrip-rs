@@ -1,0 +1,49 @@
+# Furnace Gremlin is cast on turn 3 and survives turn 5. On turn 6 Bot2's Lightning Bolt is answered by its {1}{R} pump, paid with two Mountains
+# that have been untapped since turn 5, so it has power 2 when it dies. The +1/+0 lasts until end of turn, which is still turn 6, so the death
+# trigger incubates X = 2 (its power as it last existed on the battlefield).
+
+[Bot1 Deck]
+Mountain x4
+Furnace Gremlin
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Furnace Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Furnace Gremlin)
+Bot2.Pass
+Bot1.Battlefield.Furnace Gremlin.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Furnace Gremlin
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Count = 4
