@@ -1,0 +1,60 @@
+# Joven's Ferrets (CR 511.2, 701.19a, 502.3): "tap all creatures that blocked this creature this turn. They don't untap during their
+# controller's next untap step." On turn 3 Drudge Skeletons and one Ornithopter block the Ferrets and the other Ornithopter blocks Memnite.
+# The Skeletons regenerates from the Ferrets' 1 damage, which taps it and removes it from combat; it blocked the Ferrets all the same, so it and
+# the first Ornithopter are still tapped on turn 4 and untap on turn 6. The Ornithopter that blocked Memnite is never tapped.
+
+[Bot1 Deck]
+Forest
+Joven's Ferrets
+Memnite
+Island x20
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Mox Jet
+Drudge Skeletons
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Joven's Ferrets.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Joven's Ferrets > Bot2; Memnite > Bot2)
+Bot2.Block(Drudge Skeletons > Joven's Ferrets; Ornithopter#1 > Joven's Ferrets; Ornithopter#2 > Memnite)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.AssignDamage(Joven's Ferrets > Drudge Skeletons: 1)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Drudge Skeletons.Tapped = true
+? Bot2.Battlefield.Ornithopter#1.Tapped = true
+? Bot2.Battlefield.Ornithopter#2.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Drudge Skeletons.Tapped = true
+? Bot2.Battlefield.Ornithopter#1.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Drudge Skeletons.Tapped = false
+Bot2.Battlefield.Ornithopter#1.Tapped = false
