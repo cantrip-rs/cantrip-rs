@@ -1,0 +1,6 @@
+{
+  "name": "Staff of the Death Magus",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast a black spell or a Swamp you control enters, you gain 1 life."
+}
