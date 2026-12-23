@@ -416,7 +416,7 @@ pub fn discarded_nonland_card(q: &dyn Query, card: ObjectId) -> bool {
 /// "Reveal any number of [`color`] cards in your hand" (CR 701.20a), and how many were revealed: none, some or all, chosen as the
 /// spell resolves (CR 608.2d). The color is read through the words of the spell's text (CR 612.2). The choice is over the whole
 /// hand, so being asked tells the other players nothing of what is in it (CR 400.2). Scent of Ivy and Scent of Nightshade print
-/// it, as do Scent of Brine, Scent of Cinder and Scent of Jasmine.
+/// it, as do Jasmine Seer, Scent of Brine, Scent of Cinder and Scent of Jasmine.
 pub fn reveal_any_number_of_color(g: &mut dyn Game, item: &StackItem, color: Color) -> Result<i32, Suspend> {
     let color = g.words(item.object).color(color);
     let called = match color {

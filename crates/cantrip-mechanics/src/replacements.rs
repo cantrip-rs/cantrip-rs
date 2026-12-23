@@ -492,8 +492,8 @@ pub const OPPONENTS_LOSE_LIFE_INSTEAD_OF_GAINING: ReplacementDef =
 /// Awe Strike example). A loss that is no damage's result - an effect's, a cost's - is not about damage (the rulings), and a
 /// player who already has less than N is dealt damage as normal (Fortune Thief's, Sustaining Spirit's and Elderscale Wurm's
 /// rulings). A card with a condition ("if you control a creature", Worship; "as long as you have 7 or more life", Elderscale
-/// Wurm; "until end of turn", Angel's Grace) asks it first, then this. Ali from Cairo, Fortune Thief, Sustaining Spirit,
-/// Worship, Angel's Grace and Serra the Benevolent's emblem print it at 1, Elderscale Wurm at 7.
+/// Wurm; "until end of turn", Angel's Grace) asks it first, then this. Ali from Cairo, Angel of Grace, Fortune Thief, Sustaining
+/// Spirit, Worship, Angel's Grace and Serra the Benevolent's emblem print it at 1, Elderscale Wurm at 7.
 pub fn damage_would_reduce_your_life_below<const N: i32>(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     let Proposal::LifeChange(l) = proposal else { return false };
     let life = i64::from(q.state().player(l.player).life);

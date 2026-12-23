@@ -1,12 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::tokens;
+use cantrip_mechanics::{effects, tokens};
 use cantrip_mechanics::triggers::YOU_GAIN_LIFE;
 use cantrip_oracle as oracle;
-
-/// 0: "You gain 1 life."
-fn gain_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    cantrip_mechanics::effects::gain_life(g, item, 1)
-}
 
 // --- The token ----------------------------------------------------------------------------------------------------
 
@@ -64,7 +59,7 @@ fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(YOU_GAIN_LIFE, cantrip_mechanics::effects::put_loyalty_counter_on_this, "Whenever you gain life, put a loyalty counter on Ajani."),
-        ability(loyalty(0), gain_one, "0: You gain 1 life."),
+        ability(loyalty(0), effects::gain_life_amount::<1>, "0: You gain 1 life."),
         ability(
             loyalty(-4),
             make_pridemate,

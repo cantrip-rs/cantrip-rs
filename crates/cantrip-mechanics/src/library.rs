@@ -1991,3 +1991,25 @@ static MILL: pay::PayRule = pay::PayRule {
 pub const fn mill_cost(n: u32) -> Cost {
     Cost { parts: pay::PayParts::of(pay::PayPart::new(&MILL, n)), ..Cost::NONE }
 }
+
+/// Exiles the payer's top cards as a part of a cost (CR 118.3): nothing is chosen for it, and it can't be paid with fewer cards in
+/// the library. Paid after the other parts, so the cards aren't seen before the rest is paid (CR 401.2, 601.2h).
+static EXILE_TOP: pay::PayRule = pay::PayRule {
+    does: pay::Does { last: true, ..pay::Does::new(pay::Act::Remove, pay::Zones::LIBRARY, pay::Zones::EXILE) },
+    able: |q, p| q.state().zone(Zone::library(p.payer())).len() >= p.n as usize,
+    pay: |g, p, _| {
+        let top = crate::top_of_library(g, p.payer(), p.n as usize);
+        if top.len() < p.n as usize {
+            return Ok(None);
+        }
+        Ok(Some(p.exile(g, &top)))
+    },
+    words: |_, p| if p.n == 1 { "Exile the top card of your library".into() } else { format!("Exile the top {} cards of your library", p.n) },
+    ..pay::PayRule::NOTHING
+};
+
+/// "Exile the top card of your library" or "Exile the top `n` cards of your library" as a cost (CR 118.3, 601.2h), joined to the
+/// rest of it with `Cost::and`. Royal Herbalist and Storm Elemental print it.
+pub const fn exile_top_cost(n: u32) -> Cost {
+    Cost { parts: pay::PayParts::of(pay::PayPart::new(&EXILE_TOP, n)), ..Cost::NONE }
+}

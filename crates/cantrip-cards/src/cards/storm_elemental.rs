@@ -1,20 +1,6 @@
-use cantrip_api::pay::{Act, Does, PayRule, Zones};
 use cantrip_api::*;
-use cantrip_mechanics::{pump, targets};
+use cantrip_mechanics::{library, pump, targets};
 use cantrip_oracle as oracle;
-
-/// "Exile the top card of your library" as a cost (CR 118.3, 601.2h by way of 602.2b): paid last, since the card isn't seen before the
-/// rest is (CR 401.2), and not payable with an empty library.
-static EXILE_THE_TOP: PayRule = PayRule {
-    does: Does { last: true, ..Does::new(Act::Remove, Zones::LIBRARY, Zones::EXILE) },
-    able: |q, p| !q.state().zone(Zone::library(p.payer())).is_empty(),
-    pay: |g, p, _| {
-        let Some(&top) = g.state().zone(Zone::library(p.payer())).first() else { return Ok(None) };
-        Ok(Some(p.exile(g, &[top])))
-    },
-    words: |_, _| "Exile the top card of your library".into(),
-    ..PayRule::NOTHING
-};
 
 fn tap_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
@@ -34,10 +20,10 @@ fn grow_if_a_snow_land_was_exiled(g: &mut dyn Game, item: &StackItem) -> Result<
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(cost("{U}").and(part(&EXILE_THE_TOP, 1)), tap_it, "{U}, Exile the top card of your library: Tap target creature with flying.")
+        ability(cost("{U}").and(library::exile_top_cost(1)), tap_it, "{U}, Exile the top card of your library: Tap target creature with flying.")
             .targets(&[targets::CREATURE_WITH_FLYING]),
         ability(
-            cost("{U}").and(part(&EXILE_THE_TOP, 1)),
+            cost("{U}").and(library::exile_top_cost(1)),
             grow_if_a_snow_land_was_exiled,
             "{U}, Exile the top card of your library: If the exiled card is a snow land, this creature gets +1/+1 until end of turn.",
         ),

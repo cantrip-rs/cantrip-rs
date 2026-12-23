@@ -1766,6 +1766,12 @@ pub fn target_player_gains<const N: i32>(g: &mut dyn Game, item: &StackItem) -> 
     target_player_gains_life(g, item, N)
 }
 
+/// "You gain X life" (CR 107.3a, 119.3): the X announced for the spell or ability, whichever cost was paid. Nourishing Shoal and
+/// Oracle of Nectars print it.
+pub fn gain_x_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    gain_life(g, item, item.x as i32)
+}
+
 /// "Target player gains X life": Alabaster Potion and Stream of Life (also prepared by Infirmary Healer).
 pub fn target_player_gains_x_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(player) = crate::targets::player(g, item, 0) {
@@ -4051,7 +4057,7 @@ pub fn this_gains_then_tap(g: &mut dyn Game, item: &StackItem, keyword: Keyword)
 }
 
 /// "This creature gains indestructible until end of turn. Tap it." (CR 702.12b): `this_gains_then_tap` for indestructible.
-/// Iron-Shield Elf and Underrealm Lich print it.
+/// Iron-Shield Elf, Soul of Windgrace and Underrealm Lich print it.
 pub fn this_gains_indestructible_then_tap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gains_then_tap(g, item, Keyword::Indestructible)
 }

@@ -1,14 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::pump_all_creatures;
+use cantrip_mechanics::effects::{self, pump_all_creatures};
 use cantrip_mechanics::{delayed, triggers::CREATURE_DIES};
 use cantrip_oracle as oracle;
-
-/// "Whenever a creature dies this turn, you gain 1 life." A leaves-the-battlefield ability, looked back on (CR 603.10a): the board as it was before the event is consulted, so a Hushbringer
-/// dying in the same event still stops it from triggering. "you" is the spell's controller as it resolved (CR 603.7d).
-fn gain_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.gain_life(item.controller, 1);
-    Ok(())
-}
 
 /// "All creatures get -2/-2 until end of turn. If this spell's additional cost was paid, whenever a creature dies this turn,
 /// you gain 1 life." The -2/-2 goes to the creatures there as it resolves (CR 611.2c); the creatures it kills die as a
@@ -27,6 +20,8 @@ pub static CARD: CardDef = CardDef {
     spell: spell(&[], effect),
     // "As an additional cost to cast this spell, you may waterbend {4}."
     kicker: waterbend_kicker(mana("{4}")),
-    delayed: &[triggered(CREATURE_DIES, gain_one, "Whenever a creature dies this turn, you gain 1 life.")],
+    // The delayed trigger looks back (CR 603.10a): a Hushbringer dying in the same event still stops it. "You" is the spell's
+    // controller as it resolved (CR 603.7d).
+    delayed: &[triggered(CREATURE_DIES, effects::gain_life_amount::<1>, "Whenever a creature dies this turn, you gain 1 life.")],
     ..oracle::RUINOUS_WATERBENDING
 };

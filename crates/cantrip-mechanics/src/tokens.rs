@@ -730,18 +730,13 @@ pub fn incubate(g: &mut dyn Game, controller: PlayerId, n: i32) -> Result<(), Su
 }
 
 /// "When this token dies, you gain 1 life."
-fn gain_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.gain_life(item.controller, 1);
-    Ok(())
-}
-
-/// The 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+/// The 1/1 black and green Pest creature token with that ability.
 pub static PEST: CardDef = CardDef {
     colors: Some(ColorSet(0b10100)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
-    abilities: &[triggered(crate::triggers::THIS_DIES, gain_a_life, "When this token dies, you gain 1 life.")],
+    abilities: &[triggered(crate::triggers::THIS_DIES, crate::effects::gain_life_amount::<1>, "When this token dies, you gain 1 life.")],
     text: "When this token dies, you gain 1 life.",
     ..token!(Pest)
 };
@@ -764,12 +759,6 @@ pub static WIZARD: CardDef = CardDef {
     ..token!(Wizard)
 };
 
-/// "Whenever this token attacks, you gain 1 life."
-fn gain_a_life_on_attack(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.gain_life(item.controller, 1);
-    Ok(())
-}
-
 /// The 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life." Moseo, Vein's New Dean makes
 /// it; the Pest with "When this token dies, you gain 1 life" is `PEST`.
 pub static PEST_THAT_GAINS_LIFE_ON_ATTACK: CardDef = CardDef {
@@ -777,7 +766,7 @@ pub static PEST_THAT_GAINS_LIFE_ON_ATTACK: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
-    abilities: &[triggered(crate::triggers::THIS_ATTACKS, gain_a_life_on_attack, "Whenever this token attacks, you gain 1 life.")],
+    abilities: &[triggered(crate::triggers::THIS_ATTACKS, crate::effects::gain_life_amount::<1>, "Whenever this token attacks, you gain 1 life.")],
     text: "Whenever this token attacks, you gain 1 life.",
     ..token!(Pest)
 };

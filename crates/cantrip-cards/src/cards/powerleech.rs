@@ -24,15 +24,11 @@ fn opponent_artifact_tapped_or_activated(q: &dyn Query, asker: &Asker, event: &E
     }
 }
 
-fn gain_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::gain_life(g, item, 1)
-}
-
 const TEXT: &str = "Whenever an artifact an opponent controls becomes tapped or an opponent activates an artifact's ability without {T} in its activation cost, you gain 1 life.";
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask(EventMask::TAPPED.0 | EventMask::ABILITY_ACTIVATED.0), opponent_artifact_tapped_or_activated),
-        gain_one,
+        effects::gain_life_amount::<1>,
         TEXT,
     )],
     ..oracle::POWERLEECH
