@@ -1,0 +1,52 @@
+# Sarevok, Deathbringer, 3/4: at the end step of T1 no permanent has left the battlefield, and Bot1, whose end step it is, loses 3
+# life. On T2 Bot2 sacrifices its own Black Lotus for mana: a permanent left, whoever's it was, so nothing triggers. T3 is quiet
+# again, and Bot1 loses 3 more. On T4 the trigger is Bot2's; Bot1 answers it with Giant Growth on Sarevok, and X is the power it
+# has as the ability resolves (CR 608.2h): 6.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Sarevok, Deathbringer
+Giant Growth
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sarevok, Deathbringer.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+? Bot1.Life = 17
+? Bot2.Life = 20
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+? Bot1.Life = 17
+? Bot2.Life = 20
+[T4 Bot2.End]
+? Bot1.Life = 14
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Sarevok, Deathbringer)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 14
