@@ -1,0 +1,31 @@
+# Killmonger: Bot2 controls no artifact, so Killmonger stays 3/3 and deals 3 (Bot2 20 -> 17). Bot2 has no artifact to sacrifice, but Bot1
+# still creates a Treasure for the combat damage.
+
+[Bot1 Deck]
+Killmonger, Ruthless Usurper
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Killmonger, Ruthless Usurper.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Killmonger, Ruthless Usurper)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Treasure Token.Tapped = false
