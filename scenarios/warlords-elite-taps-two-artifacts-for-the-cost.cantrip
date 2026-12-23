@@ -1,0 +1,43 @@
+# Warlord's Elite ({2}{W}, 4/4): "As an additional cost to cast this spell, tap two untapped artifacts, creatures, and/or lands you control"
+# (CR 601.2b, 118.3). On turn 5 Bot1 has three Plains, all tapped for the {2}{W}, so the two untapped Moxes (artifacts) are the cost.
+
+[Bot1 Deck]
+Plains x3
+Mox Emerald
+Mox Pearl
+Warlord's Elite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Warlord's Elite.Cast
+Bot1.Choose(Mox Emerald; Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Warlord's Elite.Power = 4
+Bot1.Battlefield.Warlord's Elite.Toughness = 4
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true
