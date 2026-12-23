@@ -1,0 +1,54 @@
+# Mindwarper costs {2}{B}{B}: four moxen of which only Mox Jet is black refuse the cast, and Black Lotus and Mox Pearl pay it.
+# It enters with three +1/+1 counters. On turn 3, with Mox Jet spent in the upkeep, three moxen refuse the {2}{B} ability; a
+# Swamp then pays for it exactly, a counter is removed, and Bot2 chooses the card it discards.
+[Bot1 Deck]
+Mindwarper
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Swamp
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mindwarper.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mindwarper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mindwarper.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Battlefield.Mindwarper.Activate(Bot2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mindwarper.Activate(Bot2)
+? Bot1.Mana =
+? Bot1.Battlefield.Mindwarper.Power = 2
+? Bot1.Battlefield.Mindwarper.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Unsummon)
+? Bot2.Graveyard = Unsummon
+? Turn = 3
