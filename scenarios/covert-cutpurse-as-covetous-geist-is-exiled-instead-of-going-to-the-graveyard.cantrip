@@ -1,0 +1,51 @@
+# Covetous Geist (the Covert Cutpurse's disturb back face) is killed by Bot1's own Lightning Bolt on turn 3, Gleemox#1 making red. It goes to
+# the graveyard and the replacement exiles it instead (CR 614.1a). The Expect checks the exile under the front name.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Lightning Bolt
+Island
+Covert Cutpurse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Covert Cutpurse)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Graveyard.Covert Cutpurse.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Covetous Geist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Covert Cutpurse

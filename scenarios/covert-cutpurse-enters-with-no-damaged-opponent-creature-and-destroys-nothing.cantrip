@@ -1,0 +1,42 @@
+# Covert Cutpurse's ETB needs a creature you don't control that was dealt damage this turn (CR 115.1). Bot2's only creature, a Memnite, was never
+# dealt damage, so it is not a legal target: the trigger has no target and does nothing. Turn 3: Bot1 casts the Cutpurse with three Gleemox
+# and the Memnite stays on the battlefield at full power, with Bot2 at 20 life.
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Covert Cutpurse
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Covert Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 20
+Bot1.Battlefield.Covert Cutpurse.Power = 2
