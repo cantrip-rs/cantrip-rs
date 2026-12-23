@@ -1,0 +1,72 @@
+# Deadeye Tracker: "{1}{B}, {T}: Exile two target cards from an opponent's graveyard. This creature explores." Bot2's two Bolts are the targets.
+# In response Bot1 sacrifices Tormod's Crypt to exile Bot2's whole graveyard, so both targets are gone: the ability does nothing and the
+# Tracker does not explore (no reveal, library unchanged, no counter). Bot1's Crypt is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadeye Tracker
+Tormod's Crypt
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deadeye Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Deadeye Tracker.Activate
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Deadeye Tracker.Counters.PlusOnePlusOne = (absent)
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 13
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Tormod's Crypt
+Stack.Count = 0

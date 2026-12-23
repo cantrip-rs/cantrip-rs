@@ -1,0 +1,67 @@
+# Deadeye Tracker (1/1, {B}): "{1}{B}, {T}: Exile two target cards from an opponent's graveyard. This creature explores." Bot2 puts two Lightning
+# Bolts into its own graveyard on turn 2 (Bot1 takes them to the face). On turn 3 Bot1 pays {1}{B} with Island and Mox Jet, targets both Bolts
+# in Bot2's graveyard, and both are exiled. The explore reveals the Plains (on top after the turn-3 draw of the Island filler): a land, so it
+# goes to hand and the Tracker gets no counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Deadeye Tracker
+Lightning Bolt
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deadeye Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Deadeye Tracker.Activate
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Deadeye Tracker.Power = 1
+Bot1.Battlefield.Deadeye Tracker.Toughness = 1
+Bot1.Battlefield.Deadeye Tracker.Counters.PlusOnePlusOne = (absent)
+Bot1.Revealed = Plains
+Bot2.Graveyard.Count = 0
+Bot1.Hand = Lightning Bolt; Island; Island; Island; Plains
+Bot1.Library.Count = 12
+Stack.Count = 0
