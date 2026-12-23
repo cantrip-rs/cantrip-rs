@@ -1,0 +1,55 @@
+# Mercurial Kite (CR 510.2, 603.2, 701.26a): the 2/2 flier deals 2 combat damage to the 0/2 flying Ornithopter blocker, which dies;
+# the trigger then has no creature left to tap, so nothing else changes and the Kite takes no damage back from the 0-power blocker.
+
+[Bot1 Deck]
+Island x5
+Mercurial Kite
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Mercurial Kite.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Mercurial Kite > Bot2)
+Bot2.Block(Ornithopter > Mercurial Kite)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Mercurial Kite.Damage = 0
+
+[Expect]
+Bot1.Battlefield.Mercurial Kite.Toughness = 2
+Bot2.Battlefield.Ornithopter = (absent)

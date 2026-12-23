@@ -1,0 +1,85 @@
+# Mercurial Kite (CR 510.2, 603.2, 701.26a): the 2/2 flier deals 2 combat damage to the 4/4 flying Air Elemental, which survives and is
+# tapped by the trigger. It stays tapped through Bot2's turn-12 untap step and untaps on turn 14. The Air Elemental's 4 damage kills the Kite.
+
+[Bot1 Deck]
+Island x5
+Mercurial Kite
+Island x20
+[Bot2 Deck]
+Island x5
+Air Elemental
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Mercurial Kite.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Battlefield.Island#5.Activate
+Bot2.Hand.Air Elemental.Cast
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Mercurial Kite > Bot2)
+Bot2.Block(Air Elemental > Mercurial Kite)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+? Bot1.Graveyard = Mercurial Kite
+? Bot2.Battlefield.Air Elemental.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Air Elemental.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+? Bot2.Battlefield.Air Elemental.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Air Elemental.Tapped = false
