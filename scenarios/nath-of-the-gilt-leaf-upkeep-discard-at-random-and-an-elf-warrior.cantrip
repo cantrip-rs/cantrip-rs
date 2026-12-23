@@ -1,0 +1,43 @@
+# Nath of the Gilt-Leaf: in its upkeep Bot1 has Bot2 discard a card at random. Bot2 holds a Mountain and then six
+# Islands; the die face 2 takes the second card in hand order, an Island, while a choice left unanswered would take the
+# first (CR 701.9b). The discard then offers a 1/1 green Elf Warrior, and Bot1 accepts.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nath of the Gilt-Leaf
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nath of the Gilt-Leaf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Accept
+? Bot2.Graveyard = Island
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot1.Battlefield = Swamp; Mox Emerald; Nath of the Gilt-Leaf; Elf Warrior Token
+Bot1.Battlefield.Elf Warrior Token.Colors = Green
+Bot1.Battlefield.Elf Warrior Token.Types = Creature
+Bot1.Battlefield.Elf Warrior Token.Power = 1
+Bot1.Battlefield.Elf Warrior Token.Toughness = 1
