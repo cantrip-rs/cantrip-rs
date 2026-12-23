@@ -1,0 +1,50 @@
+# Trigon of Mending: "{W}{W}, {T}: Put a charge counter on this artifact." Bot1 casts the Trigon on turn 1 (three counters); the one mana left does not pay {2}.
+# On turn 3 one white mana, one blue and one black do not pay {W}{W}; with a Plains there are two white, and the Trigon has four counters.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Trigon of Mending
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trigon of Mending.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Trigon of Mending.Activate(Ability: #2; Bot1; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Trigon of Mending.Activate(Ability: #1; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Trigon of Mending.Activate(Ability: #1)
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {U}{B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trigon of Mending.Counters.Charge = 4
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
