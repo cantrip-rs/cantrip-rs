@@ -1,0 +1,41 @@
+# Barrel Down Sokenzan: "any number" of Mountains includes none (CR 608.2d). Bot1 returns none, and Memnite takes no damage.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Black Lotus
+Mox Ruby
+Sol Ring
+Barrel Down Sokenzan
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Barrel Down Sokenzan.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mountain; Memnite; Mox Ruby; Sol Ring
+Bot1.Graveyard = Barrel Down Sokenzan; Black Lotus
+Bot1.Battlefield.Memnite.Damage = 0
