@@ -1,0 +1,62 @@
+# Giant Inheritance's granted trigger: "create a Monster Role token attached to up to one target ATTACKING creature" (CR 111.10k, 303.7).
+# Bot1's Ornithopter is a creature that is not attacking, so it is refused as the Role's target; the attacking Grizzly Bears is the
+# target, and the Monster Role makes it 8/8 with trample, so 8 damage goes through to Bot2 (CR 702.19b).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Sol Ring
+Grizzly Bears
+Giant Inheritance
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Giant Inheritance.Cast(Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 7
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 8
+? Bot1.Battlefield.Grizzly Bears.Toughness = 8
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+
+[Expect]
+Turn = 5
+Bot2.Life = 12
