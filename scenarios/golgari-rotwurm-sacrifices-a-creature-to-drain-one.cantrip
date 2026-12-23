@@ -1,0 +1,51 @@
+# Golgari Rotwurm ({3}{B}{G} 5/4): "{B}, Sacrifice a creature: Target player loses 1 life." Turn 1: Mox Jet and Mox Pearl are cast, then Black Lotus makes GGG (green)
+# and Jet and Pearl add B and W: five mana pays the Rotwurm. Turn 3: Bile Urchin is cast with a Swamp, then Mox Jet pays {B} and the Rotwurm sacrifices the Urchin
+# (chosen): Bot2 20 -> 19.
+
+[Bot1 Deck]
+Black Lotus
+Golgari Rotwurm
+Mox Jet
+Mox Pearl
+Bile Urchin
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Golgari Rotwurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Golgari Rotwurm.Activate(Ability: loses 1 life; Bot2)
+Bot1.Choose(Bile Urchin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Golgari Rotwurm.Power = 5

@@ -1,0 +1,8 @@
+{
+  "name": "Golgari Rotwurm",
+  "manaCost": "{3}{B}{G}",
+  "type": "Creature — Zombie Wurm",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "{B}, Sacrifice a creature: Target player loses 1 life."
+}
