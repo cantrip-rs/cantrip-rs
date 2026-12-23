@@ -1,0 +1,45 @@
+# Stormscape Apprentice: "{W}, {T}: Tap target creature." Turn 1: a Swamp pays {B} for Bile Urchin, and Mox Sapphire pays {U} for the Apprentice. Turn 3: Mox Pearl's
+# white pays {W} and the Apprentice taps the Urchin. Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Stormscape Apprentice
+Bile Urchin
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stormscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Stormscape Apprentice.Activate(Ability: Tap target creature; Bile Urchin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Bile Urchin.Tapped = true
+Bot1.Battlefield.Stormscape Apprentice.Tapped = true
