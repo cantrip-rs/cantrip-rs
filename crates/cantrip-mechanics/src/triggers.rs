@@ -808,6 +808,15 @@ fn to_you(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
     dealt.target == Target::Player(me.controller)
 }
 
+/// "Whenever a creature is dealt damage" (CR 120.2, 603.2c): any creature, whoever controls it, and the damage it is dealt at once,
+/// even if it is lethal; the creature is the subject, `.damage_amount()` for "that many" (`when_dealt_damage`). Expedited Inheritance
+/// and Death Pits of Rath print it.
+pub const A_CREATURE_IS_DEALT_DAMAGE: Trigger = when_dealt_damage(to_a_creature);
+
+fn to_a_creature(q: &dyn Query, _: &Asker, dealt: &DamageDealt) -> bool {
+    matches!(dealt.target, Target::Object(hurt) if q.chars(hurt).is(CardType::Creature))
+}
+
 /// "Whenever an opponent is dealt noncombat damage" (CR 120.2, 603.2c): damage that is not combat damage, from any source,
 /// whoever controls it, to an opponent of the ability's controller as a player, who is the trigger's subject. What several sources
 /// deal one opponent at once is one trigger; two opponents dealt damage at once are two (`when_dealt_damage`), unless the text says
@@ -1940,6 +1949,19 @@ pub fn you_play_a_land(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired
 pub fn an_opponent_plays_a_land(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::LandPlayed { player, .. } if q.state().opponents(me.controller).any(|o| o == *player) => Fired::about(Target::Player(*player)),
+        _ => None,
+    }
+}
+
+/// "Whenever a player casts a spell from their hand" (CR 603.2, 601.2i, 601.2a): a spell its caster cast from their own hand
+/// (`cast_from_your_hand`), not one cast from another zone nor a copy (CR 707.10). The trigger is about the spell
+/// (`StackItem::subject`), and the first number of its data is the player who cast it ("that player"). Knowledge Pool and
+/// Possibility Storm print it.
+pub fn a_player_casts_a_spell_from_their_hand(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if crate::cast_from_your_hand(q, *spell, *player) => {
+            Some(Fired { subject: Target::Object(*spell), data: [u32::from(player.0), 0] })
+        }
         _ => None,
     }
 }
