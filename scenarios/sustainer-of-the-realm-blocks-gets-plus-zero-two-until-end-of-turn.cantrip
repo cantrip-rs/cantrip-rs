@@ -1,0 +1,40 @@
+# Sustainer of the Realm (2/3 flying, {2}{W}{W}): "Whenever this creature blocks, it gets +0/+2 until end of turn." Black Lotus's WWW and a
+# Plains pay {2}{W}{W} on turn 1. Bot2's Memnite attacks on turn 4 and Sustainer blocks it: 2/5 in
+# combat, Memnite dies, and it is 2/3 again on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sustainer of the Realm
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sustainer of the Realm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Sustainer of the Realm > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Sustainer of the Realm.Toughness = 5
+? Bot1.Battlefield.Sustainer of the Realm.Power = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Sustainer of the Realm.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Sustainer of the Realm.Power = 2
+Bot1.Battlefield.Sustainer of the Realm.Toughness = 3
