@@ -1,0 +1,58 @@
+# Circle of Protection: Shadow ({1}{W}): its {1} ability is used on Bot2's turn 4 to choose Zealot il-Vec, a creature with
+# shadow, and the next damage it would deal Bot1 this turn is prevented. Zealot il-Vec attacks unblocked and deals its 1
+# combat damage to Bot1, which is prevented, so Bot1 keeps 20 life (CR 609.7a, 615.8, 702.28b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Circle of Protection: Shadow
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Zealot il-Vec
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Circle of Protection: Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Zealot il-Vec.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Circle of Protection: Shadow.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Zealot il-Vec)
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Zealot il-Vec > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Prevented = 1 Zealot il-Vec > Bot1 by Circle of Protection: Shadow
