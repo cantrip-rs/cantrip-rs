@@ -1,0 +1,86 @@
+# Geralf's Masterpiece is cast on turn 1 off five moxes with one Island in hand, so it is 6/6 (CR 613.4c: -1/-1 for each card
+# in Bot1's hand). Bot2 Bolts it twice on turn 2 for 6 damage (CR 704.5g). Its ability is "{3}{U}, Discard three cards: Return
+# this card from your graveyard to the battlefield tapped." (CR 113.6m). On turn 3 Bot1 holds only two cards, so the ability is
+# refused (CR 118.3). On turn 5 Bot1 holds three Islands, discards them, pays {3}{U} with two Mox Sapphires, Mox Pearl and Mox Ruby
+# (Mox Jet stays untapped, so a {3}{B} cost has no black source), and the Masterpiece returns tapped. Its hand is empty, so it is 7/7.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Geralf's Masterpiece
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geralf's Masterpiece.Cast
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Geralf's Masterpiece.Power = 6
+? Bot1.Battlefield.Geralf's Masterpiece.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Geralf's Masterpiece)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Geralf's Masterpiece)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 2
+! Bot1.Graveyard.Geralf's Masterpiece.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Graveyard.Geralf's Masterpiece.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Geralf's Masterpiece.Tapped = True
+? Bot1.Battlefield.Geralf's Masterpiece.Toughness = 7
+? Bot1.Battlefield.Geralf's Masterpiece.Keywords = Flying
+? Bot1.Battlefield.Mox Jet.Tapped = False
+! Bot1.Battlefield.Geralf's Masterpiece.Activate
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Mox Jet; Mox Pearl; Mox Ruby; Geralf's Masterpiece
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Geralf's Masterpiece.Toughness = 7
