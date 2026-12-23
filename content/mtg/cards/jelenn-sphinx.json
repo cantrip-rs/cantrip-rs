@@ -1,0 +1,12 @@
+{
+  "name": "Jelenn Sphinx",
+  "manaCost": "{3}{W}{U}",
+  "type": "Creature — Sphinx",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Flying, vigilance\nWhenever this creature attacks, other attacking creatures get +1/+1 until end of turn.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

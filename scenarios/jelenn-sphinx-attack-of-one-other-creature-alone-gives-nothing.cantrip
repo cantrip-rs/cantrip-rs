@@ -1,0 +1,35 @@
+# Jelenn Sphinx: "Whenever this creature attacks, other attacking creatures get +1/+1 until end of turn." Turn 1: two Black Lotus pay
+# {3}{W}{U}. Turn 3: only Memnite attacks and Jelenn stays home, so its trigger does not fire: Memnite stays 1/1. 20 - 1 = 19.
+
+[Bot1 Deck]
+Black Lotus x2
+Jelenn Sphinx
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jelenn Sphinx.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Toughness = 1
