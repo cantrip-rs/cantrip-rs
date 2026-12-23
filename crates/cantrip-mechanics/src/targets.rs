@@ -1730,6 +1730,15 @@ pub fn artifact_or_enchantment_that_player_controls(q: &dyn Query, _: &Asker, t:
     c.is(CardType::Artifact) || c.is(CardType::Enchantment)
 }
 
+fn artifact_that_player_controls_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    (ARTIFACT.filter)(q, asker, t) && matches!(t, Target::Object(id) if controlled_by_that_player(q, id))
+}
+
+/// "Target artifact that player controls" of "Whenever ... deal combat damage to a player, ..." (CR 115.1, 603.3d): an artifact
+/// under the control of the trigger's subject (`controlled_by_that_player`), the player dealt the damage. Dreadmaw's Ire and
+/// Schema Thief print it.
+pub const ARTIFACT_THAT_PLAYER_CONTROLS: TargetSpec = target(artifact_that_player_controls_filter);
+
 /// "Target creature or planeswalker that's [color A] or [color B]" (CR 115.1, 105.2): a creature or planeswalker that is
 /// either color, or both. The color words are those of the targeting spell's own text (CR 612); `A` and `B` are `Color`s as
 /// `u8`. Devout Decree (black or red), Refute Destiny (green or blue), Terminal Criticism (blue or red) and, worded

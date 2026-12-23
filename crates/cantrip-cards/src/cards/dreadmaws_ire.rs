@@ -21,11 +21,6 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Target artifact that player controls": the player the creature dealt combat damage to, the trigger's subject.
-fn artifact_that_player_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::ARTIFACT.filter)(q, asker, t) && matches!(t, Target::Object(id) if targets::controlled_by_that_player(q, id))
-}
-
 fn destroy_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     destroy_target(g, item, 0);
     Ok(())
@@ -34,6 +29,6 @@ fn destroy_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     spell: spell(&[target(attacking_creature)], grant),
     delayed: &[triggered(triggers::DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT, destroy_artifact, "Whenever this creature deals combat damage to a player, destroy target artifact that player controls.")
-        .targets(&[target(artifact_that_player_controls)])],
+        .targets(&[targets::ARTIFACT_THAT_PLAYER_CONTROLS])],
     ..oracle::DREADMAWS_IRE
 };
