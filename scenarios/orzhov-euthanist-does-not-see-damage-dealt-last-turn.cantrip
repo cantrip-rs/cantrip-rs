@@ -1,0 +1,55 @@
+# Sengir Vampire was dealt damage in Bot1's first turn. Two turns later only Shivan Dragon has been dealt damage this
+# turn, so Orzhov Euthanist destroys that one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Orzhov Euthanist
+Memnite
+Shivan Dragon
+Lightning Bolt
+Shock
+Island x20
+
+[Bot2 Deck]
+Sengir Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sengir Vampire)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Sengir Vampire; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Shivan Dragon; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Orzhov Euthanist.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Memnite; Omniscience; Orzhov Euthanist
+Bot2.Battlefield = Sengir Vampire
