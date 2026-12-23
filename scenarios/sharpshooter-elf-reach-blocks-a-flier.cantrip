@@ -1,0 +1,34 @@
+# Sharpshooter Elf (Reach, CR 702.17): on Bot2's turn 4 its Ornithopter (0/2 flying) attacks Bot1, and the Elf (power 1) blocks it. The
+# block is legal only because of Reach, so Bot1 takes no damage (20), and the Elf's 1 damage marks the attacking Ornithopter.
+
+[Bot1 Deck]
+Sharpshooter Elf
+Black Lotus
+Island x20
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sharpshooter Elf.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter#2 > Bot1)
+Bot1.Block(Sharpshooter Elf > Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter#2.Damage = 1
