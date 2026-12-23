@@ -1,0 +1,58 @@
+# A legendary spell and a Saga spell are historic (CR 700.6): Isamaru on turn 1 and Founding the Third Path on turn 3 each make a
+# Clue as they are cast. Two mana draw a card from the first Clue.
+
+[Bot1 Deck]
+Black Lotus
+Sarah Jane Smith
+Isamaru, Hound of Konda
+Mox Sapphire
+Mox Pearl
+Founding the Third Path
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sarah Jane Smith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Clue Token; Isamaru, Hound of Konda; Sarah Jane Smith
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Founding the Third Path.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Founding the Third Path
+
+[Expect]
+Bot1.Battlefield.Clue Token#2.Token = true
+Bot1.Battlefield.Clue Token#3 = (absent)
