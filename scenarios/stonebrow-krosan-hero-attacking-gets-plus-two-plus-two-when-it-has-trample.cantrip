@@ -1,0 +1,49 @@
+# Stonebrow, Krosan Hero (4/4, {3}{R}{G}, trample): "Whenever a creature you control with trample attacks, it gets +2/+2 until end of turn."
+# Turn 1 Mountain and a Memnite; turn 3 Black Lotus (RRR), Mountain and Forest pay {3}{R}{G}. On turn 5 Stonebrow attacks with the Memnite:
+# Stonebrow is 6/6 and the Memnite (no trample) stays 1/1. Bot2 takes 6 + 1 = 7 (20 to 13).
+# On turn 6 Stonebrow is 4/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Stonebrow, Krosan Hero
+Memnite
+Forest
+Mountain x19
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stonebrow, Krosan Hero.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Stonebrow, Krosan Hero; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Stonebrow, Krosan Hero.Power = 6
+? Bot1.Battlefield.Stonebrow, Krosan Hero.Toughness = 6
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Stonebrow, Krosan Hero.Power = 4
+Bot1.Battlefield.Stonebrow, Krosan Hero.Toughness = 4
+Bot2.Life = 13
+Bot1.Battlefield.Memnite.Power = 1

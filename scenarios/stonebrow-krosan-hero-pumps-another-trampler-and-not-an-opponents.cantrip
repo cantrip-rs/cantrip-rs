@@ -1,0 +1,50 @@
+# "A creature you control with trample": Bot1's Charging Badger (1/1 trample) attacks as a 3/3 while Stonebrow stays home at 4/4. On the
+# next turn Bot2's own Charging Badger attacks and stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Stonebrow, Krosan Hero
+Mox Emerald
+Mox Ruby
+Charging Badger
+Forest x20
+
+[Bot2 Deck]
+Forest
+Charging Badger
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Stonebrow, Krosan Hero.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Charging Badger.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Charging Badger.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Charging Badger > Bot2)
+Bot2.Block(Count: 0)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Charging Badger.Power = 3
+? Bot1.Battlefield.Charging Badger.Toughness = 3
+? Bot1.Battlefield.Stonebrow, Krosan Hero.Power = 4
+? Bot2.Life = 17
+[T6 Bot2.Main1]
+Bot2.Attack(Charging Badger > Bot1)
+? Stack.Count = 0
+Bot1.Block(Count: 0)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Charging Badger.Power = 1
+Bot1.Life = 19

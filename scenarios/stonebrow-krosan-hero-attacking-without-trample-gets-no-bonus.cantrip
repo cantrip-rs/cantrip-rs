@@ -1,0 +1,42 @@
+# Stonebrow, Krosan Hero (4/4): the bonus is for creatures WITH trample. A Memnite (no trample) attacks alone on turn 5 and stays 1/1; Bot2 takes 1
+# (20 to 19), and Stonebrow stays home at 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Stonebrow, Krosan Hero
+Memnite
+Forest
+Mountain x19
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stonebrow, Krosan Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Stonebrow, Krosan Hero.Power = 4
