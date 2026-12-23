@@ -1,0 +1,35 @@
+# Barbed Field on your second Mountain: "{T}: This land deals 1 damage to any target." The Mountain is the source, so Bot2
+# loses 1 life and the Mountain is tapped (CR 120.3a, 602.2). The Lotus and the first Mountain pay the Aura's {2}{R}{R}.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Barbed Field
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Field.Cast(Bot1.Battlefield.Mountain#2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Barbed Field.AttachedTo = Mountain
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate(Ability: 1 damage; Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Mountain#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
