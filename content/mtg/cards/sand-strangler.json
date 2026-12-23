@@ -1,0 +1,8 @@
+{
+  "name": "Sand Strangler",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, if you control a Desert or there is a Desert card in your graveyard, you may have this creature deal 3 damage to target creature."
+}
