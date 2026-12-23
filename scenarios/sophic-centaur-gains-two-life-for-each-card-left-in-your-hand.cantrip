@@ -1,0 +1,51 @@
+# Sophic Centaur: "{2}{G}{G}, {T}, Discard a card: You gain 2 life for each card in your hand." On turn 7 it is refused with
+# {G}{U}{U}{U}. With {G}{G}{U}{U}{U} it is activated: Bot1 discards one of three cards, the other two give 4 life (20 to 24),
+# and {U} is left over. Bot2 holds seven cards.
+
+[Bot1 Deck]
+Sophic Centaur
+Black Lotus
+Forest
+Mox Sapphire
+Mox Sapphire
+Mox Emerald
+Island
+Grizzly Bears
+Memnite
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sophic Centaur.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Sophic Centaur.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sophic Centaur.Activate
+Bot1.Choose(Grizzly Bears)
+? Bot1.Mana = {U}
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Hand = Hill Giant; Memnite
+Bot1.Battlefield.Sophic Centaur.Tapped = true
