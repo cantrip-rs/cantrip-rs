@@ -154,6 +154,20 @@ pub fn look_and_may_choose(
     Ok(choose::select(g, item.controller, item.object, purpose, hand, rule)?.first().copied())
 }
 
+/// "[Player] reveals their hand. You may choose a [kind of] card from it. If you do, that player discards that card." (CR 701.20a,
+/// 608.2d, 701.9a), and whether a card was chosen, for the "if you don't" that follows. The choice is made in view of the whole
+/// hand, so it is asked even when `rule` allows none of its cards; an empty hand asks nothing. Binding Negotiation, Reckoner
+/// Shakedown and Traumatic Revelation print it.
+pub fn reveal_and_may_choose_discard(g: &mut dyn Game, item: &StackItem, player: PlayerId, rule: Selection) -> Result<bool, Suspend> {
+    let hand = g.state().zone(Zone::hand(player)).to_vec();
+    if !hand.is_empty() {
+        g.reveal(player, &hand);
+    }
+    let Some(card) = look_and_may_choose(g, item, player, Purpose::TakeFromHand, rule)? else { return Ok(false) };
+    g.discard_revealed(&[card]);
+    Ok(true)
+}
+
 /// "Exile [that card]. For as long as that card remains exiled, its owner may play it. A spell cast this way costs {2} more to
 /// cast." (CR 400.7, 601.2f): the permission is for the card's owner and lasts while it stays in exile; nothing if it did not reach
 /// exile (a replacement sent it elsewhere) or is a token. Elite Spellbinder and Invasion of Gobakhan print it.
