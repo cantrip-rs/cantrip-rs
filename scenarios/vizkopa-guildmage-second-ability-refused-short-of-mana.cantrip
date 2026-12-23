@@ -1,0 +1,32 @@
+# Vizkopa Guildmage in a game of two: on turn 1 Bot1 casts Black Lotus, sacrifices it for BBB, taps a Plains for W and casts Vizkopa
+# ({W}{B}). Two black mana are left and no white, so the second ability ({1}{W}{B}) is refused: no delayed trigger is made, and
+# Bot1 gaining life later this turn would drain nothing. Both players stay at 20.
+
+[Bot1 Deck]
+Black Lotus
+Vizkopa Guildmage
+Plains
+Swamp
+Swamp
+Swamp
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vizkopa Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vizkopa Guildmage.Activate(Ability: Whenever you gain life; Mana: short)
+
+? Bot1.Life = 20
+? Bot2.Life = 20
+? Bot1.Battlefield.Vizkopa Guildmage.Power = 2

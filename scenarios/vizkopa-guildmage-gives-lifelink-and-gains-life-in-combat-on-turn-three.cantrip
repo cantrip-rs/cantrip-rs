@@ -1,0 +1,43 @@
+# Vizkopa Guildmage in a game of two: Bot1 casts it on turn 1 (Black Lotus for BBB, Plains for W). On turn 3 Bot1 casts a second Black
+# Lotus, plays a Swamp and pays {1}{W}{B} with the Lotus, the Swamp and the Plains to give Vizkopa lifelink until end of turn, then
+# attacks Bot2 unblocked: Vizkopa deals 2, Bot1 gains 2 (22) and Bot2 loses 2 (18). The second ability is not used.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vizkopa Guildmage
+Plains
+Swamp
+Swamp
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vizkopa Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Vizkopa Guildmage.Activate(Ability: Target creature; Target: Bot1.Battlefield.Vizkopa Guildmage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vizkopa Guildmage.Keywords = Lifelink
+Bot1.Attack(Vizkopa Guildmage > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+? Bot2.Life = 18
