@@ -1,0 +1,60 @@
+# Puppet Strings' {2}, {T}: "You may tap or untap target creature", chosen as it resolves (CR 608.2d, 701.26). On turn 3 Bot1's own Mox
+# Pearl, no creature, is refused, and Tap taps Bot2's Memnite. The Memnite attacks on turn 4 and Untap untaps it on turn 5; it attacks
+# again on turn 6 and on turn 7 Do nothing leaves it tapped.
+[Bot1 Deck]
+Puppet Strings
+Mox Pearl
+Mox Sapphire
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Puppet Strings.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Puppet Strings.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Puppet Strings.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Puppet Strings.Tapped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Memnite.Tapped = true
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Puppet Strings.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot2.Battlefield.Memnite.Tapped = false
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Puppet Strings.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Puppet Strings.Tapped = true
