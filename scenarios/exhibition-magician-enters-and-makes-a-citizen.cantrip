@@ -1,0 +1,33 @@
+# Exhibition Magician, ETB "choose one" mode 1: Black Lotus pays {2}{R}; the 1/1 green and white Citizen creature token is made and no Treasure.
+# Bot1 ends with Mountain, Magician and the Citizen (3 permanents), its life still 20.
+[Bot1 Deck]
+Black Lotus
+Exhibition Magician
+Mountain
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Exhibition Magician.Cast
+Bot1.Pass
+
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Citizen Token.Power = 1
+Bot1.Battlefield.Citizen Token.Toughness = 1
+Bot1.Battlefield.Exhibition Magician.Power = 2
+Bot1.Battlefield.Exhibition Magician.Toughness = 1

@@ -1,0 +1,31 @@
+# Exhibition Magician, ETB "choose one" mode 2: a Treasure token instead of a creature. Bot1 has Mountain and Magician plus the Treasure
+# (3 permanents); the Treasure can be sacrificed for one mana of any colour (the probe activates it with Color: White), and then it is gone.
+[Bot1 Deck]
+Black Lotus
+Exhibition Magician
+Mountain
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Exhibition Magician.Cast
+Bot1.Pass
+
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: White)
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Citizen Token = (absent)
+Bot1.Life = 20
