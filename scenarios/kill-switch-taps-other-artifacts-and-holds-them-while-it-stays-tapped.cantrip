@@ -1,0 +1,62 @@
+# Kill Switch's {2}, {T} on turn 3 taps Bot1's Mox Pearl and Bot2's Memnite, not Bot2's Savannah Lions, which are no artifact (CR 701.26a).
+# "They" are all the other artifacts it found, so Mox Sapphire, already tapped for the {2}, is held too; Mox Ruby, cast after it resolved, is
+# not. Memnite stays tapped on turn 4. On turn 5 Kill Switch and Mox Ruby untap while both held Moxen don't, for the Switch was tapped as
+# that untap step began. Then the hold is over (CR 611.2b): Memnite untaps on turn 6, the Moxen on turn 7.
+[Bot1 Deck]
+Kill Switch
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Memnite
+Savannah Lions
+Plains x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kill Switch.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Kill Switch.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kill Switch.Tapped = true
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Savannah Lions.Tapped = false
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kill Switch.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+[T7 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
