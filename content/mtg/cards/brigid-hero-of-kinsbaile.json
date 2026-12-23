@@ -1,0 +1,11 @@
+{
+  "name": "Brigid, Hero of Kinsbaile",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Kithkin Archer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "First strike\n{T}: Brigid deals 2 damage to each attacking or blocking creature target player controls.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

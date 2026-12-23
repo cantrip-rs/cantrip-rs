@@ -1,0 +1,51 @@
+# Brigid, Hero of Kinsbaile targets Bot2 while Bot1's Phyrexian Walker attacks and Bot2's Phyrexian Walker blocks it. The
+# blocker, an "attacking or blocking creature target player controls", is dealt 2; Bot1's attacker is controlled by another
+# player and Bot2's Ornithopter neither attacks nor blocks, so they are dealt none.
+
+[Bot1 Deck]
+Brigid, Hero of Kinsbaile
+Black Lotus
+Mox Pearl
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brigid, Hero of Kinsbaile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Phyrexian Walker)
+Bot1.Battlefield.Brigid, Hero of Kinsbaile.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 0
+Bot1.Battlefield.Brigid, Hero of Kinsbaile.Damage = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Ornithopter.Damage = 0
