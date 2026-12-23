@@ -1,0 +1,59 @@
+# Centaur Veteran: "Trample" (CR 702.19b): on turn 5 the 3/3 Veteran attacks and Bot2's Llanowar Elves (1 toughness) blocks. The Veteran assigns 1 damage to the Elves
+# and the other 2 go over to Bot2, which drops from 20 to 18. Without trample all 3 would stop at the Elves and Bot2 would stay at 20.
+[Bot1 Deck]
+Centaur Veteran
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest
+Island
+Forest
+Island x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Centaur Veteran.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Centaur Veteran > Bot2)
+Bot2.Block(Llanowar Elves > Centaur Veteran)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot2.Graveyard = Llanowar Elves

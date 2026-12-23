@@ -1,0 +1,66 @@
+# Centaur Veteran: "{G}, Discard a card: Regenerate this creature." (CR 701.19a). Cast on turn 3 with six mana; on turn 6 Bot2's Lightning Bolt kills the 3/3,
+# and Bot1 pays {G} from Mox Emerald and discards an Island: the Veteran survives tapped with no damage.
+[Bot1 Deck]
+Centaur Veteran
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest
+Island
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Centaur Veteran.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Centaur Veteran)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Centaur Veteran.Activate
+Bot1.Choose(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 6
+Bot1.Battlefield.Centaur Veteran.Tapped = true
+Bot1.Battlefield.Centaur Veteran.Damage = 0
+Bot1.Graveyard = Island
