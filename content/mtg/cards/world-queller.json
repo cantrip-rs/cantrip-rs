@@ -1,0 +1,8 @@
+{
+  "name": "World Queller",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Avatar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, you may choose a card type. If you do, each player sacrifices a permanent of their choice of that type."
+}
