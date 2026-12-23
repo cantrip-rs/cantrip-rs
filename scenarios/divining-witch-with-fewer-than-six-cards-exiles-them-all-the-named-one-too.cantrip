@@ -1,0 +1,43 @@
+# Divining Witch with four cards in the library: all four are among "the top six cards" and are exiled, the named Savannah
+# Lions with them, so no card goes to the hand.
+
+[Bot1 Deck]
+Divining Witch
+Black Lotus
+Swamp
+Mox Jet
+Plains x3
+Forest
+Island
+Savannah Lions
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Divining Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Divining Witch.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Savannah Lions)
+
+[Expect]
+Exile.Count = 4
+Bot1.Library.Count = 0
+Bot1.Hand = Plains; Plains; Forest
+Result = InProgress

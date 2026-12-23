@@ -1,0 +1,41 @@
+# Divining Witch: Bot1 names Savannah Lions, which isn't in its library of eight cards. The top six are exiled, then the last
+# two are revealed and exiled, and Bot1's hand gains nothing. An empty library alone loses no game.
+
+[Bot1 Deck]
+Divining Witch
+Black Lotus
+Swamp
+Mox Jet
+Plains x3
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Divining Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Divining Witch.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Savannah Lions)
+
+[Expect]
+Exile.Count = 8
+Bot1.Library.Count = 0
+Bot1.Hand = Plains; Plains; Forest
+Result = InProgress

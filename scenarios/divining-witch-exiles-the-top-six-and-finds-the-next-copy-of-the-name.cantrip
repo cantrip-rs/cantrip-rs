@@ -1,0 +1,52 @@
+# Divining Witch (Black Lotus pays {1}{B}; the Witch is cast on turn one, so it can tap on turn three): Bot1 names Savannah Lions. The
+# Island drawn on turn three is the card discarded; the top six, the sixth a Savannah Lions, are exiled, then the next Lions is
+# found and goes to the hand. Bog Rats and an Island stay in the library.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Divining Witch
+Plains
+Plains
+Plains
+Plains
+Island
+Island
+Forest
+Island
+Forest
+Island
+Savannah Lions
+Savannah Lions
+Bog Rats
+Island
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Divining Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Divining Witch.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Savannah Lions)
+
+[Expect]
+Bot1.Battlefield = Swamp; Plains; Divining Witch
+Bot1.Hand = Plains; Plains; Plains; Savannah Lions
+Bot1.Graveyard = Island; Black Lotus
+Exile.Count = 6
+Bot1.Library = Bog Rats; Island
