@@ -1,0 +1,65 @@
+# Soul of Windgrace: "Whenever Soul of Windgrace enters or attacks, you may put a land card from a graveyard onto the
+# battlefield tapped under your control." Faithless Looting put a Forest and Grizzly Bears into Bot1's graveyard and a Swamp
+# and Memnite into Bot2's. As the Soul enters on turn 3, the Bears are refused, so are two lands at once, and Bot2's Swamp
+# enters tapped under Bot1's control. As it attacks on turn 5, Bot1 takes its own Forest, tapped as well.
+
+[Bot1 Deck]
+Soul of Windgrace
+Black Lotus
+Mox Ruby
+Mox Emerald
+Faithless Looting
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Swamp
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Swamp; Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soul of Windgrace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Choose(Bot1.Graveyard.Forest; Bot2.Graveyard.Swamp)
+Bot1.Choose(Bot2.Graveyard.Swamp)
+? Bot1.Battlefield.Swamp.Tapped = true
+? Bot2.Graveyard = Faithless Looting; Memnite
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Attack(Soul of Windgrace > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Graveyard.Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Forest; Mox Emerald; Mox Ruby; Soul of Windgrace; Swamp
+Bot1.Graveyard = Black Lotus; Faithless Looting; Grizzly Bears

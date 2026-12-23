@@ -1,0 +1,66 @@
+# Soul of Windgrace's first two activated abilities. On turn 7, "{G}, Discard a land card: You gain 3 life" is refused with
+# {B}. With {B}{G}, Memnite is refused as the discard and a Forest pays it (20 to 23). "{1}{R}, Discard a land card: Draw a
+# card" is refused with {B}{B}; with {B}{B}{R} Bot1 discards the second Forest and draws the Mountain on top of its library.
+
+[Bot1 Deck]
+Soul of Windgrace
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Forest
+Forest
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul of Windgrace.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Soul of Windgrace.Activate(Ability: {G}; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Soul of Windgrace.Activate(Ability: {G})
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Soul of Windgrace.Activate(Ability: {1}{R}; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Soul of Windgrace.Activate(Ability: {1}{R})
+Bot1.Choose(Forest)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand = Memnite; Mountain
+Bot1.Battlefield.Soul of Windgrace.Tapped = false

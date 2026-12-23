@@ -1,0 +1,8 @@
+{
+  "name": "Soul of Windgrace",
+  "manaCost": "{1}{B}{R}{G}",
+  "type": "Legendary Creature — Cat Avatar",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever Soul of Windgrace enters or attacks, you may put a land card from a graveyard onto the battlefield tapped under your control.\n{G}, Discard a land card: You gain 3 life.\n{1}{R}, Discard a land card: Draw a card.\n{2}{B}, Discard a land card: Soul of Windgrace gains indestructible until end of turn. Tap it."
+}
