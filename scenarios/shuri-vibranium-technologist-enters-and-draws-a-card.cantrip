@@ -1,0 +1,30 @@
+# Shuri, ETB mode 2: "Draw a card." Bot1 draws the eighth card of its library, Savannah Lions, so the hand is five cards and no token is made.
+[Bot1 Deck]
+Black Lotus
+Shuri, Vibranium Technologist
+Plains
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shuri, Vibranium Technologist.Cast
+Bot1.Pass
+
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 5
+Bot1.Hand.Savannah Lions.Power = 2
+Bot1.Life = 20

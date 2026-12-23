@@ -1,0 +1,11 @@
+{
+  "name": "Shuri, Vibranium Technologist",
+  "manaCost": "{2}{W/U}",
+  "type": "Legendary Creature — Human Artificer Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhen Shuri enters, choose one —\n• Create a 1/1 colorless Robot Hero artifact creature token with flying.\n• Draw a card.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

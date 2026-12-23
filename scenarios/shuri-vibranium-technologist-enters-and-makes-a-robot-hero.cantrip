@@ -1,0 +1,37 @@
+# Shuri, ETB "choose one" mode 1: a 1/1 colorless Robot Hero artifact creature token with flying. Black Lotus (white) pays {2}{W/U}.
+# Bot1 has Plains, Shuri (2/2 vigilance) and the Robot Hero (3 permanents); no card is drawn, so the hand is four Plains.
+[Bot1 Deck]
+Black Lotus
+Shuri, Vibranium Technologist
+Plains
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shuri, Vibranium Technologist.Cast
+Bot1.Pass
+
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Robot Hero Token.Power = 1
+Bot1.Battlefield.Robot Hero Token.Toughness = 1
+Bot1.Battlefield.Robot Hero Token.Keywords = Flying
+Bot1.Battlefield.Robot Hero Token.Types = Artifact; Creature
+Bot1.Battlefield.Robot Hero Token.Subtypes = Hero; Robot
+Bot1.Battlefield.Shuri, Vibranium Technologist.Power = 2
+Bot1.Battlefield.Shuri, Vibranium Technologist.Keywords = Vigilance
+Bot1.Hand.Count = 4
+Bot1.Life = 20
