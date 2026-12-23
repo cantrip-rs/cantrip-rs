@@ -1,0 +1,8 @@
+{
+  "name": "Village Elder",
+  "manaCost": "{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, {T}, Sacrifice a Forest: Regenerate target creature."
+}
