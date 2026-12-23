@@ -1,0 +1,11 @@
+{
+  "name": "Evra, Halcyon Witness",
+  "manaCost": "{4}{W}{W}",
+  "type": "Legendary Creature — Avatar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Lifelink\n{4}: Exchange your life total with Evra's power.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
