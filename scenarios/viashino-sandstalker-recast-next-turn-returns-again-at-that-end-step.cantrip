@@ -1,0 +1,47 @@
+# Viashino Sandstalker returned at Bot1's first end step is cast again on T3 with the same three sources and goes back to hand at
+# T3's end step as well: the return happens at every end step the creature is in play for, not only the first.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Viashino Sandstalker
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viashino Sandstalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viashino Sandstalker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Sandstalker.Power = 4
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby
+Bot1.Hand.Viashino Sandstalker.Power = 4
+Bot2.Life = 20
