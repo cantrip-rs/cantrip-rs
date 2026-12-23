@@ -1,0 +1,23 @@
+# Chaplain of Alms cast from hand for {W} is a 1/1 creature with first strike (its printed keyword, not the back face's).
+
+[Bot1 Deck]
+Gleemox
+Chaplain of Alms
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Chaplain of Alms.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chaplain of Alms.Power = 1
+Bot1.Battlefield.Chaplain of Alms.Toughness = 1
+Bot1.Battlefield.Chaplain of Alms.Keywords = FirstStrike
