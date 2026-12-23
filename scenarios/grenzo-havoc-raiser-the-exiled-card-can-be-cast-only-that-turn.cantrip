@@ -1,0 +1,35 @@
+# Grenzo, Havoc Raiser: "until end of turn, you may cast that card" (CR 611.2a). Grenzo itself hits Bot2 on turn 3 and exiles an
+# Ornithopter, which costs {0}. Bot2, whose card it is, can't cast it on turn 4, and on turn 5 Bot1 no longer can.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Grenzo, Havoc Raiser
+Mountain x17
+
+[Bot2 Deck]
+Island x8
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grenzo, Havoc Raiser.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grenzo, Havoc Raiser > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Exile = Ornithopter
+[T4 Bot2.Main1]
+! Bot2.Exile.Ornithopter.Cast
+[T5 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Turn = 5
+Exile = Ornithopter
+Bot2.Life = 18

@@ -1,0 +1,49 @@
+# Grenzo, Havoc Raiser: "exile the top card of that player's library. Until end of turn, you may cast that card and you may spend mana as
+# though it were mana of any color to cast that spell" (CR 601.3, 609.4b). On turn 3 two Memnites hit Bot2: two triggers. Bot2 has no
+# creature, so goad has no legal target and both choose exile (CR 603.3c): the Llanowar Elves and the Forest under it. In the second main
+# phase the Elves are cast for {G} with Mox Ruby's red mana; the Forest is a land and can't be cast, nor played.
+
+[Bot1 Deck]
+Mountain
+Grenzo, Havoc Raiser
+Memnite
+Memnite
+Mox Ruby
+Mountain x16
+
+[Bot2 Deck]
+Island x8
+Llanowar Elves
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grenzo, Havoc Raiser.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Exile = Llanowar Elves; Forest
+! Bot1.Exile.Forest.Play
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Forest
+Bot2.Life = 18
+Bot1.Battlefield.Llanowar Elves.Power = 1
