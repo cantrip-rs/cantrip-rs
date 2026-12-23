@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Reaper",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Phyrexian Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes blocked by a green creature, destroy that creature. It can't be regenerated."
+}
