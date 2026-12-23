@@ -1,0 +1,6 @@
+{
+  "name": "Suspension Field",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you may exile target creature with toughness 3 or greater until this enchantment leaves the battlefield. (That creature returns under its owner's control.)"
+}
