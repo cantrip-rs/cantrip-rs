@@ -1,0 +1,53 @@
+# Escaped Experiment only counts artifacts YOU control. Bot2's Memnite is an artifact but is not counted: X = 1 (Escaped Experiment
+# alone; it can't target itself, a creature of Bot1's), so Bot2's Llanowar Elves goes from 1/1 to 0/1 until end of turn. Escaped costs {1}{U}, so it is cast on turn 3 and attacks on turn 5.
+
+[Bot1 Deck]
+Escaped Experiment
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Escaped Experiment.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Escaped Experiment > Bot2)
+! Bot1.Target(Bot1.Battlefield.Escaped Experiment)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
