@@ -1,0 +1,33 @@
+# Frontier Warmonger: its trigger is for attacks on "one of your opponents" (CR 508.1m). Bot2's Memnite attacks Bot1, the
+# controller of Frontier Warmonger, so nothing gains menace. Memnite (1/1) deals 1: 20 - 1 = 19. Bot2 is the attacking player, so
+# this checks that the trigger is not limited to the controller's own creatures.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Frontier Warmonger
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frontier Warmonger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Life = 19
+
+[Expect]
+Turn = 4
+Bot1.Life = 19

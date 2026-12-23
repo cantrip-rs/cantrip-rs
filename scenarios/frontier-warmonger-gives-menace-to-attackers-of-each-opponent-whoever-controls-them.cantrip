@@ -1,0 +1,47 @@
+# Frontier Warmonger in a three-player game (CR 508.1b, 603.2c). On turn 4 Bot1's Warmonger attacks Bot2 and its Memnite attacks
+# Bot3: the ability triggers once for each opponent, and both creatures gain menace. On turn 5 Bot2's Memnite attacks Bot3, an
+# opponent of Bot1, and gains menace too, while Bot2's Ornithopter attacks Bot1 and does not. Bot3 takes 1 on each turn: 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Frontier Warmonger
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x22
+
+[Bot3 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frontier Warmonger.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Frontier Warmonger > Bot2; Memnite > Bot3)
+Bot1.Triggers(Frontier Warmonger; Frontier Warmonger)
+? Stack.Count = 2
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Frontier Warmonger.Keywords = Menace
+? Bot1.Battlefield.Memnite.Keywords = Menace
+[T5 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Attack(Memnite > Bot3; Ornithopter > Bot1)
+? Stack.Count = 1
+[T5 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Keywords = Menace
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 18
