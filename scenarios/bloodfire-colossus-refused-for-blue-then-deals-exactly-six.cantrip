@@ -1,0 +1,66 @@
+# Bloodfire Colossus's ability costs {R}, which {U}{U}{U} doesn't pay. Paid by the Mountain, it deals 6 damage to each creature
+# and each player: Bot2's Tree of Redemption (0/13) survives with 6, Bot1's own Ornithopter dies though it flies, and both
+# players go to 14.
+
+[Bot1 Deck]
+Bloodfire Colossus
+Black Lotus x3
+Mox Ruby
+Mountain
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Tree of Redemption
+Black Lotus
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bloodfire Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Bloodfire Colossus.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Tree of Redemption.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Bloodfire Colossus.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Life = 14
+Bot2.Battlefield = Forest; Tree of Redemption
+Bot2.Battlefield.Tree of Redemption.Damage = 6
+Bot2.Life = 14
