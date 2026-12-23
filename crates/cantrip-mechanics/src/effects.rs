@@ -4916,11 +4916,19 @@ pub fn untap_creatures_that_attacked_this_turn(g: &mut dyn Game) {
 /// The added phase follows this one directly, with no main phase between. Scourge of the Throne and Desert Were-Worm print it;
 /// Hexplate Wallbreaker says "each attacking creature".
 pub fn untap_attackers_and_add_a_combat_phase(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    let attacking: Vec<ObjectId> = g.state().attackers.iter().map(|a| a.id).collect();
-    g.untap_together(&attacking);
+    untap_all_attacking_creatures(g);
     g.end_sentence();
     g.add_combat_phase();
     Ok(())
+}
+
+/// "Untap all attacking creatures" (CR 701.26b, 508.1k): every creature attacking as this is done, whoever controls it, untapped
+/// together. Returns them, for a card that says what else they get ("They gain first strike": Karlach, Fury of Avernus);
+/// `untap_attackers_and_add_a_combat_phase` is the same without that.
+pub fn untap_all_attacking_creatures(g: &mut dyn Game) -> Vec<ObjectId> {
+    let attacking: Vec<ObjectId> = g.state().attackers.iter().map(|a| a.id).collect();
+    g.untap_together(&attacking);
+    attacking
 }
 
 /// "Untap all other creatures you control" (CR 701.26b): Combat Celebrant and Ahn-Crop Champion.
