@@ -1,0 +1,51 @@
+# Flameskull, Rejuvenation: "When this creature dies, exile it. If you do, exile the top card of your library. Until the end of your next
+# turn, you may play one of those cards." Bot1 casts Flameskull with Black Lotus on turn 1. On turn 2 Bot2 Lightning Bolts it: the
+# Flameskull is exiled, and so is the top card of the library, Grizzly Bears. On turn 3 Bot1 plays Grizzly Bears from exile, which is
+# the one card of the two it chooses to play. Exile then holds only the Flameskull.
+
+[Bot1 Deck]
+Black Lotus
+Flameskull
+Mountain
+Forest
+Island
+Island
+Island
+Grizzly Bears
+Forest x3
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flameskull.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Flameskull)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Flameskull
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 22
