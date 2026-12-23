@@ -1,0 +1,61 @@
+# Stella Lee, Wild Card's trigger lets Bot1 play the exiled card until the end of Bot1's next turn. Turn 3's second spell exiles
+# Memnite, and Bot1 casts it on turn 5. It is turn 5's first spell, Mox Pearl is the second, and that exiles Ornithopter. Turn 7
+# was the last turn for it: on turn 9 it can't be cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Stella Lee, Wild Card
+Mox Jet
+Mox Emerald
+Mox Pearl
+Island
+Memnite
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stella Lee, Wild Card.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Ornithopter.Power = 0
+[T9 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Exile = Ornithopter

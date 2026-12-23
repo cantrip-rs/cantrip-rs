@@ -1,0 +1,56 @@
+# Stella Lee, Wild Card's {T} copy takes only a spell you control, and is active once Bot1 has cast three spells this turn. On turn 3 Bot1
+# casts Mox Pearl, Mox Jet and Lightning Bolt (its third spell). Bot2 answers the Bolt with its own Opt. Stella's copy is refused for that
+# Opt: it is not Bot1's spell, though Bot1 has cast three spells. Both resolve, the Bolt for 3: 20 to 17, and Stella stays untapped.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Stella Lee, Wild Card
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Island x20
+[Bot2 Deck]
+Opt
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stella Lee, Wild Card.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Island.Activate
+? Stack.Count = 2
+! Bot1.Battlefield.Stella Lee, Wild Card.Activate(Stack.Opt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Stella Lee, Wild Card.Tapped = false
+Stack.Count = 0
