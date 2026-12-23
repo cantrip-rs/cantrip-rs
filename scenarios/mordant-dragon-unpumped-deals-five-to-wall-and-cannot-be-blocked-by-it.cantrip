@@ -1,0 +1,82 @@
+# Mordant Dragon (5/5 flying): "Whenever this creature deals combat damage to a player, you may have it deal that much damage to target creature
+# that player controls." Bot1 casts the Dragon on turn 5 with three Mountains and three moxen. Bot2 has one creature, Glacial Wall (0/7 Defender,
+# no reach): it cannot block the flyer, so the attack is refused as a block (a Dragon without flying could be blocked by it). Unpumped, the
+# Dragon deals 5 combat damage (20 to 15) and Bot1 accepts: the Wall takes exactly 5 and survives with 5 damage. A +1 would show 6.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mordant Dragon
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Glacial Wall
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mordant Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Glacial Wall.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Mordant Dragon > Bot2)
+! Bot2.Block(Glacial Wall > Mordant Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Glacial Wall.Damage = 5
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
