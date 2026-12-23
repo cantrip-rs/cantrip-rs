@@ -1,0 +1,8 @@
+{
+  "name": "Wild Beastmaster",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, each other creature you control gets +X/+X until end of turn, where X is this creature's power."
+}
