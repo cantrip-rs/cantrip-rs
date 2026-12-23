@@ -1,0 +1,54 @@
+# Ivory Crane Netsuke ({2}): "At the beginning of your upkeep, if you have seven or more cards in hand, you gain 4 life." Bot1 casts two moxes and
+# the Netsuke on turn 1 (four cards left in hand) and plays no lands. Its hand grows by one draw on turns 3, 5 and 7 to seven, so at its turn 9
+# upkeep the trigger gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ivory Crane Netsuke
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ivory Crane Netsuke.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20

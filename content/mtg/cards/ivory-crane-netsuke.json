@@ -1,0 +1,6 @@
+{
+  "name": "Ivory Crane Netsuke",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, if you have seven or more cards in hand, you gain 4 life."
+}
