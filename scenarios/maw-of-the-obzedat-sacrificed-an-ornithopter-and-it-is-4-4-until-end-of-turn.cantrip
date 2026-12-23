@@ -1,0 +1,66 @@
+# Maw of the Obzedat (3/3, {3}{W}{B}): "Sacrifice a creature: Creatures you control get +1/+1 until end of turn." On turn 11 Maw sacrifices
+# Ornithopter#1 instead: Maw is 4/4 and stays on the battlefield. Ornithopter#2, cast after the pump resolves, is 0/2. Bot2's Ornithopter is
+# 0/2 through it. On turn 13, Maw is back to 3/3.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Swamp
+Maw of the Obzedat
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Maw of the Obzedat.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Maw of the Obzedat.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maw of the Obzedat.Power = 4
+? Bot1.Battlefield.Maw of the Obzedat.Toughness = 4
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T13 Bot1.Main1]
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Maw of the Obzedat.Power = 3
+Bot1.Battlefield.Maw of the Obzedat.Toughness = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
