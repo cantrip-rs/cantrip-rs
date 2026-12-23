@@ -1,0 +1,50 @@
+# Meticulous Excavation's {2}{W} (CR 107.4, 601.2h): on turn 3 it pays {2}{W} with the Plains and returns that Plains to hand, so
+# no white source is left. On turn 5 two Islands and Mox Sapphire make three blue mana, which cannot pay the {W}: refused as short.
+
+[Bot1 Deck]
+Plains
+Meticulous Excavation
+Ornithopter
+Mox Sapphire
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meticulous Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Meticulous Excavation; Mox Sapphire; Ornithopter; Island; Island
