@@ -1,0 +1,38 @@
+# Phyrexian Dreadnought: Char-Rumbler has -1 power, so the Dreadnought and the Rumbler together total 11 and are refused (CR
+# 107.1b); the Dreadnought alone is 12 and pays. The payment is offered at all because the Rumbler can be left out.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Char-Rumbler
+Phyrexian Dreadnought
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Char-Rumbler.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.PayCost
+! Bot1.Choose(Phyrexian Dreadnought; Char-Rumbler)
+Bot1.Choose(Phyrexian Dreadnought)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Char-Rumbler.Power = -1
+Bot1.Graveyard = Phyrexian Dreadnought

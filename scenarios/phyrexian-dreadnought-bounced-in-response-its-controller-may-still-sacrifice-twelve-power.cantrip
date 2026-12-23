@@ -1,0 +1,49 @@
+# Phyrexian Dreadnought: if it has left the battlefield as its ability resolves, its controller may still sacrifice creatures with
+# total power 12 or greater (the ruling; CR 113.7a). Bot1 bounces it in response and sacrifices Phyrexian Soulgorger (8) and
+# Alpine Grizzly (4) all the same.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Alpine Grizzly
+Phyrexian Soulgorger
+Phyrexian Dreadnought
+Unsummon
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Phyrexian Dreadnought)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Phyrexian Soulgorger; Alpine Grizzly)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Phyrexian Dreadnought
+Bot1.Battlefield.Phyrexian Soulgorger = (absent)
+Bot1.Battlefield.Alpine Grizzly = (absent)
+Bot1.Graveyard.Count = 4

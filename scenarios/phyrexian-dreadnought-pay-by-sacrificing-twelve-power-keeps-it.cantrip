@@ -1,0 +1,59 @@
+# Phyrexian Dreadnought: sacrificing other creatures with total power 12 or greater pays its enters ability (CR 118.12, 701.21a),
+# so the Dreadnought stays. Bot1 casts Alpine Grizzly (4) on turn 1, then Phyrexian Soulgorger (8) and the Dreadnought on turn 3
+# with four Gleemoxen, accepts, and sacrifices Soulgorger and Alpine Grizzly (12 power). The Dreadnought remains.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Alpine Grizzly
+Phyrexian Soulgorger
+Phyrexian Dreadnought
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Phyrexian Soulgorger; Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Phyrexian Dreadnought.Power = 12
+Bot1.Battlefield.Phyrexian Soulgorger = (absent)
+Bot1.Battlefield.Alpine Grizzly = (absent)

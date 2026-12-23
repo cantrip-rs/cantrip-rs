@@ -1,0 +1,45 @@
+# Phyrexian Dreadnought: bounced in response to its enters ability, the Dreadnought is gone and Alpine Grizzly's 4 power is all Bot1
+# has, so the sacrifice can't be paid and isn't offered (CR 118.3). Nothing is sacrificed: the Grizzly stays and the Dreadnought is
+# in Bot1's hand.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Alpine Grizzly
+Phyrexian Dreadnought
+Island
+Unsummon
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Phyrexian Dreadnought)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Phyrexian Dreadnought = (absent)
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Hand = Island; Phyrexian Dreadnought
+Bot1.Graveyard = Unsummon

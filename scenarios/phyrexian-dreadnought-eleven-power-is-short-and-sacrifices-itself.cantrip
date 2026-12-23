@@ -1,0 +1,71 @@
+# Phyrexian Dreadnought: the creatures Bot1 could sacrifice (two Alpine Grizzlies, 4 + 4, and three Memnites, 1 + 1 + 1) total
+# exactly 11 power, one short of 12, so that set is refused (`! Bot1.Choose`); Bot1 then names the Dreadnought alone (12 power),
+# which is sacrificed, and every other creature stays. A threshold of 11 would take the five creatures and keep the Dreadnought
+# (CR 118.12, 701.21a). Turn 1: three Gleemoxen pay for the first Alpine Grizzly; Turn 3 draws the second; Turn 5 draws a Memnite.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Alpine Grizzly
+Memnite
+Memnite
+Phyrexian Dreadnought
+Alpine Grizzly
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Alpine Grizzly#1; Alpine Grizzly#2; Memnite#1; Memnite#2; Memnite#3)
+Bot1.Choose(Phyrexian Dreadnought)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Phyrexian Dreadnought = (absent)
+Bot1.Battlefield.Alpine Grizzly#1.Power = 4
+Bot1.Battlefield.Alpine Grizzly#2.Power = 4
+Bot1.Battlefield.Memnite#3.Power = 1
