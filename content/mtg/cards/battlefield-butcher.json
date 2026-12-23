@@ -1,0 +1,8 @@
+{
+  "name": "Battlefield Butcher",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{5}, {T}: Each opponent loses 2 life. This ability costs {1} less to activate for each creature card in your graveyard."
+}

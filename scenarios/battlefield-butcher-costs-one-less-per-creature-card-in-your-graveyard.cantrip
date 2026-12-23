@@ -1,0 +1,64 @@
+# Battlefield Butcher: "This ability costs {1} less to activate for each creature card in your graveyard." Turn 1: Black Lotus pays {B} for Bile Urchin, which is
+# sacrificed to drain Bot2 (20 -> 19). Turn 3: Mox Jet, Mox Pearl and Mox Ruby pay {2}{B} for the Butcher. Turn 5: with
+# Bile Urchin and Black Lotus in the graveyard only the creature card counts, so three Moxen are refused and a fourth pays the {4}: Bot2 19 -> 17.
+
+[Bot1 Deck]
+Black Lotus
+Bile Urchin
+Battlefield Butcher
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bile Urchin.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Battlefield Butcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Bile Urchin; Black Lotus
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Battlefield Butcher.Activate(Ability: Each opponent loses 2 life; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Battlefield Butcher.Activate(Ability: Each opponent loses 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Battlefield Butcher.Tapped = true
