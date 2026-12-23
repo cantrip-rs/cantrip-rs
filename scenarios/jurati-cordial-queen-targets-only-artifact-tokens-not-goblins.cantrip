@@ -1,0 +1,83 @@
+# Jurati (3/3 artifact creature) hits Bot2 on turn 5 for three. Bot1 has two Treasure tokens (artifacts, from Strike It Rich on turns 3
+# and 5) and two Goblin tokens (not artifacts, from Dragon Fodder on turn 5). The trigger copies a target artifact token, so Bot1 is
+# offered only the Treasures: it is refused a Goblin, then chooses a Treasure for the copy. Bot1 ends with three Treasures and two
+# Goblins. Bot2 at 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Jurati, Cordial Queen
+Strike It Rich
+Strike It Rich
+Island
+Mountain
+Dragon Fodder
+Mountain
+Island x12
+
+[Bot2 Deck]
+Strike It Rich
+Mountain
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jurati, Cordial Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Jurati, Cordial Queen > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 17
+! Bot1.Target(Goblin Token)
+Bot1.Target(Treasure Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Island; Mountain; Mountain; Jurati, Cordial Queen; Goblin Token; Goblin Token; Treasure Token; Treasure Token; Treasure Token
