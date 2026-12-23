@@ -1,0 +1,27 @@
+# Megatherium's entry trigger with five cards in hand and no mana left to pay {5}: the question is asked but offers no payment
+# (`! Bot1.PayCost`), so Bot1 declines and the Megatherium is sacrificed (CR 608.2c, 118.3, 701.21a). The only Lotus paid the cast.
+[Bot1 Deck]
+Black Lotus
+Megatherium
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Megatherium.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Megatherium = (absent)
+Bot1.Graveyard = Megatherium; Black Lotus
+Bot1.Hand.Count = 5

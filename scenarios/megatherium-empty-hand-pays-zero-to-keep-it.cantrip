@@ -1,0 +1,34 @@
+# Megatherium's entry trigger with an empty hand: the payment is {0}, which Bot1 pays, so the 4/4 stays. The three Mox Jets
+# and two Black Lotus are cast first, and the first Lotus pays {2}{G} (CR 608.2c, 118.12).
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Megatherium
+Mox Jet
+Mox Jet
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Megatherium.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Megatherium.Power = 4
+Bot1.Hand.Count = 0

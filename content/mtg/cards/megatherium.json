@@ -1,0 +1,11 @@
+{
+  "name": "Megatherium",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature enters, sacrifice it unless you pay {1} for each card in your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
