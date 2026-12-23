@@ -1,0 +1,65 @@
+# Trusty Packbeast {2}{W} 2/3: "When this creature enters, return target artifact card from your graveyard to your hand." Bot1's graveyard holds Memnite#1 (Bot1's Bolt, turn 1), a Lightning Bolt (not an artifact) and Memnite#2 (Bot2's
+# Bolt, turn 4); Bot2's graveyard holds its own Memnite (an opponent's artifact decoy) and two Bolts. The Bolt (not an artifact) and Bot2's Memnite (not in Bot1's graveyard) are refused.
+
+[Bot1 Deck]
+Trusty Packbeast
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Memnite
+Lightning Bolt
+Memnite
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trusty Packbeast.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Trusty Packbeast.Power = 2
+Bot2.Graveyard.Count = 3
+? Stack.Count = 0
+? Bot1.Mana =
