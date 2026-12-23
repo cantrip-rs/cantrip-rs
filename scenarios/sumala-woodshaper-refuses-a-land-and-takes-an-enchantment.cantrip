@@ -1,0 +1,36 @@
+# Sumala Woodshaper: Bot1 is refused the Forest (a land is neither a creature nor an enchantment), then takes Pacifism, an enchantment.
+
+[Bot1 Deck]
+Sumala Woodshaper
+Black Lotus
+Mox Pearl
+Island
+Island
+Island
+Island
+Forest
+Pacifism
+Mountain
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Sumala Woodshaper.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Forest | Pacifism; Mountain; Island)
+Bot1.Arrange(Pacifism | Forest; Mountain; Island)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 4
