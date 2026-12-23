@@ -1,0 +1,37 @@
+# Rootwire Amalgam prototype {1}{G}: with Mox Jet and Mox Ruby there is no green, so it is refused; Mox Emerald adds G and the cast is allowed,
+# paid by Emerald G and Ruby R.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Rootwire Amalgam
+Forest
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Rootwire Amalgam.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rootwire Amalgam.Cast(Ability: Prototype)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Rootwire Amalgam.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rootwire Amalgam.Power = 2
+Bot1.Battlefield.Rootwire Amalgam.Toughness = 3
