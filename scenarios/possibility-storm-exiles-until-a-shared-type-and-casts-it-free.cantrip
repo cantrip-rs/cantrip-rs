@@ -1,0 +1,49 @@
+# Possibility Storm: Bot2 casts Mox Ruby from its hand (an artifact). Bot2 exiles Mox Ruby, then exiles from the top until a card shares
+# a card type with it: Grizzly Bears is not an artifact and is exiled; Ornithopter is an artifact creature and is the hit, which Bot2
+# may cast without paying its mana cost. The Islands are lands and never qualify. Bot2 casts it, so it enters; the rest goes to the
+# bottom: Mox Ruby and Grizzly Bears, 22 cards in the library again (CR 608.2c, 205.2a, 118.9).
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Possibility Storm
+Mox Sapphire
+Island x3
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x6
+Island
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Possibility Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 2
+Bot2.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Possibility Storm
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard =
+Bot2.Library.Count = 22
+Exile.Count = 0
