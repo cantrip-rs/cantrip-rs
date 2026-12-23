@@ -1,0 +1,51 @@
+# Sprite Noble alone on turn 7: its tap ability gives +1/+0 to other fliers, and there are none, so the Noble itself stays 2/2 and
+# keeps flying. Its static gives +0/+1 only to other fliers, so the Noble's toughness is 2 both before and after the tap.
+[Bot1 Deck]
+Island
+Island
+Island
+Sprite Noble
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Sprite Noble.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sprite Noble.Power = 2
+? Bot1.Battlefield.Sprite Noble.Toughness = 2
+Bot1.Battlefield.Sprite Noble.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sprite Noble.Power = 2
+? Bot1.Battlefield.Sprite Noble.Toughness = 2
+? Bot1.Battlefield.Sprite Noble.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Sprite Noble.Power = 2
+Bot1.Battlefield.Sprite Noble.Toughness = 2
+Bot1.Battlefield.Sprite Noble.Keywords = Flying
