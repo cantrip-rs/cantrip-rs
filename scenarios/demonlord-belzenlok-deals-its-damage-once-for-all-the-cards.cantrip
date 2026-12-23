@@ -1,0 +1,61 @@
+# Belzenlok takes Hill Giant (mana value 4, so it repeats) and Grizzly Bears. It deals 1 damage for each of the two cards, all of it at once: one shield
+# of Circle of Protection: Black, which stops the next time it would deal damage, prevents both and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Circle of Protection: Black
+Demonlord Belzenlok
+Black Lotus
+Mountain
+Hill Giant
+Grizzly Bears
+Mountain x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Circle of Protection: Black.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Demonlord Belzenlok.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Circle of Protection: Black.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Demonlord Belzenlok)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Hill Giant; Grizzly Bears
+Bot1.Life = 20
