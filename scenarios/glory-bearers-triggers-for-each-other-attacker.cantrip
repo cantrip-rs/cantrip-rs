@@ -1,0 +1,33 @@
+# The ability triggers once for each other creature that attacks: Memnite and Ornithopter each get +0/+1, and Glory Bearers, attacking
+# beside them, stays 3/4.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Glory Bearers
+Memnite
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glory Bearers.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Glory Bearers > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Triggers(Glory Bearers; Glory Bearers)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Glory Bearers.Toughness = 4
+Bot2.Life = 16
