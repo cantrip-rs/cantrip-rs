@@ -1,0 +1,11 @@
+{
+  "name": "Frostwind Invoker",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{8}: Creatures you control gain flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
