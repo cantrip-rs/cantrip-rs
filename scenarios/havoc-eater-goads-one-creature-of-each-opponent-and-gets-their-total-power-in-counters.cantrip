@@ -1,0 +1,59 @@
+# Havoc Eater: "When this creature enters, for each opponent, goad up to one target creature that opponent controls. Put X +1/+1
+# counters on this creature, where X is the total power of creatures goaded this way." Bot1 casts it on turn 10 with four
+# Mountains and Black Lotus (seven mana). Bot2's and Bot3's Llanowar Elves are each goaded (1 power each), so X is 2 and the
+# Eater is a 5/5.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Black Lotus
+Havoc Eater
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Bot3 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T10 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Havoc Eater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot3.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot3.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Havoc Eater.Power = 5
+? Bot1.Battlefield.Havoc Eater.Keywords = Flying
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+? Bot3.Battlefield.Llanowar Elves.GoadedBy = Bot1
+
+[Expect]
+Bot1.Life = 20
