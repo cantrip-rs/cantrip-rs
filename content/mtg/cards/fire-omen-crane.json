@@ -1,0 +1,11 @@
+{
+  "name": "Fire-Omen Crane",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Bird Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature attacks, it deals 1 damage to target creature an opponent controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
