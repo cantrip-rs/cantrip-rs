@@ -1,0 +1,43 @@
+# Raging Ravine's attack trigger is part of its own animation and ends with the turn. Animated on turn 3 it attacks, gets a
+# +1/+1 counter and deals 4. On turn 5 Disturbed Slumber makes it a 4/4, 5/5 with the counter: it attacks, gets no other counter
+# and deals 5.
+
+[Bot1 Deck]
+Raging Ravine
+Disturbed Slumber
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Raging Ravine.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Raging Ravine.Activate(Ability: {2}{R}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Raging Ravine > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Raging Ravine.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Raging Ravine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Ravine.Power = 5
+Bot1.Attack(Raging Ravine > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Raging Ravine.Counters.PlusOnePlusOne = 1

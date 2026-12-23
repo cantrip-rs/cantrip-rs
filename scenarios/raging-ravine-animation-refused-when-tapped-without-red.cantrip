@@ -1,0 +1,47 @@
+# Raging Ravine's {2}{R}{G} animation is refused on turn 17 once the Ravine is tapped from attacking and no red source is untapped:
+# the {R} pip is short. A {2}{G}{G} cost (a green-for-red swap) would be payable with the four lands left, so the refusal shows the
+# red pip is really needed.
+
+[Bot1 Deck]
+Raging Ravine
+Mountain
+Forest x3
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Raging Ravine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T17 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Raging Ravine.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Ravine > Bot2)
+[T17 Bot1.Main2]
+! Bot1.Battlefield.Raging Ravine.Activate(Ability: #2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 17
