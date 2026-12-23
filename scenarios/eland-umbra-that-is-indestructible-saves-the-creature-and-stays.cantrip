@@ -1,0 +1,57 @@
+# Eland Umbra: Bot1's Avacyn, Angel of Hope gives Bot1's permanents indestructible, the Aura on Bot2's Grizzly Bears among them. Bot2
+# deals the Bears (2/6) 3 damage with Lightning Bolt and casts Murder on them. Umbra armor (CR 702.89a) removes the damage instead; the
+# Aura it would destroy is indestructible (CR 702.12b) and stays attached. The Bears, not Bot1's, are not indestructible themselves.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Avacyn, Angel of Hope
+Eland Umbra
+Plains x15
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Grizzly Bears
+Lightning Bolt
+Murder
+Forest x14
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Avacyn, Angel of Hope.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Eland Umbra.Cast(Bot2.Battlefield.Grizzly Bears)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Toughness = 6
+? Bot2.Battlefield.Grizzly Bears.Damage = 3
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Eland Umbra.AttachedTo = Grizzly Bears
+Bot2.Battlefield.Grizzly Bears.Toughness = 6
+Bot2.Graveyard = Murder; Black Lotus; Lightning Bolt
