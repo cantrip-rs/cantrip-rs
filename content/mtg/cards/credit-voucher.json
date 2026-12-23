@@ -1,0 +1,6 @@
+{
+  "name": "Credit Voucher",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Sacrifice this artifact: Shuffle any number of cards from your hand into your library, then draw that many cards."
+}

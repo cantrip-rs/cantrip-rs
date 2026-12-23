@@ -1,0 +1,43 @@
+# Credit Voucher: "{2}, {T}, Sacrifice this artifact: Shuffle any number of cards from your hand into your library, then draw that
+# many cards." (CR 701.24a, 121.1) Bot1 shuffles Memnite and Forest in and draws two cards; three cards are left in the library, as
+# many as before.
+
+[Bot1 Deck]
+Credit Voucher
+Black Lotus
+Mox Pearl
+Memnite
+Forest
+Swamp
+Plains
+Storm Crow
+Grizzly Bears
+Watchwolf
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Credit Voucher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Credit Voucher.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Forest)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+LeftBattlefield = Black Lotus (tapped); Credit Voucher (tapped)
