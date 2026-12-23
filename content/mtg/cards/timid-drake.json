@@ -1,0 +1,11 @@
+{
+  "name": "Timid Drake",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen another creature enters, return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,35 @@
+# Timid Drake's trigger is for another creature entering; a land entering is not a creature, so the Drake stays on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Timid Drake
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Timid Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Timid Drake.Power = 3
