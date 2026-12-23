@@ -1,0 +1,62 @@
+# "{3}, Sacrifice another nontoken creature": with two Moxen it is one mana short. With a third, Bot1's Memnite is sacrificed
+# for a Spirit. On turn 3 the mana is there, but Bot1's only creatures are the Knight itself and the Spirit token, and Bot2's
+# Memnite is not Bot1's to sacrifice (CR 701.21a): the ability cannot be activated.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Knight of the Last Breath
+Memnite
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Knight of the Last Breath)
+Bot2.Choose(Memnite)
+! Bot1.Battlefield.Knight of the Last Breath.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Knight of the Last Breath.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Colors = Black; White
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Knight of the Last Breath.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield = Memnite
