@@ -1,0 +1,44 @@
+# Ruination Rioter: "equal to the number of land cards in your graveyard" is counted as the ability resolves (CR 608.2h). Bot1 Bolts its
+# Rioter on turn 3 with no land card in its graveyard. With the ability on the stack, Bot2 as its target, Bot1 sacrifices Strip Mine to
+# destroy its own Mountain: two land cards, the Rioter and Bolt not counted, so accepting deals 2 (20 to 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Ruination Rioter
+Mountain
+Strip Mine
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ruination Rioter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ruination Rioter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 18

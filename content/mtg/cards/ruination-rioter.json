@@ -1,0 +1,8 @@
+{
+  "name": "Ruination Rioter",
+  "manaCost": "{R}{G}",
+  "type": "Creature — Human Berserker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, you may have it deal damage to any target equal to the number of land cards in your graveyard."
+}
