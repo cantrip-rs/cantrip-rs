@@ -1,0 +1,33 @@
+# Nylea's Presence: "When this Aura enters, draw a card" (CR 603.2) and "Enchanted land is every basic land type in addition to its
+# other types" (CR 305.6, layer 4). The enchanted Forest keeps Forest and gains Plains, Island, Swamp and Mountain: 5 subtypes.
+
+[Bot1 Deck]
+Nylea's Presence
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Nylea's Presence.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 12
+? Bot1.Battlefield.Forest#1.Subtypes.Count = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Nylea's Presence.AttachedTo = Forest

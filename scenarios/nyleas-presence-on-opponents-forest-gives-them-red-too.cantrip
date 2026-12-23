@@ -1,0 +1,33 @@
+# Nylea's Presence on Bot2's Forest: the land becomes every basic land type in addition to Forest (CR 305.6), so Bot2 can tap it for
+# {R} as well as {G}. Bot1 pays {1}{G} on turn 3 with its two Forests.
+
+[Bot1 Deck]
+Nylea's Presence
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Nylea's Presence.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Forest.Subtypes.Count = 5
+Bot2.Battlefield.Forest.Activate(Ability: Add {R})
+? Bot2.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Nylea's Presence.AttachedTo = Forest
