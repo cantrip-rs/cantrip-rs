@@ -1,0 +1,40 @@
+# First Responder's return is a "may" (CR 608.2d): Bot1 chooses no creature, so the Memnite stays and there is no creature
+# whose power would count. Bot2's end step on turn 2 asks nothing: it is not Bot1's.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+First Responder
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.First Responder.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.First Responder.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.First Responder.Power = 3
+Bot1.Battlefield.Memnite.Power = 1

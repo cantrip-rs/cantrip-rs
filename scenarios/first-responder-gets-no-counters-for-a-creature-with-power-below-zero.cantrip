@@ -1,0 +1,50 @@
+# A power below 0 counts as 0 when something is put in that number (CR 107.1b): Ornithopter (0/2) under Weakness (-2/-1) has
+# power -2. It returns to hand and First Responder stays 3/3 with no counter of any kind.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+First Responder
+Ornithopter
+Mox Jet
+Weakness
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.First Responder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -2
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T2 Bot2.Upkeep]
+
+[Expect]
+Bot1.Hand.Ornithopter.Power = 0
+Bot1.Battlefield.First Responder.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.First Responder.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.First Responder.Power = 3
+Bot1.Battlefield.First Responder.Toughness = 3
