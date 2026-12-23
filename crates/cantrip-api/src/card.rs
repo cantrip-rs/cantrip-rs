@@ -2314,18 +2314,27 @@ pub struct OptionalCost {
     /// time it could be cast anyway it may be paid or not as any optional cost is (the rulings), and it is no mana cost and so
     /// no part of the mana value (CR 202.3). The spell is `paid` once, as for any optional cost.
     pub flash: bool,
+    /// The cost is equal to the spell's own mana cost (Ian Chesterton's "the replicate cost is equal to its mana cost", CR
+    /// 202.1): `cost` holds none, and the core reads the spell's as it is cast. The mana cost, whatever the spell itself is cast
+    /// for, with no cost reduction of its own; a spell that has no mana cost has an unpayable one (CR 118.6), so it is not paid.
+    pub spells_mana_cost: bool,
 }
 
 impl OptionalCost {
     /// An optional additional cost that is not a kicker.
     pub const fn new(cost: Cost) -> OptionalCost {
-        OptionalCost { cost, kicker: false, repeatable: false, flash: false }
+        OptionalCost { cost, kicker: false, repeatable: false, flash: false, spells_mana_cost: false }
     }
 
     /// An optional additional cost of `mana` that may be paid any number of times (CR 702.56a), an object giving a spell
     /// replicate: paid with the other costs, and counted for its instance alone (CR 702.56b).
     pub const fn repeated(mana: ManaCost) -> OptionalCost {
-        OptionalCost { cost: Cost { mana, ..Cost::NONE }, kicker: false, repeatable: true, flash: false }
+        OptionalCost { cost: Cost { mana, ..Cost::NONE }, kicker: false, repeatable: true, flash: false, spells_mana_cost: false }
+    }
+
+    /// `repeated` for the spell's own mana cost, whichever spell has it.
+    pub const fn repeated_for_its_mana_cost() -> OptionalCost {
+        OptionalCost { spells_mana_cost: true, ..OptionalCost::repeated(ManaCost::ZERO) }
     }
 }
 
