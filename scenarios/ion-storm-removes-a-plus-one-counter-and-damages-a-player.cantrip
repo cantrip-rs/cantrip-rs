@@ -1,0 +1,56 @@
+# Ion Storm, "{1}{R}, Remove a +1/+1 counter or a charge counter from a permanent you control: This enchantment deals 2
+# damage to any target" (CR 118.3, 122.1). Bot1's Walking Ballista has two +1/+1 counters and loses one; Bot2 is dealt 2,
+# and Bot2's own Ballista keeps its counter.
+
+[Bot1 Deck]
+Black Lotus
+Ion Storm
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ion Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ion Storm.Activate(Bot2)
+Bot1.RemoveCounters(Walking Ballista: 1)
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
