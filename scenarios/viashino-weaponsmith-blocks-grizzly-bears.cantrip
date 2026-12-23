@@ -1,0 +1,36 @@
+# Viashino Weaponsmith blocks Grizzly Bears: it does not become blocked, so the bonus does not apply and it stays 2/2 (CR 509.1g, 509.3d).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Viashino Weaponsmith
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Viashino Weaponsmith.Cast
+Bot1.Battlefield.Mountain.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Viashino Weaponsmith > Grizzly Bears)
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Viashino Weaponsmith.Power = 2
+? Bot1.Battlefield.Viashino Weaponsmith.Toughness = 2
