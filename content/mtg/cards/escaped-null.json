@@ -1,0 +1,11 @@
+{
+  "name": "Escaped Null",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Berserker",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Lifelink\nWhenever this creature blocks or becomes blocked, it gets +5/+0 until end of turn.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
