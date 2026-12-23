@@ -1,0 +1,36 @@
+# Hyrax Tower Scout: the target may be an opponent's creature. Bot2's Ornithopter attacks on turn 4 and stays tapped until Bot2's next
+# untap step; on turn 5 Hyrax Tower Scout targets it and it untaps.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Hyrax Tower Scout
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hyrax Tower Scout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Life = 20
