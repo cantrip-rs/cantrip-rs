@@ -1,0 +1,11 @@
+{
+  "name": "Thraximundar",
+  "manaCost": "{4}{U}{B}{R}",
+  "type": "Legendary Creature — Zombie Assassin",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Haste\nWhenever Thraximundar attacks, defending player sacrifices a creature of their choice.\nWhenever a player sacrifices a creature, you may put a +1/+1 counter on Thraximundar.",
+  "keywords": [
+    "Haste"
+  ]
+}
