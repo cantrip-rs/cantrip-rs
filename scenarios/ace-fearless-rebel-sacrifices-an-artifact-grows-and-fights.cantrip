@@ -1,0 +1,67 @@
+# Ace attacks and Bot1 sacrifices Mox Jet, not Memnite too; Bot2's Mox Ruby is no choice. When it does, a creature the defending
+# player controls is targeted, one of the two and not Ace's own side: Ace, 3/3 with the counter, fights Grizzly Bears, which die.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ace, Fearless Rebel
+Memnite
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mox Ruby
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ace, Fearless Rebel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ace, Fearless Rebel > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Ruby)
+! Bot1.Choose(Mox Jet; Bot1.Battlefield.Memnite)
+Bot1.Choose(Mox Jet)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Grizzly Bears; Ornithopter)
+Bot1.Target(Grizzly Bears)
+? Bot1.Battlefield.Ace, Fearless Rebel.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears; Black Lotus
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mox Jet; Black Lotus
+Bot1.Battlefield.Ace, Fearless Rebel.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ace, Fearless Rebel.Damage = 2
+Bot2.Life = 17

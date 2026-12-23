@@ -1,0 +1,8 @@
+{
+  "name": "Ace, Fearless Rebel",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Human Rebel",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Nitro-9 — Whenever Ace attacks, you may sacrifice an artifact. When you do, put a +1/+1 counter on Ace, then it fights up to one target creature defending player controls.\nDoctor's companion (You can have two commanders if the other is the Doctor.)"
+}
