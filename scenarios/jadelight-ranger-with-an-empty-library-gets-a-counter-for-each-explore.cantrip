@@ -1,0 +1,35 @@
+# Jadelight Ranger (2/1, {1}{G}{G}): "When this creature enters, it explores, then it explores again." Bot1's library is empty (the whole deck is
+# the opening hand), so each explore reveals no card and the Ranger receives a +1/+1 counter for each: a 4/3 with two counters (CR 701.44 and
+# the explore ruling: no card revealed means the creature gets a counter). Nothing is revealed and no question is asked.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Jadelight Ranger
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jadelight Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Jadelight Ranger.Power = 4
+Bot1.Battlefield.Jadelight Ranger.Toughness = 3
+Bot1.Battlefield.Jadelight Ranger.Counters.PlusOnePlusOne = 2
+Bot1.Library.Count = 0
