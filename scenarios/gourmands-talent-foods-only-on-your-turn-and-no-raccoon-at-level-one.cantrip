@@ -1,0 +1,44 @@
+# Gourmand's Talent (G): during your turn artifacts you control are Foods with "{2}, {T}, Sacrifice this artifact: You gain 3 life" (CR 613.1d,
+# 604.1). Bot1's Mox Jet is a Food on Bot1's turn and not on Bot2's (turn 2). The Class is still level 1 on turn 3, so the life gain from
+# sacrificing Mox Jet (paid with two Forests) makes no Raccoon: the level 2 trigger is not active (CR 717.2a).
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Gourmand's Talent
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Gourmand's Talent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mox Jet.Subtypes = (absent)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mox Jet.Subtypes = Food
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate(Ability: Sacrifice this artifact)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield = Forest; Forest; Gourmand's Talent; Mox Emerald
