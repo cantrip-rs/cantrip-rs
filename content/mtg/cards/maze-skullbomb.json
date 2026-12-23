@@ -1,0 +1,6 @@
+{
+  "name": "Maze Skullbomb",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, Sacrifice this artifact: Draw a card.\n{2}{G}, Sacrifice this artifact: Target creature you control gets +3/+3 and gains trample until end of turn. Draw a card. Activate only as a sorcery."
+}
