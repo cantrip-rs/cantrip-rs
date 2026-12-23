@@ -1,0 +1,46 @@
+# Esperzoa's upkeep trigger returns an artifact you control, and Mox Ruby is an artifact that is not a creature: Bot1 chooses it on
+# resolution (CR 608.2d), so Mox Ruby returns to hand and Esperzoa, Memnite, Mox Sapphire and Mox Jet stay on the battlefield.
+# Sapphire, Jet and Ruby pay {2}{U} for Esperzoa on turn 1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Esperzoa
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Esperzoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Ruby)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Esperzoa; Memnite
+Bot1.Hand.Mox Ruby.Power = (absent)
