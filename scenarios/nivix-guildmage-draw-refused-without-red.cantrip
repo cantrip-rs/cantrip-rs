@@ -1,0 +1,37 @@
+# Nivix Guildmage's draw ({1}{U}{R}: draw a card, then discard a card) is refused on turn 3 with only Mox Sapphire and Island untapped:
+# two blue sources cannot pay {1}{U}{R}, which needs red too (Mox Ruby is tapped for the Bolt). The Bolt resolves: 20 to 17 for Bot2.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Nivix Guildmage
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nivix Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+! Bot1.Battlefield.Nivix Guildmage.Activate(Ability: {1}{U}{R}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 18
+Stack.Count = 0

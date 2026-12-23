@@ -1,0 +1,46 @@
+# Nivix Guildmage ({2}{U}{R}: copy target instant or sorcery spell you control) cannot copy Bot2's Lightning Bolt aimed at Bot1, though
+# Bot1 has exactly four untapped sources for it (Island, Mox Sapphire, Mox Ruby, Mountain). The Bolt resolves once: 20 to 17 for Bot1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Nivix Guildmage
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nivix Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+! Bot1.Battlefield.Nivix Guildmage.Activate(Stack.Lightning Bolt; Ability: {2}{U}{R})
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Stack.Count = 0

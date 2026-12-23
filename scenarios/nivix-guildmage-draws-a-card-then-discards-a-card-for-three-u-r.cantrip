@@ -1,0 +1,44 @@
+# Nivix Guildmage ({1}{U}{R}: draw a card, then discard a card) is cast on turn 1 for {U}{R} from Mox Sapphire and Mox Ruby.
+# On turn 5 Bot1 activates it with Sapphire, Ruby, Island and Mountain: one card drawn, one discarded, so the hand size is unchanged
+# and the library loses one card.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Mountain
+Nivix Guildmage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nivix Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Nivix Guildmage.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Nivix Guildmage.Power = 2
+Stack.Count = 0

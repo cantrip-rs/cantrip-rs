@@ -1,0 +1,8 @@
+{
+  "name": "Nivix Guildmage",
+  "manaCost": "{U}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{U}{R}: Draw a card, then discard a card.\n{2}{U}{R}: Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+}

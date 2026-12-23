@@ -1,0 +1,38 @@
+# Nivix Guildmage's draw ({1}{U}{R}: draw a card, then discard a card) is paid exactly on turn 3 from Mox Sapphire (U), Mox Ruby (R) and
+# Island (generic): three sources for three mana, and no Mountain played. The draw resolves, so the library loses the turn-3 draw and one more.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Nivix Guildmage
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nivix Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Nivix Guildmage.Activate(Ability: {1}{U}{R})
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 17
+Stack.Count = 0
