@@ -152,6 +152,7 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         colors: ColorSet::NONE,
         on_battlefield: false,
         equip: false,
+        class_level: false,
         x_cost: false,
     };
     let restriction = ManaRestriction::InstantOrSorceryUncounterable;

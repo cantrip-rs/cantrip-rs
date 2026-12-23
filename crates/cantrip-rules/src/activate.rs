@@ -14,7 +14,7 @@ use crate::cast::cost::{add_extra_totals, at_least, change_parts_announced, cost
 use crate::layers;
 use crate::mana::available::{Available, available_judged, available_without, claims_of, has_mana_source, TapFor, Untold};
 use crate::pay::executor::{Bill, commit, Deferred, Later, Paid, pay_scheduled_costs, PaymentScope};
-use crate::pay::mana::{ability_payment, activation_any, Helpers, Paying};
+use crate::pay::mana::{activation_any_of, activation_payment, Helpers, Paying};
 use crate::pay::offer::{
     activating, imposed_takes, life_payable_fed, mana_feed, takes_a_permanent,
 };
@@ -560,7 +560,7 @@ fn activate_worded(
 
     // What mana may pay for it (CR 609.4b), which the advice of each choice below reads as the payment will.
     let instance = AbilityInstance { ability, acquisition: item.instance };
-    let any = activation_any(cx, player, source, def.equip, mana.x > 0, instance);
+    let any = activation_any_of(cx, player, source, def, mana.x > 0, instance);
     // CR 602.2b, 601.2b: a modal ability's modes first, then X, then the Phyrexian symbols paid with life.
     let mut mask = 0u32;
     if let Some(modal) = def.modal {
@@ -656,7 +656,7 @@ fn activate_worded(
     // Whether its activation cost contains {X} (CR 602.2b, 107.3): the {X} of the ability's cost, or of the cost paid rather
     // than it (CR 118.9) or a way of paying it chosen, still on `mana` (`ManaCost::plus_x` keeps it), announced or defined by
     // its text (CR 107.3c), at any X.
-    let paying = ability_payment(cx, source, &chars, def.equip, mana.x > 0);
+    let paying = activation_payment(cx, source, &chars, def, mana.x > 0);
     // CR 602.2a, 701.27g: put on the stack now, before its costs are paid; a slot counted by X reads the X announced.
     // Or, where the text says what X is ("where X is the number of verse counters on this enchantment"), that number as the
     // targets are chosen (CR 601.2c), with the source and its counters still there: its cost is paid later (CR 601.2h).

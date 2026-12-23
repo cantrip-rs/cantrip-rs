@@ -20,7 +20,7 @@ use crate::layers;
 use crate::mana::available::{available, claims_of, Available, replaced_yields, TapFor};
 use crate::mana::search::any_types;
 use crate::mana::yields::advised_productions;
-use crate::pay::mana::{ability_payment, activation_any, mana_cost_share_judged, payment_for, restriction_from};
+use crate::pay::mana::{activation_any_of, activation_payment, mana_cost_share_judged, payment_for, restriction_from};
 use crate::pay::offer::{activating, can_pay_other_now, imposed_payable, Judged};
 use crate::pay::bans::may_sacrifice_for;
 use crate::pay::bans::can_pay_life_for;
@@ -310,8 +310,8 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         let own = activation_available(cx, player, source, instance, def, bend, || &plain);
         let a = own.as_ref().unwrap_or(&plain);
         let x_cost = def.cost.mana.x > 0;
-        let payment = ability_payment(cx, source, &chars, def.equip, x_cost);
-        let any = activation_any(cx, player, source, def.equip, x_cost, instance);
+        let payment = activation_payment(cx, source, &chars, def, x_cost);
+        let any = activation_any_of(cx, player, source, def, x_cost, instance);
         let totals = totals(&costs);
         ways.iter().any(|way| {
             let with: Vec<(ManaCost, u32)> = totals.iter().map(|&(mana, life)| (mana.plus(way), life)).collect();

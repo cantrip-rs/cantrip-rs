@@ -30,12 +30,12 @@ fn become_level_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
 
 /// "{cost}: Level 2" (CR 717.2a): only as a sorcery, only while the Class is level 1.
 pub const fn level_two(mana: &str, text: &'static str) -> AbilityDef {
-    ability(cost(mana), become_level_two, text).sorcery_speed().condition(at_level_one)
+    ability(cost(mana), become_level_two, text).class_level().sorcery_speed().condition(at_level_one)
 }
 
 /// "{cost}: Level 3" (CR 717.2a): only as a sorcery, only while the Class is level 2.
 pub const fn level_three(mana: &str, text: &'static str) -> AbilityDef {
-    ability(cost(mana), become_level_three, text).sorcery_speed().condition(at_level_two)
+    ability(cost(mana), become_level_three, text).class_level().sorcery_speed().condition(at_level_two)
 }
 
 fn became_level_two(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
