@@ -1,0 +1,8 @@
+{
+  "name": "Baloth Null",
+  "manaCost": "{4}{B}{G}",
+  "type": "Creature — Zombie Beast",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, return up to two target creature cards from your graveyard to your hand."
+}
