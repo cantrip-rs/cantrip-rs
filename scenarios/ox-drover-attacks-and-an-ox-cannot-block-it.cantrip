@@ -1,0 +1,36 @@
+# Ox Drover: "This creature can't be blocked by Oxen." Bot1 casts Ox Drover on turn 1, so the Ox from its ETB goes to Bot2. On turn 3 Ox Drover
+# attacks: its attack trigger gives Bot2 a second Ox and Bot1 a draw. Bot2's Ox cannot block Ox Drover, so Bot2 takes 4 and keeps both Oxen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ox Drover
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ox Drover.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ox Drover > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ox Token#1 > Ox Drover)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Count = 2
