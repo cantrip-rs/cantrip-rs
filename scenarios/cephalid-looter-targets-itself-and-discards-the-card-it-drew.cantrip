@@ -1,0 +1,48 @@
+# Cephalid Looter, "{T}: Target player draws a card, then discards a card." Turn 1: Island, Mox Sapphire and Mox Jet pay {2}{U}
+# for the Looter (three lands' worth of mana, the Island tapped too). On turn 3 Bot1 taps it targeting itself: the turn draw is
+# Forest (deck 8th card), the loot draw is Giant Growth (9th); Bot1 discards Giant Growth it has just drawn (CR 121.1, 701.9).
+# Hand 4 -> 5 -> 4 and the Looter is tapped; a second activation is refused because it is tapped (CR 602.2, 118.3).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Cephalid Looter
+Lightning Bolt
+Island
+Island
+Forest
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cephalid Looter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Cephalid Looter.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Choose(Giant Growth)
+? Bot1.Hand.Count = 4
+! Bot1.Battlefield.Cephalid Looter.Activate(Bot1; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Cephalid Looter.Tapped = true
+Bot1.Graveyard = Giant Growth
+Bot1.Hand = Lightning Bolt; Island; Island; Forest
+Bot1.Life = 20
+Stack.Count = 0
