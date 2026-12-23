@@ -1,0 +1,8 @@
+{
+  "name": "Cabal Interrogator",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{B}, {T}: Target player reveals X cards from their hand and you choose one of them. That player discards that card. Activate only as a sorcery."
+}
