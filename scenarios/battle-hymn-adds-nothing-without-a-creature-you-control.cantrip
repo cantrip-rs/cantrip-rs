@@ -1,0 +1,34 @@
+# Battle Hymn ("Add {R} for each creature you control."): Bot1 controls no creature on turn 3, while Bot2's Memnite is on the
+# battlefield. The count is zero: Mountain and Island pay {1}{R}, the spell resolves, and the pool is empty.
+
+[Bot1 Deck]
+Mountain
+Island
+Battle Hymn
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Battle Hymn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Battle Hymn

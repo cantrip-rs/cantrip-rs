@@ -1,0 +1,44 @@
+# Battle Hymn ("Add {R} for each creature you control."): on turn 3 Bot1 has two creatures (two Memnite), an artifact that is no
+# creature (Mox Jet) and Bot2 has a Memnite. Mountain and Island pay {1}{R}; the pool holds exactly two red, not three: neither
+# Mox Jet nor the opponent's creature counts. The mana is gone when the phase ends.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Memnite
+Mox Jet
+Battle Hymn
+Island
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Battle Hymn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+[Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

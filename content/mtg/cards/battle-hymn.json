@@ -1,0 +1,6 @@
+{
+  "name": "Battle Hymn",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Add {R} for each creature you control."
+}
