@@ -1,0 +1,44 @@
+# Brass Gnat (1/1 Flying, CR 509.1b, 702.9): Bot2's Grizzly Bears has no flying or reach, so it cannot block the Gnat that attacks on turn 5.
+# The refused block is shown by "!", and the unblocked Gnat deals 1 (20 to 19) and stays tapped.
+
+[Bot1 Deck]
+Forest
+Brass Gnat
+Island x20
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Brass Gnat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Brass Gnat > Bot2)
+! Bot2.Block(Grizzly Bears > Brass Gnat)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Brass Gnat.Tapped = true

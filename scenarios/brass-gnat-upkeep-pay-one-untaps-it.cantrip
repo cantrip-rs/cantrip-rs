@@ -1,0 +1,46 @@
+# Brass Gnat ({1}, 1/1 Flying): "This creature doesn't untap during your untap step." and "At the beginning of your upkeep, you may pay
+# {1}. If you do, untap this creature." (CR 502.3, 608.2c). It attacks on turn 3 and stays tapped through the untap step of turn 5;
+# the upkeep trigger, accepted, takes {1} of the {G}{G} its controller has and untaps it.
+
+[Bot1 Deck]
+Forest x2
+Brass Gnat
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Brass Gnat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Brass Gnat > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Brass Gnat.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brass Gnat.Tapped = true
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.PayCost
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Brass Gnat.Tapped = false
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Brass Gnat.Tapped = false

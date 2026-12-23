@@ -1,0 +1,41 @@
+# Brass Gnat: declining the upkeep payment leaves it tapped. It is tapped after attacking on turn 3, the turn-5 untap step does not untap
+# it ("doesn't untap during your untap step"), and it is still tapped on turn 7.
+
+[Bot1 Deck]
+Forest
+Brass Gnat
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Brass Gnat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Brass Gnat > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Brass Gnat.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Brass Gnat.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Brass Gnat.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Brass Gnat.Tapped = true
