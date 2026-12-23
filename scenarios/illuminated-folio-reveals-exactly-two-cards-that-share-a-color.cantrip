@@ -1,0 +1,59 @@
+# Illuminated Folio: "{1}, {T}, Reveal two cards from your hand that share a color: Draw a card." (CR 105.2, 701.20a) On turn 3 the
+# hand is Memnite and Ornithopter, both colorless, blue Storm Crow and green and white Watchwolf: no two share a color. On turn 7,
+# with two green cards more, neither the colorless pair, a blue card with a green one nor three will do; green Grizzly Bears and
+# Watchwolf do.
+
+[Bot1 Deck]
+Illuminated Folio
+Black Lotus
+Sol Ring
+Mox Pearl
+Memnite
+Storm Crow
+Watchwolf
+Ornithopter
+Grizzly Bears
+Elvish Mystic
+Savannah Lions
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Illuminated Folio.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Illuminated Folio.Activate(Cost: short)
+[T7 Bot1.Main1]
+? Bot1.Hand = Elvish Mystic; Grizzly Bears; Memnite; Ornithopter; Storm Crow; Watchwolf
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Illuminated Folio.Activate
+! Bot1.Choose(Memnite; Ornithopter)
+! Bot1.Choose(Storm Crow; Grizzly Bears)
+! Bot1.Choose(Elvish Mystic; Grizzly Bears; Watchwolf)
+Bot1.Choose(Grizzly Bears; Watchwolf)
+? Bot1.Mana =
+? Bot1.Battlefield.Illuminated Folio.Tapped = True
+? Bot1.Revealed = Grizzly Bears; Watchwolf
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = Grizzly Bears; Watchwolf
+Bot1.Hand = Elvish Mystic; Grizzly Bears; Memnite; Ornithopter; Savannah Lions; Storm Crow; Watchwolf
