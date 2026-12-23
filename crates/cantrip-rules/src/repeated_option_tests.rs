@@ -136,6 +136,48 @@ fn repeated_cost_can_be_paid_300_times() {
     assert_eq!(g.state.player(YOU).pool.get(Mana::C), 0);
 }
 
+/// A sorcery for {2} that offers its own mana cost any number of times (the shape of a Saga given replicate by Ian Chesterton).
+static ITS_OWN_COST: CardDef = CardDef {
+    name: "Repeated Own Cost Test Spell",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    has_cost: true,
+    cost: mana("{2}"),
+    abilities: &[paid_as_it_is_cast(OptionalCost::repeated_for_its_mana_cost(), gain_one_each, "Pay its mana cost any number of times: you gain 1 life for each.")],
+    ..CardDef::BLANK
+};
+
+/// CR 202.1, 702.56a: "the replicate cost is equal to its mana cost" - each of two payments is the spell's {2}, beside the {2} the
+/// spell itself costs.
+#[test]
+fn a_repeated_cost_equal_to_the_spells_mana_cost_is_that_cost_each_time() {
+    for (times, left) in [(0, 6), (1, 4), (2, 2)] {
+        let (mut g, spell) = kicker_game(&ITS_OWN_COST, 0, 8, &[]);
+        let life = g.state.player(YOU).life;
+        cast(&mut g, spell, &[times]);
+        assert_eq!(g.state.player(YOU).life, life + times as i32);
+        assert_eq!(g.state.player(YOU).pool.get(Mana::C), left, "paid {times} times");
+    }
+}
+
+/// The same without a mana cost, castable for {2} from the hand all the same (an alternative cost, CR 118.6a).
+static NO_MANA_COST: CardDef = CardDef {
+    name: "Repeated No Mana Cost Test Spell",
+    has_cost: false,
+    cost: ManaCost::ZERO,
+    ways: &[way(Cost::mana(mana("{2}")), ZoneKind::Hand, "{2} instead")],
+    ..ITS_OWN_COST
+};
+
+/// CR 118.6: a cost based on the mana cost of an object that has none is unpayable - never free, so no payment is announced.
+#[test]
+fn a_repeated_cost_equal_to_no_mana_cost_is_never_paid() {
+    let (mut g, spell) = kicker_game(&NO_MANA_COST, 0, 8, &[]);
+    let life = g.state.player(YOU).life;
+    assert_eq!(cast(&mut g, spell, &[]), [], "nothing to announce");
+    assert_eq!(g.state.player(YOU).life, life);
+    assert_eq!(g.state.player(YOU).pool.get(Mana::C), 6);
+}
+
 /// A sorcery for {0} with multikicker {1} (CR 702.33c).
 static MULTIKICKED: CardDef = CardDef {
     name: "Multikicked Test Spell",
