@@ -1,0 +1,52 @@
+# Tiller Engine (CR 603.6a, 700.2b, 603.3d): on turn 1 Azorius Guildgate enters tapped. Bot2 controls no nonland permanent, so the second
+# mode can't be chosen: the first is, without a question, and untaps the Guildgate. On turn 2 Bot2's own Guildgate enters tapped and
+# triggers nothing. On turn 3 Bot1's second Guildgate triggers it again; the second mode can't target Bot2's land or Bot1's Mox, and
+# taps Bot2's Ornithopter. That Guildgate stays tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Tiller Engine
+Azorius Guildgate x2
+Island x20
+[Bot2 Deck]
+Azorius Guildgate
+Mox Ruby
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tiller Engine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azorius Guildgate.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Azorius Guildgate.Play
+? Stack.Count = 0
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Azorius Guildgate)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Azorius Guildgate#1.Tapped = false
+Bot1.Battlefield.Azorius Guildgate#2.Tapped = true
