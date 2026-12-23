@@ -1,0 +1,31 @@
+# At the beginning of Bot1's end step (turn 1), Bot1's only land is an untapped Island, so Bot1 sacrifices it without a prompt. The graveyard
+# holds the Lotus used for mana and the Island.
+
+[Bot1 Deck]
+Black Lotus
+Stoneshaker Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stoneshaker Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Battlefield.Stoneshaker Shaman.Power = 1

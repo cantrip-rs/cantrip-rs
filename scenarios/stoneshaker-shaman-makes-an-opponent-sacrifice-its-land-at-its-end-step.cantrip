@@ -1,0 +1,35 @@
+# Stoneshaker Shaman (controlled by Bot1) makes each player sacrifice an untapped land at the beginning of their own end step. Bot1 has no land,
+# so nothing happens on turn 1. On turn 2 Bot2 plays an Island, and at the beginning of Bot2's end step Bot2 sacrifices it.
+
+[Bot1 Deck]
+Black Lotus
+Stoneshaker Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stoneshaker Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Battlefield =
+Bot1.Battlefield.Stoneshaker Shaman.Power = 1
