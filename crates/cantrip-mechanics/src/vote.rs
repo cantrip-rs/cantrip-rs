@@ -78,7 +78,7 @@ pub fn planeswalk_or_chaos(g: &mut dyn Game, item: &StackItem, card: &'static Ca
 /// Truth or Consequences print it.
 pub fn secretly_for_options<const N: usize>(g: &mut dyn Game, item: &StackItem, card: &'static CardDef) -> Result<[Vec<PlayerId>; N], Suspend> {
     let mut votes: [Vec<PlayerId>; N] = core::array::from_fn(|_| Vec::new());
-    each_in_secret(g, |g, voter| {
+    each_votes_in_secret(g, |g, voter| {
         let option = ask_for_option::<N>(g, item, card, voter)?;
         votes[option].push(voter);
         Ok(())
@@ -91,7 +91,7 @@ pub fn secretly_for_options<const N: usize>(g: &mut dyn Game, item: &StackItem, 
 /// Círdan the Shipwright (a player) and Mob Verdict (another player) print it.
 pub fn secretly_for_players(g: &mut dyn Game, item: &StackItem, another: bool) -> Result<Vec<PlayerId>, Suspend> {
     let mut votes = Vec::new();
-    each_in_secret(g, |g, voter| {
+    each_votes_in_secret(g, |g, voter| {
         let candidates: Vec<PlayerId> = g.state().turn_order_from(voter).filter(|&p| !(another && p == voter)).collect();
         votes.extend(crate::choose::player(g, voter, item.object, candidates, "gets your vote", 0)?);
         Ok(())
@@ -104,7 +104,7 @@ pub fn secretly_for_players(g: &mut dyn Game, item: &StackItem, another: bool) -
 /// prints it.
 pub fn secretly_for_permanents(g: &mut dyn Game, item: &StackItem, candidates: &[ObjectId]) -> Result<Vec<u32>, Suspend> {
     let mut votes = vec![0u32; candidates.len()];
-    each_in_secret(g, |g, voter| {
+    each_votes_in_secret(g, |g, voter| {
         let card = match candidates {
             &[only] => Some(only),
             _ => crate::choose::card(g, voter, item.object, Purpose::Vote, candidates.to_vec())?,
@@ -124,16 +124,8 @@ fn ask_for_option<const N: usize>(g: &mut dyn Game, item: &StackItem, card: &'st
 }
 
 /// `vote` for each player still in the game, in turn order from the active player (CR 101.4), none of the votes told to the
-/// other players while one is still to be cast (so not `players::each_in_turn`), then all of them, by voter
-/// (`ChoicesTold::Together`).
-fn each_in_secret(g: &mut dyn Game, mut vote: impl FnMut(&mut dyn Game, PlayerId) -> Result<(), Suspend>) -> Result<(), Suspend> {
+/// other players while one is still to be cast, then all of them, by voter (`players::each_in_secret`).
+fn each_votes_in_secret(g: &mut dyn Game, vote: impl FnMut(&mut dyn Game, PlayerId) -> Result<(), Suspend>) -> Result<(), Suspend> {
     let voters: Vec<PlayerId> = g.state().apnap().collect();
-    g.choosing_in_turn(ChoicesTold::Together, &mut |g| {
-        for &voter in &voters {
-            if crate::players::reached(g, voter) {
-                vote(g, voter)?;
-            }
-        }
-        Ok(())
-    })
+    crate::players::each_in_secret(g, &voters, vote)
 }
