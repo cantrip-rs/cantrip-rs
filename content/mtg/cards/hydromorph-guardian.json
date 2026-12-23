@@ -1,0 +1,8 @@
+{
+  "name": "Hydromorph Guardian",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}, Sacrifice this creature: Counter target spell that targets a creature you control."
+}
