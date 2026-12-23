@@ -1,0 +1,12 @@
+{
+  "name": "Meglonoth",
+  "manaCost": "{3}{R}{G}{W}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Vigilance, trample\nWhenever this creature blocks a creature, this creature deals damage to that creature's controller equal to this creature's power.",
+  "keywords": [
+    "Vigilance",
+    "Trample"
+  ]
+}

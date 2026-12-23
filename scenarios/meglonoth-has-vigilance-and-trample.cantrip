@@ -1,0 +1,38 @@
+# Meglonoth (6/6, vigilance, trample) attacks and stays untapped (CR 702.20b). Bot2's Memnite (1/1) blocks it, and the 5 damage
+# beyond lethal tramples over to Bot2 (20 to 15). Attacking and becoming blocked does not trigger "whenever this creature blocks a
+# creature".
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Meglonoth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Meglonoth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Meglonoth > Bot2)
+Bot2.Block(Memnite > Meglonoth)
+? Stack.Count = 0
+? Bot1.Battlefield.Meglonoth.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Memnite
