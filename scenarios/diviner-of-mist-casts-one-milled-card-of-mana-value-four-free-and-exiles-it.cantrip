@@ -1,0 +1,46 @@
+# Diviner of Mist attacks and mills Concentrate (mana value 4), Lightning Bolt, Overrun (mana value 5) and an Island.
+# Overrun is too expensive and the Island is no instant or sorcery, so both are refused. Bot1 casts Concentrate with no
+# mana and draws three cards; it is exiled instead of going to the graveyard (CR 614.1a), and the Bolt, not cast, stays
+# there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Diviner of Mist
+Swamp
+Swamp
+Swamp
+Swamp
+Concentrate
+Lightning Bolt
+Overrun
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Diviner of Mist.Cast
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Diviner of Mist > Bot2)
+! Bot1.Choose(Overrun)
+! Bot1.Choose(Island)
+Bot1.Choose(Concentrate)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Concentrate
+Exile.Count = 1
+Bot1.Graveyard.Count = 4
+Bot1.Hand.Count = 7
+Bot2.Life = 16

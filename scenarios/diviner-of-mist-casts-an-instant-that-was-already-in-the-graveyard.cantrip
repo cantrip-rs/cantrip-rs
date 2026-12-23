@@ -1,0 +1,41 @@
+# The card may be any instant or sorcery in Bot1's graveyard, not only one milled: Lightning Bolt was cast on turn 1.
+# Bot1's trigger mills four Swamps, then casts the Bolt again with no mana at Bot2: 20 - 3 - 3 - 4 (Diviner of Mist's
+# damage) = 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Diviner of Mist
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Diviner of Mist.Cast
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Diviner of Mist > Bot2)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Graveyard.Count = 5
+Bot2.Life = 10
