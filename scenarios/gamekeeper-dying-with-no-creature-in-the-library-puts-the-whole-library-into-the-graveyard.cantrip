@@ -1,0 +1,38 @@
+# Gamekeeper: with no creature card in the library, the whole library is revealed and goes to the graveyard, and no creature enters.
+# Bot1 accepts on turn 2; its library holds only an Island and twenty Swamps, so all 21 cards go to the graveyard with Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Gamekeeper
+Forest
+Island x5
+Swamp x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gamekeeper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gamekeeper)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Exile = Gamekeeper
+Bot1.Graveyard.Count = 22
+Bot1.Library.Count = 0
+Bot1.Battlefield.Grizzly Bears = (absent)
