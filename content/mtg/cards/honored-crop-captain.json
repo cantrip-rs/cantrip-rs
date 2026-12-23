@@ -1,0 +1,8 @@
+{
+  "name": "Honored Crop-Captain",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, other attacking creatures get +1/+0 until end of turn."
+}

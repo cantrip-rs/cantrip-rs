@@ -1,0 +1,39 @@
+# Honored Crop-Captain: "Whenever this creature attacks, other attacking creatures get +1/+0 until end of turn." (CR 611.2c)
+# Turn 1: Black Lotus pays {R} and Mox Pearl pays {W}; the Crop-Captain costs {R}{W}. Turn 3: the Crop-Captain (3/2) and Memnite
+# attack; Ornithopter stays home. Memnite becomes 2/1 and the Crop-Captain stays 3/2 (not "other"). 20 - 3 - 2 = 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Honored Crop-Captain
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honored Crop-Captain.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Honored Crop-Captain > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Honored Crop-Captain.Power = 3
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Power = 1
