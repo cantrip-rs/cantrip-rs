@@ -1,0 +1,66 @@
+# Magus of the Arena, three players: Bot1 chooses Bot3 as the opponent choosing the second target, and Bot3 cannot choose Bot2's Ornithopter, only its own. Bot3's Ornithopter fights Bot1's Memnite.
+[Bot1 Deck]
+Magus of the Arena
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Mountain x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Bot3 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magus of the Arena.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Magus of the Arena.Activate
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.ChoosePlayer(Bot3)
+! Bot3.Target(Bot2.Battlefield.Ornithopter)
+Bot3.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Bot3.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true
+Stack.Count = 0
