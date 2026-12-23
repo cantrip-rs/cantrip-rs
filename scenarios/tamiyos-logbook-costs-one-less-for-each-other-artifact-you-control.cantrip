@@ -1,0 +1,61 @@
+# Tamiyo's Logbook: "{5}{U}, {T}: Draw a card. This ability costs {1} less to activate for each other artifact you control." (CR
+# 118.7, 601.2f) Sol Ring, Mox Ruby and Memnite make it {2}{U}, which Sol Ring and an Island pay exactly. The Logbook itself and
+# Bot2's two artifacts don't count.
+
+[Bot1 Deck]
+Tamiyo's Logbook
+Black Lotus
+Mox Ruby
+Sol Ring
+Memnite
+Island
+Swamp
+Plains
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tamiyo's Logbook.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{C}{C}
+Bot1.Battlefield.Tamiyo's Logbook.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Tamiyo's Logbook.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Storm Crow; Swamp
+Bot1.Battlefield.Mox Ruby.Tapped = False
