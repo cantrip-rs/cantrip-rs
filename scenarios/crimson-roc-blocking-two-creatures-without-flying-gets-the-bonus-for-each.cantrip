@@ -1,0 +1,62 @@
+# "Blocks a creature without flying" triggers once for each such creature it blocks (CR 509.3b). Blaze of Glory has the Roc block Memnite,
+# Goblin Hero and Wind Drake: two of them have no flying, so it gets +1/+0 twice and is 4/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Crimson Roc
+Mox Pearl
+Blaze of Glory
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Island
+Mox Ruby
+Memnite
+Wind Drake
+Goblin Hero
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crimson Roc.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Hero.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Wind Drake > Bot1; Goblin Hero > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blaze of Glory.Cast(Bot1.Battlefield.Crimson Roc)
+Bot1.Pass
+Bot2.Pass
+Bot1.Block(Crimson Roc > Memnite; Crimson Roc > Wind Drake; Crimson Roc > Goblin Hero)
+Bot1.Triggers(Crimson Roc; Crimson Roc)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Crimson Roc.Power = 4
+? Bot1.Battlefield.Crimson Roc.Toughness = 2
+? Bot1.Battlefield.Crimson Roc.Keywords = FirstStrike; Flying
+Bot1.AssignDamage(Crimson Roc > Memnite: 1; Crimson Roc > Wind Drake: 0; Crimson Roc > Goblin Hero: 3)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Crimson Roc = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Goblin Hero = (absent)
+Bot2.Battlefield.Wind Drake.Power = 2
