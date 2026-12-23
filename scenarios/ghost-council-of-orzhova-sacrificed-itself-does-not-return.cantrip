@@ -1,0 +1,57 @@
+# The blink's cost may sacrifice the Council itself (CR 602.2b): the exile then finds nothing on the battlefield (CR 400.7), so the
+# delayed return is about nothing (CR 603.7c) and no second drain happens. Bot1 stays 21, Bot2 stays 19, and the Council stays in
+# the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Swamp
+Ghost Council of Orzhova
+Ornithopter
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghost Council of Orzhova.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ghost Council of Orzhova.Activate(Sacrifice: Ghost Council of Orzhova)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Graveyard = Ghost Council of Orzhova
+Bot1.Battlefield.Ghost Council of Orzhova = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
