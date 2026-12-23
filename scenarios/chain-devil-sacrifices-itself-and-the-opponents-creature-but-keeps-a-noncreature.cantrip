@@ -1,0 +1,48 @@
+# Chain Devil {3}{B}, 4/2: "Animate Chains — When this creature enters, each player sacrifices a nontoken creature of their choice."
+# Bot2 has Ornithopter (its only creature) and Mox Jet (not a creature). Bot1 has only the Devil as a nontoken creature, so it is taken
+# without a choice (CR 701.21a). Bot2 sacrifices its Ornithopter and keeps the Mox Jet, which is not a creature.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Chain Devil
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Chain Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chain Devil = (absent)
+Bot1.Graveyard = Chain Devil
+Bot2.Battlefield = Mox Jet
+Bot2.Graveyard = Ornithopter
