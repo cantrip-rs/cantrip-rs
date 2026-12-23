@@ -1,0 +1,36 @@
+# Frilled Mystic's trigger is "you may counter target spell" (CR 603.5, 701.6a): the Bot1 decision comes as the trigger resolves, and
+# Bot1 accepts it, so Bot2's Lightning Bolt is countered. Bot1's Black Lotus pays the {G}{G} and the Sapphire and Island pay the {U}{U}.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Frilled Mystic
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Frilled Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt

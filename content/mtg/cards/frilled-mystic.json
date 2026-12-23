@@ -1,0 +1,11 @@
+{
+  "name": "Frilled Mystic",
+  "manaCost": "{G}{G}{U}{U}",
+  "type": "Creature — Elf Lizard Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, you may counter target spell.",
+  "keywords": [
+    "Flash"
+  ]
+}
