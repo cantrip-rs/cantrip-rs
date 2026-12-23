@@ -1,0 +1,51 @@
+# Arcum Dagsson: "Target artifact creature's controller sacrifices it. That player may search their library for a noncreature
+# artifact card, put it onto the battlefield, then shuffle." The target must be both an artifact and a creature: Bot1's Mox
+# Sapphire and Arcum himself are refused, Bot2's Memnite is not. Bot2 sacrifices it and Bot2 searches: an artifact creature card, a
+# card that is no artifact and two cards at once are refused, and Sol Ring enters untapped (CR 701.21a, 701.23).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Arcum Dagsson
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x9
+Ornithopter
+Sol Ring
+Mana Vault
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Arcum Dagsson)
+Bot2.Choose(Memnite)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Arcum Dagsson.Activate(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Battlefield.Arcum Dagsson.Activate(Bot1.Battlefield.Arcum Dagsson)
+Bot1.Battlefield.Arcum Dagsson.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Ornithopter)
+! Bot2.Search(Swamp)
+! Bot2.Search(Sol Ring; Mana Vault)
+Bot2.Search(Sol Ring)
+
+[Expect]
+Bot2.Battlefield = Sol Ring
+Bot2.Battlefield.Sol Ring.Tapped = false
+Bot2.Graveyard = Memnite
+Bot2.Shuffles = 1
+Bot1.Battlefield.Arcum Dagsson.Tapped = true

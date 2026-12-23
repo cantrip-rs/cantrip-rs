@@ -1,0 +1,8 @@
+{
+  "name": "Arcum Dagsson",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Target artifact creature's controller sacrifices it. That player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle."
+}
