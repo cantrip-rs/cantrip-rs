@@ -1,0 +1,48 @@
+# Inner-Flame Acolyte cast for {1}{R}{R} with exactly three mana (CR 601.2h). Its enters trigger may target any creature:
+# Bot1 chooses Bot2's Llanowar Elves, which is 3/1 with haste, not the Acolyte. Not evoked, the Acolyte is not sacrificed
+# and stays, a 2/2.
+
+[Bot1 Deck]
+Inner-Flame Acolyte
+Black Lotus
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Inner-Flame Acolyte.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 3
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Battlefield.Inner-Flame Acolyte.Power = 2
+Bot1.Battlefield.Inner-Flame Acolyte.Toughness = 2
+Bot1.Battlefield.Inner-Flame Acolyte.Keywords = (absent)
+Stack.Count = 0
