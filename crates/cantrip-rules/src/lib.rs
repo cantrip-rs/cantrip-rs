@@ -4056,6 +4056,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::remember_chosen(self, by, cantrip_state::Kept::Name(name));
     }
 
+    fn remember_another_chosen_name(&mut self, by: Linked, name: CardId) {
+        ops::remember_chosen(self, by, cantrip_state::Kept::another_name(name));
+    }
+
     fn remember_chosen(&mut self, by: Linked, value: ChosenValue) {
         let value = match value {
             ChosenValue::Color(color) => cantrip_state::Kept::Color(color),

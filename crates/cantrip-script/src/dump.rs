@@ -958,6 +958,11 @@ impl StateDump {
                     if let Some(chosen) = s.chosen_card(own) {
                         d.set(format!("{key}.ChosenName"), game.cards.get(chosen).name);
                     }
+                    // Every name chosen for it, where each is kept (Day of the Moon), in the order chosen.
+                    let names: Vec<&str> = s.chosen_cards(own).into_iter().map(|card| game.cards.get(card).name).collect();
+                    if !names.is_empty() {
+                        d.set(format!("{key}.ChosenNames"), names.join("; "));
+                    }
                     if obj.class_level > 0 {
                         d.set(format!("{key}.ClassLevel"), obj.class_level);
                     }
@@ -1249,7 +1254,7 @@ const PLAYER_KEYS: &[&str] = &[
 
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.
 const PERMANENT_KEYS: &[&str] = &[
-    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous",
+    "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
     "Solved", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
     "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser",

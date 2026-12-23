@@ -1713,7 +1713,7 @@ impl<'a> Projector<'a> {
         if let Some(p) = s.chosen_player(text) {
             choices.push(ChoiceView { key: "player".into(), value: seat(p).to_string(), ..Default::default() });
         }
-        if let Some(card) = s.chosen_card(text) {
+        for card in s.chosen_card(text).into_iter().chain(s.chosen_cards(text)) {
             choices.push(ChoiceView { key: "name".into(), value: game.cards.get(card).name.to_string(), ..Default::default() });
         }
         // One of the words its text offered to choose between as it entered (CR 607.2f), by the word: "Jeskai", "Odd" - or a card

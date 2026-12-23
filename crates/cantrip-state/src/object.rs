@@ -296,6 +296,9 @@ pub const CHOSEN_KEPT: usize = 2;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Kept {
     Name(CardId),
+    /// Card names one ability chose one after another, every one of them kept ("a name chosen for this enchantment": Day of the
+    /// Moon), three to a place: a place with fewer holds its first name again in what is left (`Kept::with_name`).
+    Names([CardId; 3]),
     /// Two ordered subtype choices made by one text as it entered (CR 607.2d).
     SubtypePair([Subtype; 2]),
     Color(Color),
@@ -312,8 +315,26 @@ pub enum Kept {
 }
 
 impl Kept {
+    /// How many names one `Kept::Names` holds.
+    const NAMES: usize = 3;
+
+    /// A name chosen by an ability that keeps every one it chooses (`Kept::Names`), for `Choices::keep`.
+    pub fn another_name(name: CardId) -> Kept {
+        Kept::Names([name; Kept::NAMES])
+    }
+
     fn same_kind(self, other: Kept) -> bool {
         core::mem::discriminant(&self) == core::mem::discriminant(&other)
+    }
+
+    /// These names with the first of `more` added: themselves where they hold it already, None with no room left.
+    fn with_name(self, more: Kept) -> Option<Kept> {
+        let (Kept::Names(mut names), Kept::Names([name, ..])) = (self, more) else { return None };
+        if !names.contains(&name) {
+            let room = (1..Kept::NAMES).find(|&at| names[at] == names[0])?;
+            names[room] = name;
+        }
+        Some(Kept::Names(names))
     }
 }
 
@@ -412,7 +433,16 @@ impl ChoiceRecord for Choices {
         let mine = |c: &Option<Chosen<Kept>>| {
             c.is_some_and(|c| c.text == by.text && c.acquired == by.acquired && c.value.same_kind(value))
         };
-        let slot = self.kept.iter().position(mine).or_else(|| self.kept.iter().position(Option::is_none));
+        // A name chosen besides those the ability chose before joins them, in the first of its places with room, and replaces
+        // none: with every place of its own full it takes a free one.
+        let adds = matches!(value, Kept::Names(_));
+        for kept in self.kept.iter_mut().filter(|c| adds && mine(c)).flatten() {
+            if let Some(joined) = kept.value.with_name(value) {
+                kept.value = joined;
+                return true;
+            }
+        }
+        let slot = self.kept.iter().position(|c| !adds && mine(c)).or_else(|| self.kept.iter().position(Option::is_none));
         match slot {
             Some(at) => {
                 self.kept[at] = Some(Chosen { value, text: by.text, acquired: by.acquired });
@@ -528,6 +558,20 @@ impl Choices {
             Kept::Name(card) => Some(card),
             _ => None,
         })
+    }
+
+    /// Every card name `by` chose beside the others (`Kept::Names`), each once, in the order chosen.
+    pub fn cards(&self, by: Linked) -> Vec<CardId> {
+        let mut names: Vec<CardId> = Vec::new();
+        for kept in self.kept.iter().flatten().filter(|c| c.text == by.text && c.acquired == by.acquired) {
+            let Kept::Names(more) = kept.value else { continue };
+            for name in more {
+                if !names.contains(&name) {
+                    names.push(name);
+                }
+            }
+        }
+        names
     }
 
     /// On an emblem, the ability that made it (`Kept::Maker`): the object as it was then, wherever it is now.
@@ -4528,6 +4572,26 @@ mod tests {
         assert_eq!((choices.color(grant),choices.number(grant)),(Some(Color::Red),Some(5)));
         assert!(choices.keep(grant,Kept::Color(Color::Green)));assert_eq!(choices.color(grant),Some(Color::Green));
         assert_eq!(choices.color(Linked {text:CardId(8),..grant}),None);
+    }
+
+    /// An ability that keeps every name it chooses (`Kept::Names`): each is read once, in order, by the abilities linked to it
+    /// alone; a name chosen again adds nothing; the fourth takes a second place, and a seventh finds none.
+    #[test]
+    fn an_ability_keeps_every_name_it_chose() {
+        let own = Linked { object: ObjectId(2), text: CardId(4), acquired: Acquired::OWN };
+        let other = Linked { text: CardId(5), ..own };
+        let mut choices = Choices::default();
+        assert_eq!(choices.cards(own), []);
+        for name in [7, 8, 7, 9, 10] {
+            assert!(choices.keep(own, Kept::another_name(CardId(name))));
+        }
+        assert_eq!(choices.cards(own), [7, 8, 9, 10].map(CardId));
+        assert_eq!(choices.cards(other), []);
+        assert_eq!(choices.card(own), None, "it is no name chosen in place of the last");
+        assert!(!choices.keep(other, Kept::another_name(CardId(11))), "both places are the first ability's");
+        assert!(choices.keep(own, Kept::another_name(CardId(11))) && choices.keep(own, Kept::another_name(CardId(12))));
+        assert!(!choices.keep(own, Kept::another_name(CardId(13))));
+        assert_eq!(choices.cards(own), [7, 8, 9, 10, 11, 12].map(CardId));
     }
 
     /// Each ability that chose a name keeps its own (CR 607.2d): a second ability's name doesn't take the first's place, the

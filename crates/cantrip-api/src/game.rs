@@ -2340,6 +2340,10 @@ pub trait Game: Query {
     /// object's alone: a new object the permanent becomes has no chosen name (CR 400.7), and a later choice for the same
     /// object replaces the earlier one. Nothing if the permanent is no longer on the battlefield.
     fn remember_chosen_name(&mut self, by: Linked, name: CardId);
+    /// `remember_chosen_name` where every name is kept and none replaces another: "I, II, III — Choose a creature card name,
+    /// then goad all creatures with a name chosen for this enchantment" (Day of the Moon). The abilities linked to it read them
+    /// with `GameState::chosen_cards`. Six different names at most (docs/known-issues.md KI-135).
+    fn remember_another_chosen_name(&mut self, by: Linked, name: CardId);
     /// Reselect a color or number, replacing the earlier choice of the linked text.
     /// Nothing if its permanent has left the battlefield. See `ChosenValue`.
     fn remember_chosen(&mut self, by: Linked, value: ChosenValue);
