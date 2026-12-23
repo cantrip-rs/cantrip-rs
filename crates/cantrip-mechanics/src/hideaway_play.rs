@@ -33,8 +33,9 @@ pub fn play_exiled_card(g: &mut dyn Game, item: &StackItem, you: PlayerId) -> Re
     }
 }
 
-/// "You may play [`card`] without paying its mana cost", one of the cards `play_exiled_card` offers.
-fn play_one(g: &mut dyn Game, card: ObjectId, you: PlayerId) -> Result<(), Suspend> {
+/// "You may play [`card`] without paying its mana cost" (CR 118.9, 305.1, 608.2g), one hidden exiled card: one of those
+/// `play_exiled_card` offers, or the one Evercoat Ursine's "you may play one of them" chose.
+pub fn play_one(g: &mut dyn Game, card: ObjectId, you: PlayerId) -> Result<(), Suspend> {
     if g.land_ways_during_resolution_by(card, you).is_empty() {
         crate::effects::may_cast_without_paying(g, you, card)?;
         return Ok(());
