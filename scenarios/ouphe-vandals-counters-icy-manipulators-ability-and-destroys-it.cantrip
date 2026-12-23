@@ -1,0 +1,55 @@
+# Ouphe Vandals: "{G}, Sacrifice this creature: Counter target activated ability from an artifact source and destroy that artifact
+# if it's on the battlefield" (CR 113.3b, 113.7a, 701.6a, 701.8a). Bot2's Icy Manipulator ability ("{1}, {T}: Tap target artifact,
+# creature, or land") is countered; Icy stays on the battlefield after the cost, so it is destroyed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Ouphe Vandals
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Icy Manipulator
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ouphe Vandals.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Icy Manipulator.Cast
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Pass
+
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Icy Manipulator.Activate(Mox Emerald)
+Bot1.Battlefield.Ouphe Vandals.Activate(Stack.Icy Manipulator)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Icy Manipulator = (absent)
+Bot1.Battlefield.Ouphe Vandals = (absent)
