@@ -3110,6 +3110,9 @@ pub struct LastKnown {
     pub attacked: Target,
     /// Whether an Aura enchanted this object as it left or phased out (CR 303.4b, 608.2h).
     pub enchanted: bool,
+    /// Whether it was modified (CR 700.9: a counter on it, equipped, or enchanted by an Aura its controller controlled) as it left
+    /// the battlefield or phased out (CR 608.2h): "if a modified creature died under your control this turn" asks this.
+    pub modified: bool,
     /// Whether it was suspected (CR 701.60b) as it left the battlefield (CR 608.2h): the designation ends with the object, so
     /// "if the sacrificed creature was suspected" asks this.
     pub suspected: bool,

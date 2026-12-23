@@ -3584,8 +3584,10 @@ pub(crate) fn departure_known_of(cx: &mut Cx, id: ObjectId) -> LastKnown {
 /// `departure_known_of` with `id`'s characteristics `chars` already worked out.
 fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars) -> LastKnown {
     let enchanted = cx.battlefield_source_is_enchanted(id);
+    let modified = Query::is_modified(cx, id);
     let mut row = last_known_from(cx, id, chars);
     row.enchanted = enchanted;
+    row.modified = modified;
     row.suspected = Query::is_suspected(cx, id);
     row
 }
@@ -3661,6 +3663,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         attacking: attacker.is_some(),
         attacked: attacker.unwrap_or(Target::None),
         enchanted: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.enchanted),
+        modified: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.modified),
         suspected: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.suspected),
         blocked_creatures,
         blocking_creatures,
