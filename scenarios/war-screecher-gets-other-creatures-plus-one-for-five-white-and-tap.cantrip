@@ -1,0 +1,78 @@
+# War Screecher (1/3 flying, {1}{W}): "{5}{W}, {T}: Other creatures you control get +1/+1 until end of turn."
+# Cast on turn 3; on turn 9 the six-mana ability is refused with five Plains. On turn 11 six Plains pay: Bot1's Ornithopter gets +1/+1,
+# the Screecher itself stays 1/3 ("other"), Bot2's Ornithopter does not. An Ornithopter cast after the pump stays 0/2.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Ornithopter
+Ornithopter
+War Screecher
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.War Screecher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.War Screecher.Activate(Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Battlefield.War Screecher.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.War Screecher.Tapped = true
+? Bot1.Battlefield.War Screecher.Keywords = Flying
+? Bot1.Battlefield.War Screecher.Power = 1
+? Bot1.Battlefield.War Screecher.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T13 Bot1.Main1]
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.War Screecher.Power = 1
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0

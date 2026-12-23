@@ -1,0 +1,83 @@
+# War Screecher: "{5}{W}, {T}: Other creatures you control get +1/+1 until end of turn." On turn 1 six mana, {W}{W}{W} among it,
+# is in the pool, but the Screecher came under Bot1's control this turn, so it cannot pay {T} (CR 302.6) and is refused. On turn 3
+# it is activated; Bot2 exiles it with Swords to Plowshares in response, and Memnite still gets +1/+1 (CR 113.7a). Bot2's Memnite
+# does not.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+War Screecher
+Black Lotus
+Mox Sapphire
+Mana Vault
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.War Screecher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{C}{C}{C}
+! Bot1.Battlefield.War Screecher.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.War Screecher.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.War Screecher)
+Bot2.Pass
+Bot1.Pass
+? Exile = War Screecher
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
