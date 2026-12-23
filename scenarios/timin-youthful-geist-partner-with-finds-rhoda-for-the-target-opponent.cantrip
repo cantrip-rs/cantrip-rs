@@ -1,0 +1,44 @@
+# Timin's partner with Rhoda, Geist Avenger (CR 702.124j): Timin enters on turn 1 for {4}{U} (Black Lotus, Mox Sapphire, Mox
+# Pearl), Bot1 targets Bot2, and Bot2 accepts. Bot2 finds Rhoda at deck position 8 (below its seven opening Islands),
+# reveals it and shuffles. Bot2's library goes from 13 to 12 and Bot1's stays at 13 (no draw on turn 1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Timin, Youthful Geist
+Island x16
+
+[Bot2 Deck]
+Island x7
+Rhoda, Geist Avenger
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Timin, Youthful Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Rhoda, Geist Avenger)
+? Bot2.Revealed = Rhoda, Geist Avenger
+
+[Expect]
+Bot1.Battlefield.Timin, Youthful Geist.Power = 3
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12

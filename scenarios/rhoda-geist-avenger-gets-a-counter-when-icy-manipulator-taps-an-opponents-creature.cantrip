@@ -1,0 +1,73 @@
+# Rhoda, Geist Avenger (CR 508.1f, 603.2, 701.26a): an opponent's creature that becomes tapped other than by attacking puts
+# a +1/+1 counter on Rhoda. Bot1's Icy Manipulator ({1}, {T}: tap target artifact, creature, or land) taps Bot2's Memnite on
+# turn 3; Rhoda goes from 3/3 to 4/4. On turn 5 it taps Bot2's Island, which is not a creature: no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rhoda, Geist Avenger
+Icy Manipulator
+Mox Jet
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhoda, Geist Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Icy Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Icy Manipulator.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Rhoda, Geist Avenger.Power = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Icy Manipulator.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Tapped = true
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Rhoda, Geist Avenger.Power = 4
+Bot1.Battlefield.Rhoda, Geist Avenger.Toughness = 4

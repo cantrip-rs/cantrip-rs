@@ -1,0 +1,56 @@
+# Bot2 attacks with Faeburrow Elder, which has vigilance, and taps it for mana while it pays Ghostly Prison's {2} (CR
+# 508.1i): the Elder is still being declared as an attacker, so Rhoda gets no counter. On turn 6 the same mana ability
+# in a main phase puts one on her.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rhoda, Geist Avenger
+Ghostly Prison
+Plains x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Faeburrow Elder
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhoda, Geist Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Faeburrow Elder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ghostly Prison.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Faeburrow Elder > Bot1)
+? Combat.AttackCost = {2}
+Bot2.Battlefield.Faeburrow Elder.Activate
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Faeburrow Elder.Tapped = true
+? Bot1.Life = 18
+? Bot1.Battlefield.Rhoda, Geist Avenger.Counters.PlusOnePlusOne = (absent)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Faeburrow Elder.Activate
+? Stack.Count = 1
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Rhoda, Geist Avenger.Counters.PlusOnePlusOne = 1
