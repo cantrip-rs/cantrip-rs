@@ -1792,6 +1792,8 @@ pub enum TriggeredMana {
     Unstated,
     /// One mana of this type: "add an additional {G}" (Nissa, Who Shakes the World; High Tide; Badgermole Cub).
     One(Mana),
+    /// This much mana of one type at once: "adds an additional {G}{G}" (Overgrowth).
+    Several(Mana, u8),
     /// One mana of any type that permanent produced (Mana Flare, Lavaleaper).
     OneOfProduced,
     /// One mana of the color its source chose as it entered (Utopia Sprawl).
@@ -1799,6 +1801,9 @@ pub enum TriggeredMana {
     /// One mana of any color (CR 106.1a), chosen as it resolves: "add an additional one mana of any color" (Regal Behemoth,
     /// Buried in the Garden).
     OneOfAnyColor,
+    /// This much mana, the color of each chosen apart as it resolves: "an additional two mana in any combination of colors"
+    /// (Market Festival, Dawn's Reflection).
+    AnyCombination(u8),
 }
 
 /// What a half of a fuse card has that the core's fused split spell (CR 702.102) does not make - each a choice or cost of
