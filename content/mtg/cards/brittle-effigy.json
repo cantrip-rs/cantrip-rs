@@ -1,0 +1,6 @@
+{
+  "name": "Brittle Effigy",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}, Exile this artifact: Exile target creature."
+}
