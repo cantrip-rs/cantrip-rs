@@ -1,0 +1,8 @@
+{
+  "name": "Ghen, Arcanum Weaver",
+  "manaCost": "{R}{W}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{R}{W}{B}, {T}, Sacrifice an enchantment: Return target enchantment card from your graveyard to the battlefield."
+}

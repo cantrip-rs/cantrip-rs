@@ -1,0 +1,66 @@
+# Ghen, Arcanum Weaver: "{R}{W}{B}, {T}, Sacrifice an enchantment: Return target enchantment card from your graveyard to the battlefield."
+# Faithless Looting puts one Bad Moon into the graveyard on turn 1 (discard, CR 701.8). Ghen is cast on turn 5 with exactly R, W and B
+# from Mountain, Plains and Swamp. On turn 7 it has no enchantment to sacrifice, so the activation is refused (Cost: short, CR 602.2).
+# Bad Moon is cast on turn 7 and sacrificed on turn 9 to return the graveyard Bad Moon. Faithless Looting is a non-enchantment card in
+# the graveyard and is refused as a target (CR 115.1c). The sacrificed Bad Moon is not a legal target: it was not in the graveyard
+# when targets were chosen (CR 601.2c).
+
+[Bot1 Deck]
+Mountain
+Plains
+Swamp
+Ghen, Arcanum Weaver
+Bad Moon
+Faithless Looting
+Bad Moon
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bad Moon; Island)
+? Bot1.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ghen, Arcanum Weaver.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Ghen, Arcanum Weaver.Activate(Target: Bad Moon; Cost: short)
+Bot1.Hand.Bad Moon.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Ghen, Arcanum Weaver.Activate(Target: Faithless Looting)
+Bot1.Battlefield.Ghen, Arcanum Weaver.Activate(Target: Bad Moon)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghen, Arcanum Weaver.Tapped = true
+? Bot1.Graveyard.Count = 3
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mountain; Plains; Swamp; Island; Ghen, Arcanum Weaver; Bad Moon
+Bot1.Mana =
