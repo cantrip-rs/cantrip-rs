@@ -1,0 +1,42 @@
+# Vessel of Nascency: "{1}{G}, Sacrifice this enchantment: Reveal the top four cards of your library. You may put an artifact, creature,
+# enchantment, land, or planeswalker card from among them into your hand. Put the rest into your graveyard." Turn 3 the top four are
+# Lightning Bolt, Juggernaut, Island, Giant Growth (the draw step takes the card above them). Bot1 takes the Juggernaut; the Island
+# qualifies too but is not taken, so it goes to the graveyard with the Bolt and the Giant Growth.
+
+[Bot1 Deck]
+Vessel of Nascency
+Forest
+Forest
+Forest
+Forest
+Island
+Island
+Island
+Lightning Bolt
+Juggernaut
+Island
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vessel of Nascency.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Vessel of Nascency.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Juggernaut | Lightning Bolt; Island; Giant Growth)
+
+[Expect]
+Bot1.Battlefield = Forest; Forest
+Bot1.Graveyard = Giant Growth; Island; Lightning Bolt; Vessel of Nascency
+Bot1.Hand = Forest; Forest; Island; Island; Island; Juggernaut
