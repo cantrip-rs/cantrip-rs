@@ -1,0 +1,57 @@
+# Hurl Through Hell on Bot2's commander, Zul Ashur (Bot1 pays 2 life for its ward): it is exiled, and Bot2 puts it into the command zone
+# (CR 903.9a). It is no longer the card Hurl exiled (CR 400.7), so Bot1 has nothing to cast.
+
+[Format]
+Commander
+
+[Bot2 Commander]
+Zul Ashur, Lich Lord
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Hurl Through Hell
+Island x17
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Command.Zul Ashur, Lich Lord.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hurl Through Hell.Cast(Bot2.Battlefield.Zul Ashur, Lich Lord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Bot1.Life = 38
+Exile.Count = 0
+Bot2.Command = Zul Ashur, Lich Lord
+Bot2.Battlefield = Mox Jet; Mox Pearl

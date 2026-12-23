@@ -1,0 +1,79 @@
+# Hurl Through Hell on turn 3 exiles Bot2's Blacksnag Buzzard, and the permission lasts until the end of Bot1's next turn (turn 5), when Bot1
+# does not cast it. On turn 7 Bot1 has mana (Mox Pearl, Mox Ruby, Plains) and the Buzzard is still in exile, but the cast is refused.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hurl Through Hell
+Plains
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Blacksnag Buzzard
+Swamp x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Blacksnag Buzzard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hurl Through Hell.Cast(Bot2.Battlefield.Blacksnag Buzzard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Exile.Blacksnag Buzzard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Blacksnag Buzzard = (absent)
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Hurl Through Hell; Black Lotus
