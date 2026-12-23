@@ -1,0 +1,58 @@
+# Tuskeri Firewalker (3/2, {2}{R}; Boast {1}: exile the top card of your library, you may play it this turn). Turn 1: Bot1 casts it with
+# Mox Ruby, Mox Sapphire and Mox Pearl. On turn 3 it is refused before the attack (only a Mountain's red is pooled). After the attack a
+# Mox Sapphire pays {1}: the top card, Lightning Bolt, is exiled; Mox Ruby pays {R} and Bot1 casts it at Bot2 (20 to 17). A second boast
+# with Mox Pearl is refused: once each turn. The Firewalker's 3 combat damage takes Bot2 to 14 (CR 602.2, 406.3, 601.2a).
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Tuskeri Firewalker
+Mountain
+Island
+Island
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tuskeri Firewalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Tuskeri Firewalker.Activate
+Bot1.Attack(Tuskeri Firewalker > Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tuskeri Firewalker.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Tuskeri Firewalker.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Bolt
+Exile.Count = 0

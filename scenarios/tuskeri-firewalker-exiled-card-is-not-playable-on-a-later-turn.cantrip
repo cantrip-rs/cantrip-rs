@@ -1,0 +1,54 @@
+# Tuskeri Firewalker's exiled card may be played "this turn" only. On turn 3 the boast exiles Lightning Bolt and Bot1 does not play it
+# (Mox Sapphire pays the boast, and the Bolt is left in exile). On turn 5, with red mana pooled (Mox Ruby), the Bolt can no longer be
+# cast: the permission ended at the cleanup step of turn 3 (CR 514.2, 406.3). Bot2 takes the Firewalker's 3 combat damage on turn 3 (17).
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Tuskeri Firewalker
+Mountain
+Island
+Island
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tuskeri Firewalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Tuskeri Firewalker > Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tuskeri Firewalker.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Exile = Lightning Bolt
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Bolt
