@@ -1,0 +1,68 @@
+# Ranger Class enters with a 2/2 Wolf (turn 1). Level 2 is paid on turn 3, after a Wolf attack at level 1 that puts no counter
+# (Bot2 to 18). On turn 5 Bot1 attacks with the Wolf and Ornithopter: "Whenever you attack" at level 2 puts a counter on
+# the attacking Wolf (3/3). Bot2's own Ornithopter and Bot1's second Ornithopter, neither attacking, are refused as the target.
+# Bot2 takes 3: 15.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Ranger Class
+Forest
+Ornithopter
+Ornithopter
+Forest
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ranger Class.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Attack(Wolf Token > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Ranger Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ranger Class.ClassLevel = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Wolf Token; Ornithopter#1 > Bot2)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Ornithopter#2)
+Bot1.Target(Bot1.Battlefield.Wolf Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Wolf Token.Power = 3
+Bot1.Battlefield.Wolf Token.Toughness = 3
+Bot1.Battlefield.Ranger Class.ClassLevel = 2

@@ -1,0 +1,72 @@
+# Ranger Class at level 3 lets Bot1 cast creature spells from the top of its library. Bot1 draws one card a turn (turns 3, 5, 7),
+# so the library is stacked to leave a creature on top at each refusal: Elvish Mystic on top on turn 3 (level 1), Llanowar
+# Elves on top on turn 5 (level 2, after the draw of Elvish Mystic), and Grizzly Bears on top on turn 7. Level 3 is paid on
+# turn 5 with all four mana. Before it, the cast is refused with mana to spare. On turn 7 Grizzly Bears is cast from the top.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Ranger Class
+Forest
+Forest
+Forest
+Forest
+Forest
+Elvish Mystic
+Llanowar Elves
+Grizzly Bears
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ranger Class.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Library.Elvish Mystic.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Ranger Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ranger Class.ClassLevel = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Library.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ranger Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ranger Class.ClassLevel = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Library.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Ranger Class.ClassLevel = 3
