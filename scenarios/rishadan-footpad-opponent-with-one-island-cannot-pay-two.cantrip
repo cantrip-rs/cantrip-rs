@@ -1,0 +1,43 @@
+# Rishadan Footpad {3}{U} 2/2: "When this creature enters, each opponent sacrifices a permanent of their choice unless they pay {2}." Bot2 has one
+# Island and an Ornithopter, so it cannot pay {2} (CR 118.12a): the payment is refused, Bot2 declines and chooses the Ornithopter to sacrifice
+# (CR 701.21a). The Island stays, and a one-mana payment is not offered to Bot2.
+
+[Bot1 Deck]
+Island x6
+Rishadan Footpad
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rishadan Footpad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+! Bot2.PayCost
+Bot2.Decline
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Rishadan Footpad.Power = 2
