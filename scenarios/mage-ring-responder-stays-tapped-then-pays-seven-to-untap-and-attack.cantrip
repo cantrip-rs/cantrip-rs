@@ -1,0 +1,54 @@
+# "Does not untap during your untap step" and "{7}: Untap this creature": Responder attacks on turn 3 and stays tapped through turn 5, when
+# Bot1 cannot attack with it while tapped. On turn 7, with seven mana (three Islands and four moxen), it pays {7} to untap and attacks again: Bot2 goes
+# from 20 to 13 on turn 3 and from 13 to 6 on turn 7 (CR 502.3, 602.2, 701.26a).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mage-Ring Responder
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mage-Ring Responder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Mage-Ring Responder)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Mage-Ring Responder.Tapped = true
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mage-Ring Responder.Activate
+Bot1.Attack(Mage-Ring Responder)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6

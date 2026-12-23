@@ -1,0 +1,8 @@
+{
+  "name": "Mage-Ring Responder",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Golem",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "This creature doesn't untap during your untap step.\n{7}: Untap this creature.\nWhenever this creature attacks, it deals 7 damage to target creature defending player controls."
+}

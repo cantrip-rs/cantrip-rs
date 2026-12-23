@@ -1,0 +1,51 @@
+# "{7}: Untap this creature" needs seven mana: on turn 7 Bot1 has two Islands and four moxen, six mana, so the activation is refused and the
+# Responder stays tapped (CR 602.2, 118.3). Its turn 3 attack alone takes Bot2 from 20 to 13.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mage-Ring Responder
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mage-Ring Responder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Mage-Ring Responder)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Mage-Ring Responder.Tapped = true
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Mage-Ring Responder.Activate(Mana: short)
+? Bot1.Battlefield.Mage-Ring Responder.Tapped = true
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
