@@ -1,0 +1,75 @@
+# Lumbering Falls enters tapped on turn 1. On turn 9 Forest, Island, Forest and Island pay {2}{G}{U} and it becomes a 3/3
+# green-and-blue Elemental with hexproof. Bot2, with priority and an untapped Mountain, cannot target the Falls with Lightning
+# Bolt (CR 702.11b); the same Bolt cast at Bot1 is legal and deals 3. The Falls attacks unblocked for 3. On turn 11 it is only a
+# land again.
+
+[Bot1 Deck]
+Lumbering Falls
+Forest
+Island
+Forest
+Island
+Forest
+Island
+Forest x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Actions]
+Bot1.Hand.Lumbering Falls.Play
+? Bot1.Battlefield.Lumbering Falls.Tapped = True
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lumbering Falls.Activate(Ability: {2}{G}{U})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Lumbering Falls.Types = Land; Creature
+? Bot1.Battlefield.Lumbering Falls.Subtypes = Elemental
+? Bot1.Battlefield.Lumbering Falls.Colors = Blue; Green
+? Bot1.Battlefield.Lumbering Falls.Power = 3
+? Bot1.Battlefield.Lumbering Falls.Toughness = 3
+? Bot1.Battlefield.Lumbering Falls.Keywords = Hexproof
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lumbering Falls)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Attack(Lumbering Falls > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 17
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Lumbering Falls.Types = Land
+
+[Expect]
+Turn = 11
+Bot2.Life = 17
+Bot1.Battlefield.Lumbering Falls.Types = Land
