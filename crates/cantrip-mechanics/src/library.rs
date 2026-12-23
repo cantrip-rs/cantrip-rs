@@ -1161,6 +1161,66 @@ pub fn look_at_top_two_take_one_other_on_bottom(g: &mut dyn Game, player: Player
     Ok(())
 }
 
+/// "{1}: Look at the top card of your library." (CR 701.20e): the card is looked at, not revealed, and stays on top. An ability
+/// effect for `CardDef`, the way `look_at_target_players_top` is for a target player. Four Deceivers print it.
+pub fn look_at_your_top_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let top = top_of_library(g, item.controller, 1);
+    g.look_at(item.controller, &top);
+    Ok(())
+}
+
+/// "Look at the top `N` cards of target player's library" (CR 701.20e, 608.2b): the cards are looked at, not revealed, and stay
+/// where they are. Rootwater Mystic (one) and Orcish Spy (three) print it. No target, no look.
+pub fn look_at_target_players_top<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let cards = top_of_library(g, player, N);
+    g.look_at(item.controller, &cards);
+    Ok(())
+}
+
+/// "{2}: Reveal the top card of your library. If it's a land card, this creature gets +`power`/+`toughness` and gains `keyword`
+/// until end of turn. Activate only once each turn." (CR 701.20a, 611.2a): revealing moves nothing, so the card stays on top.
+/// Brutal, Callous and Feral Deceiver print it.
+pub fn reveal_top_card_pump_and_gain_if_land(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
+    let top = top_of_library(g, item.controller, 1);
+    g.reveal(item.controller, &top);
+    if top.first().is_some_and(|&card| g.chars(card).is(CardType::Land)) {
+        instruction(g, |g| {
+            crate::pump(g, item.object, item.object, power, toughness);
+            crate::effects::gain_until_end_of_turn(g, item.object, item.object, keyword);
+        });
+    }
+    Ok(())
+}
+
+/// "Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand."
+/// (CR 701.20a, 608.2c): a land card enters untapped under the ability's controller's control, and one that can't enter stays on
+/// top of the library, since "otherwise" is about a card that is no land. An empty library does nothing. Skyward Eye Prophets and
+/// Nadu, Winged Wisdom print it.
+pub fn reveal_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let Some(&top) = top_of_library(g, you, 1).first() else { return Ok(()) };
+    g.reveal(you, &[top]);
+    if g.chars(top).is(CardType::Land) {
+        g.put_onto_battlefield(top, you, false)?;
+    } else {
+        g.return_to_hand_revealed(&[top]);
+    }
+    Ok(())
+}
+
+/// "Look at the top `count` cards of [`owner`'s] library, then put them back in any order." (CR 701.20e, 401.4): `looker` alone
+/// sees the cards and orders them. A smaller library shows what it has (CR 609.3), and fewer than two cards ask nothing.
+/// Gilt-Leaf Seer (two), Descendant of Soramaro (as many as the cards in your hand) and Elemental Augury (three, target player's)
+/// print it.
+pub fn look_at_top_put_back_in_any_order(g: &mut dyn Game, looker: PlayerId, owner: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
+    let looked = top_of_library(g, owner, count);
+    g.look_at(looker, &looked);
+    let order = ask_library_order(g, looker, source, &looked, DestinationKind::LibraryTop)?;
+    g.arrange_library(owner, &order, &[]);
+    Ok(())
+}
+
 /// "Look at the top `count` cards of your library. Put one of those cards into your hand and the rest into your graveyard"
 /// (CR 701.20e, 400.3): the card is not revealed and taking it is not optional, so a library with any card shows the player
 /// what it has and one is taken (CR 609.3 for a short library); the rest go together, in the order their owner arranges them
@@ -1518,6 +1578,15 @@ pub fn exile_top_two_cards_play_until_end_of_next_turn(g: &mut dyn Game, item: &
 pub fn exile_top_two_choose_one_play_until_end_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let grant = PlayGrant { instead: None, lands: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST };
     exile_top_choose_one_may_play(g, item.controller, item.object, 2, grant)?;
+    Ok(())
+}
+
+/// "Exile the top `N` cards of your library, then choose one of them. You may play that card this turn" (CR 701.13a, 514.2): the
+/// chosen card, a land under the ordinary land-play rules, until the cleanup step. Magmatic Channeler and Fireglass Mentor print
+/// it with two; Case of the Burning Masks with three.
+pub fn exile_top_choose_one_play_this_turn<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let grant = PlayGrant { lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+    exile_top_choose_one_may_play(g, item.controller, item.object, N, grant)?;
     Ok(())
 }
 
