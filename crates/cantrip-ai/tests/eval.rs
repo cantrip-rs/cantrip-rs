@@ -386,6 +386,25 @@ fn network_answers_to_a_required_cast_are_accepted() {
     assert!(t.refused.is_empty(), "{:#?}", t.refused);
 }
 
+/// Searches and choices whose rule leaves out most of what is listed first - "with different names" where many share
+/// one, a second of two different cards that is not there - or that name no most ("any number", as a count past every
+/// library): the walk that stops as soon as it may is the last one made, so each is answered.
+#[test]
+fn network_answers_to_choices_that_rule_each_other_out_are_accepted() {
+    let named = [
+        "andromedan-automatons-searches-only-its-controllers-library",
+        "channel-pays-life-despite-yasharn-during-payment",
+        "eerie-ultimatum-returns-",
+    ];
+    let all: Vec<PathBuf> = scenarios(1)
+        .into_iter()
+        .filter(|p| p.file_stem().is_some_and(|s| named.iter().any(|n| s.to_string_lossy().starts_with(n))))
+        .collect();
+    assert!(all.len() >= named.len(), "{} scenarios", all.len());
+    let t = played(all);
+    assert!(t.refused.is_empty(), "{:#?}", t.refused);
+}
+
 #[test]
 #[ignore]
 fn network_answers_are_accepted_over_the_corpus() {
