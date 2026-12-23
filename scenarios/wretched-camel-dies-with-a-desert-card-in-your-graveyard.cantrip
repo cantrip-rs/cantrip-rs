@@ -1,0 +1,40 @@
+# Wretched Camel dies while Bot1 controls no Desert, but Bot1 discarded one to Faithless Looting on turn 1: "or there is
+# a Desert card in your graveyard" is enough. "Target player" may be Bot1 itself, which discards a Swamp.
+
+[Bot1 Deck]
+Black Lotus
+Wretched Camel
+Faithless Looting
+Mountain
+Desert
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Desert; Swamp)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wretched Camel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wretched Camel)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Swamp)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 6
+Bot2.Hand.Count = 6

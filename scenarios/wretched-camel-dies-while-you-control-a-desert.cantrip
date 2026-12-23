@@ -1,0 +1,37 @@
+# Wretched Camel dies to Lightning Bolt while Bot1 controls a Desert. Bot1 targets Bot2, which discards a card of its
+# choice, an Island rather than its Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Wretched Camel
+Desert
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Desert.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wretched Camel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wretched Camel)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Wretched Camel; Black Lotus
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Island; Lightning Bolt
