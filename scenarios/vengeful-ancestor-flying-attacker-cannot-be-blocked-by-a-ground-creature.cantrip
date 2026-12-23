@@ -1,0 +1,37 @@
+# Vengeful Ancestor: "Flying" (CR 702.9b): a creature with flying can be blocked only by creatures with flying or reach. Bot1 casts the
+# Ancestor on turn 3 and its enters trigger goads itself (so the Bears is not goaded and never attacks). On turn 5 the Ancestor attacks
+# Bot2, its attack trigger goads Bot2's untapped Grizzly Bears, and the Bears cannot block: Bot2 takes 3.
+[Bot1 Deck]
+Black Lotus
+Vengeful Ancestor
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vengeful Ancestor.Cast
+Bot1.Target(Vengeful Ancestor)
+[T5 Bot1.Main1]
+Bot1.Attack(Vengeful Ancestor > Bot2)
+Bot1.Target(Grizzly Bears)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Vengeful Ancestor)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
