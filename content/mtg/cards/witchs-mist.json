@@ -1,0 +1,6 @@
+{
+  "name": "Witch's Mist",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "{2}{B}, {T}: Destroy target creature that was dealt damage this turn."
+}
