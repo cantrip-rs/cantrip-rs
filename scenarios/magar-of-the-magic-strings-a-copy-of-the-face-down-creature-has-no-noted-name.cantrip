@@ -1,0 +1,98 @@
+# Magar of the Magic Strings, ruling: a copy of the face-down creature is a 3/3 with its two abilities, but no name was noted
+# for it. On turn 3 Lightning Bolt goes onto the battlefield face down, and Clone enters as a copy of it. On turn 5 the copy
+# alone attacks: 3 damage (20 to 17), and its trigger offers Bot1 nothing to cast. On turn 6 Bot2's Unsummon would return Clone
+# to Bot1's hand, and it is exiled instead.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Magar of the Magic Strings
+Lightning Bolt
+One with Nothing
+Plains
+Plains
+Plains
+Clone
+Plains x23
+
+[Bot2 Deck]
+Unsummon
+Island x25
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magar of the Magic Strings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Magar of the Magic Strings.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.#1)
+? Bot1.Battlefield.#2.Power = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(#2 > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Life = 17
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.#2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Exile.Clone.Colors.Count = 1
+Bot2.Life = 17
+Bot1.Hand.Clone = (absent)
