@@ -1,0 +1,52 @@
+# Astrid Peth explores when Bot1 sacrifices a Clue, the Clue branch of "Whenever you sacrifice a Clue or Food". Turn 3: Bot1 casts
+# Thraben Inspector for {W} (Mox Pearl) to get a Clue, then sacrifices that Clue for {2}. Astrid's trigger sits above the Clue's
+# draw, so it resolves first: the explore reveals the Lightning Bolt (under the Island filler Bot1 draws), which is nonland, so
+# Astrid grows and Bot1 declines to put the Bolt in the graveyard. Then the Clue's draw takes that same Bolt into hand.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Astrid Peth
+Thraben Inspector
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Astrid Peth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Astrid Peth.Power = 3
+Bot1.Battlefield.Astrid Peth.Toughness = 3
+Bot1.Battlefield.Astrid Peth.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Thraben Inspector.Power = 1
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
