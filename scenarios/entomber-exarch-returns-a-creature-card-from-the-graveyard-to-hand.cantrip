@@ -1,0 +1,47 @@
+# Entomber Exarch, first mode (CR 700.2, 603.3c): "Return target creature card from your graveyard to your hand." Bot1 casts Memnite on
+# turn 1; Bot2's Lightning Bolt kills it on turn 2. On turn 3 Black Lotus (three black) and a Swamp pay {2}{B}{B} for the Exarch; the mode
+# returns the Memnite card, and the Black Lotus in the graveyard is refused as a target (not a creature card).
+
+[Bot1 Deck]
+Memnite
+Entomber Exarch
+Black Lotus
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomber Exarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Swamp; Swamp; Entomber Exarch
+Bot1.Hand = Memnite; Swamp; Swamp; Swamp
+Bot2.Graveyard = Lightning Bolt

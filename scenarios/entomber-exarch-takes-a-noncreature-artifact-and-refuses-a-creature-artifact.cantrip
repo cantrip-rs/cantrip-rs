@@ -1,0 +1,35 @@
+# Entomber Exarch, second mode (CR 701.9, 608.2d): "You choose a noncreature card from it." Bot2's hand holds Memnite (an artifact
+# creature card) and Black Lotus (a noncreature artifact). Bot1 is refused the Memnite, so the noncreature test is not just "is an
+# artifact", and chooses the Black Lotus, which Bot2 discards.
+
+[Bot1 Deck]
+Black Lotus
+Entomber Exarch
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomber Exarch.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Black Lotus
+Bot2.Hand.Count = 6
+Bot1.Battlefield = Entomber Exarch; Swamp
