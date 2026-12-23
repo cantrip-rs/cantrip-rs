@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, sacrifice_chosen, targets, triggers, Declined};
+use cantrip_mechanics::{card_types, effects, targets, triggers, Declined};
 use cantrip_oracle as oracle;
 
 /// The caster may sacrifice a land to prevent the spell being countered (CR 118.12, 701.6a). The sacrifice is offered all
@@ -39,13 +39,6 @@ static PAY_QUESTION_NOTHING_LEFT: Question =
     Question::new("Pay", "sacrifice a land? There is nothing left to counter", "Not sacrificing counters nothing", "Sacrifice a land", "Don't sacrifice")
         .no_default();
 
-/// The active player sacrifices a land of their choice (CR 701.21a).
-fn player_sacrifices_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(player) = item.subject.player() else { return Ok(()) };
-    sacrifice_chosen(g, player, item.object, 1, |chars| chars.is(CardType::Land))?;
-    Ok(())
-}
-
 /// This is a state trigger, not an intervening-if condition (CR 603.8).
 fn no_lands(q: &dyn Query, _: &Asker) -> bool {
     !q.state().battlefield().iter().any(|&id| q.chars(id).is(CardType::Land))
@@ -55,7 +48,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::CAST_THIS_SPELL, counter_unless_sacrifice_land,
             "When you cast this spell, counter it unless you sacrifice a land."),
-        triggered(triggers::EACH_PLAYERS_UPKEEP, player_sacrifices_land,
+        triggered(triggers::EACH_PLAYERS_UPKEEP, effects::that_player_sacrifices::<{ card_types(&[CardType::Land]) }>,
             "At the beginning of each player's upkeep, that player sacrifices a land of their choice."),
         state_triggered(no_lands, effects::sacrifice_self,
             "When there are no lands on the battlefield, sacrifice this enchantment."),

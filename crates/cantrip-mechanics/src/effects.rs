@@ -3148,6 +3148,15 @@ pub fn each_player_sacrifices_creatures<const N: u8>(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "That player sacrifices a [permanent] of their choice" (CR 701.21a): the player the trigger is about (`StackItem::subject`), whoever
+/// controls the ability, sacrifices one permanent they control with at least one of the card types `TYPES` (`card_types`). They
+/// choose among several, and nothing is asked with one or none. Mana Vortex and Lava Runner (a land), Molder Slug (an artifact),
+/// Sheoldred, Whispering One (a creature) and Braids, Cabal Minion (an artifact, creature, or land) print it.
+pub fn that_player_sacrifices<const TYPES: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    crate::sacrifice_chosen(g, player, item.object, 1, |chars| chars.types.0 & TYPES != 0).map(drop)
+}
+
 const PAY_TO_GAIN_LIFE: Question = Question::new("GainLife", "pay {cost} to gain 1 life?", "", "Pay {cost}", "Don't pay");
 
 /// "You may pay [cost]. If you do, you gain 1 life." (CR 608.2d, 118.12, 119.3) as the ability resolves: its controller is asked
