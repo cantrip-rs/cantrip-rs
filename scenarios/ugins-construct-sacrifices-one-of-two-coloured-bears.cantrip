@@ -1,0 +1,55 @@
+# Ugin's Construct {4}, 4/5: "When this creature enters, sacrifice a permanent that's one or more colors." Bot1 has two Grizzly Bears
+# (green) and colorless permanents: Mox Jet, Mox Pearl, two Islands and a Forest. The trigger asks which coloured permanent to sacrifice, so
+# Bot1 chooses one Bears (CR 701.21a). Exactly one permanent is sacrificed: eight permanents become seven, and one Bears stays.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Grizzly Bears
+Grizzly Bears
+Ugin's Construct
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ugin's Construct.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears#1)
+
+[Expect]
+Bot1.Battlefield.Ugin's Construct.Power = 4
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Grizzly Bears
