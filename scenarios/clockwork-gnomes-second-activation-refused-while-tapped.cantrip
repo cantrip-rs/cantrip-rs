@@ -1,0 +1,69 @@
+# Clockwork Gnomes: "{3}, {T}: Regenerate target artifact creature." (CR 602.2, 118.3): the {T} is paid when the first activation is made, so the Gnomes are tapped while
+# Bot2's Shock is still on the stack. A second activation on turn 4 is refused for the tap even with three mana ready (Pearl, Sapphire, Island). The Gnomes survive the Shock.
+# Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Clockwork Gnomes
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Gnomes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Clockwork Gnomes)
+Bot1.Battlefield.Clockwork Gnomes.Activate(Bot1.Battlefield.Clockwork Gnomes)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Clockwork Gnomes.Activate(Bot1.Battlefield.Clockwork Gnomes; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Clockwork Gnomes.Tapped = true
+Bot1.Battlefield.Clockwork Gnomes.Damage = 0
+Bot1.Graveyard.Count = 0
