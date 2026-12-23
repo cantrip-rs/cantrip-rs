@@ -1,0 +1,8 @@
+{
+  "name": "Polluted Dead",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, destroy target land."
+}
