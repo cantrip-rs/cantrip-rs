@@ -1,0 +1,43 @@
+# Karlach, Fury of Avernus: the first strike its attack trigger gives its attackers lasts until end of turn (CR 611.2a). On turn 3
+# Karlach attacks alone: the trigger gives it first strike, checked as it resolves. On turn 4, Bot2's turn, the grant has ended.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Karlach, Fury of Avernus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Karlach, Fury of Avernus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Karlach, Fury of Avernus > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Karlach, Fury of Avernus.Keywords = FirstStrike
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Karlach, Fury of Avernus.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Karlach, Fury of Avernus.Keywords = (absent)

@@ -1,0 +1,57 @@
+# Karlach, Fury of Avernus: "Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain
+# first strike until end of turn. After this phase, there is an additional combat phase." On turn 3 Karlach and a Memnite (1/1)
+# attack Bot2, which has no creatures: the trigger untaps both, gives both first strike, and adds one combat. In that second combat
+# Karlach attacks again and the trigger does not fire (not the first combat phase), so Karlach stays tapped. Karlach and the 1/1
+# Memnite deal 6 in each combat: Bot2 goes from 20 to 8.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Karlach, Fury of Avernus
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Karlach, Fury of Avernus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Karlach, Fury of Avernus; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Karlach, Fury of Avernus.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Karlach, Fury of Avernus.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot1.Attack(Karlach, Fury of Avernus; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Karlach, Fury of Avernus.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 8
+Bot1.Battlefield.Karlach, Fury of Avernus.Tapped = true
