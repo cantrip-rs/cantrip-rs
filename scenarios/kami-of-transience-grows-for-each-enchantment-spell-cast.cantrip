@@ -1,0 +1,40 @@
+# Kami of Transience (CR 603.2, 122.1): each enchantment spell Bot1 casts puts a +1/+1 counter on the Kami, so after two Gaea's Touch
+# casts it is a 4/4. Two Black Lotus taps give six green mana: Kami costs {1}{G}, each Gaea's Touch costs {G}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kami of Transience
+Gaea's Touch
+Gaea's Touch
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Transience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gaea's Touch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kami of Transience.Power = 3
+Bot1.Hand.Gaea's Touch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Kami of Transience.Power = 4
+Bot1.Battlefield.Kami of Transience.Toughness = 4
+Bot1.Battlefield.Kami of Transience.Keywords = Trample

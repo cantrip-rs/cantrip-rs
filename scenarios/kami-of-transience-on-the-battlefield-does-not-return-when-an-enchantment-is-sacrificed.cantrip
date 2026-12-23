@@ -1,0 +1,36 @@
+# Kami of Transience on the battlefield: when Gaea's Touch is sacrificed the enchantment goes to the graveyard, but the Kami is not in the
+# graveyard, so its end-step ability never triggers and nothing returns it. Casting Gaea's Touch first puts a counter on it (3/3); it stays on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Kami of Transience
+Gaea's Touch
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Transience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gaea's Touch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gaea's Touch.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Kami of Transience.Power = 3
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Count = 2

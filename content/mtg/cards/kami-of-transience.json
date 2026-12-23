@@ -1,0 +1,11 @@
+{
+  "name": "Kami of Transience",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever you cast an enchantment spell, put a +1/+1 counter on this creature.\nAt the beginning of each end step, if an enchantment was put into your graveyard from the battlefield this turn, you may return this card from your graveyard to your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
