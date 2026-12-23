@@ -1,0 +1,47 @@
+# Skittering Cicada: "Whenever you cast a colorless spell" and "You may cast colorless spells as though they had flash" are
+# for its controller only. Bot2 casts Sol Ring on turn 2 and nothing triggers: the Cicada stays 2/2. On Bot1's turn 3 Bot2 may
+# not cast Memnite.
+
+[Bot1 Deck]
+Skittering Cicada
+Forest
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Sol Ring
+Memnite
+Forest x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skittering Cicada.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Skittering Cicada.Power = 2
+? Bot1.Battlefield.Skittering Cicada.Toughness = 2
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Hand.Memnite.Cast
+
+[Expect]
+Bot1.Battlefield.Skittering Cicada.Power = 2
+Bot1.Battlefield.Skittering Cicada.Toughness = 2

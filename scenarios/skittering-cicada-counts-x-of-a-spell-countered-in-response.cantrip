@@ -1,0 +1,53 @@
+# Skittering Cicada (CR 202.3e, 608.2h): the mana value of a spell on the stack counts the X chosen for it. Bot1 casts Walking
+# Ballista ({X}{X}) with X = 2, mana value 4, and Bot2 counters it while the trigger is on the stack: the trigger uses the
+# mana value the spell last had there, and the Cicada is 6/6 with trample.
+
+[Bot1 Deck]
+Skittering Cicada
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Walking Ballista
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skittering Cicada.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Walking Ballista
+Bot1.Battlefield.Skittering Cicada.Power = 6
+Bot1.Battlefield.Skittering Cicada.Toughness = 6
+Bot1.Battlefield.Skittering Cicada.Keywords = Flash; Trample

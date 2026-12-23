@@ -1,0 +1,51 @@
+# Skittering Cicada, 2/2 flash: "Whenever you cast a colorless spell, until end of turn, this creature gains trample and gets +X/+X,
+# where X is that spell's mana value." Bot1 casts the Cicada on turn 1 with a Forest and two Moxes. On turn 3 it casts Sol Ring (mana value 1)
+# and the Cicada is 3/3 until end of turn; it then attacks for 3 and Bot2 is at 17.
+
+[Bot1 Deck]
+Skittering Cicada
+Forest
+Mox Emerald
+Mox Pearl
+Sol Ring
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skittering Cicada.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skittering Cicada.Power = 3
+? Bot1.Battlefield.Skittering Cicada.Toughness = 3
+? Bot1.Battlefield.Skittering Cicada.Keywords = Flash; Trample
+Bot1.Attack(Skittering Cicada > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Skittering Cicada.Power = 3
+Bot1.Battlefield.Skittering Cicada.Toughness = 3
