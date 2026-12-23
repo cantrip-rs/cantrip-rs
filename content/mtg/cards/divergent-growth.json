@@ -1,0 +1,6 @@
+{
+  "name": "Divergent Growth",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, lands you control gain \"{T}: Add one mana of any color.\""
+}
