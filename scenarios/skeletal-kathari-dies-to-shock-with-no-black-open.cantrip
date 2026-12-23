@@ -1,0 +1,43 @@
+# Skeletal Kathari without its regeneration: all five Mox Jets are tapped for the cast on turn 1, so on turn 2 Bot2's Shock is lethal and nothing can
+# pay {B}. The refused activation shows the cost is unpayable there, and CR 704.5g puts the Kathari into the graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Skeletal Kathari
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Hand.Skeletal Kathari.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skeletal Kathari)
+! Bot1.Battlefield.Skeletal Kathari.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 2
+Bot1.Battlefield.Skeletal Kathari = (absent)
+Bot1.Graveyard = Skeletal Kathari
