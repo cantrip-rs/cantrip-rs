@@ -1,0 +1,26 @@
+# Extraplanar Lens: "one mana of any type that land produced" (CR 106.12a). It exiled a Taiga; another Taiga tapped for {R} adds a second
+# {R}, not {G}.
+
+[Bot1 Deck]
+Taiga
+Black Lotus
+Extraplanar Lens
+Taiga
+Memnite x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Taiga.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Extraplanar Lens.Cast
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Taiga.Play
+Bot1.Battlefield.Taiga.Activate(Ability: Add {R})
+
+[Expect]
+Exile = Taiga
+Bot1.Mana = {R}{R}
