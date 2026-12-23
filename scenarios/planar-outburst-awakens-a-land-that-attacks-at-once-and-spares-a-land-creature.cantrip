@@ -1,0 +1,66 @@
+# Planar Outburst for awaken 4, {5}{W}{W}{W}: refused with two white among enough mana, then paid exactly. Bot2's Grizzly
+# Bears is destroyed; Bot1's Dryad Arbor, a land creature, is not. The Mountain, played this turn, gets four +1/+1 counters,
+# becomes a 0/0 Elemental land with haste and attacks at once for 4; two turns later it is still a creature.
+
+[Bot1 Deck]
+Dryad Arbor
+Mountain
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Planar Outburst
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Dryad Arbor.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Planar Outburst.Cast(Ability: Awaken; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Planar Outburst.Cast(Ability: Awaken)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Mountain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot1.Attack(Mountain)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+Bot1.Battlefield.Mountain.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mountain.Power = 4
+Bot1.Battlefield.Mountain.Toughness = 4
+Bot1.Battlefield.Mountain.Keywords = Haste
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
