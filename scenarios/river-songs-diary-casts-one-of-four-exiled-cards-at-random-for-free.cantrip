@@ -1,0 +1,46 @@
+# River Song's Diary (CR 603.4, 608.2g): Bot1's three spells and Bot2's Ancestral Recall are exiled with it. At Bot1's upkeep there are
+# four, so one is chosen at random - the fourth, the Recall - and Bot1 casts it for free. That cast was not from a hand, so
+# the Recall goes to its owner's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+River Song's Diary
+Black Lotus
+Shock
+Lightning Bolt
+Shock
+Island
+Island x25
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x25
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.River Song's Diary.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Shock.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+[T3 Bot1.Upkeep]
+? Exile = Shock; Lightning Bolt; Shock; Ancestral Recall
+Bot1.Accept
+Bot1.Target(Bot1)
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Shock; Lightning Bolt; Shock
+Bot2.Graveyard = Ancestral Recall
+Bot1.Hand.Count = 8
+Bot2.Life = 13

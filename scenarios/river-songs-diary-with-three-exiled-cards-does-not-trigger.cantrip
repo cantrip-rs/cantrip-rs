@@ -1,0 +1,32 @@
+# River Song's Diary: "if there are four or more cards exiled with this artifact" (CR 603.4). With three there is no trigger at
+# Bot1's upkeep: the stack is empty there. The sorcery among them is exiled like the instants.
+
+[Bot1 Deck]
+Black Lotus
+River Song's Diary
+Black Lotus
+Shock
+Lightning Bolt
+Firebolt
+Island
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.River Song's Diary.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Firebolt.Cast(Bot2)
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Shock; Lightning Bolt; Firebolt
+Bot2.Life = 13
