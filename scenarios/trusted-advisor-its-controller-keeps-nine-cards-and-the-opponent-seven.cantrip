@@ -1,0 +1,60 @@
+# Trusted Advisor: "Your maximum hand size is increased by two" (CR 402.2). Four Ancestral Recalls leave Bot1 with eleven
+# cards on turn 1, and it discards to nine at cleanup (CR 514.1), not to seven. Bot2's maximum is still seven: with nine
+# cards at the end of turn 2 it discards two.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Island
+Trusted Advisor
+Ancestral Recall x4
+Plains x20
+
+[Bot2 Deck]
+Island
+Ancestral Recall
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trusted Advisor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 11
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 9
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 9
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 9
+? Bot2.Graveyard.Count = 3
+? Bot2.Hand.Count = 7
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 3

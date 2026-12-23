@@ -1,0 +1,52 @@
+# Trusted Advisor's upkeep trigger returns a blue creature its controller controls, chosen as it resolves and not optional
+# (CR 608.2d): the colorless Memnite, Bot2's blue Fugitive Wizard and choosing nothing are refused; Bot1 returns its blue
+# Merfolk and keeps the Advisor.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Trusted Advisor
+Merfolk of the Pearl Trident
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island
+Fugitive Wizard
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trusted Advisor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Bot2.Battlefield.Fugitive Wizard)
+! Bot1.Choose()
+Bot1.Choose(Merfolk of the Pearl Trident)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Island; Memnite; Mox Sapphire; Trusted Advisor
+Bot1.Hand.Merfolk of the Pearl Trident.Power = 1
+Bot2.Battlefield.Fugitive Wizard.Power = 1
