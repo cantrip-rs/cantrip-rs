@@ -1,0 +1,56 @@
+# Gnarlroot Pallbearer: X is "the number of creature cards in your graveyard". Bot1's graveyard holds Lightning Bolt and Black
+# Lotus, which are not creature cards. The Bolt killed Bot2's Memnite, a creature card in Bot2's graveyard, not Bot1's. X is 0
+# and Bot2's Llanowar Elves stays 1/1.
+
+[Bot1 Deck]
+Gnarlroot Pallbearer
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Forest
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gnarlroot Pallbearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+
+? Bot2.Graveyard = Memnite
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
