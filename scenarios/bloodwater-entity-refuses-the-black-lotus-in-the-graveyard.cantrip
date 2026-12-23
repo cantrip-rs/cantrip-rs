@@ -1,0 +1,55 @@
+# Bloodwater Entity: "you may put target instant or sorcery card from your graveyard on top of your library". Turn 1 and turn 3 Bolts go to
+# Bot2 (two instants in the graveyard), and Black Lotus is sacrificed for U on turn 3 (also in the graveyard). The trigger's target
+# prompt therefore has two Bolts; Bot1 cannot target the Lotus, and then targets a Bolt and accepts: one Bolt goes on top, one Bolt and
+# the Lotus stay in the graveyard. Turn 3: Mountain #1 pays for the second Bolt, Mountain #2 and the Lotus (UUU) pay for Bloodwater.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Bloodwater Entity
+Lightning Bolt
+Mountain
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Bloodwater Entity.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Black Lotus)
+Bot1.Target(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Bloodwater Entity.Power = 2
