@@ -1,0 +1,43 @@
+# Matoc, Lavamancer: "You may play it until the end of your next turn." Shock deals exactly 2 to Bot2 on turn 3 and the top card, a Swamp,
+# is exiled. Bot1 plays its own Island that turn, and on turn 5 plays the Swamp from exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Matoc, Lavamancer
+Shock
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Matoc, Lavamancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Swamp
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Exile.Swamp.Play
+
+[Expect]
+Exile =
+Bot1.Battlefield.Swamp.Tapped = false
+Bot2.Life = 18
