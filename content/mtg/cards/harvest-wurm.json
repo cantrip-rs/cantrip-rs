@@ -1,0 +1,8 @@
+{
+  "name": "Harvest Wurm",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Wurm",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, sacrifice it unless you return a basic land card from your graveyard to your hand."
+}
