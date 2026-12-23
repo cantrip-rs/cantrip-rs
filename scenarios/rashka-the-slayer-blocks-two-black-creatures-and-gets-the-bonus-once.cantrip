@@ -1,0 +1,61 @@
+# "Whenever Rashka blocks one or more black creatures" triggers once however many of them she blocks at the same time (the
+# ruling). Blaze of Glory lets her block all three attackers: the colorless Memnite, named first, and the black Walking Corpse and
+# Scathe Zombies. She gets +1/+2 once, a 4/5, so she deals 4 damage, and the 5 dealt to her destroy her.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Walking Corpse
+Scathe Zombies
+Memnite
+Island x14
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Rashka the Slayer
+Mox Pearl
+Blaze of Glory
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scathe Zombies.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Rashka the Slayer.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Walking Corpse > Bot2; Scathe Zombies > Bot2)
+Bot2.Hand.Blaze of Glory.Cast(Bot2.Battlefield.Rashka the Slayer)
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Block(Rashka the Slayer > Memnite; Rashka the Slayer > Walking Corpse; Rashka the Slayer > Scathe Zombies)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Rashka the Slayer.Power = 4
+? Bot2.Battlefield.Rashka the Slayer.Toughness = 5
+Bot2.AssignDamage(Rashka the Slayer > Walking Corpse: 2; Rashka the Slayer > Scathe Zombies: 2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Walking Corpse; Scathe Zombies; Black Lotus
+Bot2.Graveyard = Rashka the Slayer; Blaze of Glory; Black Lotus
+Bot2.Life = 20

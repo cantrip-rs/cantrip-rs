@@ -1,0 +1,41 @@
+# Rashka has reach, so she can block Vampire Bats, a black creature with flying (CR 702.17b), and gets +1/+2 as she does. She is
+# a 4/5 for the rest of that turn, and a 3/3 again on the next one.
+
+[Bot1 Deck]
+Swamp
+Vampire Bats
+Island x18
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Rashka the Slayer
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Bats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rashka the Slayer.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Vampire Bats > Bot2)
+Bot2.Block(Rashka the Slayer > Vampire Bats)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Rashka the Slayer.Power = 4
+? Bot2.Battlefield.Rashka the Slayer.Toughness = 5
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Rashka the Slayer.Power = 3
+? Bot2.Battlefield.Rashka the Slayer.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Vampire Bats
