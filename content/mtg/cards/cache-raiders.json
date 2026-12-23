@@ -1,0 +1,8 @@
+{
+  "name": "Cache Raiders",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, return a permanent you control to its owner's hand."
+}
