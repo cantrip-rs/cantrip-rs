@@ -1,6 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::creature_you_control_deals_combat_damage_to_player;
-use cantrip_mechanics::{effects, targets, tokens};
+use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// The 2/1 blue Ninja creature token Kaito and his emblem make.
@@ -35,16 +34,11 @@ fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 // --- The emblem ---------------------------------------------------------------------------------------------------
 
-/// "Whenever a player casts a spell" (CR 601.2i, 603.2): any player's, the emblem's owner included. A spell cast, not a copy.
-fn a_player_casts_a_spell(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
-    if matches!(event, Event::SpellCast { .. }) { Fired::PLAIN } else { None }
-}
-
 pub static EMBLEM: CardDef = CardDef {
     name: "Kaito, Cunning Infiltrator emblem",
     has_cost: false,
     abilities: &[triggered(
-        when(EventMask::SPELL_CAST, a_player_casts_a_spell),
+        triggers::A_PLAYER_CASTS_A_SPELL,
         create_ninja,
         "Whenever a player casts a spell, you create a 2/1 blue Ninja creature token.",
     )],
@@ -56,7 +50,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         // "A creature you control deals combat damage to a player" (CR 510.2, 603.2): once for each creature.
         triggered(
-            when_asked(EventMask::DAMAGE, creature_you_control_deals_combat_damage_to_player),
+            when_asked(EventMask::DAMAGE, triggers::creature_you_control_deals_combat_damage_to_player),
             effects::put_loyalty_counter_on_this,
             "Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.",
         ),

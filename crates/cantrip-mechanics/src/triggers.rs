@@ -859,7 +859,7 @@ pub const YOU_SACRIFICE_A_LAND: Trigger = when_asked(EventMask::ZONE_CHANGE, you
 
 /// "Whenever you sacrifice a creature" (CR 701.21a, 603.10a): a creature of yours that a sacrifice moved from the battlefield, read as
 /// it was when it left (CR 603.10a), so a creature that was also a land or an artifact counts. One trigger for each creature, however
-/// many are sacrificed together (CR 603.2c). Ruthless Deathfang prints it.
+/// many are sacrificed together (CR 603.2c). Ruthless Deathfang, Kels, Fight Fixer and Tresserhorn's Lord, Returned print it.
 pub fn you_sacrifice_a_creature(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let sacrificed = sacrificed_by(q, me.controller, event)?;
     if q.chars(sacrificed).is(CardType::Creature) { Fired::PLAIN } else { None }
@@ -1982,6 +1982,14 @@ pub fn a_player_plays_a_land(_: &dyn Query, _: &Asker, event: &Event) -> Option<
         _ => None,
     }
 }
+
+/// "Whenever a player casts a spell" (CR 601.2i, 603.2): any player's spell, the ability's controller's own included; a spell
+/// cast, not a copy (CR 707.10). Forgotten Ancient, Desecration Elemental and Kaito, Cunning Infiltrator's emblem print it.
+pub fn a_player_casts_a_spell(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    if matches!(event, Event::SpellCast { .. }) { Fired::PLAIN } else { None }
+}
+
+pub const A_PLAYER_CASTS_A_SPELL: Trigger = when(EventMask::SPELL_CAST, a_player_casts_a_spell);
 
 /// "Whenever an opponent casts a spell" (CR 603.2, 601.2i): a spell cast, not one copied (CR 707.10), by an opponent of the
 /// ability's controller (CR 102.2, so a teammate is not one). The trigger is about the player who cast it ("that player",
