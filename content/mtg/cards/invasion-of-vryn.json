@@ -1,0 +1,15 @@
+{
+  "name": "Invasion of Vryn",
+  "manaCost": "{3}{U}",
+  "type": "Battle — Siege",
+  "defense": 4,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, draw three cards, then discard a card.",
+  "backFace": {
+    "name": "Overloaded Mage-Ring",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Artifact",
+    "oracleText": "{1}, {T}, Sacrifice this artifact: Copy target spell you control. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)"
+  }
+}
