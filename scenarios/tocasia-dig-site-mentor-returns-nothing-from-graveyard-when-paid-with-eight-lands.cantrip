@@ -1,0 +1,101 @@
+# The graveyard ability costs {2}{G}{G}{W}{W}{U}{U} (CR 602.2b, 601.2f): eight mana, two of each of G, W and U. Bot1 plays one land a
+# turn, so the eighth land is in play on T15, and the seven lands of the opening hand plus the draws supply the colours. Bot2's
+# Lightning Bolt (with Mox Ruby) kills Tocasia on T8, so it is in the graveyard when Bot1 activates the ability with no targets:
+# the cost is paid, Tocasia is exiled, and nothing returns. Eight mana in those colours is exactly what the cost asks for.
+
+[Bot1 Deck]
+Forest
+Forest
+Plains
+Plains
+Island
+Island
+Swamp
+Tocasia, Dig Site Mentor
+Swamp x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tocasia, Dig Site Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tocasia, Dig Site Mentor)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Tocasia, Dig Site Mentor
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Tocasia, Dig Site Mentor.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard.Count = 0

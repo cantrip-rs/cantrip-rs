@@ -1,0 +1,68 @@
+# Tocasia gives each creature its controller controls "{T}: Surveil 1." (CR 613.1f). On T7 Bot1 casts Tocasia with its four lands, then
+# activates the ability Grizzly Bears (cast on T3) now has. Bears taps as the cost (CR 602.2b), and the surveil looks at the top card,
+# a Forest: Bot1 puts it into the graveyard.
+
+[Bot1 Deck]
+Forest
+Plains
+Island
+Swamp
+Tocasia, Dig Site Mentor
+Grizzly Bears
+Forest
+Plains
+Island
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tocasia, Dig Site Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Forest)
+? Stack.Count = 0
+? Bot1.Graveyard = Forest
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Graveyard = Forest

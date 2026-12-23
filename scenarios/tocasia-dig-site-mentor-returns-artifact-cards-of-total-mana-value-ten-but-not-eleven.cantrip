@@ -1,0 +1,55 @@
+# "Any number of target artifact cards with total mana value 10 or less": Gilded Lotus (5), Solemn Simulacrum (4) and Brass Man (1) are
+# exactly 10 and return together. With Sol Ring (1) the total is 11 and is refused, and so is Buried Alive, which is no artifact card.
+# Three Black Lotuses make {G}{G}{G}{W}{W}{W}{U}{U}{U}, of which the ability takes eight.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Swamp
+Buried Alive
+Entomb x2
+Tocasia, Dig Site Mentor
+Solemn Simulacrum
+Brass Man
+Gilded Lotus
+Sol Ring
+Black Lotus x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Tocasia, Dig Site Mentor; Solemn Simulacrum; Brass Man)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Gilded Lotus)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Sol Ring)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Tocasia, Dig Site Mentor.Activate(Target: Buried Alive)
+Bot1.Graveyard.Tocasia, Dig Site Mentor.Activate
+! Bot1.Target(Gilded Lotus; Solemn Simulacrum; Brass Man; Sol Ring)
+Bot1.Target(Gilded Lotus; Solemn Simulacrum; Brass Man)
+Bot1.Pass
+? Exile = Tocasia, Dig Site Mentor
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gilded Lotus.Tapped = false
+Bot1.Battlefield.Solemn Simulacrum.Tapped = false
+Bot1.Battlefield.Brass Man.Tapped = false
+Bot1.Battlefield.Count = 5
