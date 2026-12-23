@@ -1,0 +1,6 @@
+{
+  "name": "Immovable Rod",
+  "manaCost": "{W}",
+  "type": "Artifact",
+  "oracleText": "You may choose not to untap this artifact during your untap step.\nWhenever this artifact becomes untapped, venture into the dungeon.\n{3}{W}, {T}: For as long as this artifact remains tapped, another target permanent loses all abilities and can't attack or block."
+}
