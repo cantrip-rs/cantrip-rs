@@ -2921,6 +2921,18 @@ pub fn untap_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+const UNTAP_THIS: Question = Question::new("Untap", "untap it?", "", "Untap", "Leave it tapped");
+
+/// "You may untap this [permanent]" (CR 608.2d, 701.26b): asked of the ability's controller as it resolves, and not at all once
+/// the permanent has left (CR 400.7). Blasting Station, Grinding Station and Salvaging Station print it.
+pub fn may_untap_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) && ask_may(g, item.controller, item.object, Purpose::Ask(&UNTAP_THIS))? {
+        g.untap(item.object);
+    }
+    Ok(())
+}
+
+
 /// "Untap all lands you control" (CR 701.26b): every land the ability's controller controls as it resolves, with no choice.
 /// Emrakul, the Exigent Doom's cast trigger and Zacama, Primal Calamity's enters trigger print it.
 pub fn untap_all_lands_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
