@@ -1,0 +1,41 @@
+# Soul Snare: "attacking you or a planeswalker you control" (CR 506.4c). Bot1's Memnite attacks Bot2's Ajani Resolute, a planeswalker Bot1 does not
+# control, so with {W} in the pool Bot1's Soul Snare refuses the Memnite, and Ajani goes from 2 loyalty to 1.
+
+[Bot1 Deck]
+Plains
+Soul Snare
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Ajani Resolute
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul Snare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ajani Resolute.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2.Battlefield.Ajani Resolute)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Soul Snare.Activate(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Plains; Soul Snare; Memnite
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1

@@ -1,0 +1,39 @@
+# Soul Snare names the player and their planeswalkers, not battles: Bot2's Memnite attacks Bot2's own Invasion of Gobakhan, which Bot1 protects,
+# and is refused (CR 310.8a, 508.5). Its Ornithopter, attacking Bot1 in the same combat, is exiled.
+
+[Bot1 Deck]
+Plains
+Soul Snare
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Memnite
+Ornithopter
+Invasion of Gobakhan
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul Snare.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Invasion of Gobakhan.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot2.Battlefield.Invasion of Gobakhan; Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Soul Snare.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Soul Snare.Activate(Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Ornithopter
+Bot2.Battlefield.Invasion of Gobakhan.Counters.Defense = 2

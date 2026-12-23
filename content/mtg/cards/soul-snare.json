@@ -1,0 +1,6 @@
+{
+  "name": "Soul Snare",
+  "manaCost": "{W}",
+  "type": "Enchantment",
+  "oracleText": "{W}, Sacrifice this enchantment: Exile target creature that's attacking you or a planeswalker you control."
+}
