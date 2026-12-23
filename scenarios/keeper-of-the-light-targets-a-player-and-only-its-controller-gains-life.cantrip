@@ -1,0 +1,38 @@
+# Keeper of the Light with one opponent: Bot1 has 15 life and Bot2 16. Bot2's Memnite is refused as the target; Bot2 is a legal
+# one and Bot1 goes from 15 to 18. The Keeper came under Bot1's control on turn 1, so that turn its {T} ability is refused with
+# {W} in the pool (CR 302.6).
+
+[Life]
+Bot1: 15
+Bot2: 16
+
+[Bot1 Deck]
+Keeper of the Light
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Keeper of the Light.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Keeper of the Light.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Keeper of the Light.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Keeper of the Light.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16

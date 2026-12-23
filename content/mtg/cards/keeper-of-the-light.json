@@ -1,0 +1,8 @@
+{
+  "name": "Keeper of the Light",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: Choose target opponent who has more life than you do as you activate this ability. You gain 3 life."
+}
