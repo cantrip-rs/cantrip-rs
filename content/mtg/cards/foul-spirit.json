@@ -1,0 +1,11 @@
+{
+  "name": "Foul Spirit",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, sacrifice a land.",
+  "keywords": [
+    "Flying"
+  ]
+}

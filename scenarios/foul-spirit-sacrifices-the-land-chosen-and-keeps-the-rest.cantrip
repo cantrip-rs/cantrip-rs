@@ -1,0 +1,37 @@
+# Foul Spirit {2}{B}, 3/2 Flying: "When this creature enters, sacrifice a land." Bot1 has a Swamp and a Forest in play, plus Mox Jet.
+# The trigger makes Bot1 choose one land; Bot1 chooses the Forest. The Swamp and Mox Jet are not lands sacrificed and stay.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Forest
+Foul Spirit
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Foul Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Foul Spirit.Power = 3
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Graveyard = Forest
