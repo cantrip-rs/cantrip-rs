@@ -1,0 +1,44 @@
+# Court Hussar: no {W} was spent, but the Hussar is back in hand before its ability resolves. A card in hand can't be sacrificed (CR
+# 701.21a), so it stays there; the look at the top three still happens (CR 113.7a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Court Hussar
+Unsummon
+Island
+Mox Jet
+Ornithopter
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Court Hussar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Court Hussar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mox Ruby | Ornithopter; Mox Jet)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Unsummon
+Bot1.Hand = Island; Court Hussar; Mox Ruby

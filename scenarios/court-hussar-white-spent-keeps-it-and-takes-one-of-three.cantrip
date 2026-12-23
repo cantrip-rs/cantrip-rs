@@ -1,0 +1,54 @@
+# Court Hussar: "When this creature enters, look at the top three cards of your library, then put one of them into your
+# hand and the rest on the bottom of your library in any order." and "sacrifice it unless {W} was spent to cast it" (CR 608.2c,
+# 401.4, 601.2h). Bot1 casts it with three Gleemoxen (one white, two blue, exactly {2}{U}, the pool empty after), so the
+# white mana pays for the generic part and the Hussar stays. Of Mox Jet, Ornithopter and Mox Ruby it takes Mox Ruby; the
+# other two go to the bottom in the order chosen.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Court Hussar
+Island
+Island
+Island
+Mox Jet
+Ornithopter
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Court Hussar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Mox Ruby; Ornithopter | Mox Jet)
+! Bot1.Arrange( | Mox Ruby; Ornithopter; Mox Jet)
+Bot1.Arrange(Mox Ruby | Ornithopter; Mox Jet)
+
+[Expect]
+Bot1.Battlefield.Court Hussar.Power = 1
+Bot1.Hand = Island; Island; Island; Mox Ruby
+Bot1.Library.Count = 12
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Ornithopter; Mox Jet
+Bot1.Graveyard.Count = 0
+Bot1.Revealed = (absent)

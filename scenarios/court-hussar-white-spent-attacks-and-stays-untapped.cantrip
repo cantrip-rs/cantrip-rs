@@ -1,0 +1,53 @@
+# Court Hussar (1/3, Vigilance): kept by {W} (three Gleemoxen, one white), then it attacks Bot2, which has no creature, and
+# stays untapped because of Vigilance. Bot2 goes from 20 to 19. Without Vigilance the Hussar would be tapped after the attack.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Court Hussar
+Island
+Island
+Island
+Mox Jet
+Ornithopter
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Court Hussar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mox Ruby | Ornithopter; Mox Jet)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Court Hussar > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Court Hussar.Tapped = false
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Court Hussar.Tapped = false
+Bot1.Battlefield.Court Hussar.Power = 1
