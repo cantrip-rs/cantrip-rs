@@ -1,0 +1,38 @@
+# Overgrown Arch (CR 302.6, 602.5a, 119.3): "{T}: You gain 1 life." Cast on turn 1 with Mox Emerald (G) and Mox Jet (generic). It has
+# entered this turn, so its {T} ability cannot be activated (refused). On Bot1's turn 3 it has been under Bot1's control since the
+# turn began: the ability gains 1 life (20 -> 21) and taps the creature.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Overgrown Arch
+Island x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Overgrown Arch.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Overgrown Arch.Activate(Ability: You gain 1 life; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Overgrown Arch.Activate(Ability: You gain 1 life)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Overgrown Arch.Tapped = true

@@ -1,0 +1,37 @@
+# Overgrown Arch (CR 701.48a, 602.2): "{2}, Sacrifice this creature: Learn." On Bot1's turn 3 the two Moxen untap and pay {2}; the
+# creature is sacrificed as part of the cost, so it is in the graveyard. Learn: Bot1 discards an Island and draws, so the library
+# goes 10 -> 9 (turn-3 draw) -> 8 (learn draw). Battlefield keeps only the two Moxen.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Overgrown Arch
+Island x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Overgrown Arch.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Overgrown Arch.Activate(Ability: Learn)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Island; Overgrown Arch
+Bot1.Battlefield = Mox Emerald; Mox Jet
+Bot1.Library.Count = 8
