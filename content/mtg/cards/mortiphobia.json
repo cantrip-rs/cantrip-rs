@@ -1,0 +1,6 @@
+{
+  "name": "Mortiphobia",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "{1}{B}, Discard a card: Exile target card from a graveyard.\n{1}{B}, Sacrifice this enchantment: Exile target card from a graveyard."
+}
