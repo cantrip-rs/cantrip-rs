@@ -1,0 +1,21 @@
+# "This creature enters tapped": it is tapped on turn 1 and untaps on turn 3.
+
+[Bot1 Deck]
+Mox Jet
+Dungeon Crawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dungeon Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dungeon Crawler.Tapped = true
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dungeon Crawler.Tapped = false
