@@ -1,0 +1,27 @@
+# Searing Barb deals 2 damage to any target (CR 120.3), here Bot2's face, so its life drops from 20 to 18; the target is not a
+# creature, so nothing is made unable to block, and Incubate 1 makes an Incubator with one +1/+1 counter (CR 701.53a).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Searing Barb
+Island x3
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Searing Barb.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 1
