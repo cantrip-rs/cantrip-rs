@@ -1,0 +1,8 @@
+{
+  "name": "Sif's Spearmaster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — God Warrior Hero",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{T}: This creature deals damage equal to its power to target opponent."
+}
