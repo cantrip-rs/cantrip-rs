@@ -1,0 +1,47 @@
+# Underhanded Designs in a three-player game: "Whenever an artifact you control enters" is not Bot2's Ornithopter. Bot1 pays {1} for its own, so each
+# opponent loses 1 life and Bot1 gains 1 in all, not 1 for each of them (CR 119.3).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Underhanded Designs
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Underhanded Designs.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield = Ornithopter
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.PayCost
+
+[Expect]
+Turn = 4
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
