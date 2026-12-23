@@ -1,0 +1,11 @@
+{
+  "name": "Soulsworn Jury",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\n{1}{U}, Sacrifice this creature: Counter target creature spell.",
+  "keywords": [
+    "Defender"
+  ]
+}
