@@ -1,0 +1,45 @@
+# Ransom Note: "{2}, Sacrifice this artifact: Choose one - Draw a card." (CR 121.1). Turn 1 Bot1 casts Ransom Note with Plains; the
+# enters surveil puts Forest into the graveyard. Turn 3 Bot1 draws and plays Island, then pays {2} with Plains and Island to draw.
+# The hand is 7, minus Plains and the Note (5), plus the turn-3 draw (6), minus Island (5), plus the mode's card: 6.
+
+[Bot1 Deck]
+Plains
+Ransom Note
+Island
+Mountain
+Mountain
+Mountain
+Mountain
+Forest
+Plains x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ransom Note.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ransom Note.Activate
+Bot1.Modes(3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Ransom Note; Forest
