@@ -1,0 +1,37 @@
+# Aethersnipe evoked for {1}{U}{U}: Bot1 orders its two enters triggers the other way (CR 603.3b), so the return resolves
+# first. Aethersnipe is a nonland permanent and may target itself (Gatherer ruling): it goes back to Bot1's hand, and the
+# sacrifice trigger then finds nothing to sacrifice (CR 400.7), so only the Black Lotus is in the graveyard.
+
+[Bot1 Deck]
+Aethersnipe
+Black Lotus
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aethersnipe.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice; return)
+Bot1.Target(Aethersnipe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Pearl
+Bot1.Hand.Aethersnipe.Colors = Blue
+Stack.Count = 0

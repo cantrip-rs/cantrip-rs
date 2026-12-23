@@ -1,0 +1,40 @@
+# Aethersnipe evoked for {1}{U}{U} (CR 702.74a) with exactly three mana. It has two enters triggers, which their controller
+# puts on the stack in either order (CR 603.3b): here the sacrifice resolves first, so Aethersnipe is in the graveyard while
+# the other trigger waits, and that trigger still returns Mox Pearl to Bot1's hand.
+
+[Bot1 Deck]
+Aethersnipe
+Black Lotus
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aethersnipe.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(return; sacrifice)
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Aethersnipe; Black Lotus
+? Stack.Count = 1
+? Bot1.Battlefield = Mox Pearl
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Aethersnipe; Black Lotus
+Bot1.Battlefield.Count = 0
+Bot1.Hand.Mox Pearl.Colors =
+Stack.Count = 0
