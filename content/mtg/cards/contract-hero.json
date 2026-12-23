@@ -1,0 +1,8 @@
+{
+  "name": "Contract Hero",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Mercenary Hero",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhenever this creature attacks, you may sacrifice an artifact or discard a card. If you do, this creature gets +2/+0 until end of turn."
+}
