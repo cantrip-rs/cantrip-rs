@@ -1,0 +1,57 @@
+# Auramancer {2}{W}: "When this creature enters, you may return target enchantment card from your graveyard to your hand."
+# Bot1 Pacifism falls to the graveyard when its enchanted Memnite dies to Bot2 Lightning Bolt; Bot2 Bolt stays in Bot2 graveyard.
+
+[Bot1 Deck]
+Auramancer
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Pacifism
+Plains
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pacifism.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Auramancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Hand.Pacifism.Colors = White
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Auramancer.Power = 2
+? Stack.Count = 0
+? Bot1.Mana =

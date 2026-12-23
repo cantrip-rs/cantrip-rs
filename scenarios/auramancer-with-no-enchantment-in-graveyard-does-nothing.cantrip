@@ -1,0 +1,49 @@
+# Auramancer {2}{W}: "When this creature enters, you may return target enchantment card from your graveyard to your hand."
+# Bot1 has no enchantment in its graveyard (Pacifism stays in hand, Memnite stays on the battlefield), so there is no legal target and nothing returns.
+
+[Bot1 Deck]
+Auramancer
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Pacifism
+Plains
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Auramancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Pacifism.Colors = White
+Bot1.Battlefield.Auramancer.Power = 2
+? Stack.Count = 0
+? Bot1.Mana =
