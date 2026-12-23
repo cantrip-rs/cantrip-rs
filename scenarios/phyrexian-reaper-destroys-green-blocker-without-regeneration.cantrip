@@ -1,0 +1,36 @@
+# Phyrexian Reaper is blocked by Acridian, a green creature with toughness 4 that survives 3 damage, so only the trigger kills it.
+# The Reaper takes nothing because the trigger destroys the Acridian before combat damage (CR 509.3d, 701.19c).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Phyrexian Reaper
+Swamp x20
+[Bot2 Deck]
+Forest
+Mox Pearl
+Acridian
+Forest x10
+Island x10
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Reaper.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Acridian.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Reaper > Bot2)
+Bot2.Block(Acridian > Phyrexian Reaper)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Acridian
+Bot1.Battlefield.Phyrexian Reaper.Damage = 0

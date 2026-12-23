@@ -1,0 +1,33 @@
+# Phyrexian Reaper is blocked by Aegis Turtle, which is blue, so the trigger does nothing; the Turtle takes 3 and survives.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Phyrexian Reaper
+Swamp x20
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Reaper.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Reaper > Bot2)
+Bot2.Block(Aegis Turtle > Phyrexian Reaper)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Damage = 3
