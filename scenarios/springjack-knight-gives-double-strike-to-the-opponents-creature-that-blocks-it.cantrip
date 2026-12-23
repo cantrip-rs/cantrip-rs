@@ -1,0 +1,46 @@
+# Springjack Knight's ability targets any creature, not only itself or one of yours, and nothing but a creature: a Mox is refused. Bot1 targets
+# Bot2's Elite Vanguard (2/1) and wins the clash, Grizzly Bears (mana value 2) against Island (0). The Vanguard blocks the Knight (2/1) and kills
+# it with the damage of the first strike step, before the Knight deals any.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Springjack Knight
+Plains x4
+Grizzly Bears
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Island x7
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Springjack Knight.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Springjack Knight > Bot2)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+? Bot2.Battlefield.Elite Vanguard.Keywords = DoubleStrike
+? Bot1.Battlefield.Springjack Knight.Keywords = (absent)
+Bot2.Block(Elite Vanguard > Springjack Knight)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Springjack Knight
+Bot2.Battlefield = Elite Vanguard; Plains
+Bot2.Life = 20

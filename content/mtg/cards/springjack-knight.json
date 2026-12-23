@@ -1,0 +1,8 @@
+{
+  "name": "Springjack Knight",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Kithkin Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, clash with an opponent. If you win, target creature gains double strike until end of turn. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)"
+}
