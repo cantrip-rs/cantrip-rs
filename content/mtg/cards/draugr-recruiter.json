@@ -1,0 +1,8 @@
+{
+  "name": "Draugr Recruiter",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Boast — {3}{B}: Return target creature card from your graveyard to your hand. (Activate only if this creature attacked this turn and only once each turn.)"
+}
