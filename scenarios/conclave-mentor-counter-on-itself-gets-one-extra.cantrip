@@ -1,0 +1,56 @@
+# Conclave Mentor (2/2) is refused for mana with one Forest (Mana: short), then cast for exactly {G}{W}. Snakeskin Veil puts one +1/+1 counter on the Mentor itself, and the replacement makes it two, so it is a 4/4 (CR 614.1a, 122.6).
+[Bot1 Deck]
+Forest
+Plains
+Conclave Mentor
+Snakeskin Veil
+Forest
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Conclave Mentor.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Conclave Mentor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Conclave Mentor)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Conclave Mentor.Power = 4
+? Bot1.Battlefield.Conclave Mentor.Toughness = 4
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Conclave Mentor.Power = 4
+Bot1.Battlefield.Conclave Mentor.Toughness = 4
