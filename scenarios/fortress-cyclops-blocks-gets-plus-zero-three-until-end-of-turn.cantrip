@@ -1,0 +1,52 @@
+# Fortress Cyclops (3/3, {3}{R}{W}): "Whenever this creature blocks, it gets +0/+3 until end of turn" and "whenever it attacks, +3/+0 until end of turn".
+# Turn 1 a Plains and Black Lotus stay; turn 3 Black Lotus (RRR), Plains (W) and Mountain (R) pay exactly {3}{R}{W}. On turn 4 Cyclops blocks
+# Bot2's Memnite: 3/6 in combat, Memnite dies. On turn 5 it attacks alone: 6/3, Bot2 takes 6 (20 to 14).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Mountain
+Fortress Cyclops
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fortress Cyclops.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Fortress Cyclops > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Fortress Cyclops.Power = 3
+? Bot1.Battlefield.Fortress Cyclops.Toughness = 6
+[T5 Bot1.Main1]
+Bot1.Attack(Fortress Cyclops > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot1.Battlefield.Fortress Cyclops.Power = 6
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Fortress Cyclops.Power = 6
