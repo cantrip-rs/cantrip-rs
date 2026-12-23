@@ -1,0 +1,11 @@
+{
+  "name": "Judge's Familiar",
+  "manaCost": "{W/U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nSacrifice this creature: Counter target instant or sorcery spell unless its controller pays {1}.",
+  "keywords": [
+    "Flying"
+  ]
+}
