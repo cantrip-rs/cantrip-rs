@@ -1501,6 +1501,15 @@ pub static CAT_LIFELINK: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 3/3 green Raccoon creature token (CR 111). Gourmand's Talent's level 2 ability creates this exact token.
+pub static RACCOON: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Raccoon)
+};
+
 /// A 1/1 white Vampire creature token with lifelink (CR 111). Preacher of the Schism and Charismatic Conqueror create this exact
 /// token (Legion's Landing, Martyr of Dusk, Mavren Fein, Paladin of the Bloodstained and Squire's Devotion print it too).
 pub static VAMPIRE_LIFELINK: CardDef = CardDef {
