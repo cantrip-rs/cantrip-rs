@@ -1,0 +1,52 @@
+# Pygmy Kavu: "draw a card for each black creature your opponents control." Bot1's own Liliana's Standard Bearer is black, but it
+# is not an opposing creature, so the Kavu (entering on turn 3) draws nothing (CR 121.1, 608.2h). Bolt is the turn-3 draw.
+
+[Bot1 Deck]
+Pygmy Kavu
+Liliana's Standard Bearer
+Island
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Liliana's Standard Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pygmy Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mox Sapphire; Lightning Bolt
+Bot1.Library = Shock; Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest

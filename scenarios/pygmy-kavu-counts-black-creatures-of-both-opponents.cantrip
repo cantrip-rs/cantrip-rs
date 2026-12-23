@@ -1,0 +1,82 @@
+# Pygmy Kavu: "each black creature your opponents control" adds up both opponents of a three-player game. Bot2 and Bot3 have
+# a Banehound each and Bot3 a colorless Memnite besides: Bot1 draws two cards. Bot1's own Banehound is not counted.
+
+[Bot1 Deck]
+Pygmy Kavu
+Black Lotus
+Mox Emerald
+Mox Jet
+Banehound
+Swamp x2
+Shock
+Shock
+Mountain
+Plains
+Forest x20
+
+[Bot2 Deck]
+Banehound
+Mox Jet
+Island x24
+
+[Bot3 Deck]
+Banehound
+Mox Jet
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Banehound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Banehound.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Banehound.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pygmy Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Plains; Shock; Shock; Swamp; Swamp
