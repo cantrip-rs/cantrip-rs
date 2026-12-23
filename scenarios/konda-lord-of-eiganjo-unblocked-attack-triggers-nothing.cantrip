@@ -1,0 +1,33 @@
+# Konda, Lord of Eiganjo: bushido 5 is a triggered ability that needs a block (CR 702.45a). Bot1's Konda, Lord of Eiganjo
+# (3/3) attacks on turn 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Konda, Lord of Eiganjo stays
+# 3/3, and Bot2 loses 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Konda, Lord of Eiganjo
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Konda, Lord of Eiganjo.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Konda, Lord of Eiganjo > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Konda, Lord of Eiganjo.Power = 3
+? Bot1.Battlefield.Konda, Lord of Eiganjo.Toughness = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Konda, Lord of Eiganjo.Power = 3
+Bot1.Battlefield.Konda, Lord of Eiganjo.Toughness = 3
