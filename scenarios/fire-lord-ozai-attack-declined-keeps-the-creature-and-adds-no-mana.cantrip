@@ -1,0 +1,47 @@
+# Declining Fire Lord Ozai's attack trigger on turn 3 keeps Grizzly Bears (power 2) on the battlefield and adds no mana: Bot1's pool is empty
+# and Ozai's 4 damage still goes through.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Fire Lord Ozai
+Grizzly Bears
+Forest
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fire Lord Ozai.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Fire Lord Ozai > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Fire Lord Ozai.Power = 4
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 16
