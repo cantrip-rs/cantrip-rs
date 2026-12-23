@@ -1,0 +1,64 @@
+# Eccentric Apprentice: with a completed dungeon, at the beginning of combat on Bot1's turn Bot2's Craw Wurm becomes a
+# 1/1 Bird with flying, no longer a Wurm, until end of turn (CR 205.1a).
+# Nothing asks for a target in Bot2's combat on turn 4: the next one is chosen in Bot1's, on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Black Lotus
+Eccentric Apprentice
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Craw Wurm
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eccentric Apprentice.Cast
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Craw Wurm)
+[T3 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Craw Wurm.Power = 1
+? Bot2.Battlefield.Craw Wurm.Toughness = 1
+? Bot2.Battlefield.Craw Wurm.Subtypes = Bird
+? Bot2.Battlefield.Craw Wurm.Keywords = Flying
+[T4 Bot2.Main1]
+? Stack.Count = 0
+[T4 Bot2.BeginCombat]
+Bot1.Target(Bot2.Battlefield.Craw Wurm)
+[T5 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Craw Wurm.Power = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Eccentric Apprentice.Keywords = Flying
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Subtypes = Wurm
+Bot2.Battlefield.Craw Wurm.Keywords = (absent)

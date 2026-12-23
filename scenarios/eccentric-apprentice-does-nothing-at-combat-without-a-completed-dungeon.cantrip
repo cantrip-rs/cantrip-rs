@@ -1,0 +1,27 @@
+# Eccentric Apprentice enters and Bot1 ventures, but has completed no dungeon: at the beginning of combat the ability
+# doesn't trigger (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Eccentric Apprentice
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eccentric Apprentice.Cast
+Bot1.Modes(Tomb of Annihilation)
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Eccentric Apprentice > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot2.Life = 17
+Bot1.Battlefield.Eccentric Apprentice.Subtypes = Tiefling; Wizard
