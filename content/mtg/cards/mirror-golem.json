@@ -1,0 +1,8 @@
+{
+  "name": "Mirror Golem",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Imprint — When this creature enters, you may exile target card from a graveyard.\nThis creature has protection from each of the exiled card's card types. (Artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery are card types.)"
+}

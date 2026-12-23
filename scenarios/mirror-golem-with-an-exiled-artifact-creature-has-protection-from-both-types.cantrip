@@ -1,0 +1,66 @@
+# Mirror Golem (CR 607.2a, 702.16a): the exiled Memnite is an artifact and a creature card, so the Golem has protection from artifacts and
+# from creatures. Bot2's Icy Manipulator can't target it (it can target the Memnite beside it) and Bot2's Grizzly Bears can't block it
+# (they can block that Memnite). An instant is neither: Shock deals 2 damage to the Golem.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Black Lotus
+Mirror Golem
+Memnite
+Island
+Memnite
+Island
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Icy Manipulator
+Mox Jet
+Mox Ruby
+Grizzly Bears
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirror Golem.Cast
+Bot1.Target(Graveyard.Memnite)
+Bot1.Accept
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Icy Manipulator.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Battlefield.Icy Manipulator.Activate(Mirror Golem)
+Bot2.Hand.Shock.Cast(Mirror Golem)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mirror Golem.Damage = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mirror Golem > Bot2; Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Mirror Golem)
+Bot2.Block(Grizzly Bears > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Memnite
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus; Thought Scour; Island
+Bot2.Life = 17

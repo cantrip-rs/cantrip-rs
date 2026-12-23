@@ -1,0 +1,31 @@
+# Mirror Golem's exile is optional (CR 603.5): Bot1 declines, the Lotus stays in the graveyard, and with no exiled card the Golem has no
+# protection. Bot2's Shock hits it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mirror Golem
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirror Golem.Cast
+Bot1.Target(Bot1.Graveyard.Black Lotus#1)
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Mirror Golem)
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Battlefield.Mirror Golem.Damage = 2
