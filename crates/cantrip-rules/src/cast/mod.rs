@@ -47,7 +47,7 @@ use crate::permissions::{
 };
 use crate::resolve::announced_x;
 use crate::targets::{
-    announce_divided, choose_slots, mode_specs, optional_cost_paid, set_item_targets, targets_with_cast,
+    announce_divided, choose_slots, mode_specs, optional_cost_paid, set_item_targets, targets_with_way,
 };
 
 /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a): each such effect of `player` marks
@@ -352,8 +352,9 @@ pub(crate) fn cast(
     item.way = way;
     item.exile_instead = ExileInsteads::of(exile_instead);
     item.flashback = flashback;
-    // Overload (CR 702.96a): "each" for "target", so nothing is targeted.
-    let specs: &[TargetSpec] = if way == WAY_OVERLOAD { &[] } else { cx.cards().spell_targets_of(def) };
+    // Overload (CR 702.96a): "each" for "target", so nothing is targeted. Awaken (CR 702.113b): a land after its own targets.
+    let specs: &[TargetSpec] = cx.cards().spell_targets_by_way(printed, def, way);
+    let with_the_cast = targets_with_way(cx.cards(), printed, def, way);
     // CR 118.8: an additional cost is owed with every way of casting it; its mana joins the total.
     // What the permission adds (CR 118.8): a permanent's permission's, retrace's discard (CR 702.81a).
     // Preserve the independently announced costs before their totals are combined.
@@ -626,7 +627,7 @@ pub(crate) fn cast(
             costed: XCosted::Spell,
             modes: (!modes_after_costs).then_some(mask),
             targets: targets.to_vec(),
-            targets_later: def.modal.is_some() || (!specs.is_empty() && (def.divide.is_some() || resolving || !targets_with_cast(cx.cards(), def))),
+            targets_later: def.modal.is_some() || (!specs.is_empty() && (def.divide.is_some() || resolving || !with_the_cast)),
             mana_cost: mana_cost_share,
             any,
             exiled: cost.parts.exiled_from_graveyard() + extra.parts.exiled_from_graveyard(),
@@ -766,7 +767,7 @@ pub(crate) fn cast(
         && !specs.is_empty()
     {
         (targets, of) = announce_divided(cx, player, spell, true, divide, specs, &item, counted, None)?;
-    } else if (resolving || !targets_with_cast(cx.cards(), def)) && !specs.is_empty() {
+    } else if (resolving || !with_the_cast) && !specs.is_empty() {
         (targets, of) = choose_slots(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
         set_item_targets(cx, &targets, &of);
     }

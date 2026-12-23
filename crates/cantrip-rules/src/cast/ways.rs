@@ -1087,7 +1087,18 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
         };
         judged.push((f, cast, targets));
     }
+    // Cast for its awaken cost it needs a land to target beside its own targets (CR 702.113b), judged by the way and not the face.
+    let printed = cx.s().obj(card).card;
+    let mut unawakened: Vec<u8> = Vec::new();
+    for way in ways.iter() {
+        if cx.cards().awakens(printed, way.index) && !awakens_as_cast(cx, card, way, player) {
+            unawakened.push(way.index);
+        }
+    }
     ways.retain(|way| {
+        if unawakened.contains(&way.index) {
+            return false;
+        }
         let &(_, cast, targets) = judged.iter().find(|&&(j, ..)| j == way.face_index).expect("each face judged");
         cast && (targets || way.index == WAY_OVERLOAD)
     });
@@ -1152,6 +1163,19 @@ fn targets_as_cast(cx: &mut Cx, card: ObjectId, way: u8, player: PlayerId) -> bo
         Some(modal) => modes_possible(cx, &asker, modal),
         None => slots_satisfiable(cx, &asker, cx.cards().spell_targets_of(face)),
     })
+}
+
+/// Whether `card` cast by `player` for its awaken cost, its way `way`, could announce its own targets and the land (CR 702.113b,
+/// 601.2c), judged where the card is and, where something reads the spell that would target, as that spell (`targets_as_cast`).
+fn awakens_as_cast(cx: &mut Cx, card: ObjectId, way: &Way, player: PlayerId) -> bool {
+    let specs = cx.cards().spell_targets_by_way(cx.s().obj(card).card, way.face, way.index);
+    let asker = Asker::spell(card, player);
+    let here = {
+        // A card exiled face down is judged as the spell it would be (CR 406.3a-b).
+        let _face_up = layers::judged_face_up(cx.s(), card);
+        slots_satisfiable(cx, &asker, specs)
+    };
+    here && (layers::targeting_readers(cx.cards(), cx.s(), &cx.g.log).is_none() || ops::as_cast(cx, card, None, None, player, |cx| slots_satisfiable(cx, &asker, specs)))
 }
 
 /// Whether `face` has the modes and targets a cast needs (CR 601.2b-c), judged where the card is (`layers::can_target`).

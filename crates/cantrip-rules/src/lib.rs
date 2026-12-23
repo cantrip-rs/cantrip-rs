@@ -191,6 +191,8 @@ mod additional_phase_tests;
 #[cfg(test)]
 mod surge_freerunning_tests;
 #[cfg(test)]
+mod awaken_tests;
+#[cfg(test)]
 mod control_at_once_tests;
 #[cfg(test)]
 mod control_ban_tests;

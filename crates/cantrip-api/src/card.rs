@@ -2191,6 +2191,10 @@ pub enum WayKind {
     Dash,
     /// Impending (CR 702.176a): "if this permanent's impending cost was paid" asks it.
     Impending,
+    /// Awaken (CR 702.113a): cast for it, the spell has one more target after its own, "target land you control"
+    /// (`intrinsic::AWAKEN_TARGET`); cast any other way "the spell is cast as if it didn't have that target" (CR 702.113b,
+    /// `CardTable::spell_targets_by_way`).
+    Awaken,
     /// Spectacle (CR 702.137a): "if its spectacle cost was paid" asks it of the permanent the spell became.
     Spectacle,
     /// Emerge (CR 702.119a): "if this creature's emerge cost was paid" asks it of the permanent the spell became.
@@ -5615,6 +5619,9 @@ pub struct CardTable {
     /// Per card: the fused split spell's target specs of a split card with fuse (CR 702.102b: the left half's, then the right
     /// half's), made once as the table is.
     pub fused_targets: Vec<Option<&'static [TargetSpec]>>,
+    /// Per card: the target specs of the spell cast for an awaken cost (CR 702.113b: its own, then the awaken ability's land),
+    /// for a card with awaken, made once as the table is.
+    pub awakened_targets: Vec<Option<&'static [TargetSpec]>>,
     /// Which cards have a state trigger (CR 603.8), printed, a Room's door's, or among the abilities they give (`CardDef::delayed`): looked for
     /// among the permanents as the game changes with no event (an effect beginning in the middle of a resolution).
     pub state_triggers: Vec<bool>,
@@ -6562,6 +6569,16 @@ impl CardTable {
                 _ => None,
             })
             .collect();
+        // A spell cast for its awaken cost targets a land after its own targets (CR 702.113a-b), one list for the table's life.
+        let awakened_targets = cards
+            .iter()
+            .map(|c| {
+                c.ways.iter().any(|w| w.kind == WayKind::Awaken).then(|| {
+                    let all: Vec<TargetSpec> = c.spell_targets().iter().copied().chain([crate::intrinsic::AWAKEN_TARGET]).collect();
+                    &*Vec::leak(all)
+                })
+            })
+            .collect();
         let mut table = CardTable {
             card_named,
             cards,
@@ -6620,6 +6637,7 @@ impl CardTable {
             mana_tap_observers,
             mana_tap_observers_elsewhere,
             fused_targets,
+            awakened_targets,
             state_triggers,
             ability_grants,
             cost_changes,
@@ -7146,6 +7164,24 @@ impl CardTable {
             return self.fused_targets[self.id_of(def).0 as usize].unwrap_or(&[]);
         }
         def.spell_targets()
+    }
+
+    /// The target specs of the spell the card `card` is cast as by its way `way` (`Way::index`; CR 601.2b-c: the way is
+    /// announced first), `def` the face that casts: none overloaded, where "each" stands for "target" (CR 702.96b); cast for
+    /// its awaken cost, the awaken ability's land after its own (CR 702.113b); otherwise its own (`spell_targets_of`).
+    pub fn spell_targets_by_way(&self, card: CardId, def: &'static CardDef, way: u8) -> &'static [TargetSpec] {
+        if way == WAY_OVERLOAD {
+            return &[];
+        }
+        if self.awakens(card, way) {
+            return self.awakened_targets[card.0 as usize].unwrap_or(&[]);
+        }
+        self.spell_targets_of(def)
+    }
+
+    /// Whether the way `way` of casting `card` is its awaken cost (CR 702.113a).
+    pub fn awakens(&self, card: CardId, way: u8) -> bool {
+        way > 0 && self.get(card).ways.get(usize::from(way) - 1).is_some_and(|w| w.kind == WayKind::Awaken)
     }
 
     pub fn id_of(&self, def: &'static CardDef) -> CardId {

@@ -27,7 +27,7 @@ use crate::cast::cost::{most_less, tapped_less};
 use crate::pay::window::ManaWindow;
 use crate::permissions::MOST_MANA_VALUE_TRIED;
 use crate::targets::{
-    candidates, divided_slots, eligible_modes, mode_specs, offer_spell, within_together,
+    candidates, divided_slots, eligible_modes, mode_specs, offer_spell, slots_satisfiable, within_together,
 };
 
 /// How many steps - target announcements, choices toward one, and announcements made before the targets - the search for a
@@ -652,9 +652,17 @@ fn mode_masks(cx: &Cx, asker: &Asker, modal: &ModalDef, range: (u8, u8)) -> Vec<
 
 /// Whether a cast may be begun (CR 601.2a-c): where its modes and targets could be announced (`offer_spell`), whatever its cost
 /// (the owner's decision of 2026-12-14). Overloaded, it has no targets and no modes to announce (CR 702.96b): offered though
-/// there is nothing the card could target.
+/// there is nothing the card could target. For its awaken cost, a land its caster controls must be there to target beside its own
+/// targets (CR 702.113b, 601.2c).
 pub(crate) fn offer_begun(cx: &Cx, asker: &Asker, def: &'static CardDef, option: &mut ActionOption) -> bool {
-    option.index == WAY_OVERLOAD || offer_spell(cx, asker, def, option)
+    if option.index == WAY_OVERLOAD {
+        return true;
+    }
+    let card = cx.s().obj(asker.source).card;
+    if cx.cards().awakens(card, option.index) {
+        return slots_satisfiable(cx, asker, cx.cards().spell_targets_by_way(card, def, option.index));
+    }
+    offer_spell(cx, asker, def, option)
 }
 
 /// Whether the life the cost changes add to casting `card` as `def` with these targets (CR 118.8, 601.2f: "cost an
@@ -702,6 +710,11 @@ pub(crate) fn x_available(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XC
 /// before X, and the least the total may come to. Past `ANNOUNCEMENT_BUDGET` it answers no: never more X than can be paid.
 pub(crate) fn defined_x_payable(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XCost, n: u32) -> bool {
     x_payable(cx, &x_available(cx, player, source, paid, n), player, source, paid, n)
+}
+
+/// The way the spell `spell` is being cast by (`StackItem::way`).
+fn cast_by(cx: &Cx, spell: ObjectId) -> u8 {
+    cx.s().stack.iter().rev().find(|i| i.kind == StackKind::Spell && i.object == spell).map_or(0, |i| i.way)
 }
 
 /// `defined_x_payable` by `a`, what there is to pay with.
@@ -834,7 +847,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         }
         let chosen = mask.or(paid.modes).unwrap_or(0);
         let (own, divide) = match (card, ability) {
-            (Some(def), _) => (cx.cards().spell_targets_of(def), def.divide),
+            (Some(def), _) => (cx.cards().spell_targets_by_way(obj.card, def, cast_by(cx, source)), def.divide),
             (None, Some(def)) => (def.targets, def.divide),
             (None, None) => (&[][..], None),
         };

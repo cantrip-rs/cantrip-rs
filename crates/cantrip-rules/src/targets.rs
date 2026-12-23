@@ -257,6 +257,12 @@ pub(crate) fn targets_with_cast(cards: &CardTable, def: &'static CardDef) -> boo
     def.modal.is_none() && !def.late_targets && def.gift.is_none() && def.divide.is_none() && targets_with_action(specs) && specs[0].if_paid.is_none()
 }
 
+/// `targets_with_cast` of the card `card` cast as `def` by its way `way`: a spell cast for its awaken cost has its land too (CR
+/// 702.113b), so its targets are asked slot by slot, whatever its own are.
+pub(crate) fn targets_with_way(cards: &CardTable, card: CardId, def: &'static CardDef, way: u8) -> bool {
+    !cards.awakens(card, way) && targets_with_cast(cards, def)
+}
+
 /// Fills in a spell option's targets, or checks that its modes and targets could be announced: a modal spell needs
 /// enough modes, one whose target waits on its kicker is offered if a target exists either way.
 pub(crate) fn offer_spell(cx: &Cx, asker: &Asker, def: &'static CardDef, option: &mut ActionOption) -> bool {

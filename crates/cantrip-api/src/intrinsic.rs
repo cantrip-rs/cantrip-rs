@@ -635,6 +635,18 @@ pub static NO_CHARACTERISTICS: CardDef = CardDef { name: "", has_cost: false, ..
 /// text-changing effect reaches "Human".
 pub static MUTATE_TARGET: TargetSpec = TargetSpec { label: "Non-Human creature with the same owner to mutate onto", ..target(mutate_target) };
 
+/// "Target land you control" (CR 702.113a): the target the awaken ability of a spell has, chosen only where its awaken cost was
+/// paid (CR 702.113b), after the spell's own (`CardTable::spell_targets_by_way`). The word is the rule's, and a land type is
+/// none of it, so no text-changing effect reaches it.
+pub static AWAKEN_TARGET: TargetSpec = TargetSpec { label: "Target land you control to awaken", ..target(awaken_target) };
+
+fn awaken_target(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.is_on_battlefield(id)
+        && q.obj(id).became.is_none()
+        && q.controller(id) == asker.controller
+        && q.chars(id).is(CardType::Land))
+}
+
 fn mutate_target(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     let Target::Object(id) = t else { return false };
     if !q.is_on_battlefield(id) || q.obj(id).became.is_some() || q.obj(id).owner != q.obj(asker.source).owner {
