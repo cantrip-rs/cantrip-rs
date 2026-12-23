@@ -1,0 +1,29 @@
+# Bot2's Memnite blocks Goblin Grenadiers on turn 3: the attack is blocked, so the trigger never asks for a sacrifice or targets. The
+# 2 damage kills the Memnite in combat and Bot2 stays at 20 (CR 509.1h).
+[Bot1 Deck]
+Black Lotus
+Goblin Grenadiers
+Mountain x20
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Grenadiers.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Goblin Grenadiers > Bot2)
+Bot2.Block(Memnite > Goblin Grenadiers)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Goblin Grenadiers.Power = 2
+Bot2.Graveyard = Memnite
+Bot2.Life = 20

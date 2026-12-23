@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Grenadiers",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks and isn't blocked, you may sacrifice it. If you do, destroy target creature and target land."
+}
