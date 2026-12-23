@@ -1,0 +1,16 @@
+{
+  "name": "Mischievous Catgeist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Cat Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, draw a card.\nDisturb {2}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Catlike Curiosity",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nEnchanted creature has \"Whenever this creature deals combat damage to a player, draw a card.\"\nIf Catlike Curiosity would be put into a graveyard from anywhere, exile it instead."
+  }
+}

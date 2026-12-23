@@ -1,0 +1,46 @@
+# Mischievous Catgeist (front face, 1/1 for {1}{U}): "Whenever this creature deals combat damage to a player, draw a card." (CR 510.3a, 121.1).
+# Cast on turn 1 with two Gleemox; on turn 3 it attacks, Bot2 (no creatures) takes 1 (Bot2.Life 19) and Bot1 draws the card. Library: 20 cards
+# to start, one draw on turn 3's draw step and one from the combat damage trigger, so 18 remain and the hand holds 4 cards.
+
+[Bot1 Deck]
+Gleemox x3
+Mischievous Catgeist
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Mischievous Catgeist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Mischievous Catgeist > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Library.Count = 18
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Mischievous Catgeist.Power = 1
