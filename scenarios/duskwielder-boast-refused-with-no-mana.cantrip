@@ -1,0 +1,39 @@
+# Duskwielder's boast costs {1}. On turn 3 Bot1's only mana source (Mox Jet) is spent on a second Duskwielder (cast {B}), and Bot1 plays
+# no land. The attacking Duskwielder's boast has no mana at all, so it is refused. Unboosted, the Duskwielder's 1 combat damage takes
+# Bot2 to 19 and Bot1 stays at 20 (CR 602.2b, 601.2f).
+[Bot1 Deck]
+Mox Jet
+Duskwielder
+Duskwielder
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duskwielder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duskwielder.Cast
+Bot1.Attack(Duskwielder#1 > Bot2)
+! Bot1.Battlefield.Duskwielder#1.Activate(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
