@@ -1,0 +1,52 @@
+# Bot1 has four mana sources, but only two of them make red: enough for the Hammer's {1}{R} and one of the additional
+# {R}{R}. All four do not pay for the spell, so the cast is given up and nothing happens: 20 - 3 - 3 = 14.
+
+[Bot1 Deck]
+Black Lotus
+Ogre Battlecaster
+Mountain
+Mox Ruby
+Volcanic Hammer
+Plains
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ogre Battlecaster.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ogre Battlecaster > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Cancel
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Black Lotus; Volcanic Hammer
+Bot1.Battlefield.Ogre Battlecaster.Power = 3
+Bot2.Life = 14

@@ -1,0 +1,53 @@
+# Lightning Bolt costs {R} and {R}{R} more, but its mana value is still 1 (CR 202.3): the Battlecaster gets +1/+0 and
+# deals 4. 20 - 3 - 3 - 4 = 10.
+
+[Bot1 Deck]
+Black Lotus
+Ogre Battlecaster
+Mountain
+Mox Ruby
+Lightning Bolt
+Mountain
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ogre Battlecaster.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ogre Battlecaster > Bot2)
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ogre Battlecaster.Power = 4
+? Bot1.Battlefield.Ogre Battlecaster.Toughness = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+? Exile = Lightning Bolt
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ogre Battlecaster.Power = 3
+Bot1.Graveyard = Black Lotus
+Exile.Count = 1
