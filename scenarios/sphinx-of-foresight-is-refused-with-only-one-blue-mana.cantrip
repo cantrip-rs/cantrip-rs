@@ -1,0 +1,36 @@
+# Sphinx of Foresight needs two blue mana: with Mox Sapphire's one and three red it can't be cast, and with a second Mox Sapphire it
+# can.
+
+[Bot1 Deck]
+Sphinx of Foresight
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Sphinx of Foresight.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Sphinx of Foresight.Cast
+? Stack = Sphinx of Foresight
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sphinx of Foresight.Power = 4
