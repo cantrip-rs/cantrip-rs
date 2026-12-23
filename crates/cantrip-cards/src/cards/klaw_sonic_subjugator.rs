@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, creature_cards_in_graveyard, select, targets, triggers};
+use cantrip_mechanics::{creature_cards_in_graveyard, hand, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Target player reveals a number of cards from their hand equal to one plus the number of creature cards in your graveyard. You
@@ -10,17 +10,8 @@ use cantrip_oracle as oracle;
 /// longer a legal target (CR 608.2b).
 fn sonic_attack(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    let hand = g.state().zone(Zone::hand(player)).to_vec();
-    if hand.is_empty() {
-        return Ok(());
-    }
     let count = 1 + cantrip_api::count_u32(creature_cards_in_graveyard(g, item.controller));
-    let rule = Selection::new(select::as_many_as_can(count));
-    let revealed = choose::select(g, player, item.object, Purpose::Reveal, hand, rule)?;
-    g.reveal(player, &revealed);
-    let chosen = choose::select(g, item.controller, item.object, Purpose::Discard, revealed, Selection::new(select::exactly(1)))?;
-    g.discard_revealed(&chosen);
-    Ok(())
+    hand::reveals_some_you_choose_one_to_discard(g, item, player, count)
 }
 
 pub static CARD: CardDef = CardDef {
