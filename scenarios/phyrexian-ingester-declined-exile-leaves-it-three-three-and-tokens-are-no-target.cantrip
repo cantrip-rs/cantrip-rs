@@ -1,0 +1,42 @@
+# Phyrexian Ingester: "you may exile target nontoken creature" (CR 115.1, 603.5). Bot2's Goblin tokens can't be the target, its Grizzly
+# Bears can; Bot1 then declines, so the Bears stay and the Ingester is a plain 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Phyrexian Ingester
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Dragon Fodder
+Grizzly Bears
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Ingester.Cast
+! Bot1.Target(Goblin Token#1)
+Bot1.Target(Grizzly Bears)
+Bot1.Decline
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Phyrexian Ingester.Power = 3
+Bot1.Battlefield.Phyrexian Ingester.Toughness = 3

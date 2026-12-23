@@ -1,0 +1,38 @@
+# Phyrexian Ingester exiles a Smuggler's Copter while it is a crewed 3/3 creature. In exile the card is a Vehicle with a printed
+# power of 3 but no creature card (CR 301.7, 607.2a), so it gives nothing and the Ingester stays 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Phyrexian Ingester
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Smuggler's Copter
+Memnite
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Ingester.Cast
+Bot2.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Target(Smuggler's Copter)
+Bot1.Accept
+
+[Expect]
+Exile = Smuggler's Copter
+Bot1.Battlefield.Phyrexian Ingester.Power = 3
+Bot1.Battlefield.Phyrexian Ingester.Toughness = 3

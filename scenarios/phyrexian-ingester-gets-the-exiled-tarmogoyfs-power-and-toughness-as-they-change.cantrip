@@ -1,0 +1,47 @@
+# Phyrexian Ingester (CR 607.2a, 613.4c, 604.3): it exiles Bot2's Tarmogoyf and gets +X/+Y for the card's power and toughness in exile, a
+# characteristic-defining ability's included. With only artifacts in graveyards the card is 1/2, so the Ingester is 4/5; once a Shock
+# is there too it is 2/3, and the Ingester is 5/6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Phyrexian Ingester
+Mox Ruby
+Shock
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Tarmogoyf
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Tarmogoyf.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Ingester.Cast
+Bot1.Target(Tarmogoyf)
+Bot1.Accept
+? Bot1.Battlefield.Phyrexian Ingester.Power = 4
+? Bot1.Battlefield.Phyrexian Ingester.Toughness = 5
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+
+[Expect]
+Exile = Tarmogoyf
+Bot1.Battlefield.Phyrexian Ingester.Power = 5
+Bot1.Battlefield.Phyrexian Ingester.Toughness = 6
+Bot2.Life = 18
