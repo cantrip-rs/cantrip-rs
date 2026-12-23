@@ -567,7 +567,7 @@ pub fn you_gain_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> 
 /// from the game, its last room's ability having left the stack (CR 704.5t). Loot Dispute and Dungeon Crawler print it.
 fn you_complete_a_dungeon(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::DungeonCompleted { player } if *player == me.controller => Fired::PLAIN,
+        Event::DungeonCompleted { player, .. } if *player == me.controller => Fired::PLAIN,
         _ => None,
     }
 }
