@@ -234,6 +234,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
     each_play_rule_named(cx, cx.cards(), player, false, |source, ability, rule| match rule {
         PlayRule::ExtraLandPlays(n) | PlayRule::PlayersExtraLandPlays(n) => rules.extra += *n as u32,
         PlayRule::AnyNumberOfLandPlays => rules.unlimited = true,
+        PlayRule::HandForetell => {}
         PlayRule::LandsFromGraveyard => {
             rules.graveyard.push(Grant { object: source, ability });
         }

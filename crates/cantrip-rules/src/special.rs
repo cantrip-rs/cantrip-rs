@@ -170,8 +170,9 @@ pub fn special_action_costs(advice: &Advice, player: PlayerId, source: ObjectId,
     })
 }
 
-/// What the plot action a rule gives `player` (`PlayRule::LibraryTopPlot`), the option numbered `index`, costs them: the mana
-/// cost of the card it plots, with the static abilities that change the cost of plotting applied (CR 702.170a, 116.2k, 118.7).
+/// What the plot or foretell action a rule gives `player` (`PlayRule::LibraryTopPlot`, `PlayRule::HandForetell`), the option
+/// numbered `index`, costs them: the mana cost of the card plotted, or foretell's {2}, with the static abilities that change
+/// the cost of such actions applied (CR 702.170a, 116.2h, 116.2k, 118.7).
 /// None for any other of the player's own actions, whose cost is the ability's own.
 pub fn own_special_action_cost(advice: &Advice, player: PlayerId, index: u8) -> Option<ManaCost> {
     let game = advice.game;
@@ -240,7 +241,8 @@ pub struct OwnSpecialAction {
     /// What an effect that allows it named for it to act on (`EffectKind::PlayerSpecialAction`).
     pub about: Target,
     pub timing: SpecialActionTiming,
-    /// The effect that allows it, which taking it may end (CR 116.2c); none for one a rule gives (`PlayRule::LibraryTopPlot`).
+    /// The effect that allows it, which taking it may end (CR 116.2c); none for one a rule gives (`PlayRule::LibraryTopPlot`,
+    /// `PlayRule::HandForetell`).
     effect: Option<ContinuousEffect>,
 }
 
@@ -268,7 +270,8 @@ pub fn mana_special_action(s: &GameState, player: PlayerId, index: u8) -> Option
 /// The actions `player` may take that no object of theirs has (CR 116.2c, 116.2k), in the order options number them: first
 /// the effects that let them take an action at a later time (CR 116.2c), in the order they began; then the plot action a
 /// rule gives them for the top card of their library, where it is not a land (CR 702.170a, `PlayRule::LibraryTopPlot`: "You
-/// may plot nonland cards from the top of your library"), at sorcery timing, which no effect there gives its own timing.
+/// may plot nonland cards from the top of your library"), at sorcery timing, which no effect there gives its own timing; then
+/// foretell, any time on their turn, for each nonland card in their hand that has none (CR 702.143a, `PlayRule::HandForetell`).
 pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -> Vec<OwnSpecialAction> {
     let s = q.state();
     let mut actions: Vec<OwnSpecialAction> = granted_special_actions(s, player).collect();
@@ -288,6 +291,18 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
             let printed = def.has_cost.then_some(ManaCost { x: 0, ..def.cost });
             for own in q.chars(top).abilities().filter(|&a| matches!(cards.ability(a), AbilityDef::Activated(d) if d.plot && Some(d.cost.mana) != printed)) {
                 actions.push(OwnSpecialAction { source: top, ability: own, about: Target::None, timing: SpecialActionTiming::Priority, effect: None });
+            }
+        }
+    }
+    if cards.any_play_rules && s.turn.active == player {
+        let mut foretells = false;
+        each_play_rule(q, cards, player, false, |_, rule| foretells |= matches!(rule, PlayRule::HandForetell));
+        if foretells {
+            let ability = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::FORETELL_FROM_HAND };
+            for &card in s.zone(Zone::hand(player)) {
+                if !q.chars(card).is(CardType::Land) && cards.get(s.obj(card).card).foretell.is_none() {
+                    actions.push(OwnSpecialAction { source: card, ability, about: Target::None, timing: SpecialActionTiming::Priority, effect: None });
+                }
             }
         }
     }
