@@ -1,0 +1,6 @@
+{
+  "name": "Planeswalker's Mirth",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "{3}{W}: Target opponent reveals a card at random from their hand. You gain life equal to that card's mana value."
+}

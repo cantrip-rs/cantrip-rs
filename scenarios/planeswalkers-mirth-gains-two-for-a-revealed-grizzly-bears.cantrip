@@ -1,0 +1,49 @@
+# Planeswalker's Mirth ({2}{W}): "{3}{W}: Target opponent reveals a card at random from their hand. You gain life equal to that card's
+# mana value." (CR 608.2, 701.20a, 119.3). Bot1 casts Mirth on turn 3 with Mox Pearl and two Plains. On turn 5, with four mana, Bot1
+# activates it targeting Bot2, whose seven cards are all Grizzly Bears (mana value 2), so the reveal is certain: 20 -> 22.
+
+[Bot1 Deck]
+Mox Pearl
+Planeswalker's Mirth
+Plains x25
+
+[Bot2 Deck]
+Grizzly Bears x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Planeswalker's Mirth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Planeswalker's Mirth.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Revealed = Grizzly Bears
