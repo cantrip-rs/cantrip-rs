@@ -1,0 +1,39 @@
+# Lae'zel, Vlaakith's Champion is Bot1's: its replacement is for counters Bot1 would put (CR 614.1a, "if you would put"). On turn
+# 2 Bot2 casts Teyo with Black Lotus (white) and targets itself, so Bot2's Teyo gets one +1/+1 counter and is 2/2 (base 1/1), not
+# two. Bot1's Lae'zel gets nothing.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Island x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Teyo, Lightshield Expert
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Teyo, Lightshield Expert.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Teyo, Lightshield Expert)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Teyo, Lightshield Expert.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Teyo, Lightshield Expert.Power = 2
+Bot1.Battlefield.Lae'zel, Vlaakith's Champion.Counters.PlusOnePlusOne = (absent)
