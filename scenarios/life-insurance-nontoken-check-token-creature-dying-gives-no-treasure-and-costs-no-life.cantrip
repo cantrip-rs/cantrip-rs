@@ -1,0 +1,76 @@
+# Life Insurance: "Whenever a nontoken creature dies, you lose 1 life and create a Treasure token." Turn 1 Bot1 casts Life Insurance
+# with Black Lotus, Mox Pearl and Mox Jet. Turn 3 Bot1 casts Wakandan Shield Guard, which makes a 1/1 Soldier token. Turn 5 Bot1's
+# Lightning Bolt kills that token. A token is not a nontoken creature, so Bot1 keeps 20 life and gets no Treasure; the Shield Guard
+# itself stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Life Insurance
+Plains
+Wakandan Shield Guard
+Lightning Bolt
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Life Insurance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wakandan Shield Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Life Insurance; Mox Pearl; Mox Jet; Plains; Mountain; Wakandan Shield Guard; Soldier Token
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Soldier Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot1.Battlefield = Life Insurance; Mox Pearl; Mox Jet; Plains; Mountain; Plains; Wakandan Shield Guard
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
+Bot1.Battlefield = Life Insurance; Mox Pearl; Mox Jet; Plains; Mountain; Plains; Wakandan Shield Guard
+Bot1.Graveyard = Lightning Bolt; Black Lotus
