@@ -1,0 +1,39 @@
+# Seismic Spike ("Destroy target land. Add {R}{R}."): on turn 3 Bot1 pays {2}{R}{R} from Black Lotus (three red) and a Mountain, and
+# targets Bot2's Island. The land is destroyed (CR 701.8a) and the spell then adds exactly {R}{R} to the pool (CR 106.4).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Seismic Spike
+Mountain
+Mountain
+Island
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seismic Spike.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Seismic Spike; Black Lotus

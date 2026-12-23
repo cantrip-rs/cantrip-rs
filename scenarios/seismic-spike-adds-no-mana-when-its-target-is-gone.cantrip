@@ -1,0 +1,42 @@
+# Seismic Spike: Bot2 sacrifices the targeted Island to Zuran Orb in response, the spell's only target is illegal, and it doesn't resolve
+# (CR 608.2b), so no mana is added.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Seismic Spike
+Island x16
+
+[Bot2 Deck]
+Zuran Orb
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seismic Spike.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Battlefield.Zuran Orb.Activate
+Bot2.Choose(Island)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 22
+Bot1.Graveyard = Seismic Spike; Black Lotus
+Bot2.Graveyard = Island
