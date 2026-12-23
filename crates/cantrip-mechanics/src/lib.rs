@@ -79,6 +79,7 @@ pub mod coven;
 pub mod devoid;
 pub mod double;
 pub mod devotion;
+pub mod doctors_companion;
 pub mod domain;
 pub mod dredge;
 pub mod earthbend;

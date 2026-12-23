@@ -1303,6 +1303,18 @@ pub fn draw_a_card_and_lose_1_life(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Draw a card, then you lose life equal to the number of cards in your hand" (CR 121.1, 119.3): the cards are counted once the draw is
+/// done (CR 608.2c), the card drawn among them; no life is lost for an empty hand. Castle Locthwain and Vislor Turlough print it.
+pub fn draw_a_card_then_lose_life_equal_to_cards_in_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    g.draw(you, 1);
+    let cards = g.state().zone(Zone::hand(you)).len() as i32;
+    if cards > 0 {
+        g.lose_life(you, cards);
+    }
+    Ok(())
+}
+
 /// "You draw two cards and you lose 2 life" (CR 121.1, 119.3): the controller draws, then loses the life, which is lost even when
 /// the library was empty (CR 121.4). Night's Whisper, Thunder of Unity (chapter I) and Derelict Attic print it.
 pub fn draw_two_cards_and_lose_2_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

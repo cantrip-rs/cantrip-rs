@@ -366,6 +366,15 @@ pub fn create_token_copy_of_target(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Create a tapped token that's a copy of target token" (CR 707.2, 111.1): `create_token_copy_of_target` for a token that is put onto
+/// the battlefield tapped, never untapped first (CR 614.1c). Replicator and Romana II print it.
+pub fn create_tapped_token_copy_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let values = g.copiable_values(target);
+    g.create_token_copies_tapped(values, item.controller, 1, true)?;
+    Ok(())
+}
+
 /// "Create a token that's a copy of [the target], except it has haste. Sacrifice it at the beginning of the next end step"
 /// (CR 707.2, 707.9a, 111.1, 603.7): the first target's copiable values as the ability resolves, with haste as the
 /// exception (so a copy of the token has haste too, and is not sacrificed: the rulings), for the ability's controller. The

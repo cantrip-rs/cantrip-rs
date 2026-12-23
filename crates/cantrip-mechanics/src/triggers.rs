@@ -1906,6 +1906,16 @@ pub fn you_cast_a_spell(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fire
     }
 }
 
+/// "Whenever you cast a historic spell" (CR 603.2, 601.2i, 700.6): a spell `me`'s controller casts - from any zone; a copy is
+/// not cast (CR 707.10) - that is historic as it is on the stack: legendary, an artifact or a Saga. One cast is one trigger,
+/// however many of the three it is (CR 603.2c). Jhoira, Weatherlight Captain and Glóin, Dwarf Emissary print it.
+pub fn you_cast_a_historic_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && is_historic(q, *spell) => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever [a player] plays [a land]" (CR 305.1, 116.2a, 603.2): the land `player` played, for the card to judge what it names
 /// of it - where it was played from (`history::land_played_from`), what it is (`Query::chars`). The trigger event is the play
 /// (`Event::LandPlayed`), never the land entering (a `ZoneChange`), which is another event and may come out otherwise:
@@ -4322,6 +4332,13 @@ pub fn is_historic_chars(c: &Chars) -> bool {
 pub fn is_historic(q: &dyn Query, id: ObjectId) -> bool {
     is_historic_chars(&q.chars(id))
 }
+
+/// `you_cast_a_historic_spell` with the spell as the subject ("that spell's mana value", CR 608.2k). Jamie McCrimmon and Sarah Jane
+/// Smith use it.
+pub const HISTORIC_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, |q, me, event| match event {
+    Event::SpellCast { spell, .. } => you_cast_a_historic_spell(q, me, event).and(Fired::about(Target::Object(*spell))),
+    _ => None,
+});
 
 /// "Whenever you cast an Adventure spell" (CR 603.2, 716.3): the spell is the subject. Only the Adventure half is an Adventure spell
 /// (CR 716.3b); the creature or other permanent half of the same card, cast from exile later, is not. Chancellor of Tales and Storyteller Pixie print it.
