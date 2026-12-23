@@ -1,0 +1,6 @@
+{
+  "name": "Axis of Mortality",
+  "manaCost": "{4}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may have two target players exchange life totals."
+}
