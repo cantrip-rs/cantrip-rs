@@ -1,0 +1,44 @@
+# Same board as the paid scenario, but Bot1 declines the {2}{G} payment at its turn-4 upkeep: Genesis stays in the graveyard, and the
+# third Lotus is still spent on the mana that went unused.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Black Lotus
+Genesis
+Snuff Out
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Genesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Snuff Out.Cast(Genesis; Ability: Pay 4 life)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Decline
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 16
+Bot1.Battlefield = Swamp
+Bot1.Graveyard.Count = 5
