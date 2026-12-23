@@ -1,0 +1,114 @@
+# Intermediate Chirography makes an Inkling as it enters. Turn 3: Bot1 loses 1 life to City of Brass before level 2, so Lightning
+# Bolt after it is not the first loss and nothing triggers. Turn 4: two Raging Goblins' damage at one time is one first loss: a
+# counter on a creature Bot1 controls, Bot2's refused; Bolt in the second main phase is a later one. Turn 5: City of Brass again.
+# Turn 6, at level 3: the Inkling dies with its two counters, modified, and a new one comes at Bot2's end step.
+# Turn 7: Bot1 gaining life and Bot2 losing it trigger nothing.
+
+[Bot1 Deck]
+Swamp
+City of Brass
+Mox Jet
+Intermediate Chirography
+Ornithopter
+Scoured Barrens
+Swamp x12
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Ruby
+Raging Goblin
+Raging Goblin
+Lightning Bolt
+Lightning Bolt
+Plains
+Plains
+Lightning Bolt
+Plains x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Intermediate Chirography.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Inkling Token; Intermediate Chirography; Mox Jet; Ornithopter; Swamp
+? Bot1.Battlefield.Inkling Token.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.City of Brass.Play
+Bot1.Battlefield.City of Brass.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Intermediate Chirography.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Intermediate Chirography.ClassLevel = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Inkling Token.Power = 2
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1)
+! Bot1.Target(Raging Goblin#1)
+Bot1.Target(Inkling Token)
+? Bot1.Life = 14
+? Stack.Count = 1
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 11
+? Stack.Count = 0
+? Bot1.Battlefield.Inkling Token.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.City of Brass.Activate(Color: Black)
+Bot1.Target(Inkling Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Intermediate Chirography.Activate(Ability: Level 3)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Life = 10
+? Bot1.Battlefield.Intermediate Chirography.ClassLevel = 3
+? Bot1.Battlefield.Inkling Token.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Inkling Token)
+[T6 Bot2.Main2]
+? Bot1.Battlefield = City of Brass; Intermediate Chirography; Mox Jet; Ornithopter; Swamp
+[T7 Bot1.Main1]
+Bot1.Hand.Scoured Barrens.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 11
+? Stack.Count = 0
+Bot1.Attack(Inkling Token > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Inkling Token.Power = 2
+
+[Expect]
+Bot1.Battlefield = City of Brass; Inkling Token; Intermediate Chirography; Mox Jet; Ornithopter; Scoured Barrens; Swamp
