@@ -1,0 +1,59 @@
+# Patagia Viper: its enter triggers do not depend on the Viper staying on the battlefield. Bot1 casts it with one blue and
+# three green Gleemoxen (blue spent), then, while its enter triggers are on the stack, bounces it with Unsummon. The Viper is
+# in hand, Unsummon is in the graveyard, and the two Snake tokens are still created (CR 111.1, 603.2, 113.7a).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Patagia Viper
+Unsummon
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Patagia Viper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Patagia Viper)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Patagia Viper = (absent)
+Bot1.Hand = Patagia Viper
+Bot1.Graveyard = Unsummon
+Bot1.Battlefield.Snake Token#1.Colors = Blue; Green
+Bot1.Battlefield.Snake Token#2.Colors = Blue; Green
