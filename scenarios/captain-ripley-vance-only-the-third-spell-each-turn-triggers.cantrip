@@ -1,0 +1,33 @@
+# Captain Ripley Vance (only the third spell): Black Lotus is spell 1, Ripley spell 2, and Bot1's first Memnite spell 3 triggers Ripley.
+# The second Memnite is spell 4 and triggers nothing, so Bot1 is not asked for a target and Bot2 stays at 16 (not 12).
+# Ripley ends with one counter (power 4), not two.
+
+[Bot1 Deck]
+Captain Ripley Vance
+Black Lotus
+Memnite
+Memnite
+Mountain x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Captain Ripley Vance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Captain Ripley Vance.Power = 4
+Stack.Count = 0
