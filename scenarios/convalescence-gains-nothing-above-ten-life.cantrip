@@ -1,0 +1,37 @@
+# Convalescence: the intervening "if" fails at 11 life (CR 603.4), so the turn 3 upkeep gains nothing: stays 11. The control is
+# convalescence-gains-one-life-at-upkeep-at-ten-or-less (10 -> 11).
+
+[Life]
+Bot1: 11
+
+[Bot1 Deck]
+Mox Pearl
+Convalescence
+Plains
+Island
+Island
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Convalescence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 11
