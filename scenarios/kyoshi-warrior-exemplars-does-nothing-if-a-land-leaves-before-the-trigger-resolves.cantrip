@@ -1,0 +1,66 @@
+# Kyoshi Warrior Exemplars: "if you control eight or more lands" is an intervening "if", asked again as the ability resolves (CR
+# 603.4). On turn 15 Bot1 attacks with eight lands and the ability triggers. In response Bot2 returns a Forest to its owner's
+# hand with Boomerang; seven lands are left, so nothing is pumped: the Exemplars stays 4/3 and 20 - 4 = 16. Both players play
+# one land a turn, so neither discards.
+
+[Bot1 Deck]
+Kyoshi Warrior Exemplars
+Forest x29
+
+[Bot2 Deck]
+Boomerang
+Island x29
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Kyoshi Warrior Exemplars.Cast
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Kyoshi Warrior Exemplars > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 8
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main2]
+? Bot1.Battlefield.Kyoshi Warrior Exemplars.Power = 4
+? Bot1.Battlefield.Kyoshi Warrior Exemplars.Toughness = 3
+
+[Expect]
+Bot2.Life = 16
