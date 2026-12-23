@@ -1,0 +1,32 @@
+# Thundering Wurm's entry trigger: the discard offers only land cards, so Lightning Bolt in hand is refused and the
+# Forest is the one discarded (CR 608.2c, 701.9, 118.12).
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Thundering Wurm
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Thundering Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Thundering Wurm.Power = 4
+Bot1.Hand = Lightning Bolt; Island; Island
+Bot1.Hand.Forest = (absent)
