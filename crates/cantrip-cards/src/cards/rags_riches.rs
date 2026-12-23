@@ -2,14 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, effects, players, select};
 use cantrip_oracle as oracle;
 
-/// "All creatures get -2/-2 until end of turn." (CR 611.2c): the creatures on the battlefield as it resolves.
-fn rags(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::pump_all_creatures(g, item.object, -2, -2);
-    Ok(())
-}
-
 pub static RAGS: CardDef = CardDef {
-    spell: spell(&[], rags),
+    spell: spell(&[], effects::all_creatures_get::<-2, -2>),
     ..oracle::RAGS
 };
 

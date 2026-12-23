@@ -1,6 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::pump_all_creatures;
-use cantrip_mechanics::greatest_power;
+use cantrip_mechanics::{effects, greatest_power};
 use cantrip_oracle as oracle;
 
 /// "Draw cards equal to the greatest power among creatures you control. You lose life equal to the number of cards drawn
@@ -15,16 +14,9 @@ fn draw_for_greatest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
-/// "All creatures get -3/-3 until end of turn": every creature on the battlefield as it resolves (CR 611.2c), whoever
-/// controls it.
-fn shrink_all(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    pump_all_creatures(g, item.object, -3, -3);
-    Ok(())
-}
-
 static MODAL: ModalDef = modes(&[
     mode(draw_for_greatest, "Draw cards equal to the greatest power among creatures you control. You lose life equal to the number of cards drawn this way."),
-    mode(shrink_all, "All creatures get -3/-3 until end of turn."),
+    mode(effects::all_creatures_get::<-3, -3>, "All creatures get -3/-3 until end of turn."),
 ]);
 
 pub static CARD: CardDef = CardDef {

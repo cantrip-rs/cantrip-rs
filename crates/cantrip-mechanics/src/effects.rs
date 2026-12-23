@@ -649,6 +649,13 @@ pub fn pump_all_creatures(g: &mut dyn Game, source: ObjectId, power: i32, toughn
     pump_creatures_where(g, source, |_, _| true, power, toughness);
 }
 
+/// "All creatures get +`P`/+`T` until end of turn" as a spell's, a mode's or an ability's whole effect: `pump_all_creatures` for
+/// printed numbers. Night Incarnate and Rise of the Deathbringer (-3/-3) and Rags (-2/-2) print it.
+pub fn all_creatures_get<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    pump_all_creatures(g, item.object, P, T);
+    Ok(())
+}
+
 /// "Creatures other than [these] get +`power`/+`toughness` until end of turn" (CR 611.2, 611.2c): `pump_all_creatures`, with
 /// the creatures `other_than` names left out. Zenos yae Galvus's "creatures other than Zenos yae Galvus and the chosen
 /// creature get -2/-2" leaves out its source and the creature it chose; `other_creatures_get` is it leaving out only the source.
@@ -3723,6 +3730,13 @@ pub fn damage_each_creature_with_flying_and_each_player(g: &mut dyn Game, item: 
         .collect();
     hits.extend(g.state().apnap().map(|player| (item.object, Target::Player(player), n)));
     g.damage_together(&hits);
+}
+
+/// "[This] deals `N` damage to each creature with flying and each player" as a spell's or ability's whole effect:
+/// `damage_each_creature_with_flying_and_each_player` for a printed number. Cloudthresher (2) and Ifh-Bíff Efreet (1) print it.
+pub fn deals_to_each_creature_with_flying_and_each_player<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    damage_each_creature_with_flying_and_each_player(g, item, N);
+    Ok(())
 }
 
 /// "[This] deals N damage to each creature without flying": one damage event for every creature without flying on the
