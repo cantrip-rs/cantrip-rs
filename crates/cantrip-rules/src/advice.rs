@@ -971,7 +971,7 @@ fn describe_cast(cards: &'static CardTable, state: &GameState, log: &[Record], o
             {
                 return format!("{face_label}: cast by waterbending {cost} instead").into();
             }
-            if option.index == 0 && (route.terms.instead.is_some() || route.terms.flashback || route.terms.harmonize) {
+            if option.index == 0 && (route.instead(face).is_some() || route.terms.flashback || route.terms.harmonize) {
                 // A flashback or harmonize granted costs the card's own mana cost unless the grant names another.
                 let cost = route.instead(face).unwrap_or(whole.cost);
                 return if route.terms.flashback {
