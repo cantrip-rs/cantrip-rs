@@ -1,0 +1,57 @@
+# Necron Overlord: X is one number for the mana and for the artifacts tapped (CR 107.3a). With four mana and two untapped artifacts X can't be 3
+# (CR 118.3). Two is the most, paid with {2}, and the Mox tapped for mana can't be one of them.
+
+[Bot1 Deck]
+Black Lotus
+Necron Overlord
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necron Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{B}{B}
+Bot1.Battlefield.Necron Overlord.Activate(Ability: Relentless March; X: 2; Bot2)
+! Bot1.Battlefield.Necron Overlord.Activate(X: 3)
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Mox Emerald; Mox Ruby)
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
