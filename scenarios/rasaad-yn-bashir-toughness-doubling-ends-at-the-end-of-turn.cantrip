@@ -1,0 +1,72 @@
+# Rasaad yn Bashir: the toughness doubling is "until end of turn" (CR 611.2a, 701.10a). The setup is the same as the first scenario: turn 1
+# Rasaad and Memnite; turn 3 Caves of Chaos Adventurer takes the initiative, and Rasaad and Memnite attack, doubling each creature's
+# toughness (Rasaad 0/6, Memnite 1/2, Caves 5/6). On turn 4, Bot2's turn, the doubling has ended: Rasaad is back to 0/3, Memnite to 1/1,
+# and Caves to 5/3. Bot2 takes 8 on turn 3 and stays at 12.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Rasaad yn Bashir
+Memnite
+Mountain
+Caves of Chaos Adventurer
+Forest
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rasaad yn Bashir.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Caves of Chaos Adventurer.Cast
+Bot1.Search(Forest)
+Bot1.Attack(Rasaad yn Bashir > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rasaad yn Bashir.Toughness = 6
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Rasaad yn Bashir.Toughness = 3
+? Bot1.Battlefield.Rasaad yn Bashir.Power = 0
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Caves of Chaos Adventurer.Toughness = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Rasaad yn Bashir.Toughness = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Caves of Chaos Adventurer.Toughness = 3
+Bot2.Life = 12

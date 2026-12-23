@@ -1,0 +1,8 @@
+{
+  "name": "Rasaad yn Bashir",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Monk",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Each creature you control assigns combat damage equal to its toughness rather than its power.\nWhenever Rasaad yn Bashir attacks, if you have the initiative, double the toughness of each creature you control until end of turn.\nChoose a Background (You can have a Background as a second commander.)"
+}
