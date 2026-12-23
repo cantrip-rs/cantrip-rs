@@ -1,0 +1,41 @@
+# Soul Conduit: one of the two targets has left the game as the ability resolves (CR 608.2b). There is nobody to exchange with, so the other target,
+# Bot2, keeps its 5 life.
+
+[Life]
+Bot2: 5
+
+[Bot1 Deck]
+Black Lotus x4
+Soul Conduit
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Hand.Soul Conduit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Soul Conduit.Activate
+Bot1.Target(Bot2; Bot3)
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 5
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 5

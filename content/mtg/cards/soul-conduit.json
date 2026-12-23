@@ -1,0 +1,6 @@
+{
+  "name": "Soul Conduit",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "{6}, {T}: Two target players exchange life totals."
+}
