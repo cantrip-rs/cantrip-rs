@@ -1,0 +1,45 @@
+# The Meep: "you may sacrifice another creature." On turn 7 Bot1 sacrifices nothing, so nothing is set (CR 608.2d, 118.12): The
+# Meep stays 0/4, Grizzly Bears 2/2 and Memnite 1/1, and all three stay on the battlefield. The Meep deals no damage: Bot2 stays
+# at 20.
+
+[Bot1 Deck]
+Memnite
+Swamp
+Forest
+Grizzly Bears
+The Meep
+Swamp
+Swamp
+Swamp x25
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.The Meep.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(The Meep > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T7 Bot1.Main2]
+? Bot1.Battlefield.The Meep.Power = 0
+? Bot1.Battlefield.The Meep.Toughness = 4
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0
