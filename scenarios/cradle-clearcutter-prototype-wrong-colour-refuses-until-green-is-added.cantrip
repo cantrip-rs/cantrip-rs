@@ -1,0 +1,40 @@
+# Cradle Clearcutter's prototype needs {G}. With Mana Crypt, Mox Jet and Mox Ruby in the pool (four mana, no green) the prototype is
+# refused, and the same line is allowed once Mox Emerald adds green.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Mox Emerald
+Cradle Clearcutter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Cradle Clearcutter.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cradle Clearcutter.Cast(Ability: Prototype)
+? Stack.Cradle Clearcutter.Prototyped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Jet; Mox Ruby; Mox Emerald; Cradle Clearcutter
+Bot1.Battlefield.Cradle Clearcutter.Power = 1
+Bot1.Battlefield.Cradle Clearcutter.Toughness = 3
+Bot1.Battlefield.Cradle Clearcutter.Colors = Green
+Bot1.Battlefield.Cradle Clearcutter.Prototyped = true
