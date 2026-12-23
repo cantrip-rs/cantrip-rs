@@ -1,0 +1,11 @@
+{
+  "name": "Venerable Kumo",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nSoulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)",
+  "keywords": [
+    "Reach"
+  ]
+}
