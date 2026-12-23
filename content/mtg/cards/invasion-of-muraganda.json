@@ -1,0 +1,17 @@
+{
+  "name": "Invasion of Muraganda",
+  "manaCost": "{4}{G}",
+  "type": "Battle — Siege",
+  "defense": 6,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, put a +1/+1 counter on target creature you control. Then that creature fights up to one target creature you don't control.",
+  "backFace": {
+    "name": "Primordial Plasm",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Ooze",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "At the beginning of combat on your turn, another target creature gets +2/+2 and loses all abilities until end of turn."
+  }
+}

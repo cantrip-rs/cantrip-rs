@@ -1,0 +1,54 @@
+# Invasion of Muraganda puts a +1/+1 counter on target creature Bot1 controls; then that creature fights up to one target
+# creature Bot1 does not control (CR 701.14a): Memnite, 2/2 by then, kills Bot2's Ornithopter (0/2). Each of the two targets
+# has to be on its own side. Five mana without green do not pay {4}{G}.
+
+[Bot1 Deck]
+Invasion of Muraganda
+Memnite
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Invasion of Muraganda.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasion of Muraganda.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Invasion of Muraganda.Counters.Defense = 6
