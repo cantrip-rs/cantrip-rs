@@ -1,0 +1,54 @@
+# Shield Mare: "This creature can't be blocked by red creatures." Bot2 has a red Bold Impaler (1/2) on the battlefield from turn 2. On turn 7 Bot1
+# attacks with the Mare, and the Impaler is refused as a blocker, so the Mare deals 2 (20 -> 18). Bot1 is at 23 from the enter trigger.
+
+[Bot1 Deck]
+Shield Mare
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Bold Impaler
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Bold Impaler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shield Mare.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Shield Mare > Bot2)
+! Bot2.Block(Bold Impaler > Shield Mare)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 23
+Bot2.Life = 18
