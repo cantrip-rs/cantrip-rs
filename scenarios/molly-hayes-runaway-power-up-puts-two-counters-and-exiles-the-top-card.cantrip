@@ -1,0 +1,38 @@
+# Molly Hayes, Runaway's power-up on turn 3, with six mana from two Black Lotuses, puts two +1/+1 counters on her (3/3 to 5/5) and exiles
+# the top card of Bot1's library, a Forest, which stays in exile for the time being.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Molly Hayes, Runaway
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Molly Hayes, Runaway.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Molly Hayes, Runaway.Activate
+
+[Expect]
+Bot1.Battlefield.Molly Hayes, Runaway.Power = 5
+Bot1.Battlefield.Molly Hayes, Runaway.Toughness = 5
+Exile = Forest
