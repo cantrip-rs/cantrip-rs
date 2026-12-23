@@ -1,0 +1,12 @@
+{
+  "name": "Taniwha",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Serpent",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nPhasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nAt the beginning of your upkeep, all lands you control phase out. (They phase in before you untap during your next untap step.)",
+  "keywords": [
+    "Trample",
+    "Phasing"
+  ]
+}
