@@ -1,0 +1,11 @@
+{
+  "name": "Kitsune Blademaster",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Fox Samurai",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

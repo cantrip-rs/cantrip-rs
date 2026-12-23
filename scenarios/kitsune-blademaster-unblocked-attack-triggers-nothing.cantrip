@@ -1,0 +1,27 @@
+# Kitsune Blademaster: bushido 1 is a triggered ability that needs a block (CR 702.45a). Bot1's Kitsune Blademaster (2/2)
+# attacks on turn 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Kitsune Blademaster stays 2/2, and
+# Bot2 loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Kitsune Blademaster
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kitsune Blademaster.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kitsune Blademaster > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Kitsune Blademaster.Power = 2
+? Bot1.Battlefield.Kitsune Blademaster.Toughness = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Kitsune Blademaster.Power = 2
+Bot1.Battlefield.Kitsune Blademaster.Toughness = 2

@@ -1,0 +1,31 @@
+# Kitsune Blademaster: bushido 1 resolves in the declare blockers step (CR 702.45a), so the 2/2 is a 3/3 when it deals its
+# first-strike damage (CR 702.7b). That kills the blocking Trained Armodon (3/3), which deals no damage back.
+
+[Bot1 Deck]
+Black Lotus
+Kitsune Blademaster
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Trained Armodon
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kitsune Blademaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kitsune Blademaster > Bot2)
+Bot2.Block(Trained Armodon > Kitsune Blademaster)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Trained Armodon; Black Lotus
+Bot1.Battlefield.Kitsune Blademaster.Damage = 0
+Bot1.Battlefield.Kitsune Blademaster.Keywords = FirstStrike
