@@ -1,0 +1,11 @@
+{
+  "name": "Frondland Felidar",
+  "manaCost": "{2}{G}{W}",
+  "type": "Creature — Cat Beast",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Vigilance\nCreatures you control with vigilance have \"{1}, {T}: Tap target creature.\"",
+  "keywords": [
+    "Vigilance"
+  ]
+}
