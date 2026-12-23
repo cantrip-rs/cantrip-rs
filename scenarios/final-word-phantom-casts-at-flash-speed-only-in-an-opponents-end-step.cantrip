@@ -1,0 +1,60 @@
+# Final-Word Phantom: "During each opponent's end step, you may cast spells as though they had flash" (CR 702.8a, 513.1). Cast on turn 1
+# (CR 601.2f: Island, Mox Pearl, Mox Ruby). Bot1's zero-cost Ornithopter is refused in Bot2's main phase, cast in Bot2's end step, and
+# a second Ornithopter (drawn on turn 3) is refused in Bot1's own end step: the grant covers only the opponent's end step.
+# Bot2 draws an Ornithopter on turn 2 and it is refused in Bot2's own end step: the grant is for the opponent's end step only.
+# The `? Turn = 2` after Bot1's cast pins it to that end step: without the grant the cast waits and is made in Bot1's turn-3 main phase.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Final-Word Phantom
+Ornithopter
+Mountain
+Mountain
+Ornithopter
+Mountain x10
+
+[Bot2 Deck]
+Island x7
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Final-Word Phantom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Final-Word Phantom.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+! Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Turn = 2
+? Step = End
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T3 Bot1.End]
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Final-Word Phantom.Power = 1
+Bot1.Hand = Ornithopter; Mountain; Mountain
