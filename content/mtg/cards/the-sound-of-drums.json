@@ -1,0 +1,6 @@
+{
+  "name": "The Sound of Drums",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature is goaded.\nIf enchanted creature would deal combat damage to a permanent or player, it deals double that damage instead.\n{2}{R}: Return this card from your graveyard to your hand."
+}

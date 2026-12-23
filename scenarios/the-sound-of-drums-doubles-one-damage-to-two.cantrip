@@ -1,0 +1,38 @@
+# The Sound of Drums: "If enchanted creature would deal combat damage to a permanent or player, it deals double that damage instead"
+# (CR 614.1a, 510.2). The smallest case: a 1/1 enchanted creature deals 1 combat damage, which is doubled to 2 (the doubling
+# must apply to a single point of damage, not only to more than one). Bot1 casts Llanowar Elves on turn 1, enchants it on turn 5
+# and attacks Bot2 with it. The Elves is goaded (CR 701.15b) and attacks; Bot2 has no blockers.
+[Bot1 Deck]
+Llanowar Elves
+The Sound of Drums
+Forest
+Mountain
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Sound of Drums.Cast(Llanowar Elves)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.GoadedBy = Bot1
+Bot1.Attack(Llanowar Elves > Bot2)
+[T5 Bot1.DeclareBlockers]
+[T5 Bot1.CombatDamage]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
