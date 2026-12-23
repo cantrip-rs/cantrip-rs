@@ -1,0 +1,40 @@
+# Exalted Flamer of Tzeentch (CR 603.2c, 120.3): with no instant or sorcery in the graveyard the upkeep trigger returns nothing. Turn 1 Bot1
+# casts the Flamer from Black Lotus mana and then Grizzly Bears from a third Lotus: a creature spell is not an instant or sorcery, so "Whenever you
+# cast an instant or sorcery spell" does not fire and Bot2 stays at 20. Turn 3's upkeep returns nothing: the Island in hand is the only card.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Exalted Flamer of Tzeentch
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Exalted Flamer of Tzeentch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 3

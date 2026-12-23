@@ -1,0 +1,49 @@
+# Exalted Flamer of Tzeentch (CR 400.7, 603.2c): "return an instant or sorcery card at random from your graveyard to your hand." Turn 1 puts a
+# Lightning Bolt and then a Shock in Bot1's graveyard, two candidates, before the Flamer is cast, so the Flamer's cast trigger never fires. The
+# [Dice] face 2 is the second candidate in graveyard order, the Shock: turn 3's upkeep returns the Shock and the Bolt stays in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Shock
+Exalted Flamer of Tzeentch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Exalted Flamer of Tzeentch.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exalted Flamer of Tzeentch.Power = 2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Hand = Shock
+Bot1.Graveyard.Count = 3
