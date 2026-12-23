@@ -582,7 +582,7 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
         let grant = PlayGrant { expiry, ..p.grant };
         match p.what {
             Playable::Card(card) => (0u8, canon.id(card)).hash(h),
-            Playable::ExiledWith { by, one } => (1u8, canon.id(by.object), by.text, canon.acquired(by.acquired), one).hash(h),
+            Playable::ExiledWith { by, one, owned } => (1u8, canon.id(by.object), by.text, canon.acquired(by.acquired), one, owned).hash(h),
         }
         (p.player, grant, source, p.turn).hash(h);
     }
@@ -797,7 +797,7 @@ mod tests {
                 let (when, members) = (cantrip_state::DelayedWhen::ThisTurn, cantrip_state::Span::default());
                 g.state.delayed_push(cantrip_state::Delayed { when, source: holder, controller: PlayerId(0), ability, subject: Target::None, members, since: 0, acquired, words: None, unless: None, chosen: None });
             } else if let Some((_, asks)) = asks {
-                let what = Playable::ExiledWith { by: linked(asks), one: false };
+                let what = Playable::ExiledWith { by: linked(asks), one: false, owned: false };
                 g.state.permission_push(cantrip_state::PlayPermission { what, player: PlayerId(0), grant: cantrip_state::PlayGrant::CAST, by: Grant::NONE, turn: 0 });
             }
             let canon = Canon::new(&g.state);
