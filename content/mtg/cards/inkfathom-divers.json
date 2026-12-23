@@ -1,0 +1,11 @@
+{
+  "name": "Inkfathom Divers",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Merfolk Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhen this creature enters, look at the top four cards of your library, then put them back in any order.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}
