@@ -1,0 +1,75 @@
+# Goblin Chainwhirler's 1 damage reaches an opposing planeswalker (Tezzeret, Cruel Captain: loyalty 4 to 3) and an opposing creature that
+# is not an artifact: Bot3's Llanowar Elves (1/1) dies. Bot2 casts Tezzeret on turn 2 with a Mountain and both Moxen; Bot3 casts Llanowar
+# Elves on turn 3. Bot2 and Bot3 each go to 19 (each is an opponent of Bot1).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Goblin Chainwhirler
+Mountain x13
+
+[Bot2 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Tezzeret, Cruel Captain
+Island x16
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Tezzeret, Cruel Captain.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 4
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Chainwhirler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 3
+? Bot2.Life = 19
+? Bot3.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 19
+Bot2.Battlefield = Mountain; Mox Jet; Mox Ruby; Tezzeret, Cruel Captain
+Bot2.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 3
+Bot3.Graveyard = Llanowar Elves
