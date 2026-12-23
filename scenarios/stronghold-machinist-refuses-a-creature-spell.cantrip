@@ -1,0 +1,53 @@
+# Stronghold Machinist: "{U}{U}, {T}, Discard a card: Counter target noncreature spell." is not offered for a creature spell.
+# On turn 4 Bot2 casts Grizzly Bears while Bot1 holds Island and Mox Sapphire untapped (enough for {U}{U}). The Machinist's ability is
+# refused for the Bears; the Bears resolve onto the battlefield and the Machinist stays untapped with Bot1's hand intact.
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Stronghold Machinist
+Island x15
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Forest x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stronghold Machinist.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+! Bot1.Battlefield.Stronghold Machinist.Activate(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Stronghold Machinist.Tapped = false
+Bot1.Hand.Count = 2
