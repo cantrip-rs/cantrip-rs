@@ -1,0 +1,31 @@
+# Cinder Wall stays on the battlefield when Bot2 does not block with it; Savannah Lions deal 2 to Bot2 and the Wall is not destroyed.
+# The "when this creature blocks" trigger never fires, so no delayed destruction is set up (CR 509.3b).
+# On turn 4 the Wall, a defender, cannot attack beside Memnite (CR 702.3b).
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains x20
+[Bot2 Deck]
+Mountain
+Cinder Wall
+Memnite
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Cinder Wall.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Cinder Wall > Bot1)
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+[Expect]
+Bot2.Battlefield.Cinder Wall.Power = 3
+Bot1.Life = 19
+Bot2.Life = 18

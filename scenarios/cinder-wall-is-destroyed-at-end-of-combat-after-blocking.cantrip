@@ -1,0 +1,28 @@
+# Cinder Wall blocks Savannah Lions; the Wall takes 2 and survives combat, then is destroyed at end of combat, and the Lions die from 3 damage.
+# The destruction is the Wall's own delayed trigger, so it is in the graveyard after combat (CR 509.3b, 603.7c).
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains x20
+[Bot2 Deck]
+Mountain
+Cinder Wall
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Cinder Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Cinder Wall > Savannah Lions)
+[T3 Bot1.Damage]
+? Bot2.Battlefield.Cinder Wall.Toughness = 3
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Cinder Wall
+Bot1.Graveyard = Savannah Lions
+Bot2.Life = 20
