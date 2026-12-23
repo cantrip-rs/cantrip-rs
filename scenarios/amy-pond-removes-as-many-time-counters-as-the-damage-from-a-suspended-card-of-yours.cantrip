@@ -1,0 +1,54 @@
+# Amy deals 2 combat damage to Bot2. Bot1 chooses between its two suspended cards, not Bot2's nor its
+# exiled Simian Spirit Guide, and takes two of the three time
+# counters off Ancestral Vision; Lotus Bloom keeps its two.
+
+[Bot1 Deck]
+Lotus Bloom
+Ancestral Vision
+Mox Sapphire
+Black Lotus
+Amy Pond
+Simian Spirit Guide
+Swamp x18
+
+[Bot2 Deck]
+Lotus Bloom
+Island x18
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Vision.Suspend
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amy Pond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Bloom.Suspend
+[T3 Bot1.Main1]
+Bot1.Hand.Simian Spirit Guide.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amy Pond > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Exile.Lotus Bloom)
+! Bot1.Target(Bot1.Exile.Simian Spirit Guide)
+Bot1.Target(Bot1.Exile.Ancestral Vision)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Exile.Ancestral Vision.Counters.Time = 1
+Bot1.Exile.Lotus Bloom.Counters.Time = 2
+Bot2.Exile.Lotus Bloom.Counters.Time = 3

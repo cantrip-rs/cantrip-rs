@@ -1,0 +1,39 @@
+# Lotus Bloom has two time counters after turn 3's upkeep. Amy's 2 damage removes both, so suspend casts it (CR 702.62a).
+
+[Bot1 Deck]
+Lotus Bloom
+Black Lotus
+Amy Pond
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Amy Pond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amy Pond > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Amy Pond; Lotus Bloom
