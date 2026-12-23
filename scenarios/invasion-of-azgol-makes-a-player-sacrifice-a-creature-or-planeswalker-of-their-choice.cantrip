@@ -1,0 +1,80 @@
+# Invasion of Azgol makes target player sacrifice a creature or planeswalker of their choice and lose 1 life (CR 701.21a).
+# Bot2 chooses: the Mox and the land are no choice, the planeswalker Jace goes and Memnite stays. A second Azgol takes
+# Memnite, and a third, aimed at Bot1, who has neither, still costs 1 life (CR 609.3). Two mana with no black do not pay
+# {B}{R}.
+
+[Bot1 Deck]
+Invasion of Azgol
+Invasion of Azgol
+Invasion of Azgol
+Mox Ruby
+Mox Pearl
+Mox Jet
+Swamp
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Island
+Jace, the Mind Sculptor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Invasion of Azgol.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Azgol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Mox Emerald)
+! Bot2.Choose(Island)
+Bot2.Choose(Jace, the Mind Sculptor)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot2.Battlefield = Island; Memnite; Mox Emerald
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Azgol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Azgol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
+Bot2.Battlefield = Island; Mox Emerald
+Bot2.Graveyard = Memnite; Jace, the Mind Sculptor; Black Lotus
+Bot1.Battlefield.Invasion of Azgol#2.Counters.Defense = 4
