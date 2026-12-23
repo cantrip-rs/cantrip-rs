@@ -1,0 +1,8 @@
+{
+  "name": "Necrosavant",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Creature — Zombie Giant",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "{3}{B}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield. Activate only during your upkeep."
+}
