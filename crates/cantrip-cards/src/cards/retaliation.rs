@@ -1,14 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, statics};
+use cantrip_mechanics::{effects, statics, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever this creature becomes blocked by a creature" (CR 509.3d): each creature blocking it triggers the ability once.
-fn when_this_creature_becomes_blocked_by_a_creature(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Blocks { attacker, .. } if *attacker == asker.source => Fired::PLAIN,
-        _ => None,
-    }
-}
 
 /// "Creatures you control have \"Whenever this creature becomes blocked by a creature, this creature gets +1/+1 until end of
 /// turn.\"" (CR 611.3a, 613.1f). Each creature this card's controller controls has a trigger of its own; a creature an
@@ -17,7 +9,7 @@ fn when_this_creature_becomes_blocked_by_a_creature(_: &dyn Query, asker: &Asker
 /// one bonus for each blocking creature that triggered it.
 pub static CARD: CardDef = CardDef {
     delayed: &[triggered(
-        when_asked(EventMask::BLOCKS, when_this_creature_becomes_blocked_by_a_creature),
+        when_asked(EventMask::BLOCKS, triggers::becomes_blocked_by_a_creature),
         effects::this_gets::<1, 1>,
         "Whenever this creature becomes blocked by a creature, this creature gets +1/+1 until end of turn.",
     )],

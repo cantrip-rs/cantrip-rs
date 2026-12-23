@@ -1,7 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::choose;
+use cantrip_mechanics::combat;
 use cantrip_mechanics::pump;
-use cantrip_mechanics::targets;
 use cantrip_mechanics::tokens;
 use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
@@ -29,18 +29,7 @@ fn tap_myr(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.tap_together(&chosen);
     let x = chosen.len() as i32;
     pump(g, item.object, item.object, x, 0);
-    let hit = match item.subject {
-        Target::Player(p) => Some(Target::Player(p)),
-        Target::Object(id)
-            if targets::permanent(g, id) && g.chars(id).is(CardType::Planeswalker) =>
-        {
-            Some(Target::Object(id))
-        }
-        _ => None,
-    };
-    if let Some(target) = hit {
-        g.damage(item.object, target, x as u32);
-    }
+    combat::damage_the_player_or_planeswalker_attacked(g, item.object, item.subject, x as u32);
     Ok(())
 }
 
