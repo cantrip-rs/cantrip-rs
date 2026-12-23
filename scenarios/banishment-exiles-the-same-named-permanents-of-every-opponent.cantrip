@@ -1,0 +1,49 @@
+# Banishment in a three-player game: "all other nonland permanents your opponents control with the same name" (CR 201.2a) takes in the Ornithopter
+# Bot3 controls as well as the target, Bot2's. Bot1's own Ornithopter and Bot3's Memnite stay.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Banishment
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Banishment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T4 Bot1.Main2]
+
+[Expect]
+Exile = Ornithopter; Ornithopter
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield = Memnite
+Bot1.Battlefield = Plains; Mox Pearl; Mox Jet; Mox Ruby; Ornithopter; Banishment
