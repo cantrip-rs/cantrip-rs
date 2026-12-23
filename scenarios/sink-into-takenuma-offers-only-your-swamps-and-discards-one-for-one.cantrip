@@ -1,0 +1,61 @@
+# Sink into Takenuma ({3}{B}): refused with five mana and no black. On turn 5 exactly {3}{B} pays for it, and it can't target a
+# creature, only a player. As it resolves, Bot2's Swamp and Bot1's own Island may not be returned; Bayou, a Swamp Forest, may
+# (CR 305.6). One Swamp returned: Bot2 discards one card.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Black Lotus
+Memnite
+Sink into Takenuma
+Swamp
+Bayou
+Island x14
+
+[Bot2 Deck]
+Swamp
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Sink into Takenuma.Cast(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: {G})
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Sink into Takenuma.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Sink into Takenuma.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Swamp)
+! Bot1.Choose(Bot1.Battlefield.Island)
+Bot1.Choose(Bot1.Battlefield.Bayou)
+? Bot1.Battlefield = Island; Sol Ring; Memnite; Swamp
+Bot2.Choose(Island#1)
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Island
+Bot1.Graveyard = Sink into Takenuma; Black Lotus
