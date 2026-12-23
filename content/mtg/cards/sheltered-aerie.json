@@ -1,0 +1,6 @@
+{
+  "name": "Sheltered Aerie",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: Add two mana of any one color.\""
+}

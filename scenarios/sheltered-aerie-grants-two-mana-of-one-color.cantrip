@@ -1,0 +1,27 @@
+# Sheltered Aerie: "Enchanted land has '{T}: Add two mana of any one color.'" (CR 613.1f, 106.4). Black Lotus pays {2}{G} on turn 1.
+# On turn 3 the enchanted Forest taps for two blue mana; the Forest can't tap again that turn.
+
+[Bot1 Deck]
+Sheltered Aerie
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sheltered Aerie.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: Add two mana of any one color; Color: Blue)
+? Bot1.Mana = {U}{U}
+! Bot1.Battlefield.Forest.Activate(Ability: Add two mana of any one color; Color: Blue)
+
+[Expect]
+Bot1.Battlefield.Sheltered Aerie.AttachedTo = Forest
