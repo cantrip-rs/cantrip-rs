@@ -1,0 +1,78 @@
+# Syndicate Heavy: "if you gained 4 or more life THIS turn" is checked in each end step against the current turn. Bot1 gains 4 on turn 3
+# (as in the four-life scenario) and investigates at Bot1's end step. On turn 4, Bot2's end step, Bot1 gained nothing this turn, so the
+# trigger's intervening "if" is false and no second Clue enters: Bot1 still has the one Clue.
+
+[Bot1 Deck]
+Black Lotus
+Syndicate Heavy
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Syndicate Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 24
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+[T4 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield = Syndicate Heavy; Mox Pearl; Mox Jet; Mox Ruby; Mox Emerald; Plains; Plains; Clue Token
+Stack.Count = 0
