@@ -219,6 +219,27 @@ pub fn can_block_an_additional_creature(_: &dyn Query, source: ObjectId, blocker
     (source == blocker).then_some(BlockCapacity::Additional(1))
 }
 
+/// "Tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this
+/// way" (CR 701.26a, 611.2a) as a resolved ability's effect: the creatures are chosen as the ability resolves, from the untapped
+/// creatures its controller controls at that time (this creature too, if it has vigilance), and tapped together; the bonus counts
+/// those that were tapped, and choosing none is allowed. Orphans of the Wheat and Siege Striker print it.
+pub fn tap_any_number_of_creatures_then_grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let untapped: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| g.controller(id) == you && !g.state().obj(id).tapped && g.chars(id).is(CardType::Creature))
+        .collect();
+    let chosen = crate::choose::select(g, you, item.object, Purpose::Tap, untapped.clone(), Selection::listed(crate::select::ANY_NUMBER, &untapped, untapped.clone()))?;
+    g.tap_together(&chosen);
+    g.end_sentence();
+    let tapped = chosen.iter().filter(|&&id| g.state().obj(id).tapped).count() as i32;
+    g.add_effect(item.object, item.object, EffectKind::Pump(tapped, tapped), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// Remove this blocker from combat; creatures it blocked that had become blocked by only this creature this combat
 /// become unblocked (False Orders and Imprison). History matters: another blocker leaving earlier does not qualify
 /// an attacker that had been blocked by two creatures (CR 509.1h, 509.3g).
