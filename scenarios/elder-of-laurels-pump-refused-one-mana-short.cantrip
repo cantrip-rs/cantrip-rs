@@ -1,0 +1,43 @@
+# "{3}{G}: Target creature gets +X/+X until end of turn, where X is the number of creatures you control" (CR 602.2b): on turn 7
+# Bot1 taps one of its four Forests for mana that empties at the end of the main phase, leaving three untapped Forests: one mana
+# short of {3}{G}, so the ability is refused and Memnite stays 1/1. Elder of Laurels was cast on turn 5 with three Forests.
+
+[Bot1 Deck]
+Elder of Laurels
+Memnite
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elder of Laurels.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elder of Laurels.Activate(Bot1.Battlefield.Memnite; Cost: short)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
