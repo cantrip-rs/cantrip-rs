@@ -1,0 +1,53 @@
+# One Lightning Bolt (3 damage) does not kill Kura, the Boundless Sky (4 toughness), so its death trigger never goes on the stack:
+# Kura stays a 4/4 with three damage, and nothing is searched or made. The second Bolt stays in Bot2's hand.
+[Bot1 Deck]
+Forest
+Black Lotus
+Forest
+Kura, the Boundless Sky
+Forest
+Forest
+Forest
+Plains
+Tropical Island
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kura, the Boundless Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kura, the Boundless Sky)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kura, the Boundless Sky.Power = 4
+Bot1.Battlefield.Kura, the Boundless Sky.Damage = 3
+Bot1.Battlefield.Kura, the Boundless Sky.Keywords = Deathtouch; Flying
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 22
+Bot1.Battlefield.Spirit Token = (absent)
+Bot2.Life = 20
