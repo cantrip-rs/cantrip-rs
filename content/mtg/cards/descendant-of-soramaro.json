@@ -1,0 +1,8 @@
+{
+  "name": "Descendant of Soramaro",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}{U}: Look at the top X cards of your library, where X is the number of cards in your hand, then put them back in any order."
+}
