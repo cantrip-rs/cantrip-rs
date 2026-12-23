@@ -1,0 +1,8 @@
+{
+  "name": "Exhumer Thrull",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Thrull",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haunt (When this creature dies, exile it haunting target creature.)\nWhen this creature enters or the creature it haunts dies, return target creature card from your graveyard to your hand."
+}
