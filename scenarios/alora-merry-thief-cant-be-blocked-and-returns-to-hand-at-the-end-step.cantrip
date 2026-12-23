@@ -1,0 +1,56 @@
+# Alora, Merry Thief, a 3/2: "Whenever you attack, up to one target attacking creature can't be blocked this turn. Return that creature to
+# its owner's hand at the beginning of the next end step." Turn 3: Alora and Memnite attack Bot2. Alora is the target: Bot2's Ornithopter
+# (0/2 flying) cannot block it (CR 509.1b), but it can block Memnite, so Memnite takes 1 damage and Bot2 takes Alora's 3: 17 life.
+# At the beginning of Bot1's end step the delayed trigger returns Alora to Bot1's hand (CR 603.7a): Bot1 holds 4 cards then (the
+# 3 left after the draw, plus Alora).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Alora, Merry Thief
+Memnite
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alora, Merry Thief.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Alora, Merry Thief > Bot2; Memnite > Bot2)
+Bot1.Target(Bot1.Battlefield.Alora, Merry Thief)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Alora, Merry Thief)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Battlefield.Ornithopter.Damage = 1
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Alora, Merry Thief = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Count = 4

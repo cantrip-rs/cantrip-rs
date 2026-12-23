@@ -1,0 +1,54 @@
+# Alora, Merry Thief: "up to one" chosen as no target (CR 601.2c). On turn 3 Alora attacks alone and Bot1 chooses no target: the
+# attack trigger does nothing, so Alora stays blockable. Bot2's Ornithopter (0/2) blocks it: Alora's 3 damage kills the Ornithopter,
+# Bot2 stays on 20, and no delayed trigger is made, so Alora is still on the battlefield at Bot1's end step (not in hand).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Alora, Merry Thief
+Memnite
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alora, Merry Thief.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Alora, Merry Thief > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Alora, Merry Thief)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+? Bot2.Life = 20
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Alora, Merry Thief.Power = 3
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Alora, Merry Thief.Power = 3
+Bot1.Hand.Count = 3

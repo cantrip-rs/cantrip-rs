@@ -1,0 +1,41 @@
+# Alora, Merry Thief: the delayed trigger returns "that creature", and a card that left the battlefield and came back is a new object it
+# does not follow (CR 603.7c, 400.7). Alora attacks and is the target; in the second main phase Bot1 returns her to its hand with Unsummon
+# and casts her again: at the beginning of the end step she stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Alora, Merry Thief
+Unsummon
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alora, Merry Thief.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Alora, Merry Thief > Bot2)
+Bot1.Target(Bot1.Battlefield.Alora, Merry Thief)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Alora, Merry Thief)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alora, Merry Thief.Cast
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Alora, Merry Thief.Tapped = false
+Bot1.Hand = Island; Island

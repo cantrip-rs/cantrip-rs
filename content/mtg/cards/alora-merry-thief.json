@@ -1,0 +1,8 @@
+{
+  "name": "Alora, Merry Thief",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Halfling Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever you attack, up to one target attacking creature can't be blocked this turn. Return that creature to its owner's hand at the beginning of the next end step.\nChoose a Background (You can have a Background as a second commander.)"
+}
