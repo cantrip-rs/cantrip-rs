@@ -1,0 +1,11 @@
+{
+  "name": "Thought Devourer",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nYour maximum hand size is reduced by four.",
+  "keywords": [
+    "Flying"
+  ]
+}

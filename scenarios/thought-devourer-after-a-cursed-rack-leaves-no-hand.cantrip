@@ -1,0 +1,39 @@
+# Thought Devourer: the effects on a maximum hand size apply in timestamp order (CR 613.11, 613.7). Bot2's Cursed Rack came
+# first and sets Bot1's to four; the Devourer then reduces it by four, to zero: Bot1 discards the five cards it holds in its
+# turn 3 cleanup step. Bot2's own maximum stays seven.
+
+[Bot1 Deck]
+Thought Devourer
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Cursed Rack
+Black Lotus
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cursed Rack.Cast
+Bot2.ChoosePlayer(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 6
+Bot2.Hand.Count = 6
