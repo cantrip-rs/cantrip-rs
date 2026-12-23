@@ -698,7 +698,7 @@ fn deltas_each(
         }
         only |= delta.less_colored != [0; 5];
         spilling |= spills_colored(&delta.less);
-        life += delta.life as u32;
+        life += delta.life;
         least = least.max(delta.at_least);
         discount += delta.less_to_one;
         if let Some(each) = each.as_deref_mut() {
