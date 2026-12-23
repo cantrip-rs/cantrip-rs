@@ -222,9 +222,16 @@ pub fn creature_tokens(q: &dyn LayerQuery, _: ObjectId, affected: ObjectId, so_f
 
 /// "Nontoken creatures you control" (CR 111.1, 613.1f): `your_creatures` that are not tokens, the source among them if it is one,
 /// as the earlier layers made them. Always Watching, Rhythm of the Wild and Ghired, Mirror of the Wilds use it as
-/// `StaticDef::affects`; Isilu, Carrier of Twilight asks it of each other creature.
+/// `StaticDef::affects`.
 pub fn nontoken_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     !q.state().obj(affected).token && your_creatures(q, source, affected, so_far)
+}
+
+/// "Other nontoken creatures you control" / "each other nontoken creature you control" (CR 111.1, 613.1f):
+/// `nontoken_creatures_you_control` except the source. Isilu, Carrier of Twilight and Cayth, Famed Mechanist use it as
+/// `StaticDef::affects`.
+pub fn other_nontoken_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    affected != source && nontoken_creatures_you_control(q, source, affected, so_far)
 }
 
 /// `your_spells_of_types::<ANY_SPELL>`: every spell, whatever its card types (Hexing Squelcher).
