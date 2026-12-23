@@ -1,0 +1,41 @@
+# Valakut Fireboar attacks and is switched to 7/1. A Giant Growth after that adds +3/+3 before the switch is applied (CR 613.4c,
+# 613.4d): 4/10 switched is 10/4.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Valakut Fireboar
+Mox Emerald
+Giant Growth
+Mountain x21
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Valakut Fireboar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Valakut Fireboar > Bot2)
+? Bot1.Battlefield.Valakut Fireboar.Power = 1
+? Bot1.Battlefield.Valakut Fireboar.Toughness = 7
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Valakut Fireboar.Power = 7
+? Bot1.Battlefield.Valakut Fireboar.Toughness = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Valakut Fireboar)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Valakut Fireboar.Power = 10
+? Bot1.Battlefield.Valakut Fireboar.Toughness = 4
