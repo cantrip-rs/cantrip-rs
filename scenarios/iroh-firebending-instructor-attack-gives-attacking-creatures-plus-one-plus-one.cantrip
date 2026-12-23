@@ -1,0 +1,37 @@
+# Iroh, Firebending Instructor: "Whenever Iroh attacks, attacking creatures get +1/+1 until end of turn." (CR 611.2c)
+# Turn 1: Black Lotus pays {2}{R}. Turn 3: Iroh (2/2) and Memnite attack; Ornithopter stays home. Iroh is 3/3, Memnite 2/2 and the
+# Ornithopter keeps 0 power. 20 - 3 - 2 = 15. On turn 4 the bonus is gone.
+
+[Bot1 Deck]
+Black Lotus
+Iroh, Firebending Instructor
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Iroh, Firebending Instructor.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Iroh, Firebending Instructor > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Iroh, Firebending Instructor.Power = 3
+? Bot1.Battlefield.Iroh, Firebending Instructor.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Power = 1
