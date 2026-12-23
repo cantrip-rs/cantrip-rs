@@ -1,0 +1,44 @@
+# Three players: Bot1 targets Bot3 at its upkeep on turn 4. Bot3 pays with a creature of its choice, Memnite rather than
+# Ornithopter, so Bot1 draws nothing in its upkeep. Bot2 is asked nothing and keeps its Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Indulgent Tormentor
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Indulgent Tormentor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Upkeep]
+? Bot1.Hand.Count = 5
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Accept
+Bot3.Choose(Memnite)
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot3.Battlefield = Ornithopter
+Bot3.Life = 20
+Bot2.Battlefield = Memnite
+Bot2.Life = 20
