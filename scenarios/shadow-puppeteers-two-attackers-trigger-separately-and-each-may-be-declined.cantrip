@@ -1,0 +1,38 @@
+# Both Faerie Rogue tokens attack: one trigger for each creature with flying that attacks (CR 603.2c). Bot1 accepts for one and
+# declines for the other, so 4 + 1 damage is dealt.
+
+[Bot1 Deck]
+Black Lotus x2
+Island
+Shadow Puppeteers
+Island x23
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shadow Puppeteers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Faerie Rogue Token#1 > Bot2; Faerie Rogue Token#2 > Bot2)
+Bot1.Triggers(Shadow Puppeteers; Shadow Puppeteers)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 15
