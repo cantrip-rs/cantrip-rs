@@ -1,0 +1,39 @@
+# Faerie Mechanist: of the top three, Mox Jet is the artifact Bot1 takes. Grizzly Bears and Mox Sapphire go to the bottom in that order,
+# under the two Islands that were already there.
+
+[Bot1 Deck]
+Faerie Mechanist
+Black Lotus
+Mox Ruby
+Island
+Island
+Island
+Island
+Mox Jet
+Grizzly Bears
+Mox Sapphire
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Faerie Mechanist.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Mox Jet | Grizzly Bears; Mox Sapphire)
+
+[Expect]
+Bot1.Battlefield.Faerie Mechanist.Power = 2
+Bot1.Battlefield.Faerie Mechanist.Toughness = 2
+Bot1.Hand.Count = 5
+Bot1.Revealed = Mox Jet
+Bot1.Library = Island; Island; Grizzly Bears; Mox Sapphire

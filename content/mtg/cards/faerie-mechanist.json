@@ -1,0 +1,11 @@
+{
+  "name": "Faerie Mechanist",
+  "manaCost": "{3}{U}",
+  "type": "Artifact Creature — Faerie Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, look at the top three cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+  "keywords": [
+    "Flying"
+  ]
+}
