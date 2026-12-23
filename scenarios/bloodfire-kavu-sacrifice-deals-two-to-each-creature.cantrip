@@ -1,0 +1,90 @@
+# Bloodfire Kavu is sacrificed for {R} on turn seven and deals 2 damage to each creature. Bot2's Savannah Lions (2/1) and Ornithopter (0/2) both die,
+# and the Wall of Air (1/5, flying) survives with exactly 2 damage, so the amount is 2. The Kavu is in the graveyard before the ability resolves (sacrifice is a cost).
+# Neither player's life total changes.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Bloodfire Kavu
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Wall of Air
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bloodfire Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Wall of Air.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Bloodfire Kavu.Activate
+? Bot1.Battlefield = Mountain
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot1.Graveyard = Bloodfire Kavu; Black Lotus
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Island; Island; Wall of Air
+Bot2.Battlefield.Wall of Air.Damage = 2
+Bot2.Graveyard.Count = 2
+Bot2.Life = 20
