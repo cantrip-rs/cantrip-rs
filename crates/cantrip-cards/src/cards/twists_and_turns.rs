@@ -1,18 +1,9 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, look_for_card_type, targets, triggers, you_control_at_least_n_lands};
+use cantrip_mechanics::{effects, look_for_card_type, replacements, targets, triggers, you_control_at_least_n_lands};
 use cantrip_oracle as oracle;
-
-/// "If a creature you control would explore" (CR 614.1a, 701.44): the creature, even one that has left the battlefield by the time
-/// it explores (CR 701.44c), under the controller it had. A permanent that is not a creature as it explores still explores (the
-/// rulings), but it is not a creature you control, so its explore is not replaced.
-fn your_creature_would_explore(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::Explore(e) if q.state().obj(e.creature).controller == asker.controller && q.chars(e.creature).is(CardType::Creature))
-}
 
 /// "... instead you scry 1, then that creature explores": the explore goes on as it was, after the scry, which is what the effect does in
 /// place of it (CR 614.6). Each such effect applies to it once (CR 614.5): two of them scry twice (the ruling).
-fn the_explore_goes_on(_: &dyn Query, _: &Asker, _: &mut Proposal) {}
-
 fn you_scry_one(g: &mut dyn Game, asker: &Asker, _: &[Replaced]) -> Vec<Together> {
     let _ = cantrip_mechanics::scry(g, asker.controller, asker.source, 1);
     Vec::new()
@@ -50,8 +41,8 @@ pub static CARD: CardDef = CardDef {
     ],
     replacements: &[replacement(
         ReplacementKind::Explore,
-        your_creature_would_explore,
-        the_explore_goes_on,
+        replacements::your_creature_would_explore,
+        replacements::the_explore_goes_on,
         "you scry 1, then it explores",
     )
     .then(you_scry_one)],
