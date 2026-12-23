@@ -1,0 +1,48 @@
+# Spawning Pool is animated on turn 7 and Bot2 casts Murder on it, but Bot1 does not pay {B} for the regeneration ability. The
+# Pool is destroyed and goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Spawning Pool
+Swamp x20
+
+[Bot2 Deck]
+Murder
+Swamp
+Swamp
+Swamp
+Swamp x16
+
+[Actions]
+Bot1.Hand.Spawning Pool.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Spawning Pool.Activate(Ability: {1}{B})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Spawning Pool)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Spawning Pool
+? Bot2.Graveyard = Murder
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Spawning Pool
+Bot2.Graveyard = Murder

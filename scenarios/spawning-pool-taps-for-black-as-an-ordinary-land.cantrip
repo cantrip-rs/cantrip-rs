@@ -1,0 +1,23 @@
+# Spawning Pool is on the battlefield from turn 1 and taps for {B} as an ordinary land on turn 3 (black).
+
+[Bot1 Deck]
+Spawning Pool
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spawning Pool.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spawning Pool.Activate(Ability: #1)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Spawning Pool.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Spawning Pool.Types = Land
+Bot2.Life = 20
