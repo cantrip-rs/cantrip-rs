@@ -1,0 +1,39 @@
+# Faerie Mechanist, cast with Black Lotus and Mox Ruby: of the top three, Mox Jet and Mox Sapphire are artifacts. Taking both is refused,
+# since it takes one at most. Bot1 can decline: all three go to the bottom in the order chosen, and the library keeps its five cards
+# with an Island on top.
+
+[Bot1 Deck]
+Faerie Mechanist
+Black Lotus
+Mox Ruby
+Island
+Island
+Island
+Island
+Mox Jet
+Mox Sapphire
+Grizzly Bears
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Faerie Mechanist.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Mox Jet; Mox Sapphire | Grizzly Bears)
+Bot1.Arrange( | Mox Jet; Mox Sapphire; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 5
+Bot1.Library.Top = Island

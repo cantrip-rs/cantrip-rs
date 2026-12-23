@@ -1,0 +1,54 @@
+# Faerie Mechanist has flying, so Bot2's ground Grizzly Bears cannot block it on T3 (CR 702.9b); the Mechanist's two damage goes through.
+[Bot1 Deck]
+Faerie Mechanist
+Black Lotus
+Mox Ruby
+Island
+Island
+Island
+Island
+Mox Jet
+Grizzly Bears
+Mox Sapphire
+Island
+Island
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Faerie Mechanist.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Mox Jet | Grizzly Bears; Mox Sapphire)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Faerie Mechanist > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Faerie Mechanist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
