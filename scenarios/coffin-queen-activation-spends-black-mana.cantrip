@@ -1,0 +1,51 @@
+# "{2}{B}, {T}: Put target creature card from a graveyard onto the battlefield under your control." Bot1 floats exactly {B}{U}{U}
+# from Mox Jet and two Islands, which pays {2}{B} in full (CR 601.2h): Mox Ruby stays untapped. Mox Jet is the only
+# black source.
+[Bot1 Deck]
+Coffin Queen
+Mox Jet
+Mox Ruby
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Act of Treason
+Mox Ruby
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coffin Queen.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Coffin Queen.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Ornithopter.Tapped = false

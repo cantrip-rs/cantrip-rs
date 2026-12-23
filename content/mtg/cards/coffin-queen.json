@@ -1,0 +1,8 @@
+{
+  "name": "Coffin Queen",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "You may choose not to untap this creature during your untap step.\n{2}{B}, {T}: Put target creature card from a graveyard onto the battlefield under your control. When this creature becomes untapped or you lose control of this creature, exile that creature."
+}
