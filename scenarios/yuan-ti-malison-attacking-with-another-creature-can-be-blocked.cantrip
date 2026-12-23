@@ -1,0 +1,30 @@
+# Yuan-Ti Malison attacks together with Memnite: it isn't attacking alone, so Bot2's Memnite may block it, and no
+# venture comes from the damage to a creature.
+
+[Bot1 Deck]
+Black Lotus
+Yuan-Ti Malison
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Yuan-Ti Malison.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yuan-Ti Malison > Bot2; Memnite > Bot2)
+Bot2.Block(Memnite > Yuan-Ti Malison)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Yuan-Ti Malison; Black Lotus
+Bot1.Dungeon = (absent)
+Bot2.Life = 19

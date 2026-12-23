@@ -1,0 +1,28 @@
+# Yuan-Ti Malison (2/1): attacking alone it can't be blocked (CR 506.5), and its combat damage to Bot2 ventures.
+
+[Bot1 Deck]
+Black Lotus
+Yuan-Ti Malison
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Yuan-Ti Malison.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yuan-Ti Malison > Bot2)
+! Bot2.Block(Memnite > Yuan-Ti Malison)
+Bot1.Modes(Tomb of Annihilation)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot2.Life = 17
