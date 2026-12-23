@@ -1,0 +1,38 @@
+# Rishadan Cutpurse {2}{U} 1/1: "When this creature enters, each opponent sacrifices a permanent of their choice unless they pay {1}."
+# Bot2 declines to pay and chooses which permanent to sacrifice: the Ornithopter, not an Island (CR 118.12a, 701.21a).
+
+[Bot1 Deck]
+Island x6
+Rishadan Cutpurse
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rishadan Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Ornithopter = (absent)

@@ -1,0 +1,38 @@
+# Rishadan Cutpurse {2}{U} 1/1: "When this creature enters, each opponent sacrifices a permanent of their choice unless they pay {1}."
+# Bot2 has an Ornithopter and two Islands and pays {1}, so nothing is sacrificed (CR 118.12a, 608.2d).
+
+[Bot1 Deck]
+Island x6
+Rishadan Cutpurse
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rishadan Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+
+[Expect]
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Rishadan Cutpurse.Power = 1
