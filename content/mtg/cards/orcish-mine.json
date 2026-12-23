@@ -1,0 +1,6 @@
+{
+  "name": "Orcish Mine",
+  "manaCost": "{1}{R}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nThis Aura enters with three ore counters on it.\nAt the beginning of your upkeep and whenever enchanted land becomes tapped, remove an ore counter from this Aura.\nWhen the last ore counter is removed from this Aura, destroy enchanted land and this Aura deals 2 damage to that land's controller."
+}
