@@ -23,6 +23,14 @@ pub fn cant_be_blocked_except_by_walls(q: &dyn Query, source: ObjectId, blocker:
     source != attacker || q.chars(blocker).has_subtype(q.words(source).subtype(Subtype::Wall))
 }
 
+/// "This creature can't be blocked as long as it's attacking alone" (CR 509.1b, 506.5) as a `CardDef::block_rules` entry: nothing may
+/// block it while it is the only attacking creature (`targets::attacking_alone`). Blocks are judged as blockers are declared, so
+/// an attacker that leaves combat before then makes it the only one, and one that leaves afterwards undoes no block. Dream
+/// Prowler, Gutter Skulker and Yuan-Ti Malison print it.
+pub fn this_cant_be_blocked_while_attacking_alone(q: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
+    source != attacker || !crate::targets::attacking_alone(q, attacker)
+}
+
 /// "This creature can't be blocked by creatures with power 3 or greater" (CR 509.1b): check current power
 /// when blockers are declared. Amrou Kithkin and April O'Neil, Kunoichi Trainee print it.
 pub fn power_three_or_greater_cant_block(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
