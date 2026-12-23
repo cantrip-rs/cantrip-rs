@@ -1,0 +1,47 @@
+# Silkwing Scout: {G}, sacrifice it - cast on turn 7 with two Forests and an Island (its {2}{U}), leaving one Island untapped: no
+# green mana, so the ability is refused (Mana: short) and the Scout stays with flying (Count 5: four lands and the Scout).
+
+[Bot1 Deck]
+Island
+Island
+Silkwing Scout
+Forest
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Silkwing Scout.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silkwing Scout.Keywords = Flying
+! Bot1.Battlefield.Silkwing Scout.Activate(Ability: Search your library; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 0
