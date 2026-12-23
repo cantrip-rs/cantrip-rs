@@ -1,0 +1,47 @@
+# Wyll with Strength-Testing Hammer attacks: Bot1 would roll one die, so it rolls two and ignores the lowest (CR 706.6). The dice show
+# 2 and 5: the result is 5. An ignored roll never happened, so one roll triggers Wyll once: a 1/1 with +5/+0 and one +1/+1 counter
+# deals 7.
+
+[Dice]
+2
+5
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Strength-Testing Hammer
+Wyll, Blade of Frontiers
+Mountain x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wyll, Blade of Frontiers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Strength-Testing Hammer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Strength-Testing Hammer.Activate(Bot1.Battlefield.Wyll, Blade of Frontiers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Wyll, Blade of Frontiers > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Wyll, Blade of Frontiers.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Wyll, Blade of Frontiers.Power = 7
