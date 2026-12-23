@@ -244,6 +244,37 @@ pub fn exile_instead_linked_apply(q: &dyn Query, asker: &Asker, proposal: &mut P
     }
 }
 
+/// The spell's card going to a graveyard as the last step of its resolution (CR 608.2n); one countered, by an effect or by the
+/// game rules for want of a legal target, goes to the graveyard as usual (CR 701.6a, 608.2b).
+fn it_would_go_to_a_graveyard_as_it_resolves(_: &dyn Query, _: &Asker, spell: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z)
+        if z.object == spell && z.is_card && z.to.is(ZoneKind::Graveyard) && z.reason == ZoneReason::Resolve)
+}
+
+fn exile_instead_linked_apply_granted(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    exile_instead_linked_apply(q, asker, proposal);
+}
+
+/// "Exile it instead of putting it into a graveyard as it resolves" (CR 614.1a, 607.2b), of a spell a triggered ability is about, by
+/// a permanent with an ability that refers to the cards exiled with it. List it first among the card's `granted_replacements` and
+/// make the effect with `exile_it_with_this_as_it_resolves`. Rod of Absorption and River Song's Diary print it.
+pub const EXILED_WITH_THIS_AS_IT_RESOLVES: GrantedReplacementDef = granted_replacement(
+    ReplacementKind::ZoneChange,
+    it_would_go_to_a_graveyard_as_it_resolves,
+    exile_instead_linked_apply_granted,
+    "exiled instead of put into a graveyard",
+)
+.text("exile it instead of putting it into a graveyard as it resolves.");
+
+/// Makes the resolving ability's card's first granted replacement (`EXILED_WITH_THIS_AS_IT_RESOLVES`) about the spell the ability is
+/// about, for as long as that spell is on the stack (CR 611.2c). Rod of Absorption and River Song's Diary use it.
+pub fn exile_it_with_this_as_it_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(spell) = item.subject else { return Ok(()) };
+    let effect = EffectKind::Replacement { card: item.ability.card, index: 0, to: Target::None, into: Target::None, value: 0 };
+    g.add_effect(item.object, spell, effect, Duration::Indefinite);
+    Ok(())
+}
+
 /// "If a card would be put into an opponent's graveyard from anywhere" (CR 614.1a, 400.3): a card, not a token or a copy of a
 /// spell (CR 108.2), going to the graveyard of a player who is an opponent of the effect's controller, from any zone - a
 /// spell resolving or countered, a creature dying, a discard, a mill. "An opponent's graveyard" is the destination's owner,
