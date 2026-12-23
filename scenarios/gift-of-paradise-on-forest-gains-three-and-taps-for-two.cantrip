@@ -1,0 +1,32 @@
+# Gift of Paradise on your Forest: the ETB gains 3 life (CR 603.6a); the granted "{T}: Add two mana of any one color" is a
+# mana ability of the Forest, so tapping it adds GG (CR 605.1a). The Lotus pays the Aura's {2}{G}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Gift of Paradise
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gift of Paradise.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 23
+Bot1.Battlefield.Forest.Activate(Ability: Add two mana; Color: Green)
+? Bot1.Mana = {G}{G}
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Gift of Paradise.AttachedTo = Forest

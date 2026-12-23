@@ -1,0 +1,38 @@
+# Gift of Paradise on Bot2's Island (CR 303.4a): the granted two-mana ability belongs to the Island, so its controller, Bot2,
+# taps it for UU. Bot1, who cast the Aura and gained the 3 life, gets no mana.
+
+[Bot1 Deck]
+Black Lotus
+Gift of Paradise
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gift of Paradise.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate(Ability: Add two mana; Color: Blue)
+? Bot2.Mana = {U}{U}
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Gift of Paradise.AttachedTo = Island
