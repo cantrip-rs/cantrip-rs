@@ -1,0 +1,80 @@
+# Defeated by Ball Lightning, Invasion of Segovia is cast as Caetus, Sea Tyrant of Segovia, 3/3. Noncreature spells Bot1
+# casts have convoke (CR 702.51a): Think Twice, {1}{U}, is paid by one Mox and a tapped Kraken. The creature spell Kraken
+# Hatchling, {U}, can't be paid by the other blue creatures. At Bot1's end step up to four creatures untap: five are
+# refused, four are chosen. Bot2's own Think Twice has no convoke: one Island and an untapped Memnite do not pay for it. A
+# turn later Bot1 untaps nothing.
+
+[Bot1 Deck]
+Invasion of Segovia
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Sapphire
+Think Twice
+Kraken Hatchling
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Think Twice
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Segovia.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Segovia)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Caetus, Sea Tyrant of Segovia.Power = 3
+? Bot1.Battlefield.Caetus, Sea Tyrant of Segovia.Toughness = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Think Twice.Cast(Convoke: Kraken Token#1)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Kraken Token#1.Tapped = true
+Bot2.Pass
+! Bot1.Hand.Kraken Hatchling.Cast(Mana: short)
+[T3 Bot1.End]
+! Bot1.Target(Bot1.Battlefield.Kraken Token#1; Bot1.Battlefield.Kraken Token#2; Bot1.Battlefield.Ball Lightning; Bot1.Battlefield.Caetus, Sea Tyrant of Segovia; Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Kraken Token#1; Bot1.Battlefield.Kraken Token#2; Bot1.Battlefield.Ball Lightning; Bot1.Battlefield.Caetus, Sea Tyrant of Segovia)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Battlefield.Forest.Activate
+[T4 Bot2.Main2]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Think Twice.Cast(Mana: short)
+[T5 Bot1.End]
+Bot1.Target()
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Kraken Token#1.Tapped = false
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Ball Lightning; Think Twice
