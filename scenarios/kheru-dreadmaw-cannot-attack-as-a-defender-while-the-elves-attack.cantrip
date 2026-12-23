@@ -1,0 +1,46 @@
+# Kheru Dreadmaw {4}{B} (4/4 Defender): it cannot attack. Two Black Lotuses and an earlier Forest pay for Elves and Dreadmaw on turn 1.
+# On turn 3 Bot1 tries to attack with Dreadmaw and is refused; Llanowar Elves (1/1, not summoning sick) attacks Bot2 unblocked, 20 goes to 19.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Llanowar Elves
+Kheru Dreadmaw
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kheru Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Attack(Kheru Dreadmaw > Bot2)
+Bot1.Attack(Llanowar Elves > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Kheru Dreadmaw.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Tapped = true

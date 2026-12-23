@@ -1,0 +1,52 @@
+# Kheru Dreadmaw: "{1}{G}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness." On turn 3
+# it is refused with {B}{B}. With {B}{B}{G} it is activated: the Dreadmaw itself, a Swamp and Bot2's Memnite are refused as the
+# sacrifice, and Bot1's Ornithopter (0/2) gives 2 life (20 to 22). {B} is left over.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Ornithopter
+Kheru Dreadmaw
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Kheru Dreadmaw.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Battlefield.Kheru Dreadmaw.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Kheru Dreadmaw.Activate
+! Bot1.Choose(Kheru Dreadmaw)
+! Bot1.Choose(Swamp)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Battlefield = Memnite
