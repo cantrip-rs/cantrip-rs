@@ -1,0 +1,34 @@
+# Shocker (1/1) attacks Bot2 on turn 3 with no blocker. The damage to Bot2 is a hit on a player, so Bot2 discards its 7
+# cards and draws 7 (CR 120.3); the 7 Islands go to the graveyard. Bot2 takes 1 (19 life).
+
+[Bot1 Deck]
+Black Lotus
+Shocker
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shocker.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Attack(Shocker > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Island; Island; Island; Island; Island; Island; Island; Island
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Island; Island; Island; Island; Island; Island; Island; Island
