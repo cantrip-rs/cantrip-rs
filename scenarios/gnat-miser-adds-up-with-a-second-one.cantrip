@@ -1,0 +1,25 @@
+# Gnat Miser: two of them reduce an opponent's maximum hand size by one each (CR 613.11): Bot2 discards three of eight cards,
+# down to five.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Gnat Miser
+Gnat Miser
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnat Miser.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gnat Miser.Cast
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 3

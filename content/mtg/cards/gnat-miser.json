@@ -1,0 +1,8 @@
+{
+  "name": "Gnat Miser",
+  "manaCost": "{B}",
+  "type": "Creature — Rat Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Each opponent's maximum hand size is reduced by one."
+}
