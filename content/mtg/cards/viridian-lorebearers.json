@@ -1,0 +1,8 @@
+{
+  "name": "Viridian Lorebearers",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{3}{G}, {T}: Target creature gets +X/+X until end of turn, where X is the number of artifacts your opponents control."
+}
