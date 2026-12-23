@@ -1,0 +1,69 @@
+# Absolver Thrull enters and destroys Bot2's Omniscience, an enchantment; Memnite is no target. The Thrull dies and
+# haunts Memnite, not Ornithopter. Memnite dies: Glorious Anthem is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Absolver Thrull
+Memnite
+Ornithopter
+Glorious Anthem
+Murder
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Glorious Anthem.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Absolver Thrull.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Omniscience)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Omniscience
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Absolver Thrull; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Absolver Thrull
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Absolver Thrull
+Bot1.Battlefield = Omniscience; Ornithopter

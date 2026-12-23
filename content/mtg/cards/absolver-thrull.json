@@ -1,0 +1,8 @@
+{
+  "name": "Absolver Thrull",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Thrull Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Haunt (When this creature dies, exile it haunting target creature.)\nWhen this creature enters or the creature it haunts dies, destroy target enchantment."
+}
