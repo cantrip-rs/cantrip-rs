@@ -1,0 +1,50 @@
+# Ion Storm: "a +1/+1 counter or a charge counter" is its controller's choice as the cost is paid (CR 601.2h by way of
+# 602.2b). Bot1 controls a Walking Ballista with a +1/+1 counter and a Chalice of the Void with a charge counter; it takes
+# the charge counter, and the Ballista keeps its own.
+
+[Bot1 Deck]
+Black Lotus
+Ion Storm
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Chalice of the Void
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ion Storm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chalice of the Void.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ion Storm.Activate(Bot2)
+Bot1.Modes(Charge)
+! Bot1.RemoveCounters(Walking Ballista: 1)
+Bot1.RemoveCounters(Chalice of the Void: 1)
+? Bot1.Battlefield.Chalice of the Void.Counters.Charge = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
