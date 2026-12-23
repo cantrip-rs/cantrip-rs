@@ -1,0 +1,54 @@
+# Vivien's Grizzly on turn 5 looks at Swamp, a land card, which is not a creature or planeswalker card. Bot1 answers yes, but a land
+# cannot be taken: nothing is revealed or put into hand and Swamp goes to the bottom, below Grizzly Bears and Island.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Plains
+Vivien's Grizzly
+Island
+Island
+Swamp
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vivien's Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Vivien's Grizzly.Activate
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Hand = Island; Island
+Bot1.Looked = Swamp
+Bot1.Library = Grizzly Bears; Island; Swamp
