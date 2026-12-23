@@ -1,0 +1,39 @@
+# Tyrant of Discord: Darksteel Citadel is an artifact, but a land too, so sacrificing it is not sacrificing a nonland permanent and
+# the process ends; the Memnite stays. Indestructible doesn't stop a sacrifice (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Tyrant of Discord
+Island x15
+
+[Bot2 Deck]
+Darksteel Citadel
+Memnite
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Tyrant of Discord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Darksteel Citadel
