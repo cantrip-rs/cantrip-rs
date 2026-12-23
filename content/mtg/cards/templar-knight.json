@@ -1,0 +1,11 @@
+{
+  "name": "Templar Knight",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Vigilance\n{W}, Tap five untapped attacking creatures you control named Templar Knight: Search your library for a legendary artifact card, put it onto the battlefield, then shuffle.\nA deck can have any number of cards named Templar Knight.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
