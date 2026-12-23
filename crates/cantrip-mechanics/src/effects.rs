@@ -3500,6 +3500,17 @@ pub fn exile_first_target_with_this(g: &mut dyn Game, item: &StackItem) -> Resul
     Ok(())
 }
 
+/// "You may exile target [object]", remembered as exiled with the ability's source (CR 607.2a, 608.2d): the target is chosen as the
+/// ability goes on the stack, whatever its controller means to do, and whether it is exiled is chosen as it resolves. A target
+/// no longer legal is not asked about (CR 608.2b). The imprint abilities of Extraplanar Lens, Mirror Golem, Mourner's Shield and
+/// Phyrexian Ingester print it.
+pub fn may_exile_first_target_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::targets::object(g, item, 0).is_some() && ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        exile_first_target_with_this(g, item)?;
+    }
+    Ok(())
+}
+
 /// "Return the exiled card(s) to the battlefield under [their] owner's control" (CR 607.2a, 110.2a): every card exiled
 /// with the ability's source, together (CR 101.4), each under its owner's control; an Aura among them chooses what it
 /// enchants as it enters (CR 303.4f). The cards are new objects (CR 400.7). Oblivion Ring, Worldgorger Dragon, Parallax
