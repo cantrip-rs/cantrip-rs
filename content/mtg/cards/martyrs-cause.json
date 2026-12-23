@@ -1,0 +1,6 @@
+{
+  "name": "Martyr's Cause",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage."
+}
