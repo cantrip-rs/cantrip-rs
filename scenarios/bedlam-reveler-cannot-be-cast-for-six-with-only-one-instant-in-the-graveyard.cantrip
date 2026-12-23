@@ -1,0 +1,55 @@
+# Bedlam Reveler, "This spell costs {1} less to cast for each instant and sorcery card in your graveyard." With only Shock in the graveyard the
+# cost is {5}{R}{R}, seven mana. On turn 5 Bot1 has six mana (three Mountains, three Moxen), so the cast is refused (CR 601.2f, 601.2h).
+# Lightning Bolt stays in hand.
+
+[Bot1 Deck]
+Bedlam Reveler
+Shock
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Bedlam Reveler.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Shock
+Bot1.Hand = Bedlam Reveler; Lightning Bolt
+Bot1.Life = 20
