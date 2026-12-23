@@ -1,0 +1,8 @@
+{
+  "name": "Chieftain en-Dal",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, attacking creatures gain first strike until end of turn."
+}
