@@ -1,0 +1,53 @@
+# Mirror Golem exiles a Shock from Bot2's graveyard: protection from instants (CR 702.16b), so Bot2's second Shock can't target it. It
+# can target Bot1's Memnite, and Bot2's Grizzly Bears, no instant, can block the Golem.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mirror Golem
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Shock
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirror Golem.Cast
+Bot1.Target(Bot2.Graveyard.Shock)
+Bot1.Accept
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Mirror Golem)
+Bot2.Hand.Shock.Cast(Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mirror Golem > Bot2)
+Bot2.Block(Grizzly Bears > Mirror Golem)
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Shock
+Bot2.Life = 20
+Bot1.Battlefield.Mirror Golem.Damage = 2
+Bot2.Graveyard = Grizzly Bears; Shock
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
