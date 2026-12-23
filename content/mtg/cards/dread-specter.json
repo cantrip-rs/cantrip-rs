@@ -1,0 +1,8 @@
+{
+  "name": "Dread Specter",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature blocks or becomes blocked by a nonblack creature, destroy that creature at end of combat."
+}

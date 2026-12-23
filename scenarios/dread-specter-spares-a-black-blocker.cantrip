@@ -1,0 +1,35 @@
+# Barrier of Bones is black, so nothing triggers when it blocks Dread Specter, and with toughness 3 it survives the 2
+# damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Dread Specter
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Barrier of Bones
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dread Specter.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Barrier of Bones.Cast
+? Bot2.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dread Specter > Bot2)
+Bot2.Block(Barrier of Bones > Dread Specter)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Barrier of Bones.Damage = 2
