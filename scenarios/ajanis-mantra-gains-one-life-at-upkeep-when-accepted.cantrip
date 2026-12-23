@@ -1,0 +1,43 @@
+# Ajani's Mantra ({1}{W}): "At the beginning of your upkeep, you may gain 1 life." Bot1 casts it on turn 1 (Mox Pearl and Plains). Accepts at
+# the turn 3 upkeep (20 -> 21) and declines at the turn 5 upkeep: stays 21.
+
+[Bot1 Deck]
+Mox Pearl
+Ajani's Mantra
+Plains
+Island
+Island
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Mantra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T5 Bot1.Upkeep]
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
