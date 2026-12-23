@@ -1,0 +1,56 @@
+# "Put into your graveyard from your library": Thought Scour mills Bot2's Memnite and nothing triggers. The next one mills a creature card
+# of Bot1's and makes one 2/2 black Zombie, which Bot2's Snuff Out, unable to target a black creature, may not destroy.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Sidisi, Brood Tyrant
+Thought Scour
+Thought Scour
+Mox Sapphire
+Island x4
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Snuff Out
+Swamp
+Island x4
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Sidisi, Brood Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island; Memnite
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+! Bot2.Hand.Snuff Out.Cast(Bot1.Battlefield.Zombie Token; Ability: Pay 4 life)
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Count = 5

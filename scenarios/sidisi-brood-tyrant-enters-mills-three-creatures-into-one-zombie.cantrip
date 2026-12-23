@@ -1,0 +1,42 @@
+# Sidisi's "Whenever Sidisi enters or attacks, mill three cards" (CR 701.17a): the three Grizzly Bears milled from the library
+# are one batch of creature cards put into Bot1's graveyard from its library, so "one or more" makes one 2/2 Zombie (CR 603.2c),
+# not three.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Sidisi, Brood Tyrant
+Plains x2
+Grizzly Bears x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sidisi, Brood Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard = Grizzly Bears; Grizzly Bears; Grizzly Bears
+Bot1.Battlefield.Count = 6
+Bot1.Hand.Count = 2
+Stack.Count = 0
