@@ -1,0 +1,67 @@
+# Trigon of Thought: "{2}, {T}, Remove a charge counter from this artifact: Draw a card." (CR 602.2b, 118.3) One counter goes each
+# time, as a cost. After three draws there is none and the cost can't be paid, though {2} is ready.
+
+[Bot1 Deck]
+Trigon of Thought
+Black Lotus
+Sol Ring
+Mox Ruby
+Mox Pearl
+Forest
+Swamp
+Island x3
+Storm Crow
+Mountain
+Grizzly Bears
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trigon of Thought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Trigon of Thought.Activate(Ability: Remove a charge)
+? Bot1.Mana =
+? Bot1.Battlefield.Trigon of Thought.Counters.Charge = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Swamp
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Trigon of Thought.Activate(Ability: Remove a charge)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Swamp
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Trigon of Thought.Activate(Ability: Remove a charge)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Trigon of Thought.Activate(Ability: Remove a charge; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Trigon of Thought.Counters.Charge = (absent)
+Bot1.Hand = Grizzly Bears; Island; Island; Island; Mountain; Storm Crow; Swamp
