@@ -1,0 +1,29 @@
+# Callous Bloodmage, ETB mode 2: "You draw a card and you lose 1 life." Bot1 draws the 8th card of its library, Savannah Lions,
+# so the hand is four Plains plus the Lions (5 cards) and life 19. No token and Bot2 is untouched.
+[Bot1 Deck]
+Black Lotus
+Callous Bloodmage
+Swamp
+Plains x4
+Savannah Lions
+Plains x20
+[Bot2 Deck]
+Plains x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Callous Bloodmage.Cast
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Hand.Savannah Lions.Power = 2
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Pest Token = (absent)
+Bot2.Life = 20

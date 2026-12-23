@@ -1,0 +1,8 @@
+{
+  "name": "Callous Bloodmage",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Warlock",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, choose one —\n• Create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\"\n• You draw a card and you lose 1 life.\n• Exile target player's graveyard."
+}

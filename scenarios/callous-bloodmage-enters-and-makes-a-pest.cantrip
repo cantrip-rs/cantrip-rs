@@ -1,0 +1,29 @@
+# Callous Bloodmage, ETB "choose one" mode 1: Bot1 pays {2}{B} with Black Lotus (3 black mana) and makes a 1/1 Pest token. Bot1 keeps
+# its life; the battlefield is Swamp, Bloodmage and the Pest (Lotus was sacrificed).
+[Bot1 Deck]
+Black Lotus
+Callous Bloodmage
+Swamp
+Plains x4
+Savannah Lions
+Plains x20
+[Bot2 Deck]
+Plains x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Callous Bloodmage.Cast
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Pest Token.Power = 1
+Bot1.Battlefield.Pest Token.Toughness = 1
+Bot1.Battlefield.Callous Bloodmage.Power = 2
+Bot1.Hand.Count = 4
