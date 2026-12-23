@@ -1,0 +1,67 @@
+# Fearless Pup (1/1 first strike, {R}; Boast {2}{R}: +2/+0 until end of turn). On turn 7 Bot1 has four Mountains and Sol Ring.
+# Before the attack, a boast is refused with a Mountain's R and Sol Ring's two in the pool (enough for the cost): it has not
+# attacked this turn. After the attack one boast with three Mountains makes it 3/1 and deals 3 to Bot2 (20 to 17). On turn 8 it
+# is 1/1 again: the bonus ended at cleanup (CR 602.2, 611.2a, 508.1).
+[Bot1 Deck]
+Sol Ring
+Fearless Pup
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Fearless Pup.Activate
+Bot1.Attack(Fearless Pup > Bot2)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Fearless Pup.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fearless Pup.Power = 3
+? Bot1.Battlefield.Fearless Pup.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Fearless Pup.Power = 1
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Fearless Pup.Power = 1
+Bot1.Battlefield.Fearless Pup.Toughness = 1
