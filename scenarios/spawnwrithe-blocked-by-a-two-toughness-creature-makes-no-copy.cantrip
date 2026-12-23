@@ -1,0 +1,53 @@
+# Spawnwrithe (2/2, trample) attacks on turn 7 into Bot2's Ornithopter (0/2). Its 2 damage is all assigned to the Ornithopter, lethal for
+# it, so no combat damage reaches Bot2 (life stays 20) and the trigger, which needs damage to a player, does not happen: Bot1 keeps one
+# Spawnwrithe and the Ornithopter dies.
+
+[Bot1 Deck]
+Spawnwrithe
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Spawnwrithe.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Spawnwrithe > Bot2)
+Bot2.Block(Ornithopter > Spawnwrithe)
+[T7 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Spawnwrithe
