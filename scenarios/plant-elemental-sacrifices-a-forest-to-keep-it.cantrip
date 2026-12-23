@@ -1,0 +1,30 @@
+# Plant Elemental's entry trigger: Bot1 pays by sacrificing the Forest in play, so the Elemental stays and the Forest
+# goes to the graveyard. Black Lotus pays {1}{G} with its green mana (CR 608.2c, 118.12, 701.21a).
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Plant Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plant Elemental.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Plant Elemental.Power = 3
+Bot1.Graveyard = Forest; Black Lotus
+Bot1.Hand = Forest; Island; Island; Island

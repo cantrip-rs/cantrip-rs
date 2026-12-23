@@ -1,0 +1,34 @@
+# Bot1 bounces Plant Elemental with Unsummon in response to its entry trigger. The trigger still asks whether to
+# sacrifice a Forest; paying sacrifices the Forest, and nothing else is lost because the Elemental is in hand
+# (CR 608.2c, 113.7a, 701.21a). Black Lotus's blue pays Unsummon from the pool.
+[Bot1 Deck]
+Forest
+Black Lotus
+Plant Elemental
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Plant Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Plant Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Plant Elemental = (absent)
+Bot1.Hand = Plant Elemental; Island; Island; Island
+Bot1.Graveyard = Forest; Unsummon; Black Lotus
