@@ -1,0 +1,31 @@
+# Tinybones, Trinket Thief: the trigger needs an opponent's discard. Turn 3 Bot1 casts Hymn to Tourach on itself, discarding two Swamps
+# from its own hand. Tinybones's end step trigger finds no opponent discard, so Bot1 neither draws nor loses life: Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tinybones, Trinket Thief
+Hymn to Tourach
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tinybones, Trinket Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hymn to Tourach.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20

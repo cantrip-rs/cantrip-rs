@@ -1,0 +1,74 @@
+# Tinybones, Trinket Thief: "{4}{B}{B}: Each opponent with no cards in hand loses 10 life." Turn 1 Bot1 casts Tinybones ({1}{B}) with a Black Lotus and a
+# Swamp. Bot2 holds seven Black Lotus, casts them all on its turn 2 and plays the Island it draws; on turn 4 it plays the Island it draws, so its
+# hand is empty on turn 5. Bot1 then sacrifices its second Lotus and taps three Swamps for {4}{B}{B}: Bot2 loses 10 (20 to 10), Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tinybones, Trinket Thief
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x16
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tinybones, Trinket Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Tinybones, Trinket Thief.Activate(Ability: Each opponent with no cards)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot2.Life = 10
+? Bot1.Life = 20

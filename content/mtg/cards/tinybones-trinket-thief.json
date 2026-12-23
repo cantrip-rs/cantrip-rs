@@ -1,0 +1,8 @@
+{
+  "name": "Tinybones, Trinket Thief",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Skeleton Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "At the beginning of each end step, if an opponent discarded a card this turn, you draw a card and you lose 1 life.\n{4}{B}{B}: Each opponent with no cards in hand loses 10 life."
+}

@@ -1,0 +1,31 @@
+# Tinybones, Trinket Thief: "{4}{B}{B}: Each opponent with no cards in hand loses 10 life." Turn 1 Bot1 taps three Black Lotuses for 9 black
+# mana, casts Tinybones (2) and activates the ability (6). Bot2 still holds its seven Islands, so it is not an opponent with no cards in hand:
+# Bot2 stays at 20 with 7 cards, and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Tinybones, Trinket Thief
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tinybones, Trinket Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tinybones, Trinket Thief.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+? Bot2.Life = 20
+? Bot1.Life = 20

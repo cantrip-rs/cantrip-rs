@@ -1,0 +1,32 @@
+# Tinybones, Trinket Thief: "At the beginning of each end step, if an opponent discarded a card this turn, you draw a card and you lose 1
+# life." Turn 1 Bot1 casts Tinybones with a Black Lotus. Turn 3 Bot1 casts Hymn to Tourach on Bot2 (two cards at random, Bot2 at 8 cards
+# after its draw). At the turn 3 end step Bot1 draws and loses 1: 20 to 19. Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tinybones, Trinket Thief
+Hymn to Tourach
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tinybones, Trinket Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hymn to Tourach.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Life = 20
