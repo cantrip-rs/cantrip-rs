@@ -1,0 +1,43 @@
+# Goblin Arsonist: "When this creature dies, you may have it deal 1 damage to any target" (CR 603.10a, 120.3). Bot1 casts it on turn 1
+# and Bolts it on turn 3; the trigger targets Bot2 and Bot1 accepts the optional 1 damage, so Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Goblin Arsonist
+Lightning Bolt
+Island
+Island
+Island
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Arsonist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Arsonist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
