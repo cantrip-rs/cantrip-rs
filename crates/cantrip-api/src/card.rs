@@ -6477,7 +6477,7 @@ impl CardTable {
         // band of their own are named there.
         let (mut rule_base, mut rule_places) = (Vec::with_capacity(cards.len()), Vec::new());
         for card in &cards {
-            assert!(card.delayed.len() <= usize::from(AbilityRef::AMONG_EXILED - AbilityRef::DELAYED), "{}: too many delayed abilities to name", card.name);
+            assert!(card.delayed.len() <= usize::from(AbilityRef::FORETOLD_FOR_LESS - AbilityRef::DELAYED), "{}: too many delayed abilities to name", card.name);
             let counts = RuleList::ALL.iter().map(|&kind| if kind.banded() { 0 } else { kind.count(card) });
             if counts.clone().all(|n| n == 0) {
                 rule_base.push(u32::MAX);

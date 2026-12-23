@@ -1923,6 +1923,9 @@ A spell cast by a permission may be paid for with life equal to its mana value r
 the cost a permission names instead may be defined the same way (`PlayGrant::x_is_mana_value`, `PlayGrant::instead_for`: Hama,
 the Bloodbender's "waterbending {X} rather than paying its mana cost, where X is its mana value"): read of the face cast as its
 total cost is determined (CR 601.2f, 709.3a, 716.3a), never of the card where it is, so a split card's half costs its own.
+A permission for a foretold card says so (`PlayGrant::foretell`, CR 702.143a) and is named as one (`AbilityRef::is_foretold`), which
+is what "if this spell was foretold" asks of the cast. Its cost is the card's own foretell cost, or the mana cost of the face
+cast reduced (`Foretell::ManaCostLess`, Ethereal Valkyrie); a card with both has a permission for each.
 A permission may give harmonize (`PlayGrant::harmonize`, CR 702.180a: Songcrafter Mage): the card's mana cost, or the one `instead` names, with
 the creature to tap for its power chosen as the cost is chosen (`pay::chosen::HARMONIZE`, as a printed harmonize way's is), and the spell
 exiled as it leaves the stack, as flashback is; it is an alternative cost, so no other goes with it.

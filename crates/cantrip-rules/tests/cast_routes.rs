@@ -2285,6 +2285,41 @@ fn an_overload_or_bestow_cost_is_open_by_each_permission_that_names_no_cost() {
     }
 }
 
+/// CR 702.143a, 118.7a, 712.8b: "its foretell cost is its mana cost reduced by {N}" is an alternative cost worked out from the
+/// mana cost of the face cast, less N generic mana and never below nothing; so no overload cost is open beside it (CR 118.9a).
+#[test]
+fn a_foretell_cost_of_the_mana_cost_reduced_is_worked_out_from_the_face_cast() {
+    // Each case: the card, the way it is cast, the reduction, and the mana it then takes.
+    let cases = [
+        ("Route Probe", 0, 0, 2),
+        ("Route Probe", 0, 1, 1),
+        ("Route Probe", 0, 2, 0),
+        ("Route Probe", 0, 3, 0),
+        ("Route Adventure Probe", 0, 1, 1),
+        ("Route Adventure Probe", WAY_ADVENTURE, 0, 1),
+        ("Route Adventure Probe", WAY_ADVENTURE, 1, 0),
+    ];
+    for (name, way, less, owed) in cases {
+        for pool in 0..=2 {
+            let (mut game, spell) = game_with(name, Zone::exile, pool);
+            let source = put(&mut game, "Route Permission Source", ME);
+            game.state.permission_push(permission(spell, source, PlayGrant { foretell: Foretell::ManaCostLess(less), ..PlayGrant::CAST }));
+            game.run();
+            let option = offered_way(&game, spell, way, Some(source)).expect("offered whatever it costs");
+            assert_eq!(looks(&game, &option), pool >= owed, "{name}, way {way}, less {less}, {pool} mana");
+            assert_eq!(pays(&mut game, &option), pool >= owed, "{name}, way {way}, less {less}, {pool} mana: paid");
+            if pool >= owed {
+                assert_eq!(game.state.player(ME).pool.0[Mana::C as usize], u32::from(pool - owed), "{name}, way {way}, less {less}: what is left");
+            }
+        }
+    }
+    let (mut game, spell) = game_with("Route Overloader", Zone::exile, 4);
+    let source = put(&mut game, "Route Permission Source", ME);
+    game.state.permission_push(permission(spell, source, PlayGrant { foretell: Foretell::ManaCostLess(2), ..PlayGrant::CAST }));
+    game.run();
+    assert!(offered_way(&game, spell, WAY_OVERLOAD, Some(source)).is_none(), "no second alternative cost");
+}
+
 /// CR 118.8, 118.9d, 601.2f: what a permission adds that is no mana is owed with an overload or a bestow cost: without the
 /// artifact to return to hand, the cast, offered whatever it costs, looks unpayable, and tried it can't be paid.
 #[test]

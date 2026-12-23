@@ -3127,6 +3127,12 @@ impl AbilityRef {
     /// [this]" (`Playable::ExiledWith`), as a play or cast by it is made by (`Grant`). One ability may give that beside a permission
     /// for one card (Court of Locthwain's, CR 601.3), and a card both cover is cast by the one its caster chooses (CR 601.2b).
     pub const AMONG_EXILED: u8 = 159;
+    /// Before it, no card's delayed ability either: a permission to cast a foretold card for its foretell cost (CR 702.143a,
+    /// `Foretell::Printed`), as a cast by it is made by (`Grant`), which is how "if this spell was foretold" knows it.
+    pub const FORETOLD: u8 = 158;
+    /// And one to cast it for the other foretell cost an effect gave it (`Foretell::ManaCostLess`): a card may have both, and
+    /// its owner chooses which to cast it for (CR 601.2b).
+    pub const FORETOLD_FOR_LESS: u8 = 157;
     /// The band a card's rules beside its abilities are named in, each a static ability of the card (or, for a list of
     /// what a resolved spell or ability of it does for a duration, that effect's rule) with no place in an ability list:
     /// the kth of them, counted through the kinds of `cantrip_api::RuleList` in order and each kind's list in order
@@ -3299,7 +3305,22 @@ impl AbilityRef {
     }
 
     pub fn is_delayed(self) -> bool {
-        self.index >= AbilityRef::DELAYED && self.index != AbilityRef::AMONG_EXILED && self.as_rule().is_none()
+        self.index >= AbilityRef::DELAYED && !(AbilityRef::FORETOLD_FOR_LESS..=AbilityRef::AMONG_EXILED).contains(&self.index) && self.as_rule().is_none()
+    }
+
+    /// The permission an ability of `card` gave to cast a foretold card for its own foretell cost (`FORETOLD`).
+    pub fn foretold(card: CardId) -> AbilityRef {
+        AbilityRef { card, index: AbilityRef::FORETOLD }
+    }
+
+    /// The permission an ability of `card` gave to cast a foretold card for its mana cost reduced (`FORETOLD_FOR_LESS`).
+    pub fn foretold_for_less(card: CardId) -> AbilityRef {
+        AbilityRef { card, index: AbilityRef::FORETOLD_FOR_LESS }
+    }
+
+    /// Whether this is a permission to cast a foretold card for a foretell cost (CR 702.143a).
+    pub fn is_foretold(self) -> bool {
+        matches!(self.index, AbilityRef::FORETOLD | AbilityRef::FORETOLD_FOR_LESS)
     }
 
     /// The permission an ability of `card` gave to play cards exiled with an object (`AMONG_EXILED`).

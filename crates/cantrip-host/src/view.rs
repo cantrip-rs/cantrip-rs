@@ -1637,6 +1637,10 @@ impl<'a> Projector<'a> {
                 text.push_str(&format!(", a spell by waterbending {instead}"));
             }
         }
+        // A foretell cost an effect gave the card (CR 702.143a), beside or instead of the one it prints.
+        if let Foretell::ManaCostLess(less) = grant.foretell {
+            text.push_str(&format!(", a spell for its mana cost reduced by {{{less}}}"));
+        }
         if grant.lands && grant.enters_tapped && land {
             text.push_str(", a land enters tapped");
         }

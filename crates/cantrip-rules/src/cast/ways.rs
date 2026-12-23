@@ -128,7 +128,7 @@ impl Route {
     /// (CR 118.9a). Flashback a permission gives is one too, though its cost is the mana cost (CR 702.34a; Snapcaster
     /// Mage's ruling).
     pub(super) fn imposes(&self) -> bool {
-        self.terms.instead.is_some() || self.terms.life_for_mana_value || self.terms.flashback || self.terms.harmonize
+        self.terms.instead.is_some() || matches!(self.terms.foretell, Foretell::ManaCostLess(_)) || self.terms.life_for_mana_value || self.terms.flashback || self.terms.harmonize
     }
 
     /// The mana it has the face cast for, before what the cast adds: what it names instead, or the face's mana cost.
@@ -145,7 +145,16 @@ impl Route {
     /// `PlayGrant::x_is_mana_value`, Hama's), as life equal to its mana value is (`life_for_mana_value`) - an {X} the text
     /// defines (`ManaCost::x_defined`).
     pub(crate) fn instead(&self, face: &CardDef) -> Option<ManaCost> {
-        self.terms.instead_for(face.cost.mana_value())
+        self.instead_and_x_less(face).map(|(cost, _)| cost)
+    }
+
+    /// [`Route::instead`], and what a reduction of it leaves for an {X} of it once its generic mana is gone (`CastTerms::less`):
+    /// a foretell cost that is the face's own mana cost reduced (`Foretell::ManaCostLess`).
+    fn instead_and_x_less(&self, face: &CardDef) -> Option<(ManaCost, u32)> {
+        match self.terms.foretell {
+            Foretell::ManaCostLess(less) => face.has_cost.then(|| reduced_by(face.cost, u32::from(less))),
+            Foretell::No | Foretell::Printed => self.terms.instead_for(face.cost.mana_value()).map(|cost| (cost, 0)),
+        }
     }
 }
 
@@ -884,8 +893,10 @@ impl Way {
         debug_assert!(paid_by.is_none() || (!route.imposes() && way.is_none()), "an alternative cost beside another");
         // What it names instead, for the face cast (CR 601.2b, 601.2f): "waterbending {X} ..., where X is its mana value" is
         // that face's mana value (Hama, the Bloodbender, CR 107.3c, 709.3a).
+        let (instead, less) = if route.life() { Some((ManaCost::ZERO, 0)) } else { route.instead_and_x_less(self.face) }.unzip();
         let terms = CastTerms {
-            instead: if route.life() { Some(ManaCost::ZERO) } else { route.instead(self.face) },
+            instead,
+            less: less.unwrap_or(0),
             any_type: route.terms.any_type,
             any_color: route.terms.any_color,
             more: u32::from(route.terms.more),
