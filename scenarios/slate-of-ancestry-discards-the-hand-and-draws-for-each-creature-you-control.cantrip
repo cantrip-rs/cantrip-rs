@@ -1,0 +1,63 @@
+# Slate of Ancestry: "{4}, {T}, Discard your hand: Draw a card for each creature you control." (CR 602.2b, 701.9a) {3} is too
+# little. The Swamp in hand is discarded as a cost; Bot1's Memnite and Ornithopter draw two. Bot1's Mox and Bot2's creature don't
+# count.
+
+[Bot1 Deck]
+Slate of Ancestry
+Black Lotus
+Sol Ring
+Memnite
+Ornithopter
+Mox Pearl
+Forest
+Swamp
+Storm Crow
+Grizzly Bears
+Watchwolf
+Island x9
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Slate of Ancestry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Slate of Ancestry.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Slate of Ancestry.Activate
+? Bot1.Mana =
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Slate of Ancestry.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Storm Crow
+Bot1.Graveyard = Swamp; Black Lotus

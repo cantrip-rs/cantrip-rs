@@ -1,0 +1,6 @@
+{
+  "name": "Slate of Ancestry",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}, Discard your hand: Draw a card for each creature you control."
+}
