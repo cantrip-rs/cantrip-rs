@@ -1,0 +1,66 @@
+# Weed Strangle destroys Bot2's Giant Spider (2/4). Bot1 wins the clash with Grizzly Bears against Shock and gains 4 life, the
+# Spider's toughness, not its power. {R}{R}{R}{W}{U} can't pay {3}{B}{B}; {B}{B} and three others pay it exactly. A Mox is no
+# target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Memnite
+Mox Jet
+Mox Jet
+Weed Strangle
+Mox Ruby
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Giant Spider
+Island x5
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Weed Strangle.Cast(Memnite; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Giant Spider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Hand.Weed Strangle.Cast(Mox Emerald)
+Bot1.Hand.Weed Strangle.Cast(Giant Spider)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Giant Spider; Black Lotus
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Graveyard = Weed Strangle; Black Lotus
