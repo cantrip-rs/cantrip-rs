@@ -1,0 +1,28 @@
+# You Find a Cursed Idol, Steal Its Eyes: "Create a Treasure token and venture into the dungeon." Bot1 gets one Treasure
+# and enters the Tomb of Annihilation (CR 701.49a), whose first room takes 1 life from each player.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+You Find a Cursed Idol
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.You Find a Cursed Idol.Cast
+Bot1.Modes(Steal Its Eyes)
+Bot1.Modes(Tomb of Annihilation)
+? Bot1.Battlefield = Mox Emerald; Mox Ruby; Treasure Token
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Life = 19
+Bot2.Life = 19
