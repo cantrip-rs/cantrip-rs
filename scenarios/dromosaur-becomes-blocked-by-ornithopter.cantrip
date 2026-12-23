@@ -1,0 +1,31 @@
+# Dromosaur blocked by one Ornithopter: it gets +2/-2 until end of turn, so it is 4/1 while blocked and back to 2/3 at cleanup (CR 509.3c, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Dromosaur
+Mountain x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dromosaur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dromosaur > Bot2)
+Bot2.Block(Ornithopter > Dromosaur)
+? Bot1.Battlefield.Dromosaur.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dromosaur.Power = 4
+? Bot1.Battlefield.Dromosaur.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dromosaur.Power = 2
+? Bot1.Battlefield.Dromosaur.Toughness = 3
