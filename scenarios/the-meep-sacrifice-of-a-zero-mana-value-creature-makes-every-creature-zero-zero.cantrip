@@ -1,0 +1,47 @@
+# The Meep: "you may sacrifice another creature ... X/X, where X is the sacrificed creature's mana value." Bot1 sacrifices Memnite,
+# which has mana value 0 but power 1 (CR 202.3, 608.2h). X is 0, so The Meep and Grizzly Bears become 0/0 and die: three cards in
+# Bot1's graveyard. Had X used Memnite's power, both would be 1/1 and survive. The Meep deals no damage (Bot2 stays at 20).
+
+[Bot1 Deck]
+Memnite
+Swamp
+Forest
+Grizzly Bears
+The Meep
+Swamp
+Swamp
+Swamp x25
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.The Meep.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Attack(The Meep > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.The Meep = (absent)
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot1.Graveyard.Count = 3
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Life = 20
