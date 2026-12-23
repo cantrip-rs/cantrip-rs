@@ -1,0 +1,34 @@
+# Bot1 bounces Rogue Elephant with Unsummon in response to its entry trigger. The trigger still asks for a Forest to
+# sacrifice; paying sacrifices it, and the Elephant is in hand (CR 608.2c, 113.7a, 701.21a). Black Lotus's blue pays
+# Unsummon from the pool.
+[Bot1 Deck]
+Forest
+Black Lotus
+Rogue Elephant
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rogue Elephant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Rogue Elephant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Rogue Elephant = (absent)
+Bot1.Hand = Rogue Elephant; Island; Island; Island
+Bot1.Graveyard = Forest; Unsummon; Black Lotus

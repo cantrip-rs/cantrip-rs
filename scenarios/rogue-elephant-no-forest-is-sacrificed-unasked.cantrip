@@ -1,0 +1,27 @@
+# Rogue Elephant's entry trigger with no Forest in play: nothing can be sacrificed, so the Elephant is sacrificed without
+# a question (CR 608.2c, 118.3, 701.21a). Black Lotus pays {G}; the leftover green mana needs an extra pass pair.
+[Bot1 Deck]
+Black Lotus
+Rogue Elephant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rogue Elephant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Rogue Elephant = (absent)
+Bot1.Graveyard = Rogue Elephant; Black Lotus
+Bot1.Hand = Island; Island; Island; Island; Island

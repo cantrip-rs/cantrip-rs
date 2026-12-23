@@ -1,0 +1,26 @@
+# Rogue Elephant's entry trigger: Bot1 pays by sacrificing the Forest in play, so the Elephant stays and the Forest
+# goes to the graveyard. The Forest taps for {G} to cast it (CR 608.2c, 118.12, 701.21a).
+[Bot1 Deck]
+Forest
+Rogue Elephant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rogue Elephant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Rogue Elephant.Power = 3
+Bot1.Graveyard = Forest
+Bot1.Hand = Island; Island; Island; Island; Island
