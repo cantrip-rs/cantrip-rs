@@ -121,7 +121,7 @@ pub(crate) fn expand_specs(state: &GameState, controller: PlayerId, specs: &[Tar
     let mut out = Vec::with_capacity(specs.len());
     for (i, spec) in specs.iter().enumerate() {
         if spec.max == TargetSpec::EACH_OPPONENT {
-            let each = TargetSpec { min: 0, max: 1, ..*spec };
+            let each = TargetSpec { min: spec.min.min(1), max: 1, ..*spec };
             out.extend(state.seats().filter(|&p| p != controller).map(|p| (each, Some(p), i as u8)));
         } else {
             out.push((*spec, None, i as u8));
