@@ -1,0 +1,57 @@
+# Abigale, Eloquent First-Year makes Katilda lose all abilities. The ability that sets its power and toughness (CR
+# 604.3) is gone, so they are 0 (CR 208.2a), and Holy Strength leaves Katilda a 1/2 that no Spirit or enchantment makes
+# bigger.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Katilda, Dawnhart Martyr
+Holy Strength
+Abigale, Eloquent First-Year
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Katilda, Dawnhart Martyr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Katilda, Dawnhart Martyr)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Katilda, Dawnhart Martyr.Power = 3
+? Bot1.Battlefield.Katilda, Dawnhart Martyr.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Katilda, Dawnhart Martyr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Katilda, Dawnhart Martyr.Power = 1
+Bot1.Battlefield.Katilda, Dawnhart Martyr.Toughness = 2
+Bot1.Battlefield.Katilda, Dawnhart Martyr.ProtectionFromSubtypes = (absent)

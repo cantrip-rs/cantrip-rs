@@ -1,0 +1,52 @@
+# Artificial Evolution changes Spirit to Elf in Katilda's text and type line (CR 612.2): Katilda is an Elf Warlock that
+# counts Elves, itself and Llanowar Elves, and is 2/2.
+
+[Bot1 Deck]
+Gleemox x5
+Katilda, Dawnhart Martyr
+Llanowar Elves
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Katilda, Dawnhart Martyr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Katilda, Dawnhart Martyr.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Katilda, Dawnhart Martyr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Katilda, Dawnhart Martyr.Subtypes = Elf; Warlock
+Bot1.Battlefield.Katilda, Dawnhart Martyr.Power = 2
+Bot1.Battlefield.Katilda, Dawnhart Martyr.Toughness = 2
