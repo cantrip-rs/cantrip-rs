@@ -1,0 +1,44 @@
+# Enemy of Enlightenment, three players: on Bot1's turn 7 it enters as a 5/5 flyer. Bot2 and Bot3 each hold seven cards (Bot1's own
+# hand is not counted), so it gets -14/-14 and dies at once as a state-based action (CR 704.5f). Surviving needs fewer than five
+# opponent cards, which a normal game of this deck does not reach, so this checks the death; the upkeep discard is not reached.
+
+[Bot1 Deck]
+Black Lotus
+Enemy of Enlightenment
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Enemy of Enlightenment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Enemy of Enlightenment; Black Lotus
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7

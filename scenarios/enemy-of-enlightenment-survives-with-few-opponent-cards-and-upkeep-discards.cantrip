@@ -1,0 +1,68 @@
+# Enemy of Enlightenment (5/5 flying, -1/-1 for each card in opponents' hands): Bot2 casts two Memnites (cost 0) on each of turns 2 and 4,
+# so it holds three cards when Bot1 casts Enemy on turn 5 (Black Lotus BBB and three Swamps, {5}{B}). The Enemy is a 2/2 and survives.
+# At Bot1's turn-7 upkeep it makes each player discard a card: Bot1 discards a Swamp, Bot2 draws on turn 6 (four cards), then discards a Memnite, leaving three; its graveyard has one card.
+
+[Bot1 Deck]
+Black Lotus
+Enemy of Enlightenment
+Swamp x20
+
+[Bot2 Deck]
+Memnite x7
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Enemy of Enlightenment.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Choose(Swamp)
+Bot2.Choose(Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Life = 20
+Bot2.Hand.Count = 3
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Enemy of Enlightenment.Keywords = Flying
+Bot1.Battlefield.Enemy of Enlightenment.Power = 2
+Bot1.Battlefield.Enemy of Enlightenment.Toughness = 2

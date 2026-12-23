@@ -1,0 +1,52 @@
+# Enemy of Enlightenment (5/5 flying, -1/-1 for each card in opponents' hands, CR 704.5f): Bot2 holds exactly five cards when Bot1
+# casts it on turn 5 (Black Lotus BBB and three Swamps, {5}{B}): one Memnite cast on each of turns 2 and 4 with an Island played each time.
+# Its toughness is 5 - 5 = 0, so it dies at once. Bot1 holds four cards then, so counting its own hand would not give 0.
+
+[Bot1 Deck]
+Black Lotus
+Enemy of Enlightenment
+Swamp x20
+
+[Bot2 Deck]
+Memnite x7
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Enemy of Enlightenment.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Enemy of Enlightenment; Black Lotus
+Bot1.Battlefield.Count = 3
+Bot2.Hand.Count = 5
