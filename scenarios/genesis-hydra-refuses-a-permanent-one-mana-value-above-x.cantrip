@@ -1,0 +1,39 @@
+# Genesis Hydra with X=2 reveals the top two cards: Wind Drake has mana value 3, one above X, so Bot1 cannot put it onto the battlefield, and Bot1
+# declines. The rest is shuffled back, so the library keeps all six cards.
+
+[Bot1 Deck]
+Genesis Hydra
+Black Lotus
+Mox Sapphire
+Island
+Island
+Island
+Island
+Wind Drake
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Genesis Hydra.Cast(X: 2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+! Bot1.Choose(Wind Drake)
+Bot1.Choose()
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Wind Drake = (absent)
+Bot1.Battlefield.Genesis Hydra.Power = 2
+Bot1.Library.Count = 6
