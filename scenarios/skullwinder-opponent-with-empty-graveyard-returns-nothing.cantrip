@@ -1,0 +1,49 @@
+# Skullwinder: the chosen opponent has no card in their graveyard, so the second return has nothing to return. Bot1's graveyard is
+# the same as in the first scenario (Memnite, Lightning Bolt, Black Lotus); Bot1 returns Memnite, and Bot2 (which never cast
+# Black Lotus) has no card to choose, so its graveyard stays empty and nothing else moves.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Skullwinder
+Forest
+Forest
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Skullwinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest; Island; Memnite
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Skullwinder.Power = 1
+Bot2.Graveyard.Count = 0
