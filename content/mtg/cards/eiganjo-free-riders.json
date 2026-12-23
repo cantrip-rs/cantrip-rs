@@ -1,0 +1,11 @@
+{
+  "name": "Eiganjo Free-Riders",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, return a white creature you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
