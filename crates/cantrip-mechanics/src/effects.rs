@@ -790,15 +790,21 @@ pub fn put_loyalty_counter_on_each_planeswalker_you_control(g: &mut dyn Game, it
     Ok(())
 }
 
+/// The creatures `player` controls with a +1/+1 counter on them, as the ability resolves (CR 122.1, 608.2h). Armorcraft Judge and
+/// Dai Li Agents count them, Chronicler of Heroes asks for one, Inspiring Call counts them and gives those same ones
+/// indestructible.
+pub fn creatures_you_control_with_plus_one_counters(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
+    q.permanents_of(player)
+        .into_iter()
+        .filter(|&id| q.chars(id).is(CardType::Creature) && q.obj(id).counters(CounterKind::PlusOne) > 0)
+        .collect()
+}
+
 /// "Put a +1/+1 counter on each creature you control that has a +1/+1 counter on it": the creatures `item`'s controller controls
 /// as it resolves with one on them (CR 608.2h), all at once (CR 608.2, 101.4: one event). Edgar, Moonlit Sovereign and Slurrk,
 /// All-Ingesting print it.
 pub fn plus_one_counter_on_each_creature_you_control_with_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures: Vec<ObjectId> = g
-        .permanents_of(item.controller)
-        .into_iter()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && g.obj(id).counters(CounterKind::PlusOne) > 0)
-        .collect();
+    let creatures = creatures_you_control_with_plus_one_counters(g, item.controller);
     counters_on_each(g, &creatures, CounterKind::PlusOne, 1);
     Ok(())
 }
@@ -1332,8 +1338,8 @@ pub fn draw_then_put_two_back(g: &mut dyn Game, item: &StackItem, n: u32) -> Res
 
 /// "[Player] chooses N cards from their hand and puts them on top of their library in any order" (CR 608.2d, 401.4): the cards are
 /// chosen together (as many as the hand holds, up to `n`) and put back one at a time in the order chosen, so the last chosen ends
-/// on top. Brainstorm, Brainsurge and Jace, the Mind Sculptor's 0 ability (two, through `draw_then_put_two_back`) and Stunted
-/// Growth (three, for the player it targets) print it.
+/// on top. Brainstorm, Riverwise Augur, Brainsurge and Jace, the Mind Sculptor's 0 ability (two, through
+/// `draw_then_put_two_back`) and Stunted Growth (three, for the player it targets) print it.
 pub fn put_cards_from_hand_on_top(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32) -> Result<(), Suspend> {
     let hand = g.state().zone(Zone::hand(player)).to_vec();
     let cards = crate::choose::select(g, player, source, Purpose::PutOnTop, hand, crate::select::cards(crate::select::as_many_as_can(n)))?;
@@ -2255,6 +2261,72 @@ pub fn scry_then_draw<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Res
     scry(g, item, N)?;
     g.end_sentence();
     draw(g, item, 1)
+}
+
+/// "Look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card." (CR 701.24,
+/// 121.1): the cards looked at are put back by the player in any order (`DistributeCards` with the whole library top as the
+/// destination), and the player may shuffle instead; the draw comes last. Ponder and Pondering Mage print it.
+pub fn look_at_top_three_then_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let player = item.controller;
+    let looked = crate::top_of_library(g, player, 3);
+    if !looked.is_empty() {
+        let ask = RequestKind::DistributeCards {
+            source: item.object,
+            cards: looked.clone(),
+            destinations: vec![Destination { kind: DestinationKind::LibraryTop, min: 0, max: u32::MAX, eligible: looked }],
+            may_shuffle: true,
+        };
+        if let Answer::Placements { placements, shuffle } = g.ask(player, ask)? {
+            if shuffle {
+                g.shuffle(player);
+            } else {
+                g.arrange_library(player, &placements[0], &[]);
+            }
+        }
+    }
+    draw(g, item, 1)
+}
+
+/// "Each player shuffles the cards from their hand into their library, then draws that many cards" (CR 608.2, 121.1): every hand
+/// goes into its owner's library at once; a player with no card in hand still shuffles (CR 701.24d), and each player draws as
+/// many cards as they shuffled into their own library (the 2007-09-16 ruling), in turn order, counting each that the shuffle
+/// moved wherever it ended up (`moved_this_way`): a commander put into the command zone instead (CR 903.9b) too. Winds of
+/// Change and Whirlpool Warrior's sacrifice ability print it.
+pub fn each_player_shuffles_hand_into_library_then_draws(g: &mut dyn Game, _item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    shuffle_hands_into_libraries_then_draw(g, &players);
+    Ok(())
+}
+
+/// "Shuffle the cards from your hand into your library, then draw that many cards" (CR 608.2, 121.1): the same as
+/// `each_player_shuffles_hand_into_library_then_draws` for the ability's controller alone (Whirlpool Rider and Whirlpool
+/// Warrior's enters-the-battlefield ability print it), so an empty hand still shuffles and draws nothing.
+pub fn shuffle_your_hand_into_library_then_draw_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    shuffle_hands_into_libraries_then_draw(g, &[item.controller]);
+    Ok(())
+}
+
+fn shuffle_hands_into_libraries_then_draw(g: &mut dyn Game, players: &[PlayerId]) {
+    let hands: Vec<ObjectId> = players
+        .iter()
+        .flat_map(|&p| g.state().zone(Zone::hand(p)).iter().copied())
+        .filter(|&id| !g.state().obj(id).token && !g.state().obj(id).card_copy)
+        .collect();
+    let shuffled_in = moved_this_way(g, &hands, |g| {
+        g.put_into_library(&hands, LibraryPlace::ShuffledIn);
+    });
+    for &player in players {
+        if !hands.iter().any(|&id| g.state().obj(id).owner == player) {
+            g.shuffle(player);
+        }
+    }
+    g.end_sentence();
+    for &player in players {
+        let shuffled = shuffled_in.iter().filter(|&&id| g.state().obj(id).owner == player).count() as u32;
+        if g.state().in_game(player) {
+            g.draw(player, shuffled);
+        }
+    }
 }
 
 /// "Scry 2" (CR 701.22) for the ability's controller, as a function the ability takes whole. Candy Trail, Giant's Boulder,

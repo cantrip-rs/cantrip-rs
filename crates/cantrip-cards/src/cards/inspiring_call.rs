@@ -7,11 +7,7 @@ use cantrip_oracle as oracle;
 /// and gives indestructible to those same creatures (CR 611.2c, 702.12b), the opponent's creatures with counters being
 /// neither counted nor given it.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let countered: Vec<ObjectId> = g
-        .permanents_of(item.controller)
-        .into_iter()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && g.state().obj(id).counters(CounterKind::PlusOne) > 0)
-        .collect();
+    let countered = effects::creatures_you_control_with_plus_one_counters(g, item.controller);
     effects::draw(g, item, countered.len() as u32)?;
     instruction(g, |g| {
         for creature in countered {
