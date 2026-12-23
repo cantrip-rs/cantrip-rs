@@ -1,0 +1,48 @@
+# Painbringer exiles cards from its controller's graveyard only: with three there and one in Bot2's, X = 4 is refused and X = 3
+# is paid. Bot2's Hill Giant (3/3) gets -3/-3 and dies.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Black Lotus
+Painbringer
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Painbringer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 3
+? Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Painbringer.Activate(X: 3; Bot2.Battlefield.Hill Giant)
+! Bot1.Battlefield.Painbringer.Activate(X: 4; Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+? Exile.Count = 3
+? Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
