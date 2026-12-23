@@ -876,6 +876,26 @@ pub fn you_sacrifice_another_permanent(q: &dyn Query, me: &Asker, event: &Event)
 
 pub const YOU_SACRIFICE_ANOTHER_PERMANENT: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_another_permanent);
 
+/// "Whenever a player sacrifices a permanent" (CR 701.21a, 603.10a): a permanent that a sacrifice moved from the battlefield under
+/// any player's control, the source itself included (CR 603.10a). One trigger for each permanent, however many are sacrificed
+/// together (CR 603.2c). Mayhem Devil, Merchant of Venom and Carmen, Cruel Skymarcher print it.
+pub fn a_player_sacrifices_a_permanent(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    sacrificed(event).and(Fired::PLAIN)
+}
+
+pub const A_PLAYER_SACRIFICES_A_PERMANENT: Trigger = when_asked(EventMask::ZONE_CHANGE, a_player_sacrifices_a_permanent);
+
+/// "Whenever a player sacrifices a creature" (CR 701.21a, 603.10a): a creature that a sacrifice moved from the battlefield under any
+/// player's control, read as it was when it left (CR 603.10a), so a creature that was also a land or an artifact counts. One trigger
+/// for each creature, however many are sacrificed together (CR 603.2c). Mortician Beetle, Thraximundar and Evin, Waterdeep Opportunist
+/// print it.
+pub fn a_player_sacrifices_a_creature(q: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    let sacrificed = sacrificed(event)?;
+    if q.chars(sacrificed).is(CardType::Creature) { Fired::PLAIN } else { None }
+}
+
+pub const A_PLAYER_SACRIFICES_A_CREATURE: Trigger = when_asked(EventMask::ZONE_CHANGE, a_player_sacrifices_a_creature);
+
 /// "Whenever you sacrifice [a permanent]" (CR 701.21a): the permanent `player` sacrificed, as it last was on the
 /// battlefield, for the card to judge the quality it names. The ability looks back as any ability that triggers on a sacrifice
 /// does (CR 603.10a), and its trigger event is the sacrifice, not the dying: the engine tells both from the event and the
