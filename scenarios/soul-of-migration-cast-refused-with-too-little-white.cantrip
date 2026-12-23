@@ -1,0 +1,36 @@
+# Soul of Migration's mana cost {5}{W}{W} asks for two white mana (CR 107.4a, 601.2h). Bot1's untapped sources make seven
+# mana, enough in all, but only one of it white, so the cost can't be paid.
+
+[Bot1 Deck]
+Soul of Migration
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Soul of Migration.Cast(Ability: #1; Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Soul of Migration = (absent)
+Bot1.Hand.Soul of Migration.Colors = White
+Stack.Count = 0
