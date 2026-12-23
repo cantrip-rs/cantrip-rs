@@ -27,16 +27,19 @@ fn a_card_with_an_exiled_cards_name_is_cast(q: &dyn Query, asker: &Asker, event:
     if !q.obj(*spell).is_card() {
         return None;
     }
-    let named = q.exiled_with(q.linked_to(asker)).into_iter().find(|&card| same_name(q, *spell, card))?;
-    Some(Fired { subject: Target::Object(*spell), data: [named.0, 0] })
+    let named = q.exiled_with(q.linked_to(asker)).into_iter().any(|card| same_name(q, *spell, card));
+    if named { Fired::about(Target::Object(*spell)) } else { None }
 }
 
 /// "You may copy the other. If you do, you may cast the copy without paying its mana cost" (CR 707.12, 608.2g): each card exiled
-/// with this artifact but the one whose name the spell has (two of one name: only one is copied, the 2004-12-01 ruling). With
-/// only one card imprinted, or the other gone from exile, there is nothing to copy.
+/// with this artifact but one that has the spell's name (two of one name: only one is copied, the 2004-12-01 ruling). Such a card
+/// must still be there as this resolves (the intervening "if", CR 603.4); the spell is read as it last was if it has left the
+/// stack. With only one card imprinted, or the other gone from exile, there is nothing to copy.
 fn may_copy_the_other(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let others: Vec<ObjectId> = g.exiled_with(g.linked(item)).into_iter().filter(|card| card.0 != item.data[0]).collect();
-    for other in others {
+    let Target::Object(spell) = item.subject else { return Ok(()) };
+    let exiled = g.exiled_with(g.linked(item));
+    let Some(named) = exiled.iter().copied().find(|&card| same_name(g, spell, card)) else { return Ok(()) };
+    for other in exiled.into_iter().filter(|&card| card != named) {
         if effects::ask_may(g, item.controller, item.object, Purpose::Optional)? {
             copy::may_cast_a_copy_without_paying(g, item.controller, other)?;
         }

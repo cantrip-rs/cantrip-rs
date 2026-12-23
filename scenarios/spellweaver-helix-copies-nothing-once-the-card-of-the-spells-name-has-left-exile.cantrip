@@ -1,0 +1,61 @@
+# Spellweaver Helix: "if it has the same name as one of the cards exiled with this artifact" is asked again as the ability resolves
+# (CR 603.4). One Helix holds Firebolt and Dragon Fodder, the other Firebolt and Sorceress's Schemes; a third Firebolt triggers both.
+# The second Helix's copy of the Schemes returns the first Helix's Firebolt to Bot1's hand, so the first Helix copies nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spellweaver Helix
+Spellweaver Helix
+Thought Scour
+Thought Scour
+Mox Ruby
+Sorceress's Schemes
+Firebolt
+Black Lotus
+Firebolt
+Dragon Fodder
+Firebolt
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellweaver Helix.Cast
+Bot1.Target(Bot1.Graveyard.Firebolt#1)
+Bot1.Target(Dragon Fodder)
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellweaver Helix.Cast
+Bot1.Target(Firebolt)
+Bot1.Target(Sorceress's Schemes)
+Bot1.Accept
+? Exile = Sorceress's Schemes; Firebolt; Firebolt; Dragon Fodder
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firebolt.Cast(Bot2)
+Bot1.Accept
+Bot1.Accept
+Bot1.Target(Bot1.Exile.Firebolt#1)
+? Stack = Sorceress's Schemes; Spellweaver Helix; Firebolt
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Firebolt
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack = Firebolt
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Spellweaver Helix; Spellweaver Helix; Mox Ruby
+Exile = Firebolt; Dragon Fodder; Sorceress's Schemes
+Bot2.Life = 18

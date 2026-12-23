@@ -1,0 +1,51 @@
+# Spellweaver Helix: Bot2's Force of Will counters Sign in Blood in answer to the trigger. The countered spell is read as it last was
+# (CR 608.2h), still has the exiled card's name, and Dragon Fodder is copied: two Goblins, and Sign in Blood does nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Spellweaver Helix
+Mox Jet
+Swamp
+Sign in Blood
+Sign in Blood
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Force of Will
+Brainstorm
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellweaver Helix.Cast
+Bot1.Target(Graveyard.Sign in Blood)
+Bot1.Target(Dragon Fodder)
+Bot1.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sign in Blood.Cast(Bot2)
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Sign in Blood; Ability: exile a blue card)
+Bot2.Choose(Brainstorm)
+Bot2.Pass
+Bot1.Pass
+? Stack = Spellweaver Helix
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Spellweaver Helix; Mox Jet; Swamp; Goblin Token; Goblin Token
+Bot1.Graveyard = Sign in Blood; Black Lotus; Thought Scour
+Bot2.Life = 19
