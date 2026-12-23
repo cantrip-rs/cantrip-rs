@@ -1,0 +1,8 @@
+{
+  "name": "Silverglade Pathfinder",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Dryad Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{G}, {T}, Discard a card: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+}
