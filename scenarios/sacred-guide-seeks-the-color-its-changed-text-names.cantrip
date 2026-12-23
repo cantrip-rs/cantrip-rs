@@ -1,0 +1,47 @@
+# Sleight of Mind makes Sacred Guide's ability seek a black card (CR 612.1): the white Savannah Lions revealed first is exiled
+# and the Bog Rats under it goes to Bot1's hand.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Sacred Guide
+Mox Sapphire
+Sleight of Mind
+Plains
+Plains
+Savannah Lions
+Savannah Lions
+Bog Rats
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sacred Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Sacred Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sacred Guide.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Savannah Lions; Bog Rats
+Exile = Savannah Lions
+Bot1.Library.Count = 10
