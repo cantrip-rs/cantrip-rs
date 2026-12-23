@@ -1,0 +1,30 @@
+# Lightning Bolt from Bot2 targets Tectonic Giant: the Giant survives at 3 damage, and its mode one deals 3 to Bot2 (CR 603.2, 700.2).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Tectonic Giant
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tectonic Giant.Cast
+Bot1.Battlefield.Mountain.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tectonic Giant)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Tectonic Giant.Power = 3
