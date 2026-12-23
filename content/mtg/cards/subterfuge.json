@@ -1,0 +1,8 @@
+{
+  "name": "Subterfuge",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Elemental Incarnation",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "When this creature enters, target creature gains flying and \"Whenever this creature deals combat damage to a player, draw that many cards\" until end of turn.\nEncore {7}{U}{U} ({7}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)"
+}

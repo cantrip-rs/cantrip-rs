@@ -1,0 +1,56 @@
+# Encore {7}{U}{U} (CR 702.141a), two players: Subterfuge goes to Bot1's graveyard on turn 1. On turn 3 three blue Black Lotus make nine
+# blue mana. The token's enters trigger targets the token itself: it gains flying and "draw that many cards" until end of turn. It attacks
+# Bot2 for 3 in the air, so Bot2 goes to 17 and Bot1 draws three cards: Bot1 holds 6 cards at the start of turn 3, 3 after the three
+# Black Lotus casts, and 6 again after the draw (3 without it).
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Island x3
+Subterfuge
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Subterfuge)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Subterfuge.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Subterfuge.Keywords = Flying; Haste
+? Bot1.Battlefield.Subterfuge.Toughness = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Subterfuge#1 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Hand.Count = 6
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Subterfuge
+Bot1.Battlefield.Subterfuge = (absent)
