@@ -1,0 +1,6 @@
+{
+  "name": "Mana Seism",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Sacrifice any number of lands, then add that much {C}."
+}

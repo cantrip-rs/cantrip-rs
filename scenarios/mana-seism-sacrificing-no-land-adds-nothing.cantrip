@@ -1,0 +1,32 @@
+# Mana Seism: "any number" includes none (CR 107.1c). Bot1 sacrifices no land, keeps the Mountain, and adds no mana.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mana Seism
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Seism.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Mana Seism

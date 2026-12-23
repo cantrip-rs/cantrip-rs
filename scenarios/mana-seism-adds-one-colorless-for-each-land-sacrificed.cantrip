@@ -1,0 +1,34 @@
+# Mana Seism {1}{R}: the lands are sacrificed as the spell resolves, so they can be tapped for mana first. Bot1 taps the Mountain and Mox
+# Pearl for the cost and the Island for {U}, then sacrifices both lands: {C}{C} joins the {U} in the pool. On turn 1 the Island and Mox Pearl
+# have no red mana, and the cast is refused.
+
+[Bot1 Deck]
+Mountain
+Island
+Mox Pearl
+Mana Seism
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mana Seism.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mana Seism.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain; Island)
+? Bot1.Mana = {U}{C}{C}
+
+[Expect]
+Bot1.Battlefield = Mox Pearl
+Bot1.Graveyard = Mana Seism; Island; Mountain
