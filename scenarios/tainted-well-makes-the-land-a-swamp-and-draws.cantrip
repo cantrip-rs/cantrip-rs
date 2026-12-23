@@ -1,0 +1,44 @@
+# Tainted Well: "When this Aura enters, draw a card" and "Enchanted land is a Swamp" (CR 305.7). Bot1 pays {2}{B} on turn 5 with two
+# Forests and a Swamp; on turn 7 the enchanted Forest taps for {B} (CR 305.6: its Forest {G} ability is gone).
+
+[Bot1 Deck]
+Tainted Well
+Forest
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tainted Well.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 13
+? Bot1.Battlefield.Forest#1.Subtypes = Swamp
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Forest#1.Subtypes = Swamp
+! Bot1.Battlefield.Forest#1.Activate(Ability: Add {G})
+Bot1.Battlefield.Forest#1.Activate(Ability: Add {B})
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Tainted Well.AttachedTo = Forest

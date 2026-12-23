@@ -1,0 +1,6 @@
+{
+  "name": "Tainted Well",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nWhen this Aura enters, draw a card.\nEnchanted land is a Swamp."
+}
