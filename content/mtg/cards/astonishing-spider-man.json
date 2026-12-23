@@ -1,0 +1,11 @@
+{
+  "name": "Astonishing Spider-Man",
+  "manaCost": "{2}{U/R}{U/R}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever Astonishing Spider-Man attacks, you may discard your hand. If you do, draw a card for each card you've discarded this turn.",
+  "keywords": [
+    "Reach"
+  ]
+}

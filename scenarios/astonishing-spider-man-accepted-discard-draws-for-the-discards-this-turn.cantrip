@@ -1,0 +1,54 @@
+# Astonishing Spider-Man: when it attacks on turn 5, Bot1 discards its hand of three Islands and draws three, one for each card
+# discarded this turn. Bot2 takes four from the unblocked Spider-Man.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Astonishing Spider-Man
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Astonishing Spider-Man.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Astonishing Spider-Man > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 3
+Bot2.Life = 16
+Bot1.Battlefield.Astonishing Spider-Man.Keywords = Reach
