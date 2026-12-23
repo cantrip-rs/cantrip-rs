@@ -1,0 +1,65 @@
+# "Abilities your opponents activate cost {1} more to activate unless they're mana abilities" (CR 602.2b, 605.1a), during
+# Bot1's turn. Mishra's Bauble's ability has no mana in its cost. On turn 3 Bot2 has no mana source and cannot activate it. On
+# Bot2's own turn 4 one Bauble is free, the Island staying untapped. On turn 5 the other takes the Island's one mana, and the
+# Island's own mana ability is not taxed.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Tithe Taker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mishra's Bauble
+Mishra's Bauble
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Tithe Taker.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mishra's Bauble.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mishra's Bauble.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Battlefield.Mishra's Bauble.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mishra's Bauble.Activate(Target: Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Mishra's Bauble
+? Bot2.Battlefield.Island.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mishra's Bauble.Activate(Target: Bot1)
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana =
+? Turn = 5
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Mishra's Bauble; Mishra's Bauble
+Bot2.Battlefield = Island
+Bot2.Battlefield.Island.Tapped = true
+Stack.Count = 0
