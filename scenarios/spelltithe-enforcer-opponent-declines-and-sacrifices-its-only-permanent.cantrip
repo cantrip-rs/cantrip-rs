@@ -1,0 +1,41 @@
+# Bot2 casts Black Lotus while its only permanent is a Mountain and it declines to pay {1}, so Bot2 sacrifices the Mountain; the Lotus then resolves.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spelltithe Enforcer
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spelltithe Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Black Lotus
+Bot2.Graveyard = Mountain
+Bot1.Life = 20
