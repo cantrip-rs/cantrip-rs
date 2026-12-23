@@ -2796,6 +2796,16 @@ pub fn creature_you_control_attacks(q: &dyn Query, me: &Asker, event: &Event) ->
     }
 }
 
+/// "Whenever a creature attacks" (CR 508.3a, 603.2c): any player's, once for each creature declared as an attacker, whatever it
+/// attacks, and about that creature (`StackItem::subject`). A creature put onto the battlefield attacking was never declared
+/// (CR 508.4) and triggers nothing. Impulsive Maneuvers and Righteous Cause print it.
+pub fn a_creature_attacks(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } => Fired::about(Target::Object(*attacker)),
+        _ => None,
+    }
+}
+
 /// "Whenever a creature attacks you or a planeswalker you control" (CR 508.1, 603.2): each creature, separately, the ability
 /// being about it (`Fired::about`). "You" is the ability's controller (for a delayed ability, whoever created it, CR 603.7d);
 /// a planeswalker counts when that player controls it as the attack is declared. Tamiyo, Seasoned Scholar and Jace, Reality
