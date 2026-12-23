@@ -1,0 +1,45 @@
+# Pilfering Imp costs {B} and its ability {1}{B}, the tap and the Imp. Mox Pearl refuses the cast, Mox Jet pays it. On turn 3,
+# with Mox Jet spent in the upkeep, two moxen refuse the ability; a Swamp then pays for it exactly. Bot2's hand is revealed and
+# Bot1 may take Shock but not an Island.
+[Bot1 Deck]
+Pilfering Imp
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Swamp
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Pilfering Imp.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pilfering Imp.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Battlefield.Pilfering Imp.Activate(Bot2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pilfering Imp.Activate(Bot2)
+? Bot1.Mana =
+? Bot1.Graveyard = Pilfering Imp
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Shock)
+? Bot2.Graveyard = Shock
+? Turn = 3
