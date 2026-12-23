@@ -1,0 +1,42 @@
+# Lord of Tresserhorn {1}{U}{B}{R} 10/4 legendary: "When Lord of Tresserhorn enters, you lose 2 life, you sacrifice two creatures, and target opponent draws two cards."
+# With no other creature, the Lord is the only creature to sacrifice, so it sacrifices itself (CR 701.21a, 400.7).
+
+[Bot1 Deck]
+Island x2
+Swamp
+Mountain
+Lord of Tresserhorn
+Island x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lord of Tresserhorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Lord of Tresserhorn = (absent)
+Bot2.Hand.Count = 9

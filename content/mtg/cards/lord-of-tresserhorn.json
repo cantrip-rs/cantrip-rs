@@ -1,0 +1,8 @@
+{
+  "name": "Lord of Tresserhorn",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — Zombie",
+  "power": 10,
+  "toughness": 4,
+  "oracleText": "When Lord of Tresserhorn enters, you lose 2 life, you sacrifice two creatures, and target opponent draws two cards.\n{B}: Regenerate Lord of Tresserhorn."
+}

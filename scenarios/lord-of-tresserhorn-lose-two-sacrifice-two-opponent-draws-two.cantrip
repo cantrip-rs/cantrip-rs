@@ -1,0 +1,47 @@
+# Lord of Tresserhorn {1}{U}{B}{R} 10/4 legendary: "When Lord of Tresserhorn enters, you lose 2 life, you sacrifice two creatures, and target opponent draws two cards."
+# Bot1 has two Ornithopters besides the Lord and sacrifices both, loses 2 life, and Bot2 draws two (CR 119.3, 701.21a, 121.1).
+
+[Bot1 Deck]
+Ornithopter x2
+Island x2
+Swamp
+Mountain
+Lord of Tresserhorn
+Island x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lord of Tresserhorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter#1; Ornithopter#2)
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Lord of Tresserhorn.Power = 10
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Hand.Count = 9

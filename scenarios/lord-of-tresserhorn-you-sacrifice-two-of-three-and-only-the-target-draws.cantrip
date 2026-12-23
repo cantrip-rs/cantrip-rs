@@ -1,0 +1,54 @@
+# Lord of Tresserhorn {1}{U}{B}{R}: "you lose 2 life, you sacrifice two creatures, and target opponent draws two cards." In a
+# game of three Bot1 targets Bot3. Bot1 has a Memnite, an Ornithopter and the Lord and must choose two (all three are refused):
+# the Memnite and the Lord. Bot3 draws two, Bot2 none, and only Bot1 loses life.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Ornithopter
+Lord of Tresserhorn
+Island x24
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lord of Tresserhorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+! Bot1.Choose(Memnite; Lord of Tresserhorn; Ornithopter)
+Bot1.Choose(Memnite; Lord of Tresserhorn)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 9
+Bot3.Life = 20
