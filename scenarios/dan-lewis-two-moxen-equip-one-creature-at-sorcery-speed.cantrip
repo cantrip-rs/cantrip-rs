@@ -1,0 +1,44 @@
+# Two Moxen made Equipment both equip Dan: 4/2. An equip ability is used only as a sorcery (CR 702.6a), not in Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Dan Lewis
+Mox Pearl
+Mox Jet
+Swamp
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dan Lewis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate(Bot1.Battlefield.Dan Lewis; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate(Bot1.Battlefield.Dan Lewis; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dan Lewis.Power = 4
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate(Ability: Add)
+! Bot1.Battlefield.Mox Pearl.Activate(Bot1.Battlefield.Dan Lewis; Ability: Equip)
+
+[Expect]
+Bot1.Battlefield.Dan Lewis.Power = 4
+Bot1.Battlefield.Dan Lewis.Toughness = 2
