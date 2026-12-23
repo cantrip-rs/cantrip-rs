@@ -1,0 +1,56 @@
+# Mungha Wurm (CR 502.3): "You can't untap more than one land during your untap step" limits lands only, and Bot1 only. Bot1's Ornithopter and
+# Memnite, tapped by attacking on turn 3, both untap on turn 5, as four Moxes did on turn 3. Bot2's two Islands, tapped on turn 4, both untap on
+# turn 6.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mungha Wurm
+Ornithopter
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mungha Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Attack(Ornithopter > Bot2; Memnite > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+? Bot2.Battlefield.Island#2.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Island#1.Tapped = false
+Bot2.Battlefield.Island#2.Tapped = false

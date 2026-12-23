@@ -1,0 +1,8 @@
+{
+  "name": "Mungha Wurm",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Wurm",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "You can't untap more than one land during your untap step."
+}
