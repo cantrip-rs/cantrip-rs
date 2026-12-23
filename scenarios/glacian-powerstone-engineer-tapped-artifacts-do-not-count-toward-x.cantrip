@@ -1,0 +1,65 @@
+# Glacian, Powerstone Engineer on turn 5 after Mox Emerald is tapped for its mana: only three artifacts are untapped, so Mox Emerald
+# is refused as one of the X tapped for it (CR 107.3a, 601.2b). X of 3 taps Mox Sapphire, Mox Jet and Mox Ruby and looks at Mountain, Swamp and Island. Bot1 takes Mountain;
+# Swamp and Island go to the graveyard together, and Bot1 orders them as the owner arranges them (CR 404.3). The tapped Mox Emerald
+# (the refused choice above) is not tapped again for X.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Glacian, Powerstone Engineer
+Plains
+Island
+Forest
+Plains
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glacian, Powerstone Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+? Bot1.Mana = {G}
+Bot1.Battlefield.Glacian, Powerstone Engineer.Activate(X: 3)
+! Bot1.Choose(Mox Emerald)
+Bot1.Choose(Mox Sapphire; Mox Jet; Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Swamp; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains; Mountain
+Bot1.Graveyard = Island; Swamp
+Bot1.Library.Top = Island
+Bot1.Library.Count = 19
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Glacian, Powerstone Engineer.Tapped = true

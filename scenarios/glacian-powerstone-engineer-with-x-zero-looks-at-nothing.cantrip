@@ -1,0 +1,56 @@
+# Glacian, Powerstone Engineer on turn 5 with four untapped artifacts (the Moxen) and X of 0 (CR 107.3a): the cost taps Glacian
+# itself (CR 118.3) and no artifact, and the ability looks at no cards. Nothing goes to the hand or the graveyard, the library keeps
+# Mountain on top, and all four Moxen stay untapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Glacian, Powerstone Engineer
+Plains
+Island
+Forest
+Plains
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glacian, Powerstone Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Glacian, Powerstone Engineer.Activate(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 22
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Glacian, Powerstone Engineer.Tapped = true
