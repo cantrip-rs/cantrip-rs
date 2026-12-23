@@ -5148,6 +5148,10 @@ impl cantrip_api::Game for Cx<'_> {
         designations::venture(self, player).map_err(|_| Suspend)
     }
 
+    fn venture_into_the_dungeon(&mut self, player: PlayerId) -> Result<(), Suspend> {
+        designations::venture_into_the_dungeon(self, player).map_err(|_| Suspend)
+    }
+
     fn increase_speed(&mut self, player: PlayerId, amount: u8) {
         speed::increase(self, player, amount);
     }

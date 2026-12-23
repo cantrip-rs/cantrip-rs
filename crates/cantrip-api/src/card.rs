@@ -3619,6 +3619,11 @@ pub type ControlBan = fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool;
 /// Leovold, Emissary of Trest): `cantrip_mechanics::statics` has both. Asked by `Game::cant_draw`.
 pub type DrawRule = fn(&dyn Query, &Asker, PlayerId, u32) -> bool;
 
+/// A static ability that limits how often a player can venture into the dungeon (CR 101.2, 701.49): true when `player` can't
+/// venture now. "Each opponent can't venture into the dungeon more than once each turn" (Keen-Eared Sentry):
+/// `cantrip_mechanics::statics`. Asked as they would venture, the initiative's venture into Undercity too (CR 701.49d).
+pub type VentureRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
+
 /// A static ability that fixes the result of coins a player flips (CR 705.3): true when the coins `player` is about to flip
 /// together come up heads and they win those flips, whatever the coins show and whether or not the flips were called. It is
 /// asked once of each set of coins flipped together, before any of them is flipped (`cantrip_rules::static_rules::coin_flips_won_on_heads`). Edgar, King
@@ -4612,6 +4617,9 @@ pub struct CardDef {
     /// abilities: a draw that can't happen does not, and no replacement effect replaces it (CR 614.17c); a choice to draw
     /// that many can't be taken (CR 121.3). See `Game::cant_draw`.
     pub cant_draw: &'static [DrawRule],
+    /// Its static abilities that stop players from venturing into the dungeon (CR 101.2, 701.49), while it is on the battlefield
+    /// with its abilities: the venture does nothing. See `VentureRule`.
+    pub cant_venture: &'static [VentureRule],
     /// Its static abilities that fix the result of the coins a player flips (CR 705.3). See `CoinFlipRule`.
     pub coin_flip_rules: &'static [CoinFlipRule],
     /// Its static abilities that have a player flip two coins for each one, and ignore one (CR 614.1a). See `CoinDoubler`.
@@ -4940,6 +4948,7 @@ impl CardDef {
         control_bans: &[],
         cant_lose_life: &[],
         cant_draw: &[],
+        cant_venture: &[],
         coin_flip_rules: &[],
         coin_doublers: &[],
         loss_rules: &[],
@@ -5392,6 +5401,7 @@ rule_lists! {
         CantLoseLife => |d| d.cant_lose_life.len(),
         LossRules => |d| d.loss_rules.len(),
         CantDraw => |d| d.cant_draw.len(),
+        CantVenture => |d| d.cant_venture.len(),
         CoinFlipRules => |d| d.coin_flip_rules.len(),
         CoinDoublers => |d| d.coin_doublers.len(),
         WinRules => |d| d.win_rules.len(),
@@ -5671,6 +5681,9 @@ pub struct CardTable {
     pub part_of: Vec<Option<CardId>>,
     /// The Undercity dungeon card, which the initiative ventures into (CR 727.2), if the game has it.
     pub undercity: Option<CardId>,
+    /// The dungeon cards a player told to venture into the dungeon chooses among as they enter one (CR 309.2a, 701.49a), by name:
+    /// every one but Undercity, whose text says "You can't enter this dungeon unless you 'venture into Undercity'" (CR 701.49d).
+    pub dungeons: Vec<CardId>,
     /// A card's characteristics when nothing acts on it (the layers' fast path), made on first use: `[0]` before the
     /// ability layer, `[1]` with the abilities the rules give lands and Sieges. A pure function of the card alone.
     pub printed: Vec<[std::sync::OnceLock<Box<Chars>>; 2]>,
@@ -6548,6 +6561,8 @@ impl CardTable {
             cards.iter().position(|c| std::ptr::eq(*c, &crate::intrinsic::NO_CHARACTERISTICS)).expect("no characteristics") as u16,
         );
         let undercity = cards.iter().position(|c| c.name == "Undercity" && !c.dungeon.is_empty()).map(|i| CardId(i as u16));
+        let mut dungeons: Vec<CardId> = (0..cards.len()).filter(|&i| !cards[i].dungeon.is_empty()).map(|i| CardId(i as u16)).filter(|&c| Some(c) != undercity).collect();
+        dungeons.sort_unstable_by_key(|c| cards[c.0 as usize].name);
         let mut card_names: Vec<&'static str> = cards.iter().filter(|c| c.oracle || !c.dungeon.is_empty()).map(|c| c.name).collect();
         card_names.sort_unstable();
         let card_named = cards.iter().map(|c| card_names.binary_search(&c.name).is_ok()).collect();
@@ -6635,6 +6650,7 @@ impl CardTable {
             morphed,
             no_characteristics,
             undercity,
+            dungeons,
             backs: Vec::new(),
             halves: Vec::new(),
             fronts: Vec::new(),
@@ -6843,6 +6859,20 @@ impl CardTable {
     /// where they say so (CR 113.6b: eminence), the others on the battlefield alone (CR 113.6).
     pub fn is_emblem(&self, obj: &Obj) -> bool {
         obj.zone.is(ZoneKind::Command) && self.get(self.current(obj)).types == TypeSet::NONE
+    }
+
+    /// The dungeon card `player` owns in the command zone, if any: never more than one (CR 309.3). While there is one, their venture
+    /// marker is on it (`PlayerState::room`).
+    pub fn dungeon_of(&self, s: &GameState, player: PlayerId) -> Option<ObjectId> {
+        s.zone(Zone::COMMAND).iter().copied().find(|&id| s.obj(id).owner == player && !self.get(s.obj(id).card).dungeon.is_empty())
+    }
+
+    /// The dungeon `player` is in and the room their venture marker is on (CR 309.4), by name as players are shown them; None
+    /// outside one.
+    pub fn dungeon_and_room(&self, s: &GameState, player: PlayerId) -> Option<(&'static str, &'static str)> {
+        let dungeon = self.get(s.obj(self.dungeon_of(s, player)?).card);
+        let label = dungeon.labels[usize::from(s.player(player).room.checked_sub(1)?)];
+        Some((dungeon.name, label.split(" \u{2014} ").next().unwrap_or(label)))
     }
 
     /// Every definition an object has rules from now: the one it has (`current`), then, for a merged permanent - or a copy of

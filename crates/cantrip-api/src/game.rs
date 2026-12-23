@@ -2847,10 +2847,14 @@ pub trait Game: Query {
     /// `player` takes the initiative (CR 727.1): whoever had it stops, and the taker ventures into Undercity
     /// (CR 727.2), even one who already had it (CR 727.5).
     fn take_initiative(&mut self, player: PlayerId);
-    /// `player` ventures into Undercity (CR 701.49): enters it, or moves on to the next room, their choice when
-    /// there are two. The room's ability triggers (CR 309.4c). The one who ventures out of the bottommost room
-    /// completes the dungeon (CR 701.49c, 309.7) and enters it again.
+    /// `player` ventures into Undercity (CR 701.49d), as the initiative has them do (CR 727.2): as
+    /// `venture_into_the_dungeon`, but the dungeon entered is Undercity. One in another dungeon moves on in that one.
     fn venture(&mut self, player: PlayerId) -> Result<(), Suspend>;
+    /// `player` ventures into the dungeon (CR 701.49): one in no dungeon enters the dungeon card they choose, at its topmost
+    /// room; one in a dungeon moves on to the next room, their choice when there are two. The room's ability triggers (CR
+    /// 309.4c). The one who ventures out of the bottommost room completes the dungeon (CR 701.49c, 309.7) and enters one they
+    /// choose. Nothing happens to one who can't venture (`CardDef::cant_venture`).
+    fn venture_into_the_dungeon(&mut self, player: PlayerId) -> Result<(), Suspend>;
     /// `player`'s speed increases by `amount` (CR 702.179): from none it becomes `amount` (CR 702.179c), and it goes no
     /// higher than 4, the max speed (CR 702.179e; the Aetherdrift release notes: "can't increase it any higher").
     fn increase_speed(&mut self, player: PlayerId, amount: u8);

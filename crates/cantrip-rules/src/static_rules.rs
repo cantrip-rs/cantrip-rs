@@ -1506,6 +1506,12 @@ pub fn cant_draw(q: &dyn Query, cards: &'static CardTable, player: PlayerId, n: 
     any_static(q, cards, RuleList::CantDraw, |d| d.cant_draw, |rule, asker| rule(q, asker, player, n))
 }
 
+/// Whether `player` can't venture into the dungeon now (CR 101.2, 701.49): "each opponent can't venture into the dungeon more
+/// than once each turn" (`CardDef::cant_venture`: Keen-Eared Sentry).
+pub fn cant_venture(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
+    any_static(q, cards, RuleList::CantVenture, |d| d.cant_venture, |rule, asker| rule(q, asker, player))
+}
+
 /// Whether the coins `player` is about to flip together come up heads and are won (CR 705.3): a static ability of a permanent
 /// with its abilities, or of an emblem, says so (`CardDef::coin_flip_rules`: Edgar, King of Figaro's "the first time you flip
 /// one or more coins each turn, those coins come up heads and you win those flips").

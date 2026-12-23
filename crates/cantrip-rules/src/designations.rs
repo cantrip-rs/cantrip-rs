@@ -1,4 +1,4 @@
-//! Player designations and the dungeon: the monarch (CR 726), the initiative (CR 727) and venturing into the Undercity
+//! Player designations and the dungeon: the monarch (CR 726), the initiative (CR 727) and venturing into a dungeon
 //! (CR 701.49, 309); and the triggered ability of rad counters (CR 729). The designations' and the rad counters' abilities have
 //! no source (CR 726.2, 727.2, 729.1): the rules put them on the stack themselves, from an object of the rules' own that is in
 //! no zone (`settle::inherent`). A room ability has one, the dungeon card (CR 309.4c): a card in the command zone from the
@@ -14,8 +14,7 @@ use crate::{Cx, R};
 /// The dungeon card `player` owns in the command zone, if any: never more than one (CR 309.3). While there is one, their venture
 /// marker is on it (`PlayerState::room`).
 pub(crate) fn dungeon_of(cx: &Cx, player: PlayerId) -> Option<ObjectId> {
-    let s = cx.s();
-    s.zone(Zone::COMMAND).iter().copied().find(|&id| s.obj(id).owner == player && !cx.card(s.obj(id).card).dungeon.is_empty())
+    cx.cards().dungeon_of(cx.s(), player)
 }
 
 /// Puts a dungeon card `player` owns from outside the game into the command zone (CR 309.2a): a new object there (CR 400.7),
@@ -29,8 +28,8 @@ fn enter_dungeon(cx: &mut Cx, card: CardId, player: PlayerId) -> ObjectId {
 }
 
 /// Each player removes their dungeon card from the game, at once, and has no venture marker on one any more (CR 309.4): half of
-/// completing it (CR 309.7), the other being `completed`. A room ability still on the stack - with a venture past the bottommost
-/// room, or a copy (CR 707.10b) - reads the card as it last existed (CR 113.7a, 608.2h), the others still there.
+/// completing it (CR 309.7), the other being `dungeons_completed`. A room ability still on the stack - with a venture past the
+/// bottommost room, or a copy (CR 707.10b) - reads the card as it last existed (CR 113.7a, 608.2h), the others still there.
 fn remove_dungeons(cx: &mut Cx, dungeons: &[(PlayerId, ObjectId)]) {
     let cards: Vec<(Zone, ObjectId)> = dungeons.iter().map(|&(_, dungeon)| (Zone::COMMAND, dungeon)).collect();
     crate::ops::cease_together(cx, &cards);
@@ -39,11 +38,11 @@ fn remove_dungeons(cx: &mut Cx, dungeons: &[(PlayerId, ObjectId)]) {
     }
 }
 
-/// `players` have completed the dungeons they removed from the game (CR 309.7): from here on, and for nothing that left with or
-/// before those cards, they have "completed a dungeon", and what triggers whenever they do (Varis, Silverymoon Ranger) triggers,
-/// found among what is there now (CR 603.10). Players who complete theirs at once do it in one event (CR 603.2c).
-pub fn completed(cx: &mut Cx, players: &[PlayerId]) {
-    let events: Vec<Event> = players.iter().map(|&player| Event::DungeonCompleted { player }).collect();
+/// Each player has completed the dungeon beside them, which they removed from the game (CR 309.7): from here on, and for nothing
+/// that left with or before those cards, they have "completed a dungeon", and what triggers whenever they do (Varis, Silverymoon
+/// Ranger) triggers, found among what is there now (CR 603.10). Players who complete theirs at once do it in one event (CR 603.2c).
+pub(crate) fn dungeons_completed(cx: &mut Cx, dungeons: &[(PlayerId, CardId)]) {
+    let events: Vec<Event> = dungeons.iter().map(|&(player, dungeon)| Event::DungeonCompleted { player, dungeon }).collect();
     cx.emit_batch(&events, None);
 }
 
@@ -232,12 +231,22 @@ pub fn ring_tempts(cx: &mut Cx, player: PlayerId, bearer: Option<ObjectId>) {
     cx.emit(Event::RingTempted { player, bearer });
 }
 
-/// Venturing into the Undercity (CR 701.49): enter it at its first room; or from a room move on along an arrow, the
-/// player's choice where there are two (CR 309.5a); or from the bottommost room complete it (CR 309.7) and enter
-/// another (CR 701.49c). The room moved into triggers its ability (CR 309.4c).
+/// `player` ventures into Undercity (CR 701.49d), as the initiative has them do (CR 727.2): the one dungeon they may enter.
 pub fn venture(cx: &mut Cx, player: PlayerId) -> R<()> {
-    let Some(undercity) = cx.cards().undercity else { return Ok(()) };
-    if !in_game(cx, player) {
+    venture_into(cx, player, cx.cards().undercity.as_slice())
+}
+
+/// `player` ventures into the dungeon (CR 701.49a-c): any dungeon but Undercity is theirs to enter (`CardTable::dungeons`).
+pub fn venture_into_the_dungeon(cx: &mut Cx, player: PlayerId) -> R<()> {
+    venture_into(cx, player, &cx.cards().dungeons)
+}
+
+/// Venturing (CR 701.49): enter one of `dungeons` at its topmost room, the player's choice (CR 309.2a); or from a room of the
+/// dungeon they are in, whichever that is (CR 701.49d), move on along an arrow, the player's choice where there are two (CR
+/// 309.5a); or from the bottommost room complete it (CR 309.7) and enter another (CR 701.49c). The room moved into triggers its
+/// ability (CR 309.4c). Nothing happens to a player who can't venture now (CR 101.2, `CardDef::cant_venture`).
+fn venture_into(cx: &mut Cx, player: PlayerId, dungeons: &'static [CardId]) -> R<()> {
+    if !in_game(cx, player) || crate::static_rules::cant_venture(cx, cx.cards(), player) {
         return Ok(());
     }
     let mut dungeon = dungeon_of(cx, player);
@@ -250,37 +259,52 @@ pub fn venture(cx: &mut Cx, player: PlayerId) -> R<()> {
                 // Out of the bottommost room: the card is removed, which completes it, and only then is a dungeon card entered
                 // from the top, a new object (CR 701.49c).
                 remove_dungeons(cx, &[(player, inside)]);
-                completed(cx, &[player]);
+                dungeons_completed(cx, &[(player, card)]);
                 dungeon = None;
             }
             1 => room = arrows[0],
             _ => {
-                let source = cx.resolving().map_or(ObjectId(0), |i| i.object);
-                let modes: Vec<Label> = arrows.iter().map(|&r| Label::Card(card, r)).collect();
-                let eligible: Vec<u8> = (0..arrows.len() as u8).collect();
-                let ask = RequestKind::ChooseModes { source, modes, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
                 // One who leaves the game as they are asked takes the dungeon card and their marker with them (CR 800.4a, 309.4).
-                let chosen = match cx.ask_rule(player, ask)? {
-                    None => return Ok(()),
-                    Some(Answer::Modes(m)) => m.first().copied().unwrap_or(0) as usize,
-                    Some(_) => 0,
-                };
-                room = arrows[chosen.min(arrows.len() - 1)];
+                let Some(chosen) = choose_way(cx, player, arrows.iter().map(|&r| Label::Card(card, r)).collect())? else { return Ok(()) };
+                room = arrows[chosen];
             }
         }
     }
-    let dungeon = dungeon.unwrap_or_else(|| enter_dungeon(cx, undercity, player));
+    let dungeon = match (dungeon, dungeons) {
+        (Some(inside), _) => inside,
+        (None, []) => return Ok(()),
+        (None, &[only]) => enter_dungeon(cx, only, player),
+        (None, _) => {
+            let Some(chosen) = choose_way(cx, player, dungeons.iter().map(|&d| Label::Name(d)).collect())? else { return Ok(()) };
+            enter_dungeon(cx, dungeons[chosen], player)
+        }
+    };
     move_marker(cx, player, dungeon, room);
+    cx.emit(Event::Ventured { player });
     Ok(())
+}
+
+/// Which of `ways` a player who ventures takes: a dungeon to enter, or a room an arrow leads to. None for one who leaves the game
+/// as they are asked.
+fn choose_way(cx: &mut Cx, player: PlayerId, ways: Vec<Label>) -> R<Option<usize>> {
+    let source = cx.resolving().map_or(ObjectId(0), |i| i.object);
+    let count = ways.len();
+    let eligible: Vec<u8> = (0..count as u8).collect();
+    let ask = RequestKind::ChooseModes { source, modes: ways, eligible, count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
+    Ok(match cx.ask_rule(player, ask)? {
+        None => None,
+        Some(Answer::Modes(m)) => Some(usize::from(m.first().copied().unwrap_or(0)).min(count - 1)),
+        Some(_) => Some(0),
+    })
 }
 
 /// State-based action (CR 309.6, 704.5t): a player whose venture marker is on the bottommost room of a dungeon card removes it
 /// from the game, unless the card is the source of a room ability that has triggered but not yet left the stack: one waiting to
 /// be put there too, as this check comes before that (CR 704.3), but not a copy of one, which didn't trigger (CR 707.10). Who
-/// did: they complete it (CR 309.7), which the caller says (`completed`) once what else the check does is done, all of it one
-/// event (CR 704.3).
+/// did, and which dungeon: they complete it (CR 309.7), which the caller says (`dungeons_completed`) once what else the check does
+/// is done, all of it one event (CR 704.3).
 #[must_use]
-pub fn remove_finished_dungeons(cx: &mut Cx) -> Vec<PlayerId> {
+pub(crate) fn finished_dungeons_removed(cx: &mut Cx) -> Vec<(PlayerId, CardId)> {
     // Nobody is in a dungeon, nearly always.
     if cx.s().players.iter().all(|p| p.room == 0) {
         return Vec::new();
@@ -297,7 +321,7 @@ pub fn remove_finished_dungeons(cx: &mut Cx) -> Vec<PlayerId> {
         finished.push((p, dungeon));
     }
     remove_dungeons(cx, &finished);
-    finished.into_iter().map(|(p, _)| p).collect()
+    finished.into_iter().map(|(p, dungeon)| (p, cx.s().obj(dungeon).card)).collect()
 }
 
 /// The designations a static keyword ability gives "any time" the board allows it, for the rest of the game: the city's

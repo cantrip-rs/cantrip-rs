@@ -612,10 +612,15 @@ pub enum Event {
     /// (Power Surge; `History::untapped_lands_as_turn_began`). A count, and the active player's alone: every printed
     /// card that asks about the beginning of the turn asks about the player whose turn it is, and this one only how many.
     TurnBegan { player: PlayerId, extra: bool, untapped_lands: u32 },
-    /// `player` completed a dungeon (CR 309.7): its card was removed from the game with their venture marker on its bottommost
-    /// room, by the state-based action (CR 704.5t) or by venturing on from it (CR 701.49c). What triggers "whenever you complete a
-    /// dungeon" (Varis, Silverymoon Ranger).
-    DungeonCompleted { player: PlayerId },
+    /// `player` completed the dungeon `dungeon` (CR 309.7): its card was removed from the game with their venture marker on its
+    /// bottommost room, by the state-based action (CR 704.5t) or by venturing on from it (CR 701.49c). What triggers "whenever you
+    /// complete a dungeon" (Varis, Silverymoon Ranger); which one it was is what "if you haven't completed Tomb of Annihilation"
+    /// (Acererak the Archlich) reads.
+    DungeonCompleted { player: PlayerId, dungeon: CardId },
+    /// `player` ventured into the dungeon (CR 701.49), into Undercity as the initiative has them do too (CR 701.49d): recorded once
+    /// their marker is in the room it moved to. No printed ability triggers on it; "can't venture into the dungeon more than once
+    /// each turn" (Keen-Eared Sentry) counts it.
+    Ventured { player: PlayerId },
     /// `player` committed a crime (CR 700.13): as they cast a spell, activated an ability or put a triggered ability on
     /// the stack, it targeted at least one opponent; at least one permanent, spell or ability an opponent controls; and/or
     /// at least one card in an opponent's graveyard. One event for the spell or ability however many of its targets are
@@ -909,7 +914,8 @@ impl Event {
             | Event::Done { player, .. }
             | Event::TurnEnded { player }
             | Event::TurnBegan { player, .. }
-            | Event::DungeonCompleted { player }
+            | Event::DungeonCompleted { player, .. }
+            | Event::Ventured { player }
             | Event::Scried { player, .. }
             | Event::Surveilled { player, .. }
             | Event::ManifestedDread { player, .. }
@@ -1001,6 +1007,7 @@ impl Event {
             | Event::ControlChanged { permanent, .. }
             | Event::DoorUnlocked { permanent, .. }
             | Event::BecameSaddled { permanent } => permanent == object,
+            Event::Ventured { .. } => false,
             Event::Mutated { permanent, spell, .. } => permanent == object || spell == object,
             Event::Melded { permanent, card } => permanent == object || card == object,
             Event::Unattached { attachment, from, .. } => attachment == object || from == object,
@@ -1088,6 +1095,8 @@ impl EventMask {
     /// A land was played (CR 305.1).
     pub const LAND_PLAYED: EventMask = EventMask(1 << 49);
     pub const TOOK_INITIATIVE: EventMask = EventMask(1 << 50);
+    /// A player ventured into the dungeon (CR 701.49).
+    pub const VENTURED: EventMask = EventMask(1 << 87);
     /// A turn began (CR 502): recorded only, for the history.
     pub const TURN_BEGAN: EventMask = EventMask(1 << 51);
     /// A dungeon was completed (CR 309.7).
@@ -1257,6 +1266,7 @@ impl EventMask {
             Event::BecameMonarch { .. } => EventMask::BECAME_MONARCH,
             Event::TookInitiative { .. } => EventMask::TOOK_INITIATIVE,
             Event::DungeonCompleted { .. } => EventMask::DUNGEON_COMPLETED,
+            Event::Ventured { .. } => EventMask::VENTURED,
             Event::CoinFlipped { .. } => EventMask::COIN_FLIPPED,
             Event::DieRolled { .. } => EventMask::DIE_ROLLED,
             Event::ChosenAtRandom { .. } => EventMask::CHOSEN_AT_RANDOM,

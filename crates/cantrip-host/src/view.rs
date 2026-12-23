@@ -1162,12 +1162,9 @@ impl<'a> Projector<'a> {
         if game.player_counters_banned(p, PlayerCounter::Poison) {
             summary.pending_effects.push(format!("{they} can't get poison counters."));
         }
-        if player.room != 0
-            && let Some(dungeon) = game.cards.undercity
-        {
-            let label = label_text(&Label::Card(dungeon, player.room - 1));
-            summary.dungeon = "Undercity".into();
-            summary.dungeon_room = label.split(" \u{2014} ").next().unwrap_or(&label).to_string();
+        if let Some((dungeon, room)) = game.cards.dungeon_and_room(&game.state, p) {
+            summary.dungeon = dungeon.into();
+            summary.dungeon_room = room.into();
         }
         summary
     }

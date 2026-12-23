@@ -5,7 +5,7 @@
 //! dungeon of three rooms in a row, and Painter's Servant's effect naming red.
 
 use crate::settle::state_based_actions_alone;
-use crate::{Cx, Game, Setup, designations};
+use crate::{Cx, Frame, FrameKind, Game, Setup, designations};
 use cantrip_api::intrinsic::{MONARCH_DRAW, RADIATION};
 use cantrip_api::*;
 
@@ -23,6 +23,15 @@ static DUNGEON: CardDef = CardDef {
     abilities: &[delayed_trigger(nothing, "First."), delayed_trigger(nothing, "Second."), delayed_trigger(nothing, "Last.")],
     ..CardDef::BLANK
 };
+
+/// The dungeons a plain "venture into the dungeon" may enter: two rooms in a row, and one room alone.
+static MINE: CardDef = CardDef {
+    name: "Dungeon Test Mine",
+    dungeon: &[&[1], &[]],
+    abilities: &[delayed_trigger(nothing, "Mine, first."), delayed_trigger(nothing, "Mine, last.")],
+    ..DUNGEON
+};
+static ABYSS: CardDef = CardDef { name: "Dungeon Test Abyss", dungeon: &[&[]], abilities: &[delayed_trigger(nothing, "Abyss.")], ..DUNGEON };
 
 /// "All cards that aren't on the battlefield, spells, and permanents are [red] in addition to their other colors."
 fn every_card(q: &dyn LayerQuery, _: ObjectId, affected: ObjectId, _: &Chars) -> bool {
@@ -69,7 +78,7 @@ static PALADIN: CardDef = CardDef {
 };
 /// "Whenever you complete a dungeon": with how many cards the command zone held as it triggered.
 fn you_complete(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    matches!(*event, Event::DungeonCompleted { player } if player == q.state().obj(source).controller)
+    matches!(*event, Event::DungeonCompleted { player, .. } if player == q.state().obj(source).controller)
         .then(|| Fired { subject: Target::None, data: [q.state().zone(Zone::COMMAND).len() as u32, 0] })
 }
 fn anyone_completes(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
@@ -92,6 +101,11 @@ static CRAWLER: CardDef = CardDef {
     abilities: &[triggered(when(EventMask::DUNGEON_COMPLETED, you_complete).functions_in(IN_A_GRAVEYARD), nothing, "Whenever you complete a dungeon, do nothing.")],
     ..WARDED
 };
+/// "Each opponent can't venture into the dungeon more than once each turn."
+fn opponents_once(q: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player != asker.controller && q.history().any(EventQuery::kind(EventMask::VENTURED).player(player).this_turn())
+}
+static SENTRY: CardDef = CardDef { name: "Dungeon Test Sentry", cant_venture: &[opponents_once], ..WARDED };
 static FILLER: CardDef = CardDef { name: "Dungeon Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 static EMBLEM: CardDef = CardDef { name: "Dungeon Test Emblem", has_cost: false, ..CardDef::BLANK };
 
@@ -100,7 +114,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 }
 
 fn game(players: usize) -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&DUNGEON, &PAINTER, &WARDED, &PALADIN, &HERALD, &CRAWLER, &FILLER, &EMBLEM])));
+    let table = Box::leak(Box::new(CardTable::new([&DUNGEON, &PAINTER, &WARDED, &PALADIN, &HERALD, &CRAWLER, &FILLER, &EMBLEM, &MINE, &ABYSS, &SENTRY])));
     Game::new(table, &Setup { decks: vec![vec![table.id_of(&FILLER); 20]; players], ..Default::default() })
 }
 
@@ -132,6 +146,40 @@ fn venture(game: &mut Game, player: PlayerId) {
     assert!(designations::venture(&mut cx(game), player).is_ok());
 }
 
+/// `player` ventures into the dungeon, answering the questions it asks with `answers`: the question left unanswered, if any.
+fn venture_plainly(game: &mut Game, player: PlayerId, answers: &[u8]) -> Option<Request> {
+    let mut frame = Frame::new(FrameKind::Settle);
+    frame.answers = answers.iter().map(|&way| (Some(player), Answer::Modes(vec![way]))).collect();
+    game.state.frame_push(frame);
+    let frame = game.state.agenda.len() - 1;
+    let done = designations::venture_into_the_dungeon(&mut Cx { frame, ..cx(game) }, player);
+    let asked = game.pending().cloned();
+    assert_eq!(done.is_err(), asked.is_some());
+    if asked.is_none() {
+        game.state.frame_pop();
+    }
+    asked
+}
+
+/// The dungeon `player` is in, by its card, and the room their marker is on, from 1; none outside one.
+fn inside(game: &mut Game, player: PlayerId) -> Option<(&'static str, u8)> {
+    let id = dungeon(game, player)?;
+    Some((game.cards.get(game.state.obj(id).card).name, game.state.player(player).room))
+}
+
+/// The dungeons `player` completed, in order, by name.
+fn dungeons_completed(game: &Game, player: PlayerId) -> Vec<&'static str> {
+    let of = |event: &Event| match *event {
+        Event::DungeonCompleted { player: p, dungeon } if p == player => Some(game.cards.get(dungeon).name),
+        _ => None,
+    };
+    game.log.iter().filter_map(|r| of(&r.event)).collect()
+}
+
+fn ventures(game: &Game, player: PlayerId) -> usize {
+    game.log.iter().filter(|r| matches!(r.event, Event::Ventured { player: p } if p == player)).count()
+}
+
 fn dungeon(game: &mut Game, player: PlayerId) -> Option<ObjectId> {
     designations::dungeon_of(&cx(game), player)
 }
@@ -151,7 +199,7 @@ fn put_on_stack(game: &mut Game) {
 }
 
 fn completed(game: &Game, player: PlayerId) -> usize {
-    game.log.iter().filter(|r| matches!(r.event, Event::DungeonCompleted { player: p } if p == player)).count()
+    game.log.iter().filter(|r| matches!(r.event, Event::DungeonCompleted { player: p, .. } if p == player)).count()
 }
 
 /// The state-based actions until none applies: whether any did.
@@ -509,4 +557,77 @@ fn a_dungeon_is_told_from_an_emblem() {
     g.state.zone_push(Zone::COMMAND, commander);
     let counted = [mine, emblem, commander].map(|id| crate::pay::offer::cards_represented(&cx(&mut g), A, id));
     assert_eq!(counted, [0, 0, 1]);
+}
+
+/// CR 309.2a, 701.49a: a player in no dungeon who ventures into the dungeon chooses which to enter, by name, among all but Undercity
+/// (which only "venture into Undercity" enters, CR 701.49d), and goes to its topmost room.
+#[test]
+fn a_venture_into_the_dungeon_enters_one_of_the_players_choice_but_not_undercity() {
+    let mut g = game(2);
+    let asked = venture_plainly(&mut g, A, &[]).expect("which dungeon");
+    let RequestKind::ChooseModes { modes, count: 1, at_most: 0, .. } = &asked.kind else { panic!("{asked:?}") };
+    assert_eq!((asked.player, modes), (A, &vec![Label::Name(g.cards.id_of(&ABYSS)), Label::Name(g.cards.id_of(&MINE))]));
+    assert_eq!((dungeon(&mut g, A), ventures(&g, A)), (None, 0), "not in one until they choose");
+    let mut g = game(2);
+    assert!(venture_plainly(&mut g, A, &[1]).is_none());
+    assert_eq!((inside(&mut g, A), ventures(&g, A), ventures(&g, B)), (Some(("Dungeon Test Mine", 1)), 1, 0));
+    let mine = dungeon(&mut g, A).unwrap();
+    assert_eq!(waiting(&g), [(mine, 0, A)]);
+    assert!(venture_plainly(&mut g, A, &[]).is_none(), "one arrow leads on");
+    assert_eq!((inside(&mut g, A), ventures(&g, A)), (Some(("Dungeon Test Mine", 2)), 2));
+    assert_eq!(waiting(&g), [(mine, 0, A), (mine, 1, A)]);
+}
+
+/// CR 701.49b, 701.49d: whichever words tell them to venture, a player in a dungeon moves on in that one: the initiative in another
+/// dungeon than Undercity, and a plain venture in Undercity.
+#[test]
+fn a_player_in_a_dungeon_moves_on_in_it_whichever_venture_it_is() {
+    let mut g = game(2);
+    venture_plainly(&mut g, A, &[1]);
+    venture(&mut g, A);
+    assert_eq!(inside(&mut g, A), Some(("Dungeon Test Mine", 2)));
+    venture(&mut g, B);
+    assert!(venture_plainly(&mut g, B, &[]).is_none());
+    assert_eq!(inside(&mut g, B), Some(("Undercity", 2)));
+    // Past the bottommost room each enters what it may (CR 701.49c-d).
+    venture(&mut g, A);
+    assert_eq!((inside(&mut g, A), dungeons_completed(&g, A)), (Some(("Undercity", 1)), vec!["Dungeon Test Mine"]));
+}
+
+/// CR 701.49c, 309.7: a plain venture past the bottommost room completes that dungeon - the event names it - and then asks which to
+/// enter next, the same one among them; and the state-based action names it too (CR 704.5t).
+#[test]
+fn a_venture_past_the_bottommost_room_asks_which_dungeon_is_next() {
+    let mut g = game(2);
+    venture_plainly(&mut g, A, &[0]);
+    let first = dungeon(&mut g, A).unwrap();
+    assert!(venture_plainly(&mut g, A, &[0]).is_none());
+    assert_ne!(dungeon(&mut g, A), Some(first));
+    assert_eq!((inside(&mut g, A), dungeons_completed(&g, A)), (Some(("Dungeon Test Abyss", 1)), vec!["Dungeon Test Abyss"]));
+    while !g.state.triggers.is_empty() {
+        g.state.trigger_remove(0);
+    }
+    assert!(check(&mut g));
+    assert_eq!((inside(&mut g, A), dungeons_completed(&g, A)), (None, vec!["Dungeon Test Abyss"; 2]));
+    to_the_last_room(&mut g, A);
+    assert!(check(&mut g));
+    assert_eq!(dungeons_completed(&g, A).last(), Some(&"Undercity"));
+}
+
+/// CR 101.2: "each opponent can't venture into the dungeon more than once each turn" stops the second, of either kind, in one turn,
+/// which moves no marker and is no venture; not the controller's.
+#[test]
+fn a_player_who_cant_venture_stays_where_they_are() {
+    let mut g = game(2);
+    for p in [A, B] {
+        g.state.update_player(p, |s| s.turn_began = 1);
+    }
+    put(&mut g, &SENTRY, B);
+    venture_plainly(&mut g, A, &[1]);
+    assert!(venture_plainly(&mut g, A, &[]).is_none());
+    venture(&mut g, A);
+    assert_eq!((inside(&mut g, A), ventures(&g, A), waiting(&g).len()), (Some(("Dungeon Test Mine", 1)), 1, 1));
+    venture(&mut g, B);
+    venture(&mut g, B);
+    assert_eq!((inside(&mut g, B), ventures(&g, B)), (Some(("Undercity", 2)), 2));
 }
