@@ -1,0 +1,68 @@
+# Thousand-Year Elixir: "You may activate abilities of creatures you control as though those creatures had haste" (CR 302.6, 702.10c). On
+# turn 3 Bot1's Llanowar Elves tap for mana the turn they come in, and the Elixir's {1}, {T}, paid with that mana, untaps them (CR 701.26b).
+# They still can't attack: only Memnite, there since turn 1, can. On turn 4 Bot2's new Elves have no such permission. On turn 5 the Elixir
+# untaps an opponent's creature, the Memnite Bot2 attacked with.
+[Bot1 Deck]
+Thousand-Year Elixir
+Llanowar Elves
+Memnite
+Mox Pearl
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thousand-Year Elixir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Thousand-Year Elixir.Activate(Bot1.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+? Bot1.Battlefield.Thousand-Year Elixir.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Llanowar Elves.Activate
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Thousand-Year Elixir.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
