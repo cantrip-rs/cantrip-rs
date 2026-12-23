@@ -1,0 +1,11 @@
+{
+  "name": "Torii Watchward",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)\nSoulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
