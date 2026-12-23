@@ -1,0 +1,15 @@
+{
+  "name": "Dungeon of the Mad Mage",
+  "entryRoom": 0,
+  "rooms": [
+    {"name": "Yawning Portal", "text": "You gain 1 life.", "leadsTo": [1]},
+    {"name": "Dungeon Level", "text": "Scry 1.", "leadsTo": [2, 3]},
+    {"name": "Goblin Bazaar", "text": "Create a Treasure token.", "leadsTo": [4]},
+    {"name": "Twisted Caverns", "text": "Target creature can't attack until your next turn.", "leadsTo": [4]},
+    {"name": "Lost Level", "text": "Scry 2.", "leadsTo": [5, 6]},
+    {"name": "Runestone Caverns", "text": "Exile the top two cards of your library. You may play them.", "leadsTo": [7]},
+    {"name": "Muiral's Graveyard", "text": "Create two 1/1 black Skeleton creature tokens.", "leadsTo": [7]},
+    {"name": "Deep Mines", "text": "Scry 3.", "leadsTo": [8]},
+    {"name": "Mad Wizard's Lair", "text": "Draw three cards and reveal them. You may cast one of them without paying its mana cost.", "leadsTo": []}
+  ]
+}

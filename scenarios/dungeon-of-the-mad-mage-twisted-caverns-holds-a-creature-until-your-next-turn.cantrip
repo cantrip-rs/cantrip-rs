@@ -1,0 +1,52 @@
+# Dungeon of the Mad Mage, Twisted Caverns: Bot2's Memnite can't attack until Bot1's next turn (CR 508.1c): not on turn
+# 4, and again on turn 6. Muiral's Graveyard then makes two black 1/1 Skeletons.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Radiant Solar x5
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Dungeon of the Mad Mage)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Arrange(Island | )
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Twisted Caverns)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Arrange(Island#1; Island#2 | )
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Modes(Muiral's Graveyard)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Pearl; Skeleton Token; Skeleton Token
+? Bot1.Battlefield.Skeleton Token#1.Colors = Black
+? Bot1.Battlefield.Skeleton Token#1.Power = 1
+? Bot1.Battlefield.Skeleton Token#1.Toughness = 1
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 35
+Bot2.Life = 20
