@@ -1,0 +1,34 @@
+# Noble Stand: "Whenever a creature you control blocks" triggers for each creature that blocks, though both block the same
+# attacker (CR 509.3a). Two Ornithopters block one Memnite: 20 -> 24.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Noble Stand
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Noble Stand.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter#1 > Memnite; Ornithopter#2 > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 24
