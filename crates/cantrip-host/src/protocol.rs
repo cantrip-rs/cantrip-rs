@@ -433,6 +433,8 @@ pub enum ManaSpendFilterView {
     /// Only to cast spells from anywhere other than the payer's own hand: "spend this mana only to cast a spell from anywhere
     /// other than your hand" (Mm'menon, the Right Hand) - unlike `NotSpellsFromHand`, never an ability.
     SpellsNotFromHand,
+    /// Artifact spells or creature spells: "artifact or creature spells" (Geosurge).
+    ArtifactOrCreatureSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

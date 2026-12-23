@@ -3775,7 +3775,7 @@ Mana a restriction limits (CR 106.6) is kept in the pool apart from ordinary man
 `Copy` data; written through its own undo entry, only when it changes, and empty in nearly every position). A
 restriction is a limit on what may be cast or activated, and an effect the mana has on what it pays for
 (`ManaRestriction::effects`: haste, can't be countered): `Spells(types)` pays only for casting a spell with one of the
-card types (Mishra's Workshop, Great Hall of the Biblioplex, Gideon's Memorial), or with none named any spell
+card types (Mishra's Workshop, Great Hall of the Biblioplex, Gideon's Memorial, Geosurge's artifact or creature), or with none named any spell
 (`ManaRestriction::SPELLS`: Klauth, Unrivaled Ancient, Leyline Immersion and Piracy's "only to cast spells" - the total
 cost of casting it, never an ability, a special action or a cost paid as something resolves), `Abilities(types)` only for activating
 an ability whose source has one of them, or any source (Sunken Citadel, Steelswarm Operator, Omen Hawker),

@@ -707,6 +707,14 @@ public sealed class PromptPresentationTests
     }
 
     [Fact]
+    public void Artifact_or_creature_mana_action_names_its_restriction()
+    {
+        GameClient client = Client("priority-sacrifice-for-mana");
+        var option = new ActionOptionMessage { Kind = ActionKindView.ActivateAbility, Produces = [ManaTypeView.Red], CostText = "{T}", Filter = ManaSpendFilterView.ArtifactOrCreatureSpells };
+        Assert.Contains("only for artifact and creature spells", CardActions.Describe(client, option));
+    }
+
+    [Fact]
     public void Pool_chip_captions_say_exactly_what_restricted_mana_pays_for()
     {
         string Caption(ManaSpendFilterView filter, params string[] subtypes) => CardActions.PoolCaption(filter, ManaSpendEffectView.None, subtypes, 0);
@@ -726,6 +734,8 @@ public sealed class PromptPresentationTests
         // Mm'menon's artifacts': only spells, where Heartwood Crafter's pays for abilities too.
         Assert.Equal("spells not from hand", Caption(ManaSpendFilterView.SpellsNotFromHand));
         Assert.Equal("not from hand", Caption(ManaSpendFilterView.NotSpellsFromHand));
+        // Geosurge's: a spell of either card type.
+        Assert.Equal("artifacts & creatures", Caption(ManaSpendFilterView.ArtifactOrCreatureSpells));
         Assert.Equal("costs with {X}", Caption(ManaSpendFilterView.XCosts));
         Assert.Equal("no type chosen", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents));
         Assert.Equal("dragon spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered, ["Dragon"], 0));

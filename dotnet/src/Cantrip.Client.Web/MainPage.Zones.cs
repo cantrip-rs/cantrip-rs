@@ -797,6 +797,7 @@ public sealed partial class MainPage
                 $"Spend this mana only to cast colorless {CardActions.Subtypes(subtypes)} spells or activate abilities of colorless "
                 + $"{CardActions.Subtypes(subtypes)} permanents on the battlefield.",
             ManaSpendFilterView.CreatureSpells => "Spend this mana only to cast creature spells.",
+            ManaSpendFilterView.ArtifactOrCreatureSpells => "Spend this mana only to cast artifact or creature spells.",
             ManaSpendFilterView.InstantOrSorcerySpells => "Spend this mana only to cast instant or sorcery spells.",
             ManaSpendFilterView.ActivatedAbilities => "Spend this mana only to activate abilities.",
             ManaSpendFilterView.LegendarySpells => "Spend this mana only to cast a legendary spell.",

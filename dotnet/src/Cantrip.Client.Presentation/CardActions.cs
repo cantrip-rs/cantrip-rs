@@ -738,6 +738,7 @@ public sealed class CardActions
         ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities =>
             $"{Subtypes(subtypes)} creature spells and abilities of {Subtypes(subtypes)} creature sources",
         ManaSpendFilterView.CreatureSpells => "creature spells",
+        ManaSpendFilterView.ArtifactOrCreatureSpells => "artifact and creature spells",
         ManaSpendFilterView.InstantOrSorcerySpells => "instant and sorcery spells",
         ManaSpendFilterView.ActivatedAbilities => "activated abilities",
         ManaSpendFilterView.ArtifactSpells => "artifact spells",
@@ -794,6 +795,7 @@ public sealed class CardActions
             (ManaSpendFilterView.SubtypeCreatureSpells, ManaSpendEffectView.CantBeCountered) => $"{named} creatures · uncounterable",
             (ManaSpendFilterView.SubtypeCreatureSpells, _) => $"{named} creatures",
             (ManaSpendFilterView.CreatureSpells, _) => "creatures",
+            (ManaSpendFilterView.ArtifactOrCreatureSpells, _) => "artifacts & creatures",
             (ManaSpendFilterView.InstantOrSorcerySpells, _) => "instants & sorceries",
             (ManaSpendFilterView.ActivatedAbilities, _) => "abilities",
             (ManaSpendFilterView.LegendarySpells, ManaSpendEffectView.CantBeCountered) => "legendary · uncounterable",
