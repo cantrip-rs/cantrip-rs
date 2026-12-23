@@ -1,0 +1,8 @@
+{
+  "name": "Uktabi Wildcats",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Cat",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Uktabi Wildcats's power and toughness are each equal to the number of Forests you control.\n{G}, Sacrifice a Forest: Regenerate this creature."
+}

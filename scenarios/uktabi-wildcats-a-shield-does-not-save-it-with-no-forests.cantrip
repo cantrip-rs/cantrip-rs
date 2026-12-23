@@ -1,0 +1,46 @@
+# Uktabi Wildcats: "{G}, Sacrifice a Forest: Regenerate this creature." (CR 701.19a) and its size, the number of Forests you control. On turn 3 Bot1 makes a shield with one Forest, then
+# sacrifices the other for a second. With no Forest it is 0/0: toughness 0 puts it into the graveyard without destroying it (CR 704.5f), so the shield does not help.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Ruby
+Uktabi Wildcats
+Forest
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Uktabi Wildcats.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Uktabi Wildcats.Activate
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Uktabi Wildcats.Toughness = 1
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Uktabi Wildcats.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Uktabi Wildcats = (absent)
+Bot1.Graveyard.Count = 3
