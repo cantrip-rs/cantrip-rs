@@ -1,0 +1,79 @@
+# Urza's Engine: "{3}: Attacking creatures banded with this creature gain trample until end of turn." Bot2 exiles the Engine with
+# Swords to Plowshares in response. The band it was in is read from last-known information (CR 608.2h), so Memnite still gains
+# trample, and Ornithopter, attacking outside the band, does not.
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Black Lotus x2
+Urza's Engine
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Urza's Engine.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Urza's Engine.Activate(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Urza's Engine.Power = 1
+? Bot1.Battlefield.Urza's Engine.Toughness = 5
+? Bot1.Battlefield.Urza's Engine.Keywords = Banding; Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Urza's Engine > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Choose(Memnite)
+? Combat.Attackers = Urza's Engine > Bot2 (band 1); Memnite > Bot2 (band 1); Ornithopter > Bot2
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Urza's Engine.Activate(Ability: #2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Urza's Engine)
+Bot2.Pass
+Bot1.Pass
+? Exile = Urza's Engine
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
