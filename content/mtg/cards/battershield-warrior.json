@@ -1,0 +1,8 @@
+{
+  "name": "Battershield Warrior",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Boast — {1}{W}: Creatures you control get +1/+1 until end of turn. (Activate only if this creature attacked this turn and only once each turn.)"
+}
