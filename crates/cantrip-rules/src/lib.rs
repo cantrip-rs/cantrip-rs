@@ -4211,6 +4211,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::create_token_copies_together(self, copies).map_err(|_| Suspend)
     }
 
+    fn create_token_copies_for_each(&mut self, copies: &[(Copiable, PlayerId)]) -> Result<Vec<(ObjectId, Option<usize>)>, Suspend> {
+        ops::create_token_copies_for_each(self, copies).map_err(|_| Suspend)
+    }
+
     fn create_tapped_token_copies_together(&mut self, copies: &[(Copiable, PlayerId)]) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_token_copies_together_tapped(self, copies, true).map_err(|_| Suspend)
     }

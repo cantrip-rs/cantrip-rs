@@ -232,3 +232,29 @@ fn what_an_added_token_stands_for() {
     assert_eq!(made.len(), 2);
     assert_eq!(stands, [Some(0), None]);
 }
+
+/// `Game::create_token_copies_for_each` says which of the copies asked for each token was created for: one each when nothing
+/// replaces the creation, each further token of a doubler (CR 614.1a) and each token added for one as that one's, and none for
+/// a token added to the whole event.
+#[test]
+fn each_token_copy_is_told_with_the_one_it_was_created_for() {
+    let cases: [(&[&'static CardDef], &[(&'static CardDef, Option<usize>)]); 4] = [
+        (&[], &[(&CLUE, Some(0)), (&FOOD, Some(1))]),
+        (&[&DOUBLER], &[(&CLUE, Some(0)), (&CLUE, Some(0)), (&FOOD, Some(1)), (&FOOD, Some(1))]),
+        (&[&THAT_MANY], &[(&CLUE, Some(0)), (&FOOD, Some(1)), (&SQUIRREL, Some(0)), (&SQUIRREL, Some(1))]),
+        (&[&PLUS_ONE], &[(&CLUE, Some(0)), (&FOOD, Some(1)), (&SQUIRREL, None)]),
+    ];
+    for (with, expected) in cases {
+        let mut g = game(with, vec![]);
+        let copies = [&CLUE, &FOOD].map(|def| (Copiable::of(g.cards.id_of(def)), YOU));
+        let frame = g.state.agenda.len() - 1;
+        let mut cx = Cx { g: &mut g, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        let made = cantrip_api::Game::create_token_copies_for_each(&mut cx, &copies).expect("nothing is asked");
+        let mut told: Vec<(CardId, Option<usize>)> = made.iter().map(|&(token, place)| (g.state.obj(token).card, place)).collect();
+        let mut expected: Vec<(CardId, Option<usize>)> = expected.iter().map(|&(def, place)| (g.cards.id_of(def), place)).collect();
+        told.sort();
+        expected.sort();
+        assert_eq!(told, expected);
+        assert!(made.iter().all(|&(token, _)| g.state.battlefield().contains(&token)));
+    }
+}

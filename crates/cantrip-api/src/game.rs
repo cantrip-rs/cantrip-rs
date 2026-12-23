@@ -1780,6 +1780,11 @@ pub trait Game: Query {
     /// together, so each sees the others enter (CR 603.2c). Each is the values and who controls the token. Face Yourself's
     /// "for each creature target player controls, create a token that's a copy of that creature".
     fn create_token_copies_together(&mut self, copies: &[(Copiable, PlayerId)]) -> Result<Vec<ObjectId>, Suspend>;
+    /// `create_token_copies_together`, each token created with the place in `copies` of the one it was created for, for an effect
+    /// that goes on to say something of each: "for each opponent, create a token ... that attacks that opponent" (encore,
+    /// CR 702.141a). A replacement can make more tokens of one, each of them created for it (CR 614.1a, Doubling Season), and
+    /// add one that is for none of them (`None`, Quina's Frog); a token that did not enter is not among them.
+    fn create_token_copies_for_each(&mut self, copies: &[(Copiable, PlayerId)]) -> Result<Vec<(ObjectId, Option<usize>)>, Suspend>;
     /// `create_token_copies_together`, each token entering tapped (CR 110.5b, 614.1c), not tapped afterwards: "for each of them,
     /// create a tapped token that's a copy of it" (Kambal, Profiteering Mayor).
     fn create_tapped_token_copies_together(&mut self, copies: &[(Copiable, PlayerId)]) -> Result<Vec<ObjectId>, Suspend>;

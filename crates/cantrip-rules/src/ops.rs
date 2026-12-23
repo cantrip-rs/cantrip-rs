@@ -3440,6 +3440,17 @@ pub fn create_token_copies_together_tapped(cx: &mut Cx, copies: &[(Copiable, Pla
     create_tokens_onto(cx, &tokens, tapped, Copies::Each(&values), &[], Words::NONE, None, &[], None)
 }
 
+/// `create_token_copies_together`, each token with the place in `copies` of the one it was created for: "for each opponent,
+/// create a token ... that attacks that opponent" (encore, CR 702.141a) has each token attack its own opponent, however many a
+/// replacement makes of it (CR 614.1a). A token made in place of a copy, or added because of it (Doubling Season's, Divine
+/// Visitation's, Chatterfang's), was created for that place; one an effect adds to the whole event (Quina's Frog) for none
+/// (`replace::token_batch`).
+pub fn create_token_copies_for_each(cx: &mut Cx, copies: &[(Copiable, PlayerId)]) -> R<Vec<(ObjectId, Option<usize>)>> {
+    let tokens: Vec<(CardId, PlayerId)> = copies.iter().map(|&(values, controller)| (values.card, controller)).collect();
+    let values: Vec<Copiable> = copies.iter().map(|&(values, _)| values).collect();
+    create_tokens_placed(cx, &tokens, false, Copies::Each(&values), &[], Words::NONE, None, &[], None)
+}
+
 /// One token for each of `entries`, created together as one instruction (CR 101.4, 111.1) and each entering attacking
 /// what its own entry names (CR 508.4): "for each opponent, create a token ... attacking that player". They are one event,
 /// so what watches tokens entering sees them together (CR 603.2c), and each is attacking as its entry is matched
@@ -3893,6 +3904,23 @@ fn create_tokens_onto(
     hosts: &[ObjectId],
     defender: Option<AttackEntry<'_>>,
 ) -> R<Vec<ObjectId>> {
+    let created = create_tokens_placed(cx, tokens, tapped, copies, with, words, spell, hosts, defender)?;
+    Ok(created.into_iter().map(|(token, _)| token).collect())
+}
+
+/// `create_tokens_onto`, each token created with the place in `tokens` of the one asked for that it stands for, if any.
+#[allow(clippy::too_many_arguments)]
+fn create_tokens_placed(
+    cx: &mut Cx,
+    tokens: &[(CardId, PlayerId)],
+    tapped: bool,
+    copies: Copies,
+    with: &[(CounterKind, i32)],
+    words: Words,
+    spell: Option<&StackItem>,
+    hosts: &[ObjectId],
+    defender: Option<AttackEntry<'_>>,
+) -> R<Vec<(ObjectId, Option<usize>)>> {
     replace::event(cx, |cx| {
         let created = cx.one_event(|cx| create_tokens_entering(cx, tokens, tapped, copies, with, words, spell, hosts, defender));
         if created.is_err() {
@@ -3913,7 +3941,7 @@ fn create_tokens_entering(
     spell: Option<&StackItem>,
     hosts: &[ObjectId],
     defender: Option<AttackEntry<'_>>,
-) -> R<Vec<ObjectId>> {
+) -> R<Vec<(ObjectId, Option<usize>)>> {
     // No token is created under the control of a player who has left the game (CR 800.4b), who would own it too (CR 111.2,
     // 800.4d): there is no creation of theirs for anything to replace. `asked` is the place of each token that is left.
     let asked: Vec<usize> = (0..tokens.len()).filter(|&i| cx.s().in_game(tokens[i].1)).collect();
@@ -3957,7 +3985,7 @@ fn create_tokens_entering(
     // Tokens entering trigger no look-back ability (CR 603.10a).
     let then = crate::settle::Then::none();
     cx.emit_batch(&events, Some(crate::settle::Before { battlefield: &before, then: &then, seen_by_all: &[] }));
-    Ok(created)
+    Ok(created.into_iter().zip(arriving.iter().map(|token| token.asked)).collect())
 }
 
 /// The tokens `arriving`, worked out, enter the battlefield together (CR 111.1), with what is to be announced of it added to
