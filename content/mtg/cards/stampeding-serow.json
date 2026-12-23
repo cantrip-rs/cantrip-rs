@@ -1,0 +1,11 @@
+{
+  "name": "Stampeding Serow",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Antelope Beast",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nAt the beginning of your upkeep, return a green creature you control to its owner's hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
