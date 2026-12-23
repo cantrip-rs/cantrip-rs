@@ -1,0 +1,80 @@
+# Well of Knowledge: "{2}: Draw a card. Any player may activate this ability but only during their draw step." (CR 602.5b, 504.1)
+# Bot1 is refused in Bot2's draw step and in its own upkeep and main phase; in its own draw step it activates it twice, for {2}
+# each. Bot2, who doesn't control the Well, is refused in Bot1's draw step and draws in its own.
+
+[Bot1 Deck]
+Well of Knowledge
+Black Lotus
+Sol Ring
+Mox Pearl
+Forest
+Swamp
+Plains
+Mountain
+Storm Crow
+Grizzly Bears
+Watchwolf
+Island x9
+
+[Bot2 Deck]
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Well of Knowledge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Well of Knowledge.Activate
+[T2 Bot2.Draw]
+Bot2.Pass
+! Bot1.Battlefield.Well of Knowledge.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Well of Knowledge.Activate
+[T3 Bot1.Draw]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Well of Knowledge.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Well of Knowledge.Tapped = False
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Well of Knowledge.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Well of Knowledge.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Well of Knowledge.Activate
+? Bot1.Hand = Grizzly Bears; Mountain; Plains; Storm Crow; Swamp
+[T4 Bot2.Draw]
+? Bot2.Hand.Count = 7
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Well of Knowledge.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot1.Hand = Grizzly Bears; Mountain; Plains; Storm Crow; Swamp
