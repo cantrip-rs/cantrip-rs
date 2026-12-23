@@ -1,0 +1,66 @@
+# Martial Impetus on Bot2's Ornithopter, which attacks Bot3 while Memnite attacks Bot1 (the Aura's controller, not one of its opponents).
+# Memnite is not goaded,
+# so it may attack Bot1; the Aura's trigger does not pump it, so it stays 1/1 and Bot1 takes 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Martial Impetus
+Island
+Island
+Island
+Forest
+Forest
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Martial Impetus.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Ornithopter.Power = 1
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot1.Life = 19
+Bot3.Life = 19
