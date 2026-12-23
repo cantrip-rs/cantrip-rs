@@ -1,0 +1,6 @@
+{
+  "name": "Scepter of Dominance",
+  "manaCost": "{1}{W}{W}",
+  "type": "Artifact",
+  "oracleText": "{W}, {T}: Tap target permanent."
+}
