@@ -1,0 +1,50 @@
+# Tomb Robber (1/1, menace): "{1}, Discard a card: This creature explores." Turn 1 Bot1 casts Tomb Robber with three moxen ({2}{B}).
+# On turn 3 Bot1 pays {1} from Mox Pearl and discards an Island. The explore
+# reveals the Plains (on top after the turn-3 draw of the Island filler): a land, so it goes to hand and Robber gets no counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Tomb Robber
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tomb Robber.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tomb Robber.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Tomb Robber.Power = 1
+Bot1.Battlefield.Tomb Robber.Toughness = 1
+Bot1.Battlefield.Tomb Robber.Keywords = Menace
+Bot1.Battlefield.Tomb Robber.Counters.PlusOnePlusOne = (absent)
+Bot1.Revealed = Plains
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Graveyard = Island
+Bot1.Library.Count = 12
+Stack.Count = 0
