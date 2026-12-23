@@ -1,0 +1,39 @@
+# The Raven Man's Bird token has flying and "This token can't block." (CR 509.1b). On turn 4 Bot2's Memnite attacks: the
+# untapped Bird may not block it, and Bot1 takes 1.
+
+[Bot1 Deck]
+The Raven Man
+Mox Jet
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.The Raven Man.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.The Raven Man.Activate
+Bot2.Choose(Island)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Bird Token.Tapped = false
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Bird Token > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Bird Token.Keywords = CantBlock; Flying

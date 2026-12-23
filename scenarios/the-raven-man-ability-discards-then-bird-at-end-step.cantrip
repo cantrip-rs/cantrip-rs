@@ -1,0 +1,43 @@
+# The Raven Man: on turn 7 Bot1 pays {3}{B} and taps it (sorcery speed) and Bot2 discards an Island, so a player discarded a card
+# this turn and the end step makes a 1/1 Bird. Bot2's cleanup discards on turns 2, 4 and 6 make four Islands in its graveyard; the
+# ability's is the fourth, and Bot2 draws on turn 8 to hold seven.
+
+[Bot1 Deck]
+Black Lotus
+The Raven Man
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Raven Man.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.The Raven Man.Activate
+Bot2.Choose(Island)
+[T8 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Bird Token.Colors = Black
+Bot1.Battlefield.Bird Token.Types = Creature
+Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Battlefield.Bird Token.Toughness = 1

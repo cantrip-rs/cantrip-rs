@@ -1,0 +1,35 @@
+# The Raven Man, "{3}{B}, {T}: Each opponent discards a card. Activate only as a sorcery." On turn 3 Bot1 has Sol Ring,
+# Mox Sapphire, Mox Jet and Island: refused in its upkeep (CR 602.5d), and allowed with the same mana in its main phase.
+
+[Bot1 Deck]
+Black Lotus
+The Raven Man
+Sol Ring
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Raven Man.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.The Raven Man.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Raven Man.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot2.Choose(Island)
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot1.Battlefield.The Raven Man.Tapped = true
+Bot1.Battlefield.Island.Tapped = false

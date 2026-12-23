@@ -1,0 +1,26 @@
+# The Raven Man, {3}{B}: on turn 3 Sol Ring, Mox Sapphire and Island make four mana with no black among it, so the
+# ability can't be activated; Bot2 keeps its seven cards.
+
+[Bot1 Deck]
+Black Lotus
+The Raven Man
+Sol Ring
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Raven Man.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.The Raven Man.Activate(Mana: short)
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot1.Battlefield.The Raven Man.Tapped = false

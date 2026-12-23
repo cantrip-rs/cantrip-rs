@@ -1,0 +1,28 @@
+# The Raven Man: "At the beginning of each end step, if a player discarded a card this turn, create a 1/1 Bird." No card is discarded in
+# the end steps of turns 1 to 4 (the cleanup discards come after the end step), so no Bird is made and the battlefield holds only
+# Bot1's Swamp and The Raven Man.
+
+[Bot1 Deck]
+Black Lotus
+The Raven Man
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Raven Man.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot2.Graveyard.Count = 2
