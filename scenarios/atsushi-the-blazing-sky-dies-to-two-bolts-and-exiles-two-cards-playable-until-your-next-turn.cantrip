@@ -1,0 +1,63 @@
+# Atsushi, the Blazing Sky dies on turn 4 to two Lightning Bolts, and its death trigger, mode 1, exiles the top two cards of Bot1's
+# library: Lightning Bolt, then Forest. Until the end of Bot1's next turn (turn 5) it may play them (CR 610.3, 514.2). On turn 5 Bot1
+# plays the Forest from exile as its land drop (the positive control). On turn 7 the Lightning Bolt is refused: that window closed
+# at the end of turn 5, though Bot1 has a Mountain untapped to pay for it.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mountain
+Atsushi, the Blazing Sky
+Mountain
+Mountain
+Mountain
+Plains
+Lightning Bolt
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Atsushi, the Blazing Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Atsushi, the Blazing Sky)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Atsushi, the Blazing Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt; Forest
+[T5 Bot1.Main1]
+Bot1.Exile.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Atsushi, the Blazing Sky; Black Lotus
+Bot2.Life = 20
