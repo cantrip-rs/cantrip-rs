@@ -1,0 +1,31 @@
+# Thorough Investigation: sacrificing Black Lotus, no Clue, doesn't venture, and Bot2 attacking Bot1 doesn't
+# investigate.
+
+[Bot1 Deck]
+Black Lotus
+Thorough Investigation
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thorough Investigation.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Thorough Investigation
+Bot1.Dungeon = (absent)
+Bot1.Life = 19
