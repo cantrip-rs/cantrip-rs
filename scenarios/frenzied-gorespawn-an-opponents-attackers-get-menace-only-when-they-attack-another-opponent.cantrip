@@ -1,0 +1,61 @@
+# Frenzied Gorespawn: "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn"
+# also covers creatures Bot1 does not control. On turn 5 Bot2's goaded Llanowar Elves attacks Bot3, an opponent of Bot1: it gains
+# menace. Bot2's Memnite attacks Bot1 and its Ornithopter attacks Bot3's Liliana, which is not a player: neither gains menace.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Frenzied Gorespawn
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Memnite
+Ornithopter
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Liliana of the Veil
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Liliana of the Veil.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frenzied Gorespawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot3; Memnite > Bot1; Ornithopter > Liliana of the Veil)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves.Keywords = Menace
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T5 Bot2.Main2]
+? Bot3.Life = 19
+? Bot1.Life = 19

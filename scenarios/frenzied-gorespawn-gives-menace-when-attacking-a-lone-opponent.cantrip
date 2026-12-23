@@ -1,0 +1,37 @@
+# Frenzied Gorespawn: "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn"
+# (CR 508.1, 702.110b). Two players: Bot2 has no creature, so the entering goad has no target and does nothing. Bot1 attacks
+# Bot2 with Gorespawn on turn 5; the attack trigger gives it menace, which the dump shows once the trigger resolves.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Frenzied Gorespawn
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frenzied Gorespawn.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Frenzied Gorespawn > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frenzied Gorespawn.Keywords = Menace
+[T5 Bot1.DeclareBlockers]
+[T5 Bot1.CombatDamage]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
