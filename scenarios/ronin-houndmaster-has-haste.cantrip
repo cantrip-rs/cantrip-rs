@@ -1,0 +1,21 @@
+# Ronin Houndmaster: haste (CR 702.10) and bushido 1. Cast on turn 1 with Black Lotus mana, it attacks Bot2 that
+# same turn: Bot2 takes its 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Ronin Houndmaster
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ronin Houndmaster.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Ronin Houndmaster > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
