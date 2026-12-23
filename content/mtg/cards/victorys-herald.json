@@ -1,0 +1,11 @@
+{
+  "name": "Victory's Herald",
+  "manaCost": "{3}{W}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature attacks, attacking creatures gain flying and lifelink until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
