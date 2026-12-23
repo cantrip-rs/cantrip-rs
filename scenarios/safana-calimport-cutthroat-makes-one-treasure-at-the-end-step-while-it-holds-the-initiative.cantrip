@@ -1,0 +1,52 @@
+# Safana, Calimport Cutthroat: "At the beginning of your end step, if you have the initiative, create a Treasure token" (CR 603.4, 111.10a).
+# Bot1 casts Caves of Chaos Adventurer on turn 1, which takes the initiative (Secret Entrance fetches the Forest). Turn 3, at the upkeep,
+# the initiative ventures again to Lost Well; then Bot1 casts Safana with Mox Jet, Mox Ruby and Mox Pearl. Bot1 still has the initiative
+# at its turn-3 end step, so one Treasure is created. Not three: the dungeon is not completed (Lost Well is not the last room).
+# Bot1 battlefield at turn 4: Mountain, three Moxen plus Mox Jet, Caves, Safana and the one Treasure, eight permanents.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Caves of Chaos Adventurer
+Mox Jet
+Safana, Calimport Cutthroat
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Caves of Chaos Adventurer.Cast
+Bot1.Search(Forest)
+? Initiative = Bot1
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Safana, Calimport Cutthroat.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+? Initiative = Bot1
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Treasure Token.Types = Artifact
+? Bot1.Battlefield.Treasure Token.Tapped = false
+
+[Expect]
+Turn = 4
+Initiative = Bot1
+Bot1.Battlefield.Count = 8
+Bot2.Life = 20

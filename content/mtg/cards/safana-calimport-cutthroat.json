@@ -1,0 +1,11 @@
+{
+  "name": "Safana, Calimport Cutthroat",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Menace\nAt the beginning of your end step, if you have the initiative, create a Treasure token. Create three of those tokens instead if you've completed a dungeon.\nChoose a Background (You can have a Background as a second commander.)",
+  "keywords": [
+    "Menace"
+  ]
+}

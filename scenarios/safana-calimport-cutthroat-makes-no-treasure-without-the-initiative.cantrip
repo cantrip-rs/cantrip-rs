@@ -1,0 +1,34 @@
+# Safana, Calimport Cutthroat: "At the beginning of your end step, if you have the initiative, create a Treasure token" (CR 603.4).
+# Bot1 casts Safana on turn 1 with Mountain, Mox Ruby and Mox Jet and never takes the initiative, so at the turn-1 end step the
+# intervening-if fails and no Treasure is created. The turn-2 checkpoint shows the stack empty and the battlefield still four permanents:
+# Mountain, Mox Ruby, Mox Jet and Safana.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Safana, Calimport Cutthroat
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Safana, Calimport Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Safana, Calimport Cutthroat.Power = 3
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Safana, Calimport Cutthroat.Power = 3
+Bot2.Life = 20
