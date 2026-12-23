@@ -1,0 +1,34 @@
+# Blinkmoth Nexus's pump ({1}, {T}) can target only a Blinkmoth creature. Bot2's Grizzly Bears are a creature but not a Blinkmoth, so
+# the pump on the Bears is refused on turn 5 even though Bot1 has {1} floating from a Forest.
+
+[Bot1 Deck]
+Blinkmoth Nexus
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Forest x18
+
+[Actions]
+Bot1.Hand.Blinkmoth Nexus.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Blinkmoth Nexus.Activate(Bot2.Battlefield.Grizzly Bears; Ability: #3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 20

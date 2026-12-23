@@ -1,0 +1,38 @@
+# Two Blinkmoth Nexuses are in play. On turn 5 the first taps for {C} to pay the {1} cost of the second, which becomes a 1/1
+# Blinkmoth artifact creature with flying. It attacks (it has been under Bot1's control since turn 3) and Bot2 takes 1 (20 to
+# 19). On turn 7 it is only a land again.
+
+[Bot1 Deck]
+Blinkmoth Nexus
+Blinkmoth Nexus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Nexus.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Blinkmoth Nexus.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Blinkmoth Nexus#1.Activate(Ability: #1)
+Bot1.Battlefield.Blinkmoth Nexus#2.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Blinkmoth Nexus#2.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Blinkmoth Nexus#2.Subtypes = Blinkmoth
+? Bot1.Battlefield.Blinkmoth Nexus#2.Power = 1
+? Bot1.Battlefield.Blinkmoth Nexus#2.Toughness = 1
+? Bot1.Battlefield.Blinkmoth Nexus#2.Keywords = Flying
+Bot1.Attack(Blinkmoth Nexus#2 > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Blinkmoth Nexus#2.Types = Land
+
+[Expect]
+Turn = 7
+Bot2.Life = 19
+Bot1.Battlefield.Blinkmoth Nexus#2.Types = Land
