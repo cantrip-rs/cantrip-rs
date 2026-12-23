@@ -1,0 +1,47 @@
+# Aang and Katara ({3}{G}{W}{U}, 5/5) is cast on turn 3 with Mox Pearl (W), Mox Sapphire (U), Forest (G) and Black Lotus (GGG), all
+# six mana. Its enters trigger counts the tapped artifacts and/or creatures Bot1 controls as it resolves: the two Moxen, tapped to
+# pay (the Lotus is sacrificed and the Forests are lands), so X = 2 and two 1/1 white Ally tokens come in. Aang itself is untapped
+# and is not counted.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Aang and Katara
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aang and Katara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Aang and Katara.Power = 5
+Bot1.Battlefield.Ally Token#1.Power = 1
+Bot1.Battlefield.Ally Token#2.Toughness = 1
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Aang and Katara.Tapped = false

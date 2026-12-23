@@ -1,0 +1,52 @@
+# Aang and Katara attacks Bot2 on turn 5 (it has no creatures). Its attack trigger counts the tapped artifacts and/or creatures
+# as it resolves, and Aang itself is one of them: attacking taps it (CR 508.1f), while the Moxen have untapped in turn 5's untap
+# step. So X = 1 and one more Ally token is made (three in all). Bot2 takes 5 (to 15).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Aang and Katara
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aang and Katara.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Attack(Aang and Katara > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Aang and Katara.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Ally Token#3.Power = 1

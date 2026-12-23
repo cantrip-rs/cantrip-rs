@@ -1,0 +1,8 @@
+{
+  "name": "Aang and Katara",
+  "manaCost": "{3}{G}{W}{U}",
+  "type": "Legendary Creature — Human Avatar Ally",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Whenever Aang and Katara enter or attack, create X 1/1 white Ally creature tokens, where X is the number of tapped artifacts and/or creatures you control."
+}
