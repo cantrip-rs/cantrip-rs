@@ -1,0 +1,8 @@
+{
+  "name": "Balduvian Horde",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Barbarian",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When this creature enters, sacrifice it unless you discard a card at random."
+}

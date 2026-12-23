@@ -1,0 +1,28 @@
+# Balduvian Horde's entry trigger: Bot1 declines the random discard, so the Horde is sacrificed (CR 608.2c, 118.12, 701.21a).
+[Bot1 Deck]
+Mountain
+Black Lotus
+Balduvian Horde
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Balduvian Horde.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Balduvian Horde = (absent)
+Bot1.Graveyard = Balduvian Horde; Black Lotus
+Bot1.Hand = Island; Island; Island; Island
