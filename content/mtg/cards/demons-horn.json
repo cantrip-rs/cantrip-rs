@@ -1,0 +1,6 @@
+{
+  "name": "Demon's Horn",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a black spell, you may gain 1 life."
+}

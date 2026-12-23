@@ -1,0 +1,39 @@
+# Demon's Horn ({2}): "Whenever a player casts a black spell, you may gain 1 life." Bot2 casts Dark Ritual ({B}) on turn 2 with a Swamp; Bot1
+# accepts and gains 1 (20 -> 21). Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Demon's Horn
+Island x20
+
+[Bot2 Deck]
+Swamp
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demon's Horn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
