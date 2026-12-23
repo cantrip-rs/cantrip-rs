@@ -1,0 +1,50 @@
+# Baldin, Century Herdmaster: "Whenever Baldin attacks, up to one hundred target creatures each get +0/+X until end of turn, where X is the
+# number of cards in your hand." On turn 5 Bot1's hand holds Grizzly Bears and Memnite (2 cards, drawn on turns 3 and 5), so X = 2 and
+# Baldin is 0/9 until end of turn (CR 611.2c, X counted once as the trigger resolves). Its power stays 0. Unblocked, it deals 9 (its
+# toughness on its own turn): Bot2 goes 20 to 11. On turn 7 Baldin is back to 0/7.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains
+Baldin, Century Herdmaster
+Grizzly Bears
+Memnite
+Plains x25
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Baldin, Century Herdmaster.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Baldin, Century Herdmaster.Toughness = 7
+Bot1.Attack(Baldin, Century Herdmaster > Bot2)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Baldin, Century Herdmaster)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Baldin, Century Herdmaster.Power = 0
+? Bot1.Battlefield.Baldin, Century Herdmaster.Toughness = 9
+? Bot2.Life = 11
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Baldin, Century Herdmaster.Toughness = 7
+
+[Expect]
+Bot2.Life = 11
