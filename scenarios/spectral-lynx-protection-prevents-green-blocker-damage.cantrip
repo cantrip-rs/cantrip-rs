@@ -1,0 +1,43 @@
+# Spectral Lynx has protection from green (CR 702.16e): Bot2's green Llanowar Elves deals no damage to it. The Lynx blocks the Elves on turn 4; the Elves'
+# 1 damage would kill a 2/1 without protection, so the Lynx survives with no damage and the Elves (2 damage) die.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Spectral Lynx
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mountain
+Mountain
+Shock
+Island x3
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Lynx.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Block(Spectral Lynx > Llanowar Elves)
+[T4 Bot2.EndCombat]
+? Bot1.Battlefield.Spectral Lynx.Damage = 0
+[Expect]
+Turn = 4
+Bot1.Battlefield.Spectral Lynx.Power = 2
+Bot1.Battlefield.Spectral Lynx.Damage = 0
+Bot2.Graveyard = Llanowar Elves

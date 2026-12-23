@@ -1,0 +1,43 @@
+# Spectral Lynx has protection from green (CR 702.16f): Bot2's green Llanowar Elves may not block it. The refused block leaves the Lynx unblocked and
+# its 2 damage gets through to Bot2 (20 to 18).
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Spectral Lynx
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mountain
+Mountain
+Shock
+Island x3
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Lynx.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Lynx > Bot2)
+! Bot2.Block(Llanowar Elves > Spectral Lynx)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Spectral Lynx.Power = 2

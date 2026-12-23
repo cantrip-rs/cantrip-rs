@@ -1,0 +1,38 @@
+# Spectral Lynx without its regeneration: both Moxen are tapped for the cast on turn 1, so on turn 2 Bot2's Shock is lethal and the Lynx has no {B}
+# to pay. The refused activation shows the Lynx has no mana to use. CR 704.5g puts it into the graveyard.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Spectral Lynx
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mountain
+Mountain
+Shock
+Island x3
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Lynx.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Spectral Lynx)
+! Bot1.Battlefield.Spectral Lynx.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 2
+Bot1.Battlefield.Spectral Lynx = (absent)
+Bot1.Graveyard = Spectral Lynx
