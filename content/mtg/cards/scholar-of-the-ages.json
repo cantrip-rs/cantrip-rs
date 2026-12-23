@@ -1,0 +1,8 @@
+{
+  "name": "Scholar of the Ages",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, return up to two target instant and/or sorcery cards from your graveyard to your hand."
+}
