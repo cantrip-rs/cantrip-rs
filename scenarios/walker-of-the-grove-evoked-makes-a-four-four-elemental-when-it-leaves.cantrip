@@ -1,0 +1,42 @@
+# Walker of the Grove evoked for {4}{G} (CR 702.74a, 118.9): Black Lotus (green, three), Mox Emerald (green) and Mox Jet pay
+# exactly five. The evoke trigger sacrifices it; its leaves-the-battlefield trigger creates a 4/4 green Elemental token for
+# Bot1.
+
+[Bot1 Deck]
+Walker of the Grove
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walker of the Grove.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Walker of the Grove; Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Elemental Token
+Bot1.Battlefield.Elemental Token.Power = 4
+Bot1.Battlefield.Elemental Token.Toughness = 4
+Bot1.Battlefield.Elemental Token.Colors = Green
+Bot1.Battlefield.Elemental Token.Subtypes = Elemental
+Stack.Count = 0

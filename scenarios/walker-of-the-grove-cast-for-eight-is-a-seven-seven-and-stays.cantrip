@@ -1,0 +1,46 @@
+# Walker of the Grove cast for {6}{G}{G} (CR 601.2): Black Lotus (green, three) plus Mox Emerald, Mox Jet, Mox Ruby, Mox Pearl
+# and Mox Sapphire pay exactly eight. Not evoked, it stays as a 7/7 and no Elemental is created.
+
+[Bot1 Deck]
+Walker of the Grove
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walker of the Grove.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire; Walker of the Grove
+Bot1.Battlefield.Walker of the Grove.Power = 7
+Bot1.Battlefield.Walker of the Grove.Toughness = 7
+Stack.Count = 0
