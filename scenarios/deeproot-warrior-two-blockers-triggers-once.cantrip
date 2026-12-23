@@ -1,0 +1,34 @@
+# Two Ornithopters block Deeproot Warrior: the ability triggers once (CR 509.3c), not per blocker, so it gets +1/+1 once.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Deeproot Warrior
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deeproot Warrior.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deeproot Warrior > Bot2)
+Bot2.Block(Ornithopter#1 > Deeproot Warrior; Ornithopter#2 > Deeproot Warrior)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deeproot Warrior.Power = 3
+? Bot1.Battlefield.Deeproot Warrior.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Deeproot Warrior.Power = 2
+
+[Expect]
+Bot1.Battlefield.Deeproot Warrior.Power = 2
