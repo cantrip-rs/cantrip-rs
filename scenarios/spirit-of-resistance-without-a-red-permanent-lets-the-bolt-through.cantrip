@@ -1,0 +1,79 @@
+# Control for Spirit of Resistance: the same board without the red creature (Crazed Goblin is never cast), so Bot1 controls no red permanent.
+# The condition fails and Bot2's Lightning Bolt at Bot1 resolves: 20 - 3 = 17.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Island
+Fog Bank
+Swamp
+Gutter Skulk
+Forest
+Grizzly Bears
+Mountain
+Crazed Goblin
+Spirit of Resistance
+Island x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fog Bank.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gutter Skulk.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Spirit of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17

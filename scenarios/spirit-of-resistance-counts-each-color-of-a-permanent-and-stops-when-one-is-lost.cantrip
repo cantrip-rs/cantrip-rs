@@ -1,0 +1,74 @@
+# Spirit of Resistance, white itself, with Prodigal Sorcerer (blue) and Llanowar Elves (green) has no black or red: Bot2's Lightning Bolt takes
+# Bot1 to 17. Ghostly Flame, one permanent that is both black and red, completes the five, and Shock at Bot1 is prevented; Sign in Blood's loss
+# of 2 life is no damage (15). Once Disenchant destroys the Flame, the second Shock is dealt (13).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Prodigal Sorcerer
+Spirit of Resistance
+Gleemox
+Gleemox
+Llanowar Elves
+Ghostly Flame
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Shock
+Shock
+Black Lotus
+Black Lotus
+Sign in Blood
+Disenchant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit of Resistance.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Ghostly Flame.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Sign in Blood.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 15
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Ghostly Flame)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 13
