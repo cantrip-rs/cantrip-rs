@@ -1,0 +1,8 @@
+{
+  "name": "Bile Urchin",
+  "manaCost": "{B}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Target player loses 1 life."
+}
