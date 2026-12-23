@@ -1,0 +1,42 @@
+# Isamaru, Hound of Konda is legendary, so historic. Bot2 counters it with Mental Misstep while Jamie's trigger waits: the trigger
+# still uses the spell's mana value as it last was on the stack, 1 (CR 608.2h), and Jamie is 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Jamie McCrimmon
+Mox Pearl
+Isamaru, Hound of Konda
+Forest x15
+
+[Bot2 Deck]
+Mental Misstep
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jamie McCrimmon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Mental Misstep.Cast(Stack.Isamaru, Hound of Konda)
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Isamaru, Hound of Konda; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Jamie McCrimmon.Power = 3
+Bot1.Battlefield.Jamie McCrimmon.Toughness = 3
+Bot2.Life = 18
