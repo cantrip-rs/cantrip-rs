@@ -1,0 +1,70 @@
+# Nephalia Moondrakes: "{4}{U}{U}, Exile this card from your graveyard: Creatures you control gain flying until end of turn."
+# Entomb puts it into the graveyard. On turn 3 six mana with no blue does not pay {U}{U}, so it is refused; Black Lotus and Mana
+# Vault pay it exactly. Bot1's Memnite flies, Bot2's does not.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mana Vault
+Mox Ruby
+Mox Emerald
+Memnite
+Black Lotus
+Nephalia Moondrakes
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Nephalia Moondrakes)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Nephalia Moondrakes.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Graveyard.Nephalia Moondrakes.Activate
+? Bot1.Mana =
+? Exile = Nephalia Moondrakes
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Entomb
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
