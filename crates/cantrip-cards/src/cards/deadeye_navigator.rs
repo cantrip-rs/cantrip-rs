@@ -1,23 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{soulbond, statics};
+use cantrip_mechanics::{exile_and_return_under, soulbond, statics};
 use cantrip_oracle as oracle;
 
-/// "Exile this creature, then return it to the battlefield under your control" (CR 701.13, 400.7, 110.2a): the creature is
-/// exiled and comes back as a new object under the ability's controller, the player who activated it (CR 602.2). Nothing if
-/// it has left the battlefield already, since the new object is not the one the ability means (CR 400.7). A token that is
-/// exiled ceases to exist and does not return (CR 111.7).
+/// "Exile this creature, then return it to the battlefield under your control" (CR 701.13, 110.2a): under the ability's controller,
+/// the player who activated it (CR 602.2).
 fn exile_then_return_under_your_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !g.is_on_battlefield(item.object) {
-        return Ok(());
-    }
-    let returning: Vec<(ObjectId, PlayerId)> = g
-        .exile_all(&[item.object])
-        .into_iter()
-        .filter(|&card| !g.obj(card).token && g.obj(card).zone.is(ZoneKind::Exile))
-        .map(|card| (card, item.controller))
-        .collect();
-    g.put_all_onto_battlefield(&returning)?;
-    Ok(())
+    exile_and_return_under(g, item.object, item.controller)
 }
 
 pub static CARD: CardDef = CardDef {

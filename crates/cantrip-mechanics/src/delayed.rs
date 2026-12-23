@@ -92,6 +92,17 @@ pub fn exile_target_then_return_at_next_end_step_0(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Exile this [permanent]. Return it to the battlefield under its owner's control at the beginning of the next end step" (CR
+/// 701.13, 603.7): the card's delayed ability number 0 (`return_exiled_to_battlefield`) is set up as this resolves whether or not
+/// anything was exiled (CR 603.7a), about the object exiled (CR 603.7c). If this had left the battlefield already - sacrificed for
+/// the ability's own cost, say - nothing is exiled and nothing returns (CR 400.7). Aetherling, Anurid Brushhopper, Fleeting Spirit
+/// and Ghost Council of Orzhova print it.
+pub fn exile_this_then_return_at_next_end_step_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let exiled = g.exile_all(&[item.object]);
+    at_next_end_step_about(g, item, 0, &exiled);
+    Ok(())
+}
+
 /// "Exile those targets. Return those cards to the battlefield under their owner's control at the beginning of the next end
 /// step." (CR 603.7, 400.7): the targets still legal as the spell resolves are exiled together, and the card's delayed ability
 /// number 0 is set up about the cards exiled - a token has ceased to exist and does not return, and a card that left exile in
@@ -142,6 +153,14 @@ pub fn through_your_next_turn(g: &mut dyn Game, item: &StackItem, ability: u8, s
 pub fn this_turn_watching(g: &mut dyn Game, item: &StackItem, watched: ObjectId) {
     let card = ability_card(g, item);
     g.delayed_trigger(DelayedWhen::WatchingThisTurn, item.object, item.controller, AbilityRef::delayed(card, 0), Target::Object(watched));
+}
+
+/// "Choose target creature. When that creature dies this turn, ..." (CR 603.7a-c): `this_turn_watching` about the target in slot 0
+/// as an ability's whole effect. Nothing if it is no longer a legal target (CR 608.2b). Reincarnation and Cryptek print it.
+pub fn this_turn_watching_target_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(watched) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    this_turn_watching(g, item, watched);
+    Ok(())
 }
 
 /// "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn" (CR 603.7b,

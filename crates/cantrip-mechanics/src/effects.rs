@@ -3365,6 +3365,16 @@ pub fn return_this_card_with_finality(g: &mut dyn Game, item: &StackItem) -> Res
     Ok(())
 }
 
+/// "Return this card from your graveyard to the battlefield [tapped] with [N] [kind] counters on it" (CR 400.7, 122.6): the
+/// ability's own source, put onto the battlefield under its controller, tapped when `TAPPED`, with the counters already on it;
+/// nothing if it is no longer the object the ability came from (the core skips a card that changed zones). `KIND` is `CounterKind::X
+/// as usize`. Retrofitted Transmogrant (two +1/+1, tapped), Razorlash Transmogrant (one +1/+1) and Relentless X-ATM092 (a finality
+/// counter, tapped) print it.
+pub fn return_this_card_with_counters<const KIND: usize, const N: i32, const TAPPED: bool>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_onto_battlefield_with_counters(item.object, item.controller, TAPPED, &[(CounterKind::ALL[KIND], N)])?;
+    Ok(())
+}
+
 /// "Put a creature card from a graveyard onto the battlefield under your control" (CR 608.2d, 400.7): the controller chooses,
 /// as the effect resolves and without targeting, one creature card from any player's graveyard, and it comes under their
 /// control. Returns the object that entered, none when no graveyard holds a creature card. Breaking // Entering's Entering
@@ -3407,6 +3417,14 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 /// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above) and Bookwurm (third, two) print it.
 pub fn put_this_into_library_below<const ABOVE: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.put_into_library(&[item.object], LibraryPlace::FromTop(ABOVE));
+    Ok(())
+}
+
+/// "Put this [creature or card] on top of its owner's library" (CR 400.3, 401.4): the ability's own source, from the battlefield or
+/// a graveyard. Nothing if it is no longer the object it was by the time the ability resolves (CR 400.7). Thalakos Mistfolk ("this
+/// creature") and Champion of Stray Souls ("this card from your graveyard") print it.
+pub fn put_this_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_into_library(&[item.object], LibraryPlace::Top);
     Ok(())
 }
 

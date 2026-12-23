@@ -852,6 +852,28 @@ pub fn exile_and_return_objects(g: &mut dyn Game, permanents: &[ObjectId]) -> Re
     g.put_all_onto_battlefield(&returning)
 }
 
+/// "Exile target creature you control, then return it to the battlefield under its owner's control" (CR 701.13, 400.7), the target in
+/// slot 0: `exile_and_return` as an ability's whole effect. Nothing if it is no longer a legal target (CR 608.2b), and a token does
+/// not return (CR 111.7). Airbender Ascension, Distinguished Conjurer, Go Ninja Go and Pegasus Guardian print it.
+pub fn exile_and_return_target_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
+    exile_and_return(g, &[creature])
+}
+
+/// "Exile [this permanent], then return it to the battlefield under your control" (CR 701.13, 400.7, 110.2a): `exile_and_return`,
+/// the new object entering under `player`, whoever owns it. Nothing if the permanent has left the battlefield already (CR 400.7),
+/// and a token does not return (CR 111.7). Deadeye Navigator and Ruin Ghost print it.
+pub fn exile_and_return_under(g: &mut dyn Game, permanent: ObjectId, player: PlayerId) -> Result<(), Suspend> {
+    let returning: Vec<(ObjectId, PlayerId)> = g
+        .exile_all(&[permanent])
+        .into_iter()
+        .filter(|&card| !g.obj(card).token && g.obj(card).zone.is(ZoneKind::Exile))
+        .map(|card| (card, player))
+        .collect();
+    g.put_all_onto_battlefield(&returning)?;
+    Ok(())
+}
+
 /// Exiles the targeted card, if it is still a legal target.
 pub fn exile_target(g: &mut dyn Game, item: &StackItem, slot: usize) -> bool {
     if !g.target_legal(item, slot) {

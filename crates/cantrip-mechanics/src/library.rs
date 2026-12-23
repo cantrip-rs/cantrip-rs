@@ -1987,7 +1987,7 @@ static MILL: pay::PayRule = pay::PayRule {
 };
 
 /// "Mill a card" or "Mill `n` cards" as a cost (CR 701.17b, 118.3), joined to the rest of it with `Cost::and`. The Warring
-/// Triad prints it.
+/// Triad ("Mill a card") and Rot Farm Skeleton ("Mill four cards") print it.
 pub const fn mill_cost(n: u32) -> Cost {
     Cost { parts: pay::PayParts::of(pay::PayPart::new(&MILL, n)), ..Cost::NONE }
 }
