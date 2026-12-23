@@ -1,0 +1,74 @@
+# Amber Prison's {4}, {T} on turn 3: Bot2's Glorious Anthem, an enchantment, is refused and Bot2's Savannah Lions, a creature that isn't
+# an artifact, is tapped. Bot1 leaves the Prison tapped on turn 5, so the Lions stay tapped through Bot2's untap steps on turns 4 and 6
+# (CR 502.3, 611.2b). Bot1 untaps it on turn 7, and the Lions untap on turn 8. On turn 7 the Prison taps a land, Bot2's Plains.
+[Bot1 Deck]
+Amber Prison
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Savannah Lions
+Plains x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Amber Prison.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Amber Prison.Activate(Bot2.Battlefield.Glorious Anthem)
+Bot1.Battlefield.Amber Prison.Activate(Bot2.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amber Prison.Tapped = true
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Amber Prison.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Accept
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Amber Prison.Tapped = false
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+? Bot2.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Amber Prison.Activate(Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+[Expect]
+Bot2.Battlefield.Savannah Lions.Tapped = false
+Bot2.Battlefield.Plains.Tapped = true
