@@ -1,0 +1,42 @@
+# Covetous Castaway (front face, 1/3 for {1}{U}): "When this creature dies, mill three cards." (CR 700.4, 603.10a, 701.17). Turn 1: Castaway
+# cast with two Gleemox. Turn 3: Bot1 draws (library 18 -> 17) and Lightning Bolt kills the Castaway, which dies and mills the top three
+# cards (17 -> 14). The library count is the proof of the mill.
+
+[Bot1 Deck]
+Gleemox x3
+Covetous Castaway
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Covetous Castaway.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Covetous Castaway)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Covetous Castaway = (absent)
+Bot1.Library.Count = 14

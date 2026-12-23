@@ -1,0 +1,55 @@
+# Ghostly Castigator (the Covetous Castaway's disturb back face, 3/4 flying): "When this creature enters, you may shuffle up to three target cards
+# from your graveyard into your library." (CR 701.24a). Entomb's search shuffles the library and fetches the Castaway; the disturb
+# cost {3}{U}{U} is paid by Black Lotus and two Gleemox, all blue. The Castigator's ETB targets Entomb and Black Lotus in the graveyard and Bot1
+# accepts the one "may" question. The library grows by those two cards (21 -> 20 after the search, then 22) the graveyard is empty,
+# and the library has been shuffled twice.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Island
+Island
+Covetous Castaway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Covetous Castaway)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Covetous Castaway.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Entomb; Bot1.Graveyard.Black Lotus)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ghostly Castigator.Power = 3
+Bot1.Battlefield.Ghostly Castigator.Toughness = 4
+Bot1.Battlefield.Ghostly Castigator.Keywords = Flying
+Bot1.Library.Count = 22
+Bot1.Shuffles = 2
+Bot1.Graveyard =
