@@ -1,0 +1,75 @@
+# Lux Cannon: {T}: Put a charge counter on this artifact. {T}, Remove three charge counters: Destroy target permanent.
+# Bot1 casts the Cannon on turn 7 (four Plains) and taps it for a counter that turn, then on turns 9 and 11; on turn 13 it
+# removes the three counters and destroys Bot2's Island, a permanent of any type (CR 602.2, 122.1, 701.8a).
+[Bot1 Deck]
+Plains
+Lux Cannon
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lux Cannon.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Lux Cannon.Activate(Ability: #1)
+? Bot1.Battlefield.Lux Cannon.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Lux Cannon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lux Cannon.Counters.Charge = 2
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Lux Cannon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Lux Cannon.Activate(Ability: #2; Bot2.Battlefield.Island#1)
+? Bot1.Battlefield.Lux Cannon.Counters.Charge = (absent)
+? Bot1.Battlefield.Lux Cannon.Tapped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot1.Battlefield.Count = 8
