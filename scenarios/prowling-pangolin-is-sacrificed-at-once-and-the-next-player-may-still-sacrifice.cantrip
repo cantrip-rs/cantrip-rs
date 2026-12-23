@@ -1,0 +1,55 @@
+# Prowling Pangolin {3}{B}{B} 6/5: "any player may sacrifice two creatures of their choice. If a player does, sacrifice this
+# creature." Bot1 has only the Pangolin and is not asked. Bot2 sacrifices two of its three creatures (three are refused), and the
+# Pangolin is gone while Bot3 is asked; Bot3 may still sacrifice two, and does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Prowling Pangolin
+Swamp x24
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x24
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prowling Pangolin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+! Bot2.Choose(Memnite; Ornithopter; Phyrexian Walker)
+Bot2.Choose(Memnite; Phyrexian Walker)
+? Bot2.Battlefield = Ornithopter
+? Bot1.Graveyard = Prowling Pangolin; Black Lotus
+Bot3.Accept
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot2.Graveyard = Phyrexian Walker; Memnite
+Bot3.Battlefield.Count = 0

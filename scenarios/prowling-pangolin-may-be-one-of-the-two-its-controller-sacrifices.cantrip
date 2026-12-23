@@ -1,0 +1,41 @@
+# Prowling Pangolin {3}{B}{B} 6/5: "any player may sacrifice two creatures of their choice. If a player does, sacrifice this
+# creature." Bot1 sacrifices the Pangolin itself and a Memnite. There is no Pangolin left to sacrifice after that, and nothing
+# more happens.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Prowling Pangolin
+Swamp x24
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prowling Pangolin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Graveyard = Prowling Pangolin; Memnite; Black Lotus
