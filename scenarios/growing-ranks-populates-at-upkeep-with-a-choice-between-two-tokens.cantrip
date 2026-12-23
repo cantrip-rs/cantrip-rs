@@ -1,0 +1,50 @@
+# Growing Ranks cast on turn 3 (Plains, Mox Pearl, Mox Ruby, Island pay {2}{G/W}{G/W}) with two Spirit Tokens from Lingering Souls
+# (turn 1). At Bot1's turn 5 upkeep the trigger populates: Bot1 is asked which Spirit to copy (CR 603.2, 701.36a) and the copy is made. Bot2's upkeep on turn 4 is not "your upkeep": nothing triggers.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Lingering Souls
+Growing Ranks
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Growing Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Spirit Token#3.Keywords = Flying
+Bot1.Battlefield.Spirit Token#3.Power = 1
