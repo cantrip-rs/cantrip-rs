@@ -1,0 +1,45 @@
+# Loxodon Lifechanter: declining the "may" on its enter trigger leaves the life total alone (CR 603.5). The same board as the
+# accepting scenario: Memnite and Ornithopter are out, and Bot1 stays at 20 rather than becoming the total toughness of 9.
+
+[Bot1 Deck]
+Loxodon Lifechanter
+Black Lotus
+Memnite
+Ornithopter
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loxodon Lifechanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20

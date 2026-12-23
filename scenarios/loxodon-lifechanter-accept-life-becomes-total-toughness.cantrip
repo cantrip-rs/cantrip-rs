@@ -1,0 +1,48 @@
+# Loxodon Lifechanter: "When this creature enters, you may have your life total become the total toughness of creatures you control."
+# Bot1 has Memnite (toughness 1) and Ornithopter (toughness 2) out when the Lifechanter enters on turn 5. The total toughness at
+# resolution is 1 + 2 + 6 (the Lifechanter's own toughness counts) = 9, so accepting the "may" takes Bot1 from 20 to 9.
+# Lifechanter costs {5}{W}: Black Lotus (WWW) and three Plains pay six.
+
+[Bot1 Deck]
+Loxodon Lifechanter
+Black Lotus
+Memnite
+Ornithopter
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loxodon Lifechanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Life = 9
+
+[Expect]
+Bot1.Life = 9
+Bot1.Battlefield.Loxodon Lifechanter.Toughness = 6

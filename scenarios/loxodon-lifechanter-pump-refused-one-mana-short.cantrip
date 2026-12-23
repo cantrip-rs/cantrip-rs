@@ -1,0 +1,52 @@
+# Loxodon Lifechanter: "{5}{W}: This creature gets +X/+X until end of turn, where X is your life total." The cost is six mana. Both Black
+# Lotuses are cast on turn 1 and paid on turn 5 for the Lifechanter itself, so on turn 9 Bot1 has only the five Plains (one per turn):
+# five mana is one short, the activation is refused (Mana: short) and the Lifechanter stays 4/6. A cost of {4}{W} would be payable with
+# those five and would pump it, so the refusal pins the full cost. Bot1 declines the enter "may", so life stays 20.
+
+[Bot1 Deck]
+Loxodon Lifechanter
+Black Lotus
+Black Lotus
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Loxodon Lifechanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Loxodon Lifechanter.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Loxodon Lifechanter.Power = 4
+? Bot1.Battlefield.Loxodon Lifechanter.Toughness = 6
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Loxodon Lifechanter.Power = 4
+Bot1.Battlefield.Loxodon Lifechanter.Toughness = 6
