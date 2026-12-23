@@ -1,0 +1,6 @@
+{
+  "name": "Elixir of Vitality",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped.\n{T}, Sacrifice this artifact: You gain 4 life.\n{8}, {T}, Sacrifice this artifact: You gain 8 life."
+}
