@@ -1,0 +1,21 @@
+# Ugin's Labyrinth (CR 105.2, 607.2a): the imprinted card must be colorless. Phyrexian Ingester has mana value 7 but is blue and is refused;
+# Chromatic Orrery, colorless with mana value 7, is taken.
+
+[Bot1 Deck]
+Ugin's Labyrinth
+Phyrexian Ingester
+Chromatic Orrery
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Ugin's Labyrinth.Play
+! Bot1.Choose(Phyrexian Ingester)
+Bot1.Choose(Chromatic Orrery)
+Bot1.Battlefield.Ugin's Labyrinth.Activate(Ability: Add)
+
+[Expect]
+Exile = Chromatic Orrery
+Bot1.Mana = {C}{C}
