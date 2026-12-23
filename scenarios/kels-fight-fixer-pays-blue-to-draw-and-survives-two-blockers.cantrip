@@ -1,0 +1,69 @@
+# On turn 3 Bot1 pays {1} with a Forest and sacrifices Memnite, then pays the {U/B} with blue and draws. Kels, a 4/3 with
+# menace, can't be blocked by one Grizzly Bears; blocked by two she is dealt 4 and survives, indestructible. On turn 4 she
+# no longer is, and a Lightning Bolt kills her.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Forest
+Kels, Fight Fixer
+Mox Sapphire
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kels, Fight Fixer.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Kels, Fight Fixer.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Kels, Fight Fixer > Bot2)
+! Bot2.Block(Grizzly Bears#1 > Kels, Fight Fixer)
+Bot2.Block(Grizzly Bears#1 > Kels, Fight Fixer; Grizzly Bears#2 > Kels, Fight Fixer)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kels, Fight Fixer.Damage = 4
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Kels, Fight Fixer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Kels, Fight Fixer; Memnite; Black Lotus
+Bot1.Battlefield = Forest; Mox Sapphire; Ornithopter; Swamp
+Bot2.Life = 20
