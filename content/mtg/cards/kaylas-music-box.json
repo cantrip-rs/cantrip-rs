@@ -1,0 +1,6 @@
+{
+  "name": "Kayla's Music Box",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact",
+  "oracleText": "{W}, {T}: Look at the top card of your library, then exile it face down. (You may look at it any time.)\n{T}: Until end of turn, you may play cards you own exiled with Kayla's Music Box."
+}

@@ -1,0 +1,65 @@
+# Kayla's Music Box: "{W}, {T}: Look at the top card of your library, then exile it face down" (CR 406.3), "{T}: Until end of turn, you may play cards
+# you own exiled with Kayla's Music Box" (CR 607.2a, 611.2a). On turns 1, 3 and 5 Bot1 looks at and exiles a Mountain, a Lightning Bolt and a Shock.
+# On turn 7 the Mountain is refused before the second ability and played as the land drop after it, and its {R} casts the Bolt. The Shock is left:
+# on turn 9, with the permission over, it is refused with {R} ready. The first ability is also refused on turn 1 with only {B} to pay its {W}.
+
+[Bot1 Deck]
+Black Lotus
+Kayla's Music Box
+Mox Pearl
+Mox Jet
+Island
+Island
+Island
+Mountain
+Island
+Lightning Bolt
+Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kayla's Music Box.Cast
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Battlefield.Kayla's Music Box.Activate(Ability: #1; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kayla's Music Box.Activate(Ability: #1)
+? Bot1.Battlefield.Kayla's Music Box.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Mountain; Mountain
+? Bot2.Looked = (absent)
+? Exile.FaceDown = Mountain
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kayla's Music Box.Activate(Ability: #1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Kayla's Music Box.Activate(Ability: #1)
+[T7 Bot1.Main1]
+? Exile.Count = 3
+! Bot1.Exile.Mountain.Play
+Bot1.Battlefield.Kayla's Music Box.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Graveyard = Lightning Bolt; Black Lotus
+[T9 Bot1.Main1]
+! Bot1.Exile.Shock.Cast(Bot2)
+
+[Expect]
+Turn = 9
+Exile.FaceDown = Shock
+Bot2.Life = 17
