@@ -1,0 +1,51 @@
+# Soul Foundry (CR 607.2a): its imprint is "up to one" creature card from hand. Bot1 holds Grizzly Bears and Memnite, so a choice of both is
+# refused. Choosing Grizzly Bears exiles only it. On turn 3 the {X},{T} ability (X = 2, the exiled card's mana value) makes a token copy of Grizzly Bears.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Soul Foundry
+Grizzly Bears
+Memnite
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soul Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Soul Foundry.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Soul Foundry.Tapped = true
+Bot1.Hand.Count = 1

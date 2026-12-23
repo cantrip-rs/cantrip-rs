@@ -1,0 +1,32 @@
+# Soul Foundry (CR 107.3c, 607.2a): with Grizzly Bears exiled X is 2, no less: with one mana to be had the ability can't be paid; with
+# two it is, and makes a Bears token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Soul Foundry
+Grizzly Bears
+Mountain
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soul Foundry.Cast
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Soul Foundry.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Soul Foundry.Activate
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Token = true
+Bot1.Mana =
