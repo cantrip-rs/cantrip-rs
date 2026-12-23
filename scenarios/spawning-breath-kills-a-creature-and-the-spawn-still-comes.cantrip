@@ -1,0 +1,32 @@
+# Spawning Breath's 1 damage to Bot2's Memnite (1/1) kills it, and the Eldrazi Spawn is still made: the damage and the token are two
+# separate parts of one resolution (CR 120.3, 704.5g, 111.1). Bot2's life stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Spawning Breath
+Forest x20
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Spawning Breath.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20
+Bot1.Battlefield = Eldrazi Spawn Token; Mountain; Mountain
+Bot1.Graveyard = Spawning Breath

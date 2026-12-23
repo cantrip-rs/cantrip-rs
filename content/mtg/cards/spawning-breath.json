@@ -1,0 +1,6 @@
+{
+  "name": "Spawning Breath",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Spawning Breath deals 1 damage to any target. Create a 0/1 colorless Eldrazi Spawn creature token. It has \"Sacrifice this token: Add {C}.\""
+}

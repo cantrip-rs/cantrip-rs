@@ -1,0 +1,44 @@
+# Spawning Breath: Bot2 kills its own Memnite in response with Shock, the spell's only target is illegal, and it doesn't resolve (CR
+# 608.2b), so no Eldrazi Spawn is created.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Spawning Breath
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spawning Breath.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Ruby
+Bot1.Graveyard = Spawning Breath
