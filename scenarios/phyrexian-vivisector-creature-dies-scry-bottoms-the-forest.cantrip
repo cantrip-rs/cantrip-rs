@@ -1,0 +1,50 @@
+# Phyrexian Vivisector again: the Ornithopter dies to Bot1's Lightning Bolt on turn 5 and the scry 1 puts the Forest on the bottom
+# (CR 701.22a). The top card is now the Plains that was eleventh, and the library is still 15 (the Forest is at the bottom).
+
+[Bot1 Deck]
+Swamp
+Ornithopter
+Phyrexian Vivisector
+Mountain
+Lightning Bolt
+Forest
+Plains
+Island
+Swamp
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Phyrexian Vivisector.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Vivisector.Power = 2
+Bot1.Graveyard = Ornithopter; Lightning Bolt
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 15
