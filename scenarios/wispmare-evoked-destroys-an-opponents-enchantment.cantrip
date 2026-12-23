@@ -1,0 +1,52 @@
+# Wispmare evoked for {W} with exactly one mana (CR 702.74a). Both players control a Flood; the enters trigger refuses
+# Bot2's Mox Sapphire, which is no enchantment, and destroys Bot2's Flood. The sacrifice trigger then resolves.
+
+[Bot1 Deck]
+Wispmare
+Mox Sapphire
+Mox Pearl
+Flood
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Flood
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wispmare.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice; destroy)
+! Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Target(Bot2.Battlefield.Flood)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wispmare.Power = 1
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Flood
+Bot2.Battlefield = Mox Sapphire
+Bot1.Graveyard = Wispmare
+Bot1.Battlefield = Flood; Mox Pearl; Mox Sapphire
+Stack.Count = 0

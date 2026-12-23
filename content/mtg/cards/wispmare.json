@@ -1,0 +1,11 @@
+{
+  "name": "Wispmare",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, destroy target enchantment.\nEvoke {W} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+  "keywords": [
+    "Flying"
+  ]
+}
