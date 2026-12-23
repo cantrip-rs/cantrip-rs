@@ -1,0 +1,11 @@
+{
+  "name": "Magister Sphinx",
+  "manaCost": "{4}{W}{U}{B}",
+  "type": "Artifact Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, target player's life total becomes 10.",
+  "keywords": [
+    "Flying"
+  ]
+}
