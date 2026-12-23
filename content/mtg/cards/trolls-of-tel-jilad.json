@@ -1,0 +1,8 @@
+{
+  "name": "Trolls of Tel-Jilad",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Troll Shaman",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "{1}{G}: Regenerate target green creature."
+}
