@@ -1,0 +1,58 @@
+# Human Torch (3/2) after a noncreature spell this turn (Mox Jet) gains flying at the beginning of combat, so Bot2's Memnite can't
+# block it, and double strike makes it 6 damage (20 to 14). The keywords last only this turn: on turn 7, with no noncreature spell
+# cast, the same Memnite blocks it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Human Torch
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Human Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+! Bot2.Block(Memnite > Human Torch)
+[T4 Bot1.Main2]
+? Bot2.Life = 14
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+Bot2.Block(Memnite > Human Torch)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield = 

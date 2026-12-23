@@ -1,0 +1,51 @@
+# Human Torch (3/2): "if you've cast a noncreature spell this turn" is not met by a creature spell. On turn 4 Bot1 casts only Memnite
+# (a creature, cost {0}), so at the beginning of combat the Torch gains nothing: it attacks Bot2 for 3 (20 to 17), not 6. Bot1 declines to
+# pay {R}{G}{W}{U}. Expect: Bot2 17, Bot3 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Human Torch
+Memnite
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Human Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20

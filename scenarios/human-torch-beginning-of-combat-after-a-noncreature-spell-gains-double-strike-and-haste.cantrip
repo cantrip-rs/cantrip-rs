@@ -1,0 +1,46 @@
+# Human Torch (3/2): "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, Human Torch gains flying,
+# double strike, and haste until end of turn." Bot1 casts four Moxes (noncreature spells) and then Human Torch on turn 1. The Torch
+# gains haste, so it attacks that turn; double strike makes its 3 power hit Bot2 twice (20 to 14). Bot1 declines to pay {R}{G}{W}{U}.
+# Bot3 is the third player and takes nothing. Expect: Bot2 14, Bot3 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Human Torch
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Human Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot3.Life = 20

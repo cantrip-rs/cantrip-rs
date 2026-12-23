@@ -1,0 +1,54 @@
+# Human Torch (3/2): the trigger Bot1 pays for lasts "until end of turn". On turn 4 Bot1 pays {R}{G}{W}{U}: 3 combat damage to
+# Bot2 and 3 to Bot3. On turn 7 Bot1 declines, so the 3 combat damage to Bot2 (17 to 14) deals nothing to Bot3, which stays at 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Human Torch
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Human Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.PayCost
+[T4 Bot1.Main2]
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 17
