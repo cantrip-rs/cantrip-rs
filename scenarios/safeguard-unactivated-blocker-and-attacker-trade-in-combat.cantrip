@@ -1,0 +1,72 @@
+# Control for Safeguard: the same board as the Safeguard scenario, but Bot1 does not activate it on turn 11. Gutter Skulk (2/2) blocks
+# Savannah Lions (2/1) and both deal combat damage, so both die. Shows the prevention in the other scenario is what saves the Lions.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Safeguard
+Plains
+Plains
+Plains
+Island x16
+
+[Bot2 Deck]
+Swamp
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Safeguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Gutter Skulk > Savannah Lions)
+[T12 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Gutter Skulk
