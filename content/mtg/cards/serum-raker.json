@@ -1,0 +1,11 @@
+{
+  "name": "Serum Raker",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Phyrexian Drake",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature dies, each player discards a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

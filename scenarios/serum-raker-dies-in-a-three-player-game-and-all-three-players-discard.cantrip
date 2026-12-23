@@ -1,0 +1,50 @@
+# Serum Raker dies in a three-player game: "each player discards a card", in APNAP order from Bot2 (the active player on T2):
+# Bot2, then Bot3, then Bot1. Bot1 also draws on its first turn (CR 103.8a), so it holds 7 + 1 - Island - Lotus - Raker = 5
+# before the discard and 4 after it. Bot2: 7 + draw - Mountain - Bolt = 6 before, 5 after. Bot3 (no turn yet) holds 7, discards to 6.
+
+[Bot1 Deck]
+Black Lotus
+Serum Raker
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Serum Raker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Serum Raker)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+Bot3.Choose(Island)
+Bot1.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 3
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 6
+Bot3.Graveyard.Count = 1
