@@ -1,0 +1,48 @@
+# Elaborate Firecannon doesn't untap during its controller's untap step. Bot1 pays {4}, {T} on turn 3 to deal 2 damage to Bot2. At turn 5's
+# upkeep, the "you may discard a card. If you do, untap this artifact" trigger is accepted with an Island in hand, so it untaps (CR 502.3, 503.1a, 701.9a).
+[Bot1 Deck]
+Elaborate Firecannon
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Elaborate Firecannon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Elaborate Firecannon.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Elaborate Firecannon.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Elaborate Firecannon.Tapped = true
+Bot1.Choose(Island)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Elaborate Firecannon.Tapped = false
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Elaborate Firecannon.Tapped = false
