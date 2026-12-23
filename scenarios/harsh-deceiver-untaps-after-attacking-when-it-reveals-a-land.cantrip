@@ -1,0 +1,50 @@
+# Harsh Deceiver attacks on turn 3 and is tapped. At end of combat Bot1 pays {2} for its second ability: the top card is a Mountain, a
+# land, so the Deceiver untaps. It stays on top of the library.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Harsh Deceiver
+Plains
+Forest
+Mountain
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harsh Deceiver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Harsh Deceiver > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.EndCombat]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Harsh Deceiver.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Harsh Deceiver.Tapped = false
+Bot1.Library.Top = Mountain
