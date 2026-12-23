@@ -1,0 +1,16 @@
+{
+  "name": "Fallaji Dragon Engine",
+  "manaCost": "{8}",
+  "type": "Artifact Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Prototype {2}{R} — 1/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nFlying\n{2}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ],
+  "prototype": {
+    "manaCost": "{2}{R}",
+    "power": 1,
+    "toughness": 3
+  }
+}

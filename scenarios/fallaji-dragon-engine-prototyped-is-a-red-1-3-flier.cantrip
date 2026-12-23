@@ -1,0 +1,46 @@
+# Fallaji Dragon Engine prototyped (CR 719.3b): Prototype {2}{R} costs exactly three mana. With two sources (Mox Ruby and
+# Mox Pearl) the prototyped cast is refused; with a third (Mox Jet) it is offered. Paying it taps all three moxes and leaves the pool
+# empty. The spell has mana value 3 and is prototyped; the permanent is a red 1/3 flier with mana value 3 (CR 719.3b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Fallaji Dragon Engine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Fallaji Dragon Engine.Cast(Ability: Prototype; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Fallaji Dragon Engine.Cast(Ability: Prototype)
+? Stack.Fallaji Dragon Engine.ManaValue = 3
+? Stack.Fallaji Dragon Engine.Prototyped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fallaji Dragon Engine.Power = 1
+? Bot1.Battlefield.Fallaji Dragon Engine.Toughness = 3
+? Bot1.Battlefield.Fallaji Dragon Engine.Colors = Red
+? Bot1.Battlefield.Fallaji Dragon Engine.ManaValue = 3
+? Bot1.Battlefield.Fallaji Dragon Engine.Prototyped = true
+? Bot1.Battlefield.Fallaji Dragon Engine.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Jet; Fallaji Dragon Engine
+Bot1.Battlefield.Fallaji Dragon Engine.Power = 1
+Bot1.Battlefield.Fallaji Dragon Engine.Toughness = 3
+Bot1.Battlefield.Fallaji Dragon Engine.Colors = Red
+Bot1.Battlefield.Fallaji Dragon Engine.ManaValue = 3
+Bot1.Battlefield.Fallaji Dragon Engine.Prototyped = true
+Bot1.Battlefield.Fallaji Dragon Engine.Keywords = Flying
