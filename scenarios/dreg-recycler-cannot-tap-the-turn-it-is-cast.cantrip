@@ -1,0 +1,29 @@
+# Dreg Recycler: it has {T} in its cost, so the turn it is cast (turn 1) it is refused. Bot2 stays at 20 and nothing is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Dreg Recycler
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dreg Recycler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dreg Recycler.Activate(Ability: Each opponent loses 1 life; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Dreg Recycler.Tapped = false
