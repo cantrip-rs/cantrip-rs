@@ -1,0 +1,51 @@
+# Attrition cannot target the black Dark Confidant or the artifact Mox Jet, which is no creature (CR 105.2, 115.1): both activations are refused.
+[Bot1 Deck]
+Attrition
+Mox Jet
+Mox Pearl
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Dark Confidant
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Attrition.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Attrition.Activate(Bot2.Battlefield.Dark Confidant)
+! Bot1.Battlefield.Attrition.Activate(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Ornithopter; Swamp; Swamp; Attrition
+Bot2.Battlefield.Dark Confidant.Toughness = 1
