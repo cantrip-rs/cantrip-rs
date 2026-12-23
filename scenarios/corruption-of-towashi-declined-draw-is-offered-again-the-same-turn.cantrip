@@ -1,0 +1,53 @@
+# Corruption of Towashi: "Do this only once each turn" limits the draw, not the offer (CR 603.2h). On turn 3 Bot1 declines as its first
+# Incubator transforms, so when Sunder the Gateway transforms a second one the ability triggers again, and that draw is taken.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Corruption of Towashi
+Sunder the Gateway
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Corruption of Towashi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand = Sunder the Gateway; Island
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Incubate 2, then transform)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Island; Island
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 19

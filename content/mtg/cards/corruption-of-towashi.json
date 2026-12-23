@@ -1,0 +1,6 @@
+{
+  "name": "Corruption of Towashi",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, incubate 4. (Create an Incubator token with four +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)\nWhenever a permanent you control transforms or a permanent you control enters transformed, you may draw a card. Do this only once each turn."
+}

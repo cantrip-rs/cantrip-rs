@@ -1,0 +1,76 @@
+# Corruption of Towashi's second trigger (a permanent you control enters transformed) and the first trigger's not firing for an
+# entering face-up permanent. Turn 1: Esper Origins cast from hand. Turn 3: Corruption cast; its Incubator enters face up, and the
+# ability does not trigger (nothing is on the stack). Turn 5: Esper Origins flashed back from the graveyard; it enters transformed as Summon: Esper Maduin
+# under Bot1's control, so the draw is offered and accepted. Its Chapter I also reveals a land from the top into hand, so the hand
+# is three: the draw (plus one) and the Chapter I return (one). Without the draw it would be two.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Esper Origins
+Corruption of Towashi
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Esper Origins.Cast
+Bot1.Pass
+Bot1.Arrange(Island; Island |)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Corruption of Towashi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 4
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Esper Origins.Cast(Ability: Flashback)
+Bot1.Pass
+Bot1.Arrange(Island; Island |)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Summon: Esper Maduin.Counters.Finality = 1
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Summon: Esper Maduin.Counters.Finality = 1
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 4
