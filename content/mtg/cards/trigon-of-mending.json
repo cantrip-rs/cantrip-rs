@@ -1,0 +1,6 @@
+{
+  "name": "Trigon of Mending",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three charge counters on it.\n{W}{W}, {T}: Put a charge counter on this artifact.\n{2}, {T}, Remove a charge counter from this artifact: Target player gains 3 life."
+}

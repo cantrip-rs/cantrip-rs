@@ -1,0 +1,44 @@
+# Trigon of Mending: removing a charge counter is a cost (CR 118.3). Bot1 uses the three it entered with on turns 1, 3 and 5 (20 -> 29); on turn 7
+# there is none to remove and the ability is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Trigon of Mending
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trigon of Mending.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Trigon of Mending.Activate(Ability: #2; Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Trigon of Mending.Activate(Ability: #2; Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Trigon of Mending.Activate(Ability: #2; Bot1)
+[T7 Bot1.Main1]
+? Bot1.Life = 29
+? Bot1.Battlefield.Trigon of Mending.Counters.Charge = (absent)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Trigon of Mending.Activate(Ability: #2; Bot1; Cost: short)
+
+[Expect]
+Bot1.Life = 29
