@@ -1,0 +1,50 @@
+# Mastermind Plum: "Whenever Mastermind Plum attacks, exile up to one target card from a graveyard. If an artifact card was exiled
+# this way, create a Treasure token." Bot1's Black Lotus pays for Plum on turn 1 and goes to Bot1's graveyard. Bot2's Black Lotus is
+# cast and tapped on turn 2, so it is sacrificed to Bot2's graveyard (an artifact card). Both Lotuses are legal targets, so the prompt
+# appears and Bot1 takes Bot2's Lotus. It is exiled, a Treasure appears for Bot1, and the unblocked 2-power Plum deals 2.
+
+[Bot1 Deck]
+Black Lotus
+Mastermind Plum
+Swamp x30
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mastermind Plum.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Black Lotus
+? Bot1.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mastermind Plum > Bot2)
+Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Black Lotus
+Exile.Count = 1
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Mastermind Plum.Power = 2
+Bot2.Life = 18
+Bot1.Life = 20

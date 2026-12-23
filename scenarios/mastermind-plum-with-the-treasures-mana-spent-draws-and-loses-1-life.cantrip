@@ -1,0 +1,40 @@
+# Bot1 has {B} from a Swamp and {B} from a Treasure in its pool and pays for Dark Ritual with the Treasure's (CR
+# 601.2h): Mastermind Plum's second ability triggers, and Bot1 draws a card and loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Mastermind Plum
+Dark Ritual
+Swamp x30
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mastermind Plum.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mastermind Plum > Bot2)
+Bot1.Target(Bot2.Graveyard.Black Lotus)
+[T3 Bot1.Main2]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast(Spend: B Treasure)
+Bot1.Pass
+? Stack.Count = 2
+? Bot1.Mana = {B}
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot1.Library.Count = 24
