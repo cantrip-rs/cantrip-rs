@@ -1,0 +1,44 @@
+# A spell cast for life through Demon of Fate's Design still owes its additional costs (CR 118.9d): Fear of Abduction (mana
+# value 6) costs 6 life and a creature exiled. A spell with {X} is cast with X = 0, since no mana is paid for it (CR 107.3b):
+# Springleaf Parade ({X}{G}{G}) costs 2 life and makes no token.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Demon of Fate's Design
+Memnite
+Fear of Abduction
+Springleaf Parade
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demon of Fate's Design.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fear of Abduction.Cast(Ability: cast an enchantment spell by paying life)
+Bot1.Choose(Memnite)
+? Bot1.Life = 14
+? Exile = Memnite
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Springleaf Parade.Cast(Ability: cast an enchantment spell by paying life)
+? Bot1.Life = 12
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
