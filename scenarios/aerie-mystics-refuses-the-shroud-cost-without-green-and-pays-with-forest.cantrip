@@ -1,0 +1,58 @@
+# Aerie Mystics (3/3 flying, {4}{W}): "{1}{G}{U}: Creatures you control gain shroud until end of turn." Cast on turn 9 with five lands
+# (Island and four Plains, all tapped). On turn 11 six lands with no Forest: the ability needs {G} and is refused.
+# On turn 13 a Forest is played and Forest, Island and a Plains pay: Aerie Mystics has shroud.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Island
+Aerie Mystics
+Forest
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aerie Mystics.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aerie Mystics.Power = 3
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Aerie Mystics.Activate(Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Aerie Mystics.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aerie Mystics.Keywords = Flying; Shroud
+[T15 Bot1.Main1]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Aerie Mystics.Keywords = Flying
