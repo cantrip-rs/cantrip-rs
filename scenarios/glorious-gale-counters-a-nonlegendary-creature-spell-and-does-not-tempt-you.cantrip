@@ -1,0 +1,41 @@
+# Glorious Gale ({1}{U}): "Counter target creature spell. If it was a legendary spell, the Ring tempts you." On turn 2 it is refused for
+# Bot2's Mox Ruby, an artifact spell. It counters Bot2's Memnite, which is not legendary, so the Ring does not tempt Bot1, which controls
+# Ornithopter.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Ornithopter
+Glorious Gale
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+! Bot1.Hand.Glorious Gale.Cast(Mox Ruby)
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glorious Gale.Cast(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Mox Ruby
+Bot1.Emblems =
+Bot1.Battlefield.Ornithopter.RingBearer = (absent)
