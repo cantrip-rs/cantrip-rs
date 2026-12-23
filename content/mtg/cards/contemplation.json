@@ -1,0 +1,6 @@
+{
+  "name": "Contemplation",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a spell, you gain 1 life."
+}
