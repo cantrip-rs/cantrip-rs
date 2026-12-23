@@ -1,0 +1,55 @@
+# Thief of Hope: soulshift's target is chosen as the trigger goes on the stack, after everything has died (CR 603.3d). Pyroclasm kills
+# the Thief, Wandering Ones and Memnite at once, so Wandering Ones, a Spirit card, is there to be returned; Memnite is not a Spirit card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thief of Hope
+Wandering Ones
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Pyroclasm
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thief of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Hand = Swamp; Swamp; Wandering Ones
+Bot1.Graveyard.Count = 3
+Bot1.Life = 21
+Bot2.Life = 19
