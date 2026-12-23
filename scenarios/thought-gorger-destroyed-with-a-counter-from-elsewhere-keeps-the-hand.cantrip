@@ -1,0 +1,45 @@
+# Thought Gorger: with the enters ability on the stack Bot1 puts a +1/+1 counter on it with Snakeskin Veil, then bolts it. It leaves with that
+# one counter and draws a card for it. The enters ability puts no counter on it, so Bot1 keeps the Island and the Mountain in hand.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Mox Emerald
+Thought Gorger
+Lightning Bolt
+Snakeskin Veil
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thought Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Thought Gorger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thought Gorger.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Thought Gorger)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Mountain
+Bot1.Battlefield.Thought Gorger = (absent)
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 19
