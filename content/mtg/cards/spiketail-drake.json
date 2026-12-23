@@ -1,0 +1,11 @@
+{
+  "name": "Spiketail Drake",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nSacrifice this creature: Counter target spell unless its controller pays {3}.",
+  "keywords": [
+    "Flying"
+  ]
+}
