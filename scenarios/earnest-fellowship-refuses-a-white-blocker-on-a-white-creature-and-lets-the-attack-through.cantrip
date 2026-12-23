@@ -1,0 +1,50 @@
+# Earnest Fellowship (each creature has protection from each of its colors): Savannah Lions, a white creature with protection from white from
+# turn 3, is refused as a blocker by Bot2's white Cathar Commando on turn 5 (CR 702.16b), so the Lions' 2 damage goes through (Bot2 to 18).
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Earnest Fellowship
+Plains
+Plains
+Plains
+Island x16
+
+[Bot2 Deck]
+Plains
+Plains
+Cathar Commando
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Earnest Fellowship.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Cathar Commando.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = White
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Cathar Commando > Savannah Lions)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18

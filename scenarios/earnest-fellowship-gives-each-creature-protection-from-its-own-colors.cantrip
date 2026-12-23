@@ -1,0 +1,43 @@
+# Earnest Fellowship (each creature has protection from each of its colors): Savannah Lions (white) and Gutter Skulk (black, cast with Black Lotus
+# on turn 2) each get protection from their own colour once Earnest Fellowship resolves on turn 3 (CR 702.16a, layer 6). Each shows it by ProtectionFrom.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Earnest Fellowship
+Plains
+Plains
+Plains
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Earnest Fellowship.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = White
+? Bot2.Battlefield.Gutter Skulk.ProtectionFrom = Black
+
+[Expect]
+Bot2.Life = 20

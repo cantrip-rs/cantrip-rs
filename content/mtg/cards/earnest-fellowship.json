@@ -1,0 +1,6 @@
+{
+  "name": "Earnest Fellowship",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Each creature has protection from each of its colors."
+}
