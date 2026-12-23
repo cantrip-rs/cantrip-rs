@@ -1,0 +1,63 @@
+# Aven Shrine ({1}{W}{W}): "Whenever a player casts a spell, that player gains X life, where X is the number of cards in all graveyards
+# with the same name as that spell." Bot1 bolts Bot2 on turn 1 (Bot1's graveyard now holds one Lightning Bolt, Bot2 at 17). On turn
+# 3 Bot1 casts Aven Shrine with Black Lotus (WWW), then a second Lightning Bolt at Bot2: the Shrine trigger counts one Bolt in
+# graveyards, so Bot1 gains 1 (21), then the Bolt hits Bot2 (14). On turn 4 Bot2 casts a Bolt at Bot1: two Bolts sit in Bot1's
+# graveyard, so Bot2 (the caster) gains 2 (16), not Bot1, then the Bolt hits Bot1 (18).
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Aven Shrine
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aven Shrine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16

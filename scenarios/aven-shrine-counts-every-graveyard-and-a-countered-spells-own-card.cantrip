@@ -1,0 +1,60 @@
+# Aven Shrine: "cards in all graveyards with the same name as that spell", counted as the ability resolves. Each player has
+# one Lightning Bolt in their graveyard. Bot1 casts another and Bot2 counters it with the Shrine's trigger still on the stack,
+# so its card is in a graveyard by then: X is 3 and Bot1, who cast it, goes from 17 to 20. Counterspell itself shares its name
+# with nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Aven Shrine
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lightning Bolt
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Aven Shrine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Life = 17
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
