@@ -1,0 +1,6 @@
+{
+  "name": "Life Finds a Way",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a nontoken creature you control with power 4 or greater enters, populate. (Create a token that's a copy of a creature token you control.)"
+}
