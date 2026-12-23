@@ -1,0 +1,37 @@
+# Spider Umbra: Bot1's Memnite has Bot1's Boar Umbra and Bot2's Spider Umbra on it when Bot2 casts Murder on it. Both would replace its
+# destruction, and Memnite's controller chooses which does (CR 616.1): Bot1 names the Spider Umbra. Only that Aura is destroyed (the
+# ruling), so Boar Umbra stays and Memnite is a 4/4.
+[Bot1 Deck]
+Memnite
+Black Lotus
+Boar Umbra
+Forest x17
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Spider Umbra
+Murder
+Swamp x16
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boar Umbra.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Spider Umbra.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot1.Replace(Spider Umbra)
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Boar Umbra.AttachedTo = Memnite
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Murder; Spider Umbra; Black Lotus
