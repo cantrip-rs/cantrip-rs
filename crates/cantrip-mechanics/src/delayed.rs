@@ -27,6 +27,20 @@ pub fn at_next_end_step(g: &mut dyn Game, item: &StackItem, ability: u8, subject
     );
 }
 
+/// "Draw a card at the beginning of the next turn's upkeep" (CR 603.7): sets up the card's delayed ability 0, the draw, to trigger
+/// at the beginning of the next turn's upkeep, whoever's turn it is, under the resolving ability's controller. Pyknite and
+/// Carrier Pigeons print it as they enter.
+pub fn draw_at_next_turns_upkeep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.delayed_trigger(
+        DelayedWhen::StepOfNextTurn { step: Step::Upkeep, of: None },
+        item.object,
+        item.controller,
+        AbilityRef::delayed(item.ability.card, 0),
+        Target::None,
+    );
+    Ok(())
+}
+
 /// Sets up the card's delayed ability number `ability` to trigger at the beginning of the end of combat step (CR 513.1, 603.7),
 /// about `subject`, controlled by the resolving ability's controller. Cockatrice and Abomination ("destroy that creature at end of
 /// combat") use it, with `DESTROY_THAT_CREATURE_AT_END_OF_COMBAT`.
