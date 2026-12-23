@@ -1,0 +1,46 @@
+# Cryptic Annelid {3}{U}, 1/4: "When this creature enters, scry 1, then scry 2, then scry 3." Four Moxen pay {3}{U} on turn 1, so
+# the ETB triggers on turn 1 with no draw yet. Library 17: scry 1 sees the Island (8), scry 2 sees the Mountain (9) and Forest (10),
+# scry 3 sees the Swamp (11), Plains (12) and Mountain (13). Bottoming every card lets the Lightning Bolt (14) be the top.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Cryptic Annelid
+Plains
+Forest
+Island
+Mountain
+Forest
+Swamp
+Plains
+Mountain
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cryptic Annelid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Arrange( | Mountain; Forest)
+Bot1.Arrange( | Swamp; Plains; Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cryptic Annelid.Toughness = 4
+Bot1.Library.Top = Lightning Bolt
+Bot1.Library.Count = 17
