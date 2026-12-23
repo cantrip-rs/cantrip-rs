@@ -1,0 +1,8 @@
+{
+  "name": "Evil Eye of Urborg",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Eye",
+  "power": 6,
+  "toughness": 3,
+  "oracleText": "Non-Eye creatures you control can't attack.\nWhenever this creature becomes blocked by a creature, destroy that creature."
+}

@@ -1,0 +1,39 @@
+# Blocked by two creatures, Evil Eye of Urborg destroys each one (it triggers once per blocker, CR 509.3d). It stays
+# blocked with no blocker left (CR 509.1h), so Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Evil Eye of Urborg
+Swamp x20
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evil Eye of Urborg.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Evil Eye of Urborg > Bot2)
+Bot2.Block(Aegis Turtle > Evil Eye of Urborg; Steel Wall > Evil Eye of Urborg)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Aegis Turtle; Steel Wall
+Bot2.Life = 20
+Bot1.Battlefield.Evil Eye of Urborg.Damage = 0
