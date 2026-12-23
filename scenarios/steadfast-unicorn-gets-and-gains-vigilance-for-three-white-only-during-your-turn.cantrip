@@ -1,0 +1,77 @@
+# Steadfast Unicorn (1/2, {W}): "{3}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn. Activate only during
+# your turn." On turn 8 (Bot2's turn) the ability is refused although four Plains are untapped. On turn 9 four Plains pay for it:
+# the Unicorn is 2/3 with vigilance, Bot1's Ornithopter 1/1 with vigilance, Bot2's Ornithopter unchanged; an Ornithopter cast after
+# the pump is 0/2 without vigilance.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Ornithopter
+Ornithopter
+Steadfast Unicorn
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Steadfast Unicorn.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Steadfast Unicorn.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Steadfast Unicorn.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steadfast Unicorn.Power = 2
+? Bot1.Battlefield.Steadfast Unicorn.Toughness = 3
+? Bot1.Battlefield.Steadfast Unicorn.Keywords = Vigilance
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Steadfast Unicorn.Power = 1
+Bot1.Battlefield.Steadfast Unicorn.Keywords = (absent)
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
