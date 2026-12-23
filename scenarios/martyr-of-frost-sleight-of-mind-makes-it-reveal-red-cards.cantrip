@@ -1,0 +1,52 @@
+# Martyr of Frost reads "blue" from its own text, so Sleight of Mind can make it "red" (CR 612.2): Bot1 then reveals Shock and
+# Raging Goblin for X = 2, not the blue Divination, and Bot2 can't pay {2} for its Lightning Bolt.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Martyr of Frost
+Sleight of Mind
+Shock
+Raging Goblin
+Divination
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Martyr of Frost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Martyr of Frost)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Martyr of Frost.Activate(Stack.Lightning Bolt; X: 2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Revealed = Raging Goblin; Shock
+Bot2.Graveyard = Lightning Bolt; Mountain

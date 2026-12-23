@@ -1,0 +1,36 @@
+# Martyr of Frost's {2} is part of its cost (CR 602.2, 118.8). On turn 2 Bot1 has only one untapped mana (its Island, since Mox Sapphire was
+# tapped to cast Martyr on turn 1), so even with a blue card to reveal for X: 1 the activation is refused and Bot2's Ornithopter is not
+# countered.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Martyr of Frost
+Voidmage Husher
+Mystic Snake
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Martyr of Frost.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Martyr of Frost.Activate(Stack.Ornithopter; X: 1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Martyr of Frost.Types = Creature
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature

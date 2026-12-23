@@ -1,0 +1,44 @@
+# Martyr of Frost, "{2}, Reveal X blue cards from your hand, Sacrifice this creature: Counter target spell unless its controller
+# pays {X}." Bot1 holds three cards: Ancestral Recall and Divination, both blue, and the red Shock. X can be 2 but not 3 (CR
+# 602.2b, 118.3), and Bot2, with no mana left, can't pay {2} for its Lightning Bolt, which is countered (CR 118.12a, 701.6a).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Martyr of Frost
+Ancestral Recall
+Divination
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Martyr of Frost.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Martyr of Frost.Activate(Stack.Lightning Bolt; X: 2)
+! Bot1.Battlefield.Martyr of Frost.Activate(X: 3)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Martyr of Frost
+Bot1.Revealed = Ancestral Recall; Divination
+Bot2.Graveyard = Lightning Bolt
