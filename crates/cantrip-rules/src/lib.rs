@@ -4832,6 +4832,13 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn add_mana_with(&mut self, player: PlayerId, mana: Mana, amount: u32, restriction: Option<ManaRestriction>, lasts: ManaLasts) {
+        // Every effect that adds restricted mana comes through here, whose restriction no build checks as
+        // `Adds::only_for`'s: one the host has no word for would stop a table as soon as the pool is shown.
+        if let Some(r) = restriction
+            && (cfg!(debug_assertions) || layers::verifying())
+        {
+            assert!(r.is_known(), "a mana restriction with no name in ManaRestriction::NAMED, so no word on the wire: {}", r.name());
+        }
         let kinds = self.mana_source_kinds();
         if self.hold(Produced { to: player, mana, amount, restriction, lasts, kinds }) {
             return;

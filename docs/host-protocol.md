@@ -426,6 +426,11 @@ cast from any zone but the payer's own hand, another player's hand included (CR 
 `NotSpellsFromHand` (16, Heartwood Crafter's "can't be spent to cast spells from your hand") does pay for. The pool chip reads
 "spells not from hand", its tooltip "Spend this mana only to cast a spell from anywhere other than your hand." Version 267.
 
+**Mana for artifact or creature spells.** Mana that may be spent only to cast artifact or creature spells (CR 106.6: Geosurge)
+is the `ManaSpendFilterView` `ArtifactOrCreatureSpells` (47): a spell with either card type, and never an ability of an artifact
+or a creature. The pool chip reads "artifacts & creatures", its tooltip "Spend this mana only to cast artifact or creature
+spells." Version 268.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -708,3 +713,6 @@ Protocol 266 adds two mana spend filters, `GainingClassLevels` (44) and `Instant
 
 Protocol 267 adds the mana spend filter `SpellsNotFromHand` (46; CR 106.6), for Mm'menon, the Right Hand. Prior filter values
 are unchanged.
+
+Protocol 268 adds the mana spend filter `ArtifactOrCreatureSpells` (47; CR 106.6), for Geosurge. Prior filter values are
+unchanged.

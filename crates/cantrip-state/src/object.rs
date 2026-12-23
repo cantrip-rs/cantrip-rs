@@ -3622,7 +3622,8 @@ pub enum ManaRestriction {
     /// ("unless its controller pays", CR 118.12). A spell with flashback or kicker is still the spell it is.
     /// Artifact spells: Mishra's Workshop, Steelswarm Operator. Instant or sorcery spells: Great Hall of the Biblioplex,
     /// Tablet of Discovery (and the same limit on Abstract Paintmage and Cormela, Glamour Thief). Planeswalker spells:
-    /// Gideon's Memorial. Creature spells: Rockface Village ("a creature spell"), Guildmages' Forum's kind.
+    /// Gideon's Memorial. Creature spells: Rockface Village ("a creature spell"), Guildmages' Forum's kind. Artifact or
+    /// creature spells: Geosurge.
     /// With no types, "Spend this mana only to cast spells" (`SPELLS`): casting any spell, whatever its types, and only
     /// that - Klauth, Unrivaled Ancient, Leyline Immersion, Piracy.
     Spells(TypeSet),
@@ -3963,6 +3964,9 @@ impl ManaRestriction {
         ManaRestriction::Abilities(TypeSet::of(&[CardType::Artifact]), AbilitiesOf::Permanents);
     pub const NONCREATURE_SPELLS: ManaRestriction = ManaRestriction::NonSpells(TypeSet::of(&[CardType::Creature]));
     pub const CREATURE_SPELLS: ManaRestriction = ManaRestriction::Spells(TypeSet::of(&[CardType::Creature]));
+    /// "Spend this mana only to cast artifact or creature spells" (Geosurge): a spell with either card type (CR 205.2a).
+    pub const ARTIFACT_OR_CREATURE_SPELLS: ManaRestriction =
+        ManaRestriction::Spells(TypeSet::of(&[CardType::Artifact, CardType::Creature]));
     pub const ENCHANTMENT_SPELLS: ManaRestriction = ManaRestriction::Spells(TypeSet::of(&[CardType::Enchantment]));
     pub const UNLOCK_DOORS: ManaRestriction = ManaRestriction::UnlockDoors;
     pub const CLASS_LEVELS: ManaRestriction = ManaRestriction::ClassLevels;
@@ -4033,7 +4037,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 33] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 34] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
@@ -4066,6 +4070,7 @@ impl ManaRestriction {
         (ManaRestriction::ARTIFACT_SPELLS_OR_ABILITIES_OF_ARTIFACTS, "ArtifactSpellsOrAbilitiesOfArtifacts"),
         (ManaRestriction::ARTIFACT_SPELLS_OR_ABILITIES, "ArtifactSpellsOrAbilities"),
         (ManaRestriction::SPELLS, "Spells"),
+        (ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS, "ArtifactOrCreatureSpells"),
         (ManaRestriction::CLASS_LEVELS, "ClassLevels"),
     ];
 
@@ -5414,6 +5419,27 @@ mod tests {
             }
             assert_eq!(ManaRestriction::parse([restriction.name().as_str()].into_iter()), Some(restriction));
         }
+    }
+
+    /// "Spend this mana only to cast artifact or creature spells" (CR 106.6; Geosurge): a spell that is an artifact, a creature
+    /// or both, not a spell of any other card type, and never an ability of an artifact or a creature.
+    #[test]
+    fn artifact_or_creature_spells() {
+        let restriction = ManaRestriction::ARTIFACT_OR_CREATURE_SPELLS;
+        let spell = |types: &[CardType]| ManaPayment::Spell { types: TypeSet::of(types), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 2, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, face_down: false, x_cost: false };
+        for types in [&[CardType::Artifact][..], &[CardType::Creature], &[CardType::Artifact, CardType::Creature], &[CardType::Enchantment, CardType::Creature]] {
+            assert!(restriction.may_pay(&spell(types)), "{types:?}");
+        }
+        for types in [&[CardType::Instant][..], &[CardType::Sorcery], &[CardType::Enchantment], &[CardType::Planeswalker], &[]] {
+            assert!(!restriction.may_pay(&spell(types)), "{types:?}");
+        }
+        let ability = |source| ManaPayment::Ability { source: TypeSet::of(&[source]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, x_cost: false };
+        for other in [ability(CardType::Artifact), ability(CardType::Creature), ManaPayment::OTHER, ManaPayment::TurnFaceUp { creature: true, x_cost: false }] {
+            assert!(!restriction.may_pay(&other), "{other:?}");
+        }
+        assert_eq!(restriction.name(), "ArtifactOrCreatureSpells");
+        assert_eq!(ManaRestriction::parse(["ArtifactOrCreatureSpells"].into_iter()), Some(restriction));
+        assert!(restriction.is_known() && restriction.limits() && restriction.effects() == 0 && !restriction.reads_subtypes_or_colors());
     }
 
     /// "Abilities of [type]s" are a permanent's only (CR 109.2), "abilities of [type] sources" a source's in any zone (CR

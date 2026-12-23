@@ -532,6 +532,8 @@ public enum ManaSpendFilterView
     /// other than your hand" (Mm'menon, the Right Hand) - unlike <see cref="NotSpellsFromHand"/>, never on an ability.
     /// </summary>
     SpellsNotFromHand = 46,
+    /// <summary>Only to cast artifact or creature spells, a spell with either card type (CR 106.6; Geosurge).</summary>
+    ArtifactOrCreatureSpells = 47,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>
