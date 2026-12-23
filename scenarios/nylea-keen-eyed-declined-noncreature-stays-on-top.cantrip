@@ -1,0 +1,44 @@
+# Nylea, Keen-Eyed's {2}{G} ability on turn 3 reveals a Swamp, which is not a creature card, and Bot1 declines to put it into the
+# graveyard: the Swamp stays on top of the library and nothing enters the hand.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Nylea, Keen-Eyed
+Plains
+Mountain
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nylea, Keen-Eyed.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nylea, Keen-Eyed.Activate
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Swamp
+Bot1.Hand = Plains; Mountain; Island
+Bot1.Graveyard.Count = 0
+Bot1.Revealed = Swamp
