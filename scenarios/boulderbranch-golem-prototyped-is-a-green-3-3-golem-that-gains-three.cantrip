@@ -1,0 +1,44 @@
+# Boulderbranch Golem prototyped for {3}{G} is a green 3/3 artifact creature. Its enters trigger gains life equal to its power, 3.
+# Full cast ({7}) is refused while only Mana Crypt is out (2 mana, neither cost payable). The prototype is paid exactly with
+# Mana Crypt (2) + Mox Jet (1) + Mox Emerald (G) = 4, with an empty pool afterwards.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Emerald
+Boulderbranch Golem
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+! Bot1.Hand.Boulderbranch Golem.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boulderbranch Golem.Cast(Ability: Prototype)
+? Stack.Boulderbranch Golem.ManaValue = 4
+? Stack.Boulderbranch Golem.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Jet; Mox Emerald; Boulderbranch Golem
+Bot1.Battlefield.Boulderbranch Golem.Power = 3
+Bot1.Battlefield.Boulderbranch Golem.Toughness = 3
+Bot1.Battlefield.Boulderbranch Golem.Colors = Green
+Bot1.Battlefield.Boulderbranch Golem.ManaValue = 4
+Bot1.Battlefield.Boulderbranch Golem.Prototyped = true
+Bot1.Life = 23

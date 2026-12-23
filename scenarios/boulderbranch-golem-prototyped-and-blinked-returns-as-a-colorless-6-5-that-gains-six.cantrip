@@ -1,0 +1,58 @@
+# Boulderbranch Golem prototyped for {3}{G} (green 3/3, 3 life gained) is exiled and returned by Ephemerate on turn 3. It comes
+# back without being cast, so it has its normal characteristics (CR 719.4): a colorless 6/5 with mana value 7, and its enters
+# trigger gains 6 life.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Boulderbranch Golem
+Ephemerate
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boulderbranch Golem.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Boulderbranch Golem.Power = 3
+? Bot1.Battlefield.Boulderbranch Golem.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Boulderbranch Golem)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 29
+Bot1.Battlefield.Boulderbranch Golem.Power = 6
+Bot1.Battlefield.Boulderbranch Golem.Toughness = 5
+Bot1.Battlefield.Boulderbranch Golem.Colors = (absent)
+Bot1.Battlefield.Boulderbranch Golem.ManaValue = 7
+Bot1.Battlefield.Boulderbranch Golem.Prototyped = (absent)
