@@ -1,0 +1,8 @@
+{
+  "name": "Peri Brown",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Human",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "The first historic spell you cast each turn has convoke. (Your creatures can help cast it. Each creature you tap while casting it pays for {1} or one mana of that creature's color.)\nDoctor's companion (You can have two commanders if the other is the Doctor.)"
+}
