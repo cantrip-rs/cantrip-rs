@@ -1,0 +1,70 @@
+# Maestros Confluence chooses the goad mode three times ("you may choose the same mode more than once", CR 700.2d), each with its own
+# target: Bot2, then Bot3, then Bot2 again. Bot2's Memnite and Bot3's Ornithopter are each goaded by Bot1 once; the repeated
+# goad of Bot2's Memnite does nothing further. Lightning Bolt stays in hand (no monocolored instant in the graveyard is needed).
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Maestros Confluence
+Mountain x8
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Maestros Confluence.Cast
+Bot1.Modes(3; 3; 3)
+Bot1.Target(Bot2)
+Bot1.Target(Bot3)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot3.Battlefield.Ornithopter.GoadedBy = Bot1

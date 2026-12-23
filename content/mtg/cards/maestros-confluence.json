@@ -1,0 +1,6 @@
+{
+  "name": "Maestros Confluence",
+  "manaCost": "{3}{U}{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose three. You may choose the same mode more than once.\n• Return target monocolored instant or sorcery card from your graveyard to your hand.\n• Target creature gets -3/-3 until end of turn.\n• Goad each creature target player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)"
+}
