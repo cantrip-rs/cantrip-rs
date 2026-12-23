@@ -1,0 +1,45 @@
+# Kitsune Dawnblade: "When this creature enters, you may tap target creature": any creature. Bot1 targets Bot2's Memnite,
+# not Ornithopter or the Dawnblade itself, as the ability goes on the stack (CR 603.3d), and accepts as it resolves: Memnite
+# is tapped.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Kitsune Dawnblade
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kitsune Dawnblade.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Kitsune Dawnblade.Tapped = false
