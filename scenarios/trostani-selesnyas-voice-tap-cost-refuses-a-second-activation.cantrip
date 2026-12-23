@@ -1,0 +1,62 @@
+# Trostani, Selesnya's Voice: "{1}{G}{W}, {T}: Populate." On turn 7 Bot1 has six mana: Forest, Plains, Mox Ruby, and after the turn 7 land
+# drop an Island, Forest and Mox Pearl. The first activation taps Trostani and pays {1}{G}{W} from Forest, Plains and Mox Ruby; populate asks
+# which Spirit to copy (CR 701.36a, Bot1 chooses Spirit Token). A second activation the same turn, with {1}{G}{W} still untapped (Forest,
+# Mox Pearl, Island), is refused: the {T} cost needs Trostani untapped (CR 602.2, 602.2b). Life 21 comes from the first copy's toughness.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Lingering Souls
+Trostani, Selesnya's Voice
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trostani, Selesnya's Voice.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Trostani, Selesnya's Voice.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Trostani, Selesnya's Voice.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Trostani, Selesnya's Voice.Power = 2
