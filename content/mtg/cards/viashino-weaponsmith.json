@@ -1,0 +1,8 @@
+{
+  "name": "Viashino Weaponsmith",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Lizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked by a creature, this creature gets +2/+2 until end of turn."
+}

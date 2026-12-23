@@ -1,0 +1,42 @@
+# Viashino Weaponsmith blocked by two Ornithopters: "becomes blocked by a creature" triggers once for each creature that blocks
+# it (CR 509.3d). The first of the two abilities makes it 4/4 and the second 6/6, and it is 2/2 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Viashino Weaponsmith
+Mountain x24
+
+[Bot2 Deck]
+Ornithopter x2
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Viashino Weaponsmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Viashino Weaponsmith > Bot2)
+Bot2.Block(Ornithopter#1 > Viashino Weaponsmith; Ornithopter#2 > Viashino Weaponsmith)
+Bot1.Triggers(Viashino Weaponsmith; Viashino Weaponsmith)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Weaponsmith.Power = 4
+? Bot1.Battlefield.Viashino Weaponsmith.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Weaponsmith.Power = 6
+? Bot1.Battlefield.Viashino Weaponsmith.Toughness = 6
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Viashino Weaponsmith.Power = 2
+? Bot1.Battlefield.Viashino Weaponsmith.Toughness = 2
