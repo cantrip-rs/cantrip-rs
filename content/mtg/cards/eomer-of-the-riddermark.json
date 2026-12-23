@@ -1,0 +1,11 @@
+{
+  "name": "Éomer of the Riddermark",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Haste\nWhenever Éomer attacks, if you control a creature with the greatest power among creatures on the battlefield, create a 1/1 white Human Soldier creature token.",
+  "keywords": [
+    "Haste"
+  ]
+}

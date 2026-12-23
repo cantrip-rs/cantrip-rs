@@ -1,0 +1,104 @@
+# Éomer of the Riddermark: "if you control a creature with the greatest power among creatures on the battlefield" is false when an
+# opponent's creature has more power. Éomer is 5 power. Bot2 casts Cactuar (3/3) on turn 5, and on turn 7, before Éomer attacks,
+# Bot2 pumps it with Giant Growth ({G}, +3/+3) to 6/6. Bot1 controls the 5-power Éomer, so when Éomer attacks Bot3 the trigger's
+# "if" is false and no Human Soldier is created.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Éomer of the Riddermark
+Mountain
+Mountain
+Mountain
+Island x8
+
+[Bot2 Deck]
+Forest
+Forest
+Cactuar
+Giant Growth
+Island x3
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Cactuar.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Éomer of the Riddermark.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Cactuar)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Attack(Éomer of the Riddermark > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mountain; Mountain; Mountain; Éomer of the Riddermark
+Bot2.Battlefield = Forest; Forest; Cactuar
+Bot2.Battlefield.Cactuar.Power = 6
