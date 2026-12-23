@@ -1,0 +1,35 @@
+# The Forest and Market Festival together can pay {2}{U} before the Forest is tapped (CR 605.4a): Divination is cast with an empty pool and no
+# other mana, then the Forest adds {G} and the trigger the {U} and one more. Breezekeeper ({3}{U}) is refused
+# there: three mana, not four.
+
+[Bot1 Deck]
+Market Festival
+Black Lotus
+Mox Emerald
+Forest
+Divination
+Breezekeeper
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Market Festival.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Hand.Breezekeeper.Cast(Mana: short)
+Bot1.Hand.Divination.Cast
+? Turn = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Colors(Blue; Red)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 17
