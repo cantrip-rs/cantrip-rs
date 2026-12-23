@@ -1,0 +1,47 @@
+# Rabble Rousing (CR 508.1m, 603.2): World at War gives Bot1 a second combat on turn 5. Memnite and Ornithopter attack in the first: two
+# Citizens. Memnite alone attacks in the second: one more, not one for each creature that attacked this turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rabble Rousing
+Memnite
+Ornithopter
+Black Lotus
+World at War
+Island x5
+Mox Ruby
+Mountain
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rabble Rousing.Cast
+Bot1.Arrange(Island | Island; Island; Island; Island)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.World at War.Cast
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Citizen Token#2.Power = 1
+? Bot1.Battlefield.Citizen Token#3 = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Citizen Token#3.Power = 1
+Bot1.Battlefield.Citizen Token#4 = (absent)
+Bot2.Life = 18
