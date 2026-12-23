@@ -1,0 +1,54 @@
+# Keldon Berserker (2/3, {3}{R}): "Whenever this creature attacks, if you control no untapped lands, it gets +3/+0 until end of turn." The condition
+# holds as it attacks: Mountains and Black Lotus are all tapped. Voyaging Satyr (not attacking, untapped since turn 1) taps in response to untap a
+# Mountain, so on resolution the condition is false and nothing happens. Keldon attacks as 2/3 and Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Voyaging Satyr
+Black Lotus
+Keldon Berserker
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Voyaging Satyr.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Keldon Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Battlefield.Voyaging Satyr.Tapped = false
+Bot1.Attack(Keldon Berserker > Bot2)
+Bot1.Battlefield.Voyaging Satyr.Activate(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Keldon Berserker.Power = 2
+Bot1.Battlefield.Keldon Berserker.Toughness = 3
