@@ -76,6 +76,13 @@ pub fn power_two_or_less_cant_block(q: &dyn Query, on: ObjectId, blocker: Object
 pub const NO_POWER_TWO_OR_LESS_BLOCKERS: LastingBlockRule =
     LastingBlockRule { text: "Can't be blocked by creatures with power 2 or less", allows: power_two_or_less_cant_block };
 
+/// "Attacking one of your opponents" (CR 508.1b, 508.4): `creature`, whoever controls it, is attacking a player who is an
+/// opponent of `you`. One attacking a planeswalker or a battle attacks no player, so it is not one; neither is one attacking you.
+/// Martial Impetus, Oviya, Automech Artisan and Seifer, Balamb Rival print it.
+pub fn attacking_one_of_your_opponents(state: &GameState, you: PlayerId, creature: ObjectId) -> bool {
+    state.attackers.iter().any(|a| a.id == creature && matches!(a.target, Target::Player(p) if state.opponents(you).any(|o| o == p)))
+}
+
 /// "This creature must be blocked if able" (CR 509.1c) as a `CardDef::must_be_blocked` entry: the requirement is on this creature as
 /// an attacker, and any creature that can block it obeys it. A creature that can't be blocked, or that nothing able to block can
 /// reach, is required nothing (the rulings). Vinebred Brawler, Raphael, Ninja Destroyer and Fear of Being Hunted print it.

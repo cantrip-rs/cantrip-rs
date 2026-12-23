@@ -2,19 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, pump, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever one or more creatures attack one of your opponents" (CR 508.1, 603.2c): the creatures declared as attackers
-/// of one opponent are one batch, a different batch for each opponent attacked (`data[1]` is the player). Any creature
-/// counts, whoever controls it; one attacking a planeswalker or battle does not. "Your" is the controller of the ability
-/// that set this one up (CR 603.7d).
-fn creature_attacks_one_of_your_opponents(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Attacks { attacker, defender: Target::Player(p), .. } if q.state().opponents(me.controller).any(|o| o == *p) => {
-            Some(Fired { subject: Target::Object(*attacker), data: [0, p.0 as u32] })
-        }
-        _ => None,
-    }
-}
-
 /// "Those creatures get +2/+2 and gain trample until end of turn" (CR 611.2): the creatures of the batch that are still on
 /// the battlefield as the ability resolves.
 fn attackers_grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -52,7 +39,7 @@ pub static CARD: CardDef = CardDef {
         ability(loyalty(-4), minus_four, "\u{2212}4: Until your next turn, whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn."),
     ],
     delayed: &[triggered(
-        when_asked(EventMask::ATTACKS, creature_attacks_one_of_your_opponents),
+        when_asked(EventMask::ATTACKS, triggers::creature_attacks_one_of_your_opponents),
         attackers_grow,
         "Whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn.",
     )

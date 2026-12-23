@@ -1212,6 +1212,42 @@ pub fn you_attack_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
     }
 }
 
+/// "Whenever a creature deals combat damage to one of your opponents" (CR 510.2, 603.2), whoever controls the creature: one trigger
+/// for each creature that deals combat damage to a player who is an opponent of the ability's controller. The creature is the
+/// subject ("its controller") and the damaged player rides along in `data[0]` ("that opponent"), and in
+/// `data[1]` for `batch_by_data`. Gonti, Night Minister prints it, and The Master, Mesmerist of a creature with skulk.
+pub fn creature_deals_combat_damage_to_one_of_your_opponents(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: from, target: Target::Player(p), amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && q.chars(*from).is(CardType::Creature) && q.state().opponents(me.controller).any(|o| o == *p) =>
+        {
+            Some(Fired { subject: Target::Object(*from), data: [u32::from(p.0), u32::from(p.0)] })
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a goaded creature deals combat damage to one of your opponents" (CR 510.2, 603.2, 701.15a): goaded by any player, as the
+/// damage is dealt. The Rani prints it, and Puppet Master, String Puller "whenever one or more goaded creatures", with
+/// `once_per_batch` and `batch_by_data`: one trigger for each opponent damaged (CR 603.2c).
+pub const GOADED_CREATURE_DEALS_COMBAT_DAMAGE_TO_ONE_OF_YOUR_OPPONENTS: Trigger = when_asked(EventMask::DAMAGE, |q, me, event| {
+    creature_deals_combat_damage_to_one_of_your_opponents(q, me, event)
+        .filter(|fired| fired.subject.object().is_some_and(|creature| !q.goaders(creature).is_empty()))
+});
+
+/// "Whenever one or more creatures attack one of your opponents" (CR 508.1m, 603.2c), with `once_per_batch` and `batch_by_data`: the
+/// creatures declared as attackers of one opponent are one batch, a different one for each opponent attacked (`data[1]` is the
+/// player). Any creature counts, whoever controls it; one attacking a planeswalker or a battle does not. "Your" is the controller of
+/// the ability, a delayed one's too (CR 603.7d). Garruk, Curse Breaker and Frenzied Gorespawn print it.
+pub fn creature_attacks_one_of_your_opponents(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, defender: Target::Player(p), .. } if q.state().opponents(me.controller).any(|o| o == *p) => {
+            Some(Fired { subject: Target::Object(*attacker), data: [0, p.0 as u32] })
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you attack with creatures with total power `N` or greater" (CR 508.1m, 603.2): the controller declared attackers
 /// whose powers, as they stood when the declaration was made, add up to `N` or more (signed, CR 107.1b). The declaration is
 /// the event: the creatures attacking now are those it declared (none put onto the battlefield attacking, CR 508.4), and no
@@ -1902,6 +1938,16 @@ pub const fn ward_sacrifice_a_legendary_artifact_or_legendary_creature(text: &'s
 pub fn you_cast_a_spell(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { player, .. } if *player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// "Whenever you cast a historic spell" (CR 603.2, 601.2i, 700.6): a spell `me`'s controller casts - from any zone; a copy is
+/// not cast (CR 707.10) - that is historic as it is on the stack: legendary, an artifact or a Saga. One cast is one trigger,
+/// however many of the three it is (CR 603.2c). Jhoira, Weatherlight Captain and Glóin, Dwarf Emissary print it.
+pub fn you_cast_a_historic_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && is_historic(q, *spell) => Fired::PLAIN,
         _ => None,
     }
 }
