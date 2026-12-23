@@ -1,0 +1,44 @@
+# Matoc, Lavamancer: "if at least one permanent or player was dealt exactly 2 of that damage" - one trigger for the source, however many
+# were dealt exactly 2 (CR 603.2c). Bot1's Pyroclasm deals 2 to Matoc (2/3) and both of Bot2's Memnites at the same time: one card is
+# exiled, not three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Matoc, Lavamancer
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Matoc, Lavamancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Island
+Bot1.Battlefield.Matoc, Lavamancer.Damage = 2
+Bot2.Graveyard.Count = 2

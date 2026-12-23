@@ -1,0 +1,8 @@
+{
+  "name": "Matoc, Lavamancer",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Barbarian Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever a source you control deals damage, if at least one permanent or player was dealt exactly 2 of that damage, exile the top card of your library. You may play it until the end of your next turn.\n{R}, {T}, Exile two cards from your graveyard: Matoc deals 2 damage to any other target."
+}

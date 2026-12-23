@@ -1,0 +1,54 @@
+# Matoc, Lavamancer: "exile the top card of your library. You may play it until the end of your next turn." Two Shocks at Bot2 on turn 3 (20
+# to 16) exile a Forest and a Swamp. Bot1 plays the Forest from exile that turn; on turn 5, its next turn, the Swamp could still be played
+# but isn't; on turn 7 it can't be played any more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mountain
+Matoc, Lavamancer
+Shock
+Shock
+Island
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Matoc, Lavamancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest; Swamp
+Bot1.Exile.Forest.Play
+[T7 Bot1.Main1]
+! Bot1.Exile.Swamp.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Exile = Swamp
+Bot2.Life = 16
+Bot1.Battlefield.Count = 6
