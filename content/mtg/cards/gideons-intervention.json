@@ -1,0 +1,6 @@
+{
+  "name": "Gideon's Intervention",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a card name.\nYour opponents can't cast spells with the chosen name.\nPrevent all damage that would be dealt to you and permanents you control by sources with the chosen name."
+}
