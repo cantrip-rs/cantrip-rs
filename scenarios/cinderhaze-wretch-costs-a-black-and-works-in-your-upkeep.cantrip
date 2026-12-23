@@ -1,0 +1,45 @@
+# Cinderhaze Wretch costs {4}{B}: five untapped sources without a black one refuse the cast, and with Mox Jet it is paid
+# exactly. "Activate only during your turn" is not "only as a sorcery" (CR 602.5b): the ability works in Bot1's upkeep of turn
+# 3, and Bot2 chooses the card it discards.
+[Bot1 Deck]
+Cinderhaze Wretch
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cinderhaze Wretch.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cinderhaze Wretch.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Cinderhaze Wretch.Activate(Ability: {T}; Bot2)
+? Turn = 3
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+? Bot2.Graveyard = Shock
+? Step = Upkeep

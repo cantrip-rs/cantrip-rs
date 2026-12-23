@@ -1,0 +1,8 @@
+{
+  "name": "Cinderhaze Wretch",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Elemental Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{T}: Target player discards a card. Activate only during your turn.\nPut a -1/-1 counter on this creature: Untap this creature."
+}
