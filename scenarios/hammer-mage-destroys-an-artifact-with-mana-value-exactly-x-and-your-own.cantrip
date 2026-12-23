@@ -1,0 +1,48 @@
+# Hammer Mage with X 2 destroys Bot2's Howling Mine, whose mana value is exactly 2, and Bot1's own Mox Ruby, tapped for the
+# mana. The Mage, no artifact, stays.
+
+[Bot1 Deck]
+Hammer Mage
+Black Lotus x2
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Howling Mine
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hammer Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Howling Mine.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Hammer Mage.Activate(X: 2)
+Bot1.Choose(Island)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hammer Mage
+Bot2.Battlefield =
