@@ -1,0 +1,8 @@
+{
+  "name": "Nezumi Bone-Reader",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}, Sacrifice a creature: Target player discards a card. Activate only as a sorcery."
+}
