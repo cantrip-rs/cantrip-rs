@@ -1,0 +1,11 @@
+{
+  "name": "Noxious Dragon",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature dies, you may destroy target creature with mana value 3 or less.",
+  "keywords": [
+    "Flying"
+  ]
+}
