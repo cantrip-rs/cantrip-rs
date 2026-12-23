@@ -417,6 +417,7 @@ mod tests {
             "Restoration Magic | {0} | rules text",
             "Restoration Magic | {1} | rules text",
             "Restoration Magic | {3}{W} | rules text",
+            "Rose Tyler | Bad Wolf | label",
             "Stegron the Dinosaur Man | Dinosaur Formula | label",
             "Sycorax Commander | When this creature enters, each opponent faces a villainous choice | rules text",
             "Tataru Taru | Scions' Secretary | label",
@@ -435,6 +436,7 @@ mod tests {
             "Vincent's Limit Break | {1} | rules text",
             "Vincent's Limit Break | {3} | rules text",
             "Vincent's Limit Break | \u{2022} Galian Beast | label",
+            "Vislor Turlough | Deal with the Black Guardian | label",
             "White Widow, Free Agent | When White Widow enters, choose one | rules text",
         ];
         let (found, labelled, all, instructions) = dashed_starts();
