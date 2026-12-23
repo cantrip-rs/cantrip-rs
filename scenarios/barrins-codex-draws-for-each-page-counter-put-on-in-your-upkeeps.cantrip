@@ -1,0 +1,72 @@
+# Barrin's Codex (CR 603.2, 603.5): "At the beginning of your upkeep, you may put a page counter on this artifact." Bot1 accepts on
+# turns 3 and 7 and declines on turn 5; in Bot2's upkeep nothing triggers. "{4}, {T}, Sacrifice this artifact: Draw X cards": three
+# mana is too little, and for four the two counters it had as it last existed draw two (CR 608.2h).
+
+[Bot1 Deck]
+Barrin's Codex
+Black Lotus
+Sol Ring
+Forest
+Plains
+Island
+Memnite
+Swamp
+Storm Crow
+Savannah Lions
+Grizzly Bears
+Watchwolf
+Eager Cadet
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Barrin's Codex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Barrin's Codex.Counters.Page = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{C}{C}
+! Bot1.Battlefield.Barrin's Codex.Activate(Mana: short)
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Barrin's Codex.Counters.Page = 1
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Barrin's Codex.Counters.Page = 1
+Bot1.Hand.Plains.Play
+[T7 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Barrin's Codex.Counters.Page = 2
+? Bot1.Hand = Island; Memnite; Savannah Lions; Storm Crow; Swamp
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Barrin's Codex.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Memnite; Savannah Lions; Storm Crow; Swamp; Watchwolf
+LeftBattlefield = Black Lotus (tapped); Barrin's Codex (tapped)
+Bot1.Graveyard = Barrin's Codex; Black Lotus
