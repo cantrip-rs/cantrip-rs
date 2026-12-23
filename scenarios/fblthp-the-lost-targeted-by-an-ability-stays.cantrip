@@ -1,0 +1,41 @@
+# Fblthp, the Lost: only a spell that targets it makes its last ability trigger. Plagon, Lord of the Beach's ability targets
+# it and resolves; Fblthp stays on the battlefield.
+
+[Bot1 Deck]
+Fblthp, the Lost
+Plagon, Lord of the Beach
+Black Lotus
+Black Lotus
+Shock x3
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fblthp, the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plagon, Lord of the Beach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plagon, Lord of the Beach.Activate(Fblthp, the Lost)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Fblthp, the Lost; Plagon, Lord of the Beach
+Bot1.Battlefield.Fblthp, the Lost.Keywords = AssignsDamageByToughness

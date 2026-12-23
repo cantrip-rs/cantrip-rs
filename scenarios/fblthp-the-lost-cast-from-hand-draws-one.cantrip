@@ -1,0 +1,26 @@
+# Fblthp, the Lost: cast from Bot1's hand, it draws one card, not two.
+
+[Bot1 Deck]
+Fblthp, the Lost
+Black Lotus
+Shock
+Forest x4
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fblthp, the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Mountain; Shock
