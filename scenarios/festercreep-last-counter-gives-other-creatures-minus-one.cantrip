@@ -1,0 +1,79 @@
+# Festercreep, cast on turn three (Swamp and Island), has its {1}{B} ability activated on turn five, removing its only counter: all OTHER creatures get -1/-1.
+# Bot2's Savannah Lions (2/1) dies, the Ornithopter (0/2) becomes -1/1 and survives, and Festercreep, now 0/0 with no counter, dies to its own state-based check.
+
+[Bot1 Deck]
+Swamp
+Island
+Festercreep
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Glory Seeker
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Festercreep.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Glory Seeker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Festercreep.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Island
+Bot1.Graveyard = Festercreep
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Ornithopter; Island; Glory Seeker
+Bot2.Battlefield.Glory Seeker.Power = 1
+Bot2.Battlefield.Glory Seeker.Toughness = 1
+Bot2.Graveyard = Savannah Lions
+Bot2.Life = 20

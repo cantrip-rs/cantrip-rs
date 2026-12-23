@@ -1,0 +1,44 @@
+# Festercreep with Bot1's Glorious Anthem is 1/1 once its counter is removed, so it lives to show that "all other creatures get
+# -1/-1" leaves it alone. Bot1's own Phyrexian Walker is one of the others: 1/4 with the Anthem, 0/3 for the turn.
+
+[Bot1 Deck]
+Festercreep
+Glorious Anthem
+Black Lotus x2
+Swamp
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Festercreep.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Festercreep.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Glorious Anthem; Festercreep; Phyrexian Walker
+Bot1.Battlefield.Festercreep.Power = 1
+Bot1.Battlefield.Festercreep.Toughness = 1
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
