@@ -1,0 +1,44 @@
+# Harvester Troll {3}{G} 2/3: "When this creature enters, you may sacrifice a creature or land. If you do, put two +1/+1
+# counters on this creature." Bot1 has a Forest and a Mountain on the battlefield, and the engine must refuse both picked at
+# once (up to one, CR 608.2c, 701.21a). Bot1 then chooses the Forest, so the Troll gets two +1/+1 counters and becomes a 4/5
+# with three lands and the Troll left (Count 4).
+
+[Bot1 Deck]
+Forest x2
+Mountain x2
+Harvester Troll
+Forest x20
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Harvester Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest; Mountain)
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Harvester Troll.Power = 4
+Bot1.Battlefield.Count = 4

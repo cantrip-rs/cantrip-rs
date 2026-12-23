@@ -1,0 +1,40 @@
+# Harvester Troll {3}{G} 2/3: "you may sacrifice a creature or land. If you do, put two +1/+1 counters on this creature." Bot1
+# sacrifices its Memnite, a creature and no land; a Mox Ruby, neither of the two, is refused. The Troll is 4/5 and the Forest
+# stays.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Memnite
+Harvester Troll
+Forest x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Harvester Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Ruby)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield = Forest; Harvester Troll; Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Battlefield.Harvester Troll.Power = 4
+Bot1.Battlefield.Harvester Troll.Toughness = 5
+Bot1.Graveyard = Memnite
