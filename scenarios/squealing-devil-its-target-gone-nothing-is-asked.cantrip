@@ -1,0 +1,47 @@
+# Squealing Devil: its pay ability has a target, so when Bot2's Memnite is destroyed in response the ability doesn't resolve and no
+# mana is asked for (CR 608.2b). The sacrifice ability has no target and resolves: {B} was spent, so the Devil stays.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Squealing Devil
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Squealing Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Squealing Devil.Power = 2
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Memnite

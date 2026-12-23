@@ -1,0 +1,43 @@
+# Squealing Devil: "you may pay {X}. If you do, target creature gets +X/+0 until end of turn" (CR 107.3f, 118.12, 611.2a) and
+# "sacrifice it unless {B} was spent to cast it" (CR 601.2h, 701.21a). Bot1 casts it with one black and one red Gleemox
+# ({1}{R}, so black is spent). The pump trigger's only legal target is the Devil itself, so no target is asked; Bot1 then pays
+# {X} = 1 from a third, green Gleemox, and the Devil becomes 3/1 until end of turn. The Devil stays.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Squealing Devil
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Squealing Devil.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Squealing Devil.Power = 3
+Bot1.Battlefield.Squealing Devil.Keywords = Fear
+Bot1.Battlefield.Squealing Devil.Toughness = 1
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,54 @@
+# Squealing Devil: "target creature" is any creature, and it gets +X/+0 until end of turn (CR 611.2a). Bot1 targets Bot2's Grizzly
+# Bears and pays {2}: it is 4/2 this turn and 2/2 on the next.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Squealing Devil
+Island x15
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Squealing Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Squealing Devil.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Squealing Devil.Power = 2

@@ -1,0 +1,38 @@
+# Squealing Devil: "sacrifice it unless {B} was spent to cast it" (CR 601.2h, 701.21a). Bot1 casts it with a red and a green
+# Gleemox ({1}{R}, no black), so the sacrifice trigger sends it to the graveyard. Its pump is the only other trigger; it has no
+# target left once the Devil is gone.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Squealing Devil
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Squealing Devil.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Squealing Devil = (absent)
+Bot1.Graveyard = Squealing Devil
