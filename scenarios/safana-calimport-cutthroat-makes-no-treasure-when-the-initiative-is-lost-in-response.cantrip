@@ -1,0 +1,61 @@
+# Safana, Calimport Cutthroat: "if you have the initiative" is asked again as the ability resolves (CR 603.4). It triggers at Bot1's end
+# step; in response Bot2, whose spells have flash from Leyline of Anticipation, casts White Plume Adventurer and takes the initiative
+# (CR 727.3): no Treasure token is created.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Caves of Chaos Adventurer
+Mox Jet
+Safana, Calimport Cutthroat
+Forest
+Island x10
+
+[Bot2 Deck]
+Leyline of Anticipation
+Plains
+Mox Pearl
+Mox Jet
+White Plume Adventurer
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Caves of Chaos Adventurer.Cast
+Bot1.Search(Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Safana, Calimport Cutthroat.Cast
+[T3 Bot1.End]
+? Initiative = Bot1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.White Plume Adventurer.Cast
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Initiative = Bot2
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Pearl; Mox Sapphire; Mox Jet; Caves of Chaos Adventurer; Safana, Calimport Cutthroat
