@@ -1,0 +1,35 @@
+# Triskaidekaphobia's ruling: with mode two resolving while an opponent is at 13 and you are at 1, "that opponent will lose
+# the game before you lose 1 life". Bot1 has won and never gets to 0.
+
+[Life]
+Bot1: 1
+Bot2: 13
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Triskaidekaphobia
+Mountain
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Triskaidekaphobia.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Bot2.LostTo = Effect
+Bot1.LostTo = (absent)
