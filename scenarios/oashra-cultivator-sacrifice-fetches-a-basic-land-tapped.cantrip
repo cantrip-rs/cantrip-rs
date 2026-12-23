@@ -1,0 +1,38 @@
+# Oashra Cultivator: {2}{G}, {T}, sacrifice it - the basic land found (a Mountain) enters the battlefield, so the battlefield holds the three lands plus that Mountain.
+
+[Bot1 Deck]
+Forest
+Forest
+Oashra Cultivator
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+Mountain
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Oashra Cultivator.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Oashra Cultivator.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Graveyard = Oashra Cultivator
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Mountain.Tapped = true
