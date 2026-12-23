@@ -1611,6 +1611,7 @@ impl Game {
                     protection_subtypes: c.protection_subtypes,
                     protection_creatures_without: c.protection_creatures_without,
                     protection_mana_value: c.protection_mana_value,
+                    protection_name: c.protection_name,
                     spell: c.spell,
                     protection_colored_spells: c.protection_colored_spells,
                     protection_multicolored: c.protection_multicolored,
@@ -1735,6 +1736,12 @@ impl Game {
     /// from each of your opponents"), as the protection of `Chars::PLAYER`: none where they give none.
     pub fn player_static_protection(&self, player: PlayerId) -> Option<Chars> {
         layers::player_static_protection(self.cards, &self.state, &self.log, player)
+    }
+
+    /// The names the static abilities on the battlefield give `player` protection from right now (CR 702.16a, 201.2a: "You have
+    /// protection from the chosen card name"), each once.
+    pub fn player_protection_names(&self, player: PlayerId) -> Vec<&'static str> {
+        layers::player_protection_names(self.cards, &self.state, &self.log, player)
     }
 
     /// Whether `player` can't lose life right now (CR 119.8): a static ability on the battlefield says so.
