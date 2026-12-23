@@ -1,0 +1,44 @@
+# Cindervines' sacrifice destroys Bot2's Seal of Cleansing, an enchantment, and deals 2 damage to its controller (CR 701.8, 120.3); Bot2's own noncreature spells each cost it 1 life.
+[Bot1 Deck]
+Cindervines
+Mox Ruby
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Seal of Cleansing
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cindervines.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Seal of Cleansing.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cindervines.Activate(Bot2.Battlefield.Seal of Cleansing)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Seal of Cleansing
+Bot1.Graveyard = Cindervines
+Bot2.Life = 16
