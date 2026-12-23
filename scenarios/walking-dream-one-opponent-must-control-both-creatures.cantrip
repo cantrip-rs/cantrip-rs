@@ -1,0 +1,59 @@
+# Walking Dream (CR 502.3): "if an opponent controls two or more creatures" asks for one opponent with two. On turn 7 Bot2 and Bot3
+# control one Ornithopter each, two between them, and Bot1 controls Memnite as well: Walking Dream, tapped by attacking on turn 4, untaps. Bot2 casts
+# its second Ornithopter on turn 8, and after another attack Walking Dream stays tapped on turn 10.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Walking Dream
+Memnite
+Island x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Dream.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Walking Dream > Bot2)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Walking Dream.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Walking Dream.Tapped = false
+Bot1.Attack(Walking Dream > Bot2)
+[T8 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T10 Bot1.Main1]
+
+[Expect]
+Turn = 10
+Bot1.Battlefield.Walking Dream.Tapped = true
+Bot2.Life = 14
