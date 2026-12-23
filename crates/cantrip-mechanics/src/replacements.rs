@@ -216,6 +216,32 @@ pub fn owners_hand_instead_apply(q: &dyn Query, _: &Asker, proposal: &mut Propos
 pub const BUYBACK: ReplacementDef = replacement(ReplacementKind::ZoneChange, buyback_applies, owners_hand_instead_apply, "returned to its owner's hand by buyback")
     .own_everywhere();
 
+/// "If a spell or ability an opponent controls causes you to discard this card" (CR 614.1a, 701.9a) as the `applies` of a
+/// `replacement(ReplacementKind::ZoneChange, ..)` on the card itself: the discard of this card, from its owner's hand, that a spell
+/// or ability an opponent of its owner controls causes (`Query::effect_controller`) - a replacement effect's discard being caused by
+/// that effect's controller (CR 609.1: an opponent's Chains of Mephistopheles replacing a draw of its owner's own spell). Its own
+/// discard cost, a spell or ability its owner controls, or the turn's cleanup leave it to go to the graveyard. Wilt-Leaf Liege and
+/// Obstinate Baloth print it.
+pub fn opponent_causes_discard_of_this(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z)
+        if z.object == asker.source
+            && z.reason == ZoneReason::Discard
+            && z.from.is(ZoneKind::Hand)
+            && z.to.is(ZoneKind::Graveyard)
+            && q.effect_controller().is_some_and(|by| q.state().opponents(q.obj(asker.source).owner).any(|opponent| opponent == by)))
+}
+
+/// "... put it onto the battlefield instead of putting it into your graveyard" (CR 614.1a) as the `apply` of a
+/// `replacement(ReplacementKind::ZoneChange, ..)`: the object enters the battlefield in place of the graveyard, under its owner's
+/// control (CR 110.2). Wilt-Leaf Liege and Obstinate Baloth print it, with `opponent_causes_discard_of_this` as the `applies`.
+pub fn put_onto_the_battlefield_instead_apply(q: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        let owner = q.obj(z.object).owner;
+        z.to = Zone::BATTLEFIELD;
+        z.controller = owner;
+    }
+}
+
 /// "If this creature would die" (CR 614.1a, 700.4) as a permanent's own replacement: this permanent moving from the
 /// battlefield to a graveyard, however it would - destroyed, sacrificed, or put there by a state-based action. Firestorm
 /// Phoenix, Gloomshrieker, Gravebane Zombie and Nissa's Chosen print it.
