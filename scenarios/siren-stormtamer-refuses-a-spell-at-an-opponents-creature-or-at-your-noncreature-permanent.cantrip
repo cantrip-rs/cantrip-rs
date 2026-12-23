@@ -1,0 +1,48 @@
+# Siren Stormtamer, "Counter target spell or ability that targets you or a creature you control" (CR 115.1, 109.5): with an Island
+# untapped, it is refused on turn 4 for Bot2's Lightning Bolt at Bot2's own Memnite, a creature Bot1 doesn't control, and on turn
+# 6 for Naturalize at Bot1's Mox Pearl, which is no creature. Both spells resolve.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Siren Stormtamer
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Forest
+Memnite
+Lightning Bolt
+Naturalize
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+! Bot1.Battlefield.Siren Stormtamer.Activate(Stack.Lightning Bolt)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+! Bot1.Battlefield.Siren Stormtamer.Activate(Stack.Naturalize)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Mox Pearl
+Bot1.Battlefield.Siren Stormtamer.Power = 1
+Bot2.Graveyard = Naturalize; Memnite; Lightning Bolt

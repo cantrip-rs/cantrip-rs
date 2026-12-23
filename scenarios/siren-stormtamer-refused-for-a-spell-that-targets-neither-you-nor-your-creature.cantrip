@@ -1,0 +1,57 @@
+# Siren Stormtamer: "{U}, Sacrifice this creature: Counter target spell or ability that targets you or a creature you control." is
+# not offered for a spell that targets neither Bot1 nor a creature Bot1 controls, even with a Bolt at Bot1 beneath it on the
+# stack. Turn 4 Bot2 casts Lightning Bolt at Bot1, then a second Lightning Bolt at its own face on top; the Stormtamer's ability
+# is refused for the top Bolt. Both Bolts resolve (each player at 17) and the Stormtamer stays on the battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Siren Stormtamer
+Island x15
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Mountain x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Siren Stormtamer.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+! Bot1.Battlefield.Siren Stormtamer.Activate(Stack.Lightning Bolt#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Siren Stormtamer.Power = 1
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
