@@ -1,0 +1,8 @@
+{
+  "name": "Skullknocker Ogre",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Ogre",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals damage to an opponent, that player discards a card at random. If the player does, they draw a card."
+}

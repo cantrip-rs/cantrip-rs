@@ -1,0 +1,36 @@
+# Skullknocker Ogre (4/3) attacks Bot2 on turn 3 and Bot2's Ornithopter (0/2 flying) blocks it. The Ogre deals its damage to the
+# Ornithopter, not to a player, so its trigger does not fire: Bot2 keeps its 7 cards and takes no damage (CR 510.1, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Skullknocker Ogre
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skullknocker Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Skullknocker Ogre > Bot2)
+Bot2.Block(Ornithopter > Skullknocker Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Ornithopter

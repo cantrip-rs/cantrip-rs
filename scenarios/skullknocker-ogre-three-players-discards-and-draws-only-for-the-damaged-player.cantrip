@@ -1,0 +1,46 @@
+# Three players: Bot1's Skullknocker Ogre attacks Bot2 on turn 4 and connects. Only the damaged opponent, Bot2, discards a card at
+# random and draws it back; Bot3, the other opponent, is not damaged and keeps its 7 cards and 20 life (CR 603.2, 701.9b).
+
+[Bot1 Deck]
+Black Lotus
+Skullknocker Ogre
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skullknocker Ogre.Cast
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Skullknocker Ogre > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Island; Island
+Bot3.Life = 20
+Bot3.Hand.Count = 7
