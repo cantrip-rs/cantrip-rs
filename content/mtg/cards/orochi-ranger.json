@@ -1,0 +1,8 @@
+{
+  "name": "Orochi Ranger",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Snake Warrior Ranger",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step."
+}
