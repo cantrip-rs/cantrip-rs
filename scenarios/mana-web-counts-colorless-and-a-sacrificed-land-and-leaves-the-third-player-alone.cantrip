@@ -1,0 +1,63 @@
+# Mana Web in a game of three. On turn 8 Bot2 taps Wastes for {C}: colorless is a type of mana (CR 106.1b), so its Mishra's Factory is tapped
+# and its Mountain is not. "That player" is Bot2: Bot3's Wastes stay untapped. On turn 9 Bot3 taps and sacrifices Dwarven Ruins for {R}{R};
+# the Ruins are gone as the ability resolves, and Bot3's Mountain is tapped for the red they made (CR 608.2h).
+[Bot1 Deck]
+Mana Web
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Wastes
+Mishra's Factory
+Mountain
+Memnite x20
+
+[Bot3 Deck]
+Dwarven Ruins
+Wastes
+Mountain
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Web.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Wastes.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Dwarven Ruins.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Wastes.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Wastes.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mishra's Factory.Tapped = true
+? Bot2.Battlefield.Mountain.Tapped = false
+? Bot3.Battlefield.Wastes.Tapped = false
+[T9 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Dwarven Ruins.Activate(Ability: Sacrifice)
+? Bot3.Graveyard = Dwarven Ruins
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot3.Battlefield.Mountain.Tapped = true
+Bot3.Battlefield.Wastes.Tapped = false
+Bot2.Battlefield.Mountain.Tapped = false
