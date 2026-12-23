@@ -1,0 +1,64 @@
+# Whiptail Moloch's enters trigger is on the stack, targeting Whiptail itself, when Bot2 bounces Whiptail with Unsummon (Bot2
+# pays U with its Island). Whiptail is gone as the ability resolves, so nothing is dealt (CR 608.2b). Whiptail is back in
+# Bot1's hand; all three players stay at 20.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Whiptail Moloch
+Mountain x13
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whiptail Moloch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Whiptail Moloch)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Whiptail Moloch = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Hand = Mountain; Mountain; Whiptail Moloch
+Bot1.Battlefield = Mountain; Mountain; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire
