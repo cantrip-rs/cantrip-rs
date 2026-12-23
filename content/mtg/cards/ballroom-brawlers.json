@@ -1,0 +1,8 @@
+{
+  "name": "Ballroom Brawlers",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Whenever this creature attacks, this creature and up to one other target creature you control both gain your choice of first strike or lifelink until end of turn."
+}
