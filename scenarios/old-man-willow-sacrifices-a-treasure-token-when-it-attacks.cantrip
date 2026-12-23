@@ -1,0 +1,49 @@
+# Old Man Willow: "another creature or a token" counts a token. Contract Hero's Treasure (made on turn 1) is sacrificed by Willow's attack
+# trigger on turn 5, and Bot2's Memnite (1/1) dies to the reflexive -2/-2. Willow is 2/2 (Forest and one Island) and unblocked: Bot2 20 -> 18.
+
+[Bot1 Deck]
+Old Man Willow
+Contract Hero
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Contract Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Old Man Willow)
+Bot1.Choose(Treasure Token)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Old Man Willow.Power = 2
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 18

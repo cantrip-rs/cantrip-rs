@@ -1,0 +1,35 @@
+# Old Man Willow: "another creature" excludes Willow itself, so with no other creature or token there is nothing to sacrifice and no
+# reflexive trigger. Willow is 3/3 (Forest, two Islands) and unblocked for 3 (Bot2 20 -> 17).
+
+[Bot1 Deck]
+Old Man Willow
+Forest
+Island
+Island
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Old Man Willow)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Old Man Willow.Power = 3
+Bot2.Life = 17

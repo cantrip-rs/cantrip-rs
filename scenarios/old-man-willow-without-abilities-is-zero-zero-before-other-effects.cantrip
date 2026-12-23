@@ -1,0 +1,49 @@
+# With no abilities Old Man Willow's power and toughness are 0/0 (CR 208.5), and Glorious Anthem's +1/+1 is applied to that: it lives
+# as a 1/1. Before Abigale enters it is 2/2 with Bot1's one land and the Anthem.
+
+[Bot1 Deck]
+Old Man Willow
+Forest
+Mox Jet
+Mox Emerald
+Mox Ruby
+Glorious Anthem
+Black Lotus
+Abigale, Eloquent First-Year
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Old Man Willow.Power = 2
+? Bot1.Battlefield.Old Man Willow.Toughness = 2
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Old Man Willow)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Old Man Willow.Power = 1
+Bot1.Battlefield.Old Man Willow.Toughness = 1

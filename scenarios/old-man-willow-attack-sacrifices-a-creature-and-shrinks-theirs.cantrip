@@ -1,0 +1,42 @@
+# Old Man Willow (3/3 on turn 7 with three lands): its attack trigger sacrifices Bot1's Memnite, and the reflexive -2/-2 kills Bot2's
+# Memnite before blockers, so Willow is unblocked for 3 (Bot2 20 -> 17).
+
+[Bot1 Deck]
+Old Man Willow
+Forest
+Island
+Island
+Mox Jet
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Old Man Willow)
+Bot1.Choose(Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Old Man Willow.Power = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 17

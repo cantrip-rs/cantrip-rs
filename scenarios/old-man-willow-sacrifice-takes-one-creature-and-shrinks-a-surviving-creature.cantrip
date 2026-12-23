@@ -1,0 +1,56 @@
+# Old Man Willow (3/3 on turn 7 with three lands): its attack trigger may sacrifice one other creature or token. Choosing two (Memnite and
+# Ornithopter) is refused, and so is the Mox Jet, which is neither a creature nor a token, so Bot1 sacrifices only the Memnite. The
+# reflexive -2/-2 hits Bot2's Phyrexian Walker (0/3 -> -2/1), which survives and does not block, so Willow is unblocked for 3
+# (Bot2 20 -> 17). Ornithopter stays on the battlefield with toughness 2. On turn 8 the Walker is 0/3 again.
+
+[Bot1 Deck]
+Old Man Willow
+Forest
+Island
+Island
+Mox Jet
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Old Man Willow.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Old Man Willow)
+! Bot1.Choose(Memnite; Ornithopter)
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Memnite)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Count: 0)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Old Man Willow.Power = 3
+? Bot2.Battlefield.Phyrexian Walker.Power = -2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Old Man Willow.Power = 3
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Life = 17
