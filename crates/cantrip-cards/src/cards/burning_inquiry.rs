@@ -12,7 +12,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     for player in players {
         discarded.extend(cards_at_random_from_hand(g, player, 3));
     }
-    g.discard_together(&discarded);
+    g.discard_at_random(&discarded, false);
     Ok(())
 }
 
