@@ -1,0 +1,98 @@
+# Magar of the Magic Strings: One with Nothing discards Bot1's hand on turn 1, after a Lightning Bolt to Bot2 (20 to 17). With
+# only {R} left the ability is refused for want of mana. On turn 3 {1}{B}{R} may not target the Grizzly Bears card, or the Opt
+# in Bot2's graveyard. The Bolt goes onto the battlefield face down: a 3/3 creature with no name (CR 708.2a). It attacks on
+# turns 5 and 7 for 3 each time. On turn 5 Bot1 casts the copy of Lightning Bolt for no mana (CR 707.12) at Bot2 (17 to 11); on
+# turn 7 it declines (11 to 8). The card itself stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mountain
+Mox Jet
+Mox Jet
+Magar of the Magic Strings
+Lightning Bolt
+One with Nothing
+Grizzly Bears
+Plains x23
+
+[Bot2 Deck]
+Opt
+Island
+Island x25
+
+[Variant]
+Bot1: hand 12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magar of the Magic Strings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Magar of the Magic Strings.Activate(Bot1.Graveyard.Lightning Bolt; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Magar of the Magic Strings.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Magar of the Magic Strings.Activate(Bot2.Graveyard.Opt)
+Bot1.Battlefield.Magar of the Magic Strings.Activate(Bot1.Graveyard.Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..FaceDownName = Lightning Bolt
+? Bot1.Battlefield..Power = 3
+? Bot1.Battlefield..Toughness = 3
+? Bot1.Battlefield..Types = Creature
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Bot2.Life = 14
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+? Bot1.Battlefield..FaceDown = true
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield..FaceDown = true
