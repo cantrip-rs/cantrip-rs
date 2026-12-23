@@ -1,0 +1,54 @@
+# "Each creature you control attacking a player": Jurin attacks Bot2, who controls one creature, and is 5/6. Bot1's Memnite attacks Ajani
+# Resolute, a planeswalker and not a player, and stays 1/1: Ajani keeps 1 of 2 loyalty.
+
+[Bot1 Deck]
+Jurin, Leading the Charge
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Ajani Resolute
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jurin, Leading the Charge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ajani Resolute.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Jurin, Leading the Charge > Bot2; Memnite > Bot2.Battlefield.Ajani Resolute)
+Bot2.Block(Memnite > Jurin, Leading the Charge)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jurin, Leading the Charge.Power = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+Bot2.Life = 20

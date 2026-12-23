@@ -1,0 +1,43 @@
+# Jurin (4/6, must be blocked if able): Bot2's one Memnite makes Jurin 5/6 when it attacks. Bot2 may not declare no blocks: the refused
+# "Block(Count: 0)" is illegal (CR 509.1c), so Bot2 must block and the Memnite dies. Bot2 takes no damage and stays on 20.
+
+[Bot1 Deck]
+Jurin, Leading the Charge
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jurin, Leading the Charge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jurin, Leading the Charge)
+! Bot2.Block(Count: 0)
+Bot2.Block(Memnite > Jurin, Leading the Charge)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jurin, Leading the Charge.Power = 5
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
