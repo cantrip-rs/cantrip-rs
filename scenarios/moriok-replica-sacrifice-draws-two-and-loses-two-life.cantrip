@@ -1,0 +1,34 @@
+# Moriok Replica: "{1}{B}, Sacrifice this creature: You draw two cards and you lose 2 life." Turn 1 Bot1 casts it for {3} with Mox Jet,
+# Mox Pearl and a Swamp. On turn 3 Bot1 pays {1}{B} with Mox Jet and Mox Pearl (the sacrifice is part of the cost): the Replica goes to
+# the graveyard, Bot1 draws two cards and drops from 20 to 18 life. The library is 20 cards, 7 in hand, 1 drawn on turn 3, 2 more now.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Moriok Replica
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Moriok Replica.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Moriok Replica.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Moriok Replica
+? Bot1.Life = 18
+? Bot1.Library.Count = 10
