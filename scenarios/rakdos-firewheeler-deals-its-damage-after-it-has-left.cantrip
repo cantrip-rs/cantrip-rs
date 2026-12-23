@@ -1,0 +1,62 @@
+# Rakdos Firewheeler: its enters trigger targets Bot2 when Bot2 bounces the Firewheeler with Unsummon (Bot2 pays U with its Island).
+# The trigger still deals 2 to Bot2 as the Firewheeler last existed (CR 113.7a, 608.2h), so Bot2 goes to 18. Bot3 stays at 20.
+# The Firewheeler is back in Bot1's hand at the end.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Rakdos Firewheeler
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Firewheeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Rakdos Firewheeler)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rakdos Firewheeler = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield = Swamp; Mountain; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire
