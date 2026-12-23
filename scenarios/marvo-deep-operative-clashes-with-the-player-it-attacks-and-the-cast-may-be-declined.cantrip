@@ -1,0 +1,50 @@
+# In a game of three Marvo attacks Bot3 and clashes with Bot3, the defending player, with nothing for Bot1 to choose: Shock beats Bot3's
+# land, where Bot2's Hill Giant would have beaten it. Bot1 draws the Plains under Shock and declines to cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Marvo, Deep Operative
+Memnite
+Island x4
+Shock
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x8
+Hill Giant
+Swamp x3
+
+[Bot3 Deck]
+Island x8
+Swamp x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marvo, Deep Operative.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Marvo, Deep Operative > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot3.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose()
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Memnite; Island; Island; Island; Island; Plains
+Bot1.Library = Swamp; Shock
+Bot2.Revealed = (absent)
+Bot3.Life = 19

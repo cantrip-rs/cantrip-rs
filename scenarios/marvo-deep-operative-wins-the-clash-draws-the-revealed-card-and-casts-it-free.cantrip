@@ -1,0 +1,64 @@
+# Marvo attacks Bot2 and wins the clash: Utvara Hellkite (mana value 8) against a land. Bot1 keeps it on top, draws it with the second
+# ability, and casts it without paying. Colossus of Sardia (mana value 9) may not be cast. {R}{R}{R}{W}{G} can't pay
+# {3}{U}{B}; five Moxen with one {U} and one {B} pay it exactly.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Marvo, Deep Operative
+Colossus of Sardia
+Mox Ruby
+Island
+Utvara Hellkite
+Plains
+
+[Bot2 Deck]
+Island x9
+Swamp x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Marvo, Deep Operative.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marvo, Deep Operative.Cast
+? Bot1.Mana =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Marvo, Deep Operative > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Colossus of Sardia)
+Bot1.Choose(Utvara Hellkite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Utvara Hellkite.Power = 6
+Bot1.Hand = Colossus of Sardia; Island
+Bot1.Library = Plains
+Bot2.Life = 19
+Stack.Count = 0
