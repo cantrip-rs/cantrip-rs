@@ -1,0 +1,13 @@
+{
+  "name": "Bast, Panther Goddess",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Creature — Cat God",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Reach, trample, indestructible\nBast can't attack or block unless you control three or more creatures.\nWhenever you attack, target attacking creature gets +X/+X until end of turn, where X is the number of creatures you control.",
+  "keywords": [
+    "Reach",
+    "Trample",
+    "Indestructible"
+  ]
+}
