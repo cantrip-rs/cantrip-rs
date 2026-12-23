@@ -1,0 +1,36 @@
+# Minotaur Explorer leaves the battlefield before its entry trigger resolves: Bot1 may still discard a card at random (Dice picks the first Island), and the Explorer returns to hand (CR 608.2c, 118.12, 701.9a).
+[Bot1 Deck]
+Island
+Black Lotus
+Minotaur Explorer
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Minotaur Explorer.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Minotaur Explorer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Minotaur Explorer = (absent)
+Bot1.Hand.Minotaur Explorer.Power = 3
+Bot1.Hand = Minotaur Explorer; Island; Island
+Bot1.Graveyard = Island; Unsummon; Black Lotus

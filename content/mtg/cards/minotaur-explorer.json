@@ -1,0 +1,8 @@
+{
+  "name": "Minotaur Explorer",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Minotaur Scout",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, sacrifice it unless you discard a card at random."
+}
