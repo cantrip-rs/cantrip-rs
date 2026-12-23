@@ -1,0 +1,37 @@
+# Murderous Betrayal: half of 1 life, rounded up, is 1 (CR 107.1a), which a player at 1 life can pay (CR 119.4). Bot1 is at 0 as soon as the
+# cost is paid and loses the game before the ability resolves (CR 704.5a).
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Black Lotus
+Murderous Betrayal
+Mox Jet
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murderous Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Murderous Betrayal.Activate(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot1.Status = Lost
+Bot2.Battlefield = Ornithopter; Memnite

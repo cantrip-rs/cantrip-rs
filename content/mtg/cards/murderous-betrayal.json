@@ -1,0 +1,6 @@
+{
+  "name": "Murderous Betrayal",
+  "manaCost": "{B}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "{B}{B}, Pay half your life, rounded up: Destroy target nonblack creature. It can't be regenerated."
+}

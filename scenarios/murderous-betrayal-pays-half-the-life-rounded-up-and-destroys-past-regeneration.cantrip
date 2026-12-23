@@ -1,0 +1,67 @@
+# Murderous Betrayal: "{B}{B}, Pay half your life, rounded up: Destroy target nonblack creature. It can't be regenerated." (CR 107.1a, 118.8, 701.19c).
+# Bot1 is at 15, so it pays 8 and goes to 7. Bot2's River Boa has a regeneration shield and is destroyed all the same. The black Dark Confidant
+# is refused with the same mana in the pool, and so is a payment of one black and one white mana.
+
+[Life]
+Bot1: 15
+
+[Bot1 Deck]
+Black Lotus
+Murderous Betrayal
+Mox Jet
+Mox Pearl
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Black Lotus
+River Boa
+Ornithopter
+Dark Confidant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murderous Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.River Boa.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Murderous Betrayal.Activate(Bot2.Battlefield.River Boa; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Murderous Betrayal.Activate(Bot2.Battlefield.Dark Confidant)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.River Boa.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Murderous Betrayal.Activate(Bot2.Battlefield.River Boa)
+? Bot1.Life = 7
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 7
+Bot2.Graveyard = River Boa; Black Lotus
+Bot2.Battlefield = Forest; Mox Emerald; Mox Jet; Dark Confidant; Ornithopter
