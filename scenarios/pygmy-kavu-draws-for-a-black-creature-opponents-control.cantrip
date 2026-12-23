@@ -1,0 +1,49 @@
+# Pygmy Kavu: "draw a card for each black creature your opponents control." Bot2 plays a Swamp and casts Banehound, a black creature,
+# on its turn 2 (paid with Swamp). Turn 3 the Kavu enters and counts that one creature, drawing one card (CR 121.1, 608.2h).
+# Bolt and Shock are in the opening hand; the turn-3 draw is Grizzly Bears and the Kavu draws Hill Giant.
+
+[Bot1 Deck]
+Pygmy Kavu
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Banehound
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Banehound.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pygmy Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Shock; Grizzly Bears; Hill Giant
+Bot1.Library = Forest; Forest; Forest; Forest; Forest; Forest

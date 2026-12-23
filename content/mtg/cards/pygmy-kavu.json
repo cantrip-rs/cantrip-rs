@@ -1,0 +1,8 @@
+{
+  "name": "Pygmy Kavu",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Kavu",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card for each black creature your opponents control."
+}
