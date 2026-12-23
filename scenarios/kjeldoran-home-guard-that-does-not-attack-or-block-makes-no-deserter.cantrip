@@ -1,0 +1,32 @@
+# Kjeldoran Home Guard neither attacks nor blocks on turn 3 (Bot2 has no attacker): "attacked or blocked this combat" is false, so at end of combat
+# nothing happens: no counter (toughness stays 6) and no Deserter token.
+[Bot1 Deck]
+Black Lotus
+Kjeldoran Home Guard
+Plains
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kjeldoran Home Guard.Cast
+Bot1.Pass
+[T1 Bot1.End]
+
+[T3 Bot1.Main1]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kjeldoran Home Guard.Toughness = 6
+Bot1.Battlefield.Deserter Token = (absent)
+Bot1.Battlefield.Count = 2
+Bot2.Life = 20

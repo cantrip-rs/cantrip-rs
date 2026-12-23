@@ -1,0 +1,8 @@
+{
+  "name": "Kjeldoran Home Guard",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 6,
+  "oracleText": "At end of combat, if this creature attacked or blocked this combat, put a -0/-1 counter on this creature and create a 0/1 white Deserter creature token."
+}
