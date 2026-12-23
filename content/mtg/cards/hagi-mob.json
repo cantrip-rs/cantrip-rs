@@ -1,0 +1,8 @@
+{
+  "name": "Hagi Mob",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Troll Berserker",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Boast — {1}{R}: This creature deals 1 damage to any target. (Activate only if this creature attacked this turn and only once each turn.)"
+}
