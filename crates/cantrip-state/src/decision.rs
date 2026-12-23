@@ -48,7 +48,7 @@ pub struct Frame {
     /// votes ..., then those votes are revealed", `cantrip_api::ChoicesTold::Together`), so that a search's world for a seat that
     /// may not know one is dealt another (`GameState::guess_secret_choice`). Empty in nearly every frame. Bookkeeping of the run,
     /// as `leave_at` is.
-    pub secret: Box<[SecretChoice]>,
+    pub secret: Rare<SecretChoice>,
     /// For a frame written as explicit stages: the stage to continue from, and values kept between stages. A staged
     /// frame is not rolled back when answered.
     pub stage: u16,
@@ -86,14 +86,18 @@ pub struct SecretChoice {
     pub possible: Vec<Answer>,
 }
 
-/// `Frame::conceded`: the answers given and the events begun and ended by then (`Frame::leave_at`), and who conceded there. Nearly
-/// every frame has none, so they are allocated apart from it.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
-pub struct Concessions(Option<Box<[(u32, u32, PlayerId)]>>);
+/// `Frame::conceded`: the answers given and the events begun and ended by then (`Frame::leave_at`), and who conceded there.
+pub type Concessions = Rare<(u32, u32, PlayerId)>;
 
-impl Concessions {
-    pub fn push(&mut self, concession: (u32, u32, PlayerId)) {
-        self.0 = Some(self.iter().copied().chain([concession]).collect());
+/// A list nearly every frame has nothing in: allocated apart from the frame, whose size every decision of a search pays, and
+/// one pointer in it (`size_tests`).
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[allow(clippy::box_collection)]
+pub struct Rare<T>(Option<Box<Vec<T>>>);
+
+impl<T> Rare<T> {
+    pub fn push(&mut self, item: T) {
+        self.0.get_or_insert_default().push(item);
     }
 
     pub fn clear(&mut self) {
@@ -101,10 +105,22 @@ impl Concessions {
     }
 }
 
-impl std::ops::Deref for Concessions {
-    type Target = [(u32, u32, PlayerId)];
-    fn deref(&self) -> &Self::Target {
-        self.0.as_deref().unwrap_or(&[])
+impl<T> Default for Rare<T> {
+    fn default() -> Self {
+        Rare(None)
+    }
+}
+
+impl<T> From<Vec<T>> for Rare<T> {
+    fn from(items: Vec<T>) -> Self {
+        Rare((!items.is_empty()).then(|| Box::new(items)))
+    }
+}
+
+impl<T> std::ops::Deref for Rare<T> {
+    type Target = [T];
+    fn deref(&self) -> &[T] {
+        self.0.as_deref().map_or(&[], Vec::as_slice)
     }
 }
 
@@ -120,7 +136,7 @@ impl Frame {
             log_mark: 0,
             log_kept: 0,
             leave_at: (0, 0),
-            secret: Box::default(),
+            secret: Rare::default(),
             stage: 0,
             next_stage: 0,
             staged: false,

@@ -2279,7 +2279,7 @@ impl<'a> Cx<'a> {
         let kept = self.log_kept();
         let event = self.g.one_event;
         let leave_at = event.began.unwrap_or((self.cursor as u32, event.count));
-        let secret = self.g.choices_announced.as_ref().map(|t| t.secret.clone().into_boxed_slice()).unwrap_or_default();
+        let secret = self.g.choices_announced.as_ref().map(|t| t.secret.clone().into()).unwrap_or_default();
         self.g.state.update_frame(at, |f| {
             f.pending = Some(Request { id, player, kind, may_cancel, words });
             f.log_kept = kept;
