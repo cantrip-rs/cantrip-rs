@@ -1,0 +1,8 @@
+{
+  "name": "Sanguine Praetor",
+  "manaCost": "{6}{B}{B}",
+  "type": "Creature — Avatar Praetor",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "{B}, Sacrifice a creature: Destroy each creature with the same mana value as the sacrificed creature."
+}
