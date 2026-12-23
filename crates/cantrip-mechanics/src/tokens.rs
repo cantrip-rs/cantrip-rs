@@ -2565,6 +2565,13 @@ pub fn create_a_cat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// "Create a 1/1 blue Merfolk creature token." (CR 111.1): one `MERFOLK` under `item`'s controller, the card file listing it in its
+/// `EXTRA`. Daughter of the Deep and Namor, Atlantean King print it.
+pub fn create_a_merfolk(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &MERFOLK, 1)?;
+    Ok(())
+}
+
 /// "Create a 1/1 white Soldier creature token." (CR 111.1): one `SOLDIER` under `item`'s controller, the card file listing it in
 /// its `EXTRA`. Black Panther Vanguard's first mode and Resolute Reinforcements print it.
 pub fn create_a_soldier(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

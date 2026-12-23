@@ -653,6 +653,15 @@ pub fn other_creatures_you_control_gain(g: &mut dyn Game, item: &StackItem, keyw
     creatures_you_control_where_gain(g, item, keywords, move |_, id| id != source);
 }
 
+/// "Other creatures you control gain [keywords] until end of turn" as the whole effect of an ability (CR 611.2, 611.2c, 702):
+/// `other_creatures_you_control_gain` with the keywords printed, `KEYWORDS` a `Keywords` as `u128`
+/// (`Keywords::of(&[Keyword::Deathtouch]).0`). Blood-Sport Champion (deathtouch) and Goring Ceratops (double strike) print it.
+pub fn other_creatures_you_control_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let source = item.object;
+    permanents_you_control_where_gain_set(g, item, Keywords(KEYWORDS), |g, id| id != source && g.chars(id).is(CardType::Creature));
+    Ok(())
+}
+
 /// "All creatures get +`power`/+`toughness` until end of turn" (CR 611.2, 611.2c): every creature on the battlefield as
 /// `source`'s spell or ability resolves, whoever controls it, and no creature that enters later. Toxic Deluge (-X/-X) and
 /// Withering Curse (-2/-2) print it.
@@ -4852,6 +4861,43 @@ pub fn draw_a_card_for_each_tapped_creature_your_opponents_control(g: &mut dyn G
 /// instruction. Army of Allah, Auron's Inspiration and Morale print it.
 pub fn attacking_creatures_get(g: &mut dyn Game, source: ObjectId, power: i32, toughness: i32) {
     attacking_creatures_get_and_maybe_gain_trample(g, source, power, toughness, false);
+}
+
+/// "Attacking creatures get +`P`/+`T` until end of turn" as a spell's or ability's whole effect: `attacking_creatures_get` with
+/// the numbers printed (CR 611.2c). Army of Allah, Auron's Inspiration and Trumpet Blast (+2/+0), Duergar Mine-Captain (+1/+0),
+/// Morale, Pianna, Nomad Captain and Iroh, Firebending Instructor (+1/+1) print it.
+pub fn attacking_creatures_get_until_end_of_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    attacking_creatures_get(g, item.object, P, T);
+    Ok(())
+}
+
+/// "Other attacking creatures get +`P`/+`T` until end of turn" as an ability's whole effect (CR 611.2c): the creatures attacking
+/// as it resolves but its source, whoever controls them, and none that attack or enter attacking later. Battle cry (+1/+0),
+/// Honored Crop-Captain (+1/+0) and Jelenn Sphinx (+1/+1) print it.
+pub fn other_attacking_creatures_get_until_end_of_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let source = item.object;
+    pump_creatures_where(g, source, |g, id| id != source && g.is_attacking(id), P, T);
+    Ok(())
+}
+
+/// "Attacking creatures [that `wanted`] gain [keywords] until end of turn" (CR 611.2c, 702): the creatures attacking as
+/// `source`'s spell or ability resolves that `wanted` accepts, whoever controls them, in one instruction; none that attack or
+/// come to qualify later. Iron Man, Armored Avenger's "other attacking modified creatures gain flying" prints it.
+pub fn attacking_creatures_where_gain(g: &mut dyn Game, source: ObjectId, keywords: Keywords, wanted: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let attackers: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.is_attacking(id) && wanted(&*g, id)).collect();
+    instruction(g, |g| {
+        for id in attackers {
+            g.add_effect(source, id, EffectKind::AddKeywords(keywords), Duration::EndOfTurn);
+        }
+    });
+}
+
+/// "Attacking creatures gain [keywords] until end of turn" as an ability's whole effect: `attacking_creatures_where_gain` for all
+/// of them, `KEYWORDS` a `Keywords` as `u128` (`Keywords::of(&[Keyword::Trample]).0`). Chieftain en-Dal (first strike), Fangren
+/// Pathcutter (trample) and Victory's Herald (flying and lifelink) print it.
+pub fn attacking_creatures_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    attacking_creatures_where_gain(g, item.object, Keywords(KEYWORDS), |_, _| true);
+    Ok(())
 }
 
 /// "Attacking creatures get +`power`/+`toughness` and gain trample until end of turn" (CR 611.2c): `attacking_creatures_get`
