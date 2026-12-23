@@ -1,0 +1,53 @@
+# Centaur Peacemaker: "each player gains 4 life". In a game of three Bot1 (at 15) and both opponents (at 9 and 20) gain 4
+# each: 19, 13 and 24. Bot2's Ajani's Pridemate sees one gain of life.
+
+[Life]
+Bot1: 15
+Bot2: 9
+
+[Bot1 Deck]
+Centaur Peacemaker
+Mox Pearl
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Ajani's Pridemate
+Mox Pearl
+Plains x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ajani's Pridemate.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Centaur Peacemaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 13
+Bot3.Life = 24
+Bot2.Battlefield.Ajani's Pridemate.Power = 3
