@@ -1,0 +1,45 @@
+# Chaos Shrine's Black Crystal: "a NONTOKEN CREATURE you control dies" (CR 700.4, 603.10a). With the Crystal on the battlefield Bot1 sacrifices a
+# second Black Lotus, a noncreature artifact, for Dragon Fodder: it goes to the graveyard and nothing triggers. On turn 2 Bot2 bolts one of the
+# Goblin tokens: it dies, and nothing triggers either.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Chaos Shrine's Black Crystal
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chaos Shrine's Black Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 3
+
+[Expect]
+Turn = 2
+Exile.Count = 0
+Bot1.Graveyard = Dragon Fodder; Black Lotus; Black Lotus

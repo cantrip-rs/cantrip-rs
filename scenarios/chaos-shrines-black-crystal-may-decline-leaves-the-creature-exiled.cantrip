@@ -1,0 +1,54 @@
+# Chaos Shrine's Black Crystal (CR 603.5, 607.2a): the same death as the first scenario exiles Bot1's Memnite with the Crystal. At
+# Bot1's turn-3 upkeep Bot1 declines the "may": the Memnite stays in exile. It stays there too when Bot1 destroys the Crystal with
+# Shatter: the Crystal does not say "until this leaves the battlefield" (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Chaos Shrine's Black Crystal
+Memnite
+Shatter
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chaos Shrine's Black Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Exile = Memnite
+? Bot1.Battlefield.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shatter.Cast(Chaos Shrine's Black Crystal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Exile.Count = 1
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard = Shatter; Chaos Shrine's Black Crystal; Black Lotus
+Bot2.Graveyard = Lightning Bolt

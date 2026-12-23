@@ -1,0 +1,69 @@
+# Chaos Shrine's Black Crystal: "you may put A creature card exiled with [this] onto the battlefield" (CR 607.2a, 122.1h). On turn 2 Bot2's Bolts
+# kill Bot1's Memnite and Ornithopter, and both are exiled face up with the Crystal. At the upkeep of turn 3 Bot1 is refused both at once and
+# takes the Memnite, untapped and with a finality counter. On turn 4 a third Bolt kills it: the counter exiles it instead, so it did not die and
+# the Crystal did not exile it. At the upkeep of turn 5 the Memnite is refused, and the Ornithopter is returned.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Chaos Shrine's Black Crystal
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chaos Shrine's Black Crystal.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack = Chaos Shrine's Black Crystal
+Bot2.Pass
+Bot1.Pass
+? Exile = Memnite
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Upkeep]
+? Exile.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+? Exile = Ornithopter
+? Bot1.Battlefield.Memnite.Counters.Finality = 1
+? Bot1.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 2
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Turn = 5
+Exile = Memnite
+Bot1.Battlefield.Ornithopter.Counters.Finality = 1
+Bot1.Graveyard = Black Lotus
