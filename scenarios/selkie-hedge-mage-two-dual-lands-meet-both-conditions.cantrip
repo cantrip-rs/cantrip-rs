@@ -1,0 +1,53 @@
+# Selkie Hedge-Mage with two Tropical Islands, each a Forest and an Island: both abilities trigger. "Target tapped creature"
+# may be Bot2's Memnite or Ornithopter, which attacked (20 -> 19) and are still tapped; the untapped Hedge-Mage and the
+# tapped Mox Emerald, no creature, can't be the target. Bot1 accepts both: Memnite goes to its owner's hand and Bot1 gains 3
+# (19 -> 22).
+
+[Bot1 Deck]
+Selkie Hedge-Mage
+Mox Emerald
+Mox Ruby
+Mox Jet
+Tropical Island
+Tropical Island
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Tropical Island.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selkie Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Selkie Hedge-Mage)
+! Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Battlefield = Ornithopter
