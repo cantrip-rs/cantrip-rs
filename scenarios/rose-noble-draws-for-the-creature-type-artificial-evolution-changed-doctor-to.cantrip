@@ -1,0 +1,46 @@
+# "Doctor" is a creature type in Rose's text (CR 612.2): changed to Elf, casting Llanowar Elves draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rose Noble
+Artificial Evolution
+Llanowar Elves
+Mox Emerald
+Island x15
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rose Noble.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Rose Noble)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Doctor)
+Bot1.Modes(Elf)
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Llanowar Elves
+
+[Expect]
+Bot1.Hand.Count = 3

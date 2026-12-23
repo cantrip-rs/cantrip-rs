@@ -1,0 +1,54 @@
+# Ward {2}: Bot2's Lightning Bolt at Rose on turn 2 with one mana left cannot pay and is countered; on turn 4 it pays {2} and the Bolt kills her.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rose Noble
+Island x16
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rose Noble.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rose Noble)
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rose Noble.Damage = 0
+? Bot2.Graveyard = Lightning Bolt
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rose Noble)
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Rose Noble; Black Lotus

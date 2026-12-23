@@ -1,0 +1,87 @@
+# Rose Noble draws as Bot1 casts Sarah Jane Smith (a creature with doctor's companion) and The Tenth Doctor (a Doctor), not for
+# Memnite, and not for Bot2's own Sarah Jane Smith.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rose Noble
+Sarah Jane Smith
+The Tenth Doctor
+Memnite
+Sol Ring
+Mox Pearl
+Island
+Mox Ruby
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Sarah Jane Smith
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rose Noble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Sarah Jane Smith.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sarah Jane Smith.Cast
+? Stack.Count = 2
+? Bot1.Hand = Sol Ring; The Tenth Doctor
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Sol Ring; The Tenth Doctor
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Tenth Doctor.Cast
+? Stack.Count = 2
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack = The Tenth Doctor
+
+[Expect]
+Bot1.Hand = Mox Pearl

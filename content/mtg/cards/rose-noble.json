@@ -1,0 +1,8 @@
+{
+  "name": "Rose Noble",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Human",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Ward {2}\nWhenever you cast a Doctor spell or creature spell with doctor's companion, draw a card.\nDoctor's companion (You can have two commanders if the other is the Doctor.)"
+}
