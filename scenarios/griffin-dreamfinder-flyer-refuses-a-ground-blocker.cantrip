@@ -1,0 +1,46 @@
+# Griffin Dreamfinder {3}{W}{W} 1/4 with Flying: cast on turn 1 with Plains, Mox Pearl and three more moxen, it attacks on turn 3 beside Bot1's
+# Memnite. Bot2's Memnite, cast on turn 2, can block the Memnite but not the flying Griffin, so the block of the Griffin is refused and Bot2's
+# Memnite blocks the Memnite. Bot2 takes 1 from the Griffin.
+
+[Bot1 Deck]
+Griffin Dreamfinder
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Memnite
+Plains
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate(Ability: {W})
+Bot1.Hand.Griffin Dreamfinder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Griffin Dreamfinder; Memnite > Bot2)
+! Bot2.Block(Memnite > Griffin Dreamfinder)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Griffin Dreamfinder.Power = 1
+? Stack.Count = 0
+? Bot1.Mana =

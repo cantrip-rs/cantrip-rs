@@ -1,0 +1,11 @@
+{
+  "name": "Griffin Dreamfinder",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Griffin",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, return target enchantment card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
