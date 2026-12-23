@@ -1,0 +1,54 @@
+# Crypt Rats ({X}: spend only black mana on X). With {B}{B} and three white floating X 3 can't be paid, and Bot1 takes it back.
+# X 2 is paid with the black mana alone, the white stays, and each creature and each player is dealt 2: the Rats and Bot1's
+# Ornithopter die, Phyrexian Walker survives with 2.
+
+[Bot1 Deck]
+Crypt Rats
+Black Lotus x2
+Swamp
+Mox Jet
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crypt Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Crypt Rats.Activate(X: 3)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Battlefield.Crypt Rats.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{W}{W}
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Phyrexian Walker
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Life = 18
+Bot2.Life = 18
