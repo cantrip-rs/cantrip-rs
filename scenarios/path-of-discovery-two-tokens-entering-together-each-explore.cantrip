@@ -1,0 +1,50 @@
+# Path of Discovery: "Whenever a creature you control enters, it explores." Dragon Fodder's two Goblin tokens enter together, and the ability triggers
+# once for each (CR 603.2c). Each trigger is about its own Goblin: both reveal the Lightning Bolt, which Bot1 leaves on top, so each Goblin
+# gets one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Path of Discovery
+Dragon Fodder
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Path of Discovery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Path of Discovery; Path of Discovery)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Token#2.Counters.PlusOnePlusOne = 1
+Bot1.Revealed = Lightning Bolt; Lightning Bolt
+Bot1.Library.Count = 13
+Stack.Count = 0
