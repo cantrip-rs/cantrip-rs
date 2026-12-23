@@ -1,0 +1,53 @@
+# Chimeric Idol's {0}: "Tap all lands you control. This artifact becomes a 3/3 Turtle artifact creature until end of turn." On turn 3 Bot1
+# answers its own ability by tapping an Island for mana, for the lands are tapped as it resolves, not as a cost (its ruling). Then both of
+# Bot1's Islands are tapped, Bot2's is not, nor is Mox Ruby, and the Idol attacks for 3. On turn 4 it is no creature (CR 514.2).
+[Bot1 Deck]
+Chimeric Idol
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chimeric Idol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Chimeric Idol.Activate
+? Bot1.Battlefield.Island#1.Tapped = false
+? Bot1.Battlefield.Chimeric Idol.Types = Artifact
+Bot1.Battlefield.Island#1.Activate
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island#1.Tapped = true
+? Bot1.Battlefield.Island#2.Tapped = true
+? Bot2.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Chimeric Idol.Tapped = false
+? Bot1.Battlefield.Chimeric Idol.Types = Artifact; Creature
+? Bot1.Battlefield.Chimeric Idol.Subtypes = Turtle
+? Bot1.Battlefield.Chimeric Idol.Power = 3
+? Bot1.Battlefield.Chimeric Idol.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chimeric Idol > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Chimeric Idol.Types = Artifact
+Bot1.Battlefield.Chimeric Idol.Power = (absent)
