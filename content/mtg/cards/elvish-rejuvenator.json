@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Rejuvenator",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order."
+}
