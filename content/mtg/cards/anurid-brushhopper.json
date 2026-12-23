@@ -1,0 +1,8 @@
+{
+  "name": "Anurid Brushhopper",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Frog Beast",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Discard two cards: Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step."
+}
