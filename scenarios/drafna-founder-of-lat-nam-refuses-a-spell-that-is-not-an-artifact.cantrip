@@ -1,0 +1,54 @@
+# Drafna, Founder of Lat-Nam: its copy ability needs an ARTIFACT spell. On turn 5 Bot1 casts Opt (an instant, not an artifact) with
+# four mana, leaving three in the pool; the copy of Opt is refused and Drafna stays untapped. Opt resolves normally.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Drafna, Founder of Lat-Nam
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drafna, Founder of Lat-Nam.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Opt.Cast
+? Stack.Count = 1
+! Bot1.Battlefield.Drafna, Founder of Lat-Nam.Activate(Ability: {3}; Target: Stack.Opt)
+? Bot1.Battlefield.Drafna, Founder of Lat-Nam.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
+Bot1.Battlefield.Drafna, Founder of Lat-Nam.Tapped = false
