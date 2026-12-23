@@ -1,0 +1,53 @@
+# Exclusion Ritual (CR 607.2a, 101.2, 201.2): it exiles Bot2's Grizzly Bears - its Forest is no legal target - and then neither player can
+# cast a Grizzly Bears, though each has the mana. Other spells are cast as ever.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Exclusion Ritual
+Grizzly Bears
+Memnite
+Island
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Grizzly Bears
+Ornithopter
+Island x25
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Exclusion Ritual.Cast
+! Bot1.Target(Forest)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield = Exclusion Ritual; Memnite
+Bot2.Battlefield = Forest; Mox Emerald; Ornithopter
