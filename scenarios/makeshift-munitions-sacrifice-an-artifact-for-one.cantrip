@@ -1,0 +1,44 @@
+# Makeshift Munitions ({1}{R}): "{1}, Sacrifice an artifact or creature: This enchantment deals 1 damage to any target."
+# Bot1 casts it on turn 1 with Mox Ruby and Mox Pearl. On turn 3 Mox Ruby pays {1}, Mox Pearl (an artifact) is sacrificed,
+# and 1 damage goes to Bot2 (20 - 1 = 19) (CR 602.2, 701.21a, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Makeshift Munitions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Makeshift Munitions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Makeshift Munitions.Activate(Bot2)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Mox Pearl
