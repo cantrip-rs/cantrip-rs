@@ -1,0 +1,5 @@
+{
+  "name": "Forbidding Watchtower",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {W}.\n{1}{W}: This land becomes a 1/5 white Soldier creature until end of turn. It's still a land."
+}
