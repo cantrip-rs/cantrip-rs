@@ -1,0 +1,43 @@
+# Final-Word Phantom: its own printed "Flash" (CR 702.8a). Its controller's flash rule applies only in an opponent's END step, so on
+# Bot2's turn 4 main phase only the keyword lets Bot1 cast it. Bot1 pays {2}{U} with Mox Jet, Mox Pearl and Island.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Island
+Final-Word Phantom
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Final-Word Phantom.Cast
+? Turn = 4
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Final-Word Phantom.Power = 1
+
+[Expect]
+Bot1.Battlefield.Final-Word Phantom.Power = 1
