@@ -1,0 +1,81 @@
+# Steadfast Unicorn: "{3}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn. Activate only during your
+# turn." On turn 3 four Moxen that make no white are enough mana but not {W}, so it is refused; with Mox Pearl it is paid exactly.
+# Bot2 exiles Steadfast Unicorn with Swords to Plowshares in response, and the ability resolves all the same (CR 113.7a): Bot1's
+# other creature gets it, and Bot2's Memnite does not.
+
+[Bot1 Deck]
+Black Lotus
+Steadfast Unicorn
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Memnite
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steadfast Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Steadfast Unicorn.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Steadfast Unicorn.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Steadfast Unicorn)
+Bot2.Pass
+Bot1.Pass
+? Exile = Steadfast Unicorn
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
