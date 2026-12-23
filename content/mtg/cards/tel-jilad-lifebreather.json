@@ -1,0 +1,8 @@
+{
+  "name": "Tel-Jilad Lifebreather",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Troll Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{G}, {T}, Sacrifice a Forest: Regenerate target creature."
+}
