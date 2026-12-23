@@ -1,0 +1,43 @@
+# "{1}: This creature gets -1/+1 until end of turn." Bot1 casts Aetherling on turn 1 as in the other Aetherling scenarios, then pays
+# {1} with the Island's {U} to make it 3/6 for the rest of the turn (CR 611.2a). The change is shown during that turn, and by Bot2's
+# turn Aetherling is back to 4/5 (CR 514.2).
+[Bot1 Deck]
+Aetherling
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aetherling.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Aetherling.Activate(Ability: -1/+1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Aetherling.Power = 3
+? Bot1.Battlefield.Aetherling.Toughness = 6
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Aetherling.Power = 4
+Bot1.Battlefield.Aetherling.Toughness = 5

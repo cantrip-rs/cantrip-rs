@@ -1,0 +1,47 @@
+# "{U}: Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step." Bot1
+# casts Aetherling on turn 1 from three Moxen and Black Lotus floating three blue (the Lotus's {U}, the Island's {U} paid into the
+# {4}{U}{U}), then spends the Island's {U} to blink it in the same turn. The delayed return happens at that turn's end step (CR 603.7a,
+# 400.7), so Aetherling is back at 4/5 on Bot2's turn.
+[Bot1 Deck]
+Aetherling
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aetherling.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Aetherling.Activate(Ability: Exile this creature)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Aetherling.Power = 4
+Bot1.Battlefield.Aetherling.Toughness = 5

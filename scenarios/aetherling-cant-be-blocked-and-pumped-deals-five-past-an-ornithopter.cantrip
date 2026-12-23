@@ -1,0 +1,64 @@
+# "{U}: This creature can't be blocked this turn." and "{1}: This creature gets +1/-1 until end of turn." Bot1 makes Aetherling
+# unblockable with {U} and pumps it to 5/4 with {1} on turn 3, then attacks. Bot2's Ornithopter (a 0/2 flier that could otherwise
+# block) cannot block it (CR 509.1b), so Bot2 takes the five damage and stays at 15.
+[Bot1 Deck]
+Aetherling
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aetherling.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Aetherling.Activate(Ability: can't be blocked)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Aetherling.Activate(Ability: +1/-1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Aetherling.Power = 5
+? Bot1.Battlefield.Aetherling.Toughness = 4
+Bot1.Attack(Aetherling > Bot2)
+! Bot2.Block(Ornithopter > Aetherling)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Aetherling.Tapped = true
