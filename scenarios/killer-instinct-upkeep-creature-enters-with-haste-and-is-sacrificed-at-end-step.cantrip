@@ -1,0 +1,57 @@
+# Killer Instinct {4}{R}{G}: "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card, put it
+# onto the battlefield. That creature gains haste until end of turn. Sacrifice it at the beginning of the next end step." Turn 1
+# pays six mana from a Mountain and five moxen (Mox Ruby, Mox Emerald supply {R} and {G}). On Bot1's turn-3 upkeep the top card is
+# Juggernaut (line 8): it enters under Bot1's control and, with haste, attacks at once (Bot2 20 -> 15) despite having come in
+# during the upkeep (CR 302.6). At the beginning of the turn-3 end step it is sacrificed (CR 603.7c), so it is in the graveyard.
+
+[Bot1 Deck]
+Killer Instinct
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Killer Instinct.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Attack(Juggernaut > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Juggernaut
+Bot1.Battlefield.Count = 7
+Bot1.Revealed = Juggernaut
