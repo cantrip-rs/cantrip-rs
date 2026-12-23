@@ -1,0 +1,52 @@
+# Giant Inheritance on Bot2's Memnite: "this creature attacks" is the Memnite's own ability, so Bot2 controls it, chooses the target
+# and gets the Monster Role. "Up to one target": on turn 6 Bot2 chooses none and no Role is made (CR 115.6), 6 damage; on turn 8 it
+# chooses the Memnite, and the Role is Bot2's while the Aura stays Bot1's: 7 damage.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Sol Ring
+Giant Inheritance
+Forest x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Giant Inheritance.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Target()
+[T6 Bot2.Main2]
+? Bot1.Life = 14
+? Bot2.Battlefield = Memnite
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Target(Bot2.Battlefield.Memnite)
+[T8 Bot2.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Life = 7
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield = Forest; Sol Ring; Giant Inheritance
+Bot2.Battlefield.Memnite.Keywords = Trample

@@ -1,0 +1,60 @@
+# Giant Inheritance (CR 303.4): Grizzly Bears becomes 7/7 and gains the granted trigger. When it attacks on turn 5, the trigger
+# creates a Monster Role token attached to it (+1/+1 and trample), so it deals 8 trample damage to unblocked Bot2 (CR 111.10k).
+# Bot1's turn-5 mana: three Forests and Sol Ring for {4}{G}.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Black Lotus
+Sol Ring
+Grizzly Bears
+Giant Inheritance
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Giant Inheritance.Cast(Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 7
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 8
+? Bot1.Battlefield.Grizzly Bears.Toughness = 8
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Power = 8
+Bot1.Battlefield.Grizzly Bears.Toughness = 8
+Bot2.Life = 12

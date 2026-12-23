@@ -1,0 +1,61 @@
+# Giant Inheritance is an Aura (CR 303.4): "When this Aura is put into a graveyard from the battlefield, return it to its owner's
+# hand." Murder destroys the enchanted Grizzly Bears on Bot1's turn 5 (CR 701.8a): the Bears go to the graveyard, the Aura is put
+# into the graveyard from the battlefield, and its trigger returns it to Bot1's hand. Murder is paid with Black Lotus's {B}{B}{B}.
+# Bot1's turn-5 mana: three Forests and Sol Ring for {4}{G}; the Lotus is saved for Murder.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Sol Ring
+Grizzly Bears
+Giant Inheritance
+Black Lotus
+Murder
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Giant Inheritance.Cast(Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 7
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Giant Inheritance; Murder; Grizzly Bears; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Giant Inheritance; Island
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Murder; Grizzly Bears; Black Lotus
+Bot1.Hand = Giant Inheritance; Island
