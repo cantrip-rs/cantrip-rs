@@ -1,0 +1,8 @@
+{
+  "name": "Rampaging Classmate",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Lizard Berserker",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking creature."
+}
