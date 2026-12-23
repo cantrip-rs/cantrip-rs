@@ -1,0 +1,53 @@
+# Pendulum of Patterns: "When this artifact enters, you gain 3 life." (CR 603.6a) "{5}, {T}, Sacrifice this artifact: Draw a card."
+# {4} is too little; {5} pays it exactly, and the Pendulum is tapped as it leaves (CR 602.2b).
+
+[Bot1 Deck]
+Pendulum of Patterns
+Black Lotus
+Sol Ring
+Forest
+Mox Pearl
+Mox Ruby
+Swamp
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pendulum of Patterns.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 20
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Pendulum of Patterns.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pendulum of Patterns.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Storm Crow; Swamp
+Bot1.Life = 23
+LeftBattlefield = Black Lotus (tapped); Pendulum of Patterns (tapped)
