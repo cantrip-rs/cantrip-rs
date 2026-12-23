@@ -1,0 +1,41 @@
+# Cataclysmic Gearhulk: each choice takes only a permanent of its own kind. Bot1 has a Memnite and the Gearhulk as creatures; a
+# Gleemox is refused as the creature, so Bot1 chooses the Gearhulk, and the Memnite and the three Gleemoxen not chosen are
+# sacrificed (CR 701.21a).
+
+[Bot1 Deck]
+Plains
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Cataclysmic Gearhulk
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Cataclysmic Gearhulk.Cast
+Bot1.Choose(Gleemox#1)
+! Bot1.Choose(Gleemox#2)
+Bot1.Choose(Cataclysmic Gearhulk)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Plains; Gleemox; Cataclysmic Gearhulk
+Bot1.Graveyard = Memnite; Gleemox; Gleemox; Gleemox

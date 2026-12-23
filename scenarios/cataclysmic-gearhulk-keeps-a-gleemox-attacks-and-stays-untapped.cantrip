@@ -1,0 +1,43 @@
+# Cataclysmic Gearhulk (4/5, Vigilance): cast on turn 3 and kept (Gleemox#1 and the Gearhulk stay). On turn 5 it attacks
+# Bot2, which has no creature, for 4 (20 -> 16) and stays untapped because of vigilance (CR 702.20b).
+
+[Bot1 Deck]
+Plains
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Cataclysmic Gearhulk
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Cataclysmic Gearhulk.Cast
+Bot1.Choose(Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Cataclysmic Gearhulk > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Cataclysmic Gearhulk.Tapped = false
+Bot1.Battlefield.Cataclysmic Gearhulk.Power = 4
+Bot1.Battlefield = Plains; Gleemox; Cataclysmic Gearhulk
