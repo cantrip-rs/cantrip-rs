@@ -1182,6 +1182,13 @@ pub const ARTIFACT_YOU_CONTROL: TargetSpec = target(artifact_you_control_filter)
 /// Blacksmith, Sawblade Slinger and Shrapnel Slinger print it.
 pub const ARTIFACT_AN_OPPONENT_CONTROLS: TargetSpec = target(artifact_an_opponent_controls_filter);
 
+fn artifact_you_dont_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
+}
+/// "Target artifact you don't control" (CR 109.5): any other player's artifact, a teammate's included. Touchstone and Vandalblast
+/// print it.
+pub const ARTIFACT_YOU_DONT_CONTROL: TargetSpec = target(artifact_you_dont_control_filter);
+
 fn enchantment_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).is(CardType::Enchantment))
 }
