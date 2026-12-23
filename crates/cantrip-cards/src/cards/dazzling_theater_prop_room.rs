@@ -14,11 +14,7 @@ pub static DAZZLING_THEATER: CardDef = CardDef {
 /// "Untap each creature you control during each other player's untap step" (CR 502.3, 611.3a): every creature the Room's
 /// controller controls untaps in each opponent's untap step, as that player's permanents untap; their other permanents
 /// don't.
-fn creatures_you_control(q: &dyn Query, asker: &Asker, object: ObjectId) -> bool {
-    q.chars(object).is(CardType::Creature) && q.obj(object).controller == asker.controller
-}
-
-pub static PROP_ROOM: CardDef = CardDef { untap_in_others_untap_steps: &[creatures_you_control], ..oracle::PROP_ROOM };
+pub static PROP_ROOM: CardDef = CardDef { untap_in_others_untap_steps: &[statics::creature_you_control], ..oracle::PROP_ROOM };
 
 pub static CARD: CardDef = CardDef { split: Some((&DAZZLING_THEATER, &PROP_ROOM)), ..oracle::DAZZLING_THEATER_PROP_ROOM };
 
