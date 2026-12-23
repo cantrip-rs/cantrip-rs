@@ -1,0 +1,44 @@
+# Augur of Skulls: "Sacrifice this creature: Target player discards two cards. Activate only during your upkeep." (CR 602.5b,
+# 701.9a). Refused in Bot1's own draw step and main phase of turn 3 and in Bot2's upkeep of turn 4; allowed in Bot1's upkeep of
+# turn 5, where Bot2 chooses the two cards.
+[Bot1 Deck]
+Augur of Skulls
+Mox Jet
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Augur of Skulls.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Draw]
+! Bot1.Battlefield.Augur of Skulls.Activate(Ability: Sacrifice; Bot2)
+? Step = Draw
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Augur of Skulls.Activate(Ability: Sacrifice; Bot2)
+? Step = Main1
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Battlefield.Augur of Skulls.Activate(Ability: Sacrifice; Bot2)
+? Turn = 4
+? Step = Upkeep
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Augur of Skulls.Activate(Ability: Sacrifice; Bot2)
+? Turn = 5
+? Step = Upkeep
+? Bot1.Graveyard = Augur of Skulls
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Unsummon)
+? Bot2.Graveyard = Unsummon; Shock
