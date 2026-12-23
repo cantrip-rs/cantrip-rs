@@ -1,0 +1,55 @@
+# An artifact card and a legendary card in Bot1's hand have cycling {2}{W}, Goblin Piker has not. Each one cycled puts a +1/+1 counter
+# on Jo.
+
+[Bot1 Deck]
+Black Lotus
+Jo Grant
+Memnite
+Isamaru, Hound of Konda
+Goblin Piker
+Plains x3
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jo Grant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Memnite.Activate(Ability: Cycling; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+! Bot1.Hand.Goblin Piker.Activate(Ability: Cycling)
+Bot1.Hand.Memnite.Activate(Ability: Cycling)
+? Bot1.Mana =
+? Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jo Grant.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jo Grant.Power = 5
+Bot1.Battlefield.Jo Grant.Toughness = 4
+Bot1.Graveyard = Isamaru, Hound of Konda; Memnite; Black Lotus
