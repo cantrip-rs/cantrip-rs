@@ -291,7 +291,7 @@ public sealed class DeckRulesTests
         Assert.True(DeckRules.CanPair(pir, toothy));
         Assert.False(DeckRules.CanPair(pir, thrasios));
         Assert.False(DeckRules.CanPair(thrasios, thrasios));
-        Assert.Contains("Thrasios, Triton Hero and Omnath, Locus of Mana can't be commanders together: neither pairs with the other (partner, partner with, friends forever, choose a Background).",
+        Assert.Contains("Thrasios, Triton Hero and Omnath, Locus of Mana can't be commanders together: neither pairs with the other (partner, partner with, friends forever, choose a Background, Doctor's companion).",
             DeckRules.Problems(Deck("commander", [new("Forest", 98)], commanders: [new("Thrasios, Triton Hero", 1), new("Omnath, Locus of Mana", 1)]), cards));
 
         // Two commanders' identities together: a blue card in a Thrasios and Tymna deck.
@@ -318,6 +318,44 @@ public sealed class DeckRulesTests
         Assert.True(DeckRules.CanPair(doctor, companion));
         Assert.False(DeckRules.CanPair(companion, human));
         Assert.False(DeckRules.CanPair(companion, mike));
+    }
+
+    /// <summary>
+    /// A Doctor's companion is beside a legendary creature that is a Time Lord Doctor and nothing else, and no one else, not even
+    /// another companion (CR 702.124m). A card's other partner ability pairs it on its own terms (CR 702.124g).
+    /// </summary>
+    [Fact]
+    public void A_Doctors_companion_pairs_only_with_a_legendary_Time_Lord_Doctor()
+    {
+        const string Line = "Doctor's companion (You can have two commanders if the other is the Doctor.)";
+        CatalogCard sarah = Card("Sarah Jane Smith", text: $"Whenever you cast a historic spell, investigate. This ability triggers only once each turn.\n{Line}", legendary: true, subtypes: ["Human"], identity: [ColorView.White]);
+        CatalogCard jamie = Card("Jamie McCrimmon", text: $"Trample\n{Line}", legendary: true, subtypes: ["Human", "Warrior"], identity: [ColorView.Green]);
+        CatalogCard amy = Card("Amy Pond", text: $"Partner with Rory Williams (When this creature enters, target player may put Rory into their hand from their library, then shuffle.)\n{Line}", legendary: true, subtypes: ["Human"], identity: [ColorView.Red]);
+        CatalogCard rory = Card("Rory Williams", text: "Partner with Amy Pond (When this creature enters, target player may put Amy into their hand from their library, then shuffle.)", legendary: true, subtypes: ["Human", "Soldier"], identity: [ColorView.Blue]);
+        CatalogCard tenth = Card("The Tenth Doctor", legendary: true, subtypes: ["Time Lord", "Doctor"], identity: [ColorView.Blue, ColorView.Red]);
+        CatalogCard common = Card("A Common Doctor", subtypes: ["Time Lord", "Doctor"]);
+        CatalogCard statue = Card("Statue of the Doctor", CardTypeView.Artifact, legendary: true, subtypes: ["Time Lord", "Doctor"]);
+        CatalogCard medic = Card("The Medic", legendary: true, subtypes: ["Human", "Doctor"]);
+        CatalogCard romana = Card("Romana II", text: Line, legendary: true, subtypes: ["Time Lord"]);
+
+        Assert.True(DeckRules.CanPair(sarah, tenth));
+        Assert.True(DeckRules.CanPair(tenth, sarah));
+        Assert.True(DeckRules.CanPair(amy, tenth));
+        Assert.True(DeckRules.CanPair(amy, rory));
+        Assert.False(DeckRules.CanPair(rory, tenth));
+        Assert.False(DeckRules.CanPair(sarah, amy));
+        foreach (CatalogCard other in new[] { jamie, common, statue, medic, romana, Omnath })
+        {
+            Assert.False(DeckRules.CanPair(sarah, other), other.Name);
+            Assert.False(DeckRules.CanPair(other, sarah), other.Name);
+        }
+
+        // A deck of the two holds both their colors, and one of two companions is refused.
+        CatalogCard plains = Card("Plains", CardTypeView.Land, basic: true, identity: [ColorView.White]);
+        Dictionary<string, CatalogCard> cards = Catalog(sarah, jamie, tenth, plains);
+        Assert.Empty(DeckRules.Problems(Deck("commander", [new("Plains", 98)], commanders: [new("The Tenth Doctor", 1), new("Sarah Jane Smith", 1)]), cards));
+        Assert.Contains("Sarah Jane Smith and Jamie McCrimmon can't be commanders together: neither pairs with the other (partner, partner with, friends forever, choose a Background, Doctor's companion).",
+            DeckRules.Problems(Deck("commander", [new("Plains", 98)], commanders: [new("Sarah Jane Smith", 1), new("Jamie McCrimmon", 1)]), cards));
     }
 
     [Fact]

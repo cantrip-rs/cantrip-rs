@@ -303,7 +303,7 @@ public static partial class DeckRules
         }
         else if (commanders.Count == 2 && !CanPair(commanders[0], commanders[1]))
         {
-            yield return $"{commanders[0].Name} and {commanders[1].Name} can't be commanders together: neither pairs with the other (partner, partner with, friends forever, choose a Background).";
+            yield return $"{commanders[0].Name} and {commanders[1].Name} can't be commanders together: neither pairs with the other (partner, partner with, friends forever, choose a Background, Doctor's companion).";
         }
 
         HashSet<ColorView> identity = IdentityOf(commanders);
