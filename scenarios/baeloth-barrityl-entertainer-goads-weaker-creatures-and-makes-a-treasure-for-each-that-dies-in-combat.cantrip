@@ -1,0 +1,70 @@
+# Baeloth, 2/5, in a game of three. Bot2's Raging Goblin and Bot3's Llanowar Elves, of power 1, are goaded by Bot1 (CR 701.15b);
+# Bot2's Grizzly Bears, of power 2, and Bot1's own Memnite are not. The Goblin must attack, and not Bot1. The Elves block it and both
+# die: a goaded attacking creature and a goaded blocking one, a Treasure for each, for Bot1. Bot2's Bears attack Bot1 of their own
+# will, and die blocked by Baeloth: they were not goaded, and make nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Baeloth Barrityl, Entertainer
+Memnite
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Raging Goblin
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Baeloth Barrityl, Entertainer.Cast
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.GoadedBy = Bot1
+? Bot3.Battlefield.Llanowar Elves.GoadedBy = Bot1
+! Bot2.Attack()
+! Bot2.Attack(Raging Goblin > Bot1)
+Bot2.Attack(Raging Goblin > Bot3; Grizzly Bears > Bot1)
+Bot3.Block(Llanowar Elves > Raging Goblin)
+Bot1.Block(Baeloth Barrityl, Entertainer > Grizzly Bears)
+[T5 Bot2.Main2]
+? Bot2.Graveyard = Raging Goblin; Grizzly Bears; Black Lotus
+? Bot3.Graveyard = Llanowar Elves
+
+[Expect]
+Bot1.Battlefield = Baeloth Barrityl, Entertainer; Memnite; Mountain; Mox Jet; Mox Ruby; Treasure Token; Treasure Token
+Bot2.Battlefield = Mox Ruby
