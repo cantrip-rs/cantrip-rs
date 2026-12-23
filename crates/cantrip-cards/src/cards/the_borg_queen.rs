@@ -17,7 +17,9 @@ fn exile_until_creature_and_assimilate(g: &mut dyn Game, item: &StackItem) -> Re
     if let Some(card) = found {
         assimilate::assimilate(g, item, card)?;
     }
-    library::rest_of_exiled_to_bottom_in_random_order(g, &exiled);
+    // "That card" is none of "the rest": one that can't enter the battlefield stays in exile (CR 101.2, 608.2c).
+    let rest: Vec<ObjectId> = exiled.into_iter().filter(|&card| Some(card) != found).collect();
+    library::rest_of_exiled_to_bottom_in_random_order(g, &rest);
     Ok(())
 }
 

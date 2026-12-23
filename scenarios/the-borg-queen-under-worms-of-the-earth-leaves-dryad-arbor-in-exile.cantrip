@@ -1,0 +1,53 @@
+# The Borg Queen under Worms of the Earth: Dryad Arbor can't enter, so it stays in exile; it is not "the rest".
+
+[Bot1 Deck]
+The Borg Queen
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp x16
+
+[Bot2 Deck]
+Worms of the Earth
+Black Lotus
+Mox Jet
+Mox Pearl
+Island x4
+Shock
+Dryad Arbor
+Island x10
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Worms of the Earth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Neither)
+Bot2.Modes(Neither)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Borg Queen.Cast
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dryad Arbor
+Bot2.Library.Count = 11
