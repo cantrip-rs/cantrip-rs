@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "Enchant creature or planeswalker you control" (CR 303.4a).
@@ -26,11 +26,7 @@ fn enchanted_permanent_dies_or_is_exiled(q: &dyn Query, ghostform: ObjectId, eve
 /// still where it went (CR 400.7), under the ability's controller, together.
 fn return_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(permanent) = item.subject else { return Ok(()) };
-    let cards: Vec<(ObjectId, PlayerId, bool)> = g.found_all_after_move(permanent).into_iter().map(|card| (card, item.controller, false)).collect();
-    if !cards.is_empty() {
-        g.put_all_onto_battlefield_as(&cards)?;
-    }
-    Ok(())
+    effects::return_what_it_became_under(g, permanent, item.controller, &[])
 }
 
 pub static CARD: CardDef = CardDef {
