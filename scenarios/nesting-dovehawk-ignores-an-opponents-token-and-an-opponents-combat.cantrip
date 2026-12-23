@@ -1,0 +1,59 @@
+# Nesting Dovehawk grows for "a creature token you control" and populates at combat "on your turn". Bot2 makes two Goblin Tokens on its
+# own turn: Dovehawk does not trigger and stays 2/2, and nothing triggers at Bot2's combat.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Nesting Dovehawk
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Dragon Fodder
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Nesting Dovehawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.BeginCombat]
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 4
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Nesting Dovehawk.Power = 2
+Bot1.Battlefield.Nesting Dovehawk.Counters.PlusOnePlusOne = (absent)

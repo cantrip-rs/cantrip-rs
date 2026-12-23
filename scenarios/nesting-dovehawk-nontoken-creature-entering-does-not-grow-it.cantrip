@@ -1,0 +1,54 @@
+# Nesting Dovehawk ({3}{W}, 2/2 flying) on turn 3. Then Bot1 casts Memnite ({0}), a nontoken creature. A creature token entering would grow
+# Dovehawk; a nontoken one does not (the trigger is "creature token you control enters", CR 603.2). Dovehawk stays 2/2 with its flying, and
+# the Memnite is a creature on the battlefield: nine permanents (five lands and Moxes, Lingering Souls' two Spirits, Dovehawk, Memnite).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Lingering Souls
+Nesting Dovehawk
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nesting Dovehawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nesting Dovehawk.Power = 2
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Nesting Dovehawk.Power = 2
+Bot1.Battlefield.Nesting Dovehawk.Keywords = Flying
+Bot1.Battlefield.Memnite.Power = 1
