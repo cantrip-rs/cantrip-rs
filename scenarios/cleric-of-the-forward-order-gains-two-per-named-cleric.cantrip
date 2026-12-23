@@ -1,0 +1,56 @@
+# Cleric of the Forward Order: "gain 2 life for each creature you control named Cleric of the Forward Order" (CR 119.3, 608.2c). Three Clerics
+# enter one after another on turns 3, 5 and 7. The first gains 2 (itself), the second gains 4 (two Clerics), the third gains 6 (three):
+# 20 + 2 + 4 + 6 = 32. Each trigger counts the Clerics on the battlefield as it resolves, so Bot2's creatures never count.
+
+[Bot1 Deck]
+Cleric of the Forward Order x3
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cleric of the Forward Order.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cleric of the Forward Order.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cleric of the Forward Order.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 32
+Bot2.Life = 20
