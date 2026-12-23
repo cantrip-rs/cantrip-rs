@@ -1,0 +1,50 @@
+# Jin-Gitaxias, "Whenever you cast an artifact, instant, or sorcery spell, copy that spell. You may choose new targets for the
+# copy. This ability triggers only once each turn." Bot1's Lightning Bolt at Bot2 is copied and Bot1 aims the copy at Raging
+# Goblin (CR 707.10c): the Goblin dies and Bot2, hit by the original only, is at 17. The copy isn't cast, so nothing copies it in
+# turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Jin-Gitaxias, Progress Tyrant
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jin-Gitaxias, Progress Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Raging Goblin)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot2.Graveyard = Raging Goblin
+Bot1.Graveyard = Lightning Bolt; Black Lotus
