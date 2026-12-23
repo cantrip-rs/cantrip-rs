@@ -1,0 +1,64 @@
+# Dukhara Scavenger: "you may put target artifact or creature card from your graveyard on top of your library". Gray Slaad's Entropic Decay
+# (turn 3, paid with Swamp and Island) mills Grizzly Bears and three Islands. On turn 5, Dukhara is cast with Black Lotus (BBB), Mox Ruby,
+# Swamp, Island and Forest. Its trigger has two legal targets (the Bears and the sacrificed Lotus); Bot1 targets the Bears and accepts,
+# so the Bears go on top of the library. The graveyard then holds the three Islands and the Lotus.
+
+[Bot1 Deck]
+Swamp
+Island
+Mox Ruby
+Black Lotus
+Dukhara Scavenger
+Gray Slaad
+Lightning Bolt
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dukhara Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Dukhara Scavenger.Power = 4
