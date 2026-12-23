@@ -1,0 +1,6 @@
+{
+  "name": "Angelic Chorus",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control enters, you gain life equal to its toughness."
+}
