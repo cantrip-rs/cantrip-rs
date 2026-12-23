@@ -1,0 +1,8 @@
+{
+  "name": "Acolyte of Affliction",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, mill two cards, then you may return a permanent card from your graveyard to your hand."
+}
