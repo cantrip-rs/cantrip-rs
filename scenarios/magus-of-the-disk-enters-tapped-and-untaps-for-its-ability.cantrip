@@ -1,0 +1,49 @@
+# Magus of the Disk enters tapped, stays tapped through the opponent's turn, untaps in its controller's untap step, and then pays {1} from a land and taps to destroy (CR 614.1d, 502.2).
+[Bot1 Deck]
+Magus of the Disk
+Black Lotus
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Magus of the Disk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Magus of the Disk.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Bot1.Battlefield.Magus of the Disk.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Magus of the Disk.Tapped = false
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Magus of the Disk.Activate
+? Bot1.Battlefield.Magus of the Disk.Tapped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Plains
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 1
