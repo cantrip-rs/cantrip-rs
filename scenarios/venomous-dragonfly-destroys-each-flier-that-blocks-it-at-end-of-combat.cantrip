@@ -1,0 +1,50 @@
+# Venomous Dragonfly flies: Memnite cannot block it (CR 702.9b), Ornithopter and Dancing Scimitar can. Its ability
+# triggers once for each blocker (CR 509.3d); both are still there as combat damage is dealt and are destroyed at end
+# of combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Venomous Dragonfly
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Island
+Dancing Scimitar
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Venomous Dragonfly.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dancing Scimitar.Cast
+? Bot2.Mana =
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Venomous Dragonfly > Bot2)
+! Bot2.Block(Memnite > Venomous Dragonfly)
+Bot2.Block(Ornithopter > Venomous Dragonfly; Dancing Scimitar > Venomous Dragonfly)
+Bot1.Triggers(Venomous Dragonfly; Venomous Dragonfly)
+? Stack.Count = 2
+[T3 Bot1.Damage]
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Dancing Scimitar.Toughness = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Dancing Scimitar = (absent)
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield.Memnite.Power = 1

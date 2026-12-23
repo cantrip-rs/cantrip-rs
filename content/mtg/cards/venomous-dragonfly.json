@@ -1,0 +1,11 @@
+{
+  "name": "Venomous Dragonfly",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature blocks or becomes blocked by a creature, destroy that creature at end of combat.",
+  "keywords": [
+    "Flying"
+  ]
+}
