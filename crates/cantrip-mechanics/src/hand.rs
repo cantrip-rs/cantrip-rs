@@ -432,3 +432,15 @@ pub fn reveal_any_number_of_color(g: &mut dyn Game, item: &StackItem, color: Col
     g.reveal(item.controller, &revealed);
     Ok(revealed.len() as i32)
 }
+
+/// "Reveal any number of [`color`] cards in your hand. Target creature gets +X/+X until end of turn, where X is the number of cards
+/// revealed this way" (`each` 1) or "-X/-X" (`each` -1) (CR 608.2c, 611.2a): `reveal_any_number_of_color`, then the pump; with the
+/// target illegal nothing is revealed (CR 608.2b). Ivy Seer and Scent of Ivy print the first, Nightshade Seer and Scent of
+/// Nightshade the second.
+pub fn reveal_any_number_of_color_and_target_creature_gets(g: &mut dyn Game, item: &StackItem, color: Color, each: i32) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = reveal_any_number_of_color(g, item, color)? * each;
+    g.end_sentence();
+    crate::pump(g, item.object, creature, x, x);
+    Ok(())
+}
