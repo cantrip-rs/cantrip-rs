@@ -1,0 +1,59 @@
+# Dorothea's Retribution on Bot2's Ornithopter gives the ability to that creature, so its controller has the token:
+# Bot2's attack makes a Spirit of Bot2's that deals 4 to Bot1 and is sacrificed at end of combat.
+
+[Bot1 Deck]
+Gleemox x4
+Entomb
+Island
+Island
+Island
+Dorothea, Vengeful Victim
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Dorothea, Vengeful Victim)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Graveyard.Dorothea, Vengeful Victim.Cast(Bot2.Battlefield.Ornithopter; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Spirit Token.Power = 4
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield = Memnite; Ornithopter

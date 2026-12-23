@@ -1,0 +1,88 @@
+# In a game of three Dorothea's Retribution enchants Memnite, which attacks Bot2 beside Ornithopter: one 4/4 white
+# Spirit with flying enters tapped and attacking Bot3, whom Bot1 chooses (CR 508.4), deals 4 to Bot3 and is sacrificed
+# at end of combat; Memnite stays. The Aura, destroyed, is exiled instead.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Entomb
+Disenchant
+Dorothea, Vengeful Victim
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Dorothea, Vengeful Victim)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+! Bot1.Graveyard.Dorothea, Vengeful Victim.Cast(Gleemox; Ability: Disturb)
+Bot1.Graveyard.Dorothea, Vengeful Victim.Cast(Memnite; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Bot1.Battlefield.Spirit Token.Tapped = true
+? Bot1.Battlefield.Spirit Token.Power = 4
+? Bot1.Battlefield.Spirit Token.Toughness = 4
+? Bot1.Battlefield.Spirit Token.Colors = White
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Spirit Token#2 = (absent)
+[T4 Bot1.CombatDamage]
+? Bot2.Life = 19
+? Bot3.Life = 16
+? Bot1.Battlefield.Spirit Token.Power = 4
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Spirit Token = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Dorothea's Retribution)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Dorothea, Vengeful Victim
+Bot2.Life = 19
+Bot3.Life = 16
