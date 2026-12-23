@@ -1,0 +1,8 @@
+{
+  "name": "Prowling Pangolin",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Pangolin Beast",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "When this creature enters, any player may sacrifice two creatures of their choice. If a player does, sacrifice this creature."
+}
