@@ -1,0 +1,49 @@
+# A creature put onto the battlefield attacking never attacked (CR 508.4), so it can't boast. Turn 3: Kinscaer Sentry attacks and puts
+# Usher of the Fallen onto the battlefield attacking Bot2. With {1}{W} pooled its boast is refused in combat and again after it has dealt
+# its 2 beside the Sentry's 2 (Bot2 16). Turn 5: Usher is declared as an attacker, and the same two Pearls pay for the boast. The token
+# is a 1/1 white Human Warrior creature.
+
+[Bot1 Deck]
+Mox Pearl x4
+Kinscaer Sentry
+Usher of the Fallen
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kinscaer Sentry.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Kinscaer Sentry > Bot2)
+Bot1.Choose(Usher of the Fallen)
+? Bot1.Battlefield.Usher of the Fallen.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Usher of the Fallen.Activate
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Usher of the Fallen.Activate
+[T5 Bot1.Main1]
+Bot1.Attack(Usher of the Fallen > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Usher of the Fallen.Activate
+? Bot1.Mana =
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Human Warrior Token.Power = 1
+Bot1.Battlefield.Human Warrior Token.Toughness = 1
+Bot1.Battlefield.Human Warrior Token.Colors = White
+Bot1.Battlefield.Human Warrior Token.Types = Creature
+Bot1.Battlefield.Human Warrior Token.Subtypes = Human; Warrior
