@@ -1,0 +1,47 @@
+# Lumengrid Augur costs {3}{U}: four untapped moxen without a blue one refuse the cast, and with Mox Sapphire it is paid
+# exactly. "{1}, {T}: Target player draws a card, then discards a card": the draw comes first, so Bot1 can discard the Memnite
+# it has just drawn, an artifact, and the Augur untaps.
+[Bot1 Deck]
+Lumengrid Augur
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Plains
+Shock
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Lumengrid Augur.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lumengrid Augur.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Hand = Plains; Shock
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lumengrid Augur.Activate(Bot1)
+? Bot1.Mana =
+? Bot1.Battlefield.Lumengrid Augur.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Graveyard = Memnite
+? Bot1.Hand = Plains; Shock
+? Bot1.Battlefield.Lumengrid Augur.Tapped = false

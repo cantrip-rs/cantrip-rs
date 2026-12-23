@@ -1,0 +1,46 @@
+# Lumengrid Augur aimed at Bot2: Bot2 discards Memnite, an artifact, and the Augur untaps. Used again, Bot2 discards an Island,
+# and the Augur stays tapped: its {T} cannot be paid a third time.
+[Bot1 Deck]
+Lumengrid Augur
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lumengrid Augur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lumengrid Augur.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Bot2.Graveyard = Memnite
+? Bot2.Hand.Count = 7
+? Bot1.Battlefield.Lumengrid Augur.Tapped = false
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lumengrid Augur.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Bot2.Graveyard = Island; Memnite
+? Bot1.Battlefield.Lumengrid Augur.Tapped = true
+! Bot1.Battlefield.Lumengrid Augur.Activate(Bot2; Cost: short)
