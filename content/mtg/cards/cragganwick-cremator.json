@@ -1,0 +1,8 @@
+{
+  "name": "Cragganwick Cremator",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Giant Shaman",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "When this creature enters, discard a card at random. If you discard a creature card this way, this creature deals damage equal to that card's power to target player or planeswalker."
+}
