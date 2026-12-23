@@ -1,0 +1,8 @@
+{
+  "name": "Deepwood Tantiv",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature becomes blocked, you gain 2 life."
+}

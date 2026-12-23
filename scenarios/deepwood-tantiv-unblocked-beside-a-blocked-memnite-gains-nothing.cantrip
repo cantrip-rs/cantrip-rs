@@ -1,0 +1,53 @@
+# Deepwood Tantiv's trigger is about this creature becoming blocked (CR 509.1h). Deepwood stays home; Memnite attacks alone and Bot2's
+# Defender of Law blocks it, so Memnite becomes blocked and Deepwood Tantiv's trigger does not fire: Bot1 gains nothing (stays at 20),
+# and Bot2 takes no damage (the blocked Memnite deals none to the player).
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Black Lotus
+Deepwood Tantiv
+Memnite
+Forest x16
+
+[Bot2 Deck]
+Black Lotus
+Defender of Law
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deepwood Tantiv.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Defender of Law.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Defender of Law > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Deepwood Tantiv.Tapped = false
