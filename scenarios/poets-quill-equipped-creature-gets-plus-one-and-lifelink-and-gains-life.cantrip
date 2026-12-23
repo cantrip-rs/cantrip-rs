@@ -1,0 +1,48 @@
+# Poet's Quill (equipment): equip {1}{B} paid with Mox Jet and Plains moves it onto Memnite, which becomes 2/2 with lifelink.
+# Memnite attacks unblocked and deals 2 damage: Bot2 20 -> 18 and Bot1 20 -> 22 (CR 702.15b).
+# Learn on the enters trigger discards an Island and draws a Swamp (the Lesson route is in its own scenario).
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Poet's Quill
+Memnite
+Island
+Swamp
+Swamp
+Swamp x10
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Poet's Quill.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Poet's Quill.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Poet's Quill.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Life = 22
+Bot2.Life = 18

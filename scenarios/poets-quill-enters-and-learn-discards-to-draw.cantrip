@@ -1,0 +1,38 @@
+# Poet's Quill's enters trigger learns (CR 701.48a): Bot1 pays {1}{B} with Mox Jet and Plains, the Quill resolves and learn asks.
+# Bot1 discards the Mountain (the one card that is not an Island) and draws the next card, Forest. Because a card was discarded,
+# no Lesson may be brought from outside: the Firebending Lesson stays in the sideboard. The pool is empty after the cast.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Poet's Quill
+Mountain
+Island
+Island
+Island
+Forest
+Island x10
+
+[Bot1 Sideboard]
+Firebending Lesson
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Poet's Quill.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mountain
+Bot1.Hand = Forest; Island; Island; Island
+Bot1.Sideboard = Firebending Lesson
