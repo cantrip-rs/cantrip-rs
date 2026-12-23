@@ -1,0 +1,41 @@
+# Craig Boone, Novac Guard has reach (the keyword from his data), so he can block Bot2's flying Ornithopter (0/2) on turn 4. Craig
+# deals 3 to it, which kills it, and his lifelink gains Bot1 3 (20 to 23). Without reach the block would be refused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Craig Boone, Novac Guard
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Craig Boone, Novac Guard.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Craig Boone, Novac Guard > Ornithopter)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+? Bot1.Life = 23
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot1.Life = 23
+Bot2.Graveyard = Ornithopter

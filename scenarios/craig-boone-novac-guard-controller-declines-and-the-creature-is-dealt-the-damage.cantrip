@@ -1,0 +1,51 @@
+# Craig Boone, Novac Guard: "Whenever you attack with two or more creatures" puts two quest counters on him, and the reflexive "When you
+# do" ability (CR 603.12) then targets Bot2's Ornithopter (0/2) as it goes on the stack. Bot2, the target's controller, declines, so Craig
+# deals 2 damage (his two quest counters, read as it resolves) to the Ornithopter, which dies before blockers are declared. Bot2 takes
+# 1 from Memnite and 3 from Craig. Lifelink is on all of Craig's damage, so Bot1 gains 2 from the Ornithopter and 3 in combat (20 to 25).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Craig Boone, Novac Guard
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Craig Boone, Novac Guard.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Craig Boone, Novac Guard > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Craig Boone, Novac Guard.Counters.Quest = 2
+? Bot2.Battlefield = 
+? Bot2.Graveyard = Ornithopter
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 16
+Bot2.Graveyard = Ornithopter
