@@ -1,0 +1,8 @@
+{
+  "name": "Fanatic of Mogis",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Minotaur Shaman",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals damage to each opponent equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)"
+}
