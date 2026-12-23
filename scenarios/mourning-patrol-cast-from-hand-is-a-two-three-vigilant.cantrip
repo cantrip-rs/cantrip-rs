@@ -1,0 +1,32 @@
+# Mourning Patrol cast from hand for {2}{W} is a 2/3 creature with vigilance (its printed keyword, not the back face's).
+
+[Bot1 Deck]
+Gleemox x3
+Mourning Patrol
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Mourning Patrol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mourning Patrol.Power = 2
+Bot1.Battlefield.Mourning Patrol.Toughness = 3
+Bot1.Battlefield.Mourning Patrol.Keywords = Vigilance
