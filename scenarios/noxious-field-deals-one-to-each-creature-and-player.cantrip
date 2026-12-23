@@ -1,0 +1,33 @@
+# Noxious Field on your Swamp: "{T}: This land deals 1 damage to each creature and each player." The Swamp is the source, so
+# both players lose 1 life (CR 120.3a). The Lotus pays the Aura's {1}{B}{B}.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Noxious Field
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Noxious Field.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate(Ability: 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 19
+? Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Noxious Field.AttachedTo = Swamp
