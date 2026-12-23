@@ -1,0 +1,6 @@
+{
+  "name": "Furnace Skullbomb",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, Sacrifice this artifact: Draw a card.\n{1}{R}, Sacrifice this artifact: Put two oil counters on target artifact or creature you control. Draw a card. Activate only as a sorcery."
+}

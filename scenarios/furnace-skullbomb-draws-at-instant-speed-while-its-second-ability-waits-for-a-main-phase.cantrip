@@ -1,0 +1,45 @@
+# Furnace Skullbomb: "{1}, Sacrifice this artifact: Draw a card." In Bot2's upkeep (turn 2) the oil ability is refused, though
+# Memnite could be its target: "Activate only as a sorcery" (CR 602.5d). The first ability is activated there for {1} and draws one
+# card.
+
+[Bot1 Deck]
+Furnace Skullbomb
+Mox Pearl
+Memnite
+Forest
+Plains
+Swamp
+Ornithopter
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Furnace Skullbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Battlefield.Furnace Skullbomb.Activate(Ability: oil)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Furnace Skullbomb.Activate(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Step = Upkeep
+
+[Expect]
+Bot1.Hand = Ornithopter; Plains; Storm Crow; Swamp
+Bot1.Graveyard = Furnace Skullbomb
+Bot1.Battlefield.Memnite.Counters.Oil = (absent)

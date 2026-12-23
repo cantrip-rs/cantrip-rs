@@ -1,0 +1,58 @@
+# Furnace Skullbomb: "{1}{R}, Sacrifice this artifact: Put two oil counters on target artifact or creature you control. Draw a
+# card." (CR 115.1, 122.1) {G}{G} can't pay it; with {R} added one {G} is left. A land and Bot2's Memnite are no targets; here the
+# target is a creature that is no artifact.
+
+[Bot1 Deck]
+Furnace Skullbomb
+Black Lotus
+Mox Emerald
+Elvish Mystic
+Mox Ruby
+Forest
+Plains
+Swamp
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Furnace Skullbomb.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Elvish Mystic.Activate
+? Bot1.Mana = {G}{G}{G}
+! Bot1.Battlefield.Furnace Skullbomb.Activate(Ability: oil; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Furnace Skullbomb.Activate(Bot1.Battlefield.Forest; Ability: oil)
+! Bot1.Battlefield.Furnace Skullbomb.Activate(Bot2.Battlefield.Memnite; Ability: oil)
+Bot1.Battlefield.Furnace Skullbomb.Activate(Bot1.Battlefield.Elvish Mystic; Ability: oil)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Counters.Oil = 2
+Bot1.Hand = Black Lotus; Plains; Storm Crow; Swamp
+Bot1.Graveyard = Furnace Skullbomb
