@@ -1,0 +1,49 @@
+# Merciless Eternal costs {2}{B}: Swamp and Mox Jet make only two mana, so the cast is refused, and Mox Pearl completes it.
+# Blocked by Memnite, afflict 2 makes Bot2 lose 2 life (CR 702.130a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Merciless Eternal
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Merciless Eternal.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Merciless Eternal.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Merciless Eternal > Bot2)
+Bot2.Block(Memnite > Merciless Eternal)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield =
