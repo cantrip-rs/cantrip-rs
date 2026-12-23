@@ -1,0 +1,56 @@
+# Path to the World Tree, "... It deals 2 damage to up to one target creature" (CR 120.3): the target is Bot2's Yoked Ox
+# (0/4), marked with 2. Bot2 loses 2 life and Bot1 gains 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Path to the World Tree
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Path to the World Tree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Path to the World Tree.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot2.Life = 18
+Bot1.Life = 22

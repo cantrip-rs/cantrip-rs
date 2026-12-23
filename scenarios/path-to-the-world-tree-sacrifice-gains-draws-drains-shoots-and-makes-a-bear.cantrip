@@ -1,0 +1,84 @@
+# Path to the World Tree ({1}{G}): cast on turn 1 with Mox Ruby and a Forest; its enters trigger searches the library and the
+# Plains is put into hand (CR 701.23). On turn 5 the four Moxen, Forest, Island and Plains pay {2}{W}{U}{B}{R}{G} exactly; the
+# two targets (Bot2, then Memnite) are chosen as the ability's own questions (CR 601.2c). The sacrifice gains Bot1 2 life,
+# draws two, takes Bot2 from 20 to 18, deals 2 damage to Memnite (which dies), and makes a 2/2 Bear for Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Path to the World Tree
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Path to the World Tree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Path to the World Tree.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+# Bot2 draws on turns 2 and 4 and holds eight at its turn-4 cleanup, so it discards an Island to hand size (CR 514.1).
+Bot2.Graveyard = Memnite; Island
+Bot1.Graveyard = Path to the World Tree
+Bot1.Battlefield.Bear Token.Types = Creature
+Bot1.Battlefield.Bear Token.Power = 2
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 16
