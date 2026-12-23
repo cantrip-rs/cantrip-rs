@@ -1,0 +1,44 @@
+# Black Cat dies to Lightning Bolt; its trigger targets Bot2 instead. Bot2 holds six cards after the Bolt and discards an Island at
+# random to five; Bot3 holds its seven. Bot1 draws on its first turn (CR 103.8a) and keeps six.
+
+[Bot1 Deck]
+Black Lotus
+Black Cat
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Cat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Black Cat)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot3.Hand.Count = 7

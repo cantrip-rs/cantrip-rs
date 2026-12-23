@@ -1,0 +1,8 @@
+{
+  "name": "Black Cat",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Cat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, target opponent discards a card at random."
+}
