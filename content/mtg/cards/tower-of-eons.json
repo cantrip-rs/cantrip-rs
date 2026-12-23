@@ -1,0 +1,6 @@
+{
+  "name": "Tower of Eons",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{8}, {T}: You gain 10 life."
+}
