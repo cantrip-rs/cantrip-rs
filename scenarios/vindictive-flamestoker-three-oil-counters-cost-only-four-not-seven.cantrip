@@ -1,0 +1,43 @@
+# Vindictive Flamestoker: with three oil counters its sacrifice ability costs {3}{R} (four mana), not {6}{R}. On turn 1 the Mountain
+# is tapped for the Flamestoker, so the three Moxen give three mana: the activation is refused and nothing is discarded.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Vindictive Flamestoker
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vindictive Flamestoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Vindictive Flamestoker.Activate(Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 2
