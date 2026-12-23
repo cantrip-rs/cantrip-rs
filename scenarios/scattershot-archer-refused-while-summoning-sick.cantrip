@@ -1,0 +1,60 @@
+# Scattershot Archer is cast on turn one, so on Bot2's turn two its {T} ability is refused. The Ornithopter takes no damage that turn.
+
+[Bot1 Deck]
+Forest
+Scattershot Archer
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scattershot Archer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Scattershot Archer.Activate(Cost: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Scattershot Archer
+Bot1.Battlefield.Scattershot Archer.Damage = 0
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Savannah Lions; Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Life = 20
