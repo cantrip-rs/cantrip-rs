@@ -1,0 +1,40 @@
+# Hungering Yeti: "a green or blue permanent" is any permanent with one of those colours, whatever others it has (CR 105.2).
+# Bot1 controls Baleful Strix, a blue and black artifact creature, and in Bot2's turn 4 main phase casts the Yeti for exactly
+# {4}{R} (CR 601.3b, 702.8a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mountain
+Hungering Yeti
+Baleful Strix
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Baleful Strix.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hungering Yeti.Cast
+? Turn = 4
+? Step = Main1
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Hungering Yeti.Power = 4
