@@ -1,0 +1,11 @@
+{
+  "name": "Oggyar Battle-Seer",
+  "manaCost": "{3}{U}{R}",
+  "type": "Creature — Ogre Shaman",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Haste\n{T}: Scry 1.",
+  "keywords": [
+    "Haste"
+  ]
+}
