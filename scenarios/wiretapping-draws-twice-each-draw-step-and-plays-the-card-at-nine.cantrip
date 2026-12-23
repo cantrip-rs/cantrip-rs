@@ -1,0 +1,32 @@
+# Wiretapping (CR 504.1, 603.2, 702.75a): it hides Serra Angel. In each of Bot1's draw steps the first draw brings another. On
+# turn 5 that makes eight cards in hand, so the first offer (Accept) is not made there. On turn 7, from a hand of seven, the
+# second draw makes nine and the Angel is played for free.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wiretapping
+Island x4
+Serra Angel
+Island x35
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wiretapping.Cast
+Bot1.Arrange(Serra Angel | Island; Island; Island; Island)
+? Exile.FaceDown = Serra Angel
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Accept
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 9
+Bot1.Battlefield = Wiretapping; Serra Angel
+Exile.Count = 0
