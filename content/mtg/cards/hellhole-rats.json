@@ -1,0 +1,11 @@
+{
+  "name": "Hellhole Rats",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Rat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhen this creature enters, target player discards a card. This creature deals damage to that player equal to that card's mana value.",
+  "keywords": [
+    "Haste"
+  ]
+}
