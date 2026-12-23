@@ -1,0 +1,61 @@
+# Ognis, the Dragon's Lash (3/3, haste) is cast on turn 4 and stays home. Bot1's Memnite (1/1, no haste, cast for {0} on turn 1) attacks
+# Bot2 alone. The trigger is for "a creature you control with haste", so Memnite's attack makes no Treasure: Bot2 takes 1 (to 19) and
+# Bot1 ends with six permanents, no Treasure. Positive control: a haste attacker makes one, in
+# ognis-the-dragons-lash-haste-attack-makes-a-tapped-treasure.cantrip.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Memnite
+Mountain
+Ognis, the Dragon's Lash
+Island
+Island
+Mountain x6
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ognis, the Dragon's Lash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Memnite.Tapped = true
