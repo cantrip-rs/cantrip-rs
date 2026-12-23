@@ -1,0 +1,54 @@
+# Turn 3: no artifact is sacrificed, so nothing is tapped or drawn. Turn 5: two are, and with no creature targeted two cards are
+# still drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Nyssa of Traken
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nyssa of Traken.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nyssa of Traken > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nyssa of Traken > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Jet; Mox Pearl)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Life = 14
+Bot2.Battlefield.Memnite.Tapped = false

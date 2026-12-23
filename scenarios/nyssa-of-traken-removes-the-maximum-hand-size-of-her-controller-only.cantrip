@@ -1,0 +1,43 @@
+# Bot1 ends turn 5 with eight cards and discards none. Bot2, with eight at the end of turns 2 and 4, discards one each time.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nyssa of Traken
+Ancestral Recall
+Island
+Ancestral Recall
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nyssa of Traken.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard = Island; Island
