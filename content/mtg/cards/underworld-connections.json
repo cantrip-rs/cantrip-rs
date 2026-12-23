@@ -1,0 +1,6 @@
+{
+  "name": "Underworld Connections",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}, Pay 1 life: Draw a card.\""
+}

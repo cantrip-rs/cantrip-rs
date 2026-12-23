@@ -1,0 +1,31 @@
+# Underworld Connections on your Swamp: the granted "{T}, Pay 1 life: Draw a card" draws and costs 1 life; the Swamp is tapped
+# for the second activation, so that one is refused (CR 602.2, 119.4). The Lotus pays the Aura's {1}{B}{B}.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Underworld Connections
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Underworld Connections.Cast(Bot1.Battlefield.Swamp)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate(Ability: Draw a card)
+? Bot1.Life = 19
+? Bot1.Battlefield.Swamp.Tapped = true
+! Bot1.Battlefield.Swamp.Activate(Ability: Draw a card; Cost: short)
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Underworld Connections.AttachedTo = Swamp
