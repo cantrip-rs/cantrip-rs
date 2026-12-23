@@ -1,0 +1,8 @@
+{
+  "name": "Nomad Mythmaker",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Nomad Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: Put target Aura card from a graveyard onto the battlefield under your control attached to a creature you control."
+}
