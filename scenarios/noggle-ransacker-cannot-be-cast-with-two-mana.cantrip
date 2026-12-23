@@ -1,0 +1,29 @@
+# Noggle Ransacker costs {2}{U/R}, three mana. On turn 3 Bot1 has only the two Islands it played on turns 1 and 3, so the cast is refused for the
+# short mana (CR 601.2h). Nothing is drawn or discarded, and the Ransacker stays in hand.
+
+[Bot1 Deck]
+Noggle Ransacker
+Island x29
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Noggle Ransacker.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Island; Island
+Bot1.Hand = Island; Island; Island; Island; Island; Noggle Ransacker
+Bot1.Hand.Count = 6
+Bot1.Life = 20
