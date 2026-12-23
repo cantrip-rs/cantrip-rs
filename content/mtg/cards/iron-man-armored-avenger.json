@@ -1,0 +1,11 @@
+{
+  "name": "Iron Man, Armored Avenger",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Artifact Creature — Human Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you draw a card, put a +1/+1 counter on target creature.\nWhenever Iron Man attacks, other attacking modified creatures gain flying until end of turn. (Equipment, Auras you control, and counters are modifications.)",
+  "keywords": [
+    "Flying"
+  ]
+}
