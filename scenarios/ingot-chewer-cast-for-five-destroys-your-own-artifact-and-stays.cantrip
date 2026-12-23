@@ -1,0 +1,38 @@
+# Ingot Chewer cast for {4}{R} with exactly five mana (CR 601.2h). The trigger is not optional: only Bot1 has artifacts, and
+# Bot1 chooses its Mox Jet. Not evoked, Ingot Chewer is not sacrificed (CR 702.74a) and stays, a 3/3.
+
+[Bot1 Deck]
+Ingot Chewer
+Mox Ruby
+Mox Jet
+Black Lotus
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ingot Chewer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mox Jet; Black Lotus
+Bot1.Battlefield = Ingot Chewer; Mox Ruby
+Bot1.Battlefield.Ingot Chewer.Power = 3
+Bot1.Battlefield.Ingot Chewer.Toughness = 3
+Stack.Count = 0
