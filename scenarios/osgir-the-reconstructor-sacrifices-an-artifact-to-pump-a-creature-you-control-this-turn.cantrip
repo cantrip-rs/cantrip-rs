@@ -1,0 +1,84 @@
+# Osgir, the Reconstructor: "{1}, Sacrifice an artifact: Target creature you control gets +2/+0 until end of turn." On turn 1
+# every Mox is tapped, and Bot1 is refused for want of mana. On turn 3 it taps one Mox: Bot2's Hill Giant is refused as the
+# target, and so is the Grizzly Bears as the artifact to sacrifice. The Mox Sapphire is sacrificed, and the Bears are 4/2 this
+# turn and 2/2 on the next.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Osgir, the Reconstructor
+Grizzly Bears
+Plains x23
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Hill Giant
+Island x25
+
+[Variant]
+Bot1: hand 10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Osgir, the Reconstructor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Osgir, the Reconstructor.Activate(Bot1.Battlefield.Osgir, the Reconstructor; Ability: #1; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Osgir, the Reconstructor.Activate(Bot2.Battlefield.Hill Giant; Ability: #1)
+Bot1.Battlefield.Osgir, the Reconstructor.Activate(Bot1.Battlefield.Grizzly Bears; Ability: #1)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Mox Sapphire)
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Osgir, the Reconstructor.Tapped = false
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Graveyard = Mox Sapphire; Black Lotus
+Bot1.Battlefield = Grizzly Bears; Mox Jet; Mox Pearl; Mox Ruby; Osgir, the Reconstructor
