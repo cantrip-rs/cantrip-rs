@@ -1,0 +1,44 @@
+# Erinis, Gloom Stalker has deathtouch: Bot2 blocks with Wall of Ice (0/7), which takes 3 damage from Erinis and dies, while Erinis
+# takes no damage from the wall and survives. Bot1's graveyard holds only Black Lotus, a nonland card, so the attack trigger has no
+# legal target and is not put on the stack at all.
+
+[Bot1 Deck]
+Black Lotus
+Erinis, Gloom Stalker
+Island x5
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Erinis, Gloom Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Erinis, Gloom Stalker > Bot2)
+? Stack.Count = 0
+Bot2.Block(Wall of Ice > Erinis, Gloom Stalker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Ice = (absent)
+Bot1.Battlefield = Erinis, Gloom Stalker

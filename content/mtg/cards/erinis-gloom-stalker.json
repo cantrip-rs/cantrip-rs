@@ -1,0 +1,11 @@
+{
+  "name": "Erinis, Gloom Stalker",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Halfling Ranger",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nWhenever Erinis attacks, return target land card from your graveyard to the battlefield.\nChoose a Background (You can have a Background as a second commander.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
