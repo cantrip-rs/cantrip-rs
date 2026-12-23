@@ -3,14 +3,9 @@ use cantrip_mechanics::choose;
 use cantrip_oracle as oracle;
 
 /// "As this creature enters, choose a player" (CR 614.12a): its controller chooses, among every player, before anyone
-/// receives priority. A game with no one else to choose is not asked.
+/// receives priority.
 fn choose_a_player(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let candidates: Vec<PlayerId> = g.state().apnap().collect();
-    entering.chosen_player = match candidates.len() {
-        1 => Some(candidates[0]),
-        _ => choose::player(g, entering.controller, entering.object, candidates, "Protection", 0)?,
-    };
-    Ok(())
+    choose::a_player_as_enters(g, entering, "Protection")
 }
 
 fn protection_from_the_chosen_player(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {

@@ -992,6 +992,20 @@ pub fn this_deals_damage_to_opponent(q: &dyn Query, asker: &Asker, event: &Event
     None
 }
 
+/// "Whenever this creature deals damage to a creature" (CR 603.2, 120.2), in combat or not, whoever controls that creature: damage
+/// of more than 0 dealt by `asker.source` to a creature, the creature the subject. Each creature dealt damage is a trigger of its
+/// own. Bellowing Fiend and Flesh Reaver ("a creature or opponent", with `this_deals_damage_to_opponent`) print it.
+pub fn this_deals_damage_to_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source, target: Target::Object(creature), amount, .. }
+            if *source == asker.source && *amount > 0 && q.chars(*creature).is(CardType::Creature) =>
+        {
+            Fired::about(Target::Object(*creature))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever enchanted creature deals damage to an opponent" (CR 603.2, 120.2, 303.4): damage, combat or not, dealt by the creature
 /// the Aura `asker.source` is attached to, to a player who is an opponent of the Aura's controller - not of the creature's
 /// (the rulings, CR 109.5). Each such event is one trigger, however much damage; zero damage is no event (CR 120.8, the core).

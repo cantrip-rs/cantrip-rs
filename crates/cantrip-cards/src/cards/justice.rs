@@ -16,18 +16,6 @@ fn red_creature_or_spell_deals_damage(q: &dyn Query, asker: &Asker, event: &Even
     None
 }
 
-/// "This enchantment deals that much damage to that creature's or spell's controller." (CR 608.2, 120.3).
-fn enchantment_deals_that_much_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let amount = item.matched_damage_amount();
-    let recipients: Vec<Target> = {
-        let q: &dyn Query = g;
-        item.subject.object().map(|o: ObjectId| Target::Player(q.controller(o))).into_iter().collect()
-    };
-    let batch: Vec<(ObjectId, Target, u32)> = recipients.iter().map(|t| (item.object, *t, amount)).collect();
-    g.damage_together(&batch);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -37,7 +25,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             when_asked(EventMask::DAMAGE, red_creature_or_spell_deals_damage),
-            enchantment_deals_that_much_damage,
+            effects::that_much_damage_to_subject_controller,
             "Whenever a red creature or spell deals damage, this enchantment deals that much damage to that creature's or spell's controller.",
         )
         .damage_amount()

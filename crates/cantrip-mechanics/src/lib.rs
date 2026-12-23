@@ -659,6 +659,12 @@ pub fn creature_cards_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
     q.graveyard_of(player).iter().filter(|&&card| q.chars(card).is(CardType::Creature)).count()
 }
 
+/// How many land cards are in `player`'s graveyard (CR 404.1, 205.2): cards only, never tokens, counted as it is asked. Cavalier of
+/// Flame and Ruination Rioter deal that much damage.
+pub fn land_cards_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
+    q.graveyard_of(player).iter().filter(|&&card| q.chars(card).is(CardType::Land)).count()
+}
+
 /// How many noncreature, nonland cards are in `player`'s graveyard (CR 404.1, 205.2): cards only, never tokens, counted as it is
 /// asked, the types a card has there, so an artifact creature or a land creature does not count and a Kindred noncreature card does.
 /// Serpent of the Pass and Ravenous Cosmozoan reduce their cost by it and Summon: Esper Ramuh deals that much damage.

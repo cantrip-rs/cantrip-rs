@@ -1,26 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::exile_and_return_transformed;
-use cantrip_mechanics::next_creature_counter;
+use cantrip_mechanics::{effects, exile_and_return_transformed, next_creature_counter};
 use cantrip_oracle as oracle;
 
 /// I: "This Saga deals 1 damage to each opponent and each planeswalker they control." The Saga is the source (CR 120.2b); all of it is one
 /// simultaneous event.
 fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
-    let walkers: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Planeswalker) && opponents.contains(&g.controller(id)))
-        .collect();
-    let hits: Vec<(ObjectId, Target, u32)> = opponents
-        .iter()
-        .map(|&p| Target::Player(p))
-        .chain(walkers.into_iter().map(Target::Object))
-        .map(|target| (item.object, target, 1))
-        .collect();
-    g.damage_together(&hits);
+    effects::damage_each_opponent_and_each_planeswalker_they_control(g, item, 1);
     Ok(())
 }
 

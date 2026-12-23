@@ -179,6 +179,13 @@ pub fn was_dealt_damage_this_turn(history: History<'_>, object: ObjectId) -> boo
     history.damage_dealt().any(|d| d.target == Target::Object(object) && d.amount > 0)
 }
 
+/// "[The] damage dealt to it this turn" (CR 120.2): how much damage in all `object` was dealt this turn, combat or not and whoever
+/// dealt it, as each event dealt it after prevention and replacement. The object is the one that was dealt it (CR 400.7).
+/// Tangled Colony makes that many tokens and Burning-Eye Zubera asks it against 4.
+pub fn damage_dealt_to_this_turn(history: History<'_>, object: ObjectId) -> u32 {
+    history.damage_dealt().filter(|d| d.target == Target::Object(object)).map(|d| d.amount).sum()
+}
+
 /// "[It] was dealt damage by `source` this turn" (CR 120.2): `source` dealt `object` damage this turn, combat or not. Damage that
 /// was prevented, or whose amount was zero, was not dealt (CR 615.6). Both are the objects that dealt and received it, so one that
 /// left and came back is another (CR 400.7). Sengir Vampire, Axelrod Gunnarson, Predator Ooze and Krovikan Vampire print it.

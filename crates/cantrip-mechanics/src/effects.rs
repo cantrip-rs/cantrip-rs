@@ -2050,7 +2050,7 @@ pub fn this_deals_that_much_damage_to_target(g: &mut dyn Game, item: &StackItem)
 
 /// "It deals that much damage to each other opponent" (CR 120.3, 608.2h, 101.4) for a triggered ability whose subject is the
 /// opponent hit (`.damage_amount()`): the source deals the amount to every opponent of its controller except that one, all at
-/// once. Amarant Coral, Hydra Omnivore and Vincent, Vengeful Atoner print it.
+/// once. U.S.S. Prometheus Prototype, Amarant Coral, Hydra Omnivore and Vincent, Vengeful Atoner print it.
 pub fn this_deals_that_much_damage_to_each_other_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(hit) = item.subject else { return Ok(()) };
     let amount = item.matched_damage_amount();
@@ -2094,8 +2094,44 @@ pub fn damage_subject_controller<const N: u32>(g: &mut dyn Game, item: &StackIte
 /// "This source deals 1 damage to you" (CR 120.3, 608.2h): use the ability's controller.
 /// City of Brass, Serendib Efreet, Mana Vault, Callous Inspector and Chandra's emblem print it.
 pub fn source_deals_one_to_controller(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.damage(item.object, Target::Player(item.controller), 1);
+    source_deals_to_controller::<1>(g, item)
+}
+
+/// "This source deals that much damage to that source's controller", the source being the trigger's subject and the amount what the
+/// trigger matched (`.damage_amount()`): `ping_subject_controller` for the amount the event had, the controller read as the ability
+/// resolves or as the subject last existed (CR 608.2h). Justice and Tephraderm (of a spell) print it.
+pub fn that_much_damage_to_subject_controller(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(subject) = item.subject.object() {
+        let controller = g.controller(subject);
+        g.damage(item.object, Target::Player(controller), item.matched_damage_amount());
+    }
     Ok(())
+}
+
+/// "This source deals `N` damage to you" (CR 120.3, 113.7a) as a whole effect: to the ability's controller, from the source as it is
+/// or last existed on the battlefield. Sell-Sword Brute and Smoldering Efreet (2, as they die) print it.
+pub fn source_deals_to_controller<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.damage(item.object, Target::Player(item.controller), N);
+    Ok(())
+}
+
+const HAVE_IT_DEAL_DAMAGE: Question = Question::new("DealDamage", "have this creature deal the damage to the target?", "", "Deal damage", "Don't").no_default();
+
+/// "You may have it deal [`amount`] damage to [target]" (CR 603.5, 608.2d, 120.3): the target, slot 0, was chosen as the ability was
+/// put on the stack; its controller chooses whether the damage is dealt as it resolves. The source deals it as it is or last
+/// existed (CR 113.7a). Mordant Dragon (that much) and Ruination Rioter (a count of cards) print it with an amount read as the
+/// ability resolves.
+pub fn may_have_this_deal_damage_to_target(g: &mut dyn Game, item: &StackItem, amount: u32) -> Result<(), Suspend> {
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&HAVE_IT_DEAL_DAMAGE))? {
+        crate::damage_target(g, item, 0, amount);
+    }
+    Ok(())
+}
+
+/// `may_have_this_deal_damage_to_target` with a printed amount, as a whole effect: "you may have it deal 1 damage to any target".
+/// Goblin Arsonist and Spark Mage print it.
+pub fn may_have_this_deal_n_damage_to_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_have_this_deal_damage_to_target(g, item, N)
 }
 
 /// At the beginning of enchanted permanent's controller's upkeep, this Aura deals N damage to that player.
@@ -2388,6 +2424,14 @@ pub fn damage_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> 
 /// carries, dealt to the ability's first target. All Will Be One (counters put) and Aether Revolt ({E} gained) print it.
 pub fn damage_first_target_that_much(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::damage_target(g, item, 0, item.data[0]);
+    Ok(())
+}
+
+/// "When you do, [source] deals X damage to [target]" (CR 120.3, 603.12): the X of the resolving item, what was paid for it, dealt to the
+/// ability's first target by the source, as it last existed if it has left (CR 113.7a, 608.2h). Electro, Assaulting Battery (target
+/// player) and Leyline Tyrant ("that much damage to any target") print it.
+pub fn damage_first_target_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::damage_target(g, item, 0, u32::from(item.x));
     Ok(())
 }
 
@@ -3781,6 +3825,27 @@ pub fn damage_each_opponent_and_each_creature_they_control(g: &mut dyn Game, ite
         .iter()
         .map(|&p| Target::Player(p))
         .chain(creatures.into_iter().map(Target::Object))
+        .map(|target| (item.object, target, n))
+        .collect();
+    g.damage_together(&hits);
+}
+
+/// "[It] deals `n` damage to each opponent and each planeswalker they control" (CR 608.2c, 120.2): one damage event for each
+/// opponent of the resolving item's controller and each planeswalker one controls, all dealt together. Kumano Faces Kakkazan and
+/// Cavalier of Flame print it.
+pub fn damage_each_opponent_and_each_planeswalker_they_control(g: &mut dyn Game, item: &StackItem, n: u32) {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let walkers: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| g.chars(id).is(CardType::Planeswalker) && opponents.contains(&g.controller(id)))
+        .collect();
+    let hits: Vec<(ObjectId, Target, u32)> = opponents
+        .iter()
+        .map(|&p| Target::Player(p))
+        .chain(walkers.into_iter().map(Target::Object))
         .map(|target| (item.object, target, n))
         .collect();
     g.damage_together(&hits);
