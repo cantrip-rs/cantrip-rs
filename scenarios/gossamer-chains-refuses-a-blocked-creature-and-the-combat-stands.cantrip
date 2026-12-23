@@ -1,0 +1,49 @@
+# Gossamer Chains cannot target a blocked creature: Gutter Skulk blocks Savannah Lions on turn 5, so the Lions are not unblocked and the
+# activation is refused (the refusal line). The Lions and Skulk trade in combat, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Gossamer Chains
+Plains
+Island x16
+[Bot2 Deck]
+Swamp
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gossamer Chains.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Gutter Skulk > Savannah Lions)
+! Bot1.Battlefield.Gossamer Chains.Activate(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Gutter Skulk

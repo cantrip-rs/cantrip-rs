@@ -1,0 +1,42 @@
+# Gossamer Chains: a creature is "unblocked" only once blockers are declared (CR 509.1h), so in the declare attackers step Bot2's attacking Savannah
+# Lions can't be the target. In the next step they can: the Chains are back in Bot1's hand, and only Gutter Skulk's 2 damage is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Gossamer Chains
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Savannah Lions
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gossamer Chains.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Gutter Skulk.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1; Gutter Skulk > Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Gossamer Chains.Activate(Savannah Lions)
+[T4 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Battlefield.Gossamer Chains.Activate(Savannah Lions)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Gossamer Chains.Colors = White
+Bot1.Battlefield =
