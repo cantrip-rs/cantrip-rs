@@ -1,0 +1,55 @@
+# Magical Hack changes Woodland Guidance on the stack to "untap all Islands you control" (CR 612.1). Bot1 wins the clash, Grizzly Bears (mana value 2)
+# against Plains (0): Bot1's Island untaps, its Forest stays tapped, and so does Bot2's Island, which Bot1 does not control.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lotus Petal
+Forest
+Island
+Woodland Guidance
+Magical Hack
+Grizzly Bears
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Plains x7
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: B)
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Woodland Guidance.Cast(Bot1.Graveyard.Lotus Petal)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Woodland Guidance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield.Island.Tapped = true
+Bot1.Hand = Lotus Petal
+Exile = Woodland Guidance
