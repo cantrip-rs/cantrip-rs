@@ -1,0 +1,61 @@
+# Defeated by Ball Lightning, Invasion of Shandalar is cast as Leyline Surge. At Bot1's upkeep a permanent card may be put
+# from hand onto the battlefield (CR 110.4a): Shock is refused and Shivan Dragon enters with no mana spent. On turn 7 Bot1
+# declines, and Bot2's upkeeps offer nothing.
+
+[Bot1 Deck]
+Invasion of Shandalar
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Shivan Dragon
+Shock
+Mountain
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasion of Shandalar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Shandalar)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Choose(Shock)
+Bot1.Choose(Shivan Dragon)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Shivan Dragon.Power = 5
+? Bot1.Hand = Shock; Swamp
+[T7 Bot1.Upkeep]
+Bot1.Choose()
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Shock; Swamp; Swamp
+Bot2.Hand.Memnite.Power = 1
+Bot1.Battlefield.Leyline Surge.Types = Enchantment

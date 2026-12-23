@@ -1,0 +1,50 @@
+# Invasion of Shandalar returns up to three target permanent cards from Bot1's graveyard to hand (CR 115.1, 110.4a). Four
+# cards, and the sorcery Faithless Looting, are refused; Memnite, Black Lotus and Lotus Petal return and Ornithopter stays.
+
+[Bot1 Deck]
+Invasion of Shandalar
+Black Lotus
+Lotus Petal
+Mox Ruby
+Mountain
+Faithless Looting
+Memnite
+Ornithopter
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Memnite; Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invasion of Shandalar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Black Lotus; Bot1.Graveyard.Lotus Petal)
+! Bot1.Target(Bot1.Graveyard.Faithless Looting)
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Black Lotus; Bot1.Graveyard.Lotus Petal)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Black Lotus; Lotus Petal; Memnite; Swamp
+Bot1.Graveyard = Faithless Looting; Ornithopter
+Bot1.Battlefield.Invasion of Shandalar.Counters.Defense = 4
