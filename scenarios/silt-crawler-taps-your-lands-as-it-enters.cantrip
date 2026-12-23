@@ -1,0 +1,32 @@
+# Silt Crawler: when it enters, tap all lands you control. Bot1's Island#2 is untapped when Silt Crawler is cast (paid with the Mox, Forest
+# and Island#1), so the trigger taps it. Moxen are not lands and stay as they were.
+
+[Bot1 Deck]
+Mox Sapphire
+Forest
+Island
+Silt Crawler
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Silt Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Battlefield.Forest.Tapped = true

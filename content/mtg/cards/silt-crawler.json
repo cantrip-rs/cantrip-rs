@@ -1,0 +1,8 @@
+{
+  "name": "Silt Crawler",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, tap all lands you control."
+}
