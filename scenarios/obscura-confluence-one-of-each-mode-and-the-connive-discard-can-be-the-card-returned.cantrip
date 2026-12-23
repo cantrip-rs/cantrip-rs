@@ -1,0 +1,86 @@
+# Obscura Confluence: one of each mode, paid with exactly {1}{W}{U}{B} in Bot2's turn. Bot2's Serra Angel (4/4, flying and
+# vigilance) loses all abilities and has base power and toughness 1/1. Memnite connives, discarding Grizzly Bears for a +1/+1
+# counter. The modes are followed in order (CR 700.2a, 608.2c), so the Bears are in Bot1's graveyard when the last one resolves,
+# and come back. On turn 3 the Angel is itself again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Obscura Confluence
+Memnite
+Ornithopter
+Grizzly Bears
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Serra Angel
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Obscura Confluence.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1; 2; 3)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Serra Angel)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+[T2 Bot2.Main2]
+? Turn = 2
+? Bot2.Battlefield.Serra Angel.Power = 1
+? Bot2.Battlefield.Serra Angel.Toughness = 1
+? Bot2.Battlefield.Serra Angel.Keywords = (absent)
+? Bot1.Hand = Grizzly Bears; Ornithopter
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Serra Angel.Power = 4
+Bot2.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+Bot1.Graveyard = Obscura Confluence
