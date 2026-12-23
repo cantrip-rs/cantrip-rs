@@ -1,0 +1,8 @@
+{
+  "name": "Tezzeret's Simulacrum",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Target opponent loses 1 life. If you control a Tezzeret planeswalker, that player loses 3 life instead."
+}
