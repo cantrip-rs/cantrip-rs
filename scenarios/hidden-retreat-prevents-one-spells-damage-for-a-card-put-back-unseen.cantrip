@@ -1,0 +1,48 @@
+# Hidden Retreat: with Bot2's Lightning Bolt and Shock on the stack, Bot1 puts Savannah Lions from hand on top of its library, no mana needed, and
+# targets the Bolt: its 3 damage is prevented and Shock's 2 is dealt. Bot2 does not see which card was put back (CR 401.4, 400.2).
+
+[Bot1 Deck]
+Black Lotus
+Hidden Retreat
+Savannah Lions
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hidden Retreat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+? Stack = Shock; Lightning Bolt
+? Bot1.Library.Count = 17
+Bot1.Battlefield.Hidden Retreat.Activate(Stack.Lightning Bolt)
+Bot1.Choose(Savannah Lions)
+? Bot1.Library.Top = Savannah Lions
+? Bot1.Library.Count = 18
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Lightning Bolt; Shock

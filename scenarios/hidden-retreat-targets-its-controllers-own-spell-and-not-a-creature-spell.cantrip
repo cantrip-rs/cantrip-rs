@@ -1,0 +1,61 @@
+# Hidden Retreat: a creature spell is not an "instant or sorcery spell", so Bot1's own Savannah Lions can't be the target; its own Pyroclasm can,
+# and all its damage is prevented, to Bot1's Lions and to Bot2's Grizzly Bears alike. The next turn's Pyroclasm, another spell, kills both.
+
+[Bot1 Deck]
+Black Lotus
+Hidden Retreat
+Mox Pearl
+Savannah Lions
+Black Lotus
+Pyroclasm
+Pyroclasm
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hidden Retreat.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+! Bot1.Battlefield.Hidden Retreat.Activate(Stack.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Hidden Retreat.Activate(Stack.Pyroclasm)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Damage = 0
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Hand = Island
+Bot1.Battlefield = Hidden Retreat; Mox Pearl
