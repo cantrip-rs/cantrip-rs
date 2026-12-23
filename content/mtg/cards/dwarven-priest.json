@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Priest",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Dwarf Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 1 life for each creature you control."
+}
