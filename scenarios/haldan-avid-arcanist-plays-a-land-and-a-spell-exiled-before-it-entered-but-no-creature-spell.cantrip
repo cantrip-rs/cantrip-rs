@@ -1,0 +1,73 @@
+# Pako's attack on turn 1 exiles Bot1's Forest, Bot2's Ancestral Recall and Bot3's Grizzly Bears. Without Haldan none
+# can be played. With Haldan, cast on turn 4, Bot1 plays the Forest as its land for the turn (CR 305.2) and casts
+# Ancestral Recall with red mana; Grizzly Bears, a creature spell Bot1 has the mana for, is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Haldan, Avid Arcanist
+Mox Sapphire
+Mox Pearl
+Island
+Forest
+Island x11
+
+[Bot2 Deck]
+Island x7
+Ancestral Recall
+Island x12
+
+[Bot3 Deck]
+Island x7
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+[T1 Bot1.Main2]
+! Bot1.Exile.Forest.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Haldan, Avid Arcanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+! Bot1.Exile.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Ancestral Recall.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Exile = Grizzly Bears
+Bot2.Graveyard = Ancestral Recall; Island
+Bot1.Battlefield.Forest.Tapped = false

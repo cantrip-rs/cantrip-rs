@@ -1,0 +1,51 @@
+# Bot1's Pako exiles Bot1's Forest and Bot2's Swamp. Bot2 controls Haldan, but Bot2 did not exile those cards: it can't
+# play even its own Swamp. Bot1 did, but controls no Haldan.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Island x3
+Forest
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Haldan, Avid Arcanist
+Island x5
+Swamp
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Haldan, Avid Arcanist.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Exile.Swamp.Play
+! Bot2.Exile.Forest.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+
+[Expect]
+Exile = Forest; Swamp
+Bot2.Battlefield = Haldan, Avid Arcanist; Island

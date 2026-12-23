@@ -1,0 +1,66 @@
+# Pako exiles Dryad Arbor and Merfolk Secretkeeper. The Arbor is a creature, but playing it as a land is no creature
+# spell. The Secretkeeper is refused, though its {U} could be paid with mana of any color, and its Adventure Venture
+# Deeper, a sorcery spell, is cast with black mana (the ruling). On its adventure the card has no fetch counter: Bot1
+# may cast it from there, but white mana doesn't pay its {U}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Haldan, Avid Arcanist
+Mox Sapphire
+Mox Pearl
+Dryad Arbor
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Island x7
+Merfolk Secretkeeper
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Haldan, Avid Arcanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Dryad Arbor.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Merfolk Secretkeeper.Cast(Ability: #1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Merfolk Secretkeeper.Cast(Bot2; Ability: Adventure)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 7
+? Exile = Merfolk Secretkeeper
+? Bot2.Exile.Merfolk Secretkeeper.Counters.Fetch = (absent)
+! Bot1.Exile.Merfolk Secretkeeper.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
