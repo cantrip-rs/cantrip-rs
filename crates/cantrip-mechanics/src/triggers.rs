@@ -2933,6 +2933,18 @@ pub fn creature_attacks_you_or_a_planeswalker_you_control(q: &dyn Query, me: &As
     }
 }
 
+/// "Whenever one or more artifact creatures you control attack" (CR 508.1m, 603.2c): each artifact creature this ability's controller
+/// declares as an attacker, the ability being about it, so with `.once_per_batch()` the creatures of one declaration are one batch
+/// (`Query::event_objects`). Alibou, Ancient Witness and Aloy, Savior of Meridian print it.
+pub fn you_attack_with_an_artifact_creature(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } if q.controller(*attacker) == me.controller && q.chars(*attacker).is(CardType::Artifact) => {
+            Fired::about(Target::Object(*attacker))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever one or more creatures attack you" (CR 508.1, 603.2c): each creature declared as an attacker of this ability's controller,
 /// the ability being about it (`Fired::about`), so with `.once_per_batch()` the creatures of one declaration that
 /// attack the ability's controller are one batch (`Query::event_objects`). Any creature counts, whoever controls it; one
