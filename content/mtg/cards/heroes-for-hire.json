@@ -1,0 +1,6 @@
+{
+  "name": "Heroes for Hire",
+  "manaCost": "{3}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create three Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\nSacrifice a Treasure: Exile the top card of your library. You may play it this turn."
+}

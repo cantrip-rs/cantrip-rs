@@ -1,0 +1,56 @@
+# Heroes for Hire: "Sacrifice a Treasure: Exile the top card of your library. You may play it this turn." The three
+# Treasures enter untapped. On turn 3 all three are sacrificed, one for each activation; a fourth is refused though Bot1
+# still has four moxen, which are artifacts but no Treasures. On turn 5 the Lightning Bolt exiled first can't be cast any
+# more, though the Mountain could pay for it.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Heroes for Hire
+Island x2
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Heroes for Hire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token#1.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Heroes for Hire.Activate(Ability: Sacrifice a Treasure)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Battlefield.Heroes for Hire.Activate(Ability: Sacrifice a Treasure)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Heroes for Hire.Activate(Ability: Sacrifice a Treasure)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+! Bot1.Battlefield.Heroes for Hire.Activate(Ability: Sacrifice a Treasure; Cost: short)
+[T5 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Exile.Count = 3
+Bot2.Life = 20
+Bot1.Battlefield.Count = 6
