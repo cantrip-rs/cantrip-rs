@@ -1,0 +1,54 @@
+# Tidebinder Mage: "tap target red or green creature an opponent controls" (CR 115.1, 701.26a). Bot1's own red Monastery
+# Swiftspear and Bot2's colorless Ornithopter are refused; of Bot2's two red Swiftspears only the chosen one is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Monastery Swiftspear
+Island
+Island
+Tidebinder Mage
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Monastery Swiftspear
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tidebinder Mage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Monastery Swiftspear)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Monastery Swiftspear#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Monastery Swiftspear#1.Tapped = true
+Bot2.Battlefield.Monastery Swiftspear#2.Tapped = false
+Bot1.Battlefield.Monastery Swiftspear.Tapped = false
+Bot1.Battlefield.Tidebinder Mage.Power = 2
