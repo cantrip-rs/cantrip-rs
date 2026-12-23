@@ -1,0 +1,38 @@
+# Dawntreader Elk: {G} and sacrifice it to search for a basic land card - Volcanic Island is not offered, a Mountain is - which enters tapped.
+# The Elk is cast on turn 3 with the two Forests in play, and sacrificed on turn 5 with the Forest played that turn paying {G}.
+
+[Bot1 Deck]
+Forest
+Forest
+Dawntreader Elk
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+Mountain
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Dawntreader Elk.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Dawntreader Elk.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Search(Volcanic Island)
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Graveyard = Dawntreader Elk
+Bot1.Battlefield.Mountain.Tapped = true
