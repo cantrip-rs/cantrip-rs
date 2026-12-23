@@ -1,0 +1,45 @@
+# Disciple of Griselbrand may sacrifice itself: its toughness is 1, so Bot1 goes from 20 to 21, and the Bottle Gnomes (decoy) stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bottle Gnomes
+Disciple of Griselbrand
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bottle Gnomes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Disciple of Griselbrand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Disciple of Griselbrand.Activate(Sacrifice: Disciple of Griselbrand)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Bottle Gnomes.Power = 1
