@@ -1,0 +1,36 @@
+# Palazzo Archers (2/3 Reach, {2}{G}): on turn 4 Bot2's 0/2 Ornithopter, a creature with flying, attacks Bot1. The Archers' trigger has it deal
+# its power, 2, to the attacking Ornithopter, which dies before blockers, so no combat damage reaches Bot1.
+[Bot1 Deck]
+Palazzo Archers
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Palazzo Archers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Palazzo Archers.Damage = 0
+Bot1.Life = 20

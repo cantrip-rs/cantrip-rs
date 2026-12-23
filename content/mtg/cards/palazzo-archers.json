@@ -1,0 +1,11 @@
+{
+  "name": "Palazzo Archers",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Archer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach\nWhenever a creature with flying attacks you or a planeswalker you control, this creature deals damage equal to its power to that creature.",
+  "keywords": [
+    "Reach"
+  ]
+}
