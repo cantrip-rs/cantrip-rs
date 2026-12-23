@@ -1320,7 +1320,7 @@ fn writable(key: &str) -> bool {
         return true;
     }
     if let Some((owner, property)) = rest.strip_prefix("Sees.Bot").and_then(|r| r.split_once('.')) {
-        return owner.parse::<u8>().is_ok() && matches!(property, "LibraryTop" | "LibraryTopObject" | "Hand" | "Hand.Count" | "FaceDown" | "FaceDown.Count");
+        return owner.parse::<u8>().is_ok() && matches!(property, "LibraryTop" | "LibraryTopObject" | "Hand" | "Hand.Count" | "FaceDown" | "FaceDown.Count" | "FaceDownExile" | "FaceDownExile.Count");
     }
     if let Some(commander) = rest.strip_prefix("Commander.") {
         if let Some(name) = commander.strip_suffix(".CastCount") {
@@ -1503,6 +1503,7 @@ Bot2.Chose = Discard a green card
         assert!(writable("Bot2.Sees.Bot1.Hand.Count"));
         assert!(writable("Bot2.Sees.Bot1.FaceDown"));
         assert!(writable("Bot2.Sees.Bot1.FaceDown.Count"));
+        assert!(writable("Bot2.Sees.Bot1.FaceDownExile.Count"));
         assert!(!writable("Bot2.Sees.Bot1.Hands"));
         assert!(!writable("Bot1.Sees.Bot2"));
         assert!(!writable("Bot1.Sees.BotX.LibraryTopObject"));
