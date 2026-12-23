@@ -1,0 +1,39 @@
+# Soul Conduit: "two target players" is one instance of the word "target", so one player can't be chosen twice (CR 115.3), and one player is not
+# enough. With players at 20 and 5, Bot1 names both: 5 and 20.
+
+[Life]
+Bot2: 5
+
+[Bot1 Deck]
+Black Lotus x4
+Soul Conduit
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Hand.Soul Conduit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Soul Conduit.Activate
+! Bot1.Target(Bot2; Bot2)
+! Bot1.Target(Count: 1)
+Bot1.Target(Bot1; Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 5
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 5
+Bot2.Life = 20
