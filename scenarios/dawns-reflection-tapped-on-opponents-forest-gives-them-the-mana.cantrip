@@ -1,0 +1,31 @@
+# Dawn's Reflection on Bot2's Forest: "its controller adds an additional two mana in any combination of colors" (CR 605.1b).
+# The controller of the enchanted land is Bot2, so Bot2 gets the extra mana and chooses the colors when it taps the Forest.
+# Bot1 pays {3}{G} on turn 3 with Black Lotus (GGG) and its own Forest.
+
+[Bot1 Deck]
+Dawn's Reflection
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dawn's Reflection.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dawn's Reflection.AttachedTo = Forest
+Bot2.Battlefield.Forest.Activate
+Bot2.Colors(Red; Red)
+? Bot2.Mana = {R}{R}{G}
