@@ -1602,6 +1602,7 @@ impl Game {
                     power: c.power,
                     toughness: c.toughness,
                     base_power: c.base_power,
+                    base_toughness: c.base_toughness,
                     keywords: c.keywords,
                     toxic: c.toxic,
                     protection: c.protection_colors(),

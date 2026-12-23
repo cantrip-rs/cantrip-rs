@@ -94,6 +94,7 @@ mod tests {
                 power: None,
                 toughness: None,
                 base_power: None,
+                base_toughness: None,
                 keywords: Keywords::NONE,
                 protection: ColorSet::NONE,
                 protection_spared: SparedProtection::NONE,
