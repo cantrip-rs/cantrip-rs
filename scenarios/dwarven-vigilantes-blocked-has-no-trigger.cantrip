@@ -1,0 +1,31 @@
+# "Attacks and isn't blocked": Wall of Stone blocks the 2/2, so the trigger never goes on the stack and Vigilantes deals its 2
+# combat damage to the Wall as usual.
+
+[Bot1 Deck]
+Black Lotus
+Dwarven Vigilantes
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Vigilantes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Dwarven Vigilantes)
+Bot2.Block(Wall of Stone > Dwarven Vigilantes)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Stone.Damage = 2

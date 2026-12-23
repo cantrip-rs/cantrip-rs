@@ -1,0 +1,35 @@
+# "Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature": Bot1's
+# unblocked 2/2 deals 2 to Bot2's Wall of Stone (the player is not a target, the refusal) and assigns no combat damage (CR 118.12),
+# so Bot2 takes none.
+
+[Bot1 Deck]
+Black Lotus
+Dwarven Vigilantes
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Vigilantes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Dwarven Vigilantes)
+! Bot1.Target(Bot2)
+Bot1.Target(Wall of Stone)
+Bot1.Accept
+? Bot2.Battlefield.Wall of Stone.Damage = 2
+? Bot2.Life = 20
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Stone.Damage = 2

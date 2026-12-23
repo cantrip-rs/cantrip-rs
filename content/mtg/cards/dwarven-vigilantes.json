@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Vigilantes",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dwarf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn."
+}

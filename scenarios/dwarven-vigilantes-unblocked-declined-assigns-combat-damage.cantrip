@@ -1,0 +1,31 @@
+# Declining "you may" leaves the creature's combat damage alone: the unblocked 2/2 deals its 2 combat damage to Bot2 (CR 510.1a),
+# and the Wall of Stone takes none.
+
+[Bot1 Deck]
+Black Lotus
+Dwarven Vigilantes
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Vigilantes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Dwarven Vigilantes)
+Bot1.Target(Wall of Stone)
+Bot1.Decline
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Wall of Stone.Damage = 0
