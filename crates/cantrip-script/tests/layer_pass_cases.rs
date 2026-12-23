@@ -432,6 +432,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives the abilities of the creature cards exiled with it (`Obj::exiled`), a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
     (
+        "Evershrike",
+        "its effect counts the Auras attached to it, and the synthetic boards hold no attachments; its scenario shows Pacifism attached to it and +2/+2 for that one Aura",
+    ),
+    (
         "Territory Forge",
         "its effect gives the activated abilities of the artifact or land card exiled with it, and the mana ability a basic land's subtype implies (CR 305.6), a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
