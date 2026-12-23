@@ -1,0 +1,46 @@
+# Fighting Chance's coins for two blockers are flipped at once (CR 608.2f), so Chira's "whenever you flip one or more coins" triggers once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hill Giant
+Fighting Chance
+Chira, All In
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Dice]
+2;2
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chira, All In.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Memnite > Hill Giant; Ornithopter > Hill Giant)
+[T3 Bot1.Blockers]
+Bot1.Hand.Fighting Chance.Cast
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chira, All In.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield = Chira, All In; Hill Giant; Mountain; Mountain; Treasure Token

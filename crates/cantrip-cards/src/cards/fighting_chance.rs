@@ -3,12 +3,17 @@ use cantrip_mechanics::prevention;
 use cantrip_oracle as oracle;
 
 /// "For each blocking creature, flip a coin. If you win the flip, prevent all combat damage that would be dealt by that
-/// creature this turn" (CR 509, 615.1, 611.2a): each creature blocking as the spell resolves, in battlefield order, is flipped
-/// in turn; a won flip prevents its combat damage this turn.
+/// creature this turn" (CR 509, 615.1, 611.2a): a coin for each creature blocking as the spell resolves, in battlefield order, all
+/// flipped at once (CR 608.2f); each won flip prevents its creature's combat damage this turn.
 fn fighting_chance(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let blockers: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.is_blocking(id)).collect();
-    for creature in blockers {
-        if g.flip_coin(item.controller) {
+    if blockers.is_empty() {
+        return Ok(());
+    }
+    let flips = g.flip_coins(item.controller, blockers.len() as u32);
+    g.end_sentence();
+    instruction(g, |g| {
+        for (&creature, _) in blockers.iter().zip(&flips).filter(|&(_, &won)| won) {
             g.add_effect(
                 item.object,
                 creature,
@@ -16,8 +21,7 @@ fn fighting_chance(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
                 Duration::EndOfTurn,
             );
         }
-        g.end_sentence();
-    }
+    });
     Ok(())
 }
 
