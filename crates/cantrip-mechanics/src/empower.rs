@@ -10,11 +10,6 @@ fn surveil_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::surveil(g, item, 1)
 }
 
-fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.draw(item.controller, 1);
-    Ok(())
-}
-
 /// The blue Jace planeswalker token empower Jace makes, entering with no loyalty counters. Its card lists it in its `EXTRA`.
 pub static JACE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
@@ -22,7 +17,7 @@ pub static JACE: CardDef = CardDef {
     loyalty: Some(0),
     abilities: &[
         ability(loyalty(-1), surveil_one, "\u{2212}1: Surveil 1."),
-        ability(loyalty(-3), draw_a_card, "\u{2212}3: Draw a card."),
+        ability(loyalty(-3), effects::draw_a_card, "\u{2212}3: Draw a card."),
     ],
     text: "\u{2212}1: Surveil 1.\n\u{2212}3: Draw a card.",
     ..token!(Jace)

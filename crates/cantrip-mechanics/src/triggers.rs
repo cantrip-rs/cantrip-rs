@@ -1146,6 +1146,20 @@ pub fn equipped_creature_deals_combat_damage_to_player_event(q: &dyn Query, sour
     equipped_creature_deals_combat_damage_to_player(q, source, event)
 }
 
+/// "Whenever an enchanted creature you control deals combat damage to a player" (CR 510.2, 603.2c): more than 0 combat damage
+/// dealt to a player by a creature you control that an Aura, whoever controls it, is attached to (CR 303.4b). Each creature's
+/// damage is its own event, so each one triggers. The player it was dealt to is the trigger's subject. Ellivere of the Wild Court prints it.
+pub fn enchanted_creature_you_control_deals_combat_damage_to_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: dealer, target: Target::Player(p), amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && q.controller(*dealer) == q.obj(source).controller && q.battlefield_source_is_enchanted(*dealer) =>
+        {
+            Some(Fired { subject: Target::Player(*p), data: [*amount, 0] })
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever this Equipment becomes attached to a creature" (CR 701.3a, 301.5, 603.2): this Equipment (or Aura) became
 /// attached to a creature on the battlefield - by equip or reconfigure, by an effect that attaches it, moved from another
 /// creature, or entering attached - and not when an attach to the creature it is already on does nothing (CR 701.3b), nor
@@ -4121,6 +4135,9 @@ pub const CREATURE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, c
 pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_player_event);
 pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_SUBJECT: Trigger = DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT;
 pub const DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_player);
+/// "Whenever an enchanted creature you control deals combat damage to a player" (see `enchanted_creature_you_control_deals_combat_damage_to_player`).
+pub const ENCHANTED_CREATURE_YOU_CONTROL_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger =
+    when(EventMask::DAMAGE, enchanted_creature_you_control_deals_combat_damage_to_player);
 
 /// "Whenever a creature deals combat damage to you" (CR 510.2, 603.2): one trigger for each creature that deals combat
 /// damage above zero to the ability's controller, with that creature as the trigger's subject. Right of Vengeance prints
@@ -4181,6 +4198,34 @@ fn this_turned_face_up(_: &dyn Query, source: ObjectId, event: &Event) -> Option
     }
 }
 pub const THIS_TURNED_FACE_UP: Trigger = when(EventMask::TURNED_FACE_UP, this_turned_face_up);
+
+/// "Whenever this creature phases in" (CR 702.26c, 603.2): this permanent phased in, in its controller's untap step or as an effect
+/// ends, however it had phased out; the trigger waits for the upkeep when it was the untap step (CR 502.4). Shimmering Efreet, Teferi's
+/// Imp and Warping Wurm print it.
+fn this_phases_in(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::PhasedIn { permanent, .. } if *permanent == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+pub const THIS_PHASES_IN: Trigger = when(EventMask::PHASED_IN, this_phases_in);
+
+/// "Whenever this creature phases out" (CR 702.26b, 603.10b), looking back at the permanent as it was before, whether it phased out
+/// directly or with what it is attached to (CR 702.26g). It has not left the battlefield (CR 702.26d). Teferi's Imp prints it.
+fn this_phases_out(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::PhasedOut { permanent, .. } if *permanent == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+pub const THIS_PHASES_OUT: Trigger = when(EventMask::PHASED_OUT, this_phases_out);
+
+/// "When this creature phases out or leaves the battlefield": one ability for either event (CR 603.2). Ertai's Familiar prints it.
+fn this_phases_out_or_leaves(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    this_phases_out(q, source, event).or_else(|| this_leaves(q, source, event))
+}
+pub const THIS_PHASES_OUT_OR_LEAVES_THE_BATTLEFIELD: Trigger =
+    when(EventMask(EventMask::PHASED_OUT.0 | EventMask::ZONE_CHANGE.0), this_phases_out_or_leaves);
 
 /// "When this creature enters or is turned face up" (CR 603.6a, 116.2b, 708.8): one ability with two events, the source's own zone
 /// change onto the battlefield or its own turning face up, so a creature that enters face up and is never turned up triggers once,

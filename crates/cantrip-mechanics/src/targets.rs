@@ -439,8 +439,8 @@ fn creature_you_control_attacking_alone_filter(q: &dyn Query, asker: &Asker, t: 
 /// "Target creature you control that's attacking alone" (CR 115.1, 506.5). Crowd of True Believers prints it.
 pub const CREATURE_YOU_CONTROL_ATTACKING_ALONE: TargetSpec = target(creature_you_control_attacking_alone_filter);
 /// "Another target creature you control", "other target creature you control" (CR 115.1, 109.5): a creature on the battlefield
-/// under your control other than the source. Dour Port Mage, Giver of Runes, Oliphaunt, Flock Impostor and the reconfigure
-/// ability print it; a slot of up to one is `up_to_one(other_creature_you_control_filter)`.
+/// under your control other than the source. Dour Port Mage, Giver of Runes, Oliphaunt, Flock Impostor, Ellivere of the Wild
+/// Court and the reconfigure ability print it; a slot of up to one is `up_to_one(other_creature_you_control_filter)`.
 pub fn other_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_you_control_filter(q, asker, t) && t != Target::Object(asker.source)
 }

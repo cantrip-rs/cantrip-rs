@@ -52,7 +52,7 @@ const DRAW: u8 = 1;
 /// The delayed sacrifice, and the ability a blitzed permanent has.
 pub const DELAYED: &[AbilityDef] = &[
     delayed_trigger(sacrifice, "Sacrifice it."),
-    triggered(crate::triggers::THIS_DIES, draw_a_card, "When this creature dies, draw a card."),
+    triggered(crate::triggers::THIS_DIES, crate::effects::draw_a_card, "When this creature dies, draw a card."),
 ];
 
 /// Sacrifice the permanent the blitzed spell became (CR 702.152a, 608.3g), if it is still there: only that object, one move on
@@ -65,10 +65,6 @@ fn sacrifice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         g.sacrifice(item.controller, &[now]);
     }
     Ok(())
-}
-
-fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    crate::effects::draw(g, item, 1)
 }
 
 fn blitzed(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {

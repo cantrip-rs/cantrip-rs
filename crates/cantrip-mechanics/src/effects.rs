@@ -1284,6 +1284,32 @@ pub fn draw_a_card_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackIte
     gain_life(g, item, N)
 }
 
+/// "Draw a card" (CR 121.1) as the whole of an ability: one card for its controller. Ellivere of the Wild Court, Teferi's Imp, the Clue
+/// and Blood tokens (CR 111.10f, 111.10g), a blitzed creature and empower's Jace print it.
+pub fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    draw(g, item, 1)
+}
+
+/// "Discard a card" (CR 701.9a) as the whole of an ability: one card of its controller's choice; with an empty hand nothing is
+/// discarded. Teferi's Imp and Pale Rider of Trostad print it.
+pub fn discard_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::discard_chosen(g, item.controller, item.object, 1)?;
+    Ok(())
+}
+
+/// "This creature phases out" (CR 702.26b): the ability's source, if it is still on the battlefield (CR 400.7). Creeping Inn prints it.
+pub fn this_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.phase_out(&[item.object]);
+    Ok(())
+}
+
+/// "Target creature phases out" (CR 702.26b, 115.1): the first target, or nothing when none was chosen or it is no longer legal
+/// (CR 608.2b). Shimmering Efreet and Talon Gates of Madara (up to one) print it.
+pub fn target_creature_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.phase_out(&crate::targets::legal_objects(g, item));
+    Ok(())
+}
+
 /// "Draw CARDS cards and create TREASURES Treasure tokens" (CR 121.1, 111.10a, 608.2c): the draw is finished before the tokens are
 /// made, and the Treasures, made by one instruction, are created together as one event (so "whenever one or more tokens enter"
 /// triggers once, CR 603.2c). Deadly Dispute and Seize the Spoils (two cards, a Treasure), The Sackville-Bagginses and Redrock

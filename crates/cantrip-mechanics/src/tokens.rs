@@ -236,6 +236,25 @@ pub static YOUNG_HERO_ROLE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A Virtuous Role token (CR 111.10p, 303.7): "a colorless Aura Role enchantment token named Virtuous with enchant creature and
+/// 'Enchanted creature gets +1/+1 for each enchantment you control.'" Ellivere of the Wild Court makes it, attached to a creature
+/// (`create_role`). The count is the enchantments its controller controls, the Role itself among them (CR 613.4c).
+pub static VIRTUOUS_ROLE: CardDef = CardDef {
+    name: "Virtuous",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Enchantment]),
+    subtypes: SubtypeSet::of(&[Subtype::Aura, Subtype::Role]),
+    enchant: Some(crate::targets::CREATURE),
+    statics: &[static_ability(
+        Layer::PtModify,
+        crate::attach::attached_object,
+        crate::statics::plus_one_plus_one_per_enchantment_you_control,
+        "Enchanted creature gets +1/+1 for each enchantment you control.",
+    )],
+    text: "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control.",
+    ..CardDef::BLANK
+};
+
 /// "Create a [Role] token attached to [a creature]" (CR 111.10j-r, 303.7, 303.4): a Role token `role` under `controller`,
 /// entering attached to `creature`, which the effect names and does not target; not created if the Role could not
 /// enchant it (CR 303.4i). If `controller` already controls a Role on it, the state-based action puts the older one into
@@ -254,15 +273,19 @@ pub fn create_roles(g: &mut dyn Game, role: &'static CardDef, controller: Player
     g.create_tokens_attached(&tokens)
 }
 
-fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.draw(item.controller, 1);
+/// "Create a [Role] token attached to [target creature]" (CR 111.10j-r, 303.7): `create_role` for the item's controller on the creature
+/// its first target names; none when no target was chosen or it is no longer legal (CR 608.2b). Ellivere of the Wild Court, Giant
+/// Inheritance, Syr Armont, the Redeemer and Guard Change (Ferocious Werefox) print it.
+pub fn create_role_on_first_target(g: &mut dyn Game, item: &StackItem, role: &'static CardDef) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    create_role(g, role, item.controller, creature)?;
     Ok(())
 }
 
 /// A colorless Clue artifact token with "{2}, Sacrifice this token: Draw a card." (CR 111.10f).
 pub static CLUE: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact]),
-    abilities: &[ability(cost("{2}").and(SACRIFICE_THIS), draw_a_card, "{2}, Sacrifice this token: Draw a card.")],
+    abilities: &[ability(cost("{2}").and(SACRIFICE_THIS), crate::effects::draw_a_card, "{2}, Sacrifice this token: Draw a card.")],
     text: "{2}, Sacrifice this token: Draw a card.",
     ..token!(Clue)
 };
@@ -320,7 +343,7 @@ pub fn create_tapped_powerstone(g: &mut dyn Game, controller: PlayerId) -> Resul
 /// A colorless Blood artifact token with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card." (CR 111.10g).
 pub static BLOOD: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact]),
-    abilities: &[ability(cost("{1}, {T}").and(SACRIFICE_THIS).and(discard_cards(1)), draw_a_card, "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")],
+    abilities: &[ability(cost("{1}, {T}").and(SACRIFICE_THIS).and(discard_cards(1)), crate::effects::draw_a_card, "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")],
     text: "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.",
     ..token!(Blood)
 };

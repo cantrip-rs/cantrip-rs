@@ -3,11 +3,9 @@ use cantrip_mechanics::statics::{enchanted_creatures_you_control, plus_pt};
 use cantrip_mechanics::{targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The Role under the controller, attached to the target; nothing when the target is no longer legal (CR 608.2b).
+/// "Create a Monster Role token attached to another target creature you control" (CR 111.10k, 303.7).
 fn create_monster_role(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    tokens::create_role(g, &tokens::MONSTER_ROLE, item.controller, creature)?;
-    Ok(())
+    tokens::create_role_on_first_target(g, item, &tokens::MONSTER_ROLE)
 }
 
 /// "When Syr Armont enters, create a Monster Role token attached to another target creature you control." The Role is created and
