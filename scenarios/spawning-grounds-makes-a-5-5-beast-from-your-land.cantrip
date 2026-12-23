@@ -1,0 +1,54 @@
+# Spawning Grounds on Bot1's first Forest (turn 15, eight lands for {6}{G}{G}). On turn 17 Bot1 taps that Forest as the granted
+# ability's cost and makes a 5/5 green Beast with trample.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Spawning Grounds
+Forest
+Forest
+Forest
+Forest x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Spawning Grounds.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spawning Grounds.AttachedTo = Forest
+[T17 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate(Ability: Create a 5/5 green Beast)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beast Token.Power = 5
+? Bot1.Battlefield.Beast Token.Toughness = 5
+? Bot1.Battlefield.Beast Token.Keywords = Trample
+? Bot1.Battlefield.Beast Token.Colors = Green

@@ -1,0 +1,56 @@
+# Spawning Grounds on Bot2's Forest (turn 15, Bot1's eight lands). The granted ability belongs to the Forest, so Bot2 taps it on its
+# turn 16 and makes the 5/5 green Beast with trample. Bot1 makes nothing.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Spawning Grounds
+Forest
+Forest
+Forest
+Forest x30
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Spawning Grounds.Cast(Target: Bot2.Battlefield.Forest)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Battlefield.Forest#8.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Forest.AttachedTo = (absent)
+[T16 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate(Ability: Create a 5/5 green Beast)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Beast Token.Power = 5
+? Bot2.Battlefield.Beast Token.Keywords = Trample
