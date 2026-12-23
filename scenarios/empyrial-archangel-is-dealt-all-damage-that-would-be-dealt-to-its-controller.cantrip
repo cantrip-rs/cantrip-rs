@@ -1,0 +1,47 @@
+# Empyrial Archangel: "All damage that would be dealt to you is dealt to this creature instead." Bot2's Lightning Bolt aimed at
+# Bot1 and the combat damage of Savannah Lions both go to the Archangel (3 + 2 = 5 of its 8 toughness), and Bot1 stays at 20 (CR
+# 614.9). Bot2 can't aim the Bolt at the Archangel, which has shroud (CR 702.18a). On turn 5 the Archangel attacks over the Lions,
+# which can't block a creature with flying (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Empyrial Archangel
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Empyrial Archangel)
+Bot2.Choose(Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Empyrial Archangel)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Empyrial Archangel.Damage = 3
+Bot2.Attack(Savannah Lions > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Empyrial Archangel.Damage = 5
+[T5 Bot1.Main1]
+Bot1.Attack(Empyrial Archangel > Bot2)
+! Bot2.Block(Savannah Lions > Empyrial Archangel)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Battlefield.Empyrial Archangel.Toughness = 8

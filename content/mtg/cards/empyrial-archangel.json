@@ -1,0 +1,12 @@
+{
+  "name": "Empyrial Archangel",
+  "manaCost": "{4}{G}{W}{W}{U}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 8,
+  "oracleText": "Flying\nShroud (This creature can't be the target of spells or abilities.)\nAll damage that would be dealt to you is dealt to this creature instead.",
+  "keywords": [
+    "Flying",
+    "Shroud"
+  ]
+}
