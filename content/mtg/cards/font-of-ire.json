@@ -1,0 +1,6 @@
+{
+  "name": "Font of Ire",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "{3}{R}, Sacrifice this enchantment: It deals 5 damage to target player or planeswalker."
+}
