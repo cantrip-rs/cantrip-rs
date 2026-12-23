@@ -1,0 +1,42 @@
+# Revive the Fallen may take a creature card from any graveyard, and it goes to its owner's hand. Bot1's Shock kills Bot2's Memnite; the Shock itself
+# is no creature card and is refused as a target. Bot2 gets the Memnite back. The clash is a tie, Plains against Island, so the spell does not
+# return to hand (CR 701.30d).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Swamp
+Shock
+Revive the Fallen
+Plains x5
+
+[Bot2 Deck]
+Memnite
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Revive the Fallen.Cast(Bot1.Graveyard.Shock)
+Bot1.Hand.Revive the Fallen.Cast(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 8
+Bot2.Hand.Memnite.Power = 1
+Bot1.Graveyard = Revive the Fallen; Shock

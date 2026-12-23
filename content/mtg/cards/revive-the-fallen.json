@@ -1,0 +1,6 @@
+{
+  "name": "Revive the Fallen",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Return target creature card from a graveyard to its owner's hand. Clash with an opponent. If you win, return Revive the Fallen to its owner's hand. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)"
+}
