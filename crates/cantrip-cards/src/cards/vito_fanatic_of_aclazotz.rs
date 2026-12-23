@@ -2,16 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// A 4/3 white and black Vampire Demon creature token with flying (CR 111).
-static VAMPIRE_DEMON: CardDef = CardDef {
-    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Black).0)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(4),
-    toughness: Some(3),
-    keywords: Keywords::of(&[Keyword::Flying]),
-    ..token!(Vampire Demon)
-};
-
 /// What the trigger does depends on how many times this ability of this Vito has resolved this turn before (CR 608.2m): this
 /// turn's history counts them. First, gain 2 life. Second, each opponent loses 2 life. Third, create the 4/3 Vampire Demon.
 /// A fourth and later resolution does nothing.
@@ -20,7 +10,7 @@ fn sacrifice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         0 => g.gain_life(item.controller, 2),
         1 => return effects::each_opponent_loses_2_life(g, item),
         2 => {
-            tokens::create(g, item.controller, &VAMPIRE_DEMON, 1)?;
+            tokens::create(g, item.controller, &tokens::VAMPIRE_DEMON, 1)?;
         }
         _ => {}
     }
@@ -36,4 +26,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::VITO_FANATIC_OF_ACLAZOTZ
 };
 
-pub static EXTRA: &[&CardDef] = &[&VAMPIRE_DEMON];
+pub static EXTRA: &[&CardDef] = &[&tokens::VAMPIRE_DEMON];

@@ -2,20 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, history, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// The 4/3 white and black Vampire Demon creature token with flying.
-static VAMPIRE_DEMON: CardDef = CardDef {
-    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Black).0)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(4),
-    toughness: Some(3),
-    keywords: Keywords::of(&[Keyword::Flying]),
-    text: "Flying",
-    ..token!(Vampire Demon)
-};
-
 /// "Create a 4/3 white and black Vampire Demon creature token with flying." (CR 111.1)
 fn create_a_vampire_demon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &VAMPIRE_DEMON, 1)?;
+    tokens::create(g, item.controller, &tokens::VAMPIRE_DEMON, 1)?;
     Ok(())
 }
 
@@ -37,4 +26,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::CANONIZED_IN_BLOOD
 };
 
-pub static EXTRA: &[&CardDef] = &[&VAMPIRE_DEMON];
+pub static EXTRA: &[&CardDef] = &[&tokens::VAMPIRE_DEMON];
