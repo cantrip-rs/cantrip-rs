@@ -1,0 +1,8 @@
+{
+  "name": "Rhox Meditant",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Rhino Monk",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, if you control a green permanent, draw a card."
+}
