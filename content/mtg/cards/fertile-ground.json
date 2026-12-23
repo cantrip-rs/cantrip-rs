@@ -1,0 +1,6 @@
+{
+  "name": "Fertile Ground",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color."
+}
