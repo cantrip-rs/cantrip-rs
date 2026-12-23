@@ -1,0 +1,35 @@
+# Goldenglow Moth (0/1 flyer) blocks Bot2's Ornithopter (flyer, 0 power). The Moth takes no damage and survives, so only its block trigger can fire: the "may" is offered and accepted, Bot1 goes 20 -> 24. Bot2 stays at 20. The Ornithopter can only be blocked because the Moth has flying.
+
+[Bot1 Deck]
+Plains
+Goldenglow Moth
+Plains x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Goldenglow Moth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Goldenglow Moth > Ornithopter)
+Bot1.Accept
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
