@@ -1,0 +1,33 @@
+# {G}, Sacrifice: with {R} and {G} in the pool the {G} is what pays (CR 107.4a). Verdant Eidolon's mana ability adds three blue mana at
+# once, without the stack (CR 605.3b), to the {R} that is left.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Verdant Eidolon
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verdant Eidolon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Verdant Eidolon.Activate(Color: Blue)
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Mana = {U}{U}{U}{R}
+Bot1.Graveyard = Verdant Eidolon; Black Lotus
