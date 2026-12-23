@@ -1,0 +1,87 @@
+# Spectral Hunt-Caller: "{5}{G}: Creatures you control get +1/+1 and gain trample until end of turn." On turn 3 Mana Vault and
+# three Moxen make six mana with no green, so it is refused; on turn 5 Mox Emerald is there and it is paid exactly. Bot2 exiles
+# Spectral Hunt-Caller with Swords to Plowshares in response, and the ability resolves all the same (CR 113.7a): Bot1's other
+# creature gets it, and Bot2's Memnite does not.
+
+[Bot1 Deck]
+Black Lotus x2
+Spectral Hunt-Caller
+Mox Ruby
+Mox Sapphire
+Mana Vault
+Memnite
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spectral Hunt-Caller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Spectral Hunt-Caller.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Spectral Hunt-Caller.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Spectral Hunt-Caller)
+Bot2.Pass
+Bot1.Pass
+? Exile = Spectral Hunt-Caller
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

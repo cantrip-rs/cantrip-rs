@@ -1,0 +1,8 @@
+{
+  "name": "Spectral Hunt-Caller",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Wolf Spirit",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{5}{G}: Creatures you control get +1/+1 and gain trample until end of turn."
+}
