@@ -1,0 +1,46 @@
+# Giant Albatross (1/1 flying, {1}{U}): Bot1 attacks with it on turn 3 with Bot2's Goblin Spelunkers (no flying) unable to block it. Bot2's
+# Ornithopter (flying) blocks; the 1 damage does not kill the 0/2 Ornithopter, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Giant Albatross
+Island x20
+[Bot2 Deck]
+Black Lotus
+Goblin Spelunkers
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Giant Albatross.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Goblin Spelunkers.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Giant Albatross > Bot2)
+! Bot2.Block(Goblin Spelunkers > Giant Albatross)
+Bot2.Block(Ornithopter > Giant Albatross)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Giant Albatross.Power = 1

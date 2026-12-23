@@ -1,0 +1,79 @@
+# Giant Albatross ({1}{U}, 1/1 flying): "When this creature dies, you may pay {1}{U}. If you do, for each creature that dealt damage
+# to this creature this turn, destroy that creature unless its controller pays 2 life."
+# Bot2's Savannah Lions deals combat damage to Bot1 (the player) on turn 4, not to the Albatross. Only then does Bot2's Prodigal
+# Sorcerer ping the Albatross, which dies. The damage the Lions dealt is not damage to this creature, so only the Sorcerer is a
+# damage dealer: Bot1 pays {1}{U} with the two Moxen, Bot2 pays 2 life (20 -> 18) for the Sorcerer, and the Lions is never asked.
+# Bot1 takes 2 from the Lions (20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Giant Albatross
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Prodigal Sorcerer
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Giant Albatross.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block()
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Giant Albatross)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+Bot2.PayCost
+
+[Expect]
+Bot1.Graveyard = Giant Albatross; Black Lotus
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Battlefield = Mox Sapphire; Mox Pearl; Mox Jet; Mox Ruby; Prodigal Sorcerer; Savannah Lions
