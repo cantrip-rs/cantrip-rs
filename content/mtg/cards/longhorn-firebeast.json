@@ -1,0 +1,8 @@
+{
+  "name": "Longhorn Firebeast",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental Ox Beast",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, any opponent may have it deal 5 damage to them. If a player does, sacrifice this creature."
+}

@@ -1,0 +1,54 @@
+# Bot2 returns the Firebeast to Bot1's hand with its trigger on the stack. Bot2 may still have it deal the 5 damage (CR 608.2h), but there is nothing
+# left to sacrifice: the card in hand stays there.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Longhorn Firebeast
+Mountain x15
+
+[Bot2 Deck]
+Unsummon
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Longhorn Firebeast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Longhorn Firebeast)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Mountain; Longhorn Firebeast
