@@ -1,0 +1,43 @@
+# Warmth ({1}{W}): "Whenever an opponent casts a red spell, you gain 2 life." Bot1 casts Warmth on turn 1 (Mox Pearl and Plains). On turn 3
+# Bot1 casts its own Lightning Bolt at Bot2: the spell is red but not an opponent's, so Bot1 gains nothing (20). Bolt deals 3 (Bot2 -> 17).
+# A mutant that drops the opponent check would gain Bot1 2 life (22).
+
+[Bot1 Deck]
+Mox Pearl
+Warmth
+Plains
+Mountain
+Lightning Bolt
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Warmth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
