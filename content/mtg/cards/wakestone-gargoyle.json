@@ -1,0 +1,12 @@
+{
+  "name": "Wakestone Gargoyle",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Gargoyle",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Defender, flying\n{1}{W}: Creatures you control with defender can attack this turn as though they didn't have defender.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}

@@ -1,0 +1,62 @@
+# Wakestone Gargoyle (3/4 defender flying, {3}{W}): "{1}{W}: Creatures you control with defender can attack this turn as though they didn't
+# have defender." Basilica Guards (1/4 defender, {2}{W}) is cast on turn 5 and has no flying. On turn 9 the Gargoyle's ability is activated,
+# and Basilica Guards, a defender without flying, attacks for 1: Bot2 goes 20 to 19.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Basilica Guards
+Wakestone Gargoyle
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Basilica Guards.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Wakestone Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Wakestone Gargoyle.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Basilica Guards.Keywords = Defender
+[T9 Bot1.Attackers]
+Bot1.Attack(Basilica Guards > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot2.Life = 19
