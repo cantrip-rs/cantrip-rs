@@ -245,6 +245,16 @@ pub fn creature_types_among_non_borg(q: &dyn Query, source: ObjectId, player: Pl
         .count()
 }
 
+/// "The greatest number of creatures you control that have a creature type in common" (CR 205.3m, 702.73a): each creature type is
+/// counted among the creatures `player` controls that have it as they are now, a changeling (every creature type) in each, and the
+/// largest count wins (the ruling of 2025-11-14: always the greatest number possible). A creature that shares with no other is a
+/// group of one; none means 0. White Lotus Tile and Basalt Ravager print it.
+pub fn greatest_number_sharing_a_creature_type(q: &dyn Query, player: PlayerId) -> u32 {
+    let creatures: Vec<SubtypeSet> =
+        q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).map(|id| q.chars(id).subtypes).collect();
+    Subtype::CREATURE_TYPES.iter().map(|&t| creatures.iter().filter(|s| s.has(t)).count() as u32).fold(0, u32::max)
+}
+
 /// "The total power of creatures you control" (CR 208.1, 613.4): the current, modified power of every creature `player`
 /// controls, attacking or not, added up. Negative powers subtract from the total (CR 107.1b), so it can be below zero.
 /// Ghalta, Primal Hunger reduces its cost by it; `creatures_have_total_power_at_least` compares it.

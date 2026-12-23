@@ -2451,6 +2451,27 @@ pub fn damage_first_target_by_creatures_you_control(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "It deals X damage to target [creature], where X is the number of instant and sorcery cards in your graveyard" (CR 120.3, 608.2h):
+/// the cards counted as the ability resolves, a creature card with an Adventure not among them (it is only a creature card outside the
+/// stack, CR 716.4). Which targets are allowed is the card's own. Cyclops Electromancer and Warfire Javelineer print it.
+pub fn damage_first_target_by_instant_and_sorcery_cards_in_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards = instant_and_sorcery_cards_in_graveyard(g, item.controller);
+    crate::damage_target(g, item, 0, cards as u32);
+    Ok(())
+}
+
+/// "You may have it deal N damage to target [thing]" (CR 603.5, 120.3): the target is chosen as the ability is put on the stack,
+/// and the controller chooses as it resolves whether the ability's source deals the damage. Nothing is asked once the target is illegal,
+/// as the ability then doesn't resolve (CR 608.2b). Which targets are allowed is the card's own. Karplusan Wolverine (any target, 1),
+/// Igneous Elemental (creature, 2), Sand Strangler (creature, 3) and Geistcatcher's Rig (creature with flying, 4) print it.
+pub fn may_damage_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static ASK: Question = Question::new("DealDamage", "have it deal its damage to the target?", "", "Deal damage", "Don't").no_default();
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
+        crate::damage_target(g, item, 0, N);
+    }
+    Ok(())
+}
+
 /// "Suspect up to one target creature" (CR 701.60a): the creature in target slot `SLOT`, if one was chosen and it is still a legal
 /// target as this resolves (CR 608.2b); it becomes suspected, which gives it menace and "can't block" until it leaves the battlefield.
 /// Suspecting a creature already suspected changes nothing. J. Jonah Jameson (slot 0) and Reasonable Doubt (slot 1, after the spell
@@ -3404,7 +3425,8 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 
 /// "Put this card from your graveyard into your library [second, third] from the top" (CR 401.7): the ability's own source, with
 /// `ABOVE` cards left on top of it, or on the bottom of a library with fewer. Nothing if it is no longer the object it was by
-/// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above) and Bookwurm (third, two) print it.
+/// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above), Bookwurm (third, two) and
+/// Borborygmos and Fblthp (from the battlefield, third) print it.
 pub fn put_this_into_library_below<const ABOVE: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.put_into_library(&[item.object], LibraryPlace::FromTop(ABOVE));
     Ok(())

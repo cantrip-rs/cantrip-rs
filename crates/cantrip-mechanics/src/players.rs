@@ -124,6 +124,31 @@ pub fn target_player_loses_life_unless_sacrifices_or_discards<const LIFE: i32>(g
     Ok(())
 }
 
+/// "Any opponent may have it deal N damage to them. If a player does, sacrifice this creature" (CR 101.4, 608.2d, 120.3): each opponent
+/// in turn order chooses, knowing what those before them chose; the damage is then dealt to everyone who chose it at once, and
+/// the ability's controller sacrifices its source if anyone chose it, even if the damage was prevented (CR 118.12). A source that has already
+/// left the battlefield still deals the damage, as it last existed (CR 113.7a). Vexing Devil (4) and Longhorn Firebeast (5) print it.
+pub fn any_opponent_may_take_damage_to_sacrifice_this<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    static ASK: Question =
+        Question::new("TakeDamage", "have {source} deal its damage to you?", "If you do, it is sacrificed", "Take the damage", "Don't").no_default();
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(item.controller).any(|o| o == p)).collect();
+    let mut takers = Vec::new();
+    each_in_turn(g, &opponents, |g, opponent| {
+        if crate::effects::ask_may(g, opponent, item.object, Purpose::Ask(&ASK))? {
+            takers.push(opponent);
+        }
+        Ok(())
+    })?;
+    if takers.is_empty() {
+        return Ok(());
+    }
+    let damage: Vec<(ObjectId, Target, u32)> = takers.iter().map(|&p| (item.object, Target::Player(p), N)).collect();
+    g.damage_together(&damage);
+    g.end_sentence();
+    g.sacrifice(item.controller, &[item.object]);
+    Ok(())
+}
+
 /// One choice of `player` to sacrifice a permanent (`sacrifice`) of their choice, to discard a card, or neither, asked with `card`'s
 /// labels, a permanent or card already in `chosen` not offered again, and neither the one choice left (asked nothing) to a player with
 /// nothing to give. The permanent or card chosen goes into `chosen`; false when they gave neither.
