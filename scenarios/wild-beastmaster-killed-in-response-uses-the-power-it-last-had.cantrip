@@ -1,0 +1,44 @@
+# Wild Beastmaster (CR 608.2h): X is "this creature's power". Bot2 kills the Beastmaster with Lightning Bolt while its attack
+# trigger is on the stack, so X is the power it last had, 1, and Llanowar Elves is 2/2 until end of turn.
+
+[Bot1 Deck]
+Wild Beastmaster
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wild Beastmaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wild Beastmaster > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wild Beastmaster)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wild Beastmaster = (absent)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

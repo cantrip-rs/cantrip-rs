@@ -1,0 +1,55 @@
+# Wild Beastmaster {2}{G}, 1/1: "Whenever this creature attacks, each other creature you control gets +X/+X until end of turn, where X is this
+# creature's power." Bot2's Llanowar Elves is not one of Bot1's creatures and is not pumped: it stays 1/1 on Bot1's turn 3, while Bot1's own
+# Elves (cast on turn 3) becomes 2/2. Bot2's Elves does not block the 1/1 Beastmaster, so Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Wild Beastmaster
+Llanowar Elves
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wild Beastmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wild Beastmaster > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Life = 19

@@ -1,0 +1,56 @@
+# Wild Beastmaster (CR 107.1b): X is "this creature's power", and a negative number is used as 0. Befuddle (-4/-0) makes the
+# Beastmaster (1/1) -3/1 before it attacks. Llanowar Elves gets +0/+0 and stays 1/1; with -3/-3 it would die.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Wild Beastmaster
+Befuddle
+Forest
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Wild Beastmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Befuddle.Cast(Bot1.Battlefield.Wild Beastmaster)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wild Beastmaster > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wild Beastmaster.Power = -3
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Wild Beastmaster.Power = -3
+Bot1.Battlefield.Llanowar Elves.Power = 1
