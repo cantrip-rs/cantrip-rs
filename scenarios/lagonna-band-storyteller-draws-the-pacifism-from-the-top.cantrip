@@ -1,0 +1,59 @@
+# Lagonna-Band Storyteller (the Pacifism goes on top, so Bot1 draws it on turn 5): "When this creature enters, you may put target enchantment card from your graveyard on top of your library.
+# If you do, you gain life equal to its mana value." Turn 1: Mox Ruby and Memnite, then Pacifism on Memnite. Turn 3: Lightning Bolt
+# kills Memnite, so Pacifism goes to the graveyard. Black Lotus pays WWW, Plains pays the last W, and Storyteller is cast. Pacifism is
+# the lone enchantment card in the graveyard (chosen without a question), and Bot1 accepts the may: Pacifism goes on top of the library
+# and Bot1 gains 2 life (mana value 2), 20 to 22.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Memnite
+Pacifism
+Lightning Bolt
+Black Lotus
+Lagonna-Band Storyteller
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pacifism.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lagonna-Band Storyteller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Pacifism
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Lagonna-Band Storyteller.Power = 3
+Bot1.Life = 22
