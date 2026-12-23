@@ -1,0 +1,45 @@
+# "A creature attacks one of your opponents": anyone's creature. Bot2's Memnite attacks Bot3, an opponent of Gahiji's controller Bot1, and
+# is 3/1; its Ornithopter attacks Bot1 on the same turn and stays 0/2.
+
+[Bot1 Deck]
+Gahiji, Honored One
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gahiji, Honored One.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot3; Ornithopter > Bot1)
+? Stack.Count = 1
+[T5 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot3.Life = 17
+Bot1.Life = 20
