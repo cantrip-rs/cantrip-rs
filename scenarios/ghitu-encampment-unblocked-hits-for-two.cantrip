@@ -1,0 +1,31 @@
+# Ghitu Encampment animated on turn 5 attacks into an empty board. Its 2 power is dealt to Bot2 unblocked, and it is a Land
+# again on turn 7 after the end-of-turn cleanup.
+
+[Bot1 Deck]
+Ghitu Encampment
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ghitu Encampment.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Ghitu Encampment.Activate(Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ghitu Encampment > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Ghitu Encampment.Types = Land
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
+Bot1.Battlefield.Ghitu Encampment.Types = Land
