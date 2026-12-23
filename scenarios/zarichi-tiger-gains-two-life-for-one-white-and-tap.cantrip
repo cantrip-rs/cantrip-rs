@@ -1,0 +1,39 @@
+# Zarichi Tiger {3}{W} (2/3): "{1}{W}, {T}: You gain 2 life." A Plains and Black Lotus pay for it on turn 1; on turn 3 two Plains pay {1}{W}: 20 goes to 22.
+
+[Bot1 Deck]
+Black Lotus
+Zarichi Tiger
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Zarichi Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Zarichi Tiger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Zarichi Tiger.Tapped = true

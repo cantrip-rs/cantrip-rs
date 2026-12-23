@@ -1,0 +1,8 @@
+{
+  "name": "Zarichi Tiger",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}{W}, {T}: You gain 2 life."
+}
