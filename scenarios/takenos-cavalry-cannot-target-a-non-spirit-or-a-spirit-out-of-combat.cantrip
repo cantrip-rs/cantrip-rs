@@ -1,0 +1,60 @@
+# Takeno's Cavalry: "target attacking or blocking Spirit" is both at once. On turn 5 Memnite and Lantern Kami (a Spirit)
+# attack, and Bot2's Angelic Curator (a Spirit) blocks Memnite. The attacking Memnite is no Spirit and Bot1's own Angelic
+# Curator is a Spirit out of combat: neither is a legal target (CR 115.1). The attacking Kami and the blocking Curator are,
+# and 1 damage kills the Curator.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Takeno's Cavalry
+Memnite
+Lantern Kami
+Angelic Curator
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Angelic Curator
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Takeno's Cavalry.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Angelic Curator.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Lantern Kami.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Angelic Curator.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Lantern Kami > Bot2)
+Bot2.Block(Angelic Curator > Memnite)
+! Bot1.Battlefield.Takeno's Cavalry.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Takeno's Cavalry.Activate(Bot1.Battlefield.Angelic Curator)
+Bot1.Battlefield.Takeno's Cavalry.Activate(Bot2.Battlefield.Angelic Curator)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Angelic Curator
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Angelic Curator.Power = 1
