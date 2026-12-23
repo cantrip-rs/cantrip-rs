@@ -1,0 +1,50 @@
+# Atsushi, the Blazing Sky takes one Lightning Bolt on turn 4 (3 damage to a 4/4) and survives, so its death trigger never
+# happens: Bot1 keeps its two Mountains and Atsushi, and makes no Treasure or exiles nothing (CR 700.4, 120.3).
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mountain
+Atsushi, the Blazing Sky
+Mountain
+Mountain
+Mountain
+Plains
+Lightning Bolt
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Atsushi, the Blazing Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Atsushi, the Blazing Sky)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Atsushi, the Blazing Sky.Damage = 3
+Bot1.Battlefield.Atsushi, the Blazing Sky.Keywords = Flying; Trample
+Bot1.Battlefield.Count = 3
+Bot1.Library.Count = 22
+Bot1.Hand.Count = 4
+Bot2.Life = 20

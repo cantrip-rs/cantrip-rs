@@ -1,0 +1,58 @@
+# Atsushi, the Blazing Sky (4/4 flying trample) is cast on turn 3 with Black Lotus (red) and a Mountain, then Bot2 kills it on
+# turn 4 with two Lightning Bolts (3 + 3 damage). Its death trigger, mode 2, creates three Treasure tokens (CR 111.1): Bot1 has
+# two Mountains and three Treasures, and on turn 5 it spends one Treasure for red mana, leaving two.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mountain
+Atsushi, the Blazing Sky
+Mountain
+Mountain
+Mountain
+Plains
+Lightning Bolt
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Atsushi, the Blazing Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Atsushi, the Blazing Sky)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Atsushi, the Blazing Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+
+[Expect]
+Bot1.Battlefield.Atsushi, the Blazing Sky = (absent)
+Bot1.Graveyard = Atsushi, the Blazing Sky; Black Lotus
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20
