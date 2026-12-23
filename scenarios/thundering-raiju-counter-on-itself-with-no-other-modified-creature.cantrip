@@ -1,0 +1,27 @@
+# Raiju's counter goes on itself (its only creature), so the modified creatures other than it number 0 and it deals no extra damage; with
+# haste it attacks at once as a 4/4 and Bot2 goes from 20 to 16 (CR 608.2c, 122.1). Its only legal target is itself, so there is no choice.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Thundering Raiju
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thundering Raiju.Cast
+Bot1.Attack(Thundering Raiju)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Thundering Raiju.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Thundering Raiju",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nWhenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature. (Equipment, Auras you control, and counters are modifications.)",
+  "keywords": [
+    "Haste"
+  ]
+}

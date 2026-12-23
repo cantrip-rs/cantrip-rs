@@ -1,0 +1,45 @@
+# Clockwork Hydra (an artifact creature) and Goblin Javelineer (not an artifact) are both modified creatures other than Raiju once Raiju's
+# counter goes on the Goblin. X = 2, so Raiju deals 2 to Bot2 and its 3 combat damage: Bot2 goes from 20 to 15 (CR 608.2c, 122.1).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Clockwork Hydra
+Goblin Javelineer
+Thundering Raiju
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Hydra.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Goblin Javelineer.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thundering Raiju.Cast
+Bot1.Attack(Thundering Raiju)
+Bot1.Target(Bot1.Battlefield.Goblin Javelineer)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
