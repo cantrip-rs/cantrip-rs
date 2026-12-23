@@ -1,0 +1,12 @@
+{
+  "name": "Krond the Dawn-Clad",
+  "manaCost": "{G}{G}{G}{W}{W}{W}",
+  "type": "Legendary Creature — Archon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, vigilance\nWhenever Krond attacks, if it's enchanted, exile target permanent.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
