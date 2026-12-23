@@ -1,0 +1,52 @@
+# Fertilid: enters with two +1/+1 counters; {1}{G}, remove one counter: the TARGET player (here Bot1, its controller) searches for a
+# basic land card, put onto the battlefield tapped. One counter is left afterwards. Volcanic Island is not basic
+# and is refused.
+# Fertilid is cast on turn 5 with three Forests; the ability is activated on turn 7 targeting Bot1.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Fertilid
+Forest
+Island
+Island
+Forest x12
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fertilid.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Fertilid.Activate(Bot1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Search(Volcanic Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield.Fertilid.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Forest#5.Tapped = true
