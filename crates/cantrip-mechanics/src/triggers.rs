@@ -1266,6 +1266,16 @@ pub fn creature_attacks_with_another(q: &dyn Query, creature: ObjectId, event: &
     }
 }
 
+/// "Whenever this creature and at least two other creatures attack" (CR 508.1, 603.2): one declaration of three or more attackers
+/// with the ability's own source among them; a creature put onto the battlefield attacking (CR 508.4) is no part of it.
+/// Haazda Marshal prints it (use it as the `when` condition). `creature_attacks_with_another`, for three.
+pub fn this_and_at_least_two_others_attack(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::AttackersDeclared { count, .. } if *count >= 3 && q.is_attacking(me.source) => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 fn annihilate<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     annihilate_n(g, item, u32::from(N))
 }
