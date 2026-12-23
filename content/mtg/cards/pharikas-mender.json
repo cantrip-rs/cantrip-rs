@@ -1,0 +1,8 @@
+{
+  "name": "Pharika's Mender",
+  "manaCost": "{3}{B}{G}",
+  "type": "Creature — Gorgon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may return target creature or enchantment card from your graveyard to your hand."
+}
