@@ -1,0 +1,111 @@
+# Cleric Class at level 3: "return target creature card from your graveyard to the battlefield. You gain life equal to that
+# creature's toughness." Level 2 is paid on turn 3 (Sol Ring, Mox Pearl, a Plains). Bot1's graveyard then holds Ornithopter
+# (killed by Bot2's Disenchant on turn 4) and Phyrexian Walker (killed by Bot2's second Disenchant on turn 6), plus its own
+# Disenchant (cast on turn 5; a noncreature card, refused). Bot2's graveyard holds its Ornithopter (Bot1's Disenchant on
+# turn 5) and both of its Disenchants (turns 4 and 6), all refused. Level 3 on turn 7 has two legal creatures: Bot1 returns Phyrexian Walker (toughness 3) and gains 3
+# plus 1 from the Class: 20 -> 24. The level-2 trigger then sees that gain and puts a counter on the returned Walker (1/4).
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Sol Ring
+Cleric Class
+Ornithopter
+Disenchant
+Plains
+Phyrexian Walker
+Disenchant
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Ornithopter
+Disenchant
+Disenchant
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cleric Class.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Cleric Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cleric Class.ClassLevel = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ornithopter
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter; Disenchant
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Phyrexian Walker; Disenchant; Ornithopter
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Cleric Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cleric Class.ClassLevel = 3
+! Bot1.Target(Bot1.Graveyard.Disenchant)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Cleric Class.ClassLevel = 3
+Bot1.Graveyard = Disenchant; Ornithopter
+Bot2.Graveyard = Disenchant; Ornithopter; Disenchant
+Bot1.Battlefield.Phyrexian Walker.Power = 1
+Bot1.Battlefield.Phyrexian Walker.Toughness = 4
+Bot1.Battlefield.Phyrexian Walker.Tapped = false
