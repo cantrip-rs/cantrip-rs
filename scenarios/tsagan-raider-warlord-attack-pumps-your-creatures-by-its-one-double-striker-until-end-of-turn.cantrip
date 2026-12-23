@@ -1,0 +1,56 @@
+# Tsagan, Raider Warlord (1/4, double strike): "Whenever Tsagan attacks, creatures you control get +1/+0 until end of turn for
+# each creature you control with first strike or double strike." (CR 611.2c). On turn 7 Bot1's only such creature is Tsagan:
+# Bot2's Tundra Wolves (1/1, first strike) is neither counted nor pumped. Tsagan is 2/4 and Memnite, at home, 2/1. 20 - 2 - 2 =
+# 16. On turn 8 both are back to base (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Plains
+Swamp
+Tsagan, Raider Warlord
+Memnite
+Mountain
+Plains
+Mountain x12
+
+[Bot2 Deck]
+Plains
+Tundra Wolves
+Island x28
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Tundra Wolves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tsagan, Raider Warlord.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Tsagan, Raider Warlord > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Tsagan, Raider Warlord.Power = 2
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Tsagan, Raider Warlord.Toughness = 4
+? Bot2.Battlefield.Tundra Wolves.Power = 1
+? Bot2.Life = 16
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Tsagan, Raider Warlord.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 16

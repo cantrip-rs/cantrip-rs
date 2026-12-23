@@ -1,0 +1,77 @@
+# Tsagan, Raider Warlord: "Max speed — Tsagan has deathtouch and other creatures you control have first strike." (CR 702.178a, 613.1f).
+# Speed is 1 when Tsagan enters on turn 5 and rises once per turn when Bot2 loses life: 2 on turn 7, 3 on turn 9, 4 on turn 11.
+# Before turn 11's damage Memnite has no first strike; after it (max speed) Memnite has first strike and stays so on turn 12. On
+# turn 13 the attack trigger counts Tsagan (double strike) and Memnite (first strike): 2, so +2/+0 to each creature. Tsagan's
+# 3 power double strikes for 6: Bot2 goes 8 -> 2. The library is the same as the base scenario.
+
+[Bot1 Deck]
+Mountain
+Plains
+Swamp
+Tsagan, Raider Warlord
+Memnite
+Mountain
+Plains
+Mountain x12
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tsagan, Raider Warlord.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Tsagan, Raider Warlord > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Tsagan, Raider Warlord > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Tsagan, Raider Warlord > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+? Bot2.Life = 8
+? Bot1.Battlefield.Tsagan, Raider Warlord.Keywords = Deathtouch; DoubleStrike
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Power = 1
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Tsagan, Raider Warlord > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main2]
+? Bot1.Battlefield.Tsagan, Raider Warlord.Power = 3
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot2.Life = 2
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Tsagan, Raider Warlord.Power = 1
+
+[Expect]
+Bot2.Life = 2
