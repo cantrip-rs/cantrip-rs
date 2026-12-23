@@ -1,0 +1,44 @@
+# Chase Stein, Runaway exiles Mox Jet on turn 3 and Bot1 does not cast it that turn. "Until the end of your next turn" covers turn 5,
+# so on turn 5 Bot1 casts Mox Jet for no mana.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Chase Stein, Runaway
+Island
+Island
+Island
+Island
+Island
+Mox Jet
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chase Stein, Runaway.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chase Stein, Runaway.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Exile.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Mox Jet.Tapped = false
