@@ -1,0 +1,40 @@
+# Brightmare: "You gain life equal to that creature's power": Bot2's Ornithopter has power 0, so it is tapped and Bot1 gains
+# no life (stays at 20). The Grizzly Bears (power 2) is the other legal creature, not chosen.
+
+[Bot1 Deck]
+Plains x4
+Brightmare
+Island x2
+Plains x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Ornithopter
+Island x3
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Brightmare.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Tapped = false
