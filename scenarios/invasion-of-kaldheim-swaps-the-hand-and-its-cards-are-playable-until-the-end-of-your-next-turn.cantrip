@@ -1,0 +1,63 @@
+# Invasion of Kaldheim exiles Bot1's three other cards and draws three. Bot1 may play the exiled ones until the end of
+# Bot1's next turn (CR 611.2a), paying their costs and by the usual timing: on turn 3 a land and Ball Lightning, which
+# defeats the Siege. Shock, still in exile on turn 5, can no longer be cast. Four mana without red do not pay {3}{R}.
+
+[Bot1 Deck]
+Invasion of Kaldheim
+Ball Lightning
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Shock
+Mox Sapphire
+Mountain
+Mountain
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Kaldheim.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T1 Bot1.Main2]
+? Exile = Ball Lightning; Shock
+? Bot1.Hand = Mountain; Mox Sapphire
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Ball Lightning.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Kaldheim)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Pyre of the World Tree.Types = Enchantment
+[T5 Bot1.Main1]
+! Bot1.Exile.Shock.Cast(Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Shock
+Bot1.Graveyard = Ball Lightning

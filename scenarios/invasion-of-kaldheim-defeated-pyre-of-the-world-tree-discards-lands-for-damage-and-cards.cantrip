@@ -1,0 +1,84 @@
+# Pyre of the World Tree: "Discard a land card" deals 2 damage to any target and, being a discard of a land card, exiles the
+# top card of the library, playable this turn (CR 601.2h, 603.2). A nonland card can't pay the cost. The Swamp exiled first
+# is played; the Shock exiled second is not cast and stays in exile past the turn. Discarding Memnite and Forest to
+# Faithless Looting triggers it once.
+
+[Bot1 Deck]
+Invasion of Kaldheim
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Jet
+Mox Pearl
+Memnite
+Forest
+Forest
+Mountain
+Memnite
+Swamp
+Shock
+Faithless Looting
+Memnite
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Kaldheim.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Kaldheim)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand = Forest; Forest; Memnite
+Bot1.Battlefield.Pyre of the World Tree.Activate(Bot2)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Exile.Swamp.Play
+Bot1.Battlefield.Pyre of the World Tree.Activate(Bot2)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Shock
+[T7 Bot1.Main1]
+! Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Memnite; Forest)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Exile = Memnite; Plains; Shock
+Bot1.Graveyard = Faithless Looting; Forest; Memnite; Forest; Forest; Ball Lightning
