@@ -1,0 +1,8 @@
+{
+  "name": "Bjorna, Nightfall Alchemist",
+  "manaCost": "{U}{R}",
+  "type": "Legendary Creature — Human",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice an artifact: Bjorna, Nightfall Alchemist deals 1 damage to target creature. Goad that creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)\nPartner—Friends forever (You can have two commanders if both have this ability.)"
+}
