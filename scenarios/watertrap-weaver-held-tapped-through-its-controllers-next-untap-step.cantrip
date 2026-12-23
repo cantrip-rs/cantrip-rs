@@ -1,0 +1,39 @@
+# Watertrap Weaver: "That creature doesn't untap during its controller's next untap step" (CR 502.3, 611.2a). Bot2's Ornithopter,
+# tapped on turn 3, is still tapped after the untap step of turn 4, and untaps in the one after, on turn 6.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Watertrap Weaver
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Watertrap Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
