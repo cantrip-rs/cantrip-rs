@@ -1,0 +1,8 @@
+{
+  "name": "Yuan-Ti Malison",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Snake Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked as long as it's attacking alone.\nWhenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)"
+}
