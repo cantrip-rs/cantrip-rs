@@ -1,0 +1,8 @@
+{
+  "name": "Aurora Eidolon",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, Sacrifice this creature: Prevent the next 3 damage that would be dealt to any target this turn.\nWhenever you cast a multicolored spell, you may return this card from your graveyard to your hand."
+}
