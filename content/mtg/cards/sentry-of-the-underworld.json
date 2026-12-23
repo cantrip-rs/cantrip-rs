@@ -1,0 +1,12 @@
+{
+  "name": "Sentry of the Underworld",
+  "manaCost": "{3}{W}{B}",
+  "type": "Creature — Griffin Skeleton",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, vigilance\n{W}{B}, Pay 3 life: Regenerate this creature.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
