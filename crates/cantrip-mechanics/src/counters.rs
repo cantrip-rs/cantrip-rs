@@ -105,6 +105,15 @@ fn player_puts_subtype_onto_battlefield<const SUBTYPE: u16>(q: &dyn Query, asker
     None
 }
 
+/// Puts counters as `Game::add_counters_together_by` does and says which of the objects really got one: "each creature that had
+/// counters put on it this way" (CR 608.2c). One that can't have them put on it, or whose counters a replacement took away (CR
+/// 122.6, 614.1a), is not among them. Agitator Ant and Spectacular Showdown print it.
+pub fn put_and_say_on_which(g: &mut dyn Game, puts: &[(PlayerId, ObjectId, CounterKind, i32)]) -> Vec<ObjectId> {
+    let before: Vec<i32> = puts.iter().map(|&(_, id, kind, _)| g.obj(id).counters(kind)).collect();
+    g.add_counters_together_by(puts);
+    puts.iter().zip(before).filter(|&(&(_, id, kind, _), before)| g.obj(id).counters(kind) > before).map(|(&(_, id, ..), _)| id).collect()
+}
+
 /// "Move a counter from target [permanent] onto a second target [permanent]" (CR 122.5, 608.2d): the kind is chosen as the
 /// ability resolves, among the kinds on the first (the rulings), and one counter of it is removed from the first and put onto
 /// the second. If either target is illegal by now, no counter is removed or put (the rulings, CR 608.2b); a first permanent

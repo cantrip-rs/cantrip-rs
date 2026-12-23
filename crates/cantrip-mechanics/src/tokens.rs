@@ -1937,6 +1937,18 @@ pub static BLUE_BIRD_1_1: CardDef = CardDef {
     ..token!(Bird)
 };
 
+/// The 2/2 black Bird creature token with flying. Rendmaw, Creaking Nest makes it; it shares its name with the 1/1 white
+/// [`BIRD`] and the 2/2 blue [`BLUE_BIRD`].
+pub static BLACK_BIRD: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Bird)
+};
+
 /// The 1/1 white and black Inkling creature token with flying. Emeritus of Truce, Eager Glyphmage, Informed Inkwright and
 /// Harsh Annotation make it.
 pub static INKLING: CardDef = CardDef {
