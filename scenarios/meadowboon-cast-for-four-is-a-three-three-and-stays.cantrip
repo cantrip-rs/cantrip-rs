@@ -1,0 +1,36 @@
+# Meadowboon cast for {2}{W}{W} (CR 601.2): Black Lotus (white, three) and Mox Jet pay exactly four. Not evoked, it stays as a
+# 3/3, and its leaves-the-battlefield trigger does not happen: no counter is put on it.
+
+[Bot1 Deck]
+Meadowboon
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Meadowboon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Pearl; Meadowboon
+Bot1.Battlefield.Meadowboon.Power = 3
+Bot1.Battlefield.Meadowboon.Toughness = 3
+Stack.Count = 0

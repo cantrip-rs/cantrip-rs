@@ -1,0 +1,88 @@
+# Meadowboon evoked for {3}{W} with exactly four mana (CR 702.74a). The sacrifice makes it leave, and that trigger targets a
+# player: Bot1 chooses Bot3, not itself or Bot2. Each creature Bot3 controls, Llanowar Elves and Savannah Lions, gets a
+# +1/+1 counter (CR 122.1a); Bot1's and Bot2's own Llanowar Elves get none.
+
+[Bot1 Deck]
+Meadowboon
+Mox Emerald
+Llanowar Elves
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Llanowar Elves
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Savannah Lions.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meadowboon.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Meadowboon
+Bot3.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot3.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1
+Bot3.Battlefield.Savannah Lions.Power = 3
+Bot3.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0
