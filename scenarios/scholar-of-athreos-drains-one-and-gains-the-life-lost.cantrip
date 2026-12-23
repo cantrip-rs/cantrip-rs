@@ -1,0 +1,33 @@
+# Scholar of Athreos: "{2}{B}: Each opponent loses 1 life. You gain life equal to the life lost this way." Turn 1 Bot1 casts the Scholar
+# with Mox Pearl, Mox Jet and a Swamp. On turn 3 Bot1 pays {2}{B} with the same three sources: Bot2 drops from 20 to 19, Bot1 gains 1 (20 to 21).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Scholar of Athreos
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Scholar of Athreos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Scholar of Athreos.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
