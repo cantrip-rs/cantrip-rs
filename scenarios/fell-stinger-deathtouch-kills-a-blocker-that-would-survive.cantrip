@@ -1,0 +1,54 @@
+# Fell Stinger (3/2 deathtouch) attacks on turn 3 and Bot2 blocks with Rodeo Pyromancers (3/4). The 3 damage alone would not kill the
+# 4-toughness blocker; deathtouch does, so Rodeo Pyromancers ends in Bot2's graveyard. A break that drops deathtouch leaves it alive.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Fell Stinger
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Rodeo Pyromancers
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fell Stinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Rodeo Pyromancers.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fell Stinger > Bot2)
+Bot2.Block(Rodeo Pyromancers > Fell Stinger)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Rodeo Pyromancers
