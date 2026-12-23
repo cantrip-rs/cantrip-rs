@@ -1,0 +1,57 @@
+# Bot1 has no artifact to sacrifice, so Krark-Clan Shaman's ability cannot be activated, and Bot2's Savannah Lions takes no damage.
+
+[Bot1 Deck]
+Mountain
+Krark-Clan Shaman
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Krark-Clan Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+! Bot1.Battlefield.Krark-Clan Shaman.Activate(Cost: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Krark-Clan Shaman
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Savannah Lions
+Bot2.Life = 20
