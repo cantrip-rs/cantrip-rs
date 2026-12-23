@@ -1,0 +1,8 @@
+{
+  "name": "Dong Zhou, the Tyrant",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Dong Zhou enters, target creature an opponent controls deals damage equal to its power to that player."
+}
