@@ -1,0 +1,54 @@
+# Task Mage Assembly ({2}{R}): "When there are no creatures on the battlefield, sacrifice this enchantment" (CR 603.8).
+# Bot1's only creature is a Memnite. On turn 2 Bot2 pays {2} with Mox Pearl and Mox Sapphire and shoots the Memnite; it
+# dies, there are no creatures left, so the enchantment is sacrificed and lands in Bot1's graveyard on top of the Memnite.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Task Mage Assembly
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Task Mage Assembly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Task Mage Assembly.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Task Mage Assembly; Memnite
+Bot1.Battlefield.Task Mage Assembly = (absent)

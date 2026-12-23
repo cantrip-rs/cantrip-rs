@@ -1,0 +1,61 @@
+# Task Mage Assembly ({2}{R}): "{2}: This enchantment deals 1 damage to target creature. Any player may activate this
+# ability but only as a sorcery." Bot2, not the controller, activates it on its own turn 2 main phase with Mox Pearl and
+# Mox Sapphire, shooting Bot1's Memnite. The Memnite dies (CR 120.3), but Bot1 still has an Ornithopter, so the state
+# trigger "when there are no creatures on the battlefield" does not fire and the enchantment stays (CR 603.8). Bot2 pays 2
+# and stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Task Mage Assembly
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Task Mage Assembly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Task Mage Assembly.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Task Mage Assembly.Types = Enchantment
