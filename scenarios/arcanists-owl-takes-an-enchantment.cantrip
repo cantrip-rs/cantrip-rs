@@ -1,0 +1,41 @@
+# Arcanist's Owl, paid with four hybrid W/U from Black Lotus (White) and Mox Sapphire: of the top four, Pacifism is the enchantment Bot1 takes.
+# Grizzly Bears, Mox Jet and an Island go to the bottom in random order; the library goes from six cards to five.
+
+[Bot1 Deck]
+Arcanist's Owl
+Black Lotus
+Mox Sapphire
+Island
+Island
+Island
+Island
+Pacifism
+Grizzly Bears
+Mox Jet
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Arcanist's Owl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Pacifism | Grizzly Bears; Mox Jet; Island)
+
+[Expect]
+Bot1.Battlefield.Arcanist's Owl.Power = 3
+Bot1.Battlefield.Arcanist's Owl.Toughness = 3
+Bot1.Hand.Count = 5
+Bot1.Library = Island; Island; Island; Grizzly Bears; Mox Jet
+Bot1.Library.Count = 5
+Bot1.Revealed = Pacifism
