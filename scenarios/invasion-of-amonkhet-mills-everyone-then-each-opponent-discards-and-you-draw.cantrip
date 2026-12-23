@@ -1,0 +1,66 @@
+# Invasion of Amonkhet enters with three players: each player mills three cards, then each opponent discards a card of their
+# choice, and Bot1 draws one (CR 701.17a, 701.9a). Bot1 discards nothing. Three mana with neither blue nor black, and three
+# with blue alone, do not pay {1}{U}{B}.
+
+[Bot1 Deck]
+Invasion of Amonkhet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Forest
+Swamp
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Swamp
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Amonkhet.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Amonkhet.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Amonkhet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mountain; Swamp; Forest
+Bot1.Hand = Island; Plains; Plains
+Bot2.Graveyard = Memnite; Island; Island; Island
+Bot3.Graveyard = Ornithopter; Island; Island; Island
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 6
+Bot1.Battlefield.Invasion of Amonkhet.Counters.Defense = 4
