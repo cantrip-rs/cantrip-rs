@@ -1,0 +1,49 @@
+# Rootha, Mercurial Artist's ability has no {T}, so she can use it on the turn she enters. Bot1 copies its own Boltwave, a
+# sorcery spell, for {2}. Rootha is returned to her owner's hand as the ability's cost, before the copy is made. Two Boltwaves:
+# 20 to 14.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Island
+Boltwave
+Rootha, Mercurial Artist
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rootha, Mercurial Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rootha, Mercurial Artist.Activate(Stack.Boltwave)
+? Bot1.Mana =
+? Bot1.Hand.Rootha, Mercurial Artist.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Ruby; Mox Ruby
+Bot2.Life = 14
