@@ -521,9 +521,32 @@ pub fn each_opponent_keeps_one_of_each_type(
     kinds: &[CardType],
     among: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
-    let mut doomed = Vec::new();
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != controller).collect();
-    players::each_in_turn(g, &opponents, |g, who| {
+    keep_one_of_each_type(g, &opponents, source, kinds, among)
+}
+
+/// "Each player chooses [one permanent of each of `kinds`] from among the [`among`] permanents they control, then sacrifices
+/// the rest" (CR 701.21a, 101.4): `each_opponent_keeps_one_of_each_type` for every player. Cataclysmic Gearhulk prints it.
+pub fn each_player_keeps_one_of_each_type(
+    g: &mut dyn Game,
+    source: ObjectId,
+    kinds: &[CardType],
+    among: fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    keep_one_of_each_type(g, &players, source, kinds, among)
+}
+
+/// The choices and the sacrifice of the two above, for `players` in the order given.
+fn keep_one_of_each_type(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    source: ObjectId,
+    kinds: &[CardType],
+    among: fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let mut doomed = Vec::new();
+    players::each_in_turn(g, players, |g, who| {
         let theirs: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| among(&g.chars(id))).collect();
         let mut kept: Vec<ObjectId> = Vec::new();
         for &kind in kinds {

@@ -37,6 +37,27 @@ pub fn creature_cards_in_graveyards_in_layers(q: &dyn LayerQuery) -> impl Iterat
     creature_cards(q.state(), move |id| q.chars(id))
 }
 
+/// "Each player puts a creature card [`allowed`] from their graveyard onto the battlefield" (CR 101.4, 110.2a): each in turn
+/// order chooses one from their own graveyard, which is not a target; one with no such card there chooses nothing. Then the
+/// cards chosen enter all at once, each under its chooser's control. Exhume (any creature card) and Crypt Champion ("with mana
+/// value 3 or less") print it.
+pub fn each_player_puts_a_creature_card_onto_the_battlefield(g: &mut dyn Game, source: ObjectId, allowed: fn(&dyn Query, ObjectId) -> bool) -> Result<(), Suspend> {
+    let mut entering = Vec::new();
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::players::each_in_turn(g, &players, |g, player| {
+        let graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
+        let eligible: Vec<ObjectId> = graveyard.iter().copied().filter(|&c| g.chars(c).is(CardType::Creature) && allowed(g, c)).collect();
+        if !eligible.is_empty() {
+            let rule = Selection::listed(Count::Exactly(1), &graveyard, eligible).called("creature card");
+            let chosen = crate::choose::select(g, player, source, Purpose::PutOntoBattlefield, graveyard, rule)?;
+            entering.extend(chosen.into_iter().map(|card| (card, player, false, player)));
+        }
+        Ok(())
+    })?;
+    g.put_all_onto_battlefield_by(&entering, &[])?;
+    Ok(())
+}
+
 fn creature_cards<'a>(s: &'a GameState, chars: impl Fn(ObjectId) -> Chars + 'a) -> impl Iterator<Item = ObjectId> + 'a {
     cards_in_graveyards(s).filter(move |&card| chars(card).is(CardType::Creature))
 }
