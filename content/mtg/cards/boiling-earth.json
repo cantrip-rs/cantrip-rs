@@ -1,0 +1,6 @@
+{
+  "name": "Boiling Earth",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Boiling Earth deals 1 damage to each creature your opponents control.\nAwaken 4—{6}{R} (If you cast this spell for {6}{R}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)"
+}
