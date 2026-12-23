@@ -1,0 +1,11 @@
+{
+  "name": "Bounding Krasis",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Fish Lizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, you may tap or untap target creature.",
+  "keywords": [
+    "Flash"
+  ]
+}
