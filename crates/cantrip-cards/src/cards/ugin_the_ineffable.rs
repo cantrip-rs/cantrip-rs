@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, tokens, top_of_library};
+use cantrip_mechanics::{effects, targets, tokens, top_of_library};
 use cantrip_oracle as oracle;
 
 /// The 2/2 colorless Spirit creature token the +1 makes (CR 111.1, 105.2c): no other printed card makes it.
@@ -46,12 +46,6 @@ fn put_the_exiled_card_into_your_hand(g: &mut dyn Game, item: &StackItem) -> Res
     Ok(())
 }
 
-/// "Target permanent that's one or more colors" (CR 115.1, 105.2): a permanent whose colors, through the layers, are not none -
-/// checked as it is chosen and again as the ability resolves (CR 608.2b). A land is normally colorless (the ruling).
-fn colored_permanent(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if cantrip_mechanics::targets::permanent(q, id) && !q.chars(id).colors.is_empty())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
@@ -60,7 +54,7 @@ pub static CARD: CardDef = CardDef {
             "+1: Exile the top card of your library face down and look at it. Create a 2/2 colorless Spirit creature token. When that token leaves the battlefield, put the exiled card into your hand.",
         ),
         ability(loyalty(-3), effects::destroy_first_target, "\u{2212}3: Destroy target permanent that's one or more colors.")
-            .targets(&[target(colored_permanent)]),
+            .targets(&[target(targets::colored_permanent)]),
     ],
     delayed: &[delayed_trigger(put_the_exiled_card_into_your_hand, "When that token leaves the battlefield, put the exiled card into your hand.")],
     cost_changes: &[colorless_spells_cost_2_less],

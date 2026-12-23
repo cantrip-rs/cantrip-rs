@@ -139,6 +139,7 @@ pub mod ninjutsu;
 pub mod offspring;
 pub mod outlaw;
 pub mod outside;
+pub mod opening_hand;
 pub mod persist;
 pub mod riot;
 pub mod rooms;

@@ -1184,8 +1184,19 @@ pub fn look_at_top_take_some_rest_to_graveyard(g: &mut dyn Game, player: PlayerI
 /// on top in the order the player chooses, the first highest (CR 401.4). "You may put one of those cards back" is `BACK` of 1: Gurmag
 /// Nightwatch, Gutless Plunderer and Sage of Days (3 looked at) print it. Rowan's Grim Search is 4 and 2.
 pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top_put_up_to_back(g, item, N, BACK, DestinationKind::Graveyard)
+}
+
+/// "Look at the top `N` cards of your library. You may put [up to `BACK`] of those cards back on top of your library. Exile the
+/// rest." (CR 701.20, 701.13a) as an ability's whole effect: `look_at_top_put_up_to_back_rest_to_graveyard` with the rest exiled
+/// together, face up. Devourer of Destiny (4 and 1) prints it.
+pub fn look_at_top_put_up_to_back_rest_exiled<const N: usize, const BACK: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top_put_up_to_back(g, item, N, BACK, DestinationKind::Exile)
+}
+
+fn look_at_top_put_up_to_back(g: &mut dyn Game, item: &StackItem, count: usize, back: u32, rest_to: DestinationKind) -> Result<(), Suspend> {
     let player = item.controller;
-    let looked = top_of_library(g, player, N);
+    let looked = top_of_library(g, player, count);
     if looked.is_empty() {
         return Ok(());
     }
@@ -1194,8 +1205,8 @@ pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: 
         source: item.object,
         cards: looked.clone(),
         destinations: vec![
-            Destination { kind: DestinationKind::LibraryTop, min: 0, max: BACK, eligible: looked.clone() },
-            Destination { kind: DestinationKind::Graveyard, min: 0, max: u32::MAX, eligible: looked.clone() },
+            Destination { kind: DestinationKind::LibraryTop, min: 0, max: back, eligible: looked.clone() },
+            Destination { kind: rest_to, min: 0, max: u32::MAX, eligible: looked.clone() },
         ],
         may_shuffle: false,
     };
@@ -1204,7 +1215,11 @@ pub fn look_at_top_put_up_to_back_rest_to_graveyard<const N: usize, const BACK: 
         kept = placements[0].clone();
     }
     let rest: Vec<ObjectId> = looked.into_iter().filter(|c| !kept.contains(c)).collect();
-    g.put_into_graveyard(&rest);
+    if rest_to == DestinationKind::Exile {
+        g.exile_all(&rest);
+    } else {
+        g.put_into_graveyard(&rest);
+    }
     g.arrange_library(player, &kept, &[]);
     Ok(())
 }

@@ -1963,6 +1963,32 @@ pub fn an_opponent_casts_a_spell(q: &dyn Query, me: &Asker, event: &Event) -> Op
     }
 }
 
+/// A trigger about a spell ("counter it", `StackItem::subject`) that also names the player who cast it ("that player"), fixed as it
+/// was cast (CR 603.2, 603.7c): what `effects::counter_that_spell_unless_that_player_pays` reads.
+pub(crate) fn about_the_spell_and_its_caster(spell: ObjectId, player: PlayerId) -> Option<Fired> {
+    Some(Fired { subject: Target::Object(spell), data: [u32::from(player.0), u32::MAX] })
+}
+
+/// "Whenever a player casts a spell, counter it [unless that player ...]" (CR 603.2, 601.2i): any player's spell cast, not one copied
+/// (CR 707.10), about the spell and its caster (`about_the_spell_and_its_caster`). Nether Void and Planar Chaos print it.
+pub fn a_player_casts_a_spell_about_it(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::SpellCast { spell, player, .. } => about_the_spell_and_its_caster(spell, player),
+        _ => None,
+    }
+}
+
+/// "Whenever an opponent casts a spell, [do something to] it" (CR 603.2, 601.2i): `an_opponent_casts_a_spell`, about the spell and
+/// its caster (`about_the_spell_and_its_caster`). Chancellor of the Annex prints it.
+pub fn an_opponent_casts_a_spell_about_it(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::SpellCast { spell, player, .. } if q.state().opponents(me.controller).any(|o| o == player) => {
+            about_the_spell_and_its_caster(spell, player)
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever an opponent casts a noncreature spell" (CR 603.2, 601.2i): `an_opponent_casts_a_spell` of a spell that is not a
 /// creature as it stands on the stack, so an artifact creature spell is not one (the 2016-09-20 Kambal ruling). The trigger is
 /// about the player who cast it ("that player", `StackItem::subject`). Mystic Remora and Kambal, Consul of Allocation print it.

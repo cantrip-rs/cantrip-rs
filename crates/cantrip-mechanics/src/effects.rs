@@ -2484,6 +2484,18 @@ pub fn counter_first_target_unless_pays<const N: u8>(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "Counter it unless that player pays {N}" (CR 118.12a, 701.6a) of the spell a trigger is about, asked of the player who cast it
+/// (`triggers::about_the_spell_and_its_caster`), who may make mana for it while asked. Nether Void (3) and both abilities of
+/// Chancellor of the Annex (1) print it.
+pub fn counter_that_spell_unless_that_player_pays<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = item.subject.object() else { return Ok(()) };
+    let payer = PlayerId(item.data[0] as u8);
+    if !g.may_pay_worded(g.item_asker(item, payer), spell, Cost::mana(generic(N)), crate::countered_unless_paid(item.subject))? {
+        g.counter(spell);
+    }
+    Ok(())
+}
+
 /// "Target player discards N cards": their choice (CR 701.9), the player being the first target. Nothing if that player is
 /// no longer a legal target as it resolves (CR 608.2b): a modal spell whose other mode's target is still legal resolves
 /// without it (Kolaghan's Command). Demonic Pact ("target opponent"), Kolaghan's Command and Armus, Skin of Evil print it.
@@ -3501,7 +3513,8 @@ pub fn return_first_target_to_hand_then_plus_one_counter_on_this(g: &mut dyn Gam
     Ok(())
 }
 
-/// "Exile [up to one] target [object]" (CR 701.13a, 608.2b): Sela, Tal Shiar Paradox, Exorcise and Soul-Guide Lantern.
+/// "Exile [up to one] target [object]" (CR 701.13a, 608.2b): Sela, Tal Shiar Paradox, Exorcise, Devourer of Destiny and Soul-Guide
+/// Lantern.
 pub fn exile_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::exile_target(g, item, 0);
     Ok(())

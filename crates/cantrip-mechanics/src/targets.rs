@@ -1595,6 +1595,21 @@ fn creature_card_in_an_opponents_graveyard_filter(q: &dyn Query, asker: &Asker, 
 /// than the ability's controller. Borg Queen, Perfection Manifest and Puppeteer Clique print it.
 pub const CREATURE_CARD_IN_AN_OPPONENTS_GRAVEYARD: TargetSpec = target(creature_card_in_an_opponents_graveyard_filter);
 
+fn instant_or_sorcery_card_in_an_opponents_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_an_opponents_graveyard(q, asker, t) && card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery])
+}
+
+/// "Target instant or sorcery card from an opponent's graveyard" (CR 115.1, 404.1): one in the graveyard of a player other than
+/// the ability's controller. Chancellor of the Spires prints it.
+pub const INSTANT_OR_SORCERY_CARD_IN_AN_OPPONENTS_GRAVEYARD: TargetSpec = target(instant_or_sorcery_card_in_an_opponents_graveyard_filter);
+
+/// "Target permanent that's one or more colors" (CR 115.1, 105.2): a permanent, any controller's, whose colors, through the layers,
+/// are not none - checked as it is chosen and again as the ability resolves (CR 608.2b). A land is normally colorless. Ugin, the
+/// Ineffable, Ugin, Eye of the Storms ("up to one") and Devourer of Destiny print it.
+pub fn colored_permanent(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if permanent(q, id) && !q.chars(id).colors.is_empty())
+}
+
 fn creature_card_exiled_with_this_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if q.chars(id).is(CardType::Creature) && q.exiled_with(q.linked_to(asker)).contains(&id))
 }

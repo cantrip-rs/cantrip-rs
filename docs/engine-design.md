@@ -5007,6 +5007,17 @@ Ulamog). A companion is below. The
 benchmark is unchanged within the noise (2026-10-16, alternating: 57.4 (an outlier), 12.06, 14.10 us before and 13.87,
 12.45, 11.12 us after).
 
+### Actions with an opening hand
+
+After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
+103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the
+Leylines, Gemstone Caverns). `CardDef::opening_reveal` is a card that may be revealed (CR 103.6b: the Chancellors, Sphinx of
+Foresight, Devourer of Destiny): each copy is asked about once, shown to every player, and stays in the hand, and the function
+it names sets up what the card says. That is a delayed triggered ability controlled by the player who revealed the card (CR
+603.7g), which doesn't look at the card again. `cantrip_mechanics::opening_hand` has the four the cards print. "When each
+opponent casts their first spell of the game" is one `DelayedWhen::WhenEvent` ability for each opponent, made about that player
+(`Delayed::watched_player`) and used up by the spell.
+
 ### Companion
 
 Companion (CR 702.139) is a keyword ability that functions outside the game. A card with it declares its condition,
