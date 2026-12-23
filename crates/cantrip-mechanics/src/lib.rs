@@ -202,6 +202,7 @@ pub mod sneak;
 pub mod solved;
 pub mod spectacle;
 pub mod surge;
+pub mod sweep;
 pub mod spent;
 pub mod suspend;
 pub mod teamwork;

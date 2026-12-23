@@ -30,16 +30,10 @@ fn exile_and_drain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "This creature phases out" (CR 702.26b): it phases in during its controller's next untap step.
-fn phase_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.phase_out(&[item.object]);
-    Ok(())
-}
-
 pub static BACK: CardDef = CardDef {
     abilities: &[
         triggered(triggers::THIS_ATTACKS, exile_and_drain, "Whenever this creature attacks, you may exile a creature card from your graveyard. If you do, each opponent loses X life and you gain X life, where X is the number of creature cards exiled with this creature."),
-        ability(cost("{4}"), phase_out, "{4}: This creature phases out."),
+        ability(cost("{4}"), effects::this_phases_out, "{4}: This creature phases out."),
     ],
     ..oracle::CREEPING_INN
 };
