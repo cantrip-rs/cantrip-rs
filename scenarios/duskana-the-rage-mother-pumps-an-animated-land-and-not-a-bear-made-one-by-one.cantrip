@@ -1,0 +1,58 @@
+# Base power and toughness are what the effects that set them leave (CR 208.4b, 613.4b), not what is printed. Mutavault has become a
+# 2/2 creature, so it gets +3/+3 as it attacks. Diminish has given Runeclaw Bear base power and toughness 1/1, so it gets nothing.
+# Duskana entered with no 2/2 on the battlefield and drew nothing. Bot2 takes 5 and 1.
+
+[Bot1 Deck]
+Mutavault
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Black Lotus
+Duskana, the Rage Mother
+Runeclaw Bear
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Diminish
+Island x18
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Duskana, the Rage Mother.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Runeclaw Bear
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: Add {C})
+Bot1.Hand.Runeclaw Bear.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+[T3 Bot1.BeginCombat]
+Bot2.Hand.Diminish.Cast(Bot1.Battlefield.Runeclaw Bear)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Mutavault > Bot2; Runeclaw Bear > Bot2)
+? Stack.Count = 1
+[T3 Bot1.Blockers]
+? Bot1.Battlefield.Mutavault.Power = 5
+? Bot1.Battlefield.Mutavault.Toughness = 5
+? Bot1.Battlefield.Runeclaw Bear.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 14

@@ -1,0 +1,51 @@
+# "Draw a card for each creature you control with base power and toughness 2/2" is counted as the ability resolves (CR 608.2h):
+# Bot1 controls two such creatures as Duskana enters, Bot2 destroys Bear Cub with Lightning Bolt in response, and Bot1 draws one
+# card, not two.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Black Lotus
+Runeclaw Bear
+Bear Cub
+Duskana, the Rage Mother
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Hand.Bear Cub.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Duskana, the Rage Mother.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bear Cub)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main2]
+? Bot1.Hand = Island
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island
+Bot2.Graveyard = Lightning Bolt
