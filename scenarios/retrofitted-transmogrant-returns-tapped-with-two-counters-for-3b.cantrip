@@ -1,0 +1,75 @@
+# Retrofitted Transmogrant is cast on turn 1 for {B} from Swamp and killed by a Lightning Bolt on turn 2 (CR 120.3, 704.5g):
+# 3 damage to a 1/1. Its ability is "{3}{B}: Return this card from your graveyard to the battlefield tapped with two +1/+1
+# counters on it." (CR 113.6m, 602.2). On turns 3 and 5 Bot1 has too few lands (Cost: short), and on turn 7 it pays {3}{B}
+# with Swamp and three Islands. It returns tapped as a 3/3 (1/1 with two +1/+1 counters, CR 122.6), and the pool is empty
+# afterwards (CR 106.4). From the battlefield the ability is not offered.
+
+[Bot1 Deck]
+Swamp
+Retrofitted Transmogrant
+Island x5
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Retrofitted Transmogrant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Retrofitted Transmogrant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Retrofitted Transmogrant.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Retrofitted Transmogrant.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Graveyard.Retrofitted Transmogrant.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 0
+? Bot1.Battlefield.Retrofitted Transmogrant.Tapped = True
+? Bot1.Battlefield.Retrofitted Transmogrant.Power = 3
+? Bot1.Battlefield.Retrofitted Transmogrant.Toughness = 3
+? Bot1.Mana =
+! Bot1.Battlefield.Retrofitted Transmogrant.Activate
+
+[Expect]
+Bot1.Battlefield = Swamp; Island; Island; Island; Retrofitted Transmogrant
+Bot1.Mana =
