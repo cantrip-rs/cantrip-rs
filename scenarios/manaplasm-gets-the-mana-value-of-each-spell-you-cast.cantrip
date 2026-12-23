@@ -1,0 +1,47 @@
+# Manaplasm {2}{G}, 1/1: "Whenever you cast a spell, this creature gets +X/+X until end of turn, where X is that spell's mana value." On turn 3
+# Bot1 casts Mox Jet (mana value 0): Manaplasm stays 1/1. Then it casts Llanowar Elves (mana value 1): Manaplasm is 2/2 until end of turn.
+
+[Bot1 Deck]
+Manaplasm
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Llanowar Elves
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Manaplasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+? Bot1.Battlefield.Manaplasm.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Manaplasm.Power = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Manaplasm.Toughness = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Manaplasm.Power = 2
+Bot1.Battlefield.Manaplasm.Toughness = 2
