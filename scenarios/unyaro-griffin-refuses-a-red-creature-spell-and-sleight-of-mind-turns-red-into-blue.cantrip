@@ -1,0 +1,64 @@
+# Unyaro Griffin, "Counter target red instant or sorcery spell": Bot2's Raging Goblin is red but a creature spell, and is refused
+# (CR 115.1). After Sleight of Mind has changed "red" to "blue" (CR 612.2), Lightning Bolt is refused and Ancestral Recall is
+# countered.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Unyaro Griffin
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Raging Goblin
+Lightning Bolt
+Ancestral Recall
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unyaro Griffin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+! Bot1.Battlefield.Unyaro Griffin.Activate(Stack.Raging Goblin)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Unyaro Griffin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Unyaro Griffin.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+? Bot2.Hand.Count = 2
+Bot1.Battlefield.Unyaro Griffin.Activate(Stack.Ancestral Recall)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Hand.Count = 2
+Bot1.Battlefield.Unyaro Griffin = (absent)
+Bot2.Graveyard = Ancestral Recall; Lightning Bolt

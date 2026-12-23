@@ -1,0 +1,11 @@
+{
+  "name": "Unyaro Griffin",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Griffin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nSacrifice this creature: Counter target red instant or sorcery spell.",
+  "keywords": [
+    "Flying"
+  ]
+}
