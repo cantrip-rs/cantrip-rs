@@ -1,0 +1,68 @@
+# Bot2's Lightning Bolt kills Bot1's animated Treetop Village on turn 5, so a land card is in Bot1's graveyard. On turn 9
+# Hostile Desert (on the battlefield since turn 7) pays {2} from two Forests and exiles Treetop Village from the graveyard as
+# its other cost, becoming a 3/4 Elemental that attacks: Bot2 takes 3 (20 to 17). On turn 11 it is only a land again.
+
+[Bot1 Deck]
+Treetop Village
+Hostile Desert
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Actions]
+Bot1.Hand.Treetop Village.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Treetop Village.Activate(Ability: {1}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Treetop Village)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Treetop Village
+[T7 Bot1.Main1]
+Bot1.Hand.Hostile Desert.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Hostile Desert.Activate(Ability: {2})
+Bot1.Choose(Treetop Village)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Hostile Desert.Types = Land; Creature
+? Bot1.Battlefield.Hostile Desert.Subtypes = Desert; Elemental
+? Bot1.Battlefield.Hostile Desert.Power = 3
+? Bot1.Battlefield.Hostile Desert.Toughness = 4
+? Bot1.Graveyard = 
+? Exile = Treetop Village
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Hostile Desert > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 17
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Hostile Desert.Types = Land
+
+[Expect]
+Turn = 11
+Bot2.Life = 17
+Bot1.Battlefield.Hostile Desert.Types = Land
