@@ -1,0 +1,8 @@
+{
+  "name": "Malik, Grim Manipulator",
+  "manaCost": "{2}{R}{W}{B}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When Malik, Grim Manipulator enters, you and target opponent each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures.\nWhenever an opponent sacrifices a creature, you create a Treasure token."
+}
