@@ -1,0 +1,90 @@
+# Bjorna, Nightfall Alchemist: "{T}, Sacrifice an artifact: deals 1 damage to target creature. Goad that creature." (CR 602.2, 701.21,
+# 120.3, 701.15a). Turn 5: a land is refused as the target and a non-artifact as the sacrifice; then Bjorna taps, sacrifices Mox Ruby
+# and deals 1 to Grizzly Bears (2/2 survives), which is goaded by Bot1. A second activation the same turn is refused (tapped). Turn 7:
+# Bjorna, untapped, targets herself and the Bears' goad has ended (until Bot1's next turn). Turn 9: Bjorna sacrifices Ornithopter and
+# kills Llanowar Elves (1/1) with the damage.
+
+[Bot1 Deck]
+Island
+Mountain
+Bjorna, Nightfall Alchemist
+Ornithopter
+Mox Ruby
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bjorna, Nightfall Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Bjorna, Nightfall Alchemist.Activate(Bot1.Battlefield.Mountain)
+! Bot1.Battlefield.Bjorna, Nightfall Alchemist.Activate(Target: Bot2)
+Bot1.Battlefield.Bjorna, Nightfall Alchemist.Activate(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Choose(Island)
+Bot1.Choose(Mox Ruby)
+? Bot1.Battlefield.Bjorna, Nightfall Alchemist.Tapped = true
+! Bot1.Battlefield.Bjorna, Nightfall Alchemist.Activate(Bot1.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Graveyard = Mox Ruby
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+Bot1.Battlefield.Bjorna, Nightfall Alchemist.Activate(Bot1.Battlefield.Bjorna, Nightfall Alchemist)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bjorna, Nightfall Alchemist.GoadedBy = Bot1
+? Bot1.Battlefield.Bjorna, Nightfall Alchemist.Toughness = 3
+? Bot1.Graveyard = Mox Pearl; Mox Ruby
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Bjorna, Nightfall Alchemist.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves
+? Bot1.Graveyard = Ornithopter; Mox Pearl; Mox Ruby
