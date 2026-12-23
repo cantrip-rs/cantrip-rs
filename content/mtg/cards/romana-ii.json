@@ -1,0 +1,11 @@
+{
+  "name": "Romana II",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Time Lord Scientist",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\n{1}, {T}: Create a tapped token that's a copy of target token that entered this turn.\nDoctor's companion (You can have two commanders if the other is the Doctor.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
