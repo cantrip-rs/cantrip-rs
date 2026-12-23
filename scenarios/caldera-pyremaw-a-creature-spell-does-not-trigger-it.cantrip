@@ -1,0 +1,47 @@
+# Caldera Pyremaw only triggers on an instant or sorcery spell: Bot1 casts Memnite (an artifact creature spell) instead. No trigger
+# goes on the stack, so there is no counter and no damage: Pyremaw stays a 3/3 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Caldera Pyremaw
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Mountain x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Caldera Pyremaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Caldera Pyremaw.Power = 3
+Stack.Count = 0

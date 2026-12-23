@@ -1,0 +1,65 @@
+# Caldera Pyremaw (3/3): Bot2 returns it to hand with its trigger on the stack. No counter is put on it, and it deals 3, its
+# power as it last existed on the battlefield (the ruling of 2025-04-04): Bot2 goes to 17. On turn 2 Bot2's own instant
+# triggered nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Caldera Pyremaw
+Dark Ritual
+Forest x12
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Unsummon
+Memnite
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Caldera Pyremaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+? Stack = Unsummon
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Caldera Pyremaw)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Caldera Pyremaw.Power = 3

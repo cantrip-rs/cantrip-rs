@@ -1,0 +1,52 @@
+# Caldera Pyremaw (3/3 Flying) attacks Bot2. Bot2's only creature, Memnite (no flying, no reach), cannot block it: the block is refused,
+# and the Pyremaw's 3 combat damage reaches Bot2, which goes from 20 to 17. The Pyremaw has no counter: no instant was cast.
+
+[Bot1 Deck]
+Caldera Pyremaw
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain x20
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Caldera Pyremaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Caldera Pyremaw > Bot2)
+! Bot2.Block(Memnite > Caldera Pyremaw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Stack.Count = 0
