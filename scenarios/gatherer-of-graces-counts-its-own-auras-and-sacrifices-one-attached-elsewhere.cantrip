@@ -1,0 +1,68 @@
+# Gatherer of Graces: "+1/+1 for each Aura attached to it" (CR 613.4c): with two Unholy Strengths (+2/+1 each) it is 1/2 +2/+2 +4/+2 = 7/6 on turn 5, and the Holy Strength on Memnite is not counted.
+# "Sacrifice an Aura" takes any Aura Bot1 controls (ruling 2006-02-01): the one on Memnite pays on turn 6, so the Gatherer regenerates from Murder and is still 7/6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Jet
+Gatherer of Graces
+Memnite
+Holy Strength
+Unholy Strength
+Unholy Strength
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Mox Jet
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Gatherer of Graces.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Gatherer of Graces)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Gatherer of Graces)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gatherer of Graces.Power = 7
+? Bot1.Battlefield.Gatherer of Graces.Toughness = 6
+[T6 Bot2.Main1]
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Gatherer of Graces)
+Bot1.Battlefield.Gatherer of Graces.Activate
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Holy Strength)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Gatherer of Graces.Tapped = true
+Bot1.Battlefield.Gatherer of Graces.Power = 7
+Bot1.Battlefield.Gatherer of Graces.Toughness = 6
+Bot1.Graveyard = Holy Strength
