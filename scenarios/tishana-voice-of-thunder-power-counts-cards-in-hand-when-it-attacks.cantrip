@@ -1,0 +1,37 @@
+# Tishana, Voice of Thunder: "Tishana's power and toughness are each equal to the number of cards in your hand." Cast on turn 1 with
+# Black Lotus (green), Black Lotus (blue) and Mox Sapphire. Hand after the ETB draw: four (three Islands and the draw). Turn 3 draw makes five,
+# so Tishana attacks as a 5/5 and Bot2, with no creature to block, goes to 15. A count one lower would give 16.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Tishana, Voice of Thunder
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tishana, Voice of Thunder.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tishana, Voice of Thunder > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 5

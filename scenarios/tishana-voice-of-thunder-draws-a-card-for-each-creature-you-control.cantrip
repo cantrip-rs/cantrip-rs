@@ -1,0 +1,29 @@
+# Tishana, Voice of Thunder: "When Tishana enters, draw a card for each creature you control." Cast with Black Lotus (green), Black Lotus (blue) and
+# Mox Sapphire for {5}{G}{U}. Tishana is the only creature when its trigger resolves, so Bot1 draws one. Hand: three Islands, then the draw: four.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Tishana, Voice of Thunder
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tishana, Voice of Thunder.Cast
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 4

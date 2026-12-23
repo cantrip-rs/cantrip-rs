@@ -1,0 +1,34 @@
+# Tishana, Voice of Thunder: "You have no maximum hand size." Bot1 casts Tishana on turn 1 (four cards left after its ETB draw: three Islands and
+# one draw). Bot1 then draws on turns 3, 5, 7 and 9 and plays nothing else, so at its cleanup on turn 9 it holds eight cards and discards none.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Tishana, Voice of Thunder
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tishana, Voice of Thunder.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+[T7 Bot1.Main1]
+[T9 Bot1.Main1]
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 8
