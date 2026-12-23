@@ -23,11 +23,6 @@ fn opponent_discards_a_land_card(q: &dyn Query, me: &Asker, event: &Event) -> Op
     }
 }
 
-fn create_bat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::BAT, 1)?;
-    Ok(())
-}
-
 /// "Activate only if a player has one or fewer cards in hand": any player's hand, an opponent's too.
 fn a_player_has_one_or_fewer_cards_in_hand(q: &dyn Query, _: &Asker) -> bool {
     let state = q.state();
@@ -47,7 +42,7 @@ pub static BACK: CardDef = CardDef {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ATTACKS, each_opponent_discards, "Whenever Aclazotz attacks, each opponent discards a card. For each opponent who can't, you draw a card."),
-        triggered(when_asked(EventMask::DISCARDED, opponent_discards_a_land_card), create_bat, "Whenever an opponent discards a land card, create a 1/1 black Bat creature token with flying."),
+        triggered(when_asked(EventMask::DISCARDED, opponent_discards_a_land_card), tokens::create_bats::<1>, "Whenever an opponent discards a land card, create a 1/1 black Bat creature token with flying."),
         triggered(THIS_DIES, effects::return_it_tapped_and_transformed, "When Aclazotz dies, return it to the battlefield tapped and transformed under its owner's control."),
     ],
     back: Some(&BACK),

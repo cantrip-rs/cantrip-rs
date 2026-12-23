@@ -4,15 +4,10 @@ use cantrip_mechanics::tokens;
 use cantrip_mechanics::triggers::THIS_ENTERS_OR_DIES;
 use cantrip_oracle as oracle;
 
-fn make_bat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::BAT, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         battle_cry::TRIGGER,
-        triggered(THIS_ENTERS_OR_DIES, make_bat, "When this creature enters or dies, create a 1/1 black Bat creature token with flying."),
+        triggered(THIS_ENTERS_OR_DIES, tokens::create_bats::<1>, "When this creature enters or dies, create a 1/1 black Bat creature token with flying."),
     ],
     ..oracle::SANGUINE_EVANGELIST
 };

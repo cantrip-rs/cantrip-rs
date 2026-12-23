@@ -1760,6 +1760,14 @@ pub static BAT: CardDef = CardDef {
     ..token!(Bat)
 };
 
+/// "Create `COUNT` 1/1 black Bat creature tokens with flying" (CR 111.1) for the ability's controller: the card file lists
+/// `tokens::BAT` in its `EXTRA`. Lunar Convocation, Sanguine Evangelist and Aclazotz, Deepest Betrayal (one) and Belfry Spirit
+/// (two) print it.
+pub fn create_bats<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &BAT, COUNT)?;
+    Ok(())
+}
+
 /// The 1/1 black Rat creature token (CR 111.1). Rat King, Verminister and Revenge of the Rats make it; the card file lists it
 /// in its `EXTRA`.
 pub static RAT: CardDef = CardDef {
@@ -1867,6 +1875,14 @@ pub static WHITE_BLACK_FLYING_SPIRIT: CardDef = CardDef {
     text: "Flying",
     ..token!(Spirit)
 };
+
+/// "Create a 1/1 white and black Spirit creature token with flying" (CR 111.1) for the ability's controller: the card file lists
+/// `tokens::WHITE_BLACK_FLYING_SPIRIT` in its `EXTRA`. Teysa, Opulent Oligarch, Kaya, Spirits' Justice and Knight of the Last
+/// Breath print it; afterlife's are the keyword's own (`afterlife::trigger`).
+pub fn create_a_white_and_black_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WHITE_BLACK_FLYING_SPIRIT, 1)?;
+    Ok(())
+}
 
 /// The X/X blue Spirit creature token with flying, its size given as it is made (`create_sized`). Unwilling Vessel and Misty
 /// Salon make it.

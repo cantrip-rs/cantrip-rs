@@ -30,11 +30,6 @@ fn clue_you_control_put_into_graveyard(q: &dyn Query, me: &Asker, event: &Event)
     }
 }
 
-fn create_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::WHITE_BLACK_FLYING_SPIRIT, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -44,7 +39,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             when_asked(EventMask::ZONE_CHANGE, clue_you_control_put_into_graveyard),
-            create_spirit,
+            tokens::create_a_white_and_black_spirit,
             "Whenever a Clue you control is put into a graveyard from the battlefield, create a 1/1 white and black Spirit creature token with flying. This ability triggers only once each turn.",
         )
         .triggers_each_turn(1),
