@@ -1,0 +1,44 @@
+# Dread Statuary is on the battlefield untapped from turn 1. On turn 9 four Plains pay its {4} animation cost, and it attacks as
+# a 4/2 colourless artifact Golem creature. Bot2 takes 4 (20 to 16). On turn 11 it is only a land again.
+
+[Bot1 Deck]
+Dread Statuary
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dread Statuary.Play
+? Bot1.Battlefield.Dread Statuary.Tapped = False
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Dread Statuary.Activate(Ability: {4})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Dread Statuary.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Dread Statuary.Subtypes = Golem
+? Bot1.Battlefield.Dread Statuary.Colors = (absent)
+? Bot1.Battlefield.Dread Statuary.Power = 4
+? Bot1.Battlefield.Dread Statuary.Toughness = 2
+Bot1.Attack(Dread Statuary > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 16
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Dread Statuary.Types = Land
+
+[Expect]
+Turn = 11
+Bot2.Life = 16
+Bot1.Battlefield.Dread Statuary.Types = Land

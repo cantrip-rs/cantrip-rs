@@ -1,0 +1,35 @@
+# Artificial Evolution replaces Golem with Elf in Dread Statuary's text, so its ability makes it a 4/2 Elf artifact creature (CR
+# 612.2).
+
+[Bot1 Deck]
+Dread Statuary
+Artificial Evolution
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dread Statuary.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Dread Statuary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Elf)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Dread Statuary.Activate(Ability: {4})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dread Statuary.Types = Land; Artifact; Creature
+Bot1.Battlefield.Dread Statuary.Subtypes = Elf
+Bot1.Battlefield.Dread Statuary.Power = 4
