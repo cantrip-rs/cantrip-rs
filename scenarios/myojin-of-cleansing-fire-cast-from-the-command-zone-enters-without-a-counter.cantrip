@@ -1,0 +1,44 @@
+# Myojin of Cleansing Fire is cast, but from the command zone and not from Bot1's hand, so it enters without a divinity counter
+# and its ability can't be paid for. Memnite survives.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Myojin of Cleansing Fire
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Plains
+Memnite
+Plains x35
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Myojin of Cleansing Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Myojin of Cleansing Fire.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl; Memnite; Myojin of Cleansing Fire

@@ -1,0 +1,56 @@
+# Myojin of Cleansing Fire destroys all other creatures, Bot1's own Memnite too. Its divinity counter was the cost, so it no
+# longer has indestructible: Bot2's Wrath of God destroys it.
+
+[Bot1 Deck]
+Myojin of Cleansing Fire
+Black Lotus x2
+Mox Pearl
+Plains
+Memnite
+Island x20
+
+[Bot2 Deck]
+Wrath of God
+Black Lotus
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Myojin of Cleansing Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Myojin of Cleansing Fire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Plains; Mox Pearl; Myojin of Cleansing Fire
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl
+Bot1.Graveyard = Myojin of Cleansing Fire; Memnite; Black Lotus; Black Lotus

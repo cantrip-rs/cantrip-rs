@@ -1,0 +1,8 @@
+{
+  "name": "Myojin of Cleansing Fire",
+  "manaCost": "{5}{W}{W}{W}",
+  "type": "Legendary Creature — Spirit",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Myojin of Cleansing Fire enters with a divinity counter on it if you cast it from your hand.\nMyojin of Cleansing Fire has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Cleansing Fire: Destroy all other creatures."
+}
