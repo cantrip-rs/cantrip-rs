@@ -1,0 +1,8 @@
+{
+  "name": "Graven Abomination",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Horror",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, exile target card from defending player's graveyard."
+}
