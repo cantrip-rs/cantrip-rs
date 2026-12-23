@@ -1845,6 +1845,29 @@ pub fn shuffle_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
     g.shuffle(player);
 }
 
+const SHUFFLE_TARGETS_IN: Question = Question::new(
+    "ShuffleIntoLibrary",
+    "shuffle the targeted cards from your graveyard into your library?",
+    "If you don't, they stay in your graveyard",
+    "Shuffle them in",
+    "Leave them",
+);
+
+/// "You may shuffle up to [N] target cards from your graveyard into your library": every target from slot `first` on that is
+/// still in the graveyard goes in at once. The "may" is asked as it resolves, and a yes shuffles the library even when none was
+/// targeted or, with another target still legal, none is there any more (CR 701.24c-d). Cathartic Parting and Ghostly
+/// Castigator (the back of Covetous Castaway) print it.
+pub fn may_shuffle_targets_into_your_library(g: &mut dyn Game, item: &StackItem, first: usize) -> Result<(), Suspend> {
+    let you = item.controller;
+    let cards: Vec<ObjectId> = (first..item.target_count as usize).filter_map(|slot| crate::targets::object(g, item, slot)).collect();
+    if !crate::effects::ask_may(g, you, item.object, Purpose::Ask(&SHUFFLE_TARGETS_IN))? {
+        return Ok(());
+    }
+    g.put_into_library(&cards, LibraryPlace::Top);
+    g.shuffle(you);
+    Ok(())
+}
+
 /// "Put target card from a graveyard on the bottom of its owner's library" (CR 400.3): the first target goes there as the
 /// ability resolves, if it is still the card that was targeted (CR 608.2b); the library it joins is its owner's, whatever
 /// graveyard it was in. Paradox Shaper (a card from your graveyard) and Sundering Archaic (from a graveyard) print it, Blade of
