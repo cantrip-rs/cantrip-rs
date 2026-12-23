@@ -1,0 +1,59 @@
+# Topography Tracker: the Map's explore of Memnite is replaced by a second explore. The first reveals a Plains and the second an Island:
+# both are lands, so both go to hand and neither puts a counter on Memnite.
+
+[Bot1 Deck]
+Forest
+Memnite
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Topography Tracker
+Island
+Island
+Plains
+Island
+Island x12
+
+[Bot2 Deck]
+Island x7
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topography Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Map Token.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Count = 6
+Bot1.Revealed = Plains; Island
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
+Stack.Count = 0

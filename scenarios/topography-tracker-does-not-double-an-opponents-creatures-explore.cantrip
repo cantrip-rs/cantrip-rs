@@ -1,0 +1,62 @@
+# Topography Tracker: "If a creature you control would explore, instead it explores, then it explores again." Bot1 controls the Tracker; Bot2's Emissary of Sunrise
+# explores on Bot2's turn 2 (its enter trigger). Bot1's Tracker does not replace an explore by an opponent's creature: Bot2 reveals ONE card
+# (an Island, a land, to hand), so its library goes from 19 after the draw to 18. A replacement that ignores the controller would make it 17.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Topography Tracker
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Emissary of Sunrise
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Topography Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Emissary of Sunrise.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Library.Count = 18
+Bot2.Battlefield.Emissary of Sunrise.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
