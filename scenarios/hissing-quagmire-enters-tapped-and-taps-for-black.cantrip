@@ -1,0 +1,25 @@
+# Hissing Quagmire enters tapped on turn 1, untaps on turn 3, and taps for {B} as an ordinary land.
+
+[Bot1 Deck]
+Hissing Quagmire
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hissing Quagmire.Play
+? Bot1.Battlefield.Hissing Quagmire.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hissing Quagmire.Activate(Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Hissing Quagmire.Types = Land
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Hissing Quagmire.Types = Land
+Bot2.Life = 20

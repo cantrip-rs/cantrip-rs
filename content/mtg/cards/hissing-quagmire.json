@@ -1,0 +1,5 @@
+{
+  "name": "Hissing Quagmire",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {B} or {G}.\n{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land."
+}
