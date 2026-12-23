@@ -1,0 +1,31 @@
+# Every opponent may take the damage: Bot2 and Bot3 both do and go to 16, though the first yes is already enough to have the Devil sacrificed.
+
+[Bot1 Deck]
+Mountain
+Vexing Devil
+Mountain x15
+
+[Bot2 Deck]
+Island x15
+
+[Bot3 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vexing Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Accept
+Bot3.Accept
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Graveyard = Vexing Devil
