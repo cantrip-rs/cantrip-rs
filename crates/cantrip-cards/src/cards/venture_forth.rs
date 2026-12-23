@@ -10,7 +10,9 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(land) = land {
         g.put_onto_battlefield(land, you, false)?;
     }
-    library::rest_of_exiled_to_bottom_in_random_order(g, &exiled);
+    // "That card" is none of "the rest": one that can't enter the battlefield stays in exile (CR 101.2, 608.2c).
+    let rest: Vec<ObjectId> = exiled.into_iter().filter(|&card| Some(card) != land).collect();
+    library::rest_of_exiled_to_bottom_in_random_order(g, &rest);
     g.end_sentence();
     suspend::exile_with_time_counters(g, item.object, 3);
     Ok(())

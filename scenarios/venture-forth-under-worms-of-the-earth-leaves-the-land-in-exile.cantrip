@@ -1,0 +1,48 @@
+# Venture Forth under Worms of the Earth: the land can't enter, so it stays in exile; only the Memnites are "the rest".
+
+[Bot1 Deck]
+Venture Forth
+Black Lotus
+Mox Emerald
+Memnite x4
+Mountain x1
+Memnite x2
+Island
+Swamp x10
+
+[Bot2 Deck]
+Worms of the Earth
+Black Lotus
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Worms of the Earth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Neither)
+Bot2.Modes(Neither)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Venture Forth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Venture Forth; Island
+Bot1.Library.Count = 12
