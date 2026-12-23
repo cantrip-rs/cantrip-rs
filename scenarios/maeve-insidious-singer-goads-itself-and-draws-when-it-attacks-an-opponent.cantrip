@@ -1,0 +1,47 @@
+# Maeve, Insidious Singer: "{2}{U}: Goad target creature. Whenever that creature attacks one of your opponents this turn, you draw a
+# card." (CR 701.15a, 603.7b). Bot1 casts Maeve on turn 3 with Black Lotus and an Island (cost {2}{U}{U}). On turn 5 it pays {2}{U}
+# with three Islands to goad Maeve herself. A goaded creature attacks a player other than its goader if able (CR 701.15b), so Maeve
+# attacks Bot2, and the attack is this turn, so Bot1 draws one card. Bot1's Ornithopter (0/2, flying) attacks too: it is not the
+# goaded creature, so it draws nothing and Bot1 draws exactly one card. Bot2 has no blockers.
+[Bot1 Deck]
+Island
+Black Lotus
+Maeve, Insidious Singer
+Island
+Island
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Maeve, Insidious Singer.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Maeve, Insidious Singer.Activate(Target: Bot1.Battlefield.Maeve, Insidious Singer)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maeve, Insidious Singer.GoadedBy = Bot1
+Bot1.Attack(Maeve, Insidious Singer > Bot2; Ornithopter > Bot2)
+[T5 Bot1.DeclareBlockers]
+[T5 Bot1.CombatDamage]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
