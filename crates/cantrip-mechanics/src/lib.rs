@@ -62,6 +62,7 @@ pub mod graveyards;
 pub mod greatest_power;
 pub mod greatest_toughness;
 pub mod harness;
+pub mod haunt;
 pub mod hexproof_from;
 pub mod keep_creatures;
 pub mod job_select;
