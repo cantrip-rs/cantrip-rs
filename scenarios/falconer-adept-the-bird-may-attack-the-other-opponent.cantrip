@@ -1,0 +1,28 @@
+# Falconer Adept attacks Bot2 and its controller has the Bird enter attacking Bot3 (CR 508.4): Bot2 takes 2 and Bot3 takes 1.
+[Bot1 Deck]
+Black Lotus
+Plains
+Falconer Adept
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Falconer Adept.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Falconer Adept > Bot2)
+Bot1.Target(Bot3)
+? Combat.Attackers = Falconer Adept > Bot2; Bird Token > Bot3
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 19
