@@ -900,8 +900,8 @@ pub(crate) fn most_x(base: ManaCost, per: u32) -> u32 {
 /// The most times `player` could pay `more`, the part of a multikicker's cost beside its mana (`Kicker::extra`, Squad--Exile
 /// four cards from your graveyard, CR 702.33c, 702.157a), in the game as it stands: what the announcement of how many times
 /// is searched up to (CR 601.2b). Each part that takes more with every payment bounds it by what there is for it to take:
-/// - cards exiled from a graveyard or a hand, and cards discarded, by the cards `player` owns in the game, wherever they are,
-///   `spell` apart: a graveyard and a hand hold only their owner's cards (CR 400.3), and nothing a mana ability does makes a
+/// - cards exiled from a graveyard or a hand, put from a hand into a library, and discarded, by the cards `player` owns in
+///   the game, wherever they are, `spell` apart: a graveyard and a hand hold only their owner's cards (CR 400.3), and nothing a mana ability does makes a
 ///   card;
 /// - permanents, the counters removed from among permanents, life and energy, by the permanents on the battlefield, the
 ///   counters on them, the life `player` could pay (CR 119.4) and their energy - only where no mana ability that could be
@@ -914,7 +914,7 @@ pub(crate) fn most_x(base: ManaCost, per: u32) -> u32 {
 /// multikicker. Never past what the 32-bit counts of the cost paid that many times hold (`Cost::times`), more than two billion
 /// of something, which no game played by hand reaches (as `most_x`, KI-164).
 pub(super) fn multikick_most(cx: &Cx, player: PlayerId, spell: ObjectId, more: &Cost, feed: &ManaFeed, mana: u32) -> u32 {
-    let cards_needed = [more.parts.exiled_from_graveyard(), more.parts.exiled_from_hand(), more.parts.discards()];
+    let cards_needed = [more.parts.exiled_from_graveyard(), more.parts.exiled_from_hand(), more.parts.put_into_library_from_hand(), more.parts.discards()];
     let counts = [crate::pay::offer::permanent_parts(more).map(|p| p.n).sum(), more.removes_counters_among(), more.life(), more.energy()];
     let mut most = mana;
     if cards_needed.iter().any(|&k| k > 0) {

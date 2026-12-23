@@ -219,6 +219,27 @@ fn a_hidden_card_a_part_takes_is_moved_at_the_commit() {
     assert!(b.moved(chosen) && !b.moved(b.hand[0]));
 }
 
+/// "Put two cards from your hand on top of your library" (CR 601.2h, 401.4, 400.2): each is moved as the action is committed, the
+/// first chosen ending on top, and too few cards in hand pay nothing (CR 118.3).
+#[test]
+fn cards_put_from_the_hand_on_top_of_the_library_are_moved_at_the_commit() {
+    let cost = put_cards_from_hand_on_top_of_library(2);
+    let mut b = board(&BLANK, &[], &[], &[&ONE, &THREE, &LAND]);
+    let (kept, first, second) = (b.hand[0], b.hand[2], b.hand[1]);
+    b.answers(vec![Answer::Cards(vec![first, second])]);
+    let mut later = b.pay(&cost).expect("paid");
+    assert!(!b.moved(first) && !b.moved(second), "chosen, and still in the hand");
+    commit(&mut cx(&mut b.g), &mut later).expect("committed");
+    let library: Vec<CardId> = b.g.state.library_cards(YOU).map(|id| b.g.state.obj(id).card).collect();
+    assert_eq!(library.len(), 5);
+    assert_eq!(library[..2], [b.g.cards.id_of(&LAND), b.g.cards.id_of(&THREE)]);
+    assert_eq!(b.g.state.zone(Zone::hand(YOU)).to_vec(), [kept]);
+
+    let mut b = board(&BLANK, &[], &[], &[&ONE]);
+    assert!(!b.judged(&cantrip_api::pay::chosen::LIBRARY_TOP_FROM_HAND, 2, &[]).2, "one card is not two");
+    assert!(b.judged(&cantrip_api::pay::chosen::LIBRARY_TOP_FROM_HAND, 1, &[]).2);
+}
+
 /// A card of the graveyard is no hidden one, and is exiled as it is paid.
 #[test]
 fn a_card_everyone_sees_is_taken_as_the_part_is_paid() {

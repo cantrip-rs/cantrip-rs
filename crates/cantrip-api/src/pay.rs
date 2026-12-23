@@ -992,6 +992,11 @@ impl PayParts {
         self.moving(Zones::HAND, Zones::EXILE)
     }
 
+    /// How many cards they put from a hand into a library (`moving`): "Put a card from your hand on top of your library".
+    pub fn put_into_library_from_hand(&self) -> u32 {
+        self.moving(Zones::HAND, Zones::LIBRARY)
+    }
+
     /// How many cards they discard that their payer chooses: "Discard two cards", not "Discard a card at random".
     pub fn chosen_discards(&self) -> u32 {
         self.iter().filter(|p| p.rule.does.discards() && p.rule.does.what == What::Chosen).map(|p| p.cards()).sum()
@@ -1009,8 +1014,8 @@ impl PayParts {
         false
     }
 
-    /// Whether one of them takes cards of a hand, the source's own card apart: a discard, chosen, at random or of the whole hand, or
-    /// an exile from it.
+    /// Whether one of them takes cards of a hand, the source's own card apart: a discard, chosen, at random or of the whole hand, an
+    /// exile from it or a card put from it into a library.
     pub fn takes_from_hand(&self) -> bool {
         self.taking_from(Zones::HAND).next().is_some()
     }

@@ -2112,7 +2112,7 @@ fn takes_a_card(p: &pay::PayPart) -> bool {
 
 /// How many cards of the hand `cost` has to take.
 pub(crate) fn cards_of_hand(cost: &Cost) -> u32 {
-    cost.parts.discards() + cost.parts.exiled_from_hand()
+    cost.parts.discards() + cost.parts.exiled_from_hand() + cost.parts.put_into_library_from_hand()
 }
 
 /// How many cards are in the player's hand, `skip` left out.
