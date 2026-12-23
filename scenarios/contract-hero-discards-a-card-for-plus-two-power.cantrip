@@ -1,0 +1,41 @@
+# Contract Hero attacking on turn 3 may discard a card instead of sacrificing an artifact: it discards an Island (Bot1 graveyard) and gets
+# +2/+0 (4/3), dealing 4 (Bot2 20 -> 16). The Treasure stays on the battlefield.
+# On turn 4 it is 2/3 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Island
+Contract Hero
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Contract Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Contract Hero)
+Bot1.Modes(Discard a card)
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Contract Hero.Power = 4
+? Bot1.Battlefield.Contract Hero.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Contract Hero.Power = 2
+Bot1.Battlefield.Contract Hero.Toughness = 3
+Bot1.Graveyard = Island
+Bot2.Life = 16
