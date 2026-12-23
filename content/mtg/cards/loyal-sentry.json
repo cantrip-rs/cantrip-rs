@@ -1,0 +1,8 @@
+{
+  "name": "Loyal Sentry",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature blocks a creature, destroy that creature and this creature."
+}

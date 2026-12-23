@@ -1,0 +1,25 @@
+# Loyal Sentry blocks Aegis Turtle on turn 4; the trigger destroys the Turtle and the Sentry together, so both are in their graveyards.
+# The Turtle has no power, so the Sentry takes no damage; both destroys happen at the block, before combat damage (CR 509.3b, 701.8a).
+[Bot1 Deck]
+Plains
+Loyal Sentry
+Plains x20
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loyal Sentry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aegis Turtle > Bot1)
+Bot1.Block(Loyal Sentry > Aegis Turtle)
+[T4 Bot2.Main2]
+[Expect]
+Bot2.Graveyard = Aegis Turtle
+Bot1.Graveyard = Loyal Sentry
