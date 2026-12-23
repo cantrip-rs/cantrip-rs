@@ -1,0 +1,42 @@
+# Shu Farmer is refused once Memnite has been declared as an attacker in turn 3, in the second main phase of that turn, and on Bot2's turn 4;
+# it stays untapped and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Shu Farmer
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shu Farmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Shu Farmer.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Shu Farmer.Activate
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Shu Farmer.Activate
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Shu Farmer.Tapped = false
