@@ -1,0 +1,73 @@
+# Fortune Teller's Talent: Bot1 may look at the top card of its library at any time from level 1 on, and may play none of it. At
+# level 2 it may play cards from there "as long as you've cast a spell this turn": Memnite cast before the level counts, and the
+# Forest and Ornithopter are played on turn 3. On turn 5 the Plains is refused until Bot1 casts a spell of its own; Bot2's
+# Lightning Bolt in Bot1's upkeep is not one. On turn 7 a spell on top is refused too.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Sapphire
+Fortune Teller's Talent
+Memnite
+Phyrexian Walker
+Island
+Opt
+Forest
+Ornithopter
+Opt
+Plains
+Opt
+Memnite
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.MayLookAtLibraryTop = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fortune Teller's Talent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.MayLookAtLibraryTop = true
+? Bot2.MayLookAtLibraryTop = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Fortune Teller's Talent.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Forest.Play
+Bot1.Library.Ornithopter.Cast
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 17
+! Bot1.Library.Plains.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Plains.Play
+[T7 Bot1.Main1]
+! Bot1.Library.Memnite.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Fortune Teller's Talent; Island; Memnite; Mox Sapphire; Ornithopter; Phyrexian Walker; Plains; Sol Ring
