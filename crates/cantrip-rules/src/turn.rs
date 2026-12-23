@@ -19,6 +19,15 @@ const BEGIN_ON_BATTLEFIELD: Question = Question::new(
     "Keep it in hand",
 );
 
+/// What a card that may be revealed from an opening hand asks (CR 103.6b): the Chancellors, Sphinx of Foresight.
+const REVEAL_FROM_OPENING_HAND: Question = Question::new(
+    "RevealFromOpeningHand",
+    "Reveal {source} from your opening hand?",
+    "It stays in your hand either way. If you do, its effect happens later",
+    "Reveal it",
+    "Keep it hidden",
+);
+
 /// Shuffles a zone with the state's own generator (Fisher-Yates).
 pub fn shuffle(state: &mut GameState, zone: Zone) {
     let mut cards: Vec<ObjectId> = state.zone(zone).to_vec();
@@ -430,7 +439,11 @@ fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
         DelayedWhen::NextTurnStep { player, after, .. } => s.turn.active == player && s.player(player).turn_began > after,
         // "Until the end of your next turn" ends with that turn, cleanup step and all (CR 514.2, 611.2a).
         DelayedWhen::ThroughNextTurnOf { player, after } => s.turn.active == player && s.player(player).turn_began > after,
-        DelayedWhen::WhenEvent => s.obj(d.watched()).became.is_some(),
+        // One about a player goes on whatever becomes of its source, until that player has left (CR 603.7c, 800.4a).
+        DelayedWhen::WhenEvent => match d.watched_player() {
+            Some(p) => s.player(p).lost,
+            None => s.obj(d.watched()).became.is_some(),
+        },
         // These exact identities cannot leave again once all have changed zones. A phased-out object retains its
         // identity and remains watched (CR 702.26d); the creating source is independent of the watched group.
         DelayedWhen::AnyOfObjectsLeaves => s.members(d.members).iter().all(|&id| s.obj(id).became.is_some()),
@@ -575,9 +588,12 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
 
-    // CR 103.6a: with the hands kept, each player in turn order, the starting player first, may begin the game with cards
-    // of their opening hand on the battlefield.
+    // CR 103.6: with the hands kept, each player in turn order, the starting player first, takes every action their opening hand
+    // allows. A player takes theirs in any order: the reveals are asked first, since a reveal changes nothing the other actions
+    // look at, while beginning the game with Gemstone Caverns exiles a card that could have been revealed.
     for &p in &order {
+        reveal_from_opening_hand(cx, p)?;
+        // CR 103.6a: they may begin the game with cards of it on the battlefield.
         for card in cx.s().zone(Zone::hand(p)).to_vec() {
             // A player who has left begins the game with nothing (CR 800.4a): their cards have left with them.
             if cx.s().player(p).lost {
@@ -606,6 +622,23 @@ pub fn opening(cx: &mut Cx) -> R<Flow> {
         }
     }
     Ok(Flow::Done)
+}
+
+/// CR 103.6b: `p` may reveal each card of their opening hand that says so, once each, and what it says happens. The card is shown
+/// to every player and stays in the hand.
+fn reveal_from_opening_hand(cx: &mut Cx, p: PlayerId) -> R<()> {
+    for card in cx.s().zone(Zone::hand(p)).to_vec() {
+        // A player who has left reveals nothing (CR 800.4a).
+        if cx.s().player(p).lost {
+            break;
+        }
+        let Some(reveal) = cx.card(cx.s().obj(card).card).opening_reveal else { continue };
+        if matches!(cx.ask_rule(p, RequestKind::May { source: card, purpose: Purpose::Ask(&REVEAL_FROM_OPENING_HAND) })?, Some(Answer::Yes)) {
+            cx.record(Event::Revealed { player: p, card });
+            reveal(cx, card, p);
+        }
+    }
+    Ok(())
 }
 
 /// CR 103.2b, 702.139a: once the starting player is known, each player in turn order, the starting player first, reveals the
@@ -3022,3 +3055,7 @@ mod landwalk_tests;
 #[cfg(test)]
 #[path = "step_deadline_tests.rs"]
 mod step_deadline_tests;
+
+#[cfg(test)]
+#[path = "opening_reveal_tests.rs"]
+mod opening_reveal_tests;

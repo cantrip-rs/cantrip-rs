@@ -4153,6 +4153,12 @@ pub struct OpeningHandAction {
     pub exile_from_hand: u8,
 }
 
+/// "You may reveal this card from your opening hand. If you do, [effect]" (CR 103.6b): what revealing it does, given the card and
+/// the player who revealed it. The core asks after the mulligans, before the first turn, and shows the card to every player;
+/// the card stays in the hand. The effect is as a rule a delayed triggered ability this makes (`Game::delayed_trigger`): its
+/// source is the revealed card and its controller the player who revealed it (CR 603.7g), wherever the card is by then.
+pub type OpeningHandReveal = fn(&mut dyn Game, ObjectId, PlayerId);
+
 /// A player's starting deck, as a companion's condition reads it (CR 702.139b): their deck once any sideboard cards are set
 /// aside (CR 103.2a), before it is shuffled into their library.
 pub struct StartingDeck<'a> {
@@ -4463,6 +4469,8 @@ pub struct CardDef {
     pub granted_miracles: &'static [GrantedMiracle],
     /// What it may do from an opening hand (CR 103.6a): begin the game on the battlefield.
     pub opening_hand: Option<OpeningHandAction>,
+    /// What revealing it from an opening hand does (CR 103.6b): the Chancellors, Sphinx of Foresight.
+    pub opening_reveal: Option<OpeningHandReveal>,
     /// Its companion ability's condition (CR 702.139a), which functions outside the game: the core asks it before the game
     /// begins of the card in its owner's sideboard (CR 103.2b). None for a card without companion.
     pub companion: Option<CompanionCondition>,
@@ -4892,6 +4900,7 @@ impl CardDef {
         exile_casts: &[],
         granted_miracles: &[],
         opening_hand: None,
+        opening_reveal: None,
         companion: None,
         back: None,
         back_land: false,

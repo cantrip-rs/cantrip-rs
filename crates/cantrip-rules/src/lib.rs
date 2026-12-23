@@ -1027,10 +1027,14 @@ impl Game {
                 game.state.update_player(p, |pl| pl.kept = true);
             }
             game.log.clear();
-            // CR 103.6a: a card in a hand that may begin the game on the battlefield is asked before the first turn, and CR
-            // 103.2b: a companion is revealed.
+            // CR 103.6: a card in a hand that may begin the game on the battlefield, or be revealed, is asked before the first
+            // turn, and CR 103.2b: a companion is revealed.
+            let acts = |id: ObjectId| {
+                let card = cards.get(game.state.obj(id).card);
+                card.opening_hand.is_some() || card.opening_reveal.is_some()
+            };
             let begins = game.state.seats().any(|p| {
-                game.state.zone(Zone::hand(p)).iter().any(|&id| cards.get(game.state.obj(id).card).opening_hand.is_some())
+                game.state.zone(Zone::hand(p)).iter().any(|&id| acts(id))
                     || game.state.player(p).companion_to_reveal.is_some()
             });
             if begins {
