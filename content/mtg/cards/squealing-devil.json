@@ -1,0 +1,11 @@
+{
+  "name": "Squealing Devil",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhen this creature enters, you may pay {X}. If you do, target creature gets +X/+0 until end of turn.\nWhen this creature enters, sacrifice it unless {B} was spent to cast it.",
+  "keywords": [
+    "Fear"
+  ]
+}
