@@ -1,0 +1,50 @@
+# Legion Vanguard (2/2): "{1}, Sacrifice another creature: This creature explores." Turn 3 Bot1 pays {1} from Mox Sapphire and sacrifices Memnite.
+# The Lightning Bolt is on top (after the turn-3 draw of the Island filler), a nonland card: the Vanguard gets a +1/+1 counter (3/3) and
+# Bot1 declines, so the Bolt stays on top and the library keeps 13 cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Legion Vanguard
+Memnite
+Island
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Legion Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Legion Vanguard.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Legion Vanguard.Power = 3
+Bot1.Battlefield.Legion Vanguard.Toughness = 3
+Bot1.Battlefield.Legion Vanguard.Counters.PlusOnePlusOne = 1
+Bot1.Revealed = Lightning Bolt
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Memnite
+Bot1.Library.Count = 13
+Stack.Count = 0
