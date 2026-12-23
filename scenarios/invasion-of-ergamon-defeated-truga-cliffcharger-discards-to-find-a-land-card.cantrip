@@ -1,0 +1,59 @@
+# Defeated by Ball Lightning, Invasion of Ergamon is cast as Truga Cliffcharger, 3/4 with trample. As it enters Bot1
+# discards Shock and searches for a land or battle card (CR 701.23a): Grizzly Bears is refused and Bot1 finds a nonbasic
+# land card, which goes to the hand.
+
+[Bot1 Deck]
+Invasion of Ergamon
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Emerald
+Shock
+Swamp
+Mountain
+Grizzly Bears
+Taiga
+Invasion of Gobakhan
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Ergamon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Ergamon)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot1.Pass
+Bot1.Choose(Shock)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Taiga; Invasion of Gobakhan)
+Bot1.Search(Taiga)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Swamp; Taiga
+Bot1.Graveyard = Shock
+Bot1.Revealed = Taiga
+Bot1.Battlefield.Truga Cliffcharger.Power = 3
+Bot1.Battlefield.Truga Cliffcharger.Toughness = 4
+Bot1.Battlefield.Truga Cliffcharger.Keywords = Trample
