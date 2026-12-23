@@ -1,0 +1,41 @@
+# Black Lotus was cast this turn before Peri, and she is legendary herself: Sol Ring is no first historic spell this turn. Isamaru,
+# legendary, is the first of turn 3, and Peri, white, pays its {W}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Peri Brown
+Memnite
+Sol Ring
+Isamaru, Hound of Konda
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Peri Brown.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+Bot1.Hand.Isamaru, Hound of Konda.Cast(Convoke: Peri Brown)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Isamaru, Hound of Konda; Memnite; Mox Pearl; Peri Brown
+Bot1.Battlefield.Peri Brown.Tapped = true
