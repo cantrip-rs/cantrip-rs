@@ -1,0 +1,27 @@
+# Avatar of Discord's entry trigger: Bot1 has two cards to discard but declines, so the Avatar is sacrificed and both
+# cards stay in hand (CR 608.2c, 118.12a, 701.21a).
+[Bot1 Deck]
+Black Lotus
+Avatar of Discord
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Avatar of Discord.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Avatar of Discord = (absent)
+Bot1.Graveyard = Avatar of Discord; Black Lotus
+Bot1.Hand = Forest; Swamp; Island; Island; Island

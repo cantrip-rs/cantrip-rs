@@ -1,0 +1,11 @@
+{
+  "name": "Avatar of Discord",
+  "manaCost": "{B/R}{B/R}{B/R}",
+  "type": "Creature — Avatar",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "({B/R} can be paid with either {B} or {R}.)\nFlying\nWhen this creature enters, sacrifice it unless you discard two cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

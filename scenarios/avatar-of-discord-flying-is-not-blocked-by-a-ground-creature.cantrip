@@ -1,0 +1,45 @@
+# Avatar of Discord (Flying): cast on turn 1 with Black Lotus, kept by discarding two cards (Forest and Swamp). On turn 3 it attacks
+# Bot2 over a Grizzly Bears that cannot block a flyer. Its power is 5, so Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Black Lotus
+Avatar of Discord
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Avatar of Discord.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Bot1.Hand.Forest; Bot1.Hand.Swamp)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Avatar of Discord > Bot2)
+! Bot2.Block(Grizzly Bears > Avatar of Discord)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Avatar of Discord.Power = 5
