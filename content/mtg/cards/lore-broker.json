@@ -1,0 +1,8 @@
+{
+  "name": "Lore Broker",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Each player draws a card, then discards a card."
+}

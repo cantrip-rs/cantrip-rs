@@ -1,0 +1,68 @@
+# Lore Broker: with three players everyone draws before anyone chooses, so each may discard the Shock it has just drawn. The choices are
+# made in turn order from the active player, and no card is discarded until the last is made (CR 121.2c, 101.4).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Lore Broker
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Shock
+Island x20
+
+[Bot2 Deck]
+Island
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Shock
+Island x20
+
+[Bot3 Deck]
+Island
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lore Broker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Lore Broker.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Shock)
+? Bot1.Graveyard.Count = 0
+Bot2.Choose(Shock)
+? Bot2.Graveyard.Count = 0
+Bot3.Choose(Shock)
+
+[Expect]
+Bot1.Graveyard = Shock
+Bot2.Graveyard = Shock
+Bot3.Graveyard = Shock
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7

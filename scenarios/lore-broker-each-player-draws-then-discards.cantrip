@@ -1,0 +1,57 @@
+# Lore Broker, "{T}: Each player draws a card, then discards a card." Turn 1: Island and Mox Sapphire pay {1}{U}. On turn 3 Bot1
+# taps it: Bot1 draws Shock (9th card) after its turn draw of Giant Growth, then Bot2 draws its own Island; both then choose a card
+# of their hand to discard. Bot1 discards the Shock it just drew, Bot2 the Swamp it held (CR 121.2c, 101.4, 701.9).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Lore Broker
+Lightning Bolt
+Island
+Island
+Forest
+Giant Growth
+Shock
+Island x20
+
+[Bot2 Deck]
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lore Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lore Broker.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+Bot2.Choose(Swamp)
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Battlefield.Lore Broker.Tapped = true
+Bot1.Graveyard = Shock
+Bot1.Hand = Lightning Bolt; Island; Island; Forest; Giant Growth
+Bot2.Graveyard = Swamp
+Bot2.Hand.Count = 7
+Bot1.Life = 20
+Bot2.Life = 20
