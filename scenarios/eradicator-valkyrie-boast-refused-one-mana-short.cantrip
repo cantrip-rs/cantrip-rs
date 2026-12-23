@@ -1,0 +1,53 @@
+# Eradicator Valkyrie's boast costs {1}{B}. T3: in Main1 two Mox Jet and the Swamp are tapped into the pool, which drains unspent at
+# the end of the phase, so only the third Mox Jet is untapped in combat: one mana, one short. The boast is refused, so Bot1's
+# Memnite is not sacrificed and Bot2's Memnite is not either. Eradicator deals 4 unblocked (Bot2 to 16).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Mox Jet
+Memnite
+Eradicator Valkyrie
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Eradicator Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Attack(Eradicator Valkyrie#1 > Bot2)
+! Bot1.Battlefield.Eradicator Valkyrie#1.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Eradicator Valkyrie.Power = 4
+Bot2.Battlefield.Memnite.Power = 1

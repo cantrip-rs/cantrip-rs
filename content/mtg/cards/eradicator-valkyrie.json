@@ -1,0 +1,13 @@
+{
+  "name": "Eradicator Valkyrie",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Angel Berserker",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying, lifelink, hexproof from planeswalkers\nBoast — {1}{B}, Sacrifice a creature: Each opponent sacrifices a creature or planeswalker. (Activate only if this creature attacked this turn and only once each turn.)",
+  "keywords": [
+    "Flying",
+    "Lifelink",
+    "Hexproof"
+  ]
+}

@@ -1,0 +1,59 @@
+# Eradicator Valkyrie has hexproof from planeswalkers, so Bot2's Chandra, Torch of Defiance cannot target it with her -3 ("Chandra deals 4
+# damage to target creature"). That activation is refused. Bot1's Memnite is a legal target: it takes the 4 damage and dies, which
+# shows the ability works and the refusal is the hexproof, not a missing ability. Chandra keeps her 1 loyalty after the -3.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Mox Jet
+Memnite
+Eradicator Valkyrie
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Chandra, Torch of Defiance
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Eradicator Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Chandra, Torch of Defiance.Activate(Ability: Chandra deals 4 damage; Bot1.Battlefield.Eradicator Valkyrie)
+Bot2.Battlefield.Chandra, Torch of Defiance.Activate(Ability: Chandra deals 4 damage; Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 1
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Count = 5
+Stack.Count = 0
