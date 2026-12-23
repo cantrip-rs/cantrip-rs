@@ -1,0 +1,51 @@
+# Warteye Witch {2}{B}, 3/2: "Whenever this creature or another creature you control dies, scry 1." Turn 1 Bot1 plays a Swamp and
+# casts Mox Jet. Turn 3 Witch is cast with Swamp, Mox Jet and Mountain. Turn 5 Lightning Bolt kills the Witch itself, and its own
+# death triggers the scry 1: the Forest stays on top (CR 701.22a, the death is seen by the leaves-the-battlefield look-back).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Warteye Witch
+Mountain
+Lightning Bolt
+Forest
+Plains
+Island
+Swamp
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Warteye Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Warteye Witch)
+Bot1.Arrange(Forest | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Warteye Witch; Lightning Bolt
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 15
