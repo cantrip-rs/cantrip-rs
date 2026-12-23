@@ -1,0 +1,8 @@
+{
+  "name": "Murkfiend Liege",
+  "manaCost": "{2}{G/U}{G/U}{G/U}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Other green creatures you control get +1/+1.\nOther blue creatures you control get +1/+1.\nUntap all green and/or blue creatures you control during each other player's untap step."
+}
