@@ -1,0 +1,41 @@
+# Octopus Umbra on Bot2's Iron Apprentice: base power and toughness 8/8 is under its +1/+1 counter (CR 613.4b-c), so it is a 9/9. The
+# creature has the trigger, so Bot2 chooses the target - not the Apprentice itself, with power 9 - and declines to tap Phyrexian Walker,
+# which then blocks it.
+[Bot1 Deck]
+Phyrexian Walker
+Memnite
+Black Lotus
+Mox Sapphire
+Octopus Umbra
+Island x15
+[Bot2 Deck]
+Iron Apprentice
+Swamp x19
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Iron Apprentice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Octopus Umbra.Cast(Bot2.Battlefield.Iron Apprentice)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Iron Apprentice.Power = 9
+? Bot2.Battlefield.Iron Apprentice.Toughness = 9
+Bot2.Attack(Iron Apprentice > Bot1)
+! Bot2.Target(Bot2.Battlefield.Iron Apprentice)
+Bot2.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Decline
+Bot1.Block(Phyrexian Walker > Iron Apprentice)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Phyrexian Walker = (absent)
+Bot1.Battlefield.Memnite.Tapped = false

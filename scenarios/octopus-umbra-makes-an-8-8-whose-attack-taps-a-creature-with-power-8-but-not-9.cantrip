@@ -1,0 +1,63 @@
+# Octopus Umbra: Memnite is an 8/8, and as it attacks Bot1 may tap target creature with power 8 or less: Whiptail Wurm (8/5) can be the
+# target, Yargle, Glutton of Urborg (9/3) can't. The Wurm is tapped and Bot2 is dealt 8. On Bot2's turn Murder destroys the Aura instead
+# of Memnite (CR 702.89a), a 1/1 again.
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Sapphire
+Octopus Umbra
+Island x16
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Whiptail Wurm
+Yargle, Glutton of Urborg
+Murder
+Black Lotus
+Forest x11
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Octopus Umbra.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Whiptail Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Hand.Yargle, Glutton of Urborg.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 8
+? Bot1.Battlefield.Memnite.Toughness = 8
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Target(Bot2.Battlefield.Yargle, Glutton of Urborg)
+Bot1.Target(Bot2.Battlefield.Whiptail Wurm)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Whiptail Wurm.Tapped = true
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Octopus Umbra; Black Lotus
