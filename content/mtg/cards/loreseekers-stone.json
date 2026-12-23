@@ -1,0 +1,6 @@
+{
+  "name": "Loreseeker's Stone",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T}: Draw three cards. This ability costs {1} more to activate for each card in your hand."
+}
