@@ -1770,6 +1770,12 @@ pub fn cant_become_suspected(q: &dyn Query, cards: &'static CardTable, id: Objec
     any_static(q, cards, RuleList::SuspectBans, |d| d.suspect_bans, |rule, asker| rule(q, asker, id))
 }
 
+/// Whether the permanent `id` can't phase out (CR 101.2, 702.26): a resolved effect says so (`EffectKind::CantPhaseOut`), which
+/// it keeps whatever abilities it loses. Asked where permanents would phase out (`phasing::phase_out`).
+pub fn cant_phase_out(q: &dyn Query, id: ObjectId) -> bool {
+    q.state().effects.iter().any(|e| e.affected == id && e.kind == EffectKind::CantPhaseOut)
+}
+
 /// Whether the permanent `id` can't be sacrificed (CR 101.2, 701.21a), for any reason and by anyone: it has "this permanent
 /// can't be sacrificed" (`Keyword::CantBeSacrificed`, printed or granted, so losing its abilities ends it), a resolved effect
 /// says so (`EffectKind::CantBeSacrificed`, which it keeps whatever abilities it loses), or a static ability of a permanent or

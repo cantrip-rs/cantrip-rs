@@ -2068,6 +2068,7 @@ impl<'a> Projector<'a> {
                     }
                     EffectKind::CantActivateAbilities => "Its activated abilities can't be activated",
                     EffectKind::CantBeSacrificed => "Can't be sacrificed",
+                    EffectKind::CantPhaseOut => "Can't phase out",
                     EffectKind::CantBecomeUntapped => "Can't become untapped",
                     EffectKind::CantBeRegenerated => "Can't be regenerated",
                     EffectKind::RegenerationShield => "Regenerate instead of the next destruction",
@@ -2898,6 +2899,7 @@ mod tests {
         for (kind, duration) in [
             (EffectKind::RegenerationShield, Duration::EndOfTurn),
             (EffectKind::CantBeRegenerated, Duration::EndOfCombat),
+            (EffectKind::CantPhaseOut, Duration::UntilNextStepOf { step: Step::Upkeep, player: Some(owner) }),
         ] {
             let timestamp = game.state.timestamp();
             game.state.effect_push(ContinuousEffect {
@@ -2905,15 +2907,19 @@ mod tests {
                 kind, duration, words: Words::NONE,
             });
         }
+        let phase_line = |viewer| format!("Can't phase out until the beginning of {} next Upkeep.", if viewer == owner { "your" } else { "A's" });
         for viewer in [owner, PlayerId(1), PUBLIC] {
+            let phases = phase_line(viewer);
             assert_eq!(lines(&game, viewer), [
                 "Regenerate instead of the next destruction this turn.",
                 "Can't be regenerated this combat.",
+                phases.as_str(),
             ]);
         }
         game.state.effects_retain(|e| e.kind != EffectKind::RegenerationShield);
         for viewer in [owner, PlayerId(1), PUBLIC] {
-            assert_eq!(lines(&game, viewer), ["Can't be regenerated this combat."]);
+            let phases = phase_line(viewer);
+            assert_eq!(lines(&game, viewer), ["Can't be regenerated this combat.", phases.as_str()]);
         }
         game.state.effects_retain(|_| false);
         assert!(lines(&game, owner).is_empty());
