@@ -847,6 +847,16 @@ pub fn you_sacrifice_an_artifact(q: &dyn Query, me: &Asker, event: &Event) -> Op
 
 pub const YOU_SACRIFICE_AN_ARTIFACT: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_an_artifact);
 
+/// "Whenever you sacrifice a Clue or Food" (CR 701.21a, 603.10a): a permanent of yours that a sacrifice moved from the battlefield,
+/// read as it was when it left; one that was both a Clue and a Food triggers once. One trigger for each permanent, however many are
+/// sacrificed together (CR 603.2c). Jenny Flint and Astrid Peth print it.
+pub fn you_sacrifice_a_clue_or_food(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    you_sacrifice_a_subtype::<{ crate::lands::sub(Subtype::Clue) }>(q, me, event)
+        .or_else(|| you_sacrifice_a_subtype::<{ crate::lands::sub(Subtype::Food) }>(q, me, event))
+}
+
+pub const YOU_SACRIFICE_A_CLUE_OR_FOOD: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_a_clue_or_food);
+
 /// "Whenever you sacrifice a land" (CR 701.21a, 603.10a): a land of yours that a sacrifice moved from the battlefield, read as it
 /// was when it left (a land that was also a creature or an artifact still counts), so a land sacrificed as a cost counts. One
 /// trigger for each land, however many are sacrificed together (CR 603.2c). Baloth Prime and Hearthhull, the Worldseed print it.
