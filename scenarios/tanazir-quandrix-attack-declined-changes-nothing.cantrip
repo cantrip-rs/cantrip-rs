@@ -1,0 +1,43 @@
+# Tanazir Quandrix attacks and Bot1 declines the "you may": Memnite stays 1/1 and Iron Apprentice, with its counter, 1/1.
+
+[Bot1 Deck]
+Black Lotus x2
+Forest
+Tanazir Quandrix
+Memnite
+Iron Apprentice
+Forest x21
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tanazir Quandrix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Tanazir Quandrix)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tanazir Quandrix > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Iron Apprentice.Power = 1
+? Bot1.Battlefield.Iron Apprentice.Toughness = 1

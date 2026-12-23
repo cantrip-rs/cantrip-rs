@@ -1,0 +1,38 @@
+# Tanazir Quandrix's ETB doubles the +1/+1 counters on target creature you control (CR 603.6a, 122.1): Iron Apprentice enters with one
+# counter (1/1), Tanazir's trigger targets it (Tanazir is the other legal target), and it ends with two counters: 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Iron Apprentice
+Tanazir Quandrix
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tanazir Quandrix.Cast
+Bot1.Pass
+Bot1.Target(Iron Apprentice)
+[T2 Bot2.Main1]
+Bot2.Pass
+? Bot1.Battlefield.Iron Apprentice.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Iron Apprentice.Power = 2
+? Bot1.Battlefield.Tanazir Quandrix.Power = 4
+
+[Expect]
+Bot1.Battlefield.Iron Apprentice.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Iron Apprentice.Power = 2
+Bot1.Battlefield.Iron Apprentice.Toughness = 2
+Bot1.Battlefield.Tanazir Quandrix.Keywords = Flying; Trample
