@@ -15,15 +15,6 @@ pub fn enters<const N: u8>(_: &mut dyn Game, entering: &mut Entering) -> Result<
     Ok(())
 }
 
-/// "if this creature attacked or blocked this combat" (CR 603.4): it was declared as an attacker or as a blocker this combat.
-fn attacked_or_blocked(q: &dyn Query, asker: &Asker) -> bool {
-    history::this_combat(q).iter().any(|r: &Record| match &r.event {
-        Event::Attacks { attacker, .. } => *attacker == asker.source,
-        Event::Blocks { blocker, declared: true, .. } => *blocker == asker.source,
-        _ => false,
-    })
-}
-
 fn remove_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     instruction(g, |g| {
         let _ = g.remove_counters(item.object, CounterKind::Plus1Plus0, 1);
@@ -34,7 +25,7 @@ fn remove_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// "At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it." (CR 603.4, 122.1).
 /// Clockwork Avian and Clockwork Beast print it.
 pub const fn end_of_combat(text: &'static str) -> AbilityDef {
-    triggered(triggers::END_OF_COMBAT, remove_counter, text).condition(attacked_or_blocked)
+    triggered(triggers::END_OF_COMBAT, remove_counter, text).condition(history::attacked_or_blocked_this_combat)
 }
 
 fn put_counters<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
