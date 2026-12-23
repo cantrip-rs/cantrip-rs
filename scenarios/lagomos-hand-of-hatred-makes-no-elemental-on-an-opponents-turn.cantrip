@@ -1,0 +1,32 @@
+# Lagomos, Hand of Hatred: its beginning-of-combat trigger is "on your turn", so on turn 2 (Bot2's turn) Bot2's beginning of combat
+# makes no Elemental for Bot1. Turn 1 Bot1 casts Lagomos off a Mountain and a Black Lotus; the turn-1 Elemental is sacrificed at
+# the turn-1 end step, so on turn 2 Bot1 has only Lagomos and the Mountain.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Lagomos, Hand of Hatred
+Mountain x10
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lagomos, Hand of Hatred.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Count = 2
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Lagomos, Hand of Hatred; Mountain
+Bot2.Life = 20
