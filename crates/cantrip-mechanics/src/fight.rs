@@ -130,10 +130,20 @@ pub fn bite(g: &mut dyn Game, creature: ObjectId, victim: ObjectId) {
 }
 
 /// "Damage equal to its power" (CR 120.3, 608.2h): the power `creature` has now, as the spell or ability resolves, as an amount
-/// of damage - none for a creature with no power or a negative one (CR 120.8). `bite`, Chocobo Kick, Self-Destruct, Blazing
-/// Bomb and Iron Fist, Living Weapon use it.
+/// of damage - none for a creature with no power or a negative one (CR 120.8). `bite`, `this_deals_its_power_to_first_target`,
+/// Chocobo Kick and Self-Destruct use it.
 pub fn damage_equal_to_power(q: &dyn Query, creature: ObjectId) -> u32 {
     q.chars(creature).power.unwrap_or(0).max(0) as u32
+}
+
+/// "This creature deals damage equal to its power to [target]" (CR 120.3, 608.2b, 608.2h): the ability's source deals its first
+/// target, a player or a permanent, damage equal to the power the source has as this resolves, or last had if it has left the
+/// battlefield (CR 113.7a). An illegal target is dealt none. Juri, Master of the Revue, Iron Fist, Living Weapon and Blazing Bomb
+/// print it.
+pub fn this_deals_its_power_to_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let power = damage_equal_to_power(g, item.object);
+    crate::damage_target(g, item, 0, power);
+    Ok(())
 }
 
 /// "Target creature you control deals damage equal to its power to target [creature]" (CR 120.3, 609.7, 608.2b): the creature
