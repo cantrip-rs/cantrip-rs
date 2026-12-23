@@ -1,0 +1,45 @@
+# Juvenile Mist Dragon: "up to one" target creature for each opponent, with two legal creatures on Bot2's side, so a real choice exists.
+# Bot1 chooses none, and both Ornithopters stay untapped at the end of turn 5. A bound of exactly one target would have to pick one.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Juvenile Mist Dragon
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Juvenile Mist Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter#1.Tapped = false
+Bot2.Battlefield.Ornithopter#2.Tapped = false

@@ -1,0 +1,39 @@
+# Juvenile Mist Dragon: "for each opponent, tap up to one target creature". Bot2 has no creature, so zero targets is the only choice.
+# "Up to one" still puts the trigger on the stack (CR 603.3d allows zero targets for "up to"), so it is on the stack until it resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Juvenile Mist Dragon
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Juvenile Mist Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Juvenile Mist Dragon.Power = 4

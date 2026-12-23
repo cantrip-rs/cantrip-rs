@@ -1,0 +1,58 @@
+# Juvenile Mist Dragon: "for each opponent, tap up to one target creature that player controls". Bot1's own creature, Bot2's Mox
+# and both of Bot2's Ornithopters at once are refused; the chosen Ornithopter is still tapped after the untap step of turn 6 (CR
+# 502.3, 611.2a) and untaps on turn 8.
+
+[Bot1 Deck]
+Ornithopter
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Juvenile Mist Dragon
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Juvenile Mist Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Juvenile Mist Dragon.Keywords = Flying
+? Bot2.Battlefield.Ornithopter#1.Tapped = true
+? Bot2.Battlefield.Ornithopter#2.Tapped = false
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter#1.Tapped = false
+Bot2.Battlefield.Ornithopter#2.Tapped = false
