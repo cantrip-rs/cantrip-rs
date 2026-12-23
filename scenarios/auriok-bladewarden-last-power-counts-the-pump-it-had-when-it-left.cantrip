@@ -1,0 +1,45 @@
+# Auriok Bladewarden's X is its power as the ability resolves, or as it last was on the battlefield (CR 608.2h). In response to
+# its own ability it gets +3/+3 (power 4) and is then exiled: Grizzly Bears still gets +4/+4, not +1/+1.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Auriok Bladewarden
+Grizzly Bears
+Black Lotus
+Giant Growth
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Auriok Bladewarden.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Auriok Bladewarden.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Auriok Bladewarden)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Auriok Bladewarden.Power = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Auriok Bladewarden)
+Bot1.Pass
+Bot2.Pass
+? Exile = Auriok Bladewarden
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 6
+? Bot1.Battlefield.Grizzly Bears.Toughness = 6
