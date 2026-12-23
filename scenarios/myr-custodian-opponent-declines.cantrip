@@ -1,0 +1,41 @@
+# Myr Custodian {3}, 2/3: "When this creature enters, scry 2. Then each opponent may scry 1." Turn 1 three Moxen pay {3}. The scry 2
+# sees the Mountain (8) and Swamp (9) and puts both on the bottom. Bot2 is asked and declines, so the Forest (10) stays the top of
+# Bot1's library (CR 608.2c). Library 24 - 7 = 17 (no draw on turn 1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Myr Custodian
+Plains
+Forest
+Island
+Mountain
+Swamp
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Myr Custodian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain; Swamp)
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Custodian.Power = 2
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 17
+Bot2.Library.Count = 17
