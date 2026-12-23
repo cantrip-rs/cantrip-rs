@@ -1,0 +1,94 @@
+# Aerith, Last Ancient's Raise returns the creature card to the hand (not the battlefield) when you gained exactly 6 life this turn,
+# one short of the 7 that returns it to the battlefield. Same land sequence as the seven-life scenario: Bot1 has Llanowar Elves in the
+# graveyard (Bolted on turn 3). On turn 9 Healing Salve (3) and Lightning Helix (3) make exactly 6 life gained; at the end step the Elves
+# return to hand.
+
+[Bot1 Deck]
+Forest
+Mountain
+Plains
+Plains
+Aerith, Last Ancient
+Llanowar Elves
+Plains
+Lightning Bolt
+Healing Salve
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Aerith, Last Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T10 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot2.Life = 17
+Bot1.Battlefield = Aerith, Last Ancient; Forest; Mountain; Plains; Plains; Plains
+Bot1.Hand = Island; Llanowar Elves

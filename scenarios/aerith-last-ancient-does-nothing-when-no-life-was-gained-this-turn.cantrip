@@ -1,0 +1,40 @@
+# Aerith, Last Ancient (Raise, CR 603.4): the same Elves die to Lightning Bolt, but Blessed Wine is never cast, so no life was gained this
+# turn. The end-step trigger's intervening "if" is false and nothing is asked: the Elves stay in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Aerith, Last Ancient
+Llanowar Elves
+Lightning Bolt
+Blessed Wine
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aerith, Last Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Count = 1
+Bot1.Hand = Blessed Wine
+Bot1.Graveyard.Count = 5
