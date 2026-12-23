@@ -1,0 +1,6 @@
+{
+  "name": "Ark of Blight",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T}, Sacrifice this artifact: Destroy target land."
+}
