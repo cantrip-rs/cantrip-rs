@@ -1,0 +1,73 @@
+# Kashi-Tribe Reaver (CR 701.19a, 510.2, 603.2): the 3/2 is cast on turn 7 from four Forests and attacks on turn 9 into Grizzly Bears.
+# Its 3 combat damage kills the Bears (the trigger then does nothing), and the Bears' 2 damage would destroy the Reaver, so its
+# {1}{G} regeneration, paid with exactly {U}{G}, replaces that: the Reaver stays on the battlefield, tapped and with no damage.
+
+[Bot1 Deck]
+Forest x4
+Island
+Kashi-Tribe Reaver
+Island x20
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Kashi-Tribe Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kashi-Tribe Reaver > Bot2)
+Bot2.Block(Grizzly Bears > Kashi-Tribe Reaver)
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Kashi-Tribe Reaver.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kashi-Tribe Reaver.Power = 3
+Bot1.Battlefield.Kashi-Tribe Reaver.Damage = 0
+Bot1.Battlefield.Kashi-Tribe Reaver.Tapped = true
+Bot2.Battlefield.Grizzly Bears = (absent)

@@ -1,0 +1,79 @@
+# Kashi-Tribe Reaver (CR 510.2, 603.2, 701.26a, 502.3): the 3/2 attacks on turn 9 into the 0/7 Wall of Ice. Its 3 combat damage taps the
+# Wall, which survives; the Wall stays tapped through Bot2's turn-10 untap step and untaps on turn 12. The Wall deals no damage back.
+
+[Bot1 Deck]
+Forest x5
+Kashi-Tribe Reaver
+Island x20
+[Bot2 Deck]
+Forest x3
+Wall of Ice
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Wall of Ice.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Kashi-Tribe Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kashi-Tribe Reaver > Bot2)
+Bot2.Block(Wall of Ice > Kashi-Tribe Reaver)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Wall of Ice.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Wall of Ice.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Wall of Ice.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Ice.Tapped = false
+Bot1.Battlefield.Kashi-Tribe Reaver.Toughness = 2
