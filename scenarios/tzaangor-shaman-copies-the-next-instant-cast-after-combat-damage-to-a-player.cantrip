@@ -1,0 +1,73 @@
+# Tzaangor Shaman: "Sorcerous Elixir — Whenever this creature deals combat damage to a player, copy the next instant or sorcery spell you
+# cast this turn when you cast it. You may choose new targets for the copy." Bot2 takes 3 from the flying Tzaangor on turn 5 (20 to 17).
+# Bot1's first Lightning Bolt, cast after combat, is copied and the copy is aimed at Bot2's Ornithopter (0/2, dies); the Bolt itself
+# deals 3 to Bot2 (17 to 14). The second Bolt, cast the same turn, is not copied: Bot2 ends at 11.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Tzaangor Shaman
+Lightning Bolt
+Lightning Bolt
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tzaangor Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Tzaangor Shaman > Bot2)
+Bot2.Block()
+[T5 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 11
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
