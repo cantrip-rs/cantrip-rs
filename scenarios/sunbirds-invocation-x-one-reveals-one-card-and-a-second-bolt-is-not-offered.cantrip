@@ -1,0 +1,59 @@
+# Sunbird's Invocation ({5}{R}, an enchantment): on each spell cast from your hand, reveal the top X cards of your library, where X is that
+# spell's mana value; a spell of mana value X or less among them may be cast free. Turn 1 Bot1 pays for the Invocation with Black Lotus
+# (RRR), Mox Ruby, Mox Pearl and Mox Emerald. Turn 3 Bot1 casts Lightning Bolt from hand (mana value 1): X = 1, so only the top card,
+# Grizzly Bears (mana value 2), is revealed. Nothing qualifies, so no question is asked and the Bears go to the bottom. The second Bolt
+# on line 10 would qualify if the reveal were one card too many; the refused Accept checks that no question is pending.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Sunbird's Invocation
+Lightning Bolt
+Mountain
+Swamp
+Grizzly Bears
+Lightning Bolt
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sunbird's Invocation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Swamp
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 12
