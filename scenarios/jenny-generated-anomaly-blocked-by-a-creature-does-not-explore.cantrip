@@ -1,0 +1,65 @@
+# Jenny, Generated Anomaly's trigger needs combat damage to a player (CR 510.1c, 603.2): Grizzly Bears blocks her, Jenny's first-strike
+# 2 damage kills the Bears, and Jenny, still blocked but by nothing, deals no regular damage, so no damage
+# reaches Bot2 and nothing explores: the Lightning Bolt under Bot1's turn-3 draw filler stays on top, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Jenny, Generated Anomaly
+Island
+Island
+Island
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jenny, Generated Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jenny, Generated Anomaly > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Jenny, Generated Anomaly)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Jenny, Generated Anomaly.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 12
+Stack.Count = 0

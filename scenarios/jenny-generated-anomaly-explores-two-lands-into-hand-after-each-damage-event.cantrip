@@ -1,0 +1,60 @@
+# Jenny, Generated Anomaly (2/3, double strike) deals 2 first-strike damage and then 2 regular damage to Bot2; each damage event explores
+# (CR 603.2, 702.4b). Bot1's turn-3 draw takes the Island filler; the Plains and then the Island on top are both put into the hand, so Jenny
+# gets no counter: she stays a 2/3, Bot2 goes from 20 to 16, and the library loses two cards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Jenny, Generated Anomaly
+Island
+Island
+Island
+Plains
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jenny, Generated Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jenny, Generated Anomaly > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Jenny, Generated Anomaly.Power = 2
+Bot1.Battlefield.Jenny, Generated Anomaly.Toughness = 3
+Bot1.Battlefield.Jenny, Generated Anomaly.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island; Island; Island; Plains; Island
+Bot1.Library.Count = 10
+Stack.Count = 0

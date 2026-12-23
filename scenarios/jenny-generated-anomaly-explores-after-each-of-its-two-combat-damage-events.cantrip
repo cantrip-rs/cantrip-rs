@@ -1,0 +1,63 @@
+# Jenny, Generated Anomaly (2/3, double strike): "Whenever Jenny deals combat damage to a player, it explores." Jenny deals damage twice
+# (CR 702.4b), so each of the two combat damage events makes a trigger (CR 603.2). Bot1's turn-3 draw takes the Island filler, so the Lightning
+# Bolt is on top: the first explore (after the first-strike 2 damage) gives Jenny a counter (3/4) and Bot1 declines, leaving the Bolt on top; the
+# regular-damage explore reveals the same Bolt again (ruling: "the creature explores again immediately afterwards, you'll reveal the same card
+# again"), and Jenny gets a second counter (4/5). Jenny dealt 2 then 3 damage: Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Jenny, Generated Anomaly
+Island
+Island
+Island
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jenny, Generated Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jenny, Generated Anomaly > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Jenny, Generated Anomaly.Power = 4
+Bot1.Battlefield.Jenny, Generated Anomaly.Toughness = 5
+Bot1.Battlefield.Jenny, Generated Anomaly.Counters.PlusOnePlusOne = 2
+Bot1.Revealed = Lightning Bolt; Lightning Bolt
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 0
+Stack.Count = 0
