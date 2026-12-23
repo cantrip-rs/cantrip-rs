@@ -1,0 +1,78 @@
+# Deadly Designs: with every target illegal the ability doesn't resolve (CR 608.2b), so the enchantment isn't sacrificed; it still has five plot
+# counters, so it triggers again at once (CR 603.8, the ruling). Bot1 targets Bot2's Ornithopter alone and Bot2 returns it to hand with
+# Unsummon. The second trigger, with Memnite as its target, sacrifices the enchantment and destroys Memnite.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Deadly Designs
+Black Lotus
+Black Lotus
+Black Lotus
+Sol Ring
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island
+Unsummon
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deadly Designs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deadly Designs.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Deadly Designs.Counters.Plot = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Deadly Designs; Black Lotus; Black Lotus
+Bot2.Graveyard = Memnite; Unsummon
