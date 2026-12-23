@@ -1,0 +1,52 @@
+# Akki Coalflinger: "{R}, {T}: Attacking creatures gain first strike until end of turn." Attacking creatures of every player count. On turn 8
+# Bot2's Ornithopter attacks Bot1; Bot1 pays {R} with Mountain#4 in the declare attackers step, and Bot2's Ornithopter is first strike and
+# flying. Bot1's own Ornithopter, which did not attack, stays flying only. Turn 9: no first strike.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Ornithopter
+Ornithopter
+Akki Coalflinger
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Akki Coalflinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Attackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Akki Coalflinger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot2.Battlefield.Ornithopter.Keywords = Flying

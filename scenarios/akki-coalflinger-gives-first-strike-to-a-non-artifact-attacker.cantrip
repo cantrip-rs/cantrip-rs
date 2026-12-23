@@ -1,0 +1,59 @@
+# Akki Coalflinger (2/2 first strike, {1}{R}{R}): "{R}, {T}: Attacking creatures gain first strike until end of turn." Cast on turn 5 with three
+# Mountains. Hill Giant (3/3, {3}{R}, not an artifact) is cast on turn 7 and attacks on turn 9; after attackers are declared, Mountain#1 pays
+# {R} for the ability: Hill Giant has first strike. A creature that is not an artifact must gain it too.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Akki Coalflinger
+Hill Giant
+Mountain x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Akki Coalflinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Attackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Akki Coalflinger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Keywords = FirstStrike
+? Bot1.Battlefield.Akki Coalflinger.Tapped = true
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot2.Life = 17

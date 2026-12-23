@@ -1,0 +1,11 @@
+{
+  "name": "Akki Coalflinger",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\n{R}, {T}: Attacking creatures gain first strike until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
