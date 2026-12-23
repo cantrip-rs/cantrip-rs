@@ -1,0 +1,34 @@
+# "{3}{U}, Discard three cards": with exactly three cards in hand the whole hand is discarded, so Geralf's Masterpiece returns tapped as a
+# full 7/7, no card being left in hand to shrink it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Swamp x2
+Ornithopter x2
+Geralf's Masterpiece
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Geralf's Masterpiece)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Hand.Count = 3
+Bot1.Graveyard.Geralf's Masterpiece.Activate
+Bot1.Pass
+? Bot1.Hand.Count = 0
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Geralf's Masterpiece.Tapped = true
+Bot1.Battlefield.Geralf's Masterpiece.Power = 7
+Bot1.Battlefield.Geralf's Masterpiece.Toughness = 7
