@@ -1,0 +1,99 @@
+# The level 3 ability. Turn 4, at level 2: Ornithopter dies with Bot1's Unholy Strength on it, and nothing comes. Turn 6, at level
+# 3: the Inkling dies with Bot1's Aura on it (CR 700.9) and a new one comes at Bot2's end step. Turn 7: Bot1's plain Ornithopter
+# and Bot2's Raging Goblin with Bot2's Aura die: none. Turn 8: the new Inkling dies with an Aura Bot2 controls on it: none.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Mox Jet
+Intermediate Chirography
+Unholy Strength
+Ornithopter
+Unholy Strength
+Ornithopter
+Murder
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Swamp
+Raging Goblin
+Unholy Strength
+Lightning Bolt
+Lightning Bolt
+Unholy Strength
+Lightning Bolt
+Lightning Bolt
+Plains x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Intermediate Chirography.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Intermediate Chirography.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+Bot1.Hand.Unholy Strength.Cast(Ornithopter)
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Unholy Strength.Cast(Raging Goblin)
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Inkling Token; Intermediate Chirography; Mox Jet; Swamp; Swamp
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Intermediate Chirography.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+Bot1.Hand.Unholy Strength.Cast(Inkling Token)
+Bot1.Hand.Ornithopter.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Inkling Token)
+[T6 Bot2.Main2]
+? Bot1.Battlefield = Intermediate Chirography; Mox Jet; Ornithopter; Swamp; Swamp; Swamp
+[T7 Bot1.Main1]
+? Bot1.Battlefield = Inkling Token; Intermediate Chirography; Mox Jet; Ornithopter; Swamp; Swamp; Swamp
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Murder.Cast(Raging Goblin)
+[T7 Bot1.Main2]
+? Bot2.Graveyard.Count = 4
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+[T8 Bot2.Main1]
+? Bot1.Battlefield = Inkling Token; Intermediate Chirography; Mox Jet; Swamp; Swamp; Swamp
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Unholy Strength.Cast(Inkling Token)
+[T8 Bot2.Main2]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Inkling Token)
+
+[Expect]
+Bot1.Battlefield = Intermediate Chirography; Mox Jet; Swamp; Swamp; Swamp
+Bot1.Life = 20
