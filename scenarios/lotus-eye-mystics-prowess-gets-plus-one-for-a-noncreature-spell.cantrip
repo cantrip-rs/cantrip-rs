@@ -1,0 +1,40 @@
+# Lotus-Eye Mystics {3}{W} 3/2 with prowess: a noncreature spell cast after it enters gives it +1/+1 until end of turn. Bot1 casts Lotus-Eye Mystics on turn 1 from four moxen (Pearl for W), then casts Mox Sapphire (noncreature, costs nothing); the prowess trigger resolves and Lotus-Eye Mystics is a 4/3 that turn.
+
+[Bot1 Deck]
+Lotus-Eye Mystics
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lotus-Eye Mystics.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Lotus-Eye Mystics.Power = 4
+Bot1.Graveyard.Count = 0
+? Stack.Count = 0
+? Bot1.Mana =
