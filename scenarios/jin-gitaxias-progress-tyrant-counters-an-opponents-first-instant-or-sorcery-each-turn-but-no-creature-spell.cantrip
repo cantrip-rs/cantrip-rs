@@ -1,0 +1,61 @@
+# Jin-Gitaxias, "Whenever an opponent casts an artifact, instant, or sorcery spell, counter that spell. This ability triggers only
+# once each turn." On turn 4 Bot2's first Lightning Bolt is countered (CR 701.6a) and the second, in the same turn, is not: Bot1
+# is at 17. On turn 6 the ability may trigger again: Raging Goblin, a creature spell, is not countered, and Chain Lightning, a
+# sorcery, is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Jin-Gitaxias, Progress Tyrant
+Island x20
+
+[Bot2 Deck]
+Mountain x3
+Lightning Bolt x2
+Raging Goblin
+Chain Lightning
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jin-Gitaxias, Progress Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Stack.Count = 0
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Life = 17
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Chain Lightning.Cast(Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Chain Lightning; Lightning Bolt; Lightning Bolt

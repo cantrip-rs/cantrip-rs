@@ -1,0 +1,58 @@
+# Jin-Gitaxias, "Whenever you cast an artifact, instant, or sorcery spell, copy that spell. You may choose new targets for the
+# copy. This ability triggers only once each turn." On turn 3 Bot1 casts Memnite, an artifact creature: the copy becomes a token
+# (CR 707.10f), so Bot1 has two. Ancestral Recall, cast later that turn, is not copied (three cards). On turn 5 the ability may
+# trigger again: the second Recall is copied, six cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Jin-Gitaxias, Progress Tyrant
+Memnite
+Ancestral Recall
+Island
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jin-Gitaxias, Progress Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Token = true
+? Bot1.Battlefield.Memnite#2.Power = 1
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 9
+Bot1.Graveyard = Ancestral Recall; Ancestral Recall; Black Lotus

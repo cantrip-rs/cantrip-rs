@@ -1,0 +1,45 @@
+# Jin-Gitaxias copies and counters artifact, instant and sorcery spells only (CR 603.2): Unholy Strength, an enchantment, is not
+# copied when Bot1 casts it on Jin-Gitaxias on turn 3, nor countered when Bot2 casts it on Jin-Gitaxias on turn 4: he is a 9/7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Jin-Gitaxias, Progress Tyrant
+Unholy Strength
+Island x20
+
+[Bot2 Deck]
+Swamp
+Unholy Strength
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jin-Gitaxias, Progress Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Jin-Gitaxias, Progress Tyrant)
+? Stack.Count = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot1.Battlefield.Jin-Gitaxias, Progress Tyrant)
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Jin-Gitaxias, Progress Tyrant.Power = 9
+Bot1.Battlefield.Jin-Gitaxias, Progress Tyrant.Toughness = 7
