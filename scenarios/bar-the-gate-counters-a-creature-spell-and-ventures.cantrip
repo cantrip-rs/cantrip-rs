@@ -1,0 +1,39 @@
+# Bar the Gate: Sol Ring, an artifact spell, is refused as a target; Grizzly Bears, cast next, is countered, and Bot2
+# ventures.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Sol Ring
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Bar the Gate
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot2.Hand.Bar the Gate.Cast(Stack.Sol Ring)
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Hand.Bar the Gate.Cast(Stack.Grizzly Bears)
+? Bot2.Mana =
+Bot2.Modes(Tomb of Annihilation)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield = Sol Ring
+Bot2.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Dungeon = (absent)
