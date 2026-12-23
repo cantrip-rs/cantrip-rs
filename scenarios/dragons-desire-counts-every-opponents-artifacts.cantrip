@@ -1,0 +1,49 @@
+# Dragon's Desire: "each artifact your opponents control" counts every opponent. Bot2 controls Mox Jet and Bot3 controls Memnite and
+# Ornithopter, so Bot1 adds {R}{R}{R}.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Dragon's Desire
+Island x17
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon's Desire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Bot1.Graveyard = Dragon's Desire; Black Lotus

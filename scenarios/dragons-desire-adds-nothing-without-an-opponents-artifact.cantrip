@@ -1,0 +1,37 @@
+# Dragon's Desire adds nothing when the opponents control no artifact: Bot2 has only lands, and Bot1's own Mox Jet is an
+# artifact that is not counted. The spell resolves, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Dragon's Desire
+Mox Jet
+Mountain
+Island
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon's Desire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Dragon's Desire; Black Lotus
