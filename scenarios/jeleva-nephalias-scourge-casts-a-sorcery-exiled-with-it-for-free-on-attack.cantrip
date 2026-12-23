@@ -1,0 +1,66 @@
+# Jeleva, Nephalia's Scourge (CR 406.2, 608.2h, 601.2): "each player exiles the top X cards of their library, where X is the
+# amount of mana spent to cast Jeleva" and "Whenever Jeleva attacks, you may cast an instant or sorcery spell from among cards
+# exiled with Jeleva without paying its mana cost." Jeleva is cast on turn 7 with four lands (X = 4). Divination, the eleventh
+# card of Bot1's deck, is the first of the four Bot1 exiles. On turn 9 Jeleva attacks and Bot1 casts Divination from exile for
+# free in combat; it goes to the graveyard and Bot2 takes 1.
+
+[Bot1 Deck]
+Island
+Swamp
+Mountain
+Forest
+Jeleva, Nephalia's Scourge
+Forest
+Forest
+Forest
+Forest
+Forest
+Divination
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Jeleva, Nephalia's Scourge.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jeleva, Nephalia's Scourge.Power = 1
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Jeleva, Nephalia's Scourge > Bot2)
+Bot1.Choose(Divination)
+Bot1.Accept
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Exile.Count = 7
+Bot1.Battlefield.Jeleva, Nephalia's Scourge.Keywords = Flying
+Bot1.Graveyard = Divination
