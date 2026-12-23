@@ -1,0 +1,77 @@
+# Narset, Enlightened Exile (power 3) attacks on turn 9 with two cards in graveyards: Stone Rain (mana value 3, noncreature, nonland) in Bot1's
+# graveyard, and the Forest it destroyed in Bot2's. Neither is a legal target: Stone Rain's mana value is not less than 3, and a land is
+# excluded. The attack trigger has no target, so nothing is exiled and Narset's 3 combat damage goes through: Bot2 at 17.
+# Bot1 pays for Stone Rain with Mountain, Island and Plains on turn 5, and for Narset with four lands on turn 7.
+
+[Bot1 Deck]
+Mountain
+Island
+Plains
+Stone Rain
+Narset, Enlightened Exile
+Island
+Mountain
+Island x10
+Mountain x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stone Rain.Cast(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Narset, Enlightened Exile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Narset, Enlightened Exile > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Graveyard = Stone Rain
