@@ -1,4 +1,3 @@
-use cantrip_api::select::{Choice, SelectFn, Verdict};
 use cantrip_api::*;
 use cantrip_mechanics::{library, mana, select};
 use cantrip_oracle as oracle;
@@ -15,15 +14,8 @@ fn you_tap_a_nonland_permanent_for_mana(q: &dyn Query, source: ObjectId, event: 
     }
 }
 
-/// "A non-Human creature card" (CR 205.2a, 205.3m): a creature card without the subtype Human, "Human" read through the words
-/// of the text of the object asking (CR 612).
-fn non_human_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    let human = q.words(choice.source).subtype(Subtype::Human);
-    Verdict::each(choice, |card| q.chars(card).is(CardType::Creature) && !q.chars(card).has_subtype(human))
-}
-
 const NON_HUMAN_CREATURE_CARD: select::Selection =
-    select::Selection::of(select::up_to(1), &[select::part(&(non_human_creature as SelectFn), 0, "")]).called("non-Human creature");
+    select::Selection::of(select::up_to(1), &[select::NON_HUMAN_CREATURE]).called("non-Human creature");
 
 /// "Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield.
 /// Put the rest on the bottom of your library in a random order." (CR 608.2c, 401.4): a smaller library shows what it has

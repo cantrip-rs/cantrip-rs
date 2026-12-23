@@ -2,14 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, library, targets, tiered};
 use cantrip_oracle as oracle;
 
-/// "Target creature's owner shuffles it into their library." (CR 701.24a)
-fn shuffle_it_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(permanent) = targets::object(g, item, 0) {
-        g.put_into_library(&[permanent], LibraryPlace::ShuffledIn);
-    }
-    Ok(())
-}
-
 const MODES: &[ModeDef] = &[
     mode(effects::return_first_target_to_hand, "Blizzard — {0} — Return target creature to its owner's hand.")
         .targets(&[targets::CREATURE])
@@ -20,7 +12,7 @@ const MODES: &[ModeDef] = &[
     )
     .targets(&[targets::CREATURE])
     .cost(mana("{2}")),
-    mode(shuffle_it_in, "Blizzaga — {5}{U} — Target creature's owner shuffles it into their library.")
+    mode(library::shuffle_first_target_in, "Blizzaga — {5}{U} — Target creature's owner shuffles it into their library.")
         .targets(&[targets::CREATURE])
         .cost(mana("{5}{U}")),
 ];

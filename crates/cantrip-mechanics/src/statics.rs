@@ -1212,6 +1212,12 @@ pub fn enchantment_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.types = chars.types.with(CardType::Enchantment);
 }
 
+/// "... is a land in addition to its other types" (CR 205.1b, 613.1d, layer 4): `creature_too` for land, which gives it no land
+/// type and so no mana ability (CR 305.6). Toph, the First Metalbender and Awakened Skyclave print it.
+pub fn land_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.types = chars.types.with(CardType::Land);
+}
+
 /// Set power and toughness each to the affected permanent's mana value (CR 613.4b, 202.3).
 /// Animate Artifact, March of the Machines and Opalescence use this operation.
 pub fn base_mana_value(q: &dyn LayerQuery, _: ObjectId, affected: ObjectId, chars: &mut Chars) {

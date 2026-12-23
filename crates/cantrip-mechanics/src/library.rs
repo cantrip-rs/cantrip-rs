@@ -1856,6 +1856,15 @@ pub fn put_first_target_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Res
     Ok(())
 }
 
+/// "Shuffle target [permanent] into its owner's library" (CR 701.24a, 400.3), or "its owner shuffles it into their library": the
+/// first target, if it is still legal as the ability resolves (CR 608.2b). Ice Magic, Living Library and Teferi Akosa of
+/// Zhalfir print it.
+pub fn shuffle_first_target_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.put_into_library(&[permanent], LibraryPlace::ShuffledIn);
+    Ok(())
+}
+
 /// "When this dies, put it on the bottom of its owner's library" (CR 400.7e): the card the ability's source became in the
 /// graveyard, if it is still there - every card of a merged permanent, all of one owner (CR 702.140a), together (CR 731.3c) in
 /// the order that owner arranges them (CR 401.4). Whether there was anything to put there, which is what "if you do" asks: it

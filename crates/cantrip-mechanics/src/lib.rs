@@ -358,6 +358,15 @@ pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: Objec
     Ok(g.discard_together(&chosen))
 }
 
+/// "Draw N cards. Then discard two cards unless you discard [a quality of card]" (CR 121.2, 608.2d): the choice of what to discard is
+/// made with the drawn cards in hand (`discard_two_unless_discarding`, whose `labels` the card gives). Alpharael, Dreaming Acolyte
+/// and Teferi Akosa of Zhalfir print it with two cards, Thirst for Identity and Winternight Stories with three.
+pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: fn(&Chars) -> bool) -> Result<(), Suspend> {
+    g.draw(item.controller, count);
+    discard_two_unless_discarding(g, &[item.controller], item.object, qualifies)?;
+    Ok(())
+}
+
 /// "[Each of `players`] discards two cards unless they discard [a quality of card]" (CR 608.2d, 701.9, 101.4): in the order
 /// given (turn order from the active player, `apnap()`), each player still in the game chooses; then every chosen card is
 /// discarded together, and the cards discarded are returned. A player with a card in hand chooses between discarding one card
