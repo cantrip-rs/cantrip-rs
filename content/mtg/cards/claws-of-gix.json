@@ -1,0 +1,6 @@
+{
+  "name": "Claws of Gix",
+  "manaCost": "{0}",
+  "type": "Artifact",
+  "oracleText": "{1}, Sacrifice a permanent: You gain 1 life."
+}

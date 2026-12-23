@@ -1,0 +1,39 @@
+# Claws of Gix: a player can sacrifice only a permanent they control (CR 701.21a), so Bot2's Swamp is refused. A land of Bot1's is a permanent,
+# and so are the Claws themselves: each sacrificed for {1} gains 1 (20 -> 22).
+
+[Bot1 Deck]
+Claws of Gix
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Claws of Gix.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Claws of Gix.Activate
+! Bot1.Choose(Bot2.Battlefield.Swamp)
+Bot1.Choose(Bot1.Battlefield.Island)
+? Bot1.Mana =
+? Bot1.Graveyard = Island
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Claws of Gix.Activate(Sacrifice: Claws of Gix)
+? Bot1.Graveyard = Claws of Gix; Island
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Battlefield = Swamp

@@ -1,0 +1,31 @@
+# Claws of Gix ({0}): "{1}, Sacrifice a permanent: You gain 1 life." Bot1 casts both moxes and the Claws on turn 1, then on turn 1 pays {1} with Mox
+# Sapphire and sacrifices Mox Jet, gaining 1 (20 -> 21).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Claws of Gix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Claws of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Claws of Gix.Activate(Sacrifice: Mox Jet)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
