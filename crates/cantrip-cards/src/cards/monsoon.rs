@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
 /// Tap the active player's untapped Islands together, then deal damage for those actually tapped (CR 701.26a, 120.3).
@@ -12,11 +12,7 @@ fn tap_islands_and_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
         .filter(|&id| !g.obj(id).tapped && g.controller(id) == player
             && g.chars(id).has_subtype(g.words(item.object).subtype(Subtype::Island)))
         .collect();
-    let before = g.history().head() as usize;
-    g.tap_together(&islands);
-    let tapped = g.history().all()[before..].iter()
-        .filter(|r| matches!(r.event, Event::Tapped { permanent, .. } if islands.contains(&permanent)))
-        .count() as u32;
+    let tapped = effects::tap_and_count(g, &islands);
     g.end_sentence();
     g.damage(item.object, Target::Player(player), tapped);
     Ok(())

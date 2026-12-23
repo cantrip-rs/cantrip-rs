@@ -2932,6 +2932,15 @@ pub fn may_untap_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     Ok(())
 }
 
+/// "Tap [those permanents]" for text that goes on to speak of the number "tapped this way" (CR 701.26a): taps them together
+/// and answers how many really became tapped, read from the history, so one that was tapped already or that nothing could tap is
+/// not counted. Angel's Trumpet and Monsoon print it.
+pub fn tap_and_count(g: &mut dyn Game, permanents: &[ObjectId]) -> u32 {
+    let before = g.history().head() as usize;
+    g.tap_together(permanents);
+    let tapped = |r: &&Record| matches!(r.event, Event::Tapped { permanent, .. } if permanents.contains(&permanent));
+    g.history().all()[before..].iter().filter(tapped).count() as u32
+}
 
 /// "Untap all lands you control" (CR 701.26b): every land the ability's controller controls as it resolves, with no choice.
 /// Emrakul, the Exigent Doom's cast trigger and Zacama, Primal Calamity's enters trigger print it.
