@@ -1,0 +1,70 @@
+# Cyclops Gladiator's trigger targets Bot2's Hill Giant (Bot1's own Memnite is refused); Bot2 returns the Gladiator to hand
+# in response. Bot1 may still have it deal damage: it deals 4, the power it last had on the battlefield (the ruling of
+# 2010-08-15, CR 608.2h), and the Giant dies. Bot2's Ornithopter was not chosen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Cyclops Gladiator
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Ornithopter
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cyclops Gladiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cyclops Gladiator > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Cyclops Gladiator)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Step = Attackers
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Unsummon; Black Lotus
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Hand.Cyclops Gladiator.Power = 4
+Bot2.Life = 20
