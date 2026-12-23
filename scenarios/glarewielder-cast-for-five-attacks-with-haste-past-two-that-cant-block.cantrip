@@ -1,0 +1,80 @@
+# Glarewielder cast for {4}{R} with exactly five mana (CR 601.2h). Its enters trigger targets Bot2's Llanowar Elves and
+# Savannah Lions. It has haste, so it attacks at once (CR 702.10b): neither target may block it (CR 509.1b), and Grizzly
+# Bears, which was not targeted, may, and does. Glarewielder (3/1) and the Bears (2/2) die in combat; not evoked, it was not
+# sacrificed before.
+
+[Bot1 Deck]
+Glarewielder
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mox Pearl
+Savannah Lions
+Forest
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glarewielder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Llanowar Elves; Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glarewielder.Power = 3
+? Bot1.Battlefield.Glarewielder.Toughness = 1
+? Bot1.Battlefield.Glarewielder.Keywords = Haste
+Bot1.Attack(Glarewielder > Bot2)
+! Bot2.Block(Llanowar Elves > Glarewielder)
+! Bot2.Block(Savannah Lions > Glarewielder)
+Bot2.Block(Grizzly Bears > Glarewielder)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Glarewielder
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Stack.Count = 0

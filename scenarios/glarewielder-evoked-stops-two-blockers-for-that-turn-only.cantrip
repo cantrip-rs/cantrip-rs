@@ -1,0 +1,74 @@
+# Glarewielder evoked for {1}{R} with exactly two mana (CR 702.74a), then sacrificed. Its enters trigger targets both Bot2's
+# creatures, Llanowar Elves and Grizzly Bears: neither can block Bot1's Savannah Lions "this turn", and the Lions' 2 damage
+# is dealt to Bot2. On Bot1's next turn the effect is over (CR 514.2), and the Bears block the Lions.
+
+[Bot1 Deck]
+Glarewielder
+Mox Ruby
+Mox Jet
+Mox Pearl
+Savannah Lions
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Forest
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glarewielder.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(can't block; sacrifice)
+Bot1.Target(Llanowar Elves; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Glarewielder
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Llanowar Elves > Savannah Lions)
+! Bot2.Block(Grizzly Bears > Savannah Lions)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Grizzly Bears > Savannah Lions)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Savannah Lions; Glarewielder
