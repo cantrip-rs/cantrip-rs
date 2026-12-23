@@ -1,0 +1,37 @@
+# Mothrider Samurai: bushido 1 triggers once as it becomes blocked (CR 702.45a), however many creatures block it (CR
+# 509.3c). Bot1's Mothrider Samurai (2/2) attacks on turn 3 and Bot2's two Ornithopters (0/2) both block it: one trigger, a
+# 3/3 that turn, back to 2/2 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mothrider Samurai
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mothrider Samurai.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mothrider Samurai > Bot2)
+Bot2.Block(Ornithopter#1 > Mothrider Samurai; Ornithopter#2 > Mothrider Samurai)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mothrider Samurai.Power = 3
+? Bot1.Battlefield.Mothrider Samurai.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mothrider Samurai.Power = 2
+Bot1.Battlefield.Mothrider Samurai.Toughness = 2
