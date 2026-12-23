@@ -21,12 +21,6 @@ fn mardu_end_step(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     (choose::chosen_option(q, me, &CARD) == Some(MARDU)).then(|| your_end_step(q, me, event)).flatten()
 }
 
-/// "If a creature died under your control this turn" (CR 603.4, 700.4): asked of the history as the step begins and again as it
-/// resolves. Tokens count.
-fn a_creature_died_under_your_control_this_turn(q: &dyn Query, asker: &Asker) -> bool {
-    history::creatures_died_this_turn(q, Some(asker.controller)) > 0
-}
-
 /// "Each opponent sacrifices a creature of their choice" (CR 701.21a, 101.4).
 fn edict(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     each_opponent_sacrifices(g, item.controller, item.object, 1, |q, id| q.chars(id).is(CardType::Creature))
@@ -46,7 +40,7 @@ pub static CARD: CardDef = CardDef {
             edict,
             "Mardu \u{2014} At the beginning of your end step, if a creature died under your control this turn, each opponent sacrifices a creature of their choice.",
         )
-        .condition(a_creature_died_under_your_control_this_turn),
+        .condition(history::a_creature_died_under_your_control_this_turn),
     ],
     ..oracle::BARRENSTEPPE_SIEGE
 };
