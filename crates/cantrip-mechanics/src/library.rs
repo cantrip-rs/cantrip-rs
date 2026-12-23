@@ -1648,6 +1648,27 @@ pub fn reveal_until(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn 
     (found.first().copied(), rest)
 }
 
+/// "Reveal cards from the top of your library until you reveal a nonland card. [`then`, given X], where X is that card's mana value.
+/// Put the revealed cards on the bottom of your library in any order" (CR 701.20a, 202.3, 401.4): X is read before the cards move,
+/// and is 0 when the whole library is revealed without finding a nonland card. Erratic Mutation and Goblin Machinist print it.
+pub fn reveal_until_nonland_for_its_mana_value_then_bottom(
+    g: &mut dyn Game,
+    item: &StackItem,
+    then: impl FnOnce(&mut dyn Game, i32),
+) -> Result<(), Suspend> {
+    let you = item.controller;
+    // The first nonland card revealed; the cards revealed before it (all lands) are the rest.
+    let (found, rest) = reveal_until(g, you, &|q, c| !q.chars(c).is(CardType::Land));
+    let x = found.map_or(0, |card| g.mana_value(card) as i32);
+    then(g, x);
+    g.end_sentence();
+    let mut revealed = rest;
+    revealed.extend(found);
+    let bottom = ask_library_order(g, you, item.object, &revealed, DestinationKind::LibraryBottom)?;
+    g.arrange_library(you, &[], &bottom);
+    Ok(())
+}
+
 /// "Reveal cards from the top of your library until you reveal `n` cards that `qualifies`" (CR 701.20, 400.3): the cards
 /// are revealed together from the top down to the `n`th that qualifies, or the whole library when it holds fewer (nothing
 /// from an empty one, and nothing at all for `n` of 0). The cards that qualified, in the order revealed, and every other
