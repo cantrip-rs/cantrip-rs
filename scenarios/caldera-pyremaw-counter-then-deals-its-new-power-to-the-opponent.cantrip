@@ -1,0 +1,51 @@
+# Caldera Pyremaw (3/3): casting Dark Ritual (an instant) triggers it. The +1/+1 counter goes on first, so it is 4/4 and deals 4 to
+# Bot2, the only opponent (auto-picked, no prompt). Bot2 goes from 20 to 16; the Pyremaw is a 4/4 with the counter.
+
+[Bot1 Deck]
+Caldera Pyremaw
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dark Ritual
+Swamp
+Mountain x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Caldera Pyremaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Caldera Pyremaw.Power = 4
+Stack.Count = 0
