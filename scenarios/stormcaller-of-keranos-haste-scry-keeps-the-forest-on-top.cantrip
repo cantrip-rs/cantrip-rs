@@ -1,0 +1,46 @@
+# Stormcaller of Keranos {2}{R}, 2/2 haste: "{1}{U}: Scry 1." Turn 1 Bot1 casts it (Mountain (R), Sol Ring (2), Mox Pearl paid the
+# Ring) and activates it the same turn with Mox Sapphire (U) and Mox Jet, which only haste allows. The top card, the Forest, is
+# kept on top (CR 701.22a).
+
+[Bot1 Deck]
+Stormcaller of Keranos
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Mountain
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Stormcaller of Keranos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Stormcaller of Keranos.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+
+[Expect]
+Bot1.Battlefield.Stormcaller of Keranos.Power = 2
+Bot1.Battlefield.Stormcaller of Keranos.Toughness = 2
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 22
+Bot1.Battlefield.Stormcaller of Keranos.Keywords = Haste

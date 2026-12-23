@@ -1,0 +1,50 @@
+# Stormcaller of Keranos {2}{R}, "{1}{U}: Scry 1." Turn 3: Mox Ruby, Mountain and Island pay the cast. Turn 5: Island (U) and
+# Mountain (1) pay {1}{U} with no black source in play. Library 24 - 7 - 2 draws = 15, top Forest.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Island
+Stormcaller of Keranos
+Island
+Plains
+Swamp
+Island
+Plains
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stormcaller of Keranos.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Stormcaller of Keranos.Activate
+Bot1.Arrange(Forest | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 15

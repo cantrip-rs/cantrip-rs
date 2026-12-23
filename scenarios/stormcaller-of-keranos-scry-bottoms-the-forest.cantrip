@@ -1,0 +1,42 @@
+# Stormcaller of Keranos's {1}{U} scry 1 with the Forest put on the bottom (CR 701.22a): the Plains is the new top card.
+# Paid on turn 1 with Mox Sapphire (U) and Mox Jet, as in the keep scenario.
+
+[Bot1 Deck]
+Stormcaller of Keranos
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Mountain
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Stormcaller of Keranos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Stormcaller of Keranos.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+
+[Expect]
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 22
