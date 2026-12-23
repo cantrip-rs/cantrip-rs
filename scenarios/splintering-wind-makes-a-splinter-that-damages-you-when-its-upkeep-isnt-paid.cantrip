@@ -1,0 +1,77 @@
+# Splintering Wind, "{2}{G}: This enchantment deals 1 damage to target creature. Create a 1/1 green Splinter creature
+# token" with flying and cumulative upkeep {G}. On turn 3 Bot1 targets Bot2's Yoked Ox. On turn 5 the upkeep costs {G},
+# which is paid; on turn 7 it would cost {G}{G} (CR 702.24a) which {B}{U} do not pay, and Bot1 declines. The token is
+# sacrificed, and "When it leaves the battlefield, it deals 1 damage to you and each creature you control" (CR 603.10a):
+# Bot1 and its Ox are dealt 1, Bot2 and its Ox nothing.
+
+[Bot1 Deck]
+Black Lotus
+Splintering Wind
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Yoked Ox
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Splintering Wind.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Splintering Wind.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Yoked Ox.Damage = 1
+? Bot1.Battlefield.Splinter Token.Power = 1
+? Bot1.Battlefield.Splinter Token.Toughness = 1
+? Bot1.Battlefield.Splinter Token.Colors = Green
+? Bot1.Battlefield.Splinter Token.Subtypes = Splinter
+? Bot1.Battlefield.Splinter Token.Keywords = Flying
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Splinter Token.Counters.Age = 1
+? Bot1.Life = 20
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.Battlefield.Splinter Token = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot2.Life = 20
+Bot2.Battlefield.Yoked Ox.Damage = 0

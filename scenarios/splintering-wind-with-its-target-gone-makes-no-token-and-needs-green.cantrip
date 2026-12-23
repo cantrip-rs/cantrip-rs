@@ -1,0 +1,58 @@
+# Splintering Wind: with its only target illegal as it resolves the ability does nothing, so there is no token (CR
+# 608.2b). On turn 3 Bot1 can't pay {2}{G} without its green source (CR 118.3). With it, Bot1 targets Bot2's Memnite, and
+# Bot2 kills the Memnite with Shock in response.
+
+[Bot1 Deck]
+Black Lotus
+Splintering Wind
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Splintering Wind.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Splintering Wind.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Splintering Wind.Activate(Bot1.Battlefield.Yoked Ox; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Splinter Token = (absent)
+Bot1.Battlefield.Yoked Ox.Damage = 0
+Bot1.Life = 20
