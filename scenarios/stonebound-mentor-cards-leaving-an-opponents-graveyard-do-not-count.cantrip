@@ -1,0 +1,56 @@
+# Stonebound Mentor: "Whenever one or more cards leave your graveyard, scry 1." On turn 3 Tormod's Crypt exiles Bot2's
+# graveyard, a Black Lotus, and nothing triggers. The second Crypt exiles Bot1's own, the Lotus and both Crypts at once: one
+# scry, which bottoms the Mountain.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Stonebound Mentor
+Tormod's Crypt
+Tormod's Crypt
+Plains
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Black Lotus
+Island x23
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stonebound Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+? Stack.Count = 0
+! Bot1.Arrange
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+? Stack.Count = 0
+[Expect]
+Exile.Count = 4
+Bot1.Graveyard.Count = 0
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 16
