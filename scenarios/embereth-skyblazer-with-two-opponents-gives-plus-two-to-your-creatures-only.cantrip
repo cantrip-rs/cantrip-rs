@@ -1,0 +1,58 @@
+# Embereth Skyblazer in a three-player game: X is the number of opponents, 2. On turn 4 it attacks Bot2 and Bot1 pays {2}{R} out
+# of four red mana, which leaves one. The Skyblazer is 6/3 and Memnite, at home, 3/1. Bot2's Memnite stays 1/1, and the
+# Ornithopter Bot1 casts after combat keeps power 0 (CR 611.2c). 20 - 6 = 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Embereth Skyblazer
+Memnite
+Black Lotus
+Mountain
+Ornithopter
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Island x22
+
+[Bot3 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Embereth Skyblazer.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Embereth Skyblazer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pay
+? Bot1.Mana = {R}
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Embereth Skyblazer.Power = 6
+? Bot1.Battlefield.Embereth Skyblazer.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 20

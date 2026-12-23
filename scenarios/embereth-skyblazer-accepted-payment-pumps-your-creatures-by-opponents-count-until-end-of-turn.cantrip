@@ -1,0 +1,52 @@
+# Embereth Skyblazer: "During your turn, this creature has flying." and "Whenever this creature attacks, you may pay {2}{R}. If you
+# do, creatures you control get +X/+0 until end of turn, where X is the number of opponents you have." (CR 611.2c, 608.2d). The
+# library is listed top first: the opening hand is Mountain x4, Embereth, Memnite, Mountain. Embereth is cast on turn 7 with four
+# Mountains. It attacks on turn 9 with five lands; Bot1 accepts, X = 1 (one opponent), so Embereth is 5/3 and Memnite 2/1 (Memnite
+# is not attacking, but still gets the pump). Bot2 takes 5: 20 - 5 = 15. On Bot2's turn 10 both are back to base and Embereth has
+# no flying (the flying is during your turn only).
+
+[Bot1 Deck]
+Mountain x4
+Embereth Skyblazer
+Memnite
+Mountain x25
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Embereth Skyblazer.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Embereth Skyblazer.Keywords = Flying
+Bot1.Attack(Embereth Skyblazer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pay
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Embereth Skyblazer.Power = 5
+? Bot1.Battlefield.Embereth Skyblazer.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Life = 15
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Embereth Skyblazer.Power = 4
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Embereth Skyblazer.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 15
