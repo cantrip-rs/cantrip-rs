@@ -1,0 +1,37 @@
+# Changeling (CR 702.73a): Chameleon Colossus is every creature type, so it is a Goblin and Bot1's Goblin King gives it +1/+1.
+# Chameleon Colossus is 4/4 printed; with Goblin King on the battlefield it is 5/5.
+
+[Bot1 Deck]
+Chameleon Colossus
+Goblin King
+Mountain x2
+Forest x3
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin King.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin King.Power = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chameleon Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chameleon Colossus.Power = 5
+? Bot1.Battlefield.Chameleon Colossus.Toughness = 5

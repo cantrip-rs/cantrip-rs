@@ -1,0 +1,43 @@
+# Protection from black (CR 702.16b): Chameleon Colossus (4/4) on Bot1's battlefield cannot be targeted by Bot2's Murder, a black
+# spell, and Bot2 has the mana for it (three Swamps on its turn 8). Murder is refused; Chameleon Colossus is unchanged.
+
+[Bot1 Deck]
+Chameleon Colossus
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Murder
+Swamp x6
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chameleon Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chameleon Colossus.Power = 4
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Chameleon Colossus)
+? Bot1.Battlefield.Chameleon Colossus.Power = 4
+? Bot1.Battlefield.Chameleon Colossus.Toughness = 4
