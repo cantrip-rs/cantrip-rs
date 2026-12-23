@@ -1,0 +1,53 @@
+# Muzzio's ability looks at the top card (X is 1, from Sol Ring). Bot1 may put an artifact card from among them and declines,
+# so Arcane Signet is not put onto the battlefield and goes to the bottom of the library, the only card placed there.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Muzzio, Visionary Architect
+Sol Ring
+Island
+Arcane Signet
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Muzzio, Visionary Architect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Muzzio, Visionary Architect.Activate
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Emerald; Muzzio, Visionary Architect; Sol Ring
+Bot1.Looked = Arcane Signet
+Bot1.Hand = Island; Island
+Bot1.Library = Forest; Swamp; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Arcane Signet
