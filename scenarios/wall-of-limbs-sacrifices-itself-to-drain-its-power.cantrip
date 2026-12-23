@@ -1,0 +1,84 @@
+# Wall of Limbs: its {5}{B}{B} sacrifice ability makes the target lose X life, X = the Wall's power when it resolves. Turn 1: Black Lotus pays for the Wall.
+# Turn 3: Death Cultist is sacrificed for "target loses 1, you gain 1", so the Wall is a 1/4 and Bot2 20 -> 19, Bot1 20 -> 21.
+# Turn 13: seven Swamps pay {5}{B}{B}, the Wall is sacrificed for its power 1, and Bot2 19 -> 18.
+
+[Bot1 Deck]
+Black Lotus
+Wall of Limbs
+Mox Jet
+Death Cultist
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Limbs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Death Cultist.Activate(Ability: loses 1 life and you gain 1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Wall of Limbs.Activate(Ability: loses X life; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 21
+Bot1.Battlefield.Wall of Limbs = (absent)
