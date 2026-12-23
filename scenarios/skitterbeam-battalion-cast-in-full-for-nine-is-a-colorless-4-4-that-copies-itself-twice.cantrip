@@ -1,0 +1,65 @@
+# Skitterbeam Battalion cast in full for {9} is a colourless 4/4 (its mana cost has no colour; only the prototype cost is red, CR 719.3),
+# and its two token copies are 4/4 colourless too (not prototyped).
+# Black Lotus RRR, Moxen Ruby, Jet, Sapphire and Emerald and Mana Crypt CC pay the nine exactly.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mana Crypt
+Skitterbeam Battalion
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Skitterbeam Battalion.Cast
+? Stack.Skitterbeam Battalion.ManaValue = 9
+? Stack.Skitterbeam Battalion.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Skitterbeam Battalion#1.Power = 4
+? Bot1.Battlefield.Skitterbeam Battalion#1.Toughness = 4
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Skitterbeam Battalion; Skitterbeam Battalion; Skitterbeam Battalion
+Bot1.Battlefield.Skitterbeam Battalion#1.Power = 4
+Bot1.Battlefield.Skitterbeam Battalion#1.Toughness = 4
+Bot1.Battlefield.Skitterbeam Battalion#1.Colors = (absent)
+Bot1.Battlefield.Skitterbeam Battalion#2.Power = 4
+Bot1.Battlefield.Skitterbeam Battalion#2.Toughness = 4
+Bot1.Battlefield.Skitterbeam Battalion#2.Colors = (absent)
+Bot1.Battlefield.Skitterbeam Battalion#3.Power = 4
+Bot1.Battlefield.Skitterbeam Battalion#3.Toughness = 4
+Bot1.Battlefield.Skitterbeam Battalion#3.Colors = (absent)

@@ -1,0 +1,51 @@
+# Skitterbeam Battalion prototyped for {3}{R}{R} is a red 2/2 with trample and haste. Black Lotus gives RRR, Mox Ruby R and Mox Jet B:
+# exactly five mana, pool empty afterwards. Its enters trigger ("if you cast it") makes two token copies, which are prototyped too
+# (CR 719.3d), so all three are 2/2 red.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Skitterbeam Battalion
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skitterbeam Battalion.Cast(Ability: Prototype)
+? Stack.Skitterbeam Battalion.ManaValue = 5
+? Stack.Skitterbeam Battalion.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Skitterbeam Battalion; Skitterbeam Battalion; Skitterbeam Battalion
+Bot1.Battlefield.Skitterbeam Battalion#1.Power = 2
+Bot1.Battlefield.Skitterbeam Battalion#1.Toughness = 2
+Bot1.Battlefield.Skitterbeam Battalion#1.Colors = Red
+Bot1.Battlefield.Skitterbeam Battalion#1.Keywords = Haste; Trample
+Bot1.Battlefield.Skitterbeam Battalion#2.Power = 2
+Bot1.Battlefield.Skitterbeam Battalion#2.Toughness = 2
+Bot1.Battlefield.Skitterbeam Battalion#2.Colors = Red
+Bot1.Battlefield.Skitterbeam Battalion#3.Power = 2
+Bot1.Battlefield.Skitterbeam Battalion#3.Toughness = 2
+Bot1.Battlefield.Skitterbeam Battalion#3.Colors = Red

@@ -1,0 +1,48 @@
+# Skitterbeam Battalion prototype {3}{R}{R}: with Mox Ruby, Mox Jet, Mana Crypt and Mox Emerald on the battlefield there are five mana but only
+# one red, so the prototyped cast is refused (Cost: short). Black Lotus then gives RRR; with Mox Ruby R and Mox Jet B the cost is paid exactly
+# from the pool, which is empty afterwards. The trigger makes two copies.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mana Crypt
+Mox Emerald
+Black Lotus
+Skitterbeam Battalion
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Skitterbeam Battalion.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skitterbeam Battalion.Cast(Ability: Prototype)
+? Stack.Skitterbeam Battalion.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Skitterbeam Battalion#1.Power = 2
+Bot1.Battlefield.Skitterbeam Battalion#1.Toughness = 2

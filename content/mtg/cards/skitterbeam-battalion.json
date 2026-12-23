@@ -1,0 +1,17 @@
+{
+  "name": "Skitterbeam Battalion",
+  "manaCost": "{9}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Prototype {3}{R}{R} — 2/2 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nTrample, haste\nWhen this creature enters, if you cast it, create two tokens that are copies of it.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ],
+  "prototype": {
+    "manaCost": "{3}{R}{R}",
+    "power": 2,
+    "toughness": 2
+  }
+}
