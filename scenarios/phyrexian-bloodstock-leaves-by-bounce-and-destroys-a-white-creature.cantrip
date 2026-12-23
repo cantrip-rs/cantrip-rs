@@ -1,0 +1,54 @@
+# Phyrexian Bloodstock: its trigger is for leaving the battlefield by any means, not only dying. Bot1 casts it on turn 1 and bounces it to
+# its owner's hand with Unsummon on turn 3; the trigger destroys one of Bot2's Savannah Lions (Bot2's Mox Jet is refused).
+
+[Bot1 Deck]
+Black Lotus
+Phyrexian Bloodstock
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Savannah Lions
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Phyrexian Bloodstock.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Phyrexian Bloodstock)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Phyrexian Bloodstock; Island; Island
+Bot2.Graveyard = Savannah Lions; Black Lotus
+Bot2.Battlefield = Savannah Lions; Mox Jet

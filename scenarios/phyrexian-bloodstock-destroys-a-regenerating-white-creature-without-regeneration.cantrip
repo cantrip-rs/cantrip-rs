@@ -1,0 +1,68 @@
+# Phyrexian Bloodstock ({4}{B}, 3/3): "When this creature leaves the battlefield, destroy target white creature. It can't be regenerated."
+# Bot2's only white creature is Malach of the Dawn ({2}{W}{W}, "{W}{W}{W}: Regenerate this creature."). On turn 4 Bot1 Terminates the
+# Bloodstock; Bot2 answers the trigger by paying {W}{W}{W} for Malach's regeneration shield. The shield is not used: Malach is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Phyrexian Bloodstock
+Terminate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Malach of the Dawn
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Phyrexian Bloodstock.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Malach of the Dawn.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Hand.Terminate.Cast(Bot1.Battlefield.Phyrexian Bloodstock)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Malach of the Dawn.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Malach of the Dawn; Black Lotus
+Bot1.Graveyard = Terminate; Phyrexian Bloodstock; Black Lotus
