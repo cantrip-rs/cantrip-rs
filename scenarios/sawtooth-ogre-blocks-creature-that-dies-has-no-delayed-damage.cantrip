@@ -1,0 +1,41 @@
+# Sawtooth Ogre blocks Hill Giant and both die in combat, so the delayed ability's 1 damage to that creature at end of combat deals
+# nothing to the new object in the graveyard (CR 603.7c, 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Sawtooth Ogre
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Sawtooth Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Sawtooth Ogre > Hill Giant)
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Sawtooth Ogre; Black Lotus
+Bot2.Life = 20
+Bot2.Graveyard = Hill Giant; Black Lotus

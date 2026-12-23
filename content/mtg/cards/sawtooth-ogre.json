@@ -1,0 +1,8 @@
+{
+  "name": "Sawtooth Ogre",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Ogre",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat."
+}
