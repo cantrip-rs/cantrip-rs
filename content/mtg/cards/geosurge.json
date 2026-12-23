@@ -1,0 +1,6 @@
+{
+  "name": "Geosurge",
+  "manaCost": "{R}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells."
+}
