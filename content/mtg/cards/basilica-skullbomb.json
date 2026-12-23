@@ -1,0 +1,6 @@
+{
+  "name": "Basilica Skullbomb",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, Sacrifice this artifact: Draw a card.\n{2}{W}, Sacrifice this artifact: Target creature you control gets +2/+2 and gains flying until end of turn. Draw a card. Activate only as a sorcery."
+}
