@@ -1,0 +1,6 @@
+{
+  "name": "Barbed Field",
+  "manaCost": "{2}{R}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: This land deals 1 damage to any target.\""
+}
