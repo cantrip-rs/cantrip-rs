@@ -1,0 +1,8 @@
+{
+  "name": "Igneous Elemental",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "This spell costs {2} less to cast if there is a land card in your graveyard.\nWhen this creature enters, you may have it deal 2 damage to target creature."
+}

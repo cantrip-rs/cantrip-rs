@@ -1,0 +1,53 @@
+# Dark Matter Manipulator mills three Mountains, so the Elemental costs {2}{R}{R}: three mana sources are not enough on turn 3, and with a second Mountain in
+# play the four are.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Dark Matter Manipulator
+Igneous Elemental
+Mountain
+Mountain
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Matter Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Igneous Elemental.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Igneous Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Igneous Elemental.Damage = 0
+Bot2.Battlefield.Memnite.Damage = 0
