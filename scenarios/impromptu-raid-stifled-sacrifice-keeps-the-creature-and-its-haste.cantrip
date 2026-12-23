@@ -1,0 +1,56 @@
+# Impromptu Raid: "That creature gains haste. Sacrifice it at the beginning of the next end step." No duration is given
+# for haste, so it lasts (the ruling). On turn 3 the activation puts Juggernaut onto the battlefield and it attacks (Bot2
+# 15). Bot1 counters the sacrifice with Stifle in the end step; on turn 4 Juggernaut is still there and still has haste.
+
+[Bot1 Deck]
+Impromptu Raid
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Stifle
+Juggernaut
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Impromptu Raid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Impromptu Raid.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Juggernaut > Bot2)
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Impromptu Raid)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Juggernaut.Keywords = Haste
+Bot1.Graveyard = Stifle
