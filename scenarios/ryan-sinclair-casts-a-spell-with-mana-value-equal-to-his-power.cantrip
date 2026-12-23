@@ -1,0 +1,41 @@
+# Ryan (power 2) attacks: a Mountain is exiled, then Grizzly Bears, mana value 2, which is cast for free as the ability resolves.
+# The Mountain goes to the bottom of the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ryan Sinclair
+Swamp x5
+Mountain
+Grizzly Bears
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ryan Sinclair.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ryan Sinclair > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Jet; Ryan Sinclair
+Bot1.Library = Swamp; Swamp; Swamp; Swamp; Mountain
+Bot2.Life = 18

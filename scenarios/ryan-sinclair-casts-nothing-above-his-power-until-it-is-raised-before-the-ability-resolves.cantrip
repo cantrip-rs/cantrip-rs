@@ -1,0 +1,51 @@
+# Centaur Courser, mana value 3, is above Ryan's power of 2: it isn't offered and goes to the bottom. Two turns later Giant Growth in
+# response makes the power 5 as the ability resolves, and Hill Giant, mana value 4, is cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ryan Sinclair
+Giant Growth
+Swamp x4
+Centaur Courser
+Swamp
+Hill Giant
+Swamp x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ryan Sinclair.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ryan Sinclair > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ryan Sinclair > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ryan Sinclair)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Mox Emerald; Ryan Sinclair
+Bot1.Library = Swamp; Swamp; Centaur Courser
+Bot2.Life = 13
