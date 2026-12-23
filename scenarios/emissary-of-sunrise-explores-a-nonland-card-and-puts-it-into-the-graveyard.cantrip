@@ -1,0 +1,42 @@
+# Emissary of Sunrise explores a nonland card (CR 701.44a) and Bot1 puts it into the graveyard: the Lightning Bolt on top is revealed,
+# the Emissary gets its +1/+1 counter (a 3/2), and the Bolt goes to the graveyard, leaving the Island under it on top of the library.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Emissary of Sunrise
+Island
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Emissary of Sunrise.Cast
+Bot1.Accept
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Emissary of Sunrise.Power = 3
+Bot1.Battlefield.Emissary of Sunrise.Toughness = 2
+Bot1.Battlefield.Emissary of Sunrise.Counters.PlusOnePlusOne = 1
+Bot1.Revealed = Lightning Bolt
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Count = 12
+Stack.Count = 0

@@ -1,0 +1,50 @@
+# Emissary of Sunrise (2/1, first strike): blocked by Grizzly Bears (2/2), it deals its 2 damage in the first-strike step, so the Bears are dead before
+# they would deal any (CR 702.7b, 510.4) and the 2/1 lives. Its explore on turn 1 took the Swamp, a land, so it has no counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Emissary of Sunrise
+Island
+Island
+Island
+Swamp
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Emissary of Sunrise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Emissary of Sunrise > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Grizzly Bears > Emissary of Sunrise)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Emissary of Sunrise.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Emissary of Sunrise.Power = 2
+Bot1.Graveyard.Count = 0
+Bot2.Life = 20
