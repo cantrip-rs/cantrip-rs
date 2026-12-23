@@ -1,0 +1,35 @@
+# Progenitor Exarch is cast for X = 1 ({1}{1}{W}, paid with three Moxen) and its enter trigger incubates 3 once: one Incubator with three +1/+1 counters.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Progenitor Exarch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor Exarch.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Count = 5

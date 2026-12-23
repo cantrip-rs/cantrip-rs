@@ -1,0 +1,22 @@
+# Progenitor Exarch cast for X = 0 with one white mana: it incubates 3 zero times, so no Incubator is made.
+
+[Bot1 Deck]
+Mox Pearl
+Progenitor Exarch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Progenitor Exarch.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Progenitor Exarch
