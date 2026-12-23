@@ -1,0 +1,56 @@
+# Callous Deceiver's {2} ability reveals a land on turn 3 and gives +1/+0 and flying until end of turn: on turn 5 the bonus
+# is gone. "Only once each turn" lets it be activated again then, and the next land on top gives the bonus anew.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Callous Deceiver
+Island
+Plains
+Forest
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Callous Deceiver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Callous Deceiver.Activate(Ability: #2)
+! Bot1.Battlefield.Callous Deceiver.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callous Deceiver.Power = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Callous Deceiver.Power = 1
+? Bot1.Battlefield.Callous Deceiver.Toughness = 3
+? Bot1.Battlefield.Callous Deceiver.Keywords = (absent)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Callous Deceiver.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Callous Deceiver.Power = 2
+Bot1.Battlefield.Callous Deceiver.Toughness = 3
+Bot1.Battlefield.Callous Deceiver.Keywords = Flying
+Bot1.Library.Top = Island
+Bot1.Revealed = Island; Island
