@@ -1,0 +1,59 @@
+# Muster the Departed cast on turn 1 (Plains, Mox Pearl, Mox Ruby pay {2}{W}): its ETB makes one Spirit. Bot2 casts Grizzly Bears on
+# turn 4; Bot1 kills it with Lightning Bolt on turn 5, so morbid is on at Bot1's end step and populate copies the one Spirit (no question,
+# one token: CR 701.36a). The copy is Spirit Token#2.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Muster the Departed
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Muster the Departed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
