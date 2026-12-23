@@ -1,0 +1,62 @@
+# Cait, Cage Brawler: she attacks Bot2, so Bot1 and Bot2 each draw and discard while Bot3 does neither. Both discard a card just drawn,
+# Shock and Lightning Bolt, both mana value 1. Tied for greatest is enough, so Cait gets two counters and deals 3.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Cait, Cage Brawler
+Island
+Island
+Island
+Island
+Island
+Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cait, Cage Brawler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Cait, Cage Brawler > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Shock)
+? Bot1.Graveyard.Count = 0
+Bot2.Choose(Lightning Bolt)
+? Bot1.Graveyard = Shock
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Library.Count = 20
+? Bot2.Library.Count = 20
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cait, Cage Brawler.Power = 3
+Bot1.Battlefield.Cait, Cage Brawler.Toughness = 3
+Bot2.Life = 17
+Bot3.Life = 20
+Bot3.Hand.Count = 7
+Bot3.Graveyard.Count = 0
