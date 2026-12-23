@@ -1,0 +1,60 @@
+# Thalia, Heretic Cathar: "Creatures and nonbasic lands your opponents control enter tapped" (CR 614.1d). With three players,
+# Bot2's Plateau and Ornithopter and Bot3's Plateau enter tapped. Bot2's basic Plains enters untapped on turn 5, and so do
+# Bot1's own Plateau and Ornithopter after Thalia. {2}{W} is paid exactly.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Thalia, Heretic Cathar
+Plateau
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Plateau
+Ornithopter
+Plains
+Island x20
+
+[Bot3 Deck]
+Plateau
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thalia, Heretic Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Thalia, Heretic Cathar.Tapped = false
+Bot1.Hand.Plateau.Play
+? Bot1.Battlefield.Plateau.Tapped = false
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Plateau.Play
+? Bot2.Battlefield.Plateau.Tapped = true
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T3 Bot3.Main1]
+Bot3.Hand.Plateau.Play
+? Bot3.Battlefield.Plateau.Tapped = true
+[T5 Bot2.Main1]
+Bot2.Hand.Plains.Play
+
+[Expect]
+Bot2.Battlefield = Plateau; Ornithopter; Plains
+Bot2.Battlefield.Plains.Tapped = false
