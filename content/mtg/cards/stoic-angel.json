@@ -1,0 +1,12 @@
+{
+  "name": "Stoic Angel",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying, vigilance\nPlayers can't untap more than one creature during their untap steps.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
