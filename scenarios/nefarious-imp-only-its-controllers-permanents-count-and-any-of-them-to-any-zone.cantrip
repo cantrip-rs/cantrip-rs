@@ -1,0 +1,69 @@
+# Nefarious Imp {2}{B}, 2/1 flying: "Whenever one or more permanents you control leave the battlefield, scry 1." Bot2's Black
+# Lotus is sacrificed on turn 2 and nothing triggers. On turn 3 the Imp attacks past Bot2's Llanowar Elves, which can't block it
+# (CR 702.9b), for 2. Then Bot1's own Ornithopter is returned to hand with Unsummon, which is leaving too (CR 603.6c): the scry
+# sees the Mountain and bottoms it. Then Bot1's Black Lotus, a permanent that is no creature, is sacrificed: the scry sees the
+# Swamp and keeps it.
+[Bot1 Deck]
+Black Lotus
+Nefarious Imp
+Ornithopter
+Mox Sapphire
+Unsummon
+Black Lotus
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nefarious Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Nefarious Imp > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Llanowar Elves > Nefarious Imp)
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+? Bot1.Library.Top = Swamp
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+[Expect]
+Bot2.Life = 18
+Bot1.Hand = Ornithopter; Plains; Forest
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 16
