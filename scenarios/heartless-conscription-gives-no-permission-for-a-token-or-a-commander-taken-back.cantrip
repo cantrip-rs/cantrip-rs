@@ -1,0 +1,80 @@
+# Heartless Conscription: "For each card exiled this way, you may play that card for as long as it remains exiled". Two Goblin tokens are not
+# cards and are gone. Bot1's commander Zul Ashur is exiled, but Bot1 puts it into the command zone (CR 903.9a), so it is not in exile any
+# more. Bot2's Memnite stays exiled, and Bot1 casts it.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Zul Ashur, Lich Lord
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Sol Ring
+Black Lotus
+Heartless Conscription
+Dragon Fodder
+Mountain x30
+
+[Bot2 Deck]
+Memnite
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Zul Ashur, Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Heartless Conscription.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Heartless Conscription; Memnite
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Command = Zul Ashur, Lich Lord
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Sol Ring
+Exile = Heartless Conscription
