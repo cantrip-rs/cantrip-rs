@@ -1,0 +1,39 @@
+# Poet's Quill's learn with the discard declined: Bot1 may reveal a Lesson card it owns from outside the game (CR 701.48a, 400.11b).
+# Firebending Lesson comes into hand; Lightning Bolt (not a Lesson) is refused. Nothing is discarded or drawn.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Poet's Quill
+Mountain
+Island
+Island
+Island
+Forest
+Island x10
+
+[Bot1 Sideboard]
+Firebending Lesson
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Poet's Quill.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Firebending Lesson)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Sideboard = Lightning Bolt
+Bot1.Hand = Firebending Lesson; Island; Island; Island; Mountain

@@ -1,0 +1,6 @@
+{
+  "name": "Poet's Quill",
+  "manaCost": "{1}{B}",
+  "type": "Artifact — Equipment",
+  "oracleText": "When this Equipment enters, learn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)\nEquipped creature gets +1/+1 and has lifelink.\nEquip {1}{B}"
+}
