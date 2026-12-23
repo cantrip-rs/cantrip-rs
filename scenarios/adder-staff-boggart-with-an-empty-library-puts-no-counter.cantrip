@@ -1,0 +1,32 @@
+# Adder-Staff Boggart enters and clashes while Bot1's library is empty: Bot1 reveals nothing, so it cannot win against Bot2's Shock
+# (mana value 1) and the Boggart gets no counter. Bot1 draws its last card on turn 3, before the clash.
+
+[Bot1 Deck]
+Mountain x2
+Adder-Staff Boggart
+Island x4
+Grizzly Bears
+
+[Bot2 Deck]
+Island x7
+Swamp
+Shock
+Plains
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Adder-Staff Boggart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Adder-Staff Boggart.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Adder-Staff Boggart.Power = 2
+Bot1.Library.Count = 0
