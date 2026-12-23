@@ -1,0 +1,57 @@
+# Ertai, the Corrupted's ability costs {U} (CR 602.2b, 118.3). On turn 4 Bot1 has only white and black mana for it, and it is
+# refused; the Lightning Bolt resolves. On turn 6, with an Island too, the same activation counters the second Bolt and leaves no
+# blue mana.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Black Lotus
+Ertai, the Corrupted
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ertai, the Corrupted.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Ertai, the Corrupted.Activate(Stack.Lightning Bolt; Cost: short)
+[T5 Bot1.Main1]
+? Bot1.Life = 17
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ertai, the Corrupted.Activate(Stack.Lightning Bolt)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

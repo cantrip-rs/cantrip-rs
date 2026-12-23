@@ -1,0 +1,49 @@
+# Ertai, the Corrupted is a creature, so he may be the one sacrificed (CR 701.21a), and his ability has {T} in its cost, so it
+# can't be activated the turn after he came in, before Bot1 has begun a turn with him (CR 302.6). With {U} at hand both times, he
+# is refused for the first Lightning Bolt on turn 2 (Bot1 falls to 17), and on turn 4 he sacrifices himself and counters the
+# second.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Black Lotus
+Ertai, the Corrupted
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ertai, the Corrupted.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Ertai, the Corrupted.Activate(Stack.Lightning Bolt; Cost: short)
+[T4 Bot2.Main1]
+? Bot1.Life = 17
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ertai, the Corrupted.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Ertai, the Corrupted; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

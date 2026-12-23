@@ -1,0 +1,45 @@
+# Ertai, the Corrupted counters any spell, a creature spell too (CR 115.1, 701.6a): on turn 4 Bot1 sacrifices Memnite, not Ertai,
+# and Bot2's Raging Goblin is countered.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Black Lotus
+Ertai, the Corrupted
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ertai, the Corrupted.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ertai, the Corrupted.Activate(Stack.Raging Goblin)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Ertai, the Corrupted.Tapped = true
+Bot2.Graveyard = Raging Goblin
+Bot2.Battlefield.Raging Goblin = (absent)

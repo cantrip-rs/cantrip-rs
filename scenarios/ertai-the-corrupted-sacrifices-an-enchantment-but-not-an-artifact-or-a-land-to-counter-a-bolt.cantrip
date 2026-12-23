@@ -1,0 +1,54 @@
+# Ertai, the Corrupted, "{U}, {T}, Sacrifice a creature or enchantment: Counter target spell." (CR 602.2, 701.21a, 701.6a): on
+# turn 4 Bot2's Lightning Bolt is the target. Mox Pearl (an artifact) and Island (a land) may not be sacrificed for it; Unholy
+# Strength, an enchantment, may. The Bolt is countered, and Ertai is tapped and back at his own 3/4.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Black Lotus
+Ertai, the Corrupted
+Unholy Strength
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ertai, the Corrupted.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Ertai, the Corrupted)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ertai, the Corrupted.Power = 5
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ertai, the Corrupted.Activate(Stack.Lightning Bolt)
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Island)
+Bot1.Choose(Unholy Strength)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Unholy Strength; Black Lotus
+Bot1.Battlefield.Ertai, the Corrupted.Tapped = true
+Bot1.Battlefield.Ertai, the Corrupted.Power = 3
+Bot1.Battlefield.Ertai, the Corrupted.Toughness = 4
+Bot2.Graveyard = Lightning Bolt
