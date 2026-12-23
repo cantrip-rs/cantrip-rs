@@ -1,0 +1,57 @@
+# Diabolic Servitude: "return target creature card from your graveyard to the battlefield"; "When the creature put onto the battlefield with this
+# enchantment dies, exile it and return this enchantment to its owner's hand" (CR 603.10a, 607.2c). Bot1's Entomb, no creature card, is refused;
+# Bot1 returns Grizzly Bears and not Hill Giant. Bot2's Lightning Bolt kills the Bears: they are exiled and the enchantment goes to Bot1's hand.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Entomb
+Black Lotus
+Diabolic Servitude
+Swamp
+Island x8
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Servitude.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Entomb)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Hand = Swamp; Island; Diabolic Servitude
+Bot1.Battlefield = Swamp; Mox Jet
