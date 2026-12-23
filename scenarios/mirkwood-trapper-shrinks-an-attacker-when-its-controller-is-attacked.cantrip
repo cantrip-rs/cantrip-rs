@@ -1,0 +1,48 @@
+# Bot2 attacks Bot1 with two creatures: "whenever a player attacks you" triggers once (CR 508.3e), and the other ability not at all,
+# for Bot2 is attacking Bot1. The target is an attacking creature, so Mirkwood Trapper itself is refused. Runeclaw Bear gets -2/-0:
+# Bot1 takes 1, from the Memnite. The Bear has 2 power again on the next turn.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Mirkwood Trapper
+Island x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Runeclaw Bear
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mirkwood Trapper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Runeclaw Bear.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Runeclaw Bear > Bot1; Memnite > Bot1)
+! Bot1.Target(Bot1.Battlefield.Mirkwood Trapper)
+Bot1.Target(Bot2.Battlefield.Runeclaw Bear)
+? Stack.Count = 1
+[T4 Bot2.Blockers]
+? Bot2.Battlefield.Runeclaw Bear.Power = 0
+? Bot2.Battlefield.Runeclaw Bear.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Runeclaw Bear.Power = 2
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
