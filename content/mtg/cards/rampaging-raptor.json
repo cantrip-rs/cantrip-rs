@@ -1,0 +1,12 @@
+{
+  "name": "Rampaging Raptor",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample, haste\n{2}{R}: This creature gets +2/+0 until end of turn.\nWhenever this creature deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls or battle that player protects.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

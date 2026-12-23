@@ -1,0 +1,49 @@
+# Rampaging Raptor is a 4/4 with trample and haste (CR 702.10, 702.19). Bot1 casts it on turn 3 with four mana: a Mountain from turn 1, a
+# second Mountain from turn 3, Mox Ruby and Mox Jet ({2}{R}{R}). The Raptor has haste, so it attacks Bot2 the turn it comes in: 4 damage, 20 to 16.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Rampaging Raptor
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rampaging Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Rampaging Raptor.SummoningSick = false
+Bot1.Attack(Rampaging Raptor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 16
