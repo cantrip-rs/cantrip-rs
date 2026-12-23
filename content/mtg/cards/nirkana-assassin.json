@@ -1,0 +1,8 @@
+{
+  "name": "Nirkana Assassin",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Assassin Ally",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you gain life, this creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)"
+}
