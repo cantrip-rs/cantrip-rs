@@ -1,0 +1,12 @@
+{
+  "name": "Doom Whisperer",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Nightmare Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, trample\nPay 2 life: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
