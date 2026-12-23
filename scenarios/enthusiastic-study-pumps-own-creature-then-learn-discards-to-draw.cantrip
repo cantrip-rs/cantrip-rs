@@ -1,0 +1,47 @@
+# Enthusiastic Study (instant, {2}{R}): target creature gets +3/+1 and gains trample until end of turn, then Learn. Bot1 pays
+# {2}{R} with Mox Ruby, Mox Pearl and Mox Sapphire (an empty pool after), targets its own Memnite (1/1 -> 4/2, trample), and learn
+# discards an Island and draws the next card, Plains. The pump is gone next turn (Memnite back to 1/1, no trample).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Memnite
+Enthusiastic Study
+Island
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+! Bot1.Hand.Enthusiastic Study.Cast(Bot2)
+Bot1.Hand.Enthusiastic Study.Cast(Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Enthusiastic Study; Island

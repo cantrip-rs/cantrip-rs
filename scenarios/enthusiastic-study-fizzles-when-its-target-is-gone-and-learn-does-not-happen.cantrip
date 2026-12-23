@@ -1,0 +1,52 @@
+# Enthusiastic Study's only target is Memnite. Bot2 answers on turn 3 with Lightning Bolt on the Memnite: the target is gone as
+# the spell resolves, so the whole spell does nothing (CR 608.2b), and its learn (CR 701.48a) never happens: no discard question
+# is answered and the hand is unchanged. Bot1 pays {2}{R} exactly with its three Moxen.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Memnite
+Enthusiastic Study
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Enthusiastic Study.Cast(Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Enthusiastic Study; Memnite
+Bot2.Graveyard = Lightning Bolt
+Bot1.Hand = Island; Island; Island
