@@ -1,0 +1,8 @@
+{
+  "name": "Molder Slug",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Slug Beast",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "At the beginning of each player's upkeep, that player sacrifices an artifact of their choice."
+}

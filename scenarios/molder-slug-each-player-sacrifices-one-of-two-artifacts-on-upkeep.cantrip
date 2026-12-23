@@ -1,0 +1,48 @@
+# Molder Slug's trigger is for each player's upkeep (CR 603.2): on turn 4, at the beginning of Bot2's upkeep, Bot2 controls two artifacts,
+# Ornithopter and Mox Jet, and chooses Mox Jet to sacrifice (CR 701.21a), so the Ornithopter stays. Bot2's graveyard holds that one card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Molder Slug
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Molder Slug.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Mox Jet)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Jet
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Molder Slug.Power = 4
