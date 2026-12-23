@@ -1,0 +1,11 @@
+{
+  "name": "Merchant of Venom",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Cat Warlock",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Menace\nWhen this creature enters, each player sacrifices a creature of their choice.\nWhenever a player sacrifices a permanent, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Menace"
+  ]
+}
