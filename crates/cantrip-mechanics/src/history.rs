@@ -103,11 +103,19 @@ pub fn attacked_you_during_their_last_turn(q: &dyn Query, player: PlayerId, you:
     last_turn_of(q, player).iter().any(|r| matches!(r.event, Event::Attacks { defender: Target::Player(p), .. } if p == you))
 }
 
-/// The `Cast` record of the spell `id`, or of the spell the permanent `id` became (CR 400.7, 608.3): the latest one. A copy of a
-/// spell was not cast (CR 707.10) and has none, and a permanent put onto the battlefield was never a spell.
+/// Whether `id` is the spell `spell`, or the permanent that spell became as it resolved (CR 608.3). The card a countered
+/// spell became where it went is another object (CR 400.7), which was not cast: asked as that card is put onto the battlefield, the
+/// spell is not its.
+fn is_spell_or_its_permanent(q: &dyn Query, spell: ObjectId, id: ObjectId) -> bool {
+    const CARD_ZONES: [ZoneKind; 5] = [ZoneKind::Graveyard, ZoneKind::Exile, ZoneKind::Hand, ZoneKind::Library, ZoneKind::Command];
+    spell == id || q.obj(spell).became == Some(id) && !CARD_ZONES.iter().any(|&zone| q.obj(id).zone.is(zone))
+}
+
+/// The `Cast` record of the spell `id`, or of the spell the permanent `id` became (`is_spell_or_its_permanent`): the latest one. A
+/// copy of a spell was not cast (CR 707.10) and has none, and a permanent put onto the battlefield was never a spell.
 pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {
     q.history().all().iter().rev().find_map(|r| match &r.event {
-        Event::Cast(c) if c.spell == id || q.obj(c.spell).became == Some(id) => Some(*c),
+        Event::Cast(c) if is_spell_or_its_permanent(q, c.spell, id) => Some(*c),
         _ => None,
     })
 }

@@ -1,0 +1,58 @@
+# Patched Plaything: "if you cast it from your hand" is asked of the object that enters. Bot1 casts the Plaything on turn 3 and Bot2
+# counters it with Essence Scatter; on turn 5 Bot1 Reanimates it. The card in the graveyard is a new object that was not cast (CR
+# 400.7), so it enters as a full 4/3 with no counters. Bot1 loses 3 life (its mana value).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Patched Plaything
+Reanimate
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Essence Scatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Patched Plaything.Cast
+Bot1.Pass
+Bot2.Hand.Essence Scatter.Cast(Patched Plaything)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Patched Plaything)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Patched Plaything.Power = 4
+Bot1.Battlefield.Patched Plaything.Toughness = 3
+Bot1.Battlefield.Patched Plaything.Counters.MinusOneMinusOne = (absent)
+Bot1.Life = 17
+Bot1.Graveyard = Reanimate
+Bot2.Graveyard = Essence Scatter
