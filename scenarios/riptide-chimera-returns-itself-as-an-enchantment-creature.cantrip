@@ -1,0 +1,47 @@
+# Riptide Chimera's upkeep trigger returns an enchantment you control, and Riptide is itself an enchantment creature, so it is a legal
+# choice. Bot1's Mox Jet is refused, and the Chimera, Bot1's only enchantment, returns to hand (CR 608.2d).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Riptide Chimera
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Riptide Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Riptide Chimera)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Riptide Chimera.Power = 3

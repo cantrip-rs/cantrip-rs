@@ -1,0 +1,54 @@
+# Riptide Chimera's upkeep trigger returns an enchantment you control, chosen on resolution. Pacifism, an Aura Bot1 casts onto its own
+# Chimera, is an enchantment Bot1 controls; Bot1 chooses it, Mox Jet is refused (not an enchantment), and the flying Chimera stays
+# on the battlefield (CR 608.2d). Riptide's {2}{U} is paid by Island, Jet and Ruby; Pacifism's {1}{W} by Sapphire and Pearl.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Riptide Chimera
+Pacifism
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Riptide Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Riptide Chimera)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Pacifism)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Riptide Chimera.Power = 3
