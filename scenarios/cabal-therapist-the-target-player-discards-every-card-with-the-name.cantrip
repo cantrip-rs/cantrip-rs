@@ -1,0 +1,45 @@
+# At Bot1's first main phase on turn 3 it sacrifices one creature, Memnite (both are refused), and targets Bot2. The name is
+# chosen as the ability resolves: Mountain, a land's name, is refused; Bot2 reveals its hand,
+# discards both Lightning Bolts and keeps the
+# Mountain.
+
+[Bot1 Deck]
+Mox Jet
+Cabal Therapist
+Memnite
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Therapist.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Cabal Therapist; Memnite)
+Bot1.Choose(Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Name(Mountain)
+Bot1.Name(Lightning Bolt)
+? Bot2.Revealed = Island; Island; Island; Island; Lightning Bolt; Lightning Bolt; Mountain
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Battlefield = Island; Mountain
+Bot1.Battlefield = Cabal Therapist; Mox Jet
