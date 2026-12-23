@@ -1,0 +1,67 @@
+# Sorin of House Markov: "under his owner's control". On turn 4 Bot2 takes Bot1's Sorin with Act of Treason and gains 3
+# life from Healing Salve, declining the extort Bot2 now has. At Bot2's postcombat main phase the ability triggers for
+# Bot2, and the planeswalker comes back under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Sorin of House Markov
+Swamp
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Pearl
+Act of Treason
+Healing Salve
+Mountain x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin of House Markov.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Sorin of House Markov)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sorin of House Markov.Power = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Sorin, Ravenous Neonate.Counters.Loyalty = 3
+Bot2.Battlefield = Mountain; Mountain; Mox Pearl; Mox Ruby
+Bot2.Life = 23
+Stack.Count = 0

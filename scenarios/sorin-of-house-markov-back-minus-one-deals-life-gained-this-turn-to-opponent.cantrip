@@ -1,0 +1,82 @@
+# Sorin of House Markov (back face, Sorin, Ravenous Neonate): the same turn 1 to turn 3 line as the extort scenario, so Sorin returns transformed at Bot1's postcombat main with 3 loyalty after gaining 3 life this turn.
+
+[Bot1 Deck]
+Black Lotus
+Sorin of House Markov
+Swamp
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin of House Markov.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 22
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 23
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Bot2; Ability: deals damage)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+? Bot1.Battlefield.Sorin, Ravenous Neonate.Counters.Loyalty = 2
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 14
+Bot1.Battlefield.Sorin, Ravenous Neonate.Counters.Loyalty = 2
+Stack.Count = 0

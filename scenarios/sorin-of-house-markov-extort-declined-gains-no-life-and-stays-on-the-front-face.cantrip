@@ -1,0 +1,46 @@
+# Sorin of House Markov's extort, declined (CR 702.101a, a "may"): Sorin is cast on turn 1 from Black Lotus. On turn 3 Bot1 casts Mox
+# Pearl and declines extort: no life changes hands, and Sorin stays on its front face (no transform without 3 life gained).
+
+[Bot1 Deck]
+Black Lotus
+Sorin of House Markov
+Swamp
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin of House Markov.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Life = 20
+? Bot1.Battlefield = Mox Pearl; Plains; Sorin of House Markov; Swamp
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Mox Pearl; Plains; Sorin of House Markov; Swamp
+Stack.Count = 0

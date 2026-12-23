@@ -1,0 +1,43 @@
+# Sorin of House Markov, front face: Sorin, a 1/4 creature with lifelink, attacks on turn 3 and deals 1 combat damage, so Bot1 gains 1 life (20 to 21) and Sorin does not return transformed: 1 life is not 3 or more.
+
+[Bot1 Deck]
+Black Lotus
+Sorin of House Markov
+Swamp
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin of House Markov.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Attack(Sorin of House Markov > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Sorin of House Markov; Swamp
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield = Sorin of House Markov; Swamp
+Stack.Count = 0

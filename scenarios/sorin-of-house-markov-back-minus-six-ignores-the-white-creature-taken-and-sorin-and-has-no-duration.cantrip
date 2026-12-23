@@ -1,0 +1,105 @@
+# Sorin, Ravenous Neonate: "a white permanent other than that creature or Sorin". The -6 takes Bot2's Silver Knight; it
+# and Sorin, who is white by his color indicator, are the only white permanents Bot1 controls, the Mox Pearl being
+# colorless and the white Savannah Lions Bot2's, so no lifelink counter is put on it. Neither the control change nor the added type has a duration (CR
+# 611.2a): after Bot2's Lightning Bolt has put Sorin into the graveyard, on Bot1's next turn the Knight is still Bot1's,
+# and still a Vampire.
+
+[Bot1 Deck]
+Black Lotus
+Sorin of House Markov
+Swamp
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp x12
+
+[Bot2 Deck]
+Plains
+Silver Knight
+Plains
+Mox Ruby
+Lightning Bolt
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sorin of House Markov.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Silver Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sorin, Ravenous Neonate.Counters.Loyalty = 7
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sorin, Ravenous Neonate.Colors = Black; White
+? Bot2.Battlefield.Savannah Lions.Colors = White
+Bot1.Battlefield.Sorin, Ravenous Neonate.Activate(Bot2.Battlefield.Silver Knight; Ability: Gain control)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silver Knight.Subtypes = Human; Knight; Vampire
+[T8 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sorin, Ravenous Neonate)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Sorin of House Markov; Black Lotus
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Silver Knight.Subtypes = Human; Knight; Vampire
+Bot1.Battlefield.Silver Knight.Colors = White
+Bot1.Battlefield.Silver Knight.Counters.Lifelink = (absent)
+Stack.Count = 0
