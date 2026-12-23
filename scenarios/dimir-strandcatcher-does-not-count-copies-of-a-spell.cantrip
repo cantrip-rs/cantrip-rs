@@ -1,0 +1,47 @@
+# Dimir Strandcatcher (CR 707.10a): a copy of a spell is not a card. On turn 3 Bot1 casts Memnite, Ornithopter and then
+# Grapeshot, whose storm makes two copies. The copies and Grapeshot leave the stack, but only Grapeshot is a card put into the
+# graveyard, so nothing triggers at the end step.
+
+[Bot1 Deck]
+Dimir Strandcatcher
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Memnite
+Ornithopter
+Grapeshot
+Mountain
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Forest x24
+
+[Variant]
+Bot1: hand 10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dimir Strandcatcher.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grapeshot.Cast(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Grapeshot

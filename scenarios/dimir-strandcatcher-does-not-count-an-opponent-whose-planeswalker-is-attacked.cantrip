@@ -1,0 +1,54 @@
+# Dimir Strandcatcher (CR 508.1b): a creature attacking a planeswalker attacks that permanent, not the player who controls it.
+# Memnite attacks Bot2 and Ornithopter attacks Bot3's Jace, the Mind Sculptor, so one opponent is being attacked and Bot1
+# surveils 1.
+
+[Bot1 Deck]
+Dimir Strandcatcher
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Memnite
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Forest x24
+
+[Bot3 Deck]
+Jace, the Mind Sculptor
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dimir Strandcatcher.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Battlefield.Island.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Jace, the Mind Sculptor.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot3.Battlefield.Jace, the Mind Sculptor)
+? Stack.Count = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Surveilled = 1 requested, 1 looked
+Bot2.Life = 19
