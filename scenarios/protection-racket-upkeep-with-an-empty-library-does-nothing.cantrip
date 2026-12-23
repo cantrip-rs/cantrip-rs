@@ -1,0 +1,33 @@
+# Protection Racket: Bot1's deck is seven cards, so its library is empty. The ability has no card to reveal in the turn-3
+# upkeep, so Bot2 isn't asked to pay, and the game goes on.
+
+[Bot1 Deck]
+Protection Racket
+Swamp
+Mox Jet
+Mox Ruby
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Protection Racket.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Battlefield.Count = 4
