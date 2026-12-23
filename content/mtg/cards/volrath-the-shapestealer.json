@@ -1,0 +1,8 @@
+{
+  "name": "Volrath, the Shapestealer",
+  "manaCost": "{2}{B}{G}{U}",
+  "type": "Legendary Creature — Phyrexian Shapeshifter",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "At the beginning of combat on your turn, put a -1/-1 counter on up to one target creature.\n{1}: Until your next turn, Volrath becomes a copy of target creature with a counter on it, except it's 7/5 and it has this ability."
+}

@@ -1,0 +1,80 @@
+# Volrath, the Shapestealer's ability takes a creature with a counter of any kind: Bot2's Walking Ballista has a +1/+1 counter,
+# and Bot2's Ornithopter, with none, is refused. Volrath is a copy of the Ballista, 7/5, without its counter. He has the {1}
+# ability and not his beginning-of-combat trigger, so nothing triggers in turn 5's combat, and in the second main phase he uses
+# the {1} ability again.
+
+[Bot1 Deck]
+Volrath, the Shapestealer
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Plains
+Plains
+Plains
+Plains x23
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Walking Ballista
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Volrath, the Shapestealer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Volrath, the Shapestealer.Activate(Ability: {1}; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Volrath, the Shapestealer.Activate(Ability: {1}; Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Power = 7
+? Bot1.Battlefield.Walking Ballista.Toughness = 5
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.BeginCombat]
+? Stack.Count = 0
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Walking Ballista.Activate(Ability: {1}; Bot2.Battlefield.Walking Ballista)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Power = 7
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
