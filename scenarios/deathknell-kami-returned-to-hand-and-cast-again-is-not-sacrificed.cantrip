@@ -1,0 +1,60 @@
+# Deathknell Kami: "Sacrifice it" means the creature that was given +1/+1 (CR 603.7c). Bot1 returns it to its hand with Unsummon and casts it
+# again: it is a new object (CR 400.7), 0/1, and stays at the end step.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Deathknell Kami
+Unsummon
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathknell Kami.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deathknell Kami.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathknell Kami.Power = 1
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Deathknell Kami)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Deathknell Kami
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathknell Kami.Cast
+Bot1.Pass
+Bot2.Pass
+? Delayed.Count = 1
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Delayed.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Deathknell Kami; Mox Sapphire; Sol Ring; Swamp
+Bot1.Battlefield.Deathknell Kami.Power = 0
+Bot1.Battlefield.Deathknell Kami.Toughness = 1
