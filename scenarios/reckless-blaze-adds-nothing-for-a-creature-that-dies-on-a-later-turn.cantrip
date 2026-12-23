@@ -1,0 +1,58 @@
+# Reckless Blaze: "dies this turn" - Wall of Stone (0/8) survives the 5 damage on turn 3 and is sacrificed to Goblin Bombardment on turn 5.
+# The ability is gone by then, so no mana is added.
+
+[Bot1 Deck]
+Black Lotus
+Wall of Stone
+Mountain
+Mox Ruby
+Sol Ring
+Goblin Bombardment
+Reckless Blaze
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wall of Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Reckless Blaze.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2)
+Bot1.Choose(Wall of Stone)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Graveyard.Count = 3
