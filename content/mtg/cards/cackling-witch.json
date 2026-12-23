@@ -1,0 +1,8 @@
+{
+  "name": "Cackling Witch",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{B}, {T}, Discard a card: Target creature gets +X/+0 until end of turn."
+}

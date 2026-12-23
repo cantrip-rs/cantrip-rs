@@ -1,0 +1,46 @@
+# "{X}{B}, {T}, Discard a card: Target creature gets +X/+0 until end of turn." Four green mana cannot pay for the {B}. With one
+# black mana beside them X = 4 uses the whole pool, one card is discarded, and Bot2's Memnite (1/1) is 5/1 until the turn ends.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Cackling Witch
+Swamp
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cackling Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Cackling Witch.Activate(X: 0; Bot2.Battlefield.Memnite; Cost: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Cackling Witch.Activate(X: 4; Bot2.Battlefield.Memnite)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Battlefield.Cackling Witch.Tapped = true
+? Bot1.Hand.Count = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 5
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
