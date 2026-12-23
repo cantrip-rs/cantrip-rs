@@ -1,0 +1,55 @@
+# Invasion of Regatha's 4 damage is dealt to another battle, Bot1's Invasion of Gobakhan with three defense counters, and no
+# creature is chosen for the 1 damage. The last defense counter being removed, the Siege is exiled and its controller may
+# cast it transformed (CR 310.6, 310.12b). Bot1 declines: the card stays in exile, front face up, and nothing enters.
+
+[Bot1 Deck]
+Invasion of Gobakhan
+Invasion of Regatha
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Gobakhan.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Invasion of Gobakhan.Counters.Defense = 3
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invasion of Regatha.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Invasion of Gobakhan)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Invasion of Gobakhan; Ornithopter
+Bot1.Battlefield.Invasion of Gobakhan = (absent)
+Bot1.Battlefield.Lightshield Array = (absent)
+Bot2.Life = 20
+Bot1.Battlefield.Invasion of Regatha.Counters.Defense = 5

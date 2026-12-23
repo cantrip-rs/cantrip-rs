@@ -1,0 +1,114 @@
+# Bot1's own Ball Lightning defeats Invasion of Regatha (CR 310.9b, 310.12b), cast transformed as Disciples of the Inferno,
+# 4/4 with prowess. A noncreature source Bot1 controls then deals 2 more to a creature, battle or opponent (CR 614.1a):
+# Lightning Bolt deals 5 to Bot2; Shock kills Wall of Omens (0/4); a second Regatha deals 6 to Bot2 and 3 to Phyrexian
+# Walker (0/3), and Bolt defeats that Siege (five defense) at once. Bot2's Shock deals the Disciples only 2, the Disciples'
+# own combat damage is what its power says (4, and 2 from prowess), and a Bolt to Bot1's own face deals 3.
+
+[Bot1 Deck]
+Invasion of Regatha
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Jet
+Lightning Bolt
+Shock
+Mountain
+Invasion of Regatha
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Wall of Omens
+Shock
+Mox Ruby
+Phyrexian Walker
+Island x20
+
+[Life]
+Bot2: 30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invasion of Regatha.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wall of Omens.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Regatha)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Disciples of the Inferno.Power = 4
+? Bot2.Life = 26
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Disciples of the Inferno)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Disciples of the Inferno.Damage = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Battlefield.Disciples of the Inferno.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Disciples of the Inferno.Power = 5
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 21
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Wall of Omens)
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Wall of Omens; Shock
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invasion of Regatha.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Phyrexian Walker; Wall of Omens; Shock
+? Bot2.Life = 15
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Invasion of Regatha)
+Bot1.Decline
+Bot1.Attack(Disciples of the Inferno > Bot2)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 9
+Exile = Invasion of Regatha
+Bot1.Battlefield.Disciples of the Inferno.Power = 5
