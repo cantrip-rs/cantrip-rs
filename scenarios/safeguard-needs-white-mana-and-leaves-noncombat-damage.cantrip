@@ -1,0 +1,66 @@
+# Safeguard: {2}{W} is not paid with black and colorless mana alone. Paid with {B}{B}{W}, it targets Bot2's attacking Gutter Skulk, whose combat damage to Bot1
+# is prevented; Bot2's Prodigal Sorcerer, the target of a second activation, still deals its ability's 1 damage, which is no combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Safeguard
+Mox Jet
+Mox Jet
+Sol Ring
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Mox Jet
+Mox Jet
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Safeguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+! Bot1.Battlefield.Safeguard.Activate(Gutter Skulk; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Gutter Skulk > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Safeguard.Activate(Gutter Skulk; Spend: B, B, W)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Safeguard.Activate(Prodigal Sorcerer; Spend: C, C, W)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
