@@ -1,0 +1,57 @@
+# Planeswalker's Mischief: the revealed card is exiled only "if it's an instant or sorcery card". Bot2's only card is Grizzly Bears, a creature
+# card, which stays in Bot2's hand (CR 701.20a).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Planeswalker's Mischief
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Planeswalker's Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Grizzly Bears
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Hand = Grizzly Bears
