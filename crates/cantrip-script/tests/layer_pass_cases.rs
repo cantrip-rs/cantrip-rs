@@ -504,6 +504,10 @@ const INERT: &[(&str, &str)] = &[
         "its toughness effect counts the Gates its controller controls, and the synthetic boards hold none; its scenarios show +0/+1 for each Gate it controls, none for an opponent's, and vigilance with no Gate",
     ),
     (
+        "Gatherer of Graces",
+        "its effect counts the Auras attached to it, whoever controls them, and the synthetic boards hold no attachments; its scenarios show +1/+1 for each Aura attached to it and the loss of one when an Aura is sacrificed",
+    ),
+    (
         "Knowledge Is Power",
         "its effect counts the cards its controller has drawn this turn, and the synthetic histories hold no draw; its scenarios show +X/+X for its controller's draws, none of the opponent's, and nothing again on the next turn",
     ),
