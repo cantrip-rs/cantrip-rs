@@ -1,0 +1,56 @@
+# Glorious Anthem makes Memnite 2/2. At Bot1's upkeep Xathrid Demon itself is refused, and so is
+# choosing none; Bot1 sacrifices the Memnite, and Bot2
+# and Bot3 each lose 2, the power it had (CR 608.2h). The 8/8 Demon then attacks Bot2: Memnite can't block a flier,
+# Ornithopter can, and 6 tramples over it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Glorious Anthem
+Memnite
+Ornithopter
+Xathrid Demon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Xathrid Demon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose()
+! Bot1.Choose(Xathrid Demon)
+Bot1.Choose(Memnite)
+? Bot2.Life = 18
+[T4 Bot1.Main1]
+Bot1.Attack(Xathrid Demon > Bot2)
+! Bot2.Block(Memnite > Xathrid Demon)
+Bot2.Block(Ornithopter > Xathrid Demon)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot3.Life = 18
+Bot1.Battlefield = Glorious Anthem; Ornithopter; Xathrid Demon
