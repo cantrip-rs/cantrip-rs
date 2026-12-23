@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Arsonist",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, you may have it deal 1 damage to any target."
+}
