@@ -1,0 +1,45 @@
+# Enter the Unknown: the explore reveals a nonland, Lightning Bolt, and Memnite gets a +1/+1 counter (CR 701.44a). Accept puts the
+# Bolt into the graveyard, so the library shrinks by the drawn card and the Bolt. The spell's extra land still lets Bot1 play two Islands.
+
+[Bot1 Deck]
+Memnite
+Enter the Unknown
+Forest
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x7
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Enter the Unknown.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Count = 4
+Bot1.Revealed = Lightning Bolt
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard = Enter the Unknown; Lightning Bolt
+Stack.Count = 0

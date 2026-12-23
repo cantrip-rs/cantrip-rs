@@ -1,0 +1,51 @@
+# Enter the Unknown targets Memnite. Bot2 answers with Lightning Bolt, and Memnite dies first. The spell's only target is gone, so it
+# does nothing: no explore (the Plains stays on top of the library) and no extra land (the second Island is refused).
+
+[Bot1 Deck]
+Memnite
+Enter the Unknown
+Forest
+Island
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Enter the Unknown.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Island
+Bot1.Graveyard = Enter the Unknown; Memnite
+Bot2.Graveyard = Lightning Bolt
+Bot1.Library.Count = 13
+Bot1.Hand = Island; Island; Island; Island
+Stack.Count = 0
