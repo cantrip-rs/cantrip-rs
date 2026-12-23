@@ -1,0 +1,50 @@
+# Release the Ants deals 1 damage to Bot2, then clashes (CR 701.30): Bot1 reveals Grizzly Bears (mana value 2), Bot2 Shock (1), both
+# seen by both players while they choose. Bot1, the active player, keeps the Bears on top; Bot2 puts Shock on the bottom. Bot1
+# won, so Release the Ants goes to Bot1's hand from the stack. {W}{U} can't pay its {1}{R}; {W}{R} pays it exactly.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Release the Ants
+Island x4
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Island x8
+Shock
+Swamp
+Plains
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Release the Ants.Cast(Bot2; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Release the Ants.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+? Bot2.Library = Shock; Swamp; Plains
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Release the Ants; Island; Island; Island; Island
+Bot1.Graveyard.Count = 0
+Bot1.Library = Grizzly Bears; Plains
+Bot2.Library = Swamp; Plains; Shock
+Bot2.Life = 19
+Stack.Count = 0
