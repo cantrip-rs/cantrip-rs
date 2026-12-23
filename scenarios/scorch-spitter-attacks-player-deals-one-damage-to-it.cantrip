@@ -1,0 +1,21 @@
+# "Attacking the player": Scorch Spitter's trigger deals 1 damage to the player it's attacking, then its 1 combat damage is dealt
+# (CR 508.5, 120.3). Bot2 has no blocker, so Bot2 goes from 20 to 18 (CR 510.2).
+[Bot1 Deck]
+Scorch Spitter
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorch Spitter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Scorch Spitter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
