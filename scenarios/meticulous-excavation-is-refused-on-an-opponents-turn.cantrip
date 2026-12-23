@@ -1,0 +1,51 @@
+# Meticulous Excavation's ability: "Activate only during your turn" (CR 602.5b, 117.1a). On Bot2's turn 4 Bot1 has Plains, Island
+# and Mox Jet untapped and tapped into the pool to pay {2}{W}, so the refusal is the timing alone; on turn 5 the same works.
+
+[Bot1 Deck]
+Plains
+Meticulous Excavation
+Ornithopter
+Mox Jet
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meticulous Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Meticulous Excavation; Plains; Mox Jet; Island; Island; Ornithopter

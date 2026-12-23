@@ -1,0 +1,62 @@
+# Meticulous Excavation's "If it has unearth, instead exile it, then return that card to its owner's hand" (CR 702.84a, 400.7):
+# Yotian Frontliner unearthed on turn 3 has unearth's exile on leaving the battlefield, so the ability exiles it and returns the
+# card to hand, not to exile (the plain return would be replaced by exile). Its unearth exile at the end step does nothing then.
+# On turn 5 the card is in hand: cast it again from there.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Pearl
+Plains
+Meticulous Excavation
+Island
+Island
+Island x10
+Yotian Frontliner
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meticulous Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Yotian Frontliner)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Yotian Frontliner.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Yotian Frontliner)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Meticulous Excavation; Plains; Mox Jet; Mox Pearl; Island
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Yotian Frontliner.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Meticulous Excavation; Plains; Mox Jet; Mox Pearl; Island; Island; Yotian Frontliner

@@ -1,0 +1,56 @@
+# Meticulous Excavation exiles and returns a permanent only if it has unearth. Savannah Lions, returned by Dreams of the Dead, has none: Dreams
+# exiles it as it would leave the battlefield, in place of the return to hand (CR 614.6), and it stays in exile.
+
+[Bot1 Deck]
+Plains
+Meticulous Excavation
+Mox Jet
+Entomb
+Mox Sapphire
+Black Lotus
+Dreams of the Dead
+Island x10
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meticulous Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Savannah Lions)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dreams of the Dead.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dreams of the Dead.Activate(Bot1.Graveyard.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Savannah Lions
+Bot1.Hand.Count = 0

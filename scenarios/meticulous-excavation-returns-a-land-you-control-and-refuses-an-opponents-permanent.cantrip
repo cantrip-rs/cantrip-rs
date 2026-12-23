@@ -1,0 +1,41 @@
+# Meticulous Excavation targets "permanent you control" (CR 115.1, 608.2b): a land of its controller's is a legal target for
+# "permanent", and an Island of Bot2's is refused. On turn 5 the Island Bot1 controls goes to hand, and Bot2's Island stays.
+
+[Bot1 Deck]
+Plains
+Meticulous Excavation
+Island
+Island
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meticulous Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Meticulous Excavation.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Meticulous Excavation; Plains; Island
+Bot2.Battlefield = Island

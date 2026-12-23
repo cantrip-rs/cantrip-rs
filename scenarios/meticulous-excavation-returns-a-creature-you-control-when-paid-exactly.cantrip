@@ -1,0 +1,48 @@
+# Meticulous Excavation's {2}{W} ability (CR 602.2, 601.2h): returns target permanent you control to its owner's hand. On turn 3
+# two sources (Plains, Island) are one mana short and the ability is refused; on turn 5 three lands pay it exactly, and the
+# Ornithopter (a permanent you control) goes to hand and can be cast again.
+
+[Bot1 Deck]
+Plains
+Meticulous Excavation
+Ornithopter
+Island
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meticulous Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Ornithopter; Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Meticulous Excavation.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Meticulous Excavation; Plains; Island; Island; Ornithopter
