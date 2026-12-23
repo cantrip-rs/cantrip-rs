@@ -1,0 +1,41 @@
+# X is 2. Bot1's hand has Unholy Strength (mana value 1), Pacifism (mana value 2, exactly X) and Bonesplitter (mana value 1, an Equipment,
+# which could be attached but is no Aura). Bonesplitter is no choice and two Auras are one too many; Unholy Strength enters attached.
+# Evershrike is a 2/2 with +2/+1 from it and +2/+2 for the one Aura.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Swamp
+Unholy Strength
+Pacifism
+Bonesplitter
+Evershrike
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Evershrike)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Evershrike.Activate(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Choose(Bonesplitter)
+! Bot1.Choose(Unholy Strength; Pacifism)
+Bot1.Choose(Unholy Strength)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Unholy Strength.AttachedTo = Evershrike
+Bot1.Battlefield.Evershrike.Power = 6
+Bot1.Battlefield.Evershrike.Toughness = 5
+Bot1.Hand = Bonesplitter; Pacifism
