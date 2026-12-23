@@ -1,0 +1,59 @@
+# Psychic Intrusion choosing from the graveyard: on turn 2 Bot2 plays a Mountain and casts Lightning Bolt at Bot1 (Bot1 17), so the Bolt is in
+# Bot2's graveyard and its hand holds only Islands. On turn 3 Black Lotus (three black), a Swamp and an Island pay {3}{U}{B}. Choosing an
+# Island is refused (no nonland card in the hand), the Bolt from the graveyard is exiled, and Mox Pearl's white pays its {R} when Bot1 casts
+# it from exile at Bot2 (17). The Bolt goes to Bot2's graveyard again.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Pearl
+Psychic Intrusion
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Psychic Intrusion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Lightning Bolt)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 6
+Exile.Count = 0
+Bot1.Graveyard = Psychic Intrusion; Black Lotus
