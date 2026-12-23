@@ -307,8 +307,9 @@ pub fn bound(ask: &Ask) -> usize {
         AskKind::ChooseNumber { .. } => 8,
         AskKind::ChooseCostPayment { .. } => usize::BITS as usize / 4,
         AskKind::UnlessPays { .. } => 2,
-        AskKind::ChooseCards { count, .. } | AskKind::SearchLibrary { count, .. } => *count as usize + 1,
-        AskKind::ChooseTarget { count, .. } => *count as usize + 1,
+        // A step for each card picked, each eligible card once, and one to stop: "any number" (`u32::MAX`) is every card there is.
+        AskKind::ChooseCards { count, eligible, .. } | AskKind::SearchLibrary { count, eligible, .. } => (*count as usize).min(eligible.len()) + 1,
+        AskKind::ChooseTarget { count, candidates, .. } => (*count as usize).min(candidates.len()) + 1,
         AskKind::ChooseModes { count, at_most, .. } => (*at_most).max(*count) as usize + 1,
         AskKind::ChooseColors { count, .. } => *count as usize,
         AskKind::DiscardToHandSize { count, .. } => *count as usize,
@@ -2579,6 +2580,21 @@ mod tests {
         });
         round_trip(&modes, &FactoredAnswer::Modes(vec![2]));
         round_trip(&modes, &FactoredAnswer::Modes(vec![2, 0]));
+    }
+
+    #[test]
+    fn a_search_for_any_number_is_bounded_by_the_cards_it_can_find() {
+        // "Any number of cards named Andromedan Automatons" (#4246): the count is `u32::MAX`, the steps are the cards' and one to stop.
+        let a = ask(AskKind::SearchLibrary {
+            library: vec![o(1), o(2), o(3)],
+            eligible: vec![o(1), o(3)],
+            count: u32::MAX,
+            optional: true,
+            destination: 0,
+        });
+        assert_eq!(bound(&a), 3);
+        round_trip(&a, &FactoredAnswer::Refs(vec![o(1), o(3)]));
+        round_trip(&a, &FactoredAnswer::Refs(vec![]));
     }
 
     #[test]
