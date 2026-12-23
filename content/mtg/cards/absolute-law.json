@@ -1,0 +1,6 @@
+{
+  "name": "Absolute Law",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "All creatures have protection from red."
+}
