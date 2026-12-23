@@ -1,0 +1,54 @@
+# Kitsune Loreweaver's X is the number of cards in your hand as the ability resolves (CR 608.2h). Ancestral Recall in response
+# takes the hand from two cards to five: +0/+5, so it is 2/6. X is then fixed: casting Memnite from that hand changes nothing.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Kitsune Loreweaver
+Black Lotus
+Ancestral Recall
+Plains
+Memnite
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitsune Loreweaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Kitsune Loreweaver.Activate
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kitsune Loreweaver.Power = 2
+? Bot1.Battlefield.Kitsune Loreweaver.Toughness = 6
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Kitsune Loreweaver.Toughness = 6
