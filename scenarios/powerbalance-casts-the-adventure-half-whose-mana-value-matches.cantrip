@@ -1,0 +1,51 @@
+# Powerbalance compares the two spells (the rulings): Bonecrusher Giant has mana value 3, but its Adventure, Stomp, is a
+# spell with mana value 2. Bot1's own Mox Ruby on turn 3 doesn't trigger it. On turn 4 Bot2 casts Grizzly Bears (mana
+# value 2) and Bot1 reveals the Giant: Stomp may be cast without paying its mana cost, and deals 2 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Powerbalance
+Mox Ruby
+Mountain x4
+Island
+Bonecrusher Giant
+Island x11
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Powerbalance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Choose(Bonecrusher Giant)
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Revealed = Bonecrusher Giant
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Exile = Bonecrusher Giant

@@ -1,0 +1,41 @@
+# Powerbalance: Bot2 casts Llanowar Elves (mana value 1). Bot1 reveals its top card, Llanowar Elves (mana value 1), and casts it
+# without paying its mana cost, so it enters under Bot1's control. Bot2's own top card, Llanowar Elves, stays where it is - the
+# other library is not looked at. Bot1's library top is then the Island beneath (position 9).
+[Bot1 Deck]
+Black Lotus
+Powerbalance
+Mountain
+Island x4
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x6
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Powerbalance.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Accept
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Library.Top = Llanowar Elves
+
+[Expect]
+Bot1.Battlefield = Powerbalance; Llanowar Elves
+Bot1.Library.Top = Island
+Bot1.Revealed = Llanowar Elves
+Bot2.Library.Top = Llanowar Elves
