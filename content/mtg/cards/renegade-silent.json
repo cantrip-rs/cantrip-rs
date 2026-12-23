@@ -1,0 +1,8 @@
+{
+  "name": "Renegade Silent",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Alien Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of your end step, goad up to one target creature you don't control and put a +1/+1 counter on this creature. This creature phases out. (Treat it and anything attached to it as though they don't exist until your next turn.)"
+}
