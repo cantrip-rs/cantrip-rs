@@ -1,0 +1,39 @@
+# Dragon Turtle: "up to one target creature" may be none (CR 115.1). Bot1 chooses no target; the Turtle still taps and misses its
+# next untap step (CR 502.3), and Bot2's Ornithopter stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Dragon Turtle
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dragon Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Turtle.Tapped = true
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dragon Turtle.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false

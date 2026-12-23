@@ -1,0 +1,51 @@
+# Dragon Turtle, flashed in at Bot2's end step (CR 702.8a): "tap it and up to one target creature an opponent controls". Bot1's
+# own creature, Bot2's Mox and two creatures at once are refused. The Turtle misses turn 3's untap step and the chosen Ornithopter
+# turn 4's (CR 502.3); they untap on turns 5 and 6.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Dragon Turtle
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dragon Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+! Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Turtle.Tapped = true
+? Bot2.Battlefield.Ornithopter#1.Tapped = true
+? Bot2.Battlefield.Ornithopter#2.Tapped = false
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dragon Turtle.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter#1.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Dragon Turtle.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter#1.Tapped = false

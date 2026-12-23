@@ -1,0 +1,44 @@
+# Dragon Turtle: Bot2 returns the Turtle to its owner's hand in response. The ability still taps the target (CR 608.2b), and the
+# Ornithopter is still tapped after its controller's next untap step, on turn 4 (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Dragon Turtle
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dragon Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Dragon Turtle)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Dragon Turtle.Power = 3
+Bot2.Battlefield.Ornithopter.Tapped = true
