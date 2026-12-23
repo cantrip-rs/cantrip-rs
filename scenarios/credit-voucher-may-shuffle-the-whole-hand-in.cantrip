@@ -1,0 +1,39 @@
+# Credit Voucher: "any number of cards" may be all four in the hand (CR 107.1c). With two cards in the library four are drawn of the
+# six there.
+
+[Bot1 Deck]
+Credit Voucher
+Black Lotus
+Mox Pearl
+Memnite
+Forest
+Swamp
+Plains
+Storm Crow
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Credit Voucher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Credit Voucher.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Forest; Swamp; Plains)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 2
+Bot1.Shuffles = 1
