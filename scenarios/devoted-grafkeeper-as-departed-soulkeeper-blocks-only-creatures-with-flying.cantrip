@@ -1,0 +1,68 @@
+# Devoted Grafkeeper cast with disturb for {1}{W}{U} is Departed Soulkeeper, a 3/1 that can't block Memnite but can
+# block Ornithopter, which has flying. Killed, it is exiled instead of being put into the graveyard.
+
+[Bot1 Deck]
+Gleemox x4
+Entomb
+Island
+Island
+Devoted Grafkeeper
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Devoted Grafkeeper)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Graveyard.Devoted Grafkeeper.Cast(Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+! Bot1.Block(Departed Soulkeeper > Memnite)
+Bot1.Block(Departed Soulkeeper > Ornithopter)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Departed Soulkeeper)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Devoted Grafkeeper
+Bot1.Life = 19
+Bot2.Graveyard = Lightning Bolt; Ornithopter

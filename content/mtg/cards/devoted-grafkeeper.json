@@ -1,0 +1,22 @@
+{
+  "name": "Devoted Grafkeeper",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Human Peasant",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, mill two cards.\nWhenever you cast a spell from your graveyard, tap target creature you don't control.\nDisturb {1}{W}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Departed Soulkeeper",
+    "colorIndicator": [
+      "Blue",
+      "White"
+    ],
+    "type": "Creature — Spirit",
+    "power": 3,
+    "toughness": 1,
+    "oracleText": "Flying\nThis creature can block only creatures with flying.\nIf Departed Soulkeeper would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}
