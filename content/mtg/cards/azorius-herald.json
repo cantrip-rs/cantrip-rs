@@ -1,0 +1,11 @@
+{
+  "name": "Azorius Herald",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked.\nWhen this creature enters, you gain 4 life.\nWhen this creature enters, sacrifice it unless {U} was spent to cast it.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
