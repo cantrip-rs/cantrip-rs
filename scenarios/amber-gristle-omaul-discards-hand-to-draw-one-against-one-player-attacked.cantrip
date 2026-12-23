@@ -1,0 +1,40 @@
+# Amber Gristle O'Maul: haste (CR 702.10), and "Whenever ~ attacks, you may discard your hand. If you do, draw a card for each player
+# being attacked." Turn 1: Mountain and Black Lotus (three red) pay for Amber, which attacks Bot2 at once. Bot1 has four cards in hand:
+# it accepts the discard, so those four go to its graveyard with the Lotus, and it draws one card, the Forest on top of its library,
+# because only Bot2 is being attacked. Bot2 takes 3 from Amber.
+
+[Bot1 Deck]
+Black Lotus
+Amber Gristle O'Maul
+Mountain
+Lightning Bolt
+Island
+Island
+Swamp
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Amber Gristle O'Maul.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Amber Gristle O'Maul > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Forest
+Bot1.Graveyard.Count = 5

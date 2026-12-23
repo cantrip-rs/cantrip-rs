@@ -1,0 +1,58 @@
+# Amber Gristle O'Maul: "draw a card for each player being attacked" counts the opponents this combat's attackers are attacking, not
+# just the one Amber attacks (CR 508.1). Three players: Amber attacks Bot2 and Fanatical Firebrand (haste, cast on turn 4) attacks Bot3,
+# both in one declaration, so two players are attacked and Bot1 draws two after discarding its five cards. Bot1 has seven cards, plays
+# three of them on turn 1 and draws once that turn (CR 103.8a: the draw is skipped only in two-player games), so it has five cards in
+# hand when it discards, and its Black Lotus makes six in its graveyard. Bot2 takes 3 and Bot3 takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Amber Gristle O'Maul
+Mountain
+Fanatical Firebrand
+Lightning Bolt
+Island
+Island
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Amber Gristle O'Maul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Amber Gristle O'Maul > Bot2; Fanatical Firebrand > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot3.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 6
