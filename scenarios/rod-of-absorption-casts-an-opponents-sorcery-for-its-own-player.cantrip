@@ -1,0 +1,55 @@
+# Rod of Absorption: "from among cards exiled with this artifact" is any player's card (CR 607.2b). Bot2's Divination resolves on turn 2 for Bot2
+# and is exiled. On turn 3 Bot1 pays X = 3 and casts it: Bot1 draws the two cards, and the Divination goes to the graveyard of Bot2, its owner.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Rod of Absorption
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rod of Absorption.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Divination
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rod of Absorption.Activate(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Divination)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Divination; Black Lotus

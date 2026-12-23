@@ -1,0 +1,62 @@
+# Rod of Absorption: "Whenever a player casts an instant or sorcery spell, exile it instead of putting it into a graveyard as it resolves"
+# (CR 603.3, 614.1a, 608.2n). On turn 3 each of Bot1's Lightning Bolt and Shock triggers the Rod, resolves and is exiled. Then exactly {1} is
+# paid for X = 1: "spells ... with total mana value X or less" (CR 107.3a) lets Bot1 cast the Bolt (mana value 1), and nothing is left for the Shock,
+# which stays in exile. The Bolt cast with the Rod gone goes to the graveyard. Bot2: 20 - 3 - 2 - 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Rod of Absorption
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rod of Absorption.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack = Rod of Absorption; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot1.Graveyard.Count = 0
+? Exile = Lightning Bolt; Shock
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rod of Absorption.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Rod of Absorption
+! Bot1.Choose(Lightning Bolt; Shock)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 12
+Exile = Shock
+Bot1.Graveyard = Lightning Bolt; Rod of Absorption
