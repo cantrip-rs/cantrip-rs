@@ -1,0 +1,40 @@
+# Rank Officer in a game of three: "Each opponent loses 2 life." Bot1 discards Grizzly Bears to the Officer's trigger on turn 1 and on turn 3
+# exiles the Bears to the ability, so Bot2 and Bot3 each lose 2 (20 to 18) while Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Rank Officer
+Grizzly Bears
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rank Officer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Rank Officer.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Life = 20

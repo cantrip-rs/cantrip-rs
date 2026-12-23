@@ -1,0 +1,36 @@
+# Rank Officer: "When this creature enters, you may discard a card. If you do, create a 2/2 black Zombie creature token." Turn 1 Bot1 plays
+# a Swamp, taps Black Lotus and the Swamp for {3}{B}, and casts the Officer. Its ETB trigger discards Grizzly Bears, so a Zombie appears (the
+# Bears are now the creature card in the graveyard). On turn 3 Bot1 pays {1}{B}, taps the Officer, and exiles the Bears: Bot2 loses 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Rank Officer
+Grizzly Bears
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rank Officer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Rank Officer.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot2.Life = 18
+? Bot1.Life = 20
