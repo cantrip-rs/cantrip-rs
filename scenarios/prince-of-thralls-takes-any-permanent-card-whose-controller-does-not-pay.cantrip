@@ -1,0 +1,56 @@
+# Prince of Thralls takes any permanent card, not only a creature: Bot2 declines to pay, first for the Swamp that Bot1's Stone Rain
+# destroys, then for the Memnite that Lightning Bolt destroys. Both cards enter untapped under Bot1's control, though Bot2 owns them, and Bot2's life
+# doesn't change.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Prince of Thralls
+Lightning Bolt
+Mountain
+Black Lotus
+Stone Rain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prince of Thralls)
+Bot2.Choose(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stone Rain.Cast(Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield = Memnite; Mountain; Prince of Thralls; Swamp
+Bot2.Battlefield =
+Bot2.Graveyard =
+Bot2.Life = 20

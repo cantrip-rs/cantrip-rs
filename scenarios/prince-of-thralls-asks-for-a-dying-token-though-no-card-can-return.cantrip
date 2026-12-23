@@ -1,0 +1,70 @@
+# Prince of Thralls: "a permanent" may be a token. Its controller may still pay 3 life (the 2008-10-01 ruling): Bot2 pays for the first
+# Spirit token and declines for the second, and in neither case does anything enter under Bot1's control (CR 111.7).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Prince of Thralls
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Lingering Souls
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prince of Thralls)
+Bot2.Choose()
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lingering Souls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Spirit Token#1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Life = 17
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Spirit Token)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mountain; Mountain; Prince of Thralls
+Bot2.Battlefield = Mox Pearl; Mox Pearl; Mox Pearl

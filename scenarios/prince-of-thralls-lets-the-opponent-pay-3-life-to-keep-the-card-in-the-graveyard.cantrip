@@ -1,0 +1,40 @@
+# Prince of Thralls: "Whenever a permanent an opponent controls is put into a graveyard, put that card onto the battlefield under your
+# control unless that opponent pays 3 life." Bot1 bolts Bot2's Memnite; Bot2 is asked and pays: Bot2 is at 17 and the
+# Memnite stays in its graveyard (CR 118.12a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Prince of Thralls
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Prince of Thralls)
+Bot2.Choose(Memnite)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Mountain; Prince of Thralls
