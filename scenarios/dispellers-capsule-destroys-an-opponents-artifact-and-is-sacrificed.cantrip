@@ -1,0 +1,42 @@
+# Dispeller's Capsule: {2}{W}, {T}, Sacrifice this artifact: Destroy target artifact or enchantment. Bot2's Mox Ruby
+# (an artifact) is destroyed; the Capsule is sacrificed as a cost and goes to the graveyard, and the three Plains pay
+# exactly {2}{W}, so the pool is empty afterwards (CR 602.2, 118.3).
+[Bot1 Deck]
+Plains
+Dispeller's Capsule
+Plains x30
+
+[Bot2 Deck]
+Mox Ruby
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dispeller's Capsule.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Dispeller's Capsule.Activate(Bot2.Battlefield.Mox Ruby)
+? Bot1.Mana =
+? Bot1.Graveyard = Dispeller's Capsule
+? LeftBattlefield = Dispeller's Capsule (tapped)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Ruby
+Bot1.Graveyard = Dispeller's Capsule
