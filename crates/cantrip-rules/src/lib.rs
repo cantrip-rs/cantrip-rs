@@ -5117,7 +5117,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn allow_play_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant, one: bool) {
-        self.permit(Playable::ExiledWith { by, one }, by.object, player, grant);
+        self.permit(Playable::ExiledWith { by, one, owned: false }, by.object, player, grant);
+    }
+
+    fn allow_play_own_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant) {
+        self.permit(Playable::ExiledWith { by, one: false, owned: true }, by.object, player, grant);
     }
 
     fn could_cast_transformed_during_resolution(&mut self, card: ObjectId) -> bool {

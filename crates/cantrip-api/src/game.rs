@@ -2842,6 +2842,9 @@ pub trait Game: Query {
     /// ability exiles later, for as long as `grant.expiry` lasts, whatever becomes of `by` (CR 611.2a). With `one` ("a
     /// card") the permission is used up by the first card played by it. `Playable::ExiledWith`.
     fn allow_play_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant, one: bool);
+    /// "Until end of turn, you may play cards you own exiled with [this]" (CR 607.2a, 611.2c): `allow_play_exiled_with` for
+    /// "cards", reaching only those `player` owns. Kayla's Music Box prints it.
+    fn allow_play_own_exiled_with(&mut self, by: Linked, player: PlayerId, grant: PlayGrant);
     /// `player` becomes the monarch (CR 726.1) and whoever was stops being it (CR 726.3).
     fn become_monarch(&mut self, player: PlayerId);
     /// `player` takes the initiative (CR 727.1): whoever had it stops, and the taker ventures into Undercity

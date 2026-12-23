@@ -2750,10 +2750,11 @@ pub enum Playable {
     /// is a resolved effect, so it goes on when `by` leaves the battlefield (CR 611.2a). A `by` that leaves and comes back is
     /// a new object (CR 400.7), whose cards it never covers (Raphael, Most Attitude's ruling). `one` is "a card": the
     /// permission is used up by the first card played by it (Raphael, Most Attitude; Lobelia, Defender of Bag End's "you
-    /// may play a card exiled with Lobelia without paying its mana cost"); without it, "cards" (Kayla's Music Box, Urianger
-    /// Augurelt). A card copy in exile is not exiled with anything. `PlayGrant::enters_tapped` is not read for it: no
-    /// printed permission of this kind says so.
-    ExiledWith { by: Linked, one: bool },
+    /// may play a card exiled with Lobelia without paying its mana cost"); without it, "cards" (Urianger
+    /// Augurelt). `owned` is "cards you own": only those the player with the permission owns (Kayla's Music Box). A card copy
+    /// in exile is not exiled with anything. `PlayGrant::enters_tapped` is not read for it: no printed permission of this kind
+    /// says so.
+    ExiledWith { by: Linked, one: bool, owned: bool },
 }
 
 impl Playable {

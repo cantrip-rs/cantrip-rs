@@ -117,6 +117,30 @@ fn it_covers_cards_exiled_with_the_object_later_and_none_another_object_exiled()
     assert!(!land_playable(&mut cx, YOU, back));
 }
 
+/// "Cards you own exiled with [it]" (Kayla's Music Box): a player given it may play none of the cards another player owns;
+/// one exiled with another object is no more covered than by "cards".
+#[test]
+fn cards_you_own_covers_only_those_the_player_owns() {
+    let Table { mut game, turtle, other, lands, spell } = table();
+    in_main_phase(&mut game);
+    let mut cx = cx(&mut game);
+    let mine = exile_with(&mut cx, lands[0], turtle);
+    let spell = exile_with(&mut cx, spell, turtle);
+    let others = exile_with(&mut cx, lands[1], other);
+    let by = linked(&cx, turtle);
+    let grant = PlayGrant { lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+    cantrip_api::Game::allow_play_own_exiled_with(&mut cx, by, THEM, grant);
+    assert!(!castable(&cx, THEM, spell));
+    assert!(!castable(&cx, THEM, mine));
+    // The same player, by a permission for whatever cards are exiled with it.
+    allow(&mut cx, turtle, THEM, false);
+    assert!(castable(&cx, THEM, spell));
+    cantrip_api::Game::allow_play_own_exiled_with(&mut cx, by, YOU, grant);
+    assert!(castable(&cx, YOU, spell));
+    assert!(land_playable(&mut cx, YOU, mine));
+    assert!(!land_playable(&mut cx, YOU, others));
+}
+
 #[test]
 fn it_outlives_the_object_and_never_covers_what_the_object_exiles_once_it_has_returned() {
     let Table { mut game, turtle, lands, spell, .. } = table();

@@ -1590,7 +1590,7 @@ impl<'a> Projector<'a> {
             None => {}
         }
         // "A card exiled with [it]" (CR 607.2a): one card of those it covers, then it is used up.
-        if let Playable::ExiledWith { by, one: true } = permission.what {
+        if let Playable::ExiledWith { by, one: true, .. } = permission.what {
             let name = self.game.cards.get(self.game.state.obj(by.object).card).name;
             text.push_str(&format!(", one card exiled with {name}"));
         }

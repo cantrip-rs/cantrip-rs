@@ -1369,13 +1369,16 @@ impl GameState {
     }
 
     /// Whether `p` lets `card` be played from where it is now, as far as what it covers goes (`Playable`): the card it was
-    /// given for, or a card in exile linked to the object it names (CR 607.2a, 611.2c).
+    /// given for, or a card in exile linked to the object it names (CR 607.2a, 611.2c), and `p`'s player's own if it says so.
     pub fn permission_covers(&self, p: &PlayPermission, card: ObjectId) -> bool {
         match p.what {
             Playable::Card(c) => c == card,
-            Playable::ExiledWith { by, .. } => {
+            Playable::ExiledWith { by, owned, .. } => {
                 let obj = self.obj(card);
-                obj.zone.is(ZoneKind::Exile) && !obj.card_copy && obj.exiled.is_some_and(|l| l.is_by(by))
+                obj.zone.is(ZoneKind::Exile)
+                    && !obj.card_copy
+                    && (!owned || obj.owner == p.player)
+                    && obj.exiled.is_some_and(|l| l.is_by(by))
             }
         }
     }
