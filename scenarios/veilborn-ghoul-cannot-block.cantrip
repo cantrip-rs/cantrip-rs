@@ -1,0 +1,29 @@
+# "This creature can't block" (CR 509.1b): the untapped Ghoul may not block Bot2's Memnite on turn 4, so Bot1 loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Veilborn Ghoul
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Veilborn Ghoul.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Veilborn Ghoul > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot1.Battlefield = Veilborn Ghoul
