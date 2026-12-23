@@ -1,0 +1,63 @@
+# Web gives Bot1's Wayfaring Temple +0/+2 (a modification, layer 7c). On turn 6 Final Showdown's first mode takes away all its abilities,
+# including the characteristic-defining power and toughness (CR 613.1f, 604.3), so the Temple's power is its lost fallback of 0
+# (CR 208.2a) and its toughness is 0 + 2 = 2: it survives as 0/2. A mutant whose lost power is 1 would show a 1/2 Temple.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Forest
+Web
+Wayfaring Temple
+Island x20
+
+[Bot2 Deck]
+Plains
+Island
+Final Showdown
+Island x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wayfaring Temple.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Web.Cast(Bot1.Battlefield.Wayfaring Temple)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Final Showdown.Cast
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wayfaring Temple.Power = 0
+? Bot1.Battlefield.Wayfaring Temple.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Wayfaring Temple.Power = 0
+Bot1.Battlefield.Wayfaring Temple.Toughness = 2
+Bot2.Graveyard = Final Showdown
