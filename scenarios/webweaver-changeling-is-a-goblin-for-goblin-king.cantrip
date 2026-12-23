@@ -1,0 +1,34 @@
+# Webweaver Changeling (3/5) has changeling, so it is every creature type (CR 702.73a): Goblin King's "Other Goblins get
+# +1/+1 and have mountainwalk" makes it 4/6 with mountainwalk.
+
+[Bot1 Deck]
+Webweaver Changeling
+Goblin King
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin King.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Webweaver Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Webweaver Changeling.Power = 4
+Bot1.Battlefield.Webweaver Changeling.Toughness = 6
