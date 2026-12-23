@@ -1,0 +1,11 @@
+{
+  "name": "Archers' Parapet",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Defender\n{1}{B}, {T}: Each opponent loses 1 life.",
+  "keywords": [
+    "Defender"
+  ]
+}
