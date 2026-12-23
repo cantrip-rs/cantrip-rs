@@ -1,0 +1,37 @@
+# Permeating Mass (1/3) attacks Bot2 on turn 3 with no blockers and deals combat damage to the player only. Its trigger needs a
+# creature, so nothing changes: Bot2's Memnite stays a Memnite and Bot2 loses 1 life.
+
+[Bot1 Deck]
+Forest
+Permeating Mass
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Permeating Mass.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Permeating Mass > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Memnite
