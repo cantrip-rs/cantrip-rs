@@ -1,0 +1,58 @@
+# Reckless Blaze: Silver Knight has protection from red, so the 5 damage to it is prevented (CR 702.16e) and it was not "dealt damage this
+# way". Sacrificed to Goblin Bombardment in the same turn it adds no mana.
+
+[Bot1 Deck]
+Black Lotus
+Silver Knight
+Mountain
+Mox Ruby
+Sol Ring
+Goblin Bombardment
+Reckless Blaze
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Silver Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Reckless Blaze.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silver Knight.Damage = 0
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2)
+Bot1.Choose(Silver Knight)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Graveyard = Silver Knight; Reckless Blaze; Black Lotus
