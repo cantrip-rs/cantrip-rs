@@ -1,0 +1,63 @@
+# Twigwalker (2/2, {2}{G}): "{1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn." On turn 5 the
+# Twigwalker is cast with all three Forests, so the ability is refused. On turn 7 two Forests pay, the Twigwalker is sacrificed
+# (it is in the graveyard), and it targets Bot1's Ornithopter and Bot2's Ornithopter: both become 2/4.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Ornithopter
+Ornithopter
+Twigwalker
+Forest x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Twigwalker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Twigwalker.Activate(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Twigwalker.Activate
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Twigwalker.Power = 2
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0

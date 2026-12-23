@@ -1,0 +1,47 @@
+# Twigwalker: "{1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn." Targets are chosen before the
+# cost is paid (CR 601.2c, 601.2h, 602.2b), so with only one other creature on the battlefield Twigwalker can target itself and that
+# one. It is sacrificed, and the other target still gets its bonus (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Twigwalker
+Ornithopter
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Twigwalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Twigwalker.Activate
+Bot1.Target(Bot1.Battlefield.Twigwalker; Bot1.Battlefield.Ornithopter)
+? Bot1.Graveyard = Twigwalker; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

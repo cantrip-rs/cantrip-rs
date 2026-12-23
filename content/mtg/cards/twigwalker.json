@@ -1,0 +1,8 @@
+{
+  "name": "Twigwalker",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Insect",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn."
+}

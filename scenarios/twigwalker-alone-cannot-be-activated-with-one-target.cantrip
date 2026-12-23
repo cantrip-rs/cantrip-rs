@@ -1,0 +1,43 @@
+# Twigwalker (2/2, {2}{G}): "{1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn." With no other creature
+# on either side, Twigwalker is the only creature there is to target, so the ability has one target at most and is refused on turn 7
+# even with two Forests to pay {1}{G}. Two targets are needed, so the refusal is about the target count, not the mana.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Twigwalker
+Forest x10
+Island x10
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Twigwalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Battlefield.Twigwalker.Activate
+? Bot1.Battlefield.Twigwalker.Power = 2
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Twigwalker.Power = 2
