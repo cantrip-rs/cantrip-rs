@@ -1,0 +1,35 @@
+# Seer of Stolen Sight, 2/3 with menace, attacks on turn 3. Llanowar Elves alone can't block it (CR 702.111b); the Elves and
+# Ornithopter together can. The Elves deal it 1 damage and it survives, and no damage reaches Bot2.
+[Bot1 Deck]
+Black Lotus
+Seer of Stolen Sight
+Island x22
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Island x21
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Seer of Stolen Sight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Seer of Stolen Sight > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Llanowar Elves > Seer of Stolen Sight)
+Bot2.Block(Llanowar Elves > Seer of Stolen Sight; Ornithopter > Seer of Stolen Sight)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Seer of Stolen Sight.Toughness = 3
