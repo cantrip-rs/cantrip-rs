@@ -1,0 +1,31 @@
+# Extraplanar Lens: only a land its controller controls can be exiled (CR 115.1), so Bot2's Forest is no legal target, and the exile is
+# optional (CR 603.5). Bot1 declines, keeps its Island, and the Island gives {U} alone.
+
+[Bot1 Deck]
+Island
+Mountain
+Black Lotus
+Extraplanar Lens
+Memnite x25
+
+[Bot2 Deck]
+Forest
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Extraplanar Lens.Cast
+! Bot1.Target(Forest)
+Bot1.Target(Island)
+Bot1.Decline
+Bot1.Battlefield.Island.Activate
+
+[Expect]
+Exile.Count = 0
+Bot1.Mana = {U}

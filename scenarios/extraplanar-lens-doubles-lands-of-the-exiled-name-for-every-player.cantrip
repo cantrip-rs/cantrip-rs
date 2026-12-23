@@ -1,0 +1,39 @@
+# Extraplanar Lens (CR 106.12a, 201.2, 607.2a): it exiles Bot1's Island (Bot2's Island is no legal target). From then on any Island tapped
+# for mana gives its controller one more: {U}{U} for Bot1 and for Bot2. Bot1's Mountain gives {R} alone.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Extraplanar Lens
+Island
+Mountain
+Memnite x2
+Memnite x25
+
+[Bot2 Deck]
+Island
+Memnite x25
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Extraplanar Lens.Cast
+Bot1.Accept
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+? Exile = Island
+Bot2.Battlefield.Island.Activate
+? Bot2.Mana = {U}{U}
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {R}
+Bot1.Battlefield.Island.Activate
+
+[Expect]
+Bot1.Mana = {U}{U}{R}
+Exile = Island
