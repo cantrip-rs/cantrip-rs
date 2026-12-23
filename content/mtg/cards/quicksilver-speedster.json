@@ -1,0 +1,13 @@
+{
+  "name": "Quicksilver, Speedster",
+  "manaCost": "{3}{U}{R}",
+  "type": "Legendary Creature — Mutant Hero",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flash\nDouble strike, haste\nAs long as Quicksilver is tapped, you may cast spells as though they had flash.",
+  "keywords": [
+    "Flash",
+    "DoubleStrike",
+    "Haste"
+  ]
+}

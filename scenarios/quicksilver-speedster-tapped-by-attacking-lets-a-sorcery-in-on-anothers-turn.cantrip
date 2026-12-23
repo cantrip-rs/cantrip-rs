@@ -1,0 +1,78 @@
+# Quicksilver, Speedster: "As long as Quicksilver is tapped, you may cast spells as though they had flash" (CR 702.8a). Cast on turn 3, it
+# attacks on turn 5 (double strike: 3 + 3 = 6 damage, Bot2 from 20 to 14) and stays tapped through Bot2's turn 6 (CR 502.3: it untaps in
+# Bot1's untap step). On turn 6 Bot1 casts Divination at instant speed, paying with the Island and two Moxen left untapped on turn 5.
+# "You": with Quicksilver tapped in Bot1's second main phase, Bot2 is refused a Memnite that costs {0}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island
+Quicksilver, Speedster
+Divination
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Quicksilver, Speedster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Quicksilver, Speedster > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quicksilver, Speedster.Tapped = true
+[T5 Bot1.Main2]
+Bot1.Pass
+! Bot2.Hand.Memnite.Cast
+? Turn = 5
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Life = 14
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Divination.Cast
+? Turn = 6
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Divination
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Divination
