@@ -1,0 +1,46 @@
+# Mnemonic Betrayal: Bot2's only graveyard card is Black Lotus, and Bot1 casts it from exile. In the end step none of those cards remain
+# exiled, so nothing goes to a graveyard: Black Lotus stays on the battlefield and Mnemonic Betrayal in exile.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mnemonic Betrayal
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mnemonic Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Mox Jet; Mox Pearl; Mox Sapphire
+Exile = Mnemonic Betrayal

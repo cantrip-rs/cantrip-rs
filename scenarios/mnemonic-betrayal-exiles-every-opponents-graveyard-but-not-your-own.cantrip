@@ -1,0 +1,58 @@
+# Mnemonic Betrayal in a three-player game: "all opponents' graveyards" are Bot2's and Bot3's. Bot1's own Black Lotus stays in its graveyard.
+# At the end step each card goes back to its owner's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mnemonic Betrayal
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mnemonic Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Black Lotus; Lightning Bolt; Mnemonic Betrayal
+? Bot1.Graveyard = Black Lotus
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Mnemonic Betrayal
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Lightning Bolt
+Bot3.Graveyard = Black Lotus
