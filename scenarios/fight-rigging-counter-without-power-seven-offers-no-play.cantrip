@@ -1,0 +1,47 @@
+# Fight Rigging's beginning-of-combat trigger (CR 507.2): with only Llanowar Elves on the battlefield, the counter goes on the Elves
+# (2/2 after it), and no creature has power 7 or greater, so the "Then" does nothing: no play is offered for the exiled Mox Ruby
+# (CR 608.2c). The Hammerskull stays in hand and is never cast.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Forest
+Pugnacious Hammerskull
+Forest
+Fight Rigging
+Island
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Fight Rigging.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island; Island)
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Exile.Count = 1
+Bot1.Library.Count = 20

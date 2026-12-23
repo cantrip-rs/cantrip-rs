@@ -1,0 +1,53 @@
+# Fight Rigging's "if you control a creature with power 7 or greater" (CR 603.4, 608.2c): the same board as the power-seven scenario, but the
+# Hammerskull is 6/6 after the counter goes on Llanowar Elves instead. No creature has power 7, so the exiled Mox Ruby is not offered.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Forest
+Pugnacious Hammerskull
+Forest
+Fight Rigging
+Island
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Pugnacious Hammerskull.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Fight Rigging.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island; Island)
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Pugnacious Hammerskull.Power = 6
+Bot1.Battlefield.Pugnacious Hammerskull.Toughness = 6
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Exile.Count = 1
+Bot1.Library.Count = 20
