@@ -1,0 +1,11 @@
+{
+  "name": "Inspired Sphinx",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, draw cards equal to the number of opponents you have.\n{3}{U}: Create a 1/1 colorless Thopter artifact creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

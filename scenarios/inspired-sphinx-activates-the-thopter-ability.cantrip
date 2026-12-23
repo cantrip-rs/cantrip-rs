@@ -1,0 +1,38 @@
+# Inspired Sphinx (5/5 flying): "{3}{U}: Create a 1/1 colorless Thopter artifact creature token with flying." Bot1 has eleven blue mana on turn 1:
+# three Black Lotus, Mox Sapphire and an Island. Seven pay for the Sphinx, which draws one card (one opponent), and four pay for the Thopter.
+# Bot1 then has four permanents: Mox Sapphire, Island, Inspired Sphinx and the Thopter. Hand: the second Island and the drawn card.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Inspired Sphinx
+Island x2
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Inspired Sphinx.Cast
+Bot1.Pass
+Bot1.Battlefield.Inspired Sphinx.Activate
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 2
