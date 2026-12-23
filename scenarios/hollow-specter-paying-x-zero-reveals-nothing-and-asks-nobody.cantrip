@@ -1,0 +1,36 @@
+# Hollow Specter (2/2 flying) attacks Bot2 on turn 3 and connects. Bot1 pays {X} = 0: X is chosen as the cost is paid, 0 included, so
+# the payment is made but no card is revealed and nobody is asked to choose; Bot2 keeps all 7 of its cards and takes 2 combat damage
+# (18 life) (CR 107.3f, 118.12, 510.2). The check after the payment: no decision is pending for Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Hollow Specter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hollow Specter.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Hollow Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 7

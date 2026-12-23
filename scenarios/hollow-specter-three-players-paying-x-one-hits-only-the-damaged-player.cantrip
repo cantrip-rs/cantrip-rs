@@ -1,0 +1,51 @@
+# Three players: Bot1's Hollow Specter attacks Bot2 on turn 4 and connects. Bot1 pays {X} = 1, so only the damaged player, Bot2,
+# reveals one card from its hand and loses the card Bot1 chooses; Bot3 is not affected (CR 107.3f, 701.20a, 701.9a).
+
+[Bot1 Deck]
+Black Lotus
+Hollow Specter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hollow Specter.Cast
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Hollow Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost(X: 1)
+Bot2.Choose(Island)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+? Bot3.Hand.Count = 7
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 7
+Bot3.Life = 20
