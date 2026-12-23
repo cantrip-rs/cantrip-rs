@@ -1,0 +1,8 @@
+{
+  "name": "Stoic Builder",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may return target land card from your graveyard to your hand."
+}
