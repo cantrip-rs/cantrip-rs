@@ -1,0 +1,8 @@
+{
+  "name": "Donna Noble",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nWhenever Donna Noble or a creature it's paired with is dealt damage, Donna Noble deals that much damage to target opponent.\nDoctor's companion (You can have two commanders if the other is the Doctor.)"
+}
