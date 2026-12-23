@@ -1,0 +1,27 @@
+# Tawnos, Urza's Apprentice has haste. Bot1 casts it on turn 1 with Mox Sapphire (U) and Mox Ruby (R) and attacks Bot2, who has no
+# creatures, the same turn: 1 damage, 20 to 19, and Tawnos is tapped by the attack. Without haste the attack is refused.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Tawnos, Urza's Apprentice
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tawnos, Urza's Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Tawnos, Urza's Apprentice > Bot2)
+[T1 Bot1.Main2]
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Tawnos, Urza's Apprentice.Tapped = true
