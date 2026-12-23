@@ -1,0 +1,25 @@
+# Judge's Familiar targets only an instant or sorcery spell (CR 115.1): it is not offered against Bot2's Ornithopter, a creature spell,
+# and Judge's Familiar stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Judge's Familiar
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Judge's Familiar.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Judge's Familiar.Activate(Stack.Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Judge's Familiar.Types = Creature
