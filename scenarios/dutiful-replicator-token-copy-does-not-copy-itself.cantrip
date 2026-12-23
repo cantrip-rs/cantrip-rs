@@ -1,0 +1,77 @@
+# Schema Thief (3/3, {3}{U}) hits Bot2 on turn 9. Bot2 controls a Dutiful Replicator (cast on turn 6), the only artifact it controls,
+# so the trigger copies it: Bot1 gets a token that is a copy of Dutiful Replicator, named Dutiful Replicator. That token enters, and
+# its own ETB asks Bot1 to pay {1}. It is then asked to copy a token it controls that is not named Dutiful Replicator. The only token
+# Bot1 controls is that one, so no target exists and nothing is copied. Bot1 has five Islands, the Schema Thief, and one token: 7
+# permanents. Bot2 at 17.
+
+[Bot1 Deck]
+Schema Thief
+Island x19
+
+[Bot2 Deck]
+Dutiful Replicator
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Dutiful Replicator.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Schema Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Schema Thief > Bot2)
+[T9 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.CombatDamage]
+Bot1.Battlefield.Island#5.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Count = 7
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

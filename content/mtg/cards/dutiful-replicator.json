@@ -1,0 +1,8 @@
+{
+  "name": "Dutiful Replicator",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Assembly-Worker",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may pay {1}. When you do, create a token that's a copy of target token you control not named Dutiful Replicator."
+}
