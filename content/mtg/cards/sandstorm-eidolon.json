@@ -1,0 +1,8 @@
+{
+  "name": "Sandstorm Eidolon",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}, Sacrifice this creature: Target creature can't block this turn.\nWhenever you cast a multicolored spell, you may return this card from your graveyard to your hand."
+}
