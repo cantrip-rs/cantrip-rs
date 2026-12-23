@@ -1,0 +1,49 @@
+# Turn 1: Lingering Souls (two Spirit Tokens). Turn 3: Determined Iteration ({1}{R}) at the beginning of combat populates: Bot1 chooses a
+# Spirit to copy; the copy has haste and is sacrificed at the beginning of the next end step (Bot1's turn 3 end), leaving the two Spirits.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Lingering Souls
+Determined Iteration
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Determined Iteration.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spirit Token)
+? Bot1.Battlefield.Spirit Token#3.Keywords = Flying; Haste
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 7
