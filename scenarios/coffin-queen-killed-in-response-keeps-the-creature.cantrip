@@ -1,0 +1,59 @@
+# "Put target creature card ... onto the battlefield ... When this creature becomes untapped or you lose control of this creature,
+# exile that creature." Bot2 kills Coffin Queen in response to its ability. The ability still resolves and the Ornithopter enters
+# under Bot1's control, but the delayed ability watches a Coffin Queen that has already left, so it never triggers: nothing is
+# exiled (CR 603.7a; the ruling).
+[Bot1 Deck]
+Coffin Queen
+Mox Jet
+Mox Ruby
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coffin Queen.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Coffin Queen.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Coffin Queen)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Exile =
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Coffin Queen
+Bot1.Battlefield.Ornithopter.Tapped = false

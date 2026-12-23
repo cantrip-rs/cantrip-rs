@@ -1,0 +1,54 @@
+# "Put target creature card from a graveyard onto the battlefield under your control. When this creature becomes untapped
+# or you lose control of this creature, exile that creature." Coffin Queen reanimates Bot1's own Ornithopter (a creature card
+# in Bot1's graveyard, after Bot2's Lightning Bolt); permanents on the battlefield are refused as targets first.
+# Bot1 chooses to untap Coffin Queen in its untap step, and the Ornithopter it returned is exiled (CR 603.7, 502.3).
+[Bot1 Deck]
+Coffin Queen
+Mox Jet
+Mox Ruby
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coffin Queen.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Coffin Queen.Activate(Bot1.Battlefield.Mox Jet)
+! Bot1.Battlefield.Coffin Queen.Activate(Bot1.Battlefield.Coffin Queen)
+Bot1.Battlefield.Coffin Queen.Activate(Bot1.Graveyard.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.SummoningSick = true
+Bot1.Accept
+[T5 Bot1.Main1]
+
+[Expect]
+Exile = Ornithopter
+Bot1.Battlefield.Coffin Queen.Tapped = false
+Bot1.Battlefield.Ornithopter = (absent)
