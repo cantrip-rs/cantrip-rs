@@ -1,0 +1,8 @@
+{
+  "name": "Trustworthy Scout",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{W}, Exile this card from your graveyard: Search your library for a card named Trustworthy Scout, reveal it, put it into your hand, then shuffle."
+}
