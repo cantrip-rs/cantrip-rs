@@ -1,0 +1,58 @@
+# Ethereal Valkyrie: it draws a Swamp, then exiles Hill Giant ({3}{R}) from Bot1's hand; its foretell cost is {1}{R}. It
+# can't be cast that turn (CR 702.143a). On turn 3 Mox Ruby alone is not enough, and with Mox Emerald's {G} it is cast from
+# exile with nothing left over.
+
+[Bot1 Deck]
+Ethereal Valkyrie
+Black Lotus
+Black Lotus
+Hill Giant
+Mox Ruby
+Mox Emerald
+Black Lotus
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+? Bot1.Hand = Black Lotus; Mox Emerald; Mox Ruby; Swamp
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Exile.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Hill Giant.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Ethereal Valkyrie; Hill Giant; Mox Emerald; Mox Ruby
