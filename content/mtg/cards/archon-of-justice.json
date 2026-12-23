@@ -1,0 +1,11 @@
+{
+  "name": "Archon of Justice",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Archon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature dies, exile target permanent.",
+  "keywords": [
+    "Flying"
+  ]
+}
