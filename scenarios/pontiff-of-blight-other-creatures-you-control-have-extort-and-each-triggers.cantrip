@@ -1,0 +1,64 @@
+# Pontiff of Blight: "Other creatures you control have extort." Turn 1, Bot1 casts Memnite ({0}) before Pontiff, paying Pontiff's {4}{B}{B}
+# from Black Lotus's three black, Mox Jet, Mox Pearl and Mox Ruby. Turn 3, Mox Emerald is cast: Pontiff's own extort and the extort it
+# grants Memnite each trigger, so there are two. Bot1 pays {W/B} once from Plains and declines the other: Bot2 loses 1 life, Bot1 gains 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Pontiff of Blight
+Memnite
+Plains
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pontiff of Blight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Memnite; Pontiff of Blight
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+? Bot1.Life = 21
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Stack.Count = 0
