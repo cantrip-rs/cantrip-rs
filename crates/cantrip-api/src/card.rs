@@ -602,7 +602,7 @@ pub struct CostDelta {
     /// additional 3 life to cast" (Terror of the Peaks). Part of the total cost once the targets are announced, paid with
     /// the rest of it (CR 601.2h), and payable only by a player whose life total is at least the whole of the life the total
     /// cost asks (CR 119.4, 118.3): a cast that cannot pay it is taken back.
-    pub life: u8,
+    pub life: u32,
     /// The amount of mana the cost is reduced by (CR 118.7). Its generic part reduces only the generic part of the cost
     /// (118.7a); each colored or colorless symbol reduces mana of its own type, and whatever of it the cost does not have
     /// reduces generic mana instead (118.7b-d); a Phyrexian symbol reduces mana of its color (118.7f). `x` is not read
@@ -647,7 +647,7 @@ impl CostDelta {
 
     /// "Costs an additional n life" (CR 118.8, 601.2f).
     pub const fn life(n: u8) -> CostDelta {
-        CostDelta { life: n, ..CostDelta::NONE }
+        CostDelta { life: n as u32, ..CostDelta::NONE }
     }
 
     /// "Costs {n} less": `n` generic mana off (CR 118.7a).
