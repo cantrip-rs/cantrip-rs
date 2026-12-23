@@ -1,0 +1,51 @@
+# Opal Guardian: "red" is a color word of its text (CR 612.2). Sleight of Mind changes it to "black" before Bot2's creature spell, so the
+# Gargoyle has protection from black: Lightning Bolt can target it. It is no enchantment
+# any more, so the next creature spell does not trigger it (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Opal Guardian
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Opal Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Opal Guardian)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Opal Guardian.ProtectionFrom = Black
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Opal Guardian)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Opal Guardian.Damage = 3
