@@ -1,0 +1,41 @@
+# Sinister Concierge: a token exiled ceases to exist (CR 111.7), so it does not come back. Bot1's ability targets one of the two Goblin
+# tokens of Bot2's Dragon Fodder; only the Concierge is left in exile, and it still gains suspend (two counters after Bot1's upkeep).
+
+[Bot1 Deck]
+Black Lotus
+Sinister Concierge
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sinister Concierge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sinister Concierge)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot2.Battlefield.Count = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Sinister Concierge
+Bot1.Exile.Sinister Concierge.Counters.Time = 2
+Bot2.Battlefield = Mountain; Goblin Token
