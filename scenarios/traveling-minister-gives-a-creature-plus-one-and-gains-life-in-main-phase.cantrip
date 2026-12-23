@@ -1,0 +1,41 @@
+# Traveling Minister {W} (1/1): "{T}: Target creature gets +1/+0 until end of turn. You gain 1 life. Activate only as a sorcery." Black Lotus pays on turn 1;
+# on turn 3 in the first main phase it targets Memnite (power 1 to 2) and Bot1 goes from 20 to 21.
+
+[Bot1 Deck]
+Black Lotus
+Traveling Minister
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Traveling Minister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Traveling Minister.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Traveling Minister.Tapped = true

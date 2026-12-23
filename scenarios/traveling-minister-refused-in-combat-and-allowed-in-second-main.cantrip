@@ -1,0 +1,41 @@
+# Traveling Minister is sorcery-speed: after Memnite is declared as an attacker in turn 3 it is refused; in the second main phase it is allowed (Life 21, Memnite 2 power).
+
+[Bot1 Deck]
+Black Lotus
+Traveling Minister
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Traveling Minister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Traveling Minister.Activate(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Traveling Minister.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Memnite.Power = 2
