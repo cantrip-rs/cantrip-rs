@@ -1,0 +1,45 @@
+# Lulu, Loyal Hollyphant: "each tapped creature you control". Bot2's Llanowar Elves is tapped for mana on Bot1's turn 5, in which Bot1
+# sacrificed a Black Lotus. At Bot1's end step Lulu, who attacked, gets a counter and untaps; the Elves get no counter and stay tapped.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Lulu, Loyal Hollyphant
+Island x4
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lulu, Loyal Hollyphant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Attack(Lulu, Loyal Hollyphant > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Llanowar Elves.Activate
+[T5 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Lulu, Loyal Hollyphant.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lulu, Loyal Hollyphant.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Lulu, Loyal Hollyphant.Tapped = false
+? Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Lulu, Loyal Hollyphant.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
