@@ -1,0 +1,8 @@
+{
+  "name": "Stormscape Apprentice",
+  "manaCost": "{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Tap target creature.\n{B}, {T}: Target player loses 1 life."
+}

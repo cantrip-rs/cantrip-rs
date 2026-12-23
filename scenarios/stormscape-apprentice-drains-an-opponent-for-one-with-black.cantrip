@@ -1,0 +1,36 @@
+# Stormscape Apprentice ({U} 1/1): "{B}, {T}: Target player loses 1 life." Turn 1: Mox Sapphire pays {U} for the Apprentice. Turn 3: a Swamp pays {B} and the
+# Apprentice (no longer summoning sick) drains Bot2: 20 -> 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Stormscape Apprentice
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stormscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stormscape Apprentice.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Stormscape Apprentice.Tapped = true
