@@ -1,0 +1,22 @@
+# Doctor Doom, Unrivaled: its {T} ability needs the creature to have been under control since the turn began, so on the turn Bot1 casts it
+# the ability is refused. Bot1 keeps its 20 life and the library keeps both Swamps.
+
+[Bot1 Deck]
+Black Lotus
+Doctor Doom, Unrivaled
+Swamp x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Doctor Doom, Unrivaled.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Doctor Doom, Unrivaled.Activate(Cost: short)
+? Bot1.Library.Count = 2
+? Bot1.Life = 20

@@ -1,0 +1,27 @@
+# Doctor Doom, Unrivaled: "{T}: You draw a card and lose 1 life. Then if your library has no cards in it, you win the game." Bot1 casts
+# Doctor Doom on turn 1 (Black Lotus and a Swamp). Its library holds two Swamps after the opening hand; the turn 3 draw takes one, and the
+# ability's draw takes the last. Bot1 loses 1 (20 to 19) and wins: Bot2 has lost.
+
+[Bot1 Deck]
+Black Lotus
+Doctor Doom, Unrivaled
+Swamp x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Doctor Doom, Unrivaled.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Doctor Doom, Unrivaled.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Status = Lost
+? Bot1.Life = 19
