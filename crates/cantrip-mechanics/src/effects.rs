@@ -131,6 +131,18 @@ pub fn enters_with_minus_one_counters<const N: i32>(_: &mut dyn Game, entering: 
     Ok(())
 }
 
+/// "This creature enters with `N` [kind] counters on it if you cast it from your hand" (CR 614.1c, 601.2a, 109.5), `KIND` a
+/// `CounterKind` as `usize`: the player it enters under the control of cast it, from their own hand
+/// (`history::you_cast_it_from_your_hand`). Put onto the battlefield any other way (reanimated, flickered, cast from exile, a
+/// graveyard or another player's hand, CR 400.3), it enters without them. Myojin of Cleansing Fire, Myojin of Infinite Rage and Myojin of
+/// Night's Reach (one divinity counter) and Patched Plaything (two -1/-1 counters) print it.
+pub fn enters_with_counters_if_cast_from_your_hand<const KIND: usize, const N: i32>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    if crate::history::you_cast_it_from_your_hand(g, entering.object, entering.controller) {
+        entering.counters[KIND] += N;
+    }
+    Ok(())
+}
+
 /// "Remove a -1/-1 counter from this creature" (CR 122.1): nothing from one that has left the battlefield or has none by now
 /// (CR 603.4, 608.2b). Moonshadow, Encumbered Reejerey and Reluctant Dounguard print it as a triggered ability's effect.
 pub fn remove_a_minus_one_counter_from_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -167,12 +179,7 @@ pub fn target_creature_gets_x_times<const P: i32, const T: i32>(g: &mut dyn Game
 /// "[Source] deals X damage to each creature without flying and each player" (CR 107.3a, 120.3): one event for every creature
 /// without flying on the battlefield and each player, the spell's X to each. Earthquake and Molten Disaster print it.
 pub fn x_damage_to_each_creature_without_flying_and_each_player(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let grounded = |id: &ObjectId| g.chars(*id).is(CardType::Creature) && !g.chars(*id).keywords.has(Keyword::Flying);
-    let mut hits: Vec<(ObjectId, Target, u32)> =
-        g.state().battlefield().iter().copied().filter(grounded).map(|id| (item.object, Target::Object(id), item.x)).collect();
-    hits.extend(g.state().apnap().map(|p| (item.object, Target::Player(p), item.x)));
-    g.damage_together(&hits);
-    Ok(())
+    damage_each_creature_without_flying_and_each_player(g, item, item.x)
 }
 
 /// "Target creature gets -X/-X until end of turn, where X is the number of permanent cards in your graveyard" (CR 110.4a, 608.2h):
@@ -1164,6 +1171,23 @@ pub fn destroy_all_creatures_no_regen(g: &mut dyn Game, _: &StackItem) -> Result
 /// indestructible are the verb's business. Armageddon (lands) and Tranquility (enchantments) print it.
 pub fn destroy_all_of_type<const TYPE: u8>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
     let doomed: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).types.0 & (1 << TYPE) != 0).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
+/// "Destroy all artifacts, creatures, and enchantments" (CR 701.8a): every one of them on the battlefield, whoever controls it,
+/// destroyed at once, the source too if it is one. Magus of the Disk and Nevinyrral's Disk print it.
+pub fn destroy_all_artifacts_creatures_and_enchantments(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let doomed = |id: &ObjectId| [CardType::Artifact, CardType::Creature, CardType::Enchantment].iter().any(|&kind| g.chars(*id).is(kind));
+    let doomed: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(doomed).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
+/// "Destroy all other creatures" (CR 701.8a): every creature on the battlefield except the source of the ability, whoever controls
+/// it, destroyed at once. Amalia Benavides Aguirre and Myojin of Cleansing Fire print it.
+pub fn destroy_all_other_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let doomed: Vec<ObjectId> = creatures_on_the_battlefield(g).into_iter().filter(|&id| id != item.object).collect();
     g.destroy_all(&doomed);
     Ok(())
 }
@@ -3820,31 +3844,57 @@ pub fn damage_each_creature_and_planeswalker_where(g: &mut dyn Game, item: &Stac
 /// event for every creature with flying on the battlefield as the effect is carried out (CR 608.2c) and every player, in
 /// APNAP order, all dealt together (CR 120.3).
 pub fn damage_each_creature_with_flying_and_each_player(g: &mut dyn Game, item: &StackItem, n: u32) {
-    let mut hits: Vec<(ObjectId, Target, u32)> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| crate::targets::has_flying_creature(g, id))
-        .map(|id| (item.object, Target::Object(id), n))
-        .collect();
-    hits.extend(g.state().apnap().map(|player| (item.object, Target::Player(player), n)));
-    g.damage_together(&hits);
+    damage_each_creature_where_and_each_player(g, item, n, |g, id| g.chars(id).keywords.has(Keyword::Flying));
 }
 
 /// "[This] deals N damage to each creature without flying": one damage event for every creature without flying on the
 /// battlefield as the effect is carried out, all dealt together (CR 608.2c, 120.3). Seismic Rupture and Shard Phoenix print it.
 pub fn damage_each_creature_without_flying<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let hits: Vec<(ObjectId, Target, u32)> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Creature) && !g.chars(id).keywords.has(Keyword::Flying))
-        .map(|id| (item.object, Target::Object(id), N))
-        .collect();
-    g.damage_together(&hits);
+    damage_each_creature_without_flying_n(g, item, N)
+}
+
+/// `damage_each_creature_without_flying` for an amount that is not printed: the X of Earth (Heaven) and of Martyr of Ashes.
+pub fn damage_each_creature_without_flying_n(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where(g, item, n, |g, id| !g.chars(id).keywords.has(Keyword::Flying));
     Ok(())
+}
+
+/// "[This] deals `n` damage to each creature without flying and each player": Earthquake and Molten Disaster print it with X,
+/// Hammerfist Giant with 4 and Warmonger with 1.
+pub fn damage_each_creature_without_flying_and_each_player(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where_and_each_player(g, item, n, |g, id| !g.chars(id).keywords.has(Keyword::Flying));
+    Ok(())
+}
+
+/// "[This] deals `n` damage to each creature with flying": the source too, if it has flying. Heaven and Silklash Spider print it
+/// with X, Tumble with 6, Scattershot Archer and Spitting Spider with 1, and Skyreaping with the devotion to green.
+pub fn damage_each_creature_with_flying(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where(g, item, n, |g, id| g.chars(id).keywords.has(Keyword::Flying));
+    Ok(())
+}
+
+/// "[This creature] deals `n` damage to each other creature with flying": never the source, which has flying itself.
+/// Harbinger of the Hunt (1) and Scourge of Kher Ridges (6) print it.
+pub fn damage_each_other_creature_with_flying(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    damage_each_creature_where(g, item, n, |g, id| id != item.object && g.chars(id).keywords.has(Keyword::Flying));
+    Ok(())
+}
+
+/// "[This] deals `n` damage to each [such] creature", for the creatures that pass `which`: one damage event for all of them, the
+/// ones on the battlefield as the effect is carried out (CR 608.2c), dealt together (CR 120.3). Every "each creature with
+/// flying" and "each creature without flying" above is it.
+pub fn damage_each_creature_where(g: &mut dyn Game, item: &StackItem, n: u32, which: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let hits: Vec<(ObjectId, Target, u32)> =
+        creatures_on_the_battlefield(g).into_iter().filter(|&id| which(g, id)).map(|id| (item.object, Target::Object(id), n)).collect();
+    g.damage_together(&hits);
+}
+
+/// `damage_each_creature_where` and each player, in APNAP order, all dealt together in the one event (CR 120.3).
+pub fn damage_each_creature_where_and_each_player(g: &mut dyn Game, item: &StackItem, n: u32, which: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let mut hits: Vec<(ObjectId, Target, u32)> =
+        creatures_on_the_battlefield(g).into_iter().filter(|&id| which(g, id)).map(|id| (item.object, Target::Object(id), n)).collect();
+    hits.extend(g.state().apnap().map(|player| (item.object, Target::Player(player), n)));
+    g.damage_together(&hits);
 }
 
 /// `damage_each_creature`, answering which creatures were actually dealt damage by it (CR 120.3), for "a creature dealt
@@ -4286,6 +4336,14 @@ pub fn exile_target_players_graveyards(g: &mut dyn Game, item: &StackItem) -> Re
         .collect();
     g.exile_all(&cards);
     Ok(())
+}
+
+/// "All [color] creatures" for a one-shot effect (CR 608.2c): the creatures on the battlefield that are `color`, whoever controls
+/// them, the color read through the words of the source's text (CR 612.2). Cleanse destroys the black ones, Major Teroh
+/// exiles them, and Martyr's Cry exiles the white ones.
+pub fn creatures_on_the_battlefield_of_color(g: &dyn Game, source: ObjectId, color: Color) -> Vec<ObjectId> {
+    let color = g.words(source).color(color);
+    creatures_on_the_battlefield(g).into_iter().filter(|&id| g.chars(id).colors.has(color)).collect()
 }
 
 /// "Exile all creatures" (CR 406.2, 608.2f): every creature on the battlefield, whoever controls it, in one move, tokens too.

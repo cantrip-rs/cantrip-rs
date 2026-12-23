@@ -8,13 +8,7 @@ use cantrip_oracle as oracle;
 fn deals_damage_equal_to_your_mountains(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mountain = g.words(item.object).subtype(Subtype::Mountain);
     let x = permanents_with_subtype_you_control(g, item.controller, mountain) as u32;
-    let mut hits: Vec<(ObjectId, Target, u32)> = effects::creatures_on_the_battlefield(g)
-        .into_iter()
-        .filter(|&id| id != item.object && !g.chars(id).keywords.has(Keyword::Flying))
-        .map(|id| (item.object, Target::Object(id), x))
-        .collect();
-    hits.extend(g.state().apnap().map(|p| (item.object, Target::Player(p), x)));
-    g.damage_together(&hits);
+    effects::damage_each_creature_where_and_each_player(g, item, x, |g, id| id != item.object && !g.chars(id).keywords.has(Keyword::Flying));
     Ok(())
 }
 

@@ -1679,6 +1679,34 @@ pub fn reveal_until_n(
     (found, rest)
 }
 
+/// "Reveal cards from the top of your library until you reveal a card that `qualifies`. Put that card into your hand and exile
+/// all other cards revealed this way" (CR 701.20a): two actions in the order written (CR 608.2c), the others going to exile
+/// together. A miss reveals and exiles the whole library. Sacred Guide (a white card), and Demonic Consultation and Divining
+/// Witch (the named card), print it.
+pub fn reveal_until_to_hand_rest_exiled(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool) {
+    let (found, rest) = reveal_until(g, player, qualifies);
+    if let Some(card) = found {
+        g.return_to_hand_revealed(&[card]);
+    }
+    let moves: Vec<(ObjectId, Zone)> = rest.into_iter().map(|card| (card, Zone::exile(player))).collect();
+    g.move_together_revealed(&moves, MoveReason::Other);
+}
+
+/// "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal
+/// a card with the chosen name. Put that card into your hand and exile all other cards revealed this way" (CR 201.3): the
+/// name comes first (CR 608.2c), and one of its cards among the six is exiled with them. Never a shuffle. Demonic
+/// Consultation and Divining Witch print it.
+pub fn choose_name_exile_top_six_reveal_until_name_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let Answer::Name(Some(wanted)) = g.ask(you, RequestKind::ChooseName { source: item.object, looked_at: Vec::new(), suggestion: None, kind: NameKind::ANY })? else {
+        return Ok(());
+    };
+    let top: Vec<ObjectId> = g.state().zone(Zone::library(you)).iter().take(6).copied().collect();
+    g.exile_all(&top);
+    reveal_until_to_hand_rest_exiled(g, you, &|q, card| card_has_name(q, q.chars(card).card, wanted));
+    Ok(())
+}
+
 /// The order "all other cards revealed this way" go to the bottom of the library in: the order the player chooses ("in any
 /// order", CR 401.4), or a random order (CR 401.4).
 pub enum BottomOrder {
