@@ -1,0 +1,8 @@
+{
+  "name": "Scrap Welder",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana value less than X from your graveyard to the battlefield. It gains haste until end of turn."
+}

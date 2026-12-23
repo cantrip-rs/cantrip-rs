@@ -1,0 +1,96 @@
+# Scrap Welder: "{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana value less than X from your
+# graveyard to the battlefield. It gains haste until end of turn." Bot2's Lightning Bolt kills Brass Man (mana value 1, an artifact
+# creature) on turn 2, and a second Bolt kills Afterthought Sentry (mana value 2, an artifact creature with toughness 2) on turn 4.
+# Both are artifact cards in Bot1's graveyard. On turn 7 the Welder sacrifices Arcane Signet (mana value 2) with X = 2: the equal
+# card Afterthought Sentry (2 is not less than 2) is refused as a target, and Brass Man (1 < 2) is returned with haste. The Welder
+# is tapped after one use. Brass Man has haste on turn 7 and not on turn 9 (CR 611.2a).
+
+[Bot1 Deck]
+Mountain
+Brass Man
+Mountain
+Arcane Signet
+Afterthought Sentry
+Mountain
+Scrap Welder
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Lightning Bolt
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Brass Man.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brass Man)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brass Man
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Afterthought Sentry.Cast
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Afterthought Sentry)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Scrap Welder.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Arcane Signet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scrap Welder.Activate(X: 2)
+! Bot1.Target(Afterthought Sentry)
+Bot1.Target(Brass Man)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brass Man.Keywords = DoesNotUntap; Haste
+? Bot1.Battlefield.Brass Man.Tapped = False
+? Bot1.Battlefield.Scrap Welder.Tapped = True
+! Bot1.Battlefield.Scrap Welder.Activate(Cost: short)
+? Bot1.Graveyard.Count = 2
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Brass Man.Keywords = DoesNotUntap
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Island; Scrap Welder; Brass Man
+Bot1.Graveyard = Arcane Signet; Afterthought Sentry

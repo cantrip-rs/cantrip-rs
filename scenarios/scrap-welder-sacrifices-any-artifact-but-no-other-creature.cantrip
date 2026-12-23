@@ -1,0 +1,36 @@
+# "Sacrifice an artifact with mana value X": for X = 1 Sol Ring (an artifact, not a creature) is sacrificed, and Llanowar Elves (mana
+# value 1, not an artifact) stays. The card returned may be any artifact card of a smaller mana value, creature or not: Black Lotus.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Scrap Welder
+Llanowar Elves
+Sol Ring
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scrap Welder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Scrap Welder.Activate(X: 1)
+Bot1.Target(Black Lotus#1)
+Bot1.Pass
+? Bot1.Battlefield.Sol Ring = (absent)
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Scrap Welder.Tapped = true
+Bot1.Graveyard = Sol Ring; Black Lotus
