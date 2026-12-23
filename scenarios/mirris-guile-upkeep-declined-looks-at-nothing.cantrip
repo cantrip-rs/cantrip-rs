@@ -1,0 +1,36 @@
+# Mirri's Guile: the "may" to look is declined, so nothing is looked at and nothing is reordered. The draw step of turn 3 draws the
+# top card, which is still the Shock.
+
+[Bot1 Deck]
+Mirri's Guile
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Shock
+Lightning Bolt
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mirri's Guile.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mirri's Guile; Mox Emerald
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Shock
