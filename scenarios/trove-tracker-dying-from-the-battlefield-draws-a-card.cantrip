@@ -1,0 +1,55 @@
+# "When this creature dies, draw a card" (CR 700.4, 603.10a), on the battlefield and not as a token: Bot1 casts Trove Tracker
+# with three Moxes, then Black Lotus's red mana pays for its own Lightning Bolt. The Tracker dies as the Bolt resolves, and its
+# trigger draws one card. The Bolt goes to the graveyard as it finishes resolving, before the state-based check kills the Tracker, so the Tracker is the newest card there.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Black Lotus
+Lightning Bolt
+Trove Tracker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trove Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Trove Tracker.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Trove Tracker)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Trove Tracker = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Trove Tracker; Lightning Bolt; Black Lotus
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Jet
+Bot1.Hand.Count = 3
