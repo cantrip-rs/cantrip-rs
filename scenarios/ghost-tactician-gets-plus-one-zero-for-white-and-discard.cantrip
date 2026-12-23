@@ -1,0 +1,69 @@
+# Ghost Tactician (2/5, {4}{W}): "{W}, {T}, Discard a card: Creatures you control get +1/+0 until end of turn." Cast on turn 9 with five
+# Plains; the second Ornithopter is cast first so it is not the card discarded on turn 11 (not summoning sick) when one Plains pays W.
+# Ghost Tactician is 3/5, both Ornithopters of Bot1 are 1/2 during the pump; Bot2's Ornithopter stays 0/2; all back to base on turn 13.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Ornithopter
+Ornithopter
+Ghost Tactician
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ghost Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Ghost Tactician.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghost Tactician.Power = 3
+? Bot1.Battlefield.Ghost Tactician.Toughness = 5
+? Bot1.Battlefield.Ornithopter#1.Power = 1
+? Bot1.Battlefield.Ornithopter#2.Power = 1
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T13 Bot1.Main1]
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Ghost Tactician.Power = 2
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
