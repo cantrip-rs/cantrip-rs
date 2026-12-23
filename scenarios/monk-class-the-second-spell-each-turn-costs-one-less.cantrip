@@ -1,0 +1,60 @@
+# Monk Class: "the second spell you cast each turn costs {1} less" (CR 601.2f). On turn 3 the first Alpha Myr, {2}, takes both of
+# Sol Ring's mana, the second one mana, and the third two again. Bot2's second spell of turn 2 costs its full {2}.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Pearl
+Mox Sapphire
+Monk Class
+Alpha Myr
+Alpha Myr
+Alpha Myr
+Island x15
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Alpha Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monk Class.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Alpha Myr; Alpha Myr; Alpha Myr; Island; Monk Class; Mox Pearl; Mox Sapphire; Sol Ring
+Bot2.Battlefield = Alpha Myr; Island; Mox Sapphire
