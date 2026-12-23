@@ -1,0 +1,40 @@
+# Bot1 controls two creatures, the Lord and Memnite, so it can't sacrifice three and isn't asked (CR 118.12a). It sacrifices
+# him, itself a creature sacrificed, and draws one card; no life is paid and Bot2 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Tresserhorn's Lord, Returned
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tresserhorn's Lord, Returned.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Mox Ruby
+Bot1.Graveyard = Tresserhorn's Lord, Returned; Black Lotus
+Bot1.Life = 20
+Bot2.Hand.Count = 7

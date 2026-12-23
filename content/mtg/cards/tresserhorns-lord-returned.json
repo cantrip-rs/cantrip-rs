@@ -1,0 +1,12 @@
+{
+  "name": "Tresserhorn's Lord, Returned",
+  "manaCost": "{2}{U}{B}{R}",
+  "type": "Legendary Creature — Zombie Noble",
+  "power": 10,
+  "toughness": 4,
+  "oracleText": "Trample, indestructible\nWhen Tresserhorn's Lord enters, sacrifice him unless you sacrifice three creatures, pay 3 life, and have target opponent draw three cards.\nWhenever you sacrifice a creature, draw a card.",
+  "keywords": [
+    "Trample",
+    "Indestructible"
+  ]
+}
