@@ -443,6 +443,8 @@ mod cycled_tests;
 #[cfg(test)]
 mod control_look_back_tests;
 #[cfg(test)]
+mod hideaway_look_tests;
+#[cfg(test)]
 mod bent_event_tests;
 #[cfg(test)]
 mod day_night_event_tests;
@@ -3996,6 +3998,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn look_at(&mut self, player: PlayerId, cards: &[ObjectId]) {
         ops::look_at(self, player, cards);
+    }
+
+    fn controller_may_look(&mut self, cards: &[ObjectId]) {
+        ops::controller_may_look(self, cards);
     }
 
     fn put_onto_battlefield_face_down(&mut self, object: ObjectId, controller: PlayerId, how: FaceDown, tapped: bool) -> Result<Option<ObjectId>, Suspend> {

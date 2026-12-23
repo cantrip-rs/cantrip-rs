@@ -1374,6 +1374,41 @@ pub fn look_at(cx: &mut Cx, player: PlayerId, cards: &[ObjectId]) {
     }
 }
 
+/// Each of `cards` gains "The player who controls the permanent that exiled this card may look at this card in the exile zone"
+/// (CR 702.75a): kept on its link (`ExileLink::controller_may_look`), and shown to who controls that permanent now.
+pub fn controller_may_look(cx: &mut Cx, cards: &[ObjectId]) {
+    for &c in cards {
+        if !live(cx.s(), c) || !cx.s().obj(c).face_down || !cx.s().obj(c).zone.is(ZoneKind::Exile) {
+            continue;
+        }
+        let Some(link) = cx.s().obj(c).exiled else { continue };
+        cx.st().update_obj(c, |o| o.exiled = Some(ExileLink { controller_may_look: true, ..link }));
+        hidden_shown_to_controller(cx, link.by);
+    }
+}
+
+/// The cards `permanent` exiled that its controller may look at (`ExileLink::controller_may_look`) are ones that player may look
+/// at from now on, whoever controls it later (CR 406.3): asked as a card gains that ability, and as the permanent comes under a
+/// player's control (`write_controller`) or phases in (`phasing::phase_in`). A permanent that is not on the battlefield, one
+/// phased out included (CR 702.26b), is controlled by no one. Recorded as a look, as every other is, which what a seat knows is
+/// read from; no event is emitted, as for the change of control itself.
+pub(crate) fn hidden_shown_to_controller(cx: &mut Cx, permanent: ObjectId) {
+    let s = cx.s();
+    if !live(s, permanent) || !s.obj(permanent).zone.is(ZoneKind::Battlefield) {
+        return;
+    }
+    let player = s.obj(permanent).controller;
+    let unseen = |&id: &ObjectId| {
+        let o = s.obj(id);
+        o.face_down && o.exiled.is_some_and(|l| l.controller_may_look && l.by == permanent) && o.seen_by & (1 << player.0) == 0
+    };
+    let cards: Vec<ObjectId> = s.seats().flat_map(|p| s.zone(Zone::exile(p)).iter().copied()).filter(unseen).collect();
+    for card in cards {
+        cx.record(Event::Looked { player, card });
+        cx.st().update_obj(card, |o| o.seen_by |= 1 << player.0);
+    }
+}
+
 /// Puts an object onto the battlefield face down (CR 708.3; manifest, CR 701.40a; cloak, CR 701.58a): it is turned face
 /// down before it enters, so what replaces its entering judges the face-down permanent `how` lists (a nameless 2/2
 /// creature, with ward {2} if cloaked), and its card's own "enters" replacements do not apply. The permanent, if it entered
@@ -7173,6 +7208,8 @@ fn write_controller(cx: &mut Cx, id: ObjectId, controller: PlayerId, by_effect: 
         if cx.s().permissions.iter().any(|p| p.grant.expiry.controlled() == Some(id)) {
             cx.st().end_lapsed_permissions();
         }
+        // What it hid is its new controller's to look at (CR 702.75a).
+        hidden_shown_to_controller(cx, id);
     }
     controller != obj.controller
 }

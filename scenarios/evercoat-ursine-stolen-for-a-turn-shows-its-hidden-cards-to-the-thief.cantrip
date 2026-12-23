@@ -1,0 +1,51 @@
+# Evercoat Ursine (CR 702.75a: "The player who controls the permanent that exiled this card may look at this card in the exile zone"):
+# Bot2 can't see what the Ursine hid until its Act of Treason takes it, then sees both cards, hits Bot1 and plays the Angel. The
+# Ursine goes back at end of turn, and Bot2 may still look at the Taiga (the 2022-04-29 ruling; CR 406.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Evercoat Ursine
+Memnite x4
+Serra Angel
+Island
+Island
+Taiga
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Evercoat Ursine.Cast
+Bot1.Arrange(Serra Angel | Island; Island)
+Bot1.Arrange(Taiga | Island; Island)
+? Bot1.Sees.Bot1.FaceDownExile = Serra Angel; Taiga
+? Bot2.Sees.Bot1.FaceDownExile.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Evercoat Ursine)
+Bot1.Pass
+? Bot2.Sees.Bot1.FaceDownExile = Serra Angel; Taiga
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Evercoat Ursine > Bot1)
+Bot2.Choose(Serra Angel)
+Bot2.Accept
+[T2 Bot2.Main2]
+? Bot2.Battlefield = Evercoat Ursine; Serra Angel
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Evercoat Ursine
+Bot2.Battlefield = Serra Angel
+Bot1.Sees.Bot1.FaceDownExile = Taiga
+Bot2.Sees.Bot1.FaceDownExile = Taiga

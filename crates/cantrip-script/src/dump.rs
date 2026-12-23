@@ -485,6 +485,15 @@ impl StateDump {
                 let top = s.zone(Zone::library(owner)).first().copied();
                 d.set(format!("{b}.Sees.{owner_bot}.LibraryTop"), top.filter(|id| shown.contains(id)).map_or("(hidden)".to_string(), |id| game.known_name(id).to_string()));
                 d.set(format!("{b}.Sees.{owner_bot}.LibraryTopObject"), top.filter(|id| shown.contains(id)).map_or("(hidden)".to_string(), |id| id.0.to_string()));
+                // The cards `owner` owns that are face down in exile and this player may look at, by name (CR 406.3): their own
+                // too, as an owner may not always look (Necropotence).
+                let hidden: Vec<String> = s
+                    .zone(Zone::exile(owner))
+                    .iter()
+                    .filter(|&&id| s.obj(id).face_down && visibility::knows_face(game, p, id))
+                    .map(|&id| game.cards.get(s.obj(id).card).name.to_string())
+                    .collect();
+                d.list(&format!("{b}.Sees.{owner_bot}.FaceDownExile"), hidden, false);
                 // The cards of another player's hand this player sees, by name (a reveal in effect, CR 701.20a; the hand of a
                 // player they control, CR 724.4): empty while they see none of it.
                 if owner != p {

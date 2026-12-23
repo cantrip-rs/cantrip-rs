@@ -1634,9 +1634,10 @@ pub fn hideaway(g: &mut dyn Game, item: &StackItem, count: usize) -> Result<(), 
     // Everything not exiled goes to the bottom in a random order, whether or not the exile itself succeeds.
     let rest: Vec<ObjectId> = looked.into_iter().filter(|&c| Some(c) != chosen).collect();
     if let Some(card) = chosen {
-        // Exiled face down (CR 406.3); the player who looked at it may go on looking.
+        // Exiled face down (CR 406.3); the player who looked at it may go on looking, and who controls the permanent may look.
         let exiled = g.exile_face_down(&[card], Some(g.linked(item)));
         g.look_at(player, &exiled);
+        g.controller_may_look(&exiled);
     }
     g.bottom_in_random_order(player, &rest);
     Ok(())

@@ -721,6 +721,9 @@ pub struct ExileLink {
     pub return_by: Option<PlayerId>,
     /// Exiled encoded on `by` by cipher (CR 702.99b): it is encoded on that creature while both stay where they are.
     pub encoded: bool,
+    /// Hidden by hideaway (CR 702.75a): it has "The player who controls the permanent that exiled this card may look at this card
+    /// in the exile zone", so each player who comes to control `by` is one who may look at it (`Obj::seen_by`).
+    pub controller_may_look: bool,
 }
 
 impl ExileLink {
@@ -743,7 +746,7 @@ impl ExileLink {
 
     /// A link to the ability `by`, from `from`.
     pub fn new(by: Linked, from: Zone, until_leaves: bool) -> ExileLink {
-        ExileLink { by: by.object, text: by.text, acquired: by.acquired, from, until_leaves, return_by: None, encoded: false }
+        ExileLink { by: by.object, text: by.text, acquired: by.acquired, from, until_leaves, return_by: None, encoded: false, controller_may_look: false }
     }
 }
 

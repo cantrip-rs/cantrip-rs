@@ -513,7 +513,7 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
                 o.attached_to.map(|id| canon.id(id)),
                 o.entered_with.map(|id| canon.id(id)),
                 o.prepared_from.map(|id| canon.id(id)),
-                o.exiled.map(|e| (canon.id(e.by), e.text, canon.acquired(e.acquired), e.from, e.until_leaves, e.encoded)),
+                o.exiled.map(|e| (canon.id(e.by), e.text, canon.acquired(e.acquired), e.from, e.until_leaves, e.encoded, e.controller_may_look)),
                 o.marks.choices.objects_raw().map(|c| c.map(|c| canon.id(c))),
                 o.marks.choices.acquired_raw().map(|a| a.map(|a| canon.acquired(a))),
                 stamp,

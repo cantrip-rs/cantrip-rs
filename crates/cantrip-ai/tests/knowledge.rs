@@ -199,3 +199,14 @@ Bot1.Replace(Darksteel Colossus)
     assert_eq!(folded, Knowledge::of(&after, BOT1), "folded on, the knowledge is what a fold from scratch is");
     assert_eq!(folded.knows(bolt), Some(false), "after its own shuffle Bot1 knows the Bolt is in its library, not where");
 }
+
+/// Bot2 takes Bot1's Evercoat Ursine for a turn: it may look at the cards hideaway hid (CR 702.75a), and a seat knows what it
+/// may look at. It counts the Taiga, still face down in exile, among the cards it has seen of Bot1.
+#[test]
+fn a_seat_knows_what_a_hideaway_permanent_it_took_control_of_hid() {
+    let game = scenario("evercoat-ursine-stolen-for-a-turn-shows-its-hidden-cards-to-the-thief");
+    let taiga = game.state.zone(Zone::exile(BOT1))[0];
+    assert!(game.state.obj(taiga).face_down);
+    let seen: Vec<CardId> = Knowledge::of(&game, BOT2).seen(BOT1).map(|(card, _)| card).collect();
+    assert!(seen.contains(&game.state.obj(taiga).card), "Bot2 has seen the Taiga");
+}

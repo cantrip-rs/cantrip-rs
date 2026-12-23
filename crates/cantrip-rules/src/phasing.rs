@@ -168,6 +168,8 @@ fn phase_in(cx: &mut Cx, permanents: &[ObjectId]) {
             crate::ops::prepared_copy(cx, id);
         }
         cx.record(Event::PhasedIn { permanent: id });
+        // It is controlled again, maybe by a player who did not control it since it hid a card (CR 702.26b, 702.75a).
+        crate::ops::hidden_shown_to_controller(cx, id);
     }
 }
 

@@ -2289,6 +2289,10 @@ pub trait Game: Query {
     fn exile_face_down(&mut self, cards: &[ObjectId], by: Option<Linked>) -> Vec<ObjectId>;
     /// `player` looks at face-down cards in exile (CR 406.3), and may from now on.
     fn look_at(&mut self, player: PlayerId, cards: &[ObjectId]);
+    /// Each of `cards`, exiled face down with a permanent's ability, gains "The player who controls the permanent that exiled
+    /// this card may look at this card in the exile zone" (CR 702.75a, hideaway): that player may from now on, and so may each
+    /// who comes to control the permanent (CR 406.3). No other face-down exile says so.
+    fn controller_may_look(&mut self, cards: &[ObjectId]);
     /// Puts an object onto the battlefield face down under `controller`'s control (CR 708.3), tapped if `tapped`: what it is
     /// face down is `how` it was put there (`FaceDown`: manifested, CR 701.40a; cloaked, CR 701.58a; neither, CR 708.2a), and
     /// its controller may turn a manifested or cloaked one face up for its mana cost if it is a creature card (CR 701.40b,
