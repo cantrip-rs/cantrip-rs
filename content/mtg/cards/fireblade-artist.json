@@ -1,0 +1,11 @@
+{
+  "name": "Fireblade Artist",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nAt the beginning of your upkeep, you may sacrifice a creature. When you do, this creature deals 2 damage to target opponent or planeswalker.",
+  "keywords": [
+    "Haste"
+  ]
+}
