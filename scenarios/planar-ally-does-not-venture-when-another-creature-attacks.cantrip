@@ -1,0 +1,27 @@
+# Planar Ally: Memnite attacks and the Ally stays home, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Planar Ally
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Planar Ally.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Dungeon = (absent)
+Bot2.Life = 19

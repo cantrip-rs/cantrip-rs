@@ -1,0 +1,11 @@
+{
+  "name": "Planar Ally",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)",
+  "keywords": [
+    "Flying"
+  ]
+}

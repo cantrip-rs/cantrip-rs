@@ -1,0 +1,45 @@
+# Planar Ally: "Whenever this creature attacks, venture into the dungeon." It enters without venturing, attacks on turn
+# 3 into the Trapped Entry and on turn 5 on to the Veils of Fear (CR 701.49b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Planar Ally
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Planar Ally.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Dungeon = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Planar Ally > Bot2)
+Bot1.Modes(Tomb of Annihilation)
+! Bot2.Block(Memnite > Planar Ally)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Planar Ally > Bot2)
+Bot1.Modes(Veils of Fear)
+Bot1.Accept
+Bot1.Choose(Island#1)
+Bot2.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Veils of Fear
+Bot1.Life = 19
+Bot2.Life = 11
+Bot1.Graveyard = Island; Black Lotus; Black Lotus
