@@ -1,0 +1,62 @@
+# Edgar, Master Machinist (CR 202.3): "it gets +X/+0 ... where X is the greatest mana value among artifacts you control." Edgar is not an
+# artifact, and with no artifacts under Bot1's control X is 0. Bot1 casts Edgar with four lands (no Moxen, which are artifacts) on turn 7,
+# and it attacks on turn 9 as a 2/4 (no bonus), so Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Edgar, Master Machinist
+Mountain
+Mountain
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Edgar, Master Machinist.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Edgar, Master Machinist > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Edgar, Master Machinist.Power = 2
+[T9 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Edgar, Master Machinist.Power = 2
+Bot1.Battlefield.Edgar, Master Machinist.Toughness = 4

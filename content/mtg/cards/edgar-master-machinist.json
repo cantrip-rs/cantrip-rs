@@ -1,0 +1,8 @@
+{
+  "name": "Edgar, Master Machinist",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Human Artificer Noble",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Once during each of your turns, you may cast an artifact spell from your graveyard. If you cast a spell this way, that artifact enters tapped.\nTools — Whenever Edgar attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control."
+}

@@ -1,0 +1,45 @@
+# Edgar, Master Machinist (CR 601.3): "Once during each of your turns" is not an opponent's turn. Shimmer Myr lets Bot1 cast
+# artifact spells as though they had flash. On Bot2's turn 4 Bot1 may cast Memnite from hand that way, but not Black Lotus
+# from the graveyard; on its own turn 5 it may cast the Lotus, which enters tapped.
+
+[Bot1 Deck]
+Edgar, Master Machinist
+Mox Pearl
+Black Lotus
+Shimmer Myr
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Edgar, Master Machinist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shimmer Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Graveyard.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard.Black Lotus.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Black Lotus.Tapped = true
+Bot1.Graveyard.Count = 0
