@@ -1,0 +1,49 @@
+# X is counted as the ability resolves (the ruling): Bot2 exiles Chancellor of the Forge with Swords to Plowshares in response, so
+# only Memnite is left and one Goblin is made.
+
+[Bot1 Deck]
+Chancellor of the Forge
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chancellor of the Forge.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack = Chancellor of the Forge
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Chancellor of the Forge)
+Bot2.Pass
+Bot1.Pass
+? Exile = Chancellor of the Forge
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Ruby; Phyrexian Goblin Token
