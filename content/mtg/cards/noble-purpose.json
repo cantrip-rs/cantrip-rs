@@ -1,0 +1,6 @@
+{
+  "name": "Noble Purpose",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control deals combat damage, you gain that much life."
+}

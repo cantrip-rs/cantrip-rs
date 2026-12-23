@@ -1,0 +1,45 @@
+# Noble Purpose: one creature dealing combat damage to two blockers at once deals it once, so there is one trigger and "that
+# much" is all of it (CR 510.2, 603.2c). Bot1's 2/1 Savannah Lions gives 1 to each of two Memnites: one ability on the stack,
+# 20 -> 22.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Noble Purpose
+Plains
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Noble Purpose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Memnite#1 > Savannah Lions; Memnite#2 > Savannah Lions)
+Bot1.AssignDamage(Savannah Lions > Memnite#1: 1; Savannah Lions > Memnite#2: 1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Memnite
