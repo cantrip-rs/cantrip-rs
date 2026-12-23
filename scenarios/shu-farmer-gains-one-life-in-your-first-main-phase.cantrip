@@ -1,0 +1,39 @@
+# Shu Farmer {1}{W} (1/1): "{T}: You gain 1 life. Activate only during your turn, before attackers are declared." Black Lotus (white) pays on turn 1; on
+# turn 3 in the first main phase the Farmer taps for 1 (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Shu Farmer
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shu Farmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shu Farmer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Shu Farmer.Tapped = true
