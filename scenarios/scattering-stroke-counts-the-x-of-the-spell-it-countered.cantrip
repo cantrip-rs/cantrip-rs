@@ -1,0 +1,53 @@
+# Scattering Stroke counters Walking Ballista ({X}{X}) cast with X = 1: its mana value on the stack is 2 (CR 202.3e), so the mana Bot1
+# adds on turn 3 is {C}{C}, not nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Scattering Stroke
+Island x2
+Hill Giant
+Plains x2
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Walking Ballista
+Island x5
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scattering Stroke.Cast(Stack.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Decline
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {C}{C}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Scattering Stroke
+Bot2.Graveyard = Walking Ballista
