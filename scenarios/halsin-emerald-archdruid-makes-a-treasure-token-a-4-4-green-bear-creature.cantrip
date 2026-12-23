@@ -1,0 +1,66 @@
+# Halsin, Emerald Archdruid: "{1}: Until end of turn, target token you control becomes a green Bear creature with base power and toughness
+# 4/4 in addition to its other colors and types." The target here is a Treasure token, which is not a creature. Bot1 casts Halsin on
+# turn 1 from a Forest and a green Black Lotus, and Gold Pan on turn 3 (its Treasure token is made on entering). On turn 5 Bot1 pays {1}
+# and targets the Treasure: it is now an artifact creature that is a 4/4 green Bear (the token keeps its artifact type; the green and Bear are added).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Halsin, Emerald Archdruid
+Swamp
+Gold Pan
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Halsin, Emerald Archdruid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gold Pan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Halsin, Emerald Archdruid.Activate(Bot1.Battlefield.Treasure Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Treasure Token.Power = 4
+? Bot1.Battlefield.Treasure Token.Toughness = 4
+? Bot1.Battlefield.Treasure Token.Colors = Green
+? Bot1.Battlefield.Treasure Token.Subtypes = Bear; Treasure
+? Bot1.Battlefield.Treasure Token.Types = Artifact; Creature
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Power = 4
+Bot1.Battlefield.Treasure Token.Toughness = 4
+Bot1.Battlefield.Treasure Token.Colors = Green
+Bot1.Battlefield.Treasure Token.Subtypes = Bear; Treasure
+Bot1.Battlefield.Treasure Token.Types = Artifact; Creature
