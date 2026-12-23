@@ -1,0 +1,8 @@
+{
+  "name": "Siege Zombie",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Tap three untapped creatures you control: Each opponent loses 1 life."
+}

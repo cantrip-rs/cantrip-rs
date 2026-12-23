@@ -1,0 +1,40 @@
+# Siege Zombie: three untapped creatures are needed. On turn 3 the Zombie and one Bile Urchin make two, so the tap cost is refused. Bot2 stays at 20 and the
+# Zombie and Urchin stay untapped.
+
+[Bot1 Deck]
+Mox Jet
+Siege Zombie
+Bile Urchin
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Siege Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Siege Zombie.Activate(Ability: Each opponent loses 1 life; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Siege Zombie.Tapped = false
+Bot1.Battlefield.Bile Urchin.Tapped = false
