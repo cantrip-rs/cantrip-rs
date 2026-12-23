@@ -1,0 +1,52 @@
+# Rooting Kavu: "you may exile it. If you do, shuffle all creature cards from your graveyard into your library." The same turns as the
+# accepting scenario, but Bot1 declines: the Kavu stays in the graveyard with the Elves, and nothing is exiled or shuffled into the library.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Rooting Kavu
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Rooting Kavu.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rooting Kavu)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Rooting Kavu; Black Lotus; Llanowar Elves
+Bot1.Library.Count = 17

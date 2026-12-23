@@ -1,0 +1,46 @@
+# Rooting Kavu: "your graveyard" and "your library" are those of the player who controlled it as it died, not of its owner (CR 109.5). On turn
+# 2 Bot2 Lightning Bolts its own Memnite, takes Bot1's Rooting Kavu with Act of Treason and Lightning Bolts it too. The trigger is
+# Bot2's: Bot2 accepts, so it is exiled and Memnite goes from Bot2's graveyard into Bot2's library (19 to 20 cards).
+
+[Bot1 Deck]
+Black Lotus
+Rooting Kavu
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Mox Ruby
+Memnite
+Lightning Bolt
+Lightning Bolt
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rooting Kavu.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Rooting Kavu)
+? Bot2.Library.Count = 19
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Rooting Kavu)
+Bot2.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Exile = Rooting Kavu
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Lightning Bolt; Act of Treason; Black Lotus; Lightning Bolt
+Bot2.Library.Count = 20
