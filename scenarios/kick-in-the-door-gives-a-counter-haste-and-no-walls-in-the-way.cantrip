@@ -1,0 +1,46 @@
+# Kick in the Door on a Memnite cast this turn: a +1/+1 counter, haste, and no Wall may block it this turn; Bot2's
+# Ornithopter still may. Then Bot1 ventures. On turn 5 the counter stays, haste is gone and the Wall of Wood blocks.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Kick in the Door
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Ornithopter
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kick in the Door.Cast(Bot1.Battlefield.Memnite)
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Wall of Wood > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Wall of Wood > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter = (absent)

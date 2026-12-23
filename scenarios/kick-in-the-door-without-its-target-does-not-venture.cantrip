@@ -1,0 +1,30 @@
+# Kick in the Door: Bot2 Shocks the target Memnite in response, so the spell doesn't resolve and nobody ventures (CR
+# 608.2b).
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Kick in the Door
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kick in the Door.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Kick in the Door; Memnite
+Bot1.Dungeon = (absent)
