@@ -1,0 +1,93 @@
+# Invasion of Alara exiles Island, Shock, Serra Angel (mana value 5) and Hill Giant (mana value 4): only Shock and the Giant
+# are the two. Bot1 casts the Giant free, Shock goes to the hand, and Island and the Angel go under the library (CR 608.2g,
+# 401.4). Ball Lightning and the Giant defeat it (seven defense), and Awaken the Maelstrom is cast with targets: Bot1 draws
+# two, puts in Memnite (Shock is refused), copies it, gives counters to the Giant, Memnite and its copy, and destroys
+# Watchwolf. It is every color, and each sentence sees what the one before did (CR 608.2c).
+
+[Bot1 Deck]
+Invasion of Alara
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Black Lotus
+Island
+Shock
+Serra Angel
+Hill Giant
+Ball Lightning
+Memnite
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Watchwolf
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Alara.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Serra Angel)
+Bot1.Choose(Hill Giant)
+[T2 Bot2.Main1]
+? Bot1.Hand = Shock
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Exile =
+? Bot1.Library.Count = 25
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Invasion of Alara.Counters.Defense = 7
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Alara; Hill Giant > Bot1.Battlefield.Invasion of Alara)
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot1)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Watchwolf)
+? Stack.Awaken the Maelstrom.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock)
+Bot1.Choose(Memnite)
+Bot1.Choose(Memnite)
+Bot1.Choose(Hill Giant)
+Bot1.Choose(Memnite#1)
+Bot1.Choose(Memnite#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Shock; Swamp
+Bot1.Battlefield = Ball Lightning; Hill Giant; Memnite; Memnite; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield = Forest; Memnite; Mox Pearl
+Bot1.Graveyard = Invasion of Alara; Black Lotus
