@@ -1,0 +1,39 @@
+# "Whenever a land card is put into a graveyard from anywhere" is any graveyard: Thought Scour mills Memnite and an Island from Bot2's
+# library, one land card and one trigger. Bot1 pays {G}{G} of three green mana and Centaur Vinecrasher returns to hand.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Sapphire
+Thought Scour
+Black Lotus
+Island x20
+Centaur Vinecrasher
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Centaur Vinecrasher)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Thought Scour; Black Lotus; Entomb
