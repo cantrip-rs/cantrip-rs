@@ -1,0 +1,58 @@
+# Deserter's Quarters' {6}, {T} on turn 3: Bot1's own Mox Pearl, no creature, is refused, and Bot2's Memnite is tapped. Bot1 leaves the
+# Quarters tapped on turn 5, so the Memnite stays tapped on turns 4 and 6 (CR 502.3, 611.2b). Bot1 untaps them on turn 7, and the Memnite
+# untaps on turn 8.
+[Bot1 Deck]
+Deserter's Quarters
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deserter's Quarters.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Deserter's Quarters.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Deserter's Quarters.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deserter's Quarters.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Deserter's Quarters.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Accept
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Deserter's Quarters.Tapped = false
+? Bot2.Battlefield.Memnite.Tapped = true
+[T8 Bot2.Main1]
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

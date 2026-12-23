@@ -1,0 +1,6 @@
+{
+  "name": "Deserter's Quarters",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "You may choose not to untap this artifact during your untap step.\n{6}, {T}: Tap target creature. It doesn't untap during its controller's untap step for as long as this artifact remains tapped."
+}
