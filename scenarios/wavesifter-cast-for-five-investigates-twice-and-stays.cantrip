@@ -1,0 +1,37 @@
+# Wavesifter cast for {3}{G}{U} with exactly five mana (CR 601.2h): its enters trigger makes two Clues (CR 701.16a). Not
+# evoked, it is not sacrificed (CR 702.74a) and stays, a 3/2 with flying.
+
+[Bot1 Deck]
+Wavesifter
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wavesifter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Clue Token; Clue Token; Mox Emerald; Mox Sapphire; Wavesifter
+Bot1.Battlefield.Wavesifter.Power = 3
+Bot1.Battlefield.Wavesifter.Toughness = 2
+Bot1.Battlefield.Wavesifter.Keywords = Flying
+Stack.Count = 0
