@@ -1,0 +1,8 @@
+{
+  "name": "Zombie Scavengers",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Exile the top creature card of your graveyard: Regenerate this creature."
+}

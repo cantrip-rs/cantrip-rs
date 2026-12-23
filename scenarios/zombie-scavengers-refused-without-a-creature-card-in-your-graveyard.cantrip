@@ -1,0 +1,49 @@
+# Zombie Scavengers: "Exile the top creature card of your graveyard" (CR 118.3). On turn 4 Bot1's graveyard holds only Dark Ritual, and the Memnite in Bot2's graveyard is not Bot1's to exile:
+# the cost cannot be paid, so the activation is refused and the second Shock destroys the Scavengers.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Zombie Scavengers
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Memnite
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zombie Scavengers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Zombie Scavengers)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+! Bot1.Battlefield.Zombie Scavengers.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Zombie Scavengers; Dark Ritual
+Bot2.Graveyard = Shock; Memnite; Shock
