@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, tokens};
+use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// +1: target player draws two cards, then discards two cards (their choice, asked unless the hand is empty).
@@ -13,18 +13,6 @@ fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 // --- The emblem ---------------------------------------------------------------------------------------------------
-
-/// "Whenever you cast a spell that targets one or more permanents": a question about the spell, whose targets are
-/// public from the moment it was announced (CR 601.2c). A spell that targets only players, or only cards in a
-/// graveyard, sets nothing off.
-fn you_cast_a_spell_that_targets_a_permanent(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::SpellCast { spell, player, .. } if *player == q.controller(source) && !targets::permanents_targeted_as_cast(q, *spell).is_empty() => {
-            Fired::about(Target::Object(*spell))
-        }
-        _ => None,
-    }
-}
 
 /// "Gain control of those permanents": the permanents the spell targeted as it was cast (a later change of its targets,
 /// CR 115.7, changes none of them), read again as the ability resolves, so one that has left in response is not one to gain
@@ -41,7 +29,7 @@ fn seize(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static EMBLEM: CardDef = CardDef {
     name: "Dack Fayden emblem",
     has_cost: false,
-    abilities: &[triggered(when(EventMask::SPELL_CAST, you_cast_a_spell_that_targets_a_permanent), seize, "Whenever you cast a spell that targets one or more permanents, gain control of those permanents.")],
+    abilities: &[triggered(triggers::YOU_CAST_A_SPELL_THAT_TARGETS_A_PERMANENT, seize, "Whenever you cast a spell that targets one or more permanents, gain control of those permanents.")],
     text: "Whenever you cast a spell that targets one or more permanents, gain control of those permanents.",
     ..CardDef::BLANK
 };
