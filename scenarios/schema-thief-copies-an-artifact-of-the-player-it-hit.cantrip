@@ -1,0 +1,67 @@
+# Schema Thief (3/3 flying) hits Bot2 for three on turn 5. Its trigger's target must be an artifact Bot2 controls: Bot1 refuses its
+# own Mox Sapphire and Bot2's Forest, then takes Bot2's Sol Ring. Bot1 gets a token copy of Sol Ring; Bot2 keeps its Sol Ring.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Schema Thief
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Sol Ring
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Schema Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Schema Thief > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield = Mox Ruby; Sol Ring; Forest; Forest
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Island; Mountain; Schema Thief; Sol Ring

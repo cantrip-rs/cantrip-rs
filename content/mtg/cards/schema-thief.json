@@ -1,0 +1,11 @@
+{
+  "name": "Schema Thief",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Vedalken Rogue Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, create a token that's a copy of target artifact that player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
