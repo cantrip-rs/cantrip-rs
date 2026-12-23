@@ -1,0 +1,48 @@
+# Glorious Anthem gives creatures you control +1/+1. Hulking Metamorph, prototyped, enters as a copy of Mox Jet: the copy's power
+# and toughness are the Metamorph's own 3/3 (CR 707.9b), and the Anthem then adds its bonus once, so it is 4/4 and not 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Glorious Anthem
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Hulking Metamorph
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hulking Metamorph.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Mox Jet)
+
+[Expect]
+Bot1.Battlefield.Mox Jet#2.Power = 4
+Bot1.Battlefield.Mox Jet#2.Toughness = 4
+Bot1.Battlefield.Mox Jet#2.Types = Artifact; Creature

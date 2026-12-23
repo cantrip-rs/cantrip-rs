@@ -1,0 +1,13 @@
+{
+  "name": "Hulking Metamorph",
+  "manaCost": "{9}",
+  "type": "Artifact Creature — Shapeshifter",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Prototype {2}{U}{U} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nYou may have this creature enter as a copy of an artifact or creature you control, except it's an artifact creature in addition to its other types, and its power and toughness are equal to this creature's power and toughness.",
+  "prototype": {
+    "manaCost": "{2}{U}{U}",
+    "power": 3,
+    "toughness": 3
+  }
+}

@@ -1,0 +1,46 @@
+# Hulking Metamorph prototype {2}{U}{U}: turn 1 has Mountain, Mox Ruby, Mox Jet and no blue, so it is refused; Mox Sapphire adds one blue
+# (still refused). Turn 3 an Island adds the second blue and the prototype cast is allowed. It declines to copy and stays 3/3.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Hulking Metamorph
+Forest
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hulking Metamorph.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hulking Metamorph.Cast(Ability: Prototype; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Hulking Metamorph.Cast(Ability: Prototype)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Hulking Metamorph.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Hulking Metamorph.Power = 3
+Bot1.Battlefield.Hulking Metamorph.Toughness = 3
+Bot1.Battlefield.Hulking Metamorph.Colors = Blue

@@ -1,0 +1,37 @@
+# Hulking Metamorph prototyped for {2}{U}{U} is 3/3. Black Lotus UUU and Mox Jet B pay exactly four.
+# It enters as a copy of Mox Jet: colorless, with mana value 0, but a creature as well as an artifact, with its own 3/3 (CR 707.9b).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Hulking Metamorph
+Island x4
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hulking Metamorph.Cast(Ability: Prototype)
+? Stack.Hulking Metamorph.ManaValue = 4
+? Stack.Hulking Metamorph.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Jet
+Bot1.Battlefield.Mox Jet#2.Power = 3
+Bot1.Battlefield.Mox Jet#2.Toughness = 3
+Bot1.Battlefield.Mox Jet#2.Types = Artifact; Creature
+Bot1.Battlefield.Mox Jet#2.Colors = (absent)
+Bot1.Battlefield.Mox Jet#2.ManaValue = 0
