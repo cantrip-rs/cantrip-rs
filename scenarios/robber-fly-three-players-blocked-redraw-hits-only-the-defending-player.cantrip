@@ -1,0 +1,40 @@
+# Three players: Bot1's Robber Fly attacks Bot2 on turn 4 and Bot2's Ornithopter blocks it. "Defending player" is Bot2, the
+# player attacked, so only Bot2 discards its hand and draws that many. Bot3 is not the defending player and keeps its 7
+# cards, the one card in its graveyard being from its own cleanup step (CR 514.1) (CR 508.5, 509.3c).
+
+[Bot1 Deck]
+Black Lotus
+Robber Fly
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Robber Fly.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Robber Fly > Bot2)
+Bot2.Block(Ornithopter > Robber Fly)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 7
+Bot3.Graveyard.Count = 1
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7
+Bot2.Life = 20
+Bot3.Life = 20

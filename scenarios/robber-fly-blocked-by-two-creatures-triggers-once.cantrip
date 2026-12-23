@@ -1,0 +1,36 @@
+# Robber Fly is blocked by two creatures. "Whenever this creature becomes blocked" triggers once per combat however many
+# creatures block it (CR 509.3c), so one ability is on the stack and Bot2 discards its six cards and draws six once.
+
+[Bot1 Deck]
+Black Lotus
+Robber Fly
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Robber Fly.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Robber Fly > Bot2)
+Bot2.Block(Ornithopter#1 > Robber Fly; Ornithopter#2 > Robber Fly)
+? Stack.Count = 1
+? Bot2.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 6
