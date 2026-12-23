@@ -1,0 +1,11 @@
+{
+  "name": "Chillbringer",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, tap target creature an opponent controls. It doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Flying"
+  ]
+}
