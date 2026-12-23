@@ -1,0 +1,11 @@
+{
+  "name": "Marrow Bats",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Bat Skeleton",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "Flying\nPay 4 life: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,57 @@
+# Marrow Bats: "Pay 4 life: Regenerate this creature." (CR 701.19a, 118.3). On turn 2 Bot2's Shock destroys the 4/1 Bats; Bot1 pays 4 life (20 to 16) and the
+# shield keeps the Bats on the battlefield, tapped and undamaged. Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Marrow Bats
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Marrow Bats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Marrow Bats)
+Bot1.Battlefield.Marrow Bats.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 16
+Bot2.Life = 20
+Bot1.Battlefield.Marrow Bats.Tapped = true
+Bot1.Battlefield.Marrow Bats.Damage = 0
+Bot1.Battlefield.Marrow Bats.Power = 4
+Bot1.Graveyard.Count = 0
