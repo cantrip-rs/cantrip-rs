@@ -1,0 +1,41 @@
+# Bot1 casts Memnite (no mana) and four Moxes, then The Ring Goes South on turn 1. The Ring tempts Bot1 and Bot1 chooses Memnite as
+# Ring-bearer; the Ring-bearer is legendary, so Bot1 controls one legendary creature and X is 1. The reveal stops at the first land,
+# an Island, which enters tapped under Bot1's control. The deck lists Islands only after the spell, Moxes and Memnite, so the opening
+# hand is The Ring Goes South, four Moxes, Memnite and one Island; the library holds 19 cards before the reveal and 18 after.
+
+[Bot1 Deck]
+The Ring Goes South
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Ring Goes South.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Library.Count = 18
