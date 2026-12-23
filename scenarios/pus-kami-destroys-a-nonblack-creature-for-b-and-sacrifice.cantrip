@@ -1,0 +1,69 @@
+# Pus Kami, "{B}, Sacrifice this creature: Destroy target nonblack creature." (CR 701.8). On turn 3 white mana from Mox Pearl
+# does not pay {B}. With black mana from Mox Jet, Bot2's Banehound (black) is refused as the target and Memnite (colourless) is destroyed;
+# the white mana is left. Pus Kami, of mana value 7, is no target for its own soulshift 6, so it stays in the graveyard.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Pus Kami
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Banehound
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pus Kami.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Banehound.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Pus Kami.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Pus Kami.Activate(Bot2.Battlefield.Banehound)
+Bot1.Battlefield.Pus Kami.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Swamp; Banehound
+Bot1.Graveyard = Pus Kami; Black Lotus

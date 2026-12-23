@@ -1,0 +1,8 @@
+{
+  "name": "Pus Kami",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{B}, Sacrifice this creature: Destroy target nonblack creature.\nSoulshift 6 (When this creature dies, you may return target Spirit card with mana value 6 or less from your graveyard to your hand.)"
+}
