@@ -1,0 +1,49 @@
+# Dromad Purebred (1/5): Bot2's Lightning Bolt deals 3 to it on turn 2. It survives with 3 damage, and its trigger has its controller
+# (Bot1) gain 1 life: Bot1 goes from 20 to 21. Bot2 and Bot3 stay at 20. Bot1 pays {4}{W} with Plains, Mox Pearl and Black Lotus (white).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Dromad Purebred
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dromad Purebred.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dromad Purebred)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+[T3 Bot3.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 20
