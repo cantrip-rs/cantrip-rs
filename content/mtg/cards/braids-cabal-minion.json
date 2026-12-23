@@ -1,0 +1,8 @@
+{
+  "name": "Braids, Cabal Minion",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Human Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of each player's upkeep, that player sacrifices an artifact, creature, or land of their choice."
+}
