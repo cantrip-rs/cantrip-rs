@@ -1,0 +1,57 @@
+# Cerulean Drake: "Sacrifice this creature: Counter target spell that targets you." is not offered for a spell that targets only another
+# creature Bot1 controls. Bot1 has Soulsworn Jury on the battlefield; on turn 4 Bot2 casts Lightning Bolt at the Jury. The Drake's ability
+# is refused, the Bolt resolves (the Jury survives with 3 damage), and the Drake stays on the battlefield.
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Cerulean Drake
+Soulsworn Jury
+Island x14
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cerulean Drake.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Soulsworn Jury.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soulsworn Jury)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+! Bot1.Battlefield.Cerulean Drake.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Cerulean Drake.Tapped = false
+Bot1.Battlefield.Soulsworn Jury.Power = 1
+Bot2.Graveyard = Lightning Bolt

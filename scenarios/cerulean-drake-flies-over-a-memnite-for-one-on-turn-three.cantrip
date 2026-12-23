@@ -1,0 +1,36 @@
+# Cerulean Drake has flying (CR 702.9b): Bot2's Memnite, a ground creature, may not block it. Bot1 casts the Drake on turn 1 with Mox Sapphire and
+# Island; on turn 3 the Drake attacks, the Memnite block is refused, and the Drake deals its 1 damage to Bot2 (20 to 19).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Cerulean Drake
+Island x16
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cerulean Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cerulean Drake > Bot2)
+! Bot2.Block(Memnite > Cerulean Drake)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Cerulean Drake.Power = 1
