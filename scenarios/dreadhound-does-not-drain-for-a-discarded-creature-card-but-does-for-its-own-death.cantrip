@@ -1,0 +1,50 @@
+# "Dies, or ... from a library": Memnite discarded from hand to Careful Study is neither, so nothing triggers. When Bot2's Murder kills
+# Dreadhound itself, its own ability sees it die (CR 603.10a) and Bot2 loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dreadhound
+Mox Sapphire
+Careful Study
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Dreadhound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Plains)
+? Stack.Count = 0
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Dreadhound)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 19
+Bot1.Life = 20
