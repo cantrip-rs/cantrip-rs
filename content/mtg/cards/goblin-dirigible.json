@@ -1,0 +1,11 @@
+{
+  "name": "Goblin Dirigible",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nThis creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
