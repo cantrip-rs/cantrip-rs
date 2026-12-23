@@ -642,6 +642,15 @@ pub static GREEN_DINOSAUR_TRAMPLE: CardDef = CardDef {
     ..GREEN_DINOSAUR
 };
 
+/// The 3/3 green Centaur creature token (CR 111.1, 111.4). Vitu-Ghazi Guildmage, Coursers' Accord and Alive // Well make it.
+pub static GREEN_CENTAUR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Centaur)
+};
+
 /// The 3/2 colorless Vehicle artifact token with crew 1 (CR 111, 301.7, 702.122). Chandra, Spark Hunter and Mu Yanling, Wind Rider
 /// make it.
 pub static VEHICLE_CREW_1: CardDef = CardDef {

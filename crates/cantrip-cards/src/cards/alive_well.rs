@@ -2,18 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{creatures_you_control, tokens};
 use cantrip_oracle as oracle;
 
-/// The 3/3 green Centaur creature token Alive makes.
-pub static CENTAUR: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    ..token!(Centaur)
-};
-
 /// "Create a 3/3 green Centaur creature token." (CR 111.1, 701.7a).
 fn alive(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &CENTAUR, 1)?;
+    tokens::create(g, item.controller, &tokens::GREEN_CENTAUR, 1)?;
     Ok(())
 }
 
@@ -31,4 +22,4 @@ pub static WELL: CardDef = CardDef { spell: spell(&[], well), ..oracle::WELL };
 
 pub static CARD: CardDef = CardDef { split: Some((&ALIVE, &WELL)), fuse: true, ..oracle::ALIVE_WELL };
 
-pub static EXTRA: &[&CardDef] = &[&ALIVE, &WELL, &CENTAUR];
+pub static EXTRA: &[&CardDef] = &[&ALIVE, &WELL, &tokens::GREEN_CENTAUR];
