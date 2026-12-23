@@ -1,0 +1,6 @@
+{
+  "name": "Fool's Tome",
+  "manaCost": "{4}",
+  "type": "Artifact — Book",
+  "oracleText": "{2}, {T}: Draw a card. Activate only if you have no cards in hand."
+}
