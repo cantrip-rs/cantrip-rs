@@ -1,0 +1,37 @@
+# Corruption of Towashi: "enters transformed" is for transforming double-faced cards (its ruling). Barkchannel Pathway, a modal
+# double-faced card (CR 712.3), is played on turn 3 as its back face, the land Tidechannel Pathway, and the ability does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Corruption of Towashi
+Barkchannel Pathway
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Corruption of Towashi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Barkchannel Pathway.Play(Ability: back face)
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Tidechannel Pathway.Types = Land
+Bot1.Hand = Island; Island

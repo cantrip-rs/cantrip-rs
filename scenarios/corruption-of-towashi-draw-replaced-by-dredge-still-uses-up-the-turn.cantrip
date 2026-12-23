@@ -1,0 +1,61 @@
+# Corruption of Towashi: "Do this only once each turn" is used up by choosing to draw (its ruling), even when no card is drawn.
+# Bot1 accepts the draw as its Incubator transforms on turn 3 and dredges Darkblast back in place of it (CR 702.52a, 614.6). Sunder
+# the Gateway then transforms a second Incubator the same turn, and the ability does not trigger (CR 603.2h): Bot1 holds Darkblast alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Corruption of Towashi
+Sunder the Gateway
+Darkblast
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Corruption of Towashi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkblast.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+? Bot1.Hand = Sunder the Gateway; Darkblast
+? Bot1.Library.Count = 17
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Incubate 2, then transform)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Token#2.Power = 2
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Darkblast
+Bot1.Library.Count = 17
