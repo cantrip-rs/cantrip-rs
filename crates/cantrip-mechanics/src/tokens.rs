@@ -489,6 +489,18 @@ pub static KNIGHT: CardDef = CardDef {
     ..token!(Knight)
 };
 
+/// A 2/2 white and blue Knight creature token with vigilance (CR 111.4). Invasion of Belenon and Invasion of New Phyrexia make
+/// it. It shares its name with the white [`KNIGHT`].
+pub static KNIGHT_WHITE_BLUE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Blue).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    text: "Vigilance",
+    ..token!(Knight)
+};
+
 /// A 1/1 colorless Shapeshifter creature token with changeling (CR 702.73a). Crib Swap, Personify and Stalactite Dagger make
 /// it.
 pub static SHAPESHIFTER: CardDef = CardDef {

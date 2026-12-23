@@ -297,6 +297,14 @@ pub const CREATURE_OR_LAND_CARD: Selection = Selection::of(up_to(1), &[CREATURE_
 /// "A creature card". Survival of the Fittest, Worldly Tutor and Formidable Speaker search for it.
 pub const CREATURE: Part = part(&(creature as SelectFn), 0, "");
 
+fn non_human_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let human = q.words(choice.source).subtype(Subtype::Human);
+    Verdict::each(choice, |card| q.chars(card).is(CardType::Creature) && !q.chars(card).has_subtype(human))
+}
+/// "A non-Human creature card" (CR 205.2a, 205.3m): a creature card without the subtype Human, "Human" read through the words
+/// of the text of the object asking (CR 612). Kinnan, Bonder Prodigy and Invasion of Ikoria print it.
+pub const NON_HUMAN_CREATURE: Part = part(&(non_human_creature as SelectFn), 0, "");
+
 fn legendary_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |card| q.chars(card).is(CardType::Creature) && q.chars(card).supertypes.legendary)
 }
