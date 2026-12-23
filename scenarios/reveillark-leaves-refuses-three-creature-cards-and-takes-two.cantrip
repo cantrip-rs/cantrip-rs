@@ -1,0 +1,119 @@
+# Reveillark's leaves-the-battlefield trigger is "return up to two target creature cards with power 2 or less from your graveyard"
+# (CR 603.10a, 601.2c). Bot1's graveyard holds three such cards by turn 11: Savannah Lions (power 2, killed by Blighted
+# Blackthorn's attack blight, turn 5), Vesperlark (power 2, killed by its attack blight, turn 7) and Llanowar Elves (power 1,
+# killed by the attack blight on turn 9). Vesperlark's own leave trigger returns a power-1 creature card, so it dies while Elves is
+# still on the battlefield and returns nothing. Reveillark is cast on turn 9 and dies to Spitebellows (evoked for {1}{R}{R} with
+# Black Lotus on turn 11). Naming all three is refused; naming Elves and Lions is accepted and both return.
+# Blackthorn declines on entering (turn 3), so the library order is: Island (turn 3 draw), Savannah Lions (turn 5 draw),
+# Vesperlark (turn 5 blight draw), Island (turn 7 draw), Island (turn 7 blight draw), Reveillark (turn 9 draw), Spitebellows (turn 9 blight draw).
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Mox Pearl
+Black Lotus
+Llanowar Elves
+Blighted Blackthorn
+Island
+Savannah Lions
+Vesperlark
+Island
+Island
+Reveillark
+Spitebellows
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blighted Blackthorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Blighted Blackthorn > Bot2)
+Bot1.Accept
+Bot1.Choose(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vesperlark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Blighted Blackthorn > Bot2)
+Bot1.Accept
+Bot1.Choose(Vesperlark)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reveillark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Blighted Blackthorn > Bot2)
+Bot1.Accept
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[T11 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spitebellows.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Reveillark)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Llanowar Elves; Savannah Lions; Vesperlark)
+Bot1.Target(Llanowar Elves; Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Reveillark; Spitebellows; Black Lotus; Vesperlark
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Blighted Blackthorn.Power = 3
+Stack.Count = 0
