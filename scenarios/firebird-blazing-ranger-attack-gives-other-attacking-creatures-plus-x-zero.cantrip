@@ -1,0 +1,37 @@
+# Firebird, Blazing Ranger: "Whenever Firebird attacks, other attacking creatures get +X/+0 until end of turn, where X is Firebird's power."
+# Turn 1: Black Lotus pays {2}{R}. Turn 3: Firebird (1/3, flying) and Memnite attack; Ornithopter stays home. X is 1, so Memnite is
+# 2/1 and Firebird keeps 1 power (not "other"). 20 - 1 - 2 = 17. On turn 4 the bonus is gone.
+
+[Bot1 Deck]
+Black Lotus
+Firebird, Blazing Ranger
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firebird, Blazing Ranger.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Firebird, Blazing Ranger > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Firebird, Blazing Ranger.Keywords = Flying
+? Bot1.Battlefield.Firebird, Blazing Ranger.Power = 1
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1

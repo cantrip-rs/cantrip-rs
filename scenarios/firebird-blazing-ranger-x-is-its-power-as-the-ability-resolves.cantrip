@@ -1,0 +1,39 @@
+# Firebird, Blazing Ranger (1/3): X is Firebird's power as the ability resolves (CR 608.2h). With the attack trigger on the
+# stack, Bot1 casts Giant Growth on Firebird: it is 4/6, so Memnite gets +4/+0 and is 5/1. The Ornithopter stays home and keeps
+# power 0. 20 - 4 - 5 = 11.
+
+[Bot1 Deck]
+Black Lotus
+Firebird, Blazing Ranger
+Memnite
+Ornithopter
+Mox Emerald
+Giant Growth
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firebird, Blazing Ranger.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Firebird, Blazing Ranger > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Firebird, Blazing Ranger)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
