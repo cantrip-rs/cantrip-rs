@@ -1,0 +1,8 @@
+{
+  "name": "Mundungu",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Counter target spell unless its controller pays {1} and 1 life."
+}
