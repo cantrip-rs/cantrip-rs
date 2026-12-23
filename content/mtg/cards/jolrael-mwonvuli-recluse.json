@@ -1,0 +1,8 @@
+{
+  "name": "Jolrael, Mwonvuli Recluse",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Creature — Human Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever you draw your second card each turn, create a 2/2 green Cat creature token.\n{4}{G}{G}: Until end of turn, creatures you control have base power and toughness X/X, where X is the number of cards in your hand."
+}

@@ -1,0 +1,87 @@
+# Jolrael, Mwonvuli Recluse: "{4}{G}{G}: Until end of turn, creatures you control have base power and toughness X/X, where X is
+# the number of cards in your hand." With two cards in hand X is 2: Jolrael is 2/2, and Servant of the Scale, a 0/0 with a +1/+1
+# counter, is 3/3 (CR 613.4b, 613.4c). Giant Growth then leaves the hand and makes the Servant 6/6: X was counted once, as the
+# ability resolved, so Jolrael stays 2/2 (CR 608.2h). On turn 3 the ability is refused, with seven mana and only one green.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Jolrael, Mwonvuli Recluse
+Mana Vault
+Mox Pearl
+Mox Jet
+Servant of the Scale
+Mox Sapphire
+Black Lotus
+Giant Growth
+Giant Growth
+Giant Growth x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jolrael, Mwonvuli Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Activate(Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Power = 2
+? Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Toughness = 2
+? Bot1.Battlefield.Servant of the Scale.Power = 3
+? Bot1.Battlefield.Servant of the Scale.Toughness = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Servant of the Scale.Power = 6
+? Bot1.Battlefield.Servant of the Scale.Toughness = 6
+? Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Power = 2
+? Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Toughness = 2
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Power = 1
+Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Toughness = 2
+Bot1.Battlefield.Servant of the Scale.Power = 1
+Bot1.Battlefield.Servant of the Scale.Toughness = 1

@@ -1,0 +1,72 @@
+# Jolrael, Mwonvuli Recluse: "{4}{G}{G}: Until end of turn, creatures you control have base power and toughness X/X, where X is
+# the number of cards in your hand." Refused on turn 9 with five Forests; on turn 11, with seven cards in hand, Jolrael and the
+# Cat are 7/7 and Bot2's Ornithopter stays 0/2. On turn 13 they are back to their printed sizes.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Jolrael, Mwonvuli Recluse
+Harmonize
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Jolrael, Mwonvuli Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Harmonize.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Activate(Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Power = 7
+? Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Toughness = 7
+? Bot1.Battlefield.Cat Token.Power = 7
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T13 Bot1.Main1]
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Power = 1
+Bot1.Battlefield.Jolrael, Mwonvuli Recluse.Toughness = 2
+Bot1.Battlefield.Cat Token.Power = 2
+Bot2.Battlefield.Ornithopter.Power = 0

@@ -1,0 +1,57 @@
+# Jolrael, Mwonvuli Recluse: "Whenever you draw your second card each turn, create a 2/2 green Cat creature token." On turn 2 Bot2
+# draws for the turn and three more with Ancestral Recall, and no Cat is made: the second card has to be yours. On the same turn
+# Bot1 draws three with its own Ancestral Recall, and the second of them, and no other, makes one Cat, though it is Bot2's turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Jolrael, Mwonvuli Recluse
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jolrael, Mwonvuli Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Cat Token = (absent)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cat Token.Power = 2
+? Bot1.Battlefield.Cat Token.Toughness = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Jolrael, Mwonvuli Recluse; Mox Emerald; Mox Ruby; Mox Sapphire; Cat Token
+Bot2.Battlefield = Mox Sapphire
