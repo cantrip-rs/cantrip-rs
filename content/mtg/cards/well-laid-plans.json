@@ -1,0 +1,6 @@
+{
+  "name": "Well-Laid Plans",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Prevent all damage that would be dealt to a creature by another creature if they share a color."
+}

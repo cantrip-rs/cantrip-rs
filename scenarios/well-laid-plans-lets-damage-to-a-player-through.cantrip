@@ -1,0 +1,46 @@
+# Well-Laid Plans prevents damage only when a creature deals it to another creature that shares a color. Bot1's blue Prodigal Sorcerer (1/1)
+# taps to deal 1 damage to Bot2, a player: that damage is not named by the card, so it goes through and Bot2 goes from 20 to 19. A mutant that
+# prevented damage to players would leave Bot2 at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Well-Laid Plans
+Prodigal Sorcerer
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Well-Laid Plans.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Prodigal Sorcerer.Tapped = true
