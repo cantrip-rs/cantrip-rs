@@ -1460,6 +1460,12 @@ pub fn subtype_spell<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, card: Obj
     q.chars(card).has_subtype(crate::lands::word(q, asker.source, SUBTYPE))
 }
 
+/// "As long as this artifact is untapped, players can't untap more than ..." (CR 502.3, 611.3a) as the players an `UntapLimit` applies
+/// to: every player while the source is untapped, its controller included. Static Orb and Winter Orb print it.
+pub fn every_player_while_this_is_untapped(q: &dyn Query, asker: &Asker, _: PlayerId) -> bool {
+    !q.obj(asker.source).tapped
+}
+
 /// "Each creature you control" of a static rule asked of one creature (an `Asker` rule: `CardDef::activate_as_though_haste`,
 /// `damage_by_toughness`, `stations_by_toughness`, and `attacks_despite_defender` asked of every attack): a creature its source's controller controls,
 /// the source included, read as it last existed if it has left. Shang-Chi, Master of Kung Fu and Tyvar, Jubilant Brawler
