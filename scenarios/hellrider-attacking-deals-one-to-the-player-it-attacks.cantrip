@@ -1,0 +1,26 @@
+# "Whenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking": Hellrider's own
+# attack triggers it, so Bot2 takes 1 from the trigger and 3 combat damage from Hellrider, going from 20 to 16 (CR 508.5, 120.3).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Hellrider
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hellrider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Hellrider)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

@@ -1,0 +1,11 @@
+{
+  "name": "Hellrider",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Devil",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nWhenever a creature you control attacks, this creature deals 1 damage to the player or planeswalker it's attacking.",
+  "keywords": [
+    "Haste"
+  ]
+}
