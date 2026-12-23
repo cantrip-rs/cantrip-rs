@@ -1,0 +1,68 @@
+# Reverend Mother Jessica's prowess: "Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn." Bot1 casts
+# Jessica on turn 4 with Black Lotus. Then Ornithopter (a creature spell, {0}) does not pump her: Power stays 2. Then the second
+# Black Lotus (a noncreature spell) triggers prowess: Power 3, Toughness 3. On turn 5 the bonus is gone: Power 2.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Reverend Mother Jessica
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reverend Mother Jessica.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 3
+? Bot1.Battlefield.Reverend Mother Jessica.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot1.Battlefield.Reverend Mother Jessica.Toughness = 2
