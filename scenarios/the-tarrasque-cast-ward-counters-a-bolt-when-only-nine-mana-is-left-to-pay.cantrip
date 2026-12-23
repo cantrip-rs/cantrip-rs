@@ -1,0 +1,56 @@
+# The Tarrasque, cast, has ward {10}: on turn 2 Bot2 has 10 mana in all (three Black Lotus and a Mountain). Bolt's {R} leaves nine, one short of the ward's {10}, so the Bolt is countered and the Tarrasque takes no damage (CR 702.21a, 603.2).
+[Bot1 Deck]
+The Tarrasque
+Black Lotus x3
+Forest x20
+
+[Bot2 Deck]
+Black Lotus x3
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Tarrasque.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.The Tarrasque)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Tarrasque.Damage = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.The Tarrasque.Damage = 0
+Bot2.Graveyard.Count = 4
