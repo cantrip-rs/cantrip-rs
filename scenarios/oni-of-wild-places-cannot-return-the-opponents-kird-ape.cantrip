@@ -1,0 +1,64 @@
+# Oni of Wild Places' upkeep trigger returns a red creature YOU control. Bot2's red Kird Ape is refused, and the Oni, Bot1's own red
+# creature, is the one returned (CR 608.2d). Bot1's opening hand is exactly the seven cards cast on turn 1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mountain
+Oni of Wild Places
+Island x15
+
+[Bot2 Deck]
+Mountain
+Kird Ape
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Oni of Wild Places.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Kird Ape.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Kird Ape)
+Bot1.Choose(Oni of Wild Places)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Oni of Wild Places.Power = 6
+Bot2.Battlefield.Kird Ape.Power = 1
