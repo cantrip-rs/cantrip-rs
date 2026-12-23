@@ -1,0 +1,40 @@
+# Auriok Champion has protection from red (CR 702.16b): Bot2's red Lightning Bolt cannot target it, so the cast is refused and
+# nothing enters or gains. Bot1 stays at 20 and Bot2 at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Auriok Champion
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x21
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Auriok Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Auriok Champion)
+? Stack.Count = 0
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
