@@ -1,0 +1,48 @@
+# Rosecot Knight: no artifact or enchantment among the top six (Mountain stands in for the land), so nothing is taken, all six go to the
+# bottom, and the Knight gets a +1/+1 counter: 4/5. The library keeps its twelve cards.
+
+[Bot1 Deck]
+Rosecot Knight
+Black Lotus
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Island
+Grizzly Bears
+Hill Giant
+Serra Angel
+Forest
+Island
+Mountain
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Rosecot Knight.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Grizzly Bears; Hill Giant; Serra Angel; Forest; Island; Mountain)
+
+[Expect]
+Bot1.Battlefield.Rosecot Knight.Power = 4
+Bot1.Battlefield.Rosecot Knight.Toughness = 5
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12
