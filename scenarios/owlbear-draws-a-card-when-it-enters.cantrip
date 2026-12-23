@@ -1,0 +1,39 @@
+# Owlbear: "Keen Senses — When this creature enters, draw a card." Cast on turn 1 off Black Lotus (three green), Mox Emerald (green) and
+# Mox Pearl (white) for {3}{G}{G} (CR 603.6a, 121.1). Its trigger draws the top card of the library, the Lightning Bolt; the six Forests
+# stay in the library. Bot1 skips its first-turn draw (CR 103.8a), so that card is Owlbear's alone.
+
+[Bot1 Deck]
+Owlbear
+Black Lotus
+Mox Emerald
+Mox Pearl
+Shock
+Grizzly Bears
+Hill Giant
+Lightning Bolt
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Owlbear.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield = Owlbear; Mox Emerald; Mox Pearl
+Bot1.Hand = Shock; Grizzly Bears; Hill Giant; Lightning Bolt
+Bot1.Library.Count = 6
