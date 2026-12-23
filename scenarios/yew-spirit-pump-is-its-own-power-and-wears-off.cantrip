@@ -1,0 +1,44 @@
+# "{2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power" (CR 611.2a, 608.2h): Yew Spirit (3/3) pumps
+# itself to 6/6 on Bot1's turn 11, X being its power as the ability resolves. The +3/+3 is over on the next turn (CR 514.2).
+
+[Bot1 Deck]
+Yew Spirit
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Yew Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yew Spirit.Power = 3
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Yew Spirit.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yew Spirit.Power = 6
+? Bot1.Battlefield.Yew Spirit.Toughness = 6
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Yew Spirit.Power = 3
+? Bot1.Battlefield.Yew Spirit.Toughness = 3
