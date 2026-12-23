@@ -1,0 +1,77 @@
+# Kianne, Corrupted Memory: base 2/2 with no counters, so its power is even and creature spells get no flash: on Bot2's turn 4 the
+# zero-cost Ornithopter is refused. Bot1 draws on turn 5 and Kianne gets a +1/+1 counter (CR 122.1, "whenever you draw a card"): power 3,
+# odd. On Bot2's turn 6 the Ornithopter is cast at flash speed, and Divination (a noncreature sorcery) with mana up is refused.
+# Kianne was cast on turn 3 with Mox Jet, Mox Pearl, Forest and Island.
+# "You": on Bot1's turn 5, with Kianne's power odd, Bot2 is refused a Memnite that costs {0}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Forest
+Kianne, Corrupted Memory
+Island
+Ornithopter
+Forest
+Divination
+Forest x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kianne, Corrupted Memory.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kianne, Corrupted Memory.Power = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kianne, Corrupted Memory.Power = 3
+? Bot1.Battlefield.Kianne, Corrupted Memory.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+! Bot2.Hand.Memnite.Cast
+? Turn = 5
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Divination.Cast
+Bot1.Hand.Ornithopter.Cast
+? Turn = 6
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Battlefield.Kianne, Corrupted Memory.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand = Divination; Forest; Forest

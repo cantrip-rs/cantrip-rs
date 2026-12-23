@@ -1,0 +1,60 @@
+# Kianne, Corrupted Memory: "As long as Kianne's power is even, you may cast noncreature spells as though they had flash" (CR 702.8a).
+# Kianne is cast on turn 3 (power 2, even), so on Bot2's turn 4 Bot1 casts Mox Ruby (a zero-cost noncreature artifact) at flash speed
+# and the Ornithopter (a creature) is still refused. Kianne's power only turns odd on turn 5, when Bot1 draws a card.
+# "You": on Bot1's turn 3, with Kianne's power even, Bot2 is refused a Mox Jet that costs {0}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Forest
+Kianne, Corrupted Memory
+Island
+Mox Ruby
+Forest
+Ornithopter
+Forest x10
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kianne, Corrupted Memory.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kianne, Corrupted Memory.Power = 2
+Bot1.Pass
+! Bot2.Hand.Mox Jet.Cast
+? Turn = 3
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+? Turn = 4
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Kianne, Corrupted Memory.Power = 2
