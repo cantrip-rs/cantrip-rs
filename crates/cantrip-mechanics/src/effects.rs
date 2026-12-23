@@ -20,6 +20,14 @@ pub fn counter_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
+/// "Counter target spell, activated ability, or triggered ability" as a whole effect (CR 701.6, 608.2b): the object in the first
+/// target slot, countered only while it is still a legal target as this resolves. Disallow and
+/// Overcharged Amalgam print it; Consign to Memory and Louisoix's Sacrifice too, of the abilities and spells their targets allow.
+pub fn counter_first_target_spell_or_ability(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::counter_target_spell_or_ability(g, item, 0);
+    Ok(())
+}
+
 /// "Gain control of target [permanent]" with no duration (CR 611.2a, 613.1b): the ability's controller keeps it whatever becomes of
 /// the source. Dack Fayden (artifact), Coveted Falcon (a permanent you own) and Sliver Overlord (Sliver) print it.
 pub fn gain_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -4314,6 +4322,13 @@ pub fn exile_all_graveyards(g: &mut dyn Game) {
 /// untapped and given haste all the same (Act of Treason's ruling).
 pub fn gain_control_untap_haste(g: &mut dyn Game, item: &StackItem) -> Option<ObjectId> {
     gain_control_untap_haste_for(g, item, Duration::EndOfTurn)
+}
+
+/// [`gain_control_untap_haste`] as a whole effect, for a card whose text ends there (CR 611.2a, 613.1b): Act of Treason and
+/// Claim the Firstborn print it of a creature, Infernal Captor of an artifact or creature.
+pub fn gain_control_untap_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    gain_control_untap_haste(g, item);
+    Ok(())
 }
 
 /// `gain_control_untap_haste` with the control lasting `duration`: Evil's Thrall's control lasts until the end of its controller's

@@ -4,12 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "Gain control of target permanent until end of turn. Untap it. It gains haste until end of turn." (CR 613.1b, 611.2a): any
 /// permanent, one you already control included (the ruling).
-fn catch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::gain_control_untap_haste(g, item);
-    Ok(())
-}
-
-pub static CATCH: CardDef = CardDef { spell: spell(&[targets::PERMANENT], catch), ..oracle::CATCH };
+pub static CATCH: CardDef = CardDef { spell: spell(&[targets::PERMANENT], effects::gain_control_untap_haste_until_end_of_turn), ..oracle::CATCH };
 
 /// The types Release names, in the order it names them, each with the word its question uses.
 const TYPES: [(CardType, &str); 5] = [
