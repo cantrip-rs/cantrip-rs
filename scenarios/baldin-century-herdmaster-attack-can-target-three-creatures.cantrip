@@ -1,0 +1,49 @@
+# Baldin, Century Herdmaster (0/7): "each get +0/+X until end of turn, where X is the number of cards in your hand." On turn 5
+# Baldin attacks while Bot1's hand is empty, so X is 0: the three targets, Baldin, Memnite and Ornithopter, keep their
+# toughness. Baldin assigns damage equal to its toughness on its own turn: 20 - 7 = 13.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains
+Baldin, Century Herdmaster
+Memnite
+Ornithopter
+Plains x25
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Baldin, Century Herdmaster.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Attack(Baldin, Century Herdmaster > Bot2)
+Bot1.Target(Bot1.Battlefield.Baldin, Century Herdmaster; Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Life = 13
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 13

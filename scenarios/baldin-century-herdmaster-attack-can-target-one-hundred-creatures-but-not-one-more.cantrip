@@ -1,0 +1,66 @@
+# Baldin, Century Herdmaster: "up to one hundred target creatures each get +0/+X until end of turn" (CR 601.2c). Bot1 starts at
+# 101 life. Ajani, Caller of the Pride gains loyalty on turns 1, 3, 5 and 7 and on turn 9 makes a 2/2 Cat for each point
+# of life: 101 of them. Naming all 101 as targets is refused; one hundred are allowed. Bot1 holds two Plains, so X is 2: the
+# first and the hundredth Cat are 2/4 and the last one stays 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Ajani, Caller of the Pride
+Baldin, Century Herdmaster
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains x21
+
+[Bot2 Deck]
+Island x26
+
+[Life]
+Bot1: 101
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Baldin, Century Herdmaster.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Put a +1/+1 counter)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Ability: Create X 2/2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Attack(Baldin, Century Herdmaster > Bot2)
+! Bot1.Target(Bot1.Battlefield.Cat Token#1; Bot1.Battlefield.Cat Token#2; Bot1.Battlefield.Cat Token#3; Bot1.Battlefield.Cat Token#4; Bot1.Battlefield.Cat Token#5; Bot1.Battlefield.Cat Token#6; Bot1.Battlefield.Cat Token#7; Bot1.Battlefield.Cat Token#8; Bot1.Battlefield.Cat Token#9; Bot1.Battlefield.Cat Token#10; Bot1.Battlefield.Cat Token#11; Bot1.Battlefield.Cat Token#12; Bot1.Battlefield.Cat Token#13; Bot1.Battlefield.Cat Token#14; Bot1.Battlefield.Cat Token#15; Bot1.Battlefield.Cat Token#16; Bot1.Battlefield.Cat Token#17; Bot1.Battlefield.Cat Token#18; Bot1.Battlefield.Cat Token#19; Bot1.Battlefield.Cat Token#20; Bot1.Battlefield.Cat Token#21; Bot1.Battlefield.Cat Token#22; Bot1.Battlefield.Cat Token#23; Bot1.Battlefield.Cat Token#24; Bot1.Battlefield.Cat Token#25; Bot1.Battlefield.Cat Token#26; Bot1.Battlefield.Cat Token#27; Bot1.Battlefield.Cat Token#28; Bot1.Battlefield.Cat Token#29; Bot1.Battlefield.Cat Token#30; Bot1.Battlefield.Cat Token#31; Bot1.Battlefield.Cat Token#32; Bot1.Battlefield.Cat Token#33; Bot1.Battlefield.Cat Token#34; Bot1.Battlefield.Cat Token#35; Bot1.Battlefield.Cat Token#36; Bot1.Battlefield.Cat Token#37; Bot1.Battlefield.Cat Token#38; Bot1.Battlefield.Cat Token#39; Bot1.Battlefield.Cat Token#40; Bot1.Battlefield.Cat Token#41; Bot1.Battlefield.Cat Token#42; Bot1.Battlefield.Cat Token#43; Bot1.Battlefield.Cat Token#44; Bot1.Battlefield.Cat Token#45; Bot1.Battlefield.Cat Token#46; Bot1.Battlefield.Cat Token#47; Bot1.Battlefield.Cat Token#48; Bot1.Battlefield.Cat Token#49; Bot1.Battlefield.Cat Token#50; Bot1.Battlefield.Cat Token#51; Bot1.Battlefield.Cat Token#52; Bot1.Battlefield.Cat Token#53; Bot1.Battlefield.Cat Token#54; Bot1.Battlefield.Cat Token#55; Bot1.Battlefield.Cat Token#56; Bot1.Battlefield.Cat Token#57; Bot1.Battlefield.Cat Token#58; Bot1.Battlefield.Cat Token#59; Bot1.Battlefield.Cat Token#60; Bot1.Battlefield.Cat Token#61; Bot1.Battlefield.Cat Token#62; Bot1.Battlefield.Cat Token#63; Bot1.Battlefield.Cat Token#64; Bot1.Battlefield.Cat Token#65; Bot1.Battlefield.Cat Token#66; Bot1.Battlefield.Cat Token#67; Bot1.Battlefield.Cat Token#68; Bot1.Battlefield.Cat Token#69; Bot1.Battlefield.Cat Token#70; Bot1.Battlefield.Cat Token#71; Bot1.Battlefield.Cat Token#72; Bot1.Battlefield.Cat Token#73; Bot1.Battlefield.Cat Token#74; Bot1.Battlefield.Cat Token#75; Bot1.Battlefield.Cat Token#76; Bot1.Battlefield.Cat Token#77; Bot1.Battlefield.Cat Token#78; Bot1.Battlefield.Cat Token#79; Bot1.Battlefield.Cat Token#80; Bot1.Battlefield.Cat Token#81; Bot1.Battlefield.Cat Token#82; Bot1.Battlefield.Cat Token#83; Bot1.Battlefield.Cat Token#84; Bot1.Battlefield.Cat Token#85; Bot1.Battlefield.Cat Token#86; Bot1.Battlefield.Cat Token#87; Bot1.Battlefield.Cat Token#88; Bot1.Battlefield.Cat Token#89; Bot1.Battlefield.Cat Token#90; Bot1.Battlefield.Cat Token#91; Bot1.Battlefield.Cat Token#92; Bot1.Battlefield.Cat Token#93; Bot1.Battlefield.Cat Token#94; Bot1.Battlefield.Cat Token#95; Bot1.Battlefield.Cat Token#96; Bot1.Battlefield.Cat Token#97; Bot1.Battlefield.Cat Token#98; Bot1.Battlefield.Cat Token#99; Bot1.Battlefield.Cat Token#100; Bot1.Battlefield.Cat Token#101)
+Bot1.Target(Bot1.Battlefield.Cat Token#1; Bot1.Battlefield.Cat Token#2; Bot1.Battlefield.Cat Token#3; Bot1.Battlefield.Cat Token#4; Bot1.Battlefield.Cat Token#5; Bot1.Battlefield.Cat Token#6; Bot1.Battlefield.Cat Token#7; Bot1.Battlefield.Cat Token#8; Bot1.Battlefield.Cat Token#9; Bot1.Battlefield.Cat Token#10; Bot1.Battlefield.Cat Token#11; Bot1.Battlefield.Cat Token#12; Bot1.Battlefield.Cat Token#13; Bot1.Battlefield.Cat Token#14; Bot1.Battlefield.Cat Token#15; Bot1.Battlefield.Cat Token#16; Bot1.Battlefield.Cat Token#17; Bot1.Battlefield.Cat Token#18; Bot1.Battlefield.Cat Token#19; Bot1.Battlefield.Cat Token#20; Bot1.Battlefield.Cat Token#21; Bot1.Battlefield.Cat Token#22; Bot1.Battlefield.Cat Token#23; Bot1.Battlefield.Cat Token#24; Bot1.Battlefield.Cat Token#25; Bot1.Battlefield.Cat Token#26; Bot1.Battlefield.Cat Token#27; Bot1.Battlefield.Cat Token#28; Bot1.Battlefield.Cat Token#29; Bot1.Battlefield.Cat Token#30; Bot1.Battlefield.Cat Token#31; Bot1.Battlefield.Cat Token#32; Bot1.Battlefield.Cat Token#33; Bot1.Battlefield.Cat Token#34; Bot1.Battlefield.Cat Token#35; Bot1.Battlefield.Cat Token#36; Bot1.Battlefield.Cat Token#37; Bot1.Battlefield.Cat Token#38; Bot1.Battlefield.Cat Token#39; Bot1.Battlefield.Cat Token#40; Bot1.Battlefield.Cat Token#41; Bot1.Battlefield.Cat Token#42; Bot1.Battlefield.Cat Token#43; Bot1.Battlefield.Cat Token#44; Bot1.Battlefield.Cat Token#45; Bot1.Battlefield.Cat Token#46; Bot1.Battlefield.Cat Token#47; Bot1.Battlefield.Cat Token#48; Bot1.Battlefield.Cat Token#49; Bot1.Battlefield.Cat Token#50; Bot1.Battlefield.Cat Token#51; Bot1.Battlefield.Cat Token#52; Bot1.Battlefield.Cat Token#53; Bot1.Battlefield.Cat Token#54; Bot1.Battlefield.Cat Token#55; Bot1.Battlefield.Cat Token#56; Bot1.Battlefield.Cat Token#57; Bot1.Battlefield.Cat Token#58; Bot1.Battlefield.Cat Token#59; Bot1.Battlefield.Cat Token#60; Bot1.Battlefield.Cat Token#61; Bot1.Battlefield.Cat Token#62; Bot1.Battlefield.Cat Token#63; Bot1.Battlefield.Cat Token#64; Bot1.Battlefield.Cat Token#65; Bot1.Battlefield.Cat Token#66; Bot1.Battlefield.Cat Token#67; Bot1.Battlefield.Cat Token#68; Bot1.Battlefield.Cat Token#69; Bot1.Battlefield.Cat Token#70; Bot1.Battlefield.Cat Token#71; Bot1.Battlefield.Cat Token#72; Bot1.Battlefield.Cat Token#73; Bot1.Battlefield.Cat Token#74; Bot1.Battlefield.Cat Token#75; Bot1.Battlefield.Cat Token#76; Bot1.Battlefield.Cat Token#77; Bot1.Battlefield.Cat Token#78; Bot1.Battlefield.Cat Token#79; Bot1.Battlefield.Cat Token#80; Bot1.Battlefield.Cat Token#81; Bot1.Battlefield.Cat Token#82; Bot1.Battlefield.Cat Token#83; Bot1.Battlefield.Cat Token#84; Bot1.Battlefield.Cat Token#85; Bot1.Battlefield.Cat Token#86; Bot1.Battlefield.Cat Token#87; Bot1.Battlefield.Cat Token#88; Bot1.Battlefield.Cat Token#89; Bot1.Battlefield.Cat Token#90; Bot1.Battlefield.Cat Token#91; Bot1.Battlefield.Cat Token#92; Bot1.Battlefield.Cat Token#93; Bot1.Battlefield.Cat Token#94; Bot1.Battlefield.Cat Token#95; Bot1.Battlefield.Cat Token#96; Bot1.Battlefield.Cat Token#97; Bot1.Battlefield.Cat Token#98; Bot1.Battlefield.Cat Token#99; Bot1.Battlefield.Cat Token#100)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cat Token#1.Toughness = 4
+? Bot1.Battlefield.Cat Token#100.Toughness = 4
+? Bot1.Battlefield.Cat Token#101.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Cat Token#1.Power = 2
