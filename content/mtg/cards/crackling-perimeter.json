@@ -1,0 +1,6 @@
+{
+  "name": "Crackling Perimeter",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Tap an untapped Gate you control: This enchantment deals 1 damage to each opponent."
+}
