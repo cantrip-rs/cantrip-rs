@@ -1,0 +1,61 @@
+# Liesa's trigger is for a dying nontoken CREATURE. Turn 3 Bot1 destroys its own Mox Jet (an artifact, not a creature) with Abrade's
+# "Destroy target artifact" mode; no delayed return is set up, so the Mox Jet stays in the graveyard at the turn 3 end step.
+# Liesa is cast for {2}{W}{W}{B} with Mox Pearl, Plains, Mox Jet and Mana Crypt on turn 1; Mox Ruby and Plains pay for Abrade on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mana Crypt
+Plains
+Memnite
+Liesa, Forgotten Archangel
+Mox Ruby
+Abrade
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Liesa, Forgotten Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Abrade.Cast
+Bot1.Modes(Destroy target artifact)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet = (absent)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Abrade; Mox Jet
+Bot1.Battlefield.Liesa, Forgotten Archangel.Power = 4
