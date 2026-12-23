@@ -1,0 +1,43 @@
+# Nova Cleric ({2}{W}, {T}, Sacrifice this creature: Destroy all enchantments.): Crusade on Bot1's side and Moat on Bot2's are both
+# destroyed, and the Cleric itself is sacrificed as a cost, so it is in Bot1's graveyard. Black Lotus and Plains pay for everything (Moat is {2}{W}{W}).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nova Cleric
+Crusade
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Moat
+Plains x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nova Cleric.Cast
+Bot1.Hand.Crusade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Moat.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Nova Cleric.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains
+Bot1.Graveyard.Count = 4
+Bot2.Battlefield = Plains
+Bot2.Graveyard.Count = 2

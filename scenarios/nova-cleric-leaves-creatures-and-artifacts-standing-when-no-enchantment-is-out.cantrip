@@ -1,0 +1,59 @@
+# Nova Cleric with no enchantment on either side: the ability still costs {2}{W} and sacrifices the Cleric, but destroys nothing,
+# so the Savannah Lions and the Moxen (artifacts) and Bot2's Ornithopter (an artifact creature) all stay on the battlefield.
+# On turn one the Cleric is summoning sick and refused even with {2}{W} floating (Mox Pearl cast it, Plains, Mox Sapphire and Mox Jet pay the rest).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Nova Cleric
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Ornithopter
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nova Cleric.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Nova Cleric.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nova Cleric.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Plains; Plains; Savannah Lions
+Bot1.Graveyard = Nova Cleric
+Bot2.Battlefield = Ornithopter; Plains
+Bot2.Graveyard.Count = 0
