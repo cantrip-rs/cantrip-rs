@@ -1,0 +1,51 @@
+# Three players: Bot1's Ghastlord of Fugue attacks Bot2 on turn 4 and connects. Bot2's hand holds a Memnite among its Islands; Bot1
+# chooses the Memnite from Bot2's revealed hand and Bot2 exiles it. Bot3, the other opponent, is not damaged: it keeps its 7 cards
+# and 20 life (CR 701.13, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ghastlord of Fugue
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghastlord of Fugue.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+Bot1.Attack(Ghastlord of Fugue > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+? Bot3.Hand.Count = 7
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 6
+Bot3.Life = 20
+Bot3.Hand.Count = 7
+Exile = Memnite
