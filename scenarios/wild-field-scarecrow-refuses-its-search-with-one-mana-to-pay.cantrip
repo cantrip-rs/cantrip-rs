@@ -1,0 +1,46 @@
+# Wild-Field Scarecrow: {2}, sacrifice it - cast on turn 7 with three of four Forests, so one Forest is untapped: a single mana,
+# short of {2}. The ability is refused (Mana: short) and the Scarecrow stays on the battlefield with Defender.
+
+[Bot1 Deck]
+Forest
+Forest
+Wild-Field Scarecrow
+Island
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wild-Field Scarecrow.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Wild-Field Scarecrow.Activate(Ability: Search your library; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wild-Field Scarecrow.Keywords = Defender
+Bot1.Graveyard.Count = 0
