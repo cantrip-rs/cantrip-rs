@@ -1,0 +1,8 @@
+{
+  "name": "Agrus Kos, Wojek Veteran",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever Agrus Kos attacks, attacking red creatures get +2/+0 and attacking white creatures get +0/+2 until end of turn."
+}
