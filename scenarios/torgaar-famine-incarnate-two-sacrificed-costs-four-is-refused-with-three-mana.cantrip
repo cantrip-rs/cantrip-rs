@@ -1,0 +1,34 @@
+# Torgaar, Famine Incarnate: {6}{B}{B}, reduced by {2} for each creature sacrificed (CR 601.2f). Sacrificing two takes four off the
+# generic part, leaving {2}{B}{B} (four mana), one more than the three Swamps on turn 5 can pay, so the payment is refused and the
+# cast is cancelled. A reduction of {3} per creature would make it {B}{B}, payable with the Swamps.
+
+[Bot1 Deck]
+Swamp
+Ornithopter
+Ornithopter
+Ornithopter
+Torgaar, Famine Incarnate
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Torgaar, Famine Incarnate.Cast(X: 2; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,42 @@
+# Torgaar, Famine Incarnate: sacrificing three creatures costs {2} less for each, so {6}{B}{B} becomes {B}{B}, which two Swamps pay on turn 3.
+# Its enter trigger targets Bot2, whose starting life total is 20, so Bot2 goes to 10 (half of 20, rounded down).
+
+[Bot1 Deck]
+Swamp
+Ornithopter
+Ornithopter
+Ornithopter
+Torgaar, Famine Incarnate
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+? Bot1.Mana = {B}{B}
+Bot1.Hand.Torgaar, Famine Incarnate.Cast(X: 3)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Ornithopter#1; Ornithopter#2; Ornithopter#3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+
+[Expect]
+Turn = 3
+Bot2.Life = 10
+Bot1.Life = 20
+Bot1.Graveyard = Ornithopter; Ornithopter; Ornithopter

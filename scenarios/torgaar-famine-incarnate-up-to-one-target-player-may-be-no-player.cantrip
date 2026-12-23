@@ -1,0 +1,39 @@
+# Torgaar, Famine Incarnate: "up to one target player". The same three-creature sacrifice as the other scenario, but the enter trigger takes
+# no target, so no life total changes: Bot1 stays at 20 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Ornithopter
+Ornithopter
+Ornithopter
+Torgaar, Famine Incarnate
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Torgaar, Famine Incarnate.Cast(X: 3)
+Bot1.Choose(Ornithopter#1; Ornithopter#2; Ornithopter#3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Life = 20
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,56 @@
+# Torgaar: "becomes half their starting life total" raises a lower total too (CR 119.5). Bot1 began at 20 (a starting life
+# total no other effect changed) and is at 4: its life total becomes 10, one gain of 6 that its Ajani's Pridemate sees.
+
+[Life]
+Bot1: 4
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Torgaar, Famine Incarnate
+Ajani's Pridemate
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Torgaar, Famine Incarnate.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 10
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 20
+Bot1.Battlefield.Ajani's Pridemate.Power = 3
