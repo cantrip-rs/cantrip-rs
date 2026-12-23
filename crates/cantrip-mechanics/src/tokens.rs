@@ -1585,6 +1585,14 @@ pub static DWARF_BERSERKER: CardDef = CardDef {
     ..token!(Dwarf Berserker)
 };
 
+/// "Create [COUNT] 2/1 red Dwarf Berserker creature tokens" (CR 111.1) as an ability's or spell's whole effect: every token is made
+/// at once under the controller of the resolving object, the card file listing `DWARF_BERSERKER` in its `EXTRA`. Dwarven
+/// Reinforcements makes two; Fearless Liberator's boast makes one.
+pub fn create_dwarf_berserkers<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &DWARF_BERSERKER, COUNT)?;
+    Ok(())
+}
+
 /// The 1/1 green Forest Dryad land creature token (CR 111, 305.6: its Forest subtype gives it "{T}: Add {G}"). Autumn Willow,
 /// Harmony, Awaken the Woods, Jyoti, Moag Ancient and Staff of Titania create this exact token.
 pub static FOREST_DRYAD: CardDef = CardDef {
