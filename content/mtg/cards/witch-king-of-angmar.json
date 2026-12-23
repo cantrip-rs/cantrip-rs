@@ -1,0 +1,11 @@
+{
+  "name": "Witch-king of Angmar",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Wraith Noble",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever one or more creatures deal combat damage to you, each opponent sacrifices a creature of their choice that dealt combat damage to you this turn. The Ring tempts you.\nDiscard a card: Witch-king of Angmar gains indestructible until end of turn. Tap him.",
+  "keywords": [
+    "Flying"
+  ]
+}

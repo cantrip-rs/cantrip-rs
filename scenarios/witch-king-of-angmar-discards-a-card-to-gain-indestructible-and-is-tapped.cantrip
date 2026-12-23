@@ -1,0 +1,51 @@
+# "Discard a card: Witch-king of Angmar gains indestructible until end of turn. Tap him." Bot1 discards a Swamp of its two different cards
+# in hand; as the ability resolves Witch-king gains indestructible and becomes tapped. Bot2's Lightning Bolt, 3 damage to its toughness of
+# 3, does not destroy it (CR 702.12b). On Bot2's turn the indestructible has worn off.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Witch-king of Angmar
+Memnite
+Swamp x11
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Witch-king of Angmar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Witch-king of Angmar.Activate
+Bot1.Choose(Swamp)
+? Bot1.Graveyard = Swamp; Black Lotus
+? Bot1.Battlefield.Witch-king of Angmar.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Witch-king of Angmar.Tapped = true
+? Bot1.Battlefield.Witch-king of Angmar.Keywords = Flying; Indestructible
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Witch-king of Angmar)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Witch-king of Angmar.Damage = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Witch-king of Angmar.Keywords = Flying
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Witch-king of Angmar.Power = 5
+Bot1.Battlefield.Witch-king of Angmar.Toughness = 3
+Bot1.Battlefield.Witch-king of Angmar.Tapped = true
+Bot1.Emblems =
