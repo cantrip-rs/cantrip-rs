@@ -1,0 +1,8 @@
+{
+  "name": "Bloodfire Kavu",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Kavu",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}, Sacrifice this creature: It deals 2 damage to each creature."
+}
