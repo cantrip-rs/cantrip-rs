@@ -1,0 +1,80 @@
+# Komainu Battle Armor: "Whenever this creature or equipped creature deals combat damage to a player, goad each creature that
+# player controls" (CR 510.2, 603.2, 701.15a). On turn 7 Komainu attacks Bot2 alone and deals 2 combat damage: Bot2 goes to 18,
+# and all three of its creatures, Llanowar Elves, Grizzly Bears and Alpine Grizzly, are goaded by Bot1. Bot1's own Komainu is not goaded.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Komainu Battle Armor
+Hill Giant
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Alpine Grizzly
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Komainu Battle Armor.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Komainu Battle Armor > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot2.Battlefield.Alpine Grizzly.GoadedBy = Bot1
+? Bot1.Battlefield.Komainu Battle Armor.GoadedBy = (absent)
+? Bot1.Battlefield.Komainu Battle Armor.Power = 2
+? Bot1.Battlefield.Komainu Battle Armor.Keywords = Menace
