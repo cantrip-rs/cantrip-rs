@@ -1,0 +1,11 @@
+{
+  "name": "Fleeting Aven",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever a player cycles a card, return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

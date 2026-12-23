@@ -1,0 +1,28 @@
+# Fleeting Aven: its printed keywords are on the battlefield after it is cast on turn 5 with 3 Island (one land played each turn, all tapped for mana).
+
+[Bot1 Deck]
+Island x3
+Fleeting Aven
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fleeting Aven.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fleeting Aven.Keywords = Flying
