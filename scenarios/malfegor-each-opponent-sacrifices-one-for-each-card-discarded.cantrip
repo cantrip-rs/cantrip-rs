@@ -1,0 +1,62 @@
+# Malfegor {2}{B}{B}{R}{R}: "discard your hand. Each opponent sacrifices a creature of their choice for each card discarded
+# this way." Bot1 discards two Islands. In a game of three Bot2 chooses two of its three creatures (three are refused), and they
+# are still there while Bot3 chooses two of its three; then all four are sacrificed together (the 2017-11-17 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Jet
+Malfegor
+Island x24
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x24
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malfegor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Memnite; Ornithopter; Phyrexian Walker)
+Bot2.Choose(Memnite; Ornithopter)
+? Bot2.Battlefield.Count = 3
+Bot3.Choose(Ornithopter; Phyrexian Walker)
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Malfegor.Power = 6
+Bot2.Battlefield = Phyrexian Walker
+Bot3.Battlefield = Memnite
