@@ -1,0 +1,38 @@
+# Sefris of the Hidden Ways: a Shock of Bot1's and the Memnite of Bot2's it kills go to graveyards: neither is a
+# creature card put into Bot1's graveyard, so nobody ventures.
+
+[Bot1 Deck]
+Black Lotus
+Sefris of the Hidden Ways
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Shock
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sefris of the Hidden Ways.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Shock; Black Lotus
+Bot1.Dungeon = (absent)
