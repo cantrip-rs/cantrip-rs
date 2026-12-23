@@ -1,0 +1,83 @@
+# Encore {5}{B}{B} (CR 702.141a), two players: Entomb puts Elvish Dreadlord in Bot1's graveyard on turn 1. On turn 2 Bot2 casts Memnite (1/1)
+# and Acridian (2/4, a non-Elf that survives -3/-3 as -1/1), paying for Acridian with Lotus Petal and an Island. On turn 3 Bot1 casts
+# Blightsoil Druid (an Elf, 1/2) from the nine black mana of three Black Lotus, leaving exactly the seven the encore costs. The token
+# attacks Bot2 unblocked for three. At the end step it is sacrificed, and its "dies" trigger gives every non-Elf creature -3/-3 until end of turn:
+# Memnite dies, Acridian survives as -1/1 and is 2/4 again on the next turn, and the Elf Druid is untouched.
+[Bot1 Deck]
+Mox Jet
+Blightsoil Druid
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Island x2
+Elvish Dreadlord
+Island x18
+
+[Bot2 Deck]
+Memnite
+Acridian
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Elvish Dreadlord)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Acridian.Cast
+Bot1.Pass
+? Bot2.Battlefield.Acridian.Power = 2
+? Bot2.Battlefield.Acridian.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blightsoil Druid.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Mox Jet; Blightsoil Druid
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}{B}
+Bot1.Graveyard.Elvish Dreadlord.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Dreadlord.Keywords = Deathtouch; Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Dreadlord > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Island; Acridian
+? Bot2.Graveyard = Memnite; Lotus Petal
+? Bot2.Battlefield.Acridian.Power = -1
+? Bot2.Battlefield.Acridian.Toughness = 1
+[T4 Bot2.Upkeep]
+? Bot2.Battlefield.Acridian.Power = 2
+? Bot2.Battlefield.Acridian.Toughness = 4
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Blightsoil Druid
+Exile = Elvish Dreadlord
