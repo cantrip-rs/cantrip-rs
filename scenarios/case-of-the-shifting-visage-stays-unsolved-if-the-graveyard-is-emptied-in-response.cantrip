@@ -1,0 +1,48 @@
+# "To solve" is an intervening "if" (CR 719.3a, 603.4): fifteen cards are in Bot1's graveyard as the end step of turn 3 begins, so
+# the ability triggers, and Bot2 answers with Tormod's Crypt. As the ability resolves there are none, and the Case is not solved.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Black Lotus
+Case of the Shifting Visage
+Island
+Mox Jet
+Memnite
+Balustrade Spy
+Opt x13
+Forest
+Island x10
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Case of the Shifting Visage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Upkeep]
+Bot1.Arrange(Balustrade Spy | )
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Balustrade Spy.Cast
+Bot1.Target(Bot1)
+[T3 Bot1.End]
+? Bot1.Graveyard.Count = 15
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Case of the Shifting Visage.Solved = (absent)
