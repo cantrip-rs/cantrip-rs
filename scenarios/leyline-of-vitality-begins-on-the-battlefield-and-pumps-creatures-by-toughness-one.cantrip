@@ -1,0 +1,40 @@
+# Leyline of Vitality ({2}{G}{G}): "If this card is in your opening hand, you may begin the game with it on the battlefield" (CR 103.6). Bot1
+# accepts. "Creatures you control get +0/+1" (CR 613.4c): Grizzly Bears is 2/3 on turn 3. Its enter trigger: accepted, 20 -> 21.
+
+[Bot1 Deck]
+Leyline of Vitality
+Grizzly Bears
+Forest
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 3

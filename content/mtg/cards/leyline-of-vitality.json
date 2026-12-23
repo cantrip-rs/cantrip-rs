@@ -1,0 +1,6 @@
+{
+  "name": "Leyline of Vitality",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nCreatures you control get +0/+1.\nWhenever a creature you control enters, you may gain 1 life."
+}
