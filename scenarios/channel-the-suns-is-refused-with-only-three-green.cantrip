@@ -1,0 +1,29 @@
+# Channel the Suns costs {3}{G} (601.2f): on turn 3 Bot1 has no land on the battlefield, only Black Lotus's three green in the pool, one
+# short of the cost, so the cast is refused for want of mana while the pool stays. The spell stays in hand.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Channel the Suns
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Channel the Suns.Cast(Cost: short)
+? Bot1.Mana = {G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
