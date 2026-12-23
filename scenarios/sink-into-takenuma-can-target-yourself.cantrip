@@ -1,0 +1,43 @@
+# Sink into Takenuma's target is "target player" (CR 115.1), so Bot1 may target itself. Bot1 returns two Swamps as the spell resolves,
+# then discards a card for each (CR 701.9a): two cards, its own choice, Mountain and Island. Its hand ends with the two returned
+# Swamps and two cards left (4), and its graveyard holds the Sink plus the two discards (3).
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Sink into Takenuma
+Swamp
+Mountain
+Mountain
+Island
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Sink into Takenuma.Cast(Bot1)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp#1; Swamp#2)
+Bot1.Choose(Mountain; Island)
+? Bot1.Graveyard.Count = 3
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 3
