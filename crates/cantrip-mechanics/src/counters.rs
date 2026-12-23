@@ -117,6 +117,16 @@ pub fn move_a_counter_from_first_target_onto_second(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "Remove a counter from target [permanent]" (CR 122.1, 608.2d): the kind is chosen as the ability resolves, among the kinds
+/// on the permanent; one with no counters, or an illegal target (CR 608.2b), has nothing removed. Which permanents the target
+/// may be is the card's own. Spinal Parasite and Thrull Parasite print it.
+pub fn remove_a_counter_from_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind(item.controller, item.object, permanent)? else { return Ok(()) };
+    g.remove_counters(permanent, kind, 1);
+    Ok(())
+}
+
 fn damage_player_unless_minus_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     static QUESTION: Question = Question::new(
         "PutCounter", "put a -1/-1 counter on a creature you control?",

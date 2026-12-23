@@ -2,13 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, select, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "When this creature enters, you lose 1 life and create a Treasure token."
-fn lose_life_and_create_a_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.lose_life(item.controller, 1);
-    tokens::create(g, item.controller, &tokens::TREASURE, 1)?;
-    Ok(())
-}
-
 /// "Whenever this creature attacks, you may sacrifice another creature or artifact. If you do, surveil 2." The sacrifice is chosen
 /// as the ability resolves and may be declined (CR 608.2d, 701.21a); the surveil happens only if a permanent was actually
 /// sacrificed (CR 608.2c), such as the Treasure it made.
@@ -22,7 +15,11 @@ fn sacrifice_to_surveil(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(triggers::THIS_ENTERS, lose_life_and_create_a_treasure, "When this creature enters, you lose 1 life and create a Treasure token."),
+        triggered(
+            triggers::THIS_ENTERS,
+            |g, item| tokens::lose_one_life_and_create_a_treasure(g, item.controller),
+            "When this creature enters, you lose 1 life and create a Treasure token.",
+        ),
         triggered(
             triggers::THIS_ATTACKS,
             sacrifice_to_surveil,

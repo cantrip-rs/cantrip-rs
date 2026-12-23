@@ -28,6 +28,20 @@ pub fn gain_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     Ok(())
 }
 
+/// "Gain control of target creature. It becomes a [creature type] in addition to its other types." Two sentences, two
+/// continuous effects: the control change (layer 2, CR 613.1b) and then, at a later timestamp, the added type `TYPE`
+/// (`lands::sub(..)`; layer 4, CR 613.1d, 205.1b), read through the words of the source's text (CR 612.2). Neither has a
+/// duration (CR 611.2a), so both outlast the source. The creature, for a card that goes on to say more about it; none, and
+/// nothing done, when the target is illegal by now (CR 608.2b). Captivating Vampire and Sorin, Ravenous Neonate print it.
+pub fn gain_control_of_target_and_add_type<const TYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Option<ObjectId> {
+    let creature = crate::targets::object(g, item, 0)?;
+    g.gain_control(item.object, creature, item.controller, Duration::Indefinite);
+    g.end_sentence();
+    let added = crate::lands::word(g, item.object, TYPE);
+    g.add_effect(item.object, creature, EffectKind::AddSubtype(added), Duration::Indefinite);
+    Some(creature)
+}
+
 /// "Gain control of target [permanent] for as long as you control this creature" (CR 611.2b): the ability's controller gains
 /// control of its first target for the uninterrupted `Duration::WhileSourceControlled` interval. Aladdin (artifact)
 /// and Thrull Champion (Thrull) print it.

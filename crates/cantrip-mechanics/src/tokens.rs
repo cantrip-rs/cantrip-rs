@@ -289,6 +289,14 @@ pub fn create_treasure(g: &mut dyn Game, controller: PlayerId) -> Result<(), Sus
     Ok(())
 }
 
+/// "You lose 1 life and create a Treasure token" (CR 119.3): the life is lost, not damage dealt, and the Treasure is made after it.
+/// `controller` is the ability's controller, whoever the "you" of the card is. Namazu Trader, Lotho, Corrupt Shirriff and Life
+/// Insurance print it.
+pub fn lose_one_life_and_create_a_treasure(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {
+    g.lose_life(controller, 1);
+    create_treasure(g, controller)
+}
+
 /// The Treasures `player` controls, token or not (CR 205.3g: Treasure is an artifact type), through the layers. Smaug the
 /// Magnificent counts them and Swashbuckler Extraordinaire sacrifices them.
 pub fn treasures_controlled(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {

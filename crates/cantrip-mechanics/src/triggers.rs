@@ -3083,6 +3083,16 @@ pub fn another_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) 
     }
 }
 
+/// "Whenever a nontoken creature dies" (CR 700.4, 603.10a, 111.7): any creature, its controller no matter, that was not a token,
+/// looked back on as it last was on the battlefield; the ability is about that creature, so "it" finds the card it became
+/// (CR 400.7). Mimic Vat and Life Insurance print it.
+pub fn a_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, .. } if !q.obj(*old).token => creature_dies(q, me.source, event).and(Fired::about(Target::Object(*old))),
+        _ => None,
+    }
+}
+
 /// "Whenever a creature you control dies" (CR 700.4, 603.10a): `of_types_you_control_dies` for creatures, this one included only
 /// while it is a creature. Grave Venerations and Warhost's Frenzy print it.
 pub fn creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {

@@ -2,15 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, copy, delayed, effects, select, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever a nontoken creature dies" (CR 700.4, 603.10a, 111.7): any player's, this artifact too if it was a creature. About
-/// the creature, from which "that card" is found.
-fn a_nontoken_creature_dies(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if !q.obj(*old).token => triggers::creature_dies(q, asker.source, event).and(Fired::about(Target::Object(*old))),
-        _ => None,
-    }
-}
-
 /// "You may exile that card. If you do, return each other card exiled with this artifact to its owner's graveyard" (CR 400.7e,
 /// 607.2a, 608.2c): the card if it is still in the graveyard it went to, both cards of a melded permanent. With nothing exiled
 /// this way the cards exiled before stay.
@@ -45,7 +36,7 @@ fn create_a_hasty_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::ZONE_CHANGE, a_nontoken_creature_dies),
+            when_asked(EventMask::ZONE_CHANGE, triggers::a_nontoken_creature_dies),
             may_exile_that_card,
             "Imprint \u{2014} Whenever a nontoken creature dies, you may exile that card. If you do, return each other card exiled with this artifact to its owner's graveyard.",
         ),
