@@ -1,0 +1,56 @@
+# Redemption Arc on Bot2's Ornithopter: "{1}{W}: Exile enchanted creature." Exactly {1}{W} is needed: with one untapped Plains (Bot1's
+# turn-1 land; the turn-4 land is not yet played) the activation is refused as short; after the second Plains is played, both are
+# tapped into the pool and the activation is paid exactly (the pool is empty afterwards), and the Ornithopter is exiled, not put into
+# the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Redemption Arc
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Plains
+Plains x18
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Redemption Arc.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Redemption Arc.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Redemption Arc.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Exile = Ornithopter
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Redemption Arc; Black Lotus
