@@ -1,0 +1,49 @@
+# Keskit, the Flesh Sculptor's look at the top three cards with only two cards left in the library: Bot1 looks at Mountain and
+# Swamp (CR 609.3 shows what is there) and puts both into hand, so nothing goes to the graveyard and the library is empty.
+# Keskit is sacrificed three Memnites on turn 3 as in the other scenarios.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Emerald
+Memnite
+Memnite
+Memnite
+Keskit, the Flesh Sculptor
+Island
+Mountain
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Keskit, the Flesh Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Keskit, the Flesh Sculptor.Activate
+Bot1.Choose(Memnite; Memnite; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Mountain; Swamp
+Bot1.Looked = Mountain; Swamp
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 0
+Bot1.Battlefield.Keskit, the Flesh Sculptor.Tapped = true

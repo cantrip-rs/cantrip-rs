@@ -1,0 +1,59 @@
+# Keskit, the Flesh Sculptor's cost sacrifices three other artifacts and/or creatures, so Keskit itself and Plains (neither an
+# artifact nor a creature) are refused as the sacrifices. Bot1 controls four other artifacts (Memnite x3 and Mox Jet) and chooses
+# Memnite, Memnite and Mox Jet; the remaining Memnite stays. The top three cards are Mountain, Swamp and Forest: Bot1 takes
+# Mountain and Swamp, and Forest goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Emerald
+Memnite
+Memnite
+Memnite
+Keskit, the Flesh Sculptor
+Island
+Mountain
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Keskit, the Flesh Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Keskit, the Flesh Sculptor.Activate
+! Bot1.Choose(Keskit, the Flesh Sculptor)
+! Bot1.Choose(Plains)
+Bot1.Choose(Memnite; Memnite; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Swamp | Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Mountain; Swamp
+Bot1.Looked = Mountain; Swamp; Forest
+Bot1.Revealed = (absent)
+Bot1.Library.Top = Island
+Bot1.Library.Count = 20
+Bot1.Battlefield = Plains; Mox Emerald; Keskit, the Flesh Sculptor; Memnite
+Bot1.Battlefield.Keskit, the Flesh Sculptor.Tapped = true
