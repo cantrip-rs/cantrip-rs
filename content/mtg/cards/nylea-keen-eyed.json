@@ -1,0 +1,11 @@
+{
+  "name": "Nylea, Keen-Eyed",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Indestructible\nAs long as your devotion to green is less than five, Nylea isn't a creature.\nCreature spells you cast cost {1} less to cast.\n{2}{G}: Reveal the top card of your library. If it's a creature card, put it into your hand. Otherwise, you may put it into your graveyard.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
