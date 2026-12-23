@@ -1,0 +1,11 @@
+{
+  "name": "Goring Ceratops",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Double strike\nWhenever this creature attacks, other creatures you control gain double strike until end of turn.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

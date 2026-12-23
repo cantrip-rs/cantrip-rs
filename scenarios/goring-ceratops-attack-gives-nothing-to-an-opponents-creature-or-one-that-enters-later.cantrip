@@ -1,0 +1,39 @@
+# Goring Ceratops: "other creatures you control gain double strike until end of turn" (CR 611.2c). It attacks on turn 3: Bot1's
+# Memnite gains double strike, Bot2's Memnite does not, and neither does the Ornithopter Bot1 casts after combat, once the
+# ability has resolved. The Ceratops deals 3 twice: 20 - 6 = 14.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Goring Ceratops
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goring Ceratops.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goring Ceratops > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot2.Life = 14

@@ -1,0 +1,44 @@
+# Goring Ceratops: "Whenever this creature attacks, other creatures you control gain double strike until end of turn." (CR 611.2c, 702.4.)
+# Turn 1: two Black Lotus and a Mox Pearl make 7 white mana for Goring Ceratops (5WW). Memnite and Ornithopter cost
+# nothing and stay home. On turn 3 Ceratops and Memnite attack. The trigger gives Memnite and the Ornithopter that stayed home
+# double strike, but not Ceratops itself (it had it already): Ceratops deals 3 + 3 and Memnite 1 + 1. Nothing blocks: 20 - 8 = 12.
+# On turn 4 the double strike is gone from Memnite and the Ornithopter (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Goring Ceratops
+Memnite
+Ornithopter
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goring Ceratops.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Goring Ceratops > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot1.Battlefield.Ornithopter.Keywords = DoubleStrike; Flying
+? Bot1.Battlefield.Goring Ceratops.Keywords = DoubleStrike
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 12
+Bot1.Battlefield.Goring Ceratops.Keywords = DoubleStrike
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Keywords = Flying

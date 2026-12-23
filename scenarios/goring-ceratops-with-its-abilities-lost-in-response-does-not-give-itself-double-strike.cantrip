@@ -1,0 +1,41 @@
+# Goring Ceratops (3/3, double strike): "other creatures you control gain double strike" leaves out the Ceratops itself. With the
+# trigger on the stack Bot2 casts Turn to Frog on it: it is a 1/1 with no abilities. The trigger then gives Memnite double strike
+# (CR 611.2c) and the Ceratops nothing, so it deals 1 once and Memnite 1 twice: 20 - 3 = 17.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Goring Ceratops
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Turn to Frog
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goring Ceratops.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goring Ceratops > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Goring Ceratops)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot1.Battlefield.Goring Ceratops.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 17
