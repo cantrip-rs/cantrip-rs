@@ -1,0 +1,48 @@
+# Cloister Gargoyle enters and ventures as a 0/4 without flying; when two Radiant Solars walk Bot1 through the last
+# rooms of the Tomb, it is 3/4 with flying. The Oubliette takes an artifact and a creature: Ornithopter and Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Cloister Gargoyle
+Black Lotus
+Radiant Solar x2
+Memnite
+Ornithopter
+Mountain
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloister Gargoyle.Cast
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloister Gargoyle.Power = 0
+? Bot1.Battlefield.Cloister Gargoyle.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Oubliette)
+Bot1.Choose(Mountain)
+Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Bot1.Battlefield.Cloister Gargoyle.Power = 0
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DungeonsCompleted = 1
+Bot1.Battlefield.Cloister Gargoyle.Power = 3
+Bot1.Battlefield.Cloister Gargoyle.Toughness = 4
+Bot1.Battlefield.Cloister Gargoyle.Keywords = Flying
+Bot1.Battlefield.The Atropal.Power = 4

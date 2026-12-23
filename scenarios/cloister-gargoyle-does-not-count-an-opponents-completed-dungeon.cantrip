@@ -1,0 +1,40 @@
+# Cloister Gargoyle under Bot2's control: Bot1 has completed a dungeon and Bot2 has not, so it stays a 0/4 without
+# flying.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Cloister Gargoyle
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Cloister Gargoyle.Cast
+Bot2.Modes(Tomb of Annihilation)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Cloister Gargoyle.Power = 0
+Bot2.Battlefield.Cloister Gargoyle.Keywords = (absent)
+Bot2.Dungeon = Tomb of Annihilation: Trapped Entry
