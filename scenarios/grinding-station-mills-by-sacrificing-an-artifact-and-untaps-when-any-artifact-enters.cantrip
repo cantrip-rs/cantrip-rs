@@ -1,0 +1,75 @@
+# Grinding Station's own entry is an artifact entering, so its trigger is on the stack at once (CR 603.6a). On turn 3 Bot1 sacrifices Mox
+# Pearl to mill Bot2 three cards. Mox Jet enters and Bot1 declines the untap; Memnite enters and Bot1 accepts, and the Station mills three
+# more. On turn 4 Bot2's Spectral Sailor, a creature that isn't an artifact, triggers nothing; Bot2's Ornithopter does, and the Station
+# untaps (CR 608.2d).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Grinding Station
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Spectral Sailor
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grinding Station.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Grinding Station.Activate(Bot2)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+? Bot1.Battlefield.Grinding Station.Tapped = true
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Grinding Station.Tapped = true
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Grinding Station.Tapped = false
+Bot1.Battlefield.Grinding Station.Activate(Bot2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 6
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Spectral Sailor.Tapped = false
+? Stack.Count = 0
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Grinding Station.Tapped = false
+Bot1.Graveyard = Memnite; Mox Pearl
