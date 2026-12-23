@@ -1,0 +1,8 @@
+{
+  "name": "Serum Visionary",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card, then scry 2."
+}
