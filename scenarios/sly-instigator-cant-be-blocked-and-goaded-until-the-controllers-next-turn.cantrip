@@ -1,0 +1,63 @@
+# Sly Instigator: "{U}, {T}: Until your next turn, target creature an opponent controls can't be blocked. Goad that creature" (CR 509.1b,
+# 611.2a, 701.15a). Bot1 casts it on turn 4 (Lotus Blue plus an Island) and activates it on turn 7, its first turn with no summoning
+# sickness, targeting Bot2's Grizzly Bears. On turn 8 the goaded Bears must attack Bot3 and Bot3 cannot block it. On turn 10, Bot1's
+# next turn, both effects have ended: the Bears is no longer goaded and Bot3's Grizzly Bears may block it on turn 11.
+[Bot1 Deck]
+Black Lotus
+Sly Instigator
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sly Instigator.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sly Instigator.Activate(Target: Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot3)
+[T8 Bot2.DeclareBlockers]
+! Bot3.Block(Grizzly Bears > Grizzly Bears)
+[T8 Bot2.CombatDamage]
+? Bot3.Life = 18
+? Stack.Count = 0
+Bot3.Pass
+Bot3.Pass
+Bot3.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+[T11 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot3)
+[T11 Bot2.DeclareBlockers]
+Bot3.Block(Grizzly Bears > Grizzly Bears)
+[T11 Bot2.CombatDamage]
+
+[Expect]
+Bot3.Life = 18
