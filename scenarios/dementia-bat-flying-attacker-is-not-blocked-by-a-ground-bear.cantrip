@@ -1,0 +1,66 @@
+# Dementia Bat ({4}{B} 2/2 flying): cast turn 1 for five mana (Black Lotus for three black, Mox Pearl and Plains). On turn 3 it attacks Bot2,
+# whose Grizzly Bears (cast turn 2 with Mox Emerald and Island) cannot block a flier, so Bot2 takes two and stays at 18.
+
+[Bot1 Deck]
+Dementia Bat
+Black Lotus
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dementia Bat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dementia Bat > Bot2)
+! Bot2.Block(Grizzly Bears > Dementia Bat)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
