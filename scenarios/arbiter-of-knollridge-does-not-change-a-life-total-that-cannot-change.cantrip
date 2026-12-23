@@ -1,0 +1,56 @@
+# Arbiter of Knollridge in a game of three. Bot2 is at 5 with Platinum Emperion ("Your life total can't change"): it can't
+# gain life (CR 119.7) and stays at 5. Bot1 still goes from 9 to 20, Bot3's total.
+
+[Life]
+Bot1: 9
+Bot2: 5
+
+[Bot1 Deck]
+Arbiter of Knollridge
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Platinum Emperion
+Black Lotus
+Black Lotus
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Platinum Emperion.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Arbiter of Knollridge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 5
+Bot3.Life = 20

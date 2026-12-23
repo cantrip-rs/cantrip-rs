@@ -1,0 +1,11 @@
+{
+  "name": "Arbiter of Knollridge",
+  "manaCost": "{6}{W}",
+  "type": "Creature — Giant Wizard",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance\nWhen this creature enters, each player's life total becomes the highest life total among all players.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

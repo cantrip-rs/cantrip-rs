@@ -1,0 +1,67 @@
+# Arbiter of Knollridge: "each player's life total becomes the highest life total among all players" (CR 119.5). Bot1 is at
+# 8, Bot2 at 14 and Bot3 at 20: Bot1 gains 12 and Bot2 gains 6. Bot1's Ajani's Pridemate sees one gain; Bot3's sees none, as
+# Bot3's life total doesn't change.
+
+[Life]
+Bot1: 8
+Bot2: 14
+
+[Bot1 Deck]
+Arbiter of Knollridge
+Black Lotus
+Black Lotus
+Mox Pearl
+Ajani's Pridemate
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Ajani's Pridemate
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Ajani's Pridemate.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Arbiter of Knollridge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield.Ajani's Pridemate.Power = 3
+Bot3.Battlefield.Ajani's Pridemate.Power = 2
