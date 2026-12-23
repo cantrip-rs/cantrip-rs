@@ -1,0 +1,65 @@
+# Blind Hunter haunts Mishra's Factory while that is a creature. The next turn the Factory is only a land, and Strip
+# Mine destroys it: it is still the creature Blind Hunter haunts, "regardless of whether or not that object is still a
+# creature" (CR 702.55b). Bot2 loses 2 again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Blind Hunter
+Mishra's Factory
+Murder
+Strip Mine
+Memnite
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Blind Hunter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Factory.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Blind Hunter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+? Exile = Blind Hunter
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Mishra's Factory.Types = Land
+Bot1.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mishra's Factory; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Life = 24
