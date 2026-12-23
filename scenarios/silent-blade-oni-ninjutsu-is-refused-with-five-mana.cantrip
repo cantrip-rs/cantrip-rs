@@ -1,0 +1,42 @@
+# Silent-Blade Oni's ninjutsu {4}{U}{B} (CR 702.49a) can't be paid with five mana (Black Lotus, Mox Sapphire and one Swamp): the Oni
+# stays in hand and the unblocked Memnite deals 1 (20 to 19).
+
+[Bot1 Deck]
+Memnite
+Silent-Blade Oni
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Serra Angel
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Silent-Blade Oni.Activate(Ability: Ninjutsu; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand = Silent-Blade Oni; Swamp; Swamp; Swamp

@@ -1,0 +1,50 @@
+# Silent-Blade Oni deals 6 (20 to 14). Bot1 looks at Bot2's hand and may cast a spell from it; it casts none, so both spells stay there.
+
+[Bot1 Deck]
+Memnite
+Silent-Blade Oni
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Serra Angel
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Silent-Blade Oni.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Hand = Serra Angel; Lightning Bolt; Island; Island; Island; Island; Island
+Bot1.Looked = Serra Angel; Lightning Bolt; Island; Island; Island; Island; Island
+Bot1.Battlefield = Swamp; Mox Sapphire; Swamp; Silent-Blade Oni
