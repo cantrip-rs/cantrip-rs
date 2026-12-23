@@ -1,0 +1,85 @@
+# Immortal Obligation in a game of three (CR 122.6, 611.2b, 701.15b, 509.1b). Bot1's Pyroclasm kills Bot2's Greenwood Sentinel, Bot3's
+# Llanowar Elves and Bot1's own Memnite; only the opponents' cards are legal targets. The Sentinel returns under Bot2's control with a duty
+# counter, goaded, and can't block Bot1's Phyrexian Walker that turn. On turn 5 it must attack, not Bot1, but Bot3. On turn 6 it blocks
+# Bot3's Phyrexian Walker. On turn 7, after Bot1's next turn began, it is goaded still, and on turn 8 it still can't attack Bot1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Memnite
+Pyroclasm
+Immortal Obligation
+Phyrexian Walker
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Greenwood Sentinel
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Greenwood Sentinel.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Immortal Obligation.Cast(Bot1.Graveyard.Memnite)
+Bot1.Hand.Immortal Obligation.Cast(Bot2.Graveyard.Greenwood Sentinel)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Greenwood Sentinel.Counters.Duty = 1
+? Bot2.Battlefield.Greenwood Sentinel.GoadedBy = Bot1
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T4 Bot1.DeclareBlockers]
+! Bot2.Block(Greenwood Sentinel > Phyrexian Walker)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Greenwood Sentinel > Bot1)
+Bot2.Attack(Greenwood Sentinel > Bot3)
+Bot3.Block(Count: 0)
+[T5 Bot2.Main2]
+? Bot3.Life = 18
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Greenwood Sentinel > Phyrexian Walker)
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Greenwood Sentinel.GoadedBy = Bot1
+[T8 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Greenwood Sentinel > Bot1)
+Bot2.Attack(Greenwood Sentinel > Bot3)
+
+[Expect]
+Turn = 8
+Bot2.Battlefield.Greenwood Sentinel.Counters.Duty = 1
