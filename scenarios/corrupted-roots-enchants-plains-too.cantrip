@@ -1,0 +1,32 @@
+# Corrupted Roots can enchant a Plains as well as a Forest (CR 303.4a): Plains is a legal host, and tapping it costs its controller
+# 2 life. Bot1 casts the Aura on its Plains on turn 3 and taps it on turn 5.
+
+[Bot1 Deck]
+Corrupted Roots
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Corrupted Roots.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Battlefield.Corrupted Roots.AttachedTo = Plains

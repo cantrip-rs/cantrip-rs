@@ -1,0 +1,35 @@
+# Corrupted Roots on Bot2's Forest (CR 303.4a): "Whenever enchanted land becomes tapped, its controller loses 2 life" (CR 603.2, 119.3).
+# Bot2 taps its own Forest on turn 4: Bot2 goes from 20 to 18, and Bot1, who cast the Aura, stays at 20.
+
+[Bot1 Deck]
+Corrupted Roots
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Corrupted Roots.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Battlefield.Corrupted Roots.AttachedTo = Forest

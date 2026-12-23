@@ -1,0 +1,32 @@
+# Corrupted Roots: "Enchant Forest or Plains" (CR 303.4a) and "Whenever enchanted land becomes tapped, its controller loses 2 life".
+# The Swamp is an illegal host (refused); the Forest is legal. Tapping the Forest on turn 5 costs Bot1 2 life.
+
+[Bot1 Deck]
+Corrupted Roots
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Corrupted Roots.Cast(Bot1.Battlefield.Swamp)
+Bot1.Hand.Corrupted Roots.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Battlefield.Corrupted Roots.AttachedTo = Forest
