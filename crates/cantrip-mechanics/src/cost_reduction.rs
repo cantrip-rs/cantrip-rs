@@ -201,6 +201,14 @@ pub fn ability_cheaper_per_subtype_you_control<const TYPE: u16>(q: &dyn Query, a
     CostDelta::less(crate::permanents_with_subtype_you_control(q, asker.controller, wanted) as u32)
 }
 
+/// "This ability costs {1} less to activate for each [kind] counter on this [permanent]" (CR 601.2f by way of 602.2b): the activated
+/// ability's own cost change (`ActivatedDef::cost_change`), asked as it is activated and counting the counters its source has then.
+/// Generic mana only, never below zero of it (CR 107.1b). `KIND` is `CounterKind::X as usize`, as `effects::counters_on_self` reads it.
+/// Vindictive Flamestoker (oil counters) and Diary of Dreams (page counters) print it.
+pub fn ability_cheaper_per_counter_on_this<const KIND: usize>(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(q.state().obj(asker.source).counters(CounterKind::ALL[KIND]).max(0) as u32)
+}
+
 /// "This spell costs {N} less to cast if you've cast another spell this turn" (CR 601.2f, 118.7a): asked of the event history, so a
 /// countered spell or one still on the stack counts and the reduction applies once however many were cast; this spell is not yet
 /// cast while its cost is worked out (CR 601.2i), so it is never among them. A generic reduction takes only the generic part

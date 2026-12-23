@@ -69,6 +69,19 @@ pub fn cast_two_or_more_spells_this_turn(history: History<'_>, player: PlayerId)
     history.casts_by(player).nth(1).is_some()
 }
 
+/// "You've cast a noncreature spell this turn" (CR 601.2i): whether `player` has cast one this turn, by the types it was cast with,
+/// however it ended up (a countered spell, or one still on the stack, was cast; a copy is not, CR 707.10). Traxos, Academy Guardian
+/// asks it of a cost, Starfleet Spanner Jockey of an attack and Sword Coast Serpent of a static ability.
+pub fn cast_a_noncreature_spell_this_turn(history: History<'_>, player: PlayerId) -> bool {
+    history.casts_by(player).any(|cast| !cast.is(CardType::Creature))
+}
+
+/// "If you've cast a noncreature spell this turn" and "Activate only if you've cast a noncreature spell this turn" as an ability's
+/// condition (`cast_a_noncreature_spell_this_turn`). Franklin Richards, Ascendant and Seeker of Insight print them.
+pub fn you_cast_a_noncreature_spell_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    cast_a_noncreature_spell_this_turn(q.history(), asker.controller)
+}
+
 /// "[It] attacked during your last turn" (CR 508.1, 500.1): `object` was declared as an attacker during `player`'s last turn
 /// (`last_turn_of`). The object is the one that attacked, so a permanent that left and came back has not (CR 400.7). Giant
 /// Turtle, Goblin Rock Sled, Halls of Mist and Tangle Kelp print it.
@@ -275,6 +288,12 @@ pub fn opponent_dealt_noncombat_damage_this_turn(history: History<'_>, state: &G
         matches!(r.event, Event::Damage { target: Target::Player(p), amount, kind, .. }
             if !kind.is_combat() && amount > 0 && state.opponents_ever(player).any(|opponent| opponent == p))
     })
+}
+
+/// The damage `player` was dealt this turn (CR 120.2), by all sources together, combat damage and other; damage that was prevented
+/// was not dealt (CR 615.1). Knollspine Dragon draws that many cards and Spinerock Knoll asks for seven or more.
+pub fn damage_dealt_to_player_this_turn(history: History<'_>, player: PlayerId) -> u32 {
+    history.damage_dealt().filter(|d| d.target == Target::Player(player)).map(|d| d.amount).sum()
 }
 
 /// Whether a draw `player` is about to make (or is making, from a trigger on it) is the first card they draw in their

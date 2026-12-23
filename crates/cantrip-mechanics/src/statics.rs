@@ -1464,9 +1464,15 @@ pub fn subtype_spell<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, card: Obj
 /// `damage_by_toughness`, `stations_by_toughness`, and `attacks_despite_defender` asked of every attack): a creature its source's controller controls,
 /// the source included, read as it last existed if it has left. Shang-Chi, Master of Kung Fu and Tyvar, Jubilant Brawler
 /// ("You may activate abilities of creatures you control as though those creatures had haste", CR 302.6), Assault Formation
-/// (CR 510.1a) and Ghalta the Immovable (CR 702.3b) print it.
+/// (CR 510.1a), Felothar the Steadfast (both) and Ghalta the Immovable (CR 702.3b) print it.
 pub fn creature_you_control(q: &dyn Query, asker: &Asker, creature: ObjectId) -> bool {
     q.controller(creature) == asker.controller && q.chars(creature).is(CardType::Creature)
+}
+
+/// "Creatures you control can attack as though they didn't have defender" (CR 702.3b, 609.4) as an `attacks_despite_defender` rule:
+/// each `creature_you_control`, whatever it attacks. Ghalta the Immovable and Felothar the Steadfast print it.
+pub fn creature_you_control_attacks_despite_defender(q: &dyn Query, asker: &Asker, creature: ObjectId, _: Target) -> bool {
+    creature_you_control(q, asker, creature)
 }
 
 /// "As long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have

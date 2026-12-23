@@ -2324,6 +2324,67 @@ pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Each player draws a card, then discards a card" (CR 121.2c, 101.4, 701.9): everyone draws in turn order from the active player,
+/// the draws are all done, and then each chooses a card of their hand, the drawn one included, and the cards are discarded together.
+/// Lore Broker and Geier Reach Sanitarium print it.
+pub fn each_player_draws_then_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    each_player_draws_a_card(g, item)?;
+    g.end_sentence();
+    each_player_discards_a_card(g, item)
+}
+
+/// "Each player draws `DRAW` cards, then discards `DISCARD` cards at random" (CR 121.2c, 101.4, 701.9b): everyone draws in turn order
+/// from the active player, then cards of each hand are picked at random, a smaller hand going whole, and all of them are
+/// discarded together. Burning Inquiry (three and three) and Noggle Ransacker (two and one) print it.
+pub fn each_player_draws_then_discards_at_random<const DRAW: u32, const DISCARD: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    each_player_draws::<DRAW>(g, item)?;
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let mut discarded = Vec::new();
+    for player in players {
+        discarded.extend(crate::cards_at_random_from_hand(g, player, DISCARD));
+    }
+    g.discard_at_random(&discarded, false);
+    Ok(())
+}
+
+/// "Draw N cards, then discard one of them" (CR 121.1, 701.9a): the controller draws `N` cards, the draw is done, then chooses one of
+/// the drawn cards still there (not any other card of the hand; nothing when none was drawn) and discards it.
+/// Soldevi Sage draws three and Krovikan Sorcerer draws two.
+pub fn draw_n_then_discard_one_of_them<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let before = g.history().all().len();
+    g.draw(item.controller, N);
+    let drawn: Vec<ObjectId> = g
+        .history()
+        .all()[before..]
+        .iter()
+        .filter_map(|record| match record.event {
+            Event::Drew { player: who, card, .. } if who == item.controller
+                && g.state().zone(Zone::hand(item.controller)).contains(&card) => {
+                Some(card)
+            }
+            _ => None,
+        })
+        .collect();
+    let cards = crate::choose::select(
+        g,
+        item.controller,
+        item.object,
+        Purpose::Discard,
+        drawn,
+        crate::select::Selection::new(crate::select::Count::AsManyAsCan(1)),
+    )?;
+    g.discard_together(&cards);
+    Ok(())
+}
+
+/// "Draw a card for each +1/+1 counter on it" when it leaves the battlefield (CR 603.10a, 608.2h): the +1/+1 counters it had as it
+/// last existed on the battlefield, drawn one at a time (CR 121.2). Thought Gorger and Toothy, Imaginary Friend print it.
+pub fn draw_a_card_for_each_plus_one_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::PlusOne);
+    g.draw(item.controller, counters as u32);
+    Ok(())
+}
+
 /// "That player discards a card" (CR 701.9a-b): the player a trigger fired about (`Fired::about(Target::Player(..))`, its
 /// subject) chooses the card. Sedraxis Specter, Abyssal Specter and Sword of Feast and Famine print it.
 pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
