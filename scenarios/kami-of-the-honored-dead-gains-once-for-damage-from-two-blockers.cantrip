@@ -1,0 +1,70 @@
+# Kami of the Honored Dead: two Wind Drakes block it and deal their 2 damage each at the same time, so it is dealt damage once, 4 in
+# all: one trigger, 4 life (CR 120.3, 603.2c). The damage it deals, and the 1 Memnite is dealt by Bot2's Memnite, give nothing. It has
+# flying, so Memnite is refused as its blocker (CR 702.9b).
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Black Lotus
+Black Lotus
+Kami of the Honored Dead
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Mox Sapphire
+Black Lotus
+Wind Drake
+Wind Drake
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kami of the Honored Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wind Drake.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kami of the Honored Dead > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Kami of the Honored Dead)
+Bot2.Block(Wind Drake#1 > Kami of the Honored Dead; Wind Drake#2 > Kami of the Honored Dead; Memnite > Memnite)
+Bot1.AssignDamage(Kami of the Honored Dead > Wind Drake#1: 2; Kami of the Honored Dead > Wind Drake#2: 1)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kami of the Honored Dead.Damage = 4
+
+[Expect]
+Turn = 3
+Bot1.Life = 24
+Bot2.Life = 20
+Stack.Count = 0
