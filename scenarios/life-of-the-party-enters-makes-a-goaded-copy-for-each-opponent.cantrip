@@ -1,0 +1,40 @@
+# Life of the Party: "When this creature enters, if it's not a token, each opponent creates a token that's a copy of it. The tokens
+# are goaded for the rest of the game." Bot1 casts it on turn 1 with Black Lotus (RRR) and Mountain for {3}{R}. With two
+# opponents, Bot2 and Bot3 each get one copy (0/1, first strike, haste, trample), goaded by Bot1. The copies are tokens, so
+# their own entries make no copies: each opponent still has exactly one creature.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Life of the Party
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Life of the Party.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Life of the Party.Keywords = FirstStrike; Haste; Trample
+? Bot2.Battlefield.Count = 1
+? Bot3.Battlefield.Count = 1
+? Bot2.Battlefield.Life of the Party.GoadedBy = Bot1
+? Bot3.Battlefield.Life of the Party.GoadedBy = Bot1
+? Bot2.Battlefield.Life of the Party.Keywords = FirstStrike; Haste; Trample
+? Bot3.Battlefield.Life of the Party.Power = 0
+? Bot3.Battlefield.Life of the Party.Toughness = 1
