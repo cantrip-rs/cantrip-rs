@@ -1,0 +1,8 @@
+{
+  "name": "Geistcatcher's Rig",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you may have it deal 4 damage to target creature with flying."
+}
