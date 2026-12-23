@@ -1,0 +1,41 @@
+# Geist of the Archives {2}{U}, 0/4 defender: "At the beginning of your upkeep, scry 1." Turn 1 Bot1 casts three Moxen and the
+# Geist (three mana, Sapphire's blue). On turn 3 the upkeep trigger looks at the Mountain, the eighth card, and keeps it on top
+# (CR 701.22a); the draw step then takes the Mountain. Library 24 - 7 - 1 = 16, and the new top is the Swamp.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Geist of the Archives
+Island
+Forest
+Plains
+Mountain
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geist of the Archives.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Arrange(Mountain | )
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Geist of the Archives.Toughness = 4
+Bot1.Hand = Island; Forest; Plains; Mountain
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 16
