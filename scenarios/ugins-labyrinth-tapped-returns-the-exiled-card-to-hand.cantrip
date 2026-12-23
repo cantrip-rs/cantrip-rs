@@ -1,0 +1,35 @@
+# Ugin's Labyrinth: on turn 3 its second ability taps it to return the Blightsteel Colossus it imprinted on turn 1 to Bot1's hand. Exile is then empty
+# and the hand is back to seven: seven, minus the Labyrinth and the imprinted card, plus the turn-3 draw and the returned card.
+
+[Bot1 Deck]
+Ugin's Labyrinth
+Blightsteel Colossus
+Mind Stone
+Forest
+Forest
+Mountain
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ugin's Labyrinth.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Blightsteel Colossus)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ugin's Labyrinth.Activate(Ability: Return)
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Hand = Blightsteel Colossus; Mind Stone; Forest; Forest; Forest; Mountain; Island
+Bot1.Battlefield.Ugin's Labyrinth.Tapped = true
+Stack.Count = 0

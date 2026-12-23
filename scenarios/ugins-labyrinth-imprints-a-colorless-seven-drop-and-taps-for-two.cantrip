@@ -1,0 +1,41 @@
+# Ugin's Labyrinth (CR 607.2a, 605.1a): Bot1 plays it on turn 1 and exiles Blightsteel Colossus (colorless, mana value 12) from its hand. On turn 3
+# the Labyrinth alone pays the {2} of Mind Stone: with a card exiled with it, its tap adds {C}{C}, so the Mind Stone cast is paid and resolves.
+
+[Bot1 Deck]
+Ugin's Labyrinth
+Blightsteel Colossus
+Mind Stone
+Forest
+Forest
+Mountain
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ugin's Labyrinth.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Blightsteel Colossus)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Ugin's Labyrinth.Activate(Ability: Add)
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Exile = Blightsteel Colossus
+Exile.Count = 1
+Bot1.Battlefield.Mind Stone.Types = Artifact
+Stack.Count = 0

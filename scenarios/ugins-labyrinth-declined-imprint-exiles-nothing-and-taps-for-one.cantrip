@@ -1,0 +1,41 @@
+# Ugin's Labyrinth: Bot1 declines the imprint on turn 1, so nothing is exiled and the Labyrinth taps for {C} alone. On turn 3 the Labyrinth and a Forest
+# pay the {2} of Mind Stone, and Blightsteel Colossus stays in hand.
+
+[Bot1 Deck]
+Ugin's Labyrinth
+Blightsteel Colossus
+Mind Stone
+Forest
+Forest
+Mountain
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ugin's Labyrinth.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Ugin's Labyrinth.Activate(Ability: Add)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield.Mind Stone.Types = Artifact
+Stack.Count = 0

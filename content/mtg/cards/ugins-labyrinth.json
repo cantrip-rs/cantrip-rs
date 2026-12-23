@@ -1,0 +1,5 @@
+{
+  "name": "Ugin's Labyrinth",
+  "type": "Land",
+  "oracleText": "Imprint — When this land enters, you may exile a colorless card with mana value 7 or greater from your hand.\n{T}: Add {C}. If a card is exiled with this land, add {C}{C} instead.\n{T}: Return the exiled card to its owner's hand."
+}
