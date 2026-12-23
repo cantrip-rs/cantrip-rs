@@ -1,0 +1,40 @@
+# Kangee, Sky Warden: "Whenever Kangee attacks, attacking creatures with flying get +2/+0 until end of turn." (CR 611.2c, 702.9)
+# Turn 1: two Black Lotus pay {3}{W}{U}. Turn 3: Kangee (3/3 flying), Ornithopter (0/2 flying) and Memnite (1/1, no flying) attack.
+# Kangee is 5/3 and the Ornithopter 2/2; Memnite stays 1/1. 20 - 5 - 2 - 1 = 12. On turn 4 the bonus is gone.
+
+[Bot1 Deck]
+Black Lotus x2
+Kangee, Sky Warden
+Ornithopter
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kangee, Sky Warden.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Kangee, Sky Warden > Bot2; Ornithopter > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kangee, Sky Warden.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Kangee, Sky Warden.Power = 5
+? Bot1.Battlefield.Kangee, Sky Warden.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 12
+Bot1.Battlefield.Kangee, Sky Warden.Power = 3
