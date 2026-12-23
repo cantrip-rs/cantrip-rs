@@ -1,0 +1,8 @@
+{
+  "name": "Ecstatic Electromancer",
+  "manaCost": "{1}{U/R}{U/R}",
+  "type": "Creature — Goblin Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhenever this creature enters or attacks, you may discard a card. If you do, draw a card."
+}
