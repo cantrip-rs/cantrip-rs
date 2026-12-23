@@ -1,0 +1,11 @@
+{
+  "name": "Syndicate Messenger",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nAfterlife 1 (When this creature dies, create a 1/1 white and black Spirit creature token with flying.)",
+  "keywords": [
+    "Flying"
+  ]
+}
