@@ -1598,6 +1598,7 @@ impl Game {
                     attacking: false,
                     attacked: Target::None,
                     enchanted: false,
+                    modified: false,
                     suspected: false,
                     blocked_creatures: Default::default(),
                     blocking_creatures: Default::default(),

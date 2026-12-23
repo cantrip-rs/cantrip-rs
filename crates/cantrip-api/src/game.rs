@@ -380,6 +380,12 @@ impl Drop for OthersText<'_> {
     }
 }
 
+/// Whether something attached to a permanent makes it modified (CR 700.9), given the attachment's characteristics and who
+/// controls each: an Equipment, whoever controls it, or an Aura the permanent's controller controls.
+pub fn modifies(attached: &Chars, attached_controller: PlayerId, controller: PlayerId) -> bool {
+    attached.has_subtype(Subtype::Equipment) || attached.has_subtype(Subtype::Aura) && attached_controller == controller
+}
+
 /// Reading the game.
 pub trait Query {
     fn state(&self) -> &GameState;
@@ -1159,6 +1165,18 @@ pub trait Query {
                 && s.battlefield().iter().any(|&a| self.obj(a).attached_to == Some(source)
                     && self.chars(a).has_subtype(Subtype::Aura))
         }
+    }
+
+    /// Whether the permanent `id` is modified (CR 700.9): it has a counter of any kind on it, an Equipment is attached to it
+    /// (whoever controls the Equipment), or an Aura its controller controls is. An Aura another player controls does not make it
+    /// modified. The game this asks of may be the one just before an event (`permanents_of`, `attached_to`). One that has left
+    /// the battlefield has it in its last-known row (`LastKnown::modified`).
+    fn is_modified(&self, id: ObjectId) -> bool {
+        // A counter needs no look at the board, and only what is attached to it needs its characteristics.
+        self.obj(id).has_counters()
+            || self.state().seats().flat_map(|p| self.permanents_of(p)).any(|a| {
+                self.attached_to(a) == Some(id) && modifies(&self.chars(a), self.controller(a), self.controller(id))
+            })
     }
 
     /// Whether a creature was declared as an attacker this turn (CR 508.1): still attacking or not, but still the
