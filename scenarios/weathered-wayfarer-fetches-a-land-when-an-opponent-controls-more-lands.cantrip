@@ -1,0 +1,47 @@
+# Weathered Wayfarer: {W}, {T}, search your library for a land card - by turn 5 the opponent controls two lands and Bot1 one, so the ability is activated and a Forest is put into the hand (the hand holds 8 cards: 5 after casting, 2 Islands drawn, then the Forest).
+# Bot1 casts Weathered Wayfarer with its only Plains on turn 1; the opponent plays a Swamp on turns 2 and 4.
+
+[Bot1 Deck]
+Plains
+Weathered Wayfarer
+Island
+Island
+Island
+Island
+Island
+Island x20
+Forest x12
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Weathered Wayfarer.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Weathered Wayfarer.Activate(Ability: Search your library)
+Bot1.Battlefield.Plains.Activate
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Battlefield.Weathered Wayfarer.Tapped = true
+Bot1.Revealed = Forest

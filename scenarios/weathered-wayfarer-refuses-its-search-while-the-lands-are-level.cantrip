@@ -1,0 +1,33 @@
+# Weathered Wayfarer: "Activate only if an opponent controls more lands than you" - on turn 3 the opponent has one land (the turn-2 Swamp) and Bot1 has one (the Plains), so the ability is refused.
+# Same setup as the activating scenario, stopped before the opponent plays a second land.
+
+[Bot1 Deck]
+Plains
+Weathered Wayfarer
+Island
+Island
+Island
+Island
+Island
+Island x20
+Forest x12
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Weathered Wayfarer.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Weathered Wayfarer.Activate(Ability: Search your library)
+
+[Expect]
+Bot1.Battlefield.Weathered Wayfarer.Tapped = false
