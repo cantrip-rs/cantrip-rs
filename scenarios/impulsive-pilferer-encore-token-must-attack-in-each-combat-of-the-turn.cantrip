@@ -1,0 +1,69 @@
+# The token "attacks that opponent this turn if able": in every combat phase of the turn, not only the first (CR
+# 508.1d). It attacks Bot2, then Bot1's Aggravated Assault ({3}{R}{R}) untaps it and adds a combat phase, in which
+# attacking with nothing is refused and it attacks Bot2 again.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Black Lotus
+Aggravated Assault
+Black Lotus
+Island x20
+Impulsive Pilferer
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Impulsive Pilferer)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aggravated Assault.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Graveyard.Impulsive Pilferer.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Impulsive Pilferer > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impulsive Pilferer.Tapped = false
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Impulsive Pilferer > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

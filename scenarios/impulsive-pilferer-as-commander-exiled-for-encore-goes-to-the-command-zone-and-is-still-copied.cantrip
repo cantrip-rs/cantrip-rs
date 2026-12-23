@@ -1,0 +1,63 @@
+# A commander exiled to pay for encore may be put into the command zone (CR 903.9a), and the token is made all the
+# same (the ruling; CR 608.2h): it copies the card as it was in the graveyard. Bot1's commander Impulsive Pilferer is
+# Shocked and stays in the graveyard; Bot1 pays {3}{R}, puts the exiled card into the command zone, and the hasty 1/1
+# token, no commander itself, attacks Bot2 for 1.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Impulsive Pilferer
+
+[Bot1 Deck]
+Mox Ruby
+Shock
+Mox Ruby
+Black Lotus
+Mox Ruby
+Island x35
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Impulsive Pilferer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Impulsive Pilferer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Impulsive Pilferer; Shock
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Graveyard.Impulsive Pilferer.Activate(Ability: Encore)
+Bot1.Accept
+? Bot1.Command = Impulsive Pilferer
+? Exile.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impulsive Pilferer.Token = true
+? Bot1.Battlefield.Impulsive Pilferer.MustAttack = Bot2
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Impulsive Pilferer > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 39
+Bot1.Command = Impulsive Pilferer
+Bot1.Commanders = Impulsive Pilferer
+Bot1.Battlefield.Impulsive Pilferer.Power = 1

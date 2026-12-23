@@ -1,0 +1,87 @@
+# Doubling Season doubles the tokens encore creates (CR 614.1a), and both tokens made for an opponent must attack that
+# opponent (CR 508.1d): with three players four tokens are made, two for Bot2 and two for Bot3, all hasty, and all
+# four are sacrificed at the end step. Each dying makes two Treasures.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Ruby
+Mox Pearl
+Doubling Season
+Mountain
+Island x20
+Impulsive Pilferer
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Impulsive Pilferer)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Impulsive Pilferer.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Impulsive Pilferer#1.MustAttack = Bot2
+? Bot1.Battlefield.Impulsive Pilferer#2.MustAttack = Bot3
+? Bot1.Battlefield.Impulsive Pilferer#3.MustAttack = Bot2
+? Bot1.Battlefield.Impulsive Pilferer#4.MustAttack = Bot3
+? Bot1.Battlefield.Impulsive Pilferer#5 = (absent)
+? Bot1.Battlefield.Impulsive Pilferer#4.Keywords = Haste
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Impulsive Pilferer#1 > Bot2; Impulsive Pilferer#2 > Bot3; Impulsive Pilferer#3 > Bot2)
+Bot1.Attack(Impulsive Pilferer#1 > Bot2; Impulsive Pilferer#2 > Bot3; Impulsive Pilferer#3 > Bot2; Impulsive Pilferer#4 > Bot3)
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Impulsive Pilferer = (absent)
+Bot1.Triggers(Impulsive Pilferer; Impulsive Pilferer; Impulsive Pilferer; Impulsive Pilferer)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token#8.Token = true
+Bot1.Battlefield.Treasure Token#9 = (absent)
