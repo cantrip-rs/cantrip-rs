@@ -1,0 +1,79 @@
+# Lavafume Invoker: the +3/+0 reaches only the creatures there as the ability resolves (CR 611.2c), and ends at the cleanup
+# step. On turn 15, after the pump resolves, a second Ornithopter is cast for {0} and stays 0/2; on turn 17 the Invoker is
+# 2/2 and the first Ornithopter 0/2 again.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Ornithopter
+Ornithopter
+Lavafume Invoker
+Mountain x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Lavafume Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Battlefield.Mountain#7.Activate
+Bot1.Battlefield.Mountain#8.Activate
+Bot1.Battlefield.Lavafume Invoker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T17 Bot1.Main1]
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Lavafume Invoker.Power = 2
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0

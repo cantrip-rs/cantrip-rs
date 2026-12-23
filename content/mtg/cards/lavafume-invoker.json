@@ -1,0 +1,8 @@
+{
+  "name": "Lavafume Invoker",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{8}: Creatures you control get +3/+0 until end of turn."
+}
