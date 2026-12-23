@@ -1,0 +1,67 @@
+# Feral Appetite's static (CR 702.2b, deathtouch): on turn 5 the attacking Pest token is a 2/1 with deathtouch. Crystal Barricade (0/4
+# defender) blocks it; 2 damage would not kill a 4-toughness blocker, but deathtouch destroys it. Crystal Barricade has no power, so the
+# Pest survives. Bot1's Pest Summoning on turn 1 makes two Pests; the first one attacks.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Pest Summoning
+Feral Appetite
+Island x20
+
+[Bot2 Deck]
+Plains
+Crystal Barricade
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pest Summoning.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Feral Appetite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Crystal Barricade.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Pest Token#1.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pest Token#1 > Bot2)
+Bot2.Block(Crystal Barricade > Pest Token#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Crystal Barricade
+[T5 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Crystal Barricade
+Bot2.Battlefield.Crystal Barricade = (absent)
+Bot1.Battlefield.Pest Token#1.Power = 1
