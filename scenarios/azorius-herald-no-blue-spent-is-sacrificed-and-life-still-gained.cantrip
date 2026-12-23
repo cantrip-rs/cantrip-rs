@@ -1,0 +1,38 @@
+# Azorius Herald: "sacrifice it unless {U} was spent to cast it" (CR 601.2h, 701.21a). Bot1 casts it with three white
+# Gleemoxen, so no blue is spent and the Herald goes to the graveyard. Its "you gain 4 life" trigger does not depend on the
+# sacrifice, so Bot1 still goes from 20 to 24 (CR 119.3).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Azorius Herald
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Azorius Herald.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Azorius Herald = (absent)
+Bot1.Graveyard = Azorius Herald
+Bot1.Life = 24
