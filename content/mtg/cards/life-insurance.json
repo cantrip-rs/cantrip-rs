@@ -1,0 +1,6 @@
+{
+  "name": "Life Insurance",
+  "manaCost": "{3}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nWhenever a nontoken creature dies, you lose 1 life and create a Treasure token."
+}

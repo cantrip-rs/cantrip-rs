@@ -1,0 +1,74 @@
+# Life Insurance: "Whenever a nontoken creature dies" is anyone's, and triggers once for each (CR 603.2c). Day of
+# Judgment destroys Bot1's Memnite and Bot2's Memnite and Ornithopter together: Bot1 loses 1 life three times (20 to 17)
+# and creates three Treasures.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Life Insurance
+Plains
+Memnite
+Plains
+Day of Judgment
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Life Insurance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Day of Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 3
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Battlefield = Life Insurance; Mox Jet; Mox Pearl; Plains; Plains; Treasure Token; Treasure Token; Treasure Token
+Bot2.Battlefield =
+Stack.Count = 0
