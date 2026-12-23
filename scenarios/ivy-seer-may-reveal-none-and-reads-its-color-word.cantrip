@@ -1,0 +1,64 @@
+# Ivy Seer: "Reveal any number of green cards in your hand" may be none (CR 107.1c): on turn 3 Bot1 reveals nothing with Grizzly
+# Bears in hand, and Phyrexian Walker stays 0/3. On turn 5 Sleight of Mind has changed the Ivy Seer's "green" to "black" (CR
+# 612.2), so Grizzly Bears may not be revealed and Dark Ritual may: the Walker gets +1/+1 until the turn ends.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Ivy Seer
+Grizzly Bears
+Sleight of Mind
+Dark Ritual
+Phyrexian Walker
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ivy Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Ivy Seer.Activate(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Ivy Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Black)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Ivy Seer.Activate(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Dark Ritual)
+? Bot1.Revealed = Dark Ritual
+? Bot1.Battlefield.Phyrexian Walker.Power = 1
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 4
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
