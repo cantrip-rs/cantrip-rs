@@ -1,0 +1,46 @@
+# Lord of Change has flying, so a creature without flying or reach can't block it (CR 702.9b).
+
+[Bot1 Deck]
+Lord of Change
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Hill Giant
+Lightning Bolt
+Shock
+Grizzly Bears
+Forest x6
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lord of Change.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lord of Change > Bot2)
+! Bot2.Block(Memnite > Lord of Change)
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 14

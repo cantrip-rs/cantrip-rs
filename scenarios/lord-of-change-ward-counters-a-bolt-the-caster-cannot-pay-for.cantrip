@@ -1,0 +1,43 @@
+# Lord of Change, "ward {3}": Bot2's only mana is a Mox Ruby, spent on Lightning Bolt aimed at the Lord, so it has nothing to pay the
+# ward {3} with (CR 702.21a): the ward trigger counters the Bolt and the Lord takes no damage. The Lord came down on turn 1 for {6}{U}
+# off a Mox Sapphire and two Black Lotus.
+
+[Bot1 Deck]
+Lord of Change
+Mox Sapphire
+Black Lotus x2
+Island x30
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lord of Change.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Lord of Change)
+? Bot2.Mana =
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Lord of Change.Damage = 0
+Bot2.Graveyard = Lightning Bolt
