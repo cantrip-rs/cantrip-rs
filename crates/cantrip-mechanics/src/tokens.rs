@@ -1576,6 +1576,15 @@ pub static HUMAN_SOLDIER: CardDef = CardDef {
     ..token!(Human Soldier)
 };
 
+/// The 2/1 red Dwarf Berserker creature token (CR 111.4, 205.3m). Dwarven Reinforcements creates two; Fearless Liberator's boast creates one.
+pub static DWARF_BERSERKER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(1),
+    ..token!(Dwarf Berserker)
+};
+
 /// The 1/1 green Forest Dryad land creature token (CR 111, 305.6: its Forest subtype gives it "{T}: Add {G}"). Autumn Willow,
 /// Harmony, Awaken the Woods, Jyoti, Moag Ancient and Staff of Titania create this exact token.
 pub static FOREST_DRYAD: CardDef = CardDef {
