@@ -14,13 +14,16 @@ fn you_draw_and_create(g: &mut dyn Game, you: PlayerId) -> Result<(), Suspend> {
 }
 
 /// "Draw a card and create a 1/1 white Rabbit creature token. Then each opponent may draw a card and create a 1/1 white Rabbit
-/// creature token. For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token." Once every
+/// creature token. For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token." An opponent who
+/// can't draw a card can't accept, and is not asked (CR 121.3, 608.2d). Once every
 /// opponent has decided, those who accepted draw in turn order (CR 121.2c) and their tokens are created together (ruling
 /// 2013-10-17); the controller then does it again once for each of them, one after another.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     you_draw_and_create(g, you)?;
-    let accepted = tempting_offer::accepting_opponents(g, you, |g, opponent| effects::ask_may(g, opponent, item.object, Purpose::Ask(&OFFER)))?;
+    let accepted = tempting_offer::accepting_opponents(g, you, |g, opponent| {
+        Ok(!g.cant_draw(opponent, 1) && effects::ask_may(g, opponent, item.object, Purpose::Ask(&OFFER))?)
+    })?;
     for &opponent in &accepted {
         g.draw(opponent, 1);
     }

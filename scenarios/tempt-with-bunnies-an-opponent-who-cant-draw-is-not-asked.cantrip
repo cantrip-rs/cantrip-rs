@@ -1,0 +1,39 @@
+# Tempt with Bunnies: "each opponent may draw a card and create a 1/1 white Rabbit creature token." An opponent who can't draw can't choose
+# to (CR 121.3, 608.2d). With Mornsong Aria out ("Players can't draw cards or gain life") Bot2 is not asked and has no Rabbit; Bot1 has
+# the one Rabbit of the first sentence.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mornsong Aria
+Tempt with Bunnies
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mornsong Aria.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tempt with Bunnies.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rabbit Token.Power = 1
+Bot1.Battlefield.Rabbit Token#2 = (absent)
+Bot2.Battlefield.Count = 0
