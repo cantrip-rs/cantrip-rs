@@ -1,0 +1,8 @@
+{
+  "name": "Ossuary Rats",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Rat",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals X damage to target creature or planeswalker an opponent controls, where X is the number of creature cards in your graveyard."
+}
