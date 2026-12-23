@@ -1,0 +1,71 @@
+# Boromir, Warden of the Tower ({2}{W}, 3/3 vigilance), in a game of three: "Whenever an opponent casts a spell, if no mana was spent to cast
+# it, counter that spell." Bot1's own Memnite, cast for nothing, resolves. Bot2's Memnite is countered, and so is its Gush, cast by returning
+# two Islands and no mana (CR 118.9); its Isamaru, paid with {W}, resolves. Bot3's Ornithopter is countered as well: Bot3 is an opponent too.
+
+[Bot1 Deck]
+Black Lotus
+Boromir, Warden of the Tower
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Plains
+Island
+Island
+Memnite
+Gush
+Isamaru, Hound of Konda
+Plains x10
+
+[Bot3 Deck]
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boromir, Warden of the Tower.Cast
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Bot2.Graveyard = Memnite
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Graveyard = Ornithopter
+[T5 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gush.Cast(Ability: Return)
+Bot2.Choose(Island; Island)
+? Stack.Count = 2
+? Bot2.Hand.Count = 6
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 8
+Stack.Count = 0
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Gush; Memnite
+Bot3.Battlefield.Count = 0
+Bot1.Battlefield = Boromir, Warden of the Tower; Memnite
+Bot1.Battlefield.Boromir, Warden of the Tower.Keywords = Vigilance
