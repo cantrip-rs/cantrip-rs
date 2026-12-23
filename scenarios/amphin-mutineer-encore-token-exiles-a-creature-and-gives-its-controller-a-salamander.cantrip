@@ -1,0 +1,59 @@
+# Encore {4}{U}{U} (CR 702.141a), two players: Amphin Mutineer goes to Bot1's graveyard on turn 1; Bot2 casts Memnite on turn 2. On turn 3
+# Mox Jet makes {B} for Festering Newt, a Salamander that the token must not target; two blue Black Lotus then make six blue mana. The
+# token's enters trigger exiles Memnite ("up to one" target chosen); Bot2, Memnite's controller as the trigger resolves, creates a 4/3
+# blue Salamander Warrior token.
+[Bot1 Deck]
+Mox Jet
+Festering Newt
+Entomb
+Black Lotus
+Black Lotus
+Island x3
+Amphin Mutineer
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Amphin Mutineer)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Festering Newt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Amphin Mutineer.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Festering Newt)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Salamander Warrior Token.Power = 4
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Festering Newt
+? Bot2.Battlefield = Salamander Warrior Token
+
+[Expect]
+Bot2.Battlefield = Salamander Warrior Token
+Bot1.Battlefield = Mox Jet; Festering Newt
+Exile = Amphin Mutineer; Memnite
