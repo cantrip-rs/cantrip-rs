@@ -1,0 +1,48 @@
+# Thunderscape Master: "{G}{G}, {T}: Creatures you control get +2/+2 until end of turn." Turn 1 Bot1 casts the Master as in the other
+# scenario (Black Lotus for red, Mountain). On turn 3 Bot1 has no green mana: Mox Jet and a Swamp are not enough, so the pump is refused.
+# Bot1 casts Bile Urchin with one {B}, sacrifices the second Black Lotus for GGG and pumps: the Master is 4/4 and the Urchin 3/3, and on
+# turn 4 they are 2/2 and 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mountain
+Mox Jet
+Thunderscape Master
+Bile Urchin
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thunderscape Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Thunderscape Master.Activate(Ability: Creatures you control get; Mana: short)
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Thunderscape Master.Activate(Ability: Creatures you control get)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunderscape Master.Power = 4
+? Bot1.Battlefield.Thunderscape Master.Toughness = 4
+? Bot1.Life = 20
+? Bot1.Battlefield.Bile Urchin.Power = 3
+? Bot1.Battlefield.Bile Urchin.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Thunderscape Master.Power = 2
+? Bot1.Battlefield.Bile Urchin.Toughness = 1

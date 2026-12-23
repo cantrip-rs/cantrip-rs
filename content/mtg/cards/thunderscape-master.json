@@ -1,0 +1,8 @@
+{
+  "name": "Thunderscape Master",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{B}{B}, {T}: Target player loses 2 life and you gain 2 life.\n{G}{G}, {T}: Creatures you control get +2/+2 until end of turn."
+}

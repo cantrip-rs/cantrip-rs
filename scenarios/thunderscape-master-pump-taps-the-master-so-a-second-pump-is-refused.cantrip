@@ -1,0 +1,39 @@
+# Thunderscape Master: "{G}{G}, {T}: Creatures you control get +2/+2 until end of turn." Turn 1 Bot1 casts the Master as in the other scenario (Black Lotus
+# for red, Mountain). On turn 3 Bot1 sacrifices the second Black Lotus for GGG and pays {G}{G} to pump, which taps the Master. A second pump needs
+# the Master untapped: with Forest as well it has the mana, so only the tap refuses it. The Master stays 4/4 (base 2/2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mountain
+Mox Jet
+Thunderscape Master
+Forest
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thunderscape Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Thunderscape Master.Activate(Ability: Creatures you control get)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Thunderscape Master.Activate(Ability: Creatures you control get; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunderscape Master.Tapped = true
+? Bot1.Battlefield.Thunderscape Master.Power = 4
+? Bot1.Battlefield.Thunderscape Master.Toughness = 4
+? Bot1.Life = 20
