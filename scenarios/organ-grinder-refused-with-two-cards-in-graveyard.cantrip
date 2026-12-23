@@ -1,0 +1,27 @@
+# Organ Grinder's cost exiles three cards from the graveyard: with only two Black Lotuses there, the ability can't be activated on turn 3.
+# Bot2 keeps 20 life and the two Lotuses stay in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Organ Grinder
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Organ Grinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Organ Grinder.Activate(Bot2; Cost: short)
+? Bot2.Life = 20
+? Bot1.Graveyard.Count = 2

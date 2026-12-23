@@ -1,0 +1,8 @@
+{
+  "name": "Organ Grinder",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{T}, Exile three cards from your graveyard: Target player loses 3 life."
+}
