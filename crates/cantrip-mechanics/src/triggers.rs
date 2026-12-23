@@ -582,6 +582,15 @@ fn you_complete_a_dungeon(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fi
     }
 }
 
+/// "Whenever you complete a dungeon" (CR 309.7): this ability's controller completes one, which happens as the dungeon card is removed
+/// from the game, its last room's ability having left the stack (CR 704.5t). Loot Dispute and Dungeon Crawler print it.
+fn you_complete_a_dungeon(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::DungeonCompleted { player } if *player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you get one or more {E}" (CR 107.14, 122.1, 603.2): one trigger for each time energy counters are put on the
 /// source's controller - each placement is one `Event::PlayerCountersPut` of energy, however many it puts, as many as the
 /// replacement effects left (CR 614.1a) - and none when none are put. Paying {E} (CR 107.14) is not getting it, and an
