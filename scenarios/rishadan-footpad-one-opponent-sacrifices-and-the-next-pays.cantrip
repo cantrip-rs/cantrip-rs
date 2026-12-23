@@ -1,0 +1,58 @@
+# Rishadan Footpad {3}{U}: "each opponent sacrifices a permanent of their choice unless they pay {2}." In a game of three one
+# opponent's answer is not the other's. Bot2, with one Island, can't pay {2} (CR 118.3) and is asked only what to sacrifice;
+# Bot3 then makes {2} with its Moxen while it is asked (CR 605.3a), pays, and keeps all it has.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Rishadan Footpad
+Island x24
+
+[Bot2 Deck]
+Ornithopter
+Island x24
+
+[Bot3 Deck]
+Mox Jet
+Mox Pearl
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rishadan Footpad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+? Bot2.Battlefield = Island; Ornithopter
+! Bot3.PayCost
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.PayCost
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Graveyard = Ornithopter
+Bot3.Battlefield = Memnite; Mox Jet; Mox Pearl
+Bot3.Graveyard.Count = 0

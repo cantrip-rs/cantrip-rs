@@ -1,0 +1,8 @@
+{
+  "name": "Rishadan Footpad",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, each opponent sacrifices a permanent of their choice unless they pay {2}."
+}
