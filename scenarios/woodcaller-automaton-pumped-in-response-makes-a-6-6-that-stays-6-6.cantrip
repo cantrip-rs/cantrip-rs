@@ -1,0 +1,44 @@
+# Giant Growth on Woodcaller Automaton (prototyped 3/3) in response to its enters trigger: the power and toughness are read as the
+# trigger resolves, so the Forest becomes 6/6 (CR 608.2h). They are read once: on turn 2 the Automaton is a 3/3 again and the
+# Forest is still 6/6.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Woodcaller Automaton
+Giant Growth
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Woodcaller Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 6
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Woodcaller Automaton.Power = 3
+Bot1.Battlefield.Woodcaller Automaton.Toughness = 3
+Bot1.Battlefield.Forest.Power = 6
+Bot1.Battlefield.Forest.Toughness = 6
