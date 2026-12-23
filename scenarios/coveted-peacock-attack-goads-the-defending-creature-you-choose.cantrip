@@ -1,0 +1,73 @@
+# Coveted Peacock: Bot1 casts it on turn 4 with Black Lotus (UUU) and Mox Pearl and Mox Jet for {3}{U}{U}. On turn 7 it attacks Bot2
+# (flying, so Memnite could not block it anyway; Bot2 declares no blocks) and its attack trigger targets Bot2's Memnite, the creature
+# defending player controls. Bot1 accepts the "you may", so Memnite is goaded by Bot1. Bot3's Ornithopter is not a legal target, so it is
+# not goaded.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Coveted Peacock
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Coveted Peacock.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Coveted Peacock.Keywords = Flying
+Bot1.Attack(Coveted Peacock > Bot2)
+Bot1.Accept
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot3.Battlefield.Ornithopter.GoadedBy = (absent)
