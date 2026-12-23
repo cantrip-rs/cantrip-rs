@@ -1,0 +1,31 @@
+# Wolfwillow Haven: "Whenever enchanted land is tapped for mana, its controller adds an additional {G}" (CR 605.1b). Turn 1: Black Lotus
+# pays {1}{G} for the Aura on the Forest. Turn 3: Wear Away ({G}{G}) targets the Aura; the enchanted Forest, tapped to pay, gives its
+# {G} and the trigger's {G}, which pay for it, leaving the pool empty. A red trigger label cannot pay for the second green.
+# Wear Away destroys the Aura, the artifact-or-enchantment target.
+
+[Bot1 Deck]
+Wolfwillow Haven
+Black Lotus
+Forest
+Wear Away
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wolfwillow Haven.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wear Away.Cast(Bot1.Battlefield.Wolfwillow Haven)
+Bot1.Battlefield.Forest.Activate
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Wolfwillow Haven = (absent)

@@ -1,0 +1,27 @@
+# Wolfwillow Haven: "Whenever enchanted land is tapped for mana, its controller adds an additional {G}" (CR 605.1b). Mox Emerald and
+# the Forest pay {1}{G} on turn 1; on turn 3 the enchanted Forest adds {G}{G}.
+
+[Bot1 Deck]
+Wolfwillow Haven
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wolfwillow Haven.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Bot1.Battlefield.Wolfwillow Haven.AttachedTo = Forest
