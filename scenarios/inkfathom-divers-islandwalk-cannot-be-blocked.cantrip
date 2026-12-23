@@ -1,0 +1,65 @@
+# Inkfathom Divers has islandwalk: it cannot be blocked while Bot2 controls an Island (CR 702.14c). Bot2 plays an Island on T2, so Bot2's Grizzly Bears
+# cannot block on T3, and the Divers' three damage goes through.
+[Bot1 Deck]
+Inkfathom Divers
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Island
+Mountain
+Forest
+Plains
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Inkfathom Divers.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Swamp; Plains; Forest; Mountain)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Inkfathom Divers > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Inkfathom Divers)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
