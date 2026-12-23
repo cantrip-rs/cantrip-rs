@@ -1,0 +1,83 @@
+# Stampede Driver: "{1}{G}, {T}, Discard a card: Creatures you control get +1/+1 and gain trample until end of turn." On turn 3
+# Bot1 casts the one card it drew, and with an empty hand the discard cannot be paid (CR 118.3), so it is refused though {1}{G}
+# and {T} could be. On turn 5 the card drawn is discarded: the Driver and the Memnites are pumped, Bot2's Memnite is not.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Stampede Driver
+Memnite
+Ornithopter
+Mox Jet
+Mox Pearl
+Memnite
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stampede Driver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Stampede Driver.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Stampede Driver.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Giant Growth
+? Bot1.Battlefield.Stampede Driver.Tapped = true
+? Bot1.Battlefield.Stampede Driver.Power = 2
+? Bot1.Battlefield.Stampede Driver.Toughness = 2
+? Bot1.Battlefield.Stampede Driver.Keywords = Trample
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#1.Toughness = 2
+? Bot1.Battlefield.Memnite#1.Keywords = Trample
+? Bot1.Battlefield.Memnite#2.Power = 2
+? Bot1.Battlefield.Memnite#2.Toughness = 2
+? Bot1.Battlefield.Memnite#2.Keywords = Trample
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Stampede Driver.Power = 1
+Bot1.Battlefield.Stampede Driver.Toughness = 1
+Bot1.Battlefield.Stampede Driver.Keywords = (absent)
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#1.Toughness = 1
+Bot1.Battlefield.Memnite#1.Keywords = (absent)
