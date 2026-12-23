@@ -1,0 +1,57 @@
+# Armix, Filigree Thrasher: X is "the number of artifacts you control plus the number of artifact cards in your graveyard". On
+# turn 5 Armix attacks and Bot1 discards Sol Ring: Mox Jet and Armix on the battlefield and Sol Ring, an artifact card that is
+# no creature, make X = 3. Wall of Wood (0/3) gets -3/-3 and dies, and Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Island
+Island
+Mox Jet
+Armix, Filigree Thrasher
+Sol Ring
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armix, Filigree Thrasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Armix, Filigree Thrasher > Bot2)
+Bot1.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Wall of Wood = (absent)
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Sol Ring
+Bot2.Battlefield.Wall of Wood = (absent)

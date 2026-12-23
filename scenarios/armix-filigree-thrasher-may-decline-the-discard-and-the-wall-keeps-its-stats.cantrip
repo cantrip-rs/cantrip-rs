@@ -1,0 +1,56 @@
+# Armix, Filigree Thrasher attacks on turn 5 with Mox Jet and two Islands on turn 3. Bot1 declines the
+# optional discard, so the reflexive -X/-X is never created: Bot2's Wall of Wood keeps 0/3 and Armix is unblocked (Bot2 20 -> 17).
+
+[Bot1 Deck]
+Armix, Filigree Thrasher
+Mox Jet
+Island
+Island
+Memnite
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Wall of Wood
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armix, Filigree Thrasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Armix, Filigree Thrasher > Bot2)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot2.Block()
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Wall of Wood.Power = 0
+? Bot2.Battlefield.Wall of Wood.Toughness = 3
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Wall of Wood.Toughness = 3

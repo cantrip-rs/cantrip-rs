@@ -1,0 +1,8 @@
+{
+  "name": "Armix, Filigree Thrasher",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever Armix attacks, you may discard a card. When you do, target creature defending player controls gets -X/-X until end of turn, where X is the number of artifacts you control plus the number of artifact cards in your graveyard.\nPartner (You can have two commanders if both have partner.)"
+}
