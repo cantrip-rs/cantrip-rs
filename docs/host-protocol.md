@@ -217,6 +217,8 @@ is not clamped. The host validates the inclusive bounds. Default answers choose 
 without renumbering existing members; protocol version 230 rejects an older client at the handshake. Small menus near
 the unsigned endpoint keep their labels and relative mode indexes; a native bot's answer uses `NumberChosenAnswer`
 if the selected value cannot fit the legacy signed `AnnounceAnswer`, so its value is not clipped.
+A shield over several recipients of one source's damage (Refraction Trap, CR 615.7) is divided by the same question, once for
+each recipient but the last: `Source` is then the permanent whose damage `Heading` asks about.
 
 **Checking a selection.** A choice of cards (`ChooseCardsPromptMessage`) and a library search (`SearchLibraryPromptMessage`)
 are judged by the question's selection rule (docs/engine-design.md, "Selection rules"), which the client cannot run: the

@@ -2040,18 +2040,14 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     let mut e = cx.s().effects[at];
                     let as_applied = e;
                     let EffectKind::Prevention { card, index, to, shield } = e.kind else { unreachable!("a prevention effect") };
-                    // CR 615.1, 616.1f: all of the damage as it now is, or the part of it the effect's definition says.
-                    let of_it = match cx.cards().get(card).granted_preventions[index as usize].portion {
-                        None => d.amount,
-                        Some(portion) => {
-                            let asker = granted_prevention_asker(&*cx, &e, card, index);
-                            let reads = WithWords::effect(&*cx, &e);
-                            (portion.amount)(&reads, &asker, d).min(d.amount)
-                        }
-                    };
+                    let of_it = preventable_part(cx, &e, d);
                     let prevented = match shield {
                         Shield::All | Shield::NextTime => of_it,
-                        Shield::Next(left) => left.min(of_it),
+                        // What its controller chose for this recipient, where it is divided among several (`DividedShields`).
+                        Shield::Next(left) => {
+                            let share = cx.damage.as_mut().and_then(|c| c.share.take());
+                            left.min(of_it).min(share.unwrap_or(left))
+                        }
                     };
                     let part = Prevented { source: d.source, target: d.target, amount: prevented, combat: d.combat };
                     prevent(cx, d, prevented, source);
@@ -3050,6 +3046,30 @@ pub(crate) fn shields(cx: &Cx, d: &DamageEvent) -> Option<(ObjectId, u32)> {
     found
 }
 
+/// Whether a shield of a number over whatever its source would damage (`Target::None`) reaches several recipients of these
+/// `hits` and cannot cover them all, so that how much of it each gets is chosen as it applies (`DividedShields`).
+pub(crate) fn shield_divided(cx: &Cx, hits: &[DamageEvent]) -> bool {
+    cx.s().effects.iter().any(|e| {
+        let EffectKind::Prevention { card, index, to: Target::None, shield: Shield::Next(left) } = e.kind else { return false };
+        let (reads, asker) = (WithWords::effect(cx, e), granted_prevention_asker(cx, e, card, index));
+        let def = &cx.cards().get(card).granted_preventions[index as usize];
+        let reached: Vec<&DamageEvent> = hits.iter()
+            .filter(|d| d.amount > 0 && damage_can_be_prevented(cx, d) && (def.applies)(&reads, &asker, e.affected, d))
+            .collect();
+        reached.iter().any(|d| d.target != reached[0].target) && reached.iter().map(|d| d.amount).sum::<u32>() > left
+    })
+}
+
+/// How much of the damage as it now is the prevention effect `e` is about: all of it, or the part its definition says (CR
+/// 615.1, 616.1f).
+fn preventable_part(cx: &Cx, e: &ContinuousEffect, d: &DamageEvent) -> u32 {
+    let EffectKind::Prevention { card, index, .. } = e.kind else { return 0 };
+    match cx.cards().get(card).granted_preventions[index as usize].portion {
+        None => d.amount,
+        Some(portion) => (portion.amount)(&WithWords::effect(cx, e), &granted_prevention_asker(cx, e, card, index), d).min(d.amount),
+    }
+}
+
 /// Whether a prevention effect may prevent this damage (CR 615.12).
 fn damage_can_be_prevented(cx: &Cx, d: &DamageEvent) -> bool {
     crate::ops::damage_can_be_prevented(cx, d.source, d.target, d.combat)
@@ -3459,6 +3479,8 @@ struct PreventionReceipt {
 #[derive(Clone, Default)]
 pub(crate) struct DamageContext {
     receipts: Vec<PreventionReceipt>,
+    /// How much of the damage about to meet a divided shield it prevents (`DividedShields`), taken as the shield applies.
+    share: Option<u32>,
 }
 impl DamageContext {
     fn allowance(&self, effect: Applied, scope: DamageScope) -> Option<(u32, u32)> {
@@ -3798,6 +3820,141 @@ impl DamagePlan {
                 .all(|e| self.eligible.contains(&DamageScope::of(e)))
     }
 }
+/// The shield of a number over whatever its source would damage (`Target::None`) that `c` is, if it is one: Refraction Trap's
+/// "the next 3 damage that a source of your choice would deal to you and/or permanents you control".
+fn shield_over_several(cx: &Cx, c: Candidate) -> Option<ContinuousEffect> {
+    let Origin::GrantedPrevention(timestamp) = c.origin else { return None };
+    cx.s().effects.iter().copied()
+        .find(|e| e.timestamp == timestamp && matches!(e.kind, EffectKind::Prevention { to: Target::None, shield: Shield::Next(_), .. }))
+}
+
+/// The recipients of one damage event as `damage_event_inner` has them now.
+struct Recipients<'a> {
+    parts: &'a [PendingDamage],
+    grouped: &'a [Vec<usize>],
+    events: &'a [DamageEvent],
+    order: &'a [usize],
+}
+impl Recipients<'_> {
+    /// Whether the effect `by` applies to the damage at `at` and has yet to.
+    fn meets(&self, cx: &Cx, at: usize, by: Candidate) -> bool {
+        formed_candidates(cx, self.parts, &self.grouped[at]).contains(&by)
+    }
+    /// The player who divides the shield `by` among the damage at `at` and that of other recipients, where it is such a shield.
+    fn divider(&self, cx: &Cx, at: usize, by: Candidate) -> Option<PlayerId> {
+        let e = shield_over_several(cx, by)?;
+        self.order.iter().any(|&i| i != at && self.meets(cx, i, by)).then_some(e.controller)
+    }
+}
+
+/// Damage that has come to a shield over several recipients in the order of its effects (CR 616.1), and waits there until
+/// the shield's other damage has come to it too.
+struct Met {
+    scope: DamageScope,
+    amount: u32,
+    by: Candidate,
+}
+
+/// The shields of a number that reach several recipients of one damage event (`shield_over_several`). Their controller chooses
+/// how much of the damage to each is prevented, "at the point at which the source would deal its damage" (CR 615.7, Refraction
+/// Trap's ruling of 2010-03-01), of the amounts as the shield meets them: the effects that come before the shield on any of the
+/// damage have applied by then, and those that come after have not. Empty in an event with no such shield.
+#[derive(Default)]
+struct DividedShields {
+    met: Vec<Met>,
+    /// Damage given less than the shield could have prevented of it. What the others then didn't take is its again
+    /// (`reopen`): the shield prevents the next N damage, however it was divided.
+    short: Vec<(DamageScope, Candidate)>,
+}
+impl DividedShields {
+    /// Whether the damage at `at` is left as it is until a shield is divided: it waits for one itself, or it is another
+    /// source's to a recipient that does, whose shields it meets in the order its player chose (CR 615.7).
+    fn holds_back(&self, cx: &Cx, to: &Recipients, at: usize) -> bool {
+        let scope = DamageScope::of(&to.events[at]);
+        self.met.iter().any(|m| m.scope == scope)
+            || self.met.iter().any(|m| m.scope.target == scope.target)
+                && !self.met.iter().any(|m| m.scope.target == scope.target && to.meets(cx, at, m.by))
+    }
+    /// Forgets the damage that is no longer what came to its shield.
+    fn refresh(&mut self, cx: &Cx, to: &Recipients) {
+        self.met.retain(|m| {
+            to.order.iter().any(|&i| DamageScope::of(&to.events[i]) == m.scope && to.events[i].amount == m.amount && to.meets(cx, i, m.by))
+        });
+    }
+    /// A shield all of whose damage has come to it, or is held up at another.
+    fn ready(&self, cx: &Cx, to: &Recipients) -> Option<Candidate> {
+        self.met.iter().map(|m| m.by).find(|&by| {
+            to.order.iter().all(|&i| {
+                let scope = DamageScope::of(&to.events[i]);
+                self.met.iter().any(|m| m.scope == scope) || !to.meets(cx, i, by)
+            })
+        })
+    }
+    /// The next damage the shield `by` prevents some of, and how much: asked for each recipient but the last, the permanents
+    /// before the player, wherever more than one number is left to choose. None where a concession has changed who there is.
+    fn divide(&mut self, cx: &mut Cx, to: &Recipients, by: Candidate) -> Option<(usize, u32)> {
+        let shield = shield_over_several(cx, by)?;
+        let EffectKind::Prevention { shield: Shield::Next(left), .. } = shield.kind else { return None };
+        let waits = |met: &[Met], i: usize| met.iter().position(|m| m.by == by && m.scope == DamageScope::of(&to.events[i]));
+        let reached: Vec<(usize, u32)> = to.order.iter()
+            .filter(|&&i| to.meets(cx, i, by))
+            .map(|&i| {
+                let part = aggregate(to.parts, &eligibility(cx, to.parts, &to.grouped[i], (by.source, by.index, by.origin))).event;
+                (i, preventable_part(cx, &shield, &part))
+            })
+            .collect();
+        let &(at, amount) = reached.iter()
+            .filter(|&&(i, _)| waits(&self.met, i).is_some())
+            .min_by_key(|&&(i, _)| matches!(to.events[i].target, Target::Player(_)))?;
+        let most = amount.min(left);
+        // The others take what this damage is not given. What waits for another shield first may be less by the time it comes
+        // to this one, and says nothing yet.
+        let least = if reached.iter().all(|&(i, _)| waits(&self.met, i).is_some()) {
+            let others: u32 = reached.iter().filter(|&&(i, _)| i != at).map(|&(_, n)| n).sum();
+            (left - others.min(left)).min(most)
+        } else {
+            0
+        };
+        let share = if least == most {
+            most
+        } else {
+            if cx.concessions_here() {
+                return None;
+            }
+            // The question is about its recipient: `source` is the permanent, or the shield's own source for its controller.
+            let (source, heading) = match to.events[at].target {
+                Target::Object(permanent) => (permanent, "Prevent how much of the damage to this permanent? The rest of the shield is for the other damage it covers"),
+                _ => (shield.source, "Prevent how much of the damage to you? The rest of the shield is for the other damage it covers"),
+            };
+            // Unanswered yet, the run goes on with the most and is replayed with the answer (`Cx::ask_core`).
+            match cx.ask_told(shield.controller, RequestKind::ChooseNumber { source, least, most, heading }) {
+                Ok(Answer::Announce(n)) => n,
+                _ => most,
+            }
+        };
+        let waiting = waits(&self.met, at)?;
+        let Met { scope, .. } = self.met.remove(waiting);
+        if share < most {
+            self.short.push((scope, by));
+        }
+        Some((at, share))
+    }
+    /// Once nothing else applies: damage given less than its shield could have prevented meets it again where the shield has
+    /// some left, the others having come to it with less than there was as it was divided. Whether any does.
+    fn reopen(&mut self, cx: &Cx, parts: &mut [PendingDamage]) -> bool {
+        let mut any = false;
+        for (scope, by) in std::mem::take(&mut self.short) {
+            if shield_over_several(cx, by).is_none() {
+                continue;
+            }
+            for p in parts.iter_mut().filter(|p| p.part.event.amount > 0 && DamageScope::of(&p.part.event) == scope) {
+                p.applied.retain(|&a| a != (by.source, by.index, by.origin));
+                any = true;
+            }
+        }
+        any
+    }
+}
 /// Whether what the damage would be dealt to has not left with a player who left the game (CR 800.4a).
 fn there(cx: &Cx, d: &DamageEvent) -> bool {
     match d.target {
@@ -3830,6 +3987,7 @@ fn damage_event_inner(
         })
         .collect();
     let mut plan: Option<DamagePlan> = None;
+    let mut divided = DividedShields::default();
     loop {
         for p in &mut parts {
             if let Some(&id) = shielded
@@ -3853,7 +4011,20 @@ fn damage_event_inner(
         let mut choice = None;
         let mut unasked = false;
         let mut sourced = false;
+        let mut dividing = None;
+        if !divided.met.is_empty() {
+            let to = Recipients { parts: &parts, grouped: &grouped, events: &events, order: &order };
+            divided.refresh(cx, &to);
+            dividing = divided.ready(cx, &to);
+        }
         for (n, &first) in order.iter().enumerate() {
+            if dividing.is_some() {
+                break;
+            }
+            let to = Recipients { parts: &parts, grouped: &grouped, events: &events, order: &order };
+            if !divided.met.is_empty() && divided.holds_back(cx, &to, first) {
+                continue;
+            }
             let mut at = first;
             let mut found = formed_candidates(cx, &parts, &grouped[at]);
             if !found.is_empty() {
@@ -3861,7 +4032,9 @@ fn damage_event_inner(
                 // of the event makes it first (CR 101.4, 616.1) - about what is dealt them or theirs, or about an effect of
                 // theirs they may take on whoever's damage. A player's own choices stay in the order of the plan.
                 let asks = |at: usize, found: &[Candidate]| {
-                    current.unsourced(cx, &events[at]).or_else(|| asked_of(cx, &parts, &grouped[at], &events[at], found))
+                    current.unsourced(cx, &events[at])
+                        .or_else(|| asked_of(cx, &parts, &grouped[at], &events[at], found))
+                        .or_else(|| found.iter().find_map(|&c| to.divider(cx, at, c)))
                 };
                 if order.len() > n + 1
                     && let Some(asked) = asks(at, &found)
@@ -3870,6 +4043,9 @@ fn damage_event_inner(
                     for &later in &order[n + 1..] {
                         if turn == 0 {
                             break;
+                        }
+                        if !divided.met.is_empty() && divided.holds_back(cx, &to, later) {
+                            continue;
                         }
                         let its = formed_candidates(cx, &parts, &grouped[later]);
                         if !its.is_empty()
@@ -3906,6 +4082,12 @@ fn damage_event_inner(
                     unasked = true;
                     break;
                 };
+                if to.divider(cx, at, found[pick]).is_some() {
+                    // It waits at the shield while the shield's other damage comes to it.
+                    divided.met.push(Met { scope: DamageScope::of(&events[at]), amount: events[at].amount, by: found[pick] });
+                    sourced = true;
+                    break;
+                }
                 choice = Some((group.clone(), found[pick]));
                 break;
             }
@@ -3930,7 +4112,23 @@ fn damage_event_inner(
             plan = Some(DamagePlan::new(cx, &events));
             continue;
         }
+        if choice.is_none()
+            && let Some(by) = dividing.or_else(|| divided.met.first().map(|m| m.by))
+        {
+            let to = Recipients { parts: &parts, grouped: &grouped, events: &events, order: &order };
+            let Some((at, share)) = divided.divide(cx, &to, by) else {
+                plan = None;
+                continue;
+            };
+            if let Some(context) = cx.damage.as_mut() {
+                context.share = Some(share);
+            }
+            choice = Some((grouped[at].clone(), by));
+        }
         let Some((group, candidate)) = choice else {
+            if divided.reopen(cx, &mut parts) {
+                continue;
+            }
             break;
         };
         let key = (candidate.source, candidate.index, candidate.origin);
@@ -5118,6 +5316,9 @@ mod tests {
     }
 }
 
+#[cfg(test)]
+#[path = "divided_shield_tests.rs"]
+mod divided_shield_tests;
 #[cfg(test)]
 #[path = "prevention_then_tests.rs"]
 mod prevention_then_tests;

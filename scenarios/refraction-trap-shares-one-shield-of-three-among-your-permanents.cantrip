@@ -1,7 +1,8 @@
 # Refraction Trap: "to you and/or permanents you control" is one shield of 3, not one for each. Bot2's Pyroclasm would deal 2
 # to each of Bot1's Ornithopter (0/2) and Phyrexian Walker (0/3) and to Bot2's own Memnite, all at once. Of the 4 for Bot1's
-# side 3 are prevented and 1 is dealt, here to the Walker; the Memnite is not protected and dies, and the Trap deals 3 to
-# Bot2. (The engine takes the damage of one source in the order of the event and does not ask Bot1 which part to prevent.)
+# side 3 are prevented and 1 is dealt, and Bot1 chooses which as Pyroclasm would deal it (CR 615.7, the Trap's ruling of
+# 2010-03-01): 1 of the Ornithopter's 2 and both of the Walker's. The Memnite is not protected and dies, and the Trap deals
+# 3 to Bot2, once.
 
 [Bot1 Deck]
 Mox Pearl
@@ -36,12 +37,15 @@ Bot2.Pass
 Bot1.Choose(Pyroclasm)
 Bot2.Pass
 Bot1.Pass
+! Bot1.Number(0)
+Bot1.Number(1)
+! Bot1.Number
 [T2 Bot2.Main2]
-? Bot1.Battlefield.Ornithopter.Damage = 0
-? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+? Bot1.Battlefield.Ornithopter.Damage = 1
+? Bot1.Battlefield.Phyrexian Walker.Damage = 0
 
 [Expect]
-Bot1.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Ornithopter.Damage = 1
 Bot1.Battlefield.Count = 3
 Bot2.Graveyard = Memnite; Pyroclasm
 Bot2.Life = 17

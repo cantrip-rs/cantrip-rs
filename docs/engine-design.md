@@ -1854,7 +1854,14 @@ left it (CR 616.1f). There are three kinds besides protection's (CR 702.16e, `re
   `damage_together`), its player or controller chooses whose damage the shield prevents first (CR 615.7,
   `ops::order_for_shields`, a `ChooseCards` of the sources with `Purpose::PreventDamageFrom(left)`), asked whenever the
   shield would not cover all of it as assigned or a damage replacement on the board might make it more (Valley Flamecaller);
-  the assignments then meet the shield in that order.
+  the assignments then meet the shield in that order;
+- a shield of a number over whatever its source would damage (`Target::None`: Refraction Trap's "the next 3 damage that a
+  source of your choice would deal to you and/or permanents you control") may reach several recipients of one event: its
+  controller chooses how much of the damage to each is prevented (CR 615.7, the card's ruling of 2010-03-01,
+  `replace::DividedShields`). Each recipient's damage waits as it comes to the shield in the order of its effects (CR 616.1)
+  until the others' has too, so the amounts are those the shield meets; then a `ChooseNumber` about each recipient but the last
+  (`source` is that permanent) takes what the others can't make up for up to all it could prevent there. Nothing is asked where
+  the shield covers it all, or only one recipient is hit.
 
 None applies to damage that can't be prevented (CR 615.12): it would prevent nothing, and a shield is not reduced by it; nor
 is the rest of an effect run (every printed one says "if damage is prevented this way" or counts the damage prevented). A

@@ -5343,8 +5343,9 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
         }
         // The amounts are as assigned; where a replacement effect may yet change them ("that much damage plus 1", or less),
         // the shield might not cover them after all, or have more left than they say, so the choice is asked whatever they
-        // are, for as long as two or more sources are left.
-        let may_change = replace::damage_may_change(cx);
+        // are, for as long as two or more sources are left. So it is where one of the shields is divided among several
+        // recipients: how much of it this one gets is not chosen yet.
+        let may_change = replace::damage_may_change(cx) || shielded.len() > 1 && replace::shield_divided(cx, hits);
         let exceeds = |rest: &[usize], mut remaining: u32| {
             for &i in rest {
                 if hits[i].amount > remaining {

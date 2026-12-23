@@ -757,7 +757,8 @@ pub enum RequestKind {
     /// question over every creature type, more than a mode index holds).
     ChooseSubtype { source: ObjectId, choices: Vec<Subtype>, purpose: WordUse },
     /// Choose a whole number in the inclusive range (CR 107.1), as "choose a number between 0 and 10". `heading` is the
-    /// card's text for this choice.
+    /// card's text for this choice. How much of a shield over several recipients of one source's damage goes to each (CR 615.7,
+    /// `replace::DividedShields`) is asked so for one recipient at a time, `source` then being the permanent it is about.
     ChooseNumber { source: ObjectId, least: u32, most: u32, heading: &'static str },
     /// "You may".
     May { source: ObjectId, purpose: Purpose },

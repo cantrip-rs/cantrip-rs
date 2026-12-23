@@ -1,0 +1,61 @@
+# Refraction Trap against one source that hits a creature and its controller at once: Bot2's Colossal Dreadmaw (6/6 trample),
+# the chosen source, is blocked by Bot1's Ornithopter (0/2) and assigns 2 to it and 4 to Bot1. Which 3 of the 6 are prevented is
+# Bot1's choice as the damage would be dealt (CR 615.7, the Trap's ruling of 2010-03-01): none of the Ornithopter's, so all 3
+# on Bot1 itself. The Ornithopter dies; Bot1: 20 - 2 (Shock) - 1 = 17; the Trap deals Bot2 3.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Refraction Trap
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Mox Ruby
+Shock
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Colossal Dreadmaw
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.Mox Emerald#3.Activate
+Bot2.Hand.Colossal Dreadmaw.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T6 Bot2.Main1]
+Bot2.Attack(Colossal Dreadmaw > Bot1)
+Bot1.Block(Ornithopter > Colossal Dreadmaw)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Refraction Trap.Cast(Bot2; Ability: Pay {W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Colossal Dreadmaw)
+! Bot1.Number(3)
+Bot1.Number(0)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Ornithopter; Refraction Trap
+Bot2.Life = 17
+Prevented = 3 Colossal Dreadmaw > Bot1 by Refraction Trap

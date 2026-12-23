@@ -1,0 +1,59 @@
+# Refraction Trap's shield is divided over the damage as it meets it (CR 616.1, 615.7). Bot2's Pyroclasm would deal 2 to
+# each of Bot1's Ornithopter (0/2) and Phyrexian Walker (0/3); Furnace of Rath doubles damage. Bot1 has the Furnace apply first
+# to the Ornithopter's (4) and the Trap first to the Walker's (still 2), and then divides the 3: 1 of the Ornithopter's 4 and
+# both of the Walker's. The Ornithopter is dealt 3 and dies; the Trap deals 3, doubled, to Bot2.
+
+[Bot1 Deck]
+Mox Pearl
+Refraction Trap
+Ornithopter
+Phyrexian Walker
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Furnace of Rath
+Pyroclasm
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Furnace of Rath.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Refraction Trap.Cast(Bot2; Ability: Pay {W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pyroclasm)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Furnace of Rath)
+Bot1.Replace(Refraction Trap)
+Bot1.Number(1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Phyrexian Walker
+Bot1.Battlefield.Phyrexian Walker.Damage = 0
+Bot1.Graveyard = Ornithopter; Refraction Trap
+Prevented = 1 Pyroclasm > Ornithopter by Refraction Trap; 2 Pyroclasm > Phyrexian Walker by Refraction Trap
+Bot2.Life = 14
