@@ -1,0 +1,11 @@
+{
+  "name": "Oros, the Avenger",
+  "manaCost": "{3}{R}{W}{B}",
+  "type": "Legendary Creature — Dragon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nWhenever Oros deals combat damage to a player, you may pay {2}{W}. If you do, Oros deals 3 damage to each nonwhite creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
