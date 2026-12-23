@@ -1,0 +1,11 @@
+{
+  "name": "Namor, Atlantean King",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Mutant Merfolk Noble",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, create a 1/1 blue Merfolk creature token.\nWhenever Namor attacks a player who has more life than you, other creatures you control attacking that player get +2/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,51 @@
+# Namor, Atlantean King: "attacks a player" and "attacking that player" leave out that player's planeswalkers (CR 508.1b). Bot1
+# is at 10 life. On turn 3 Namor attacks Bot2 and Memnite attacks Bot2's Liliana of the Veil (loyalty 3): the ability triggers,
+# but Memnite stays 1/1 and Liliana goes to 2. On turn 5 Namor attacks Liliana and Memnite attacks Bot2: nothing triggers. Bot2:
+# 20 - 2 - 1 = 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Namor, Atlantean King
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Liliana of the Veil
+Swamp x16
+
+[Life]
+Bot1: 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Namor, Atlantean King.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Namor, Atlantean King > Bot2; Memnite > Bot2.Battlefield.Liliana of the Veil)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Namor, Atlantean King > Bot2.Battlefield.Liliana of the Veil; Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 17
