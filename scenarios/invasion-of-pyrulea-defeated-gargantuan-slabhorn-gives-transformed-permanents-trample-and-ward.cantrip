@@ -1,0 +1,114 @@
+# Delver of Secrets reveals Lightning Bolt and is transformed (CR 701.27h). Defeated by Ball Lightning, Invasion of Pyrulea
+# is cast as Gargantuan Slabhorn, 4/4 with trample and ward {2}, which gives Insectile Aberration trample and ward {2} too
+# (CR 702.21a). Bot2's own Insectile Aberration gets neither. Bot2 has no mana for {2}, so the Shocks at Bot1's Insectile
+# Aberration and at the Slabhorn are countered. The untransformed Delver has no ward and dies to the third; for the fourth
+# Bot2 pays exactly {2} and Insectile Aberration dies.
+
+[Bot1 Deck]
+Invasion of Pyrulea
+Ball Lightning
+Black Lotus
+Island
+Mox Emerald
+Delver of Secrets
+Mox Sapphire
+Lightning Bolt
+Delver of Secrets
+Swamp x20
+
+[Bot2 Deck]
+Island
+Delver of Secrets
+Mountain
+Mox Ruby
+Shock
+Shock
+Shock
+Island
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Delver of Secrets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Pyrulea.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Lightning Bolt; Delver of Secrets; Swamp |)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Delver of Secrets.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Insectile Aberration.Keywords = Flying
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Pyrulea)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Gargantuan Slabhorn.Power = 4
+? Bot1.Battlefield.Gargantuan Slabhorn.Toughness = 4
+? Bot1.Battlefield.Gargantuan Slabhorn.Keywords = Trample
+? Bot1.Battlefield.Insectile Aberration.Keywords = Flying; Trample
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Insectile Aberration.Keywords = Flying
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Delver of Secrets.Cast
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Delver of Secrets.Keywords = (absent)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Insectile Aberration)
+! Bot2.PayCost
+Bot2.Pass
+? Bot2.Graveyard = Shock
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gargantuan Slabhorn)
+! Bot2.PayCost
+Bot2.Pass
+? Bot2.Graveyard = Shock; Shock
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Delver of Secrets)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Delver of Secrets = (absent)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Insectile Aberration)
+Bot2.PayCost
+? Bot2.Mana =
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Insectile Aberration = (absent)
+Bot1.Battlefield.Gargantuan Slabhorn.Damage = 0
+Bot2.Graveyard = Shock; Shock; Shock; Shock
