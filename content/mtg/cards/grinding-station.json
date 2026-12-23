@@ -1,0 +1,6 @@
+{
+  "name": "Grinding Station",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{T}, Sacrifice an artifact: Target player mills three cards.\nWhenever an artifact enters, you may untap this artifact."
+}
