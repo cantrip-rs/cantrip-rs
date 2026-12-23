@@ -1,0 +1,76 @@
+# Nucklavee's second trigger takes a blue instant card only. Bot1's graveyard holds a Chain Lightning (a red sorcery, the first
+# trigger's only choice), a Gitaxian Probe (blue, but a sorcery) and two Obsessive Searches (blue instants). The second trigger is
+# refused the Probe and the Chain Lightning and takes a Search.
+
+[Bot1 Deck]
+Nucklavee
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Chain Lightning
+Island
+Gitaxian Probe
+Obsessive Search
+Island
+Obsessive Search
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chain Lightning.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gitaxian Probe.Cast(Bot2)
+Bot1.Modes()
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Obsessive Search.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Obsessive Search.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nucklavee.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Gitaxian Probe)
+! Bot1.Target(Bot1.Graveyard.Chain Lightning)
+Bot1.Target(Bot1.Graveyard.Obsessive Search#1)
+Bot1.Accept
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Chain Lightning.Colors = Red
+Bot1.Hand.Obsessive Search.Colors = Blue
+Bot1.Graveyard.Count = 2
