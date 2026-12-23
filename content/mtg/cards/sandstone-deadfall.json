@@ -1,0 +1,6 @@
+{
+  "name": "Sandstone Deadfall",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}, Sacrifice two lands and this artifact: Destroy target attacking creature."
+}

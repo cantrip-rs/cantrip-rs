@@ -1,0 +1,49 @@
+# Sandstone Deadfall's target must be an attacking creature (CR 115.1). On Bot2's turn 6 Ornithopter is on the battlefield
+# but does not attack, so it is refused as a target; Memnite, which attacks, is destroyed by the same ability.
+[Bot1 Deck]
+Plains
+Sandstone Deadfall
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sandstone Deadfall.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Battlefield.Sandstone Deadfall.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Sandstone Deadfall.Activate(Bot2.Battlefield.Memnite; Sacrifice: Plains; Sacrifice: Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Sandstone Deadfall; Plains; Plains
+Bot2.Battlefield.Count = 4
