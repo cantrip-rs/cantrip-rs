@@ -1,0 +1,38 @@
+# Serra Inquisitors blocked by Vampire Nighthawk (black): +2/+0 until end of turn, so it is 5/3 while blocked (CR 509.1h, 603.2, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plains
+Serra Inquisitors
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Vampire Nighthawk
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Inquisitors.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Serra Inquisitors > Bot2)
+Bot2.Block(Vampire Nighthawk > Serra Inquisitors)
+? Bot1.Battlefield.Serra Inquisitors.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Inquisitors.Power = 5
+? Bot1.Battlefield.Serra Inquisitors.Toughness = 3

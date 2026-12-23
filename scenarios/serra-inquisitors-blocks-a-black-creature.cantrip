@@ -1,0 +1,40 @@
+# Serra Inquisitors blocks Bot2's Muck Rats (black): "whenever this creature blocks" one or more black creatures (CR 509.3a), so
+# it gets +2/+0 and is 5/3.
+
+[Bot1 Deck]
+Black Lotus x2
+Plains
+Serra Inquisitors
+Plains x23
+
+[Bot2 Deck]
+Mox Jet
+Muck Rats
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Serra Inquisitors.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Muck Rats > Bot1)
+Bot1.Block(Serra Inquisitors > Muck Rats)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Serra Inquisitors.Power = 5
+? Bot1.Battlefield.Serra Inquisitors.Toughness = 3
