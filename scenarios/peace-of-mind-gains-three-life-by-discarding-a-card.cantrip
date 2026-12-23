@@ -1,0 +1,43 @@
+# Peace of Mind ({1}{W}): "{W}, Discard a card: You gain 3 life." (CR 602.2, 118.3). Bot1 casts it on turn 1 with Mox Pearl and Plains.
+# On turn 3, with a second Plains untapped, Bot1 pays {W} and discards Grizzly Bears: 20 -> 23. The discarded card is in the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Peace of Mind
+Grizzly Bears
+Plains
+Plains
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Peace of Mind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Peace of Mind.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Grizzly Bears
