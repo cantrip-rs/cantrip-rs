@@ -157,3 +157,11 @@ fn sacrifices_or_discards(g: &mut dyn Game, item: &StackItem, card: CardId, play
     }
     Ok(true)
 }
+
+/// "A player has more [of something] than each other player" (CR 102.1, 800.4a): the one player still in the game with the
+/// highest `count`, or `None` when two or more are tied for it. Ghazbán Ogre (life) and Sokenzan Renegade (cards in hand) ask
+/// it as their intervening "if" and again for who gains control (CR 603.4).
+pub fn with_more_than_each_other(q: &dyn Query, count: impl Fn(PlayerId) -> i64) -> Option<PlayerId> {
+    let leader = q.state().apnap().max_by_key(|&p| count(p))?;
+    q.state().apnap().all(|p| p == leader || count(p) < count(leader)).then_some(leader)
+}
