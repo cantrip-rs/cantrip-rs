@@ -1,0 +1,45 @@
+# Into the Wilds: "If it's a land card, you may put it onto the battlefield." The top card is an Island and Bot1 says no
+# (declines the "may"). The Island stays on top of the library (the ruling), so the draw step of the same turn draws it into the
+# hand and nothing reaches the battlefield. Cast on turn 1 off four moxen, as in the sibling scenario.
+
+[Bot1 Deck]
+Into the Wilds
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Forest
+Island
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Into the Wilds.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Island = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Into the Wilds; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Hand = Forest; Forest; Island

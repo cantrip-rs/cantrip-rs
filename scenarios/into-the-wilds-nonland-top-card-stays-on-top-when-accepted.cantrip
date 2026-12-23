@@ -1,0 +1,44 @@
+# Into the Wilds: the top card is a Lightning Bolt, not a land card. Bot1 is still asked whether to put it onto the battlefield
+# (the question is asked whatever the card is, so the other seats learn nothing, CR 400.2), says yes, and the Bolt is not put
+# anywhere: it stays on top and the draw step draws it (CR 701.20e, 608.2c). The Bolt is in hand, not on the battlefield.
+
+[Bot1 Deck]
+Into the Wilds
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Forest
+Lightning Bolt
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Into the Wilds.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Into the Wilds; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Hand = Forest; Forest; Lightning Bolt
