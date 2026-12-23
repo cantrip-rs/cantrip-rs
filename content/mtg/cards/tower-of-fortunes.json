@@ -1,0 +1,6 @@
+{
+  "name": "Tower of Fortunes",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{8}, {T}: Draw four cards."
+}
