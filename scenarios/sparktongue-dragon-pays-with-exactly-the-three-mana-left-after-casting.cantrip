@@ -1,0 +1,48 @@
+# Sparktongue Dragon costs {3}{R}{R}, and the optional payment is {2}{R}. Bot1 taps exactly eight mana: Black Lotus (three red), two Mountains, Mox Jet,
+# Mox Ruby and Mox Sapphire. The cast uses five and three are left, enough for {2}{R} but not for a payment of one more red. Bot1 pays, and the
+# reflexive trigger deals 3 to Bot2: 20 life becomes 17.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sparktongue Dragon
+Mox Pearl
+Mountain x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sparktongue Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Sparktongue Dragon.Power = 3
