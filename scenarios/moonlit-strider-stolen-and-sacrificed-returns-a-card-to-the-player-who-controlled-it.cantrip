@@ -1,0 +1,69 @@
+# Moonlit Strider: soulshift returns a card "from your graveyard to your hand" (CR 702.46a), and you are the player who controlled the
+# Strider as it died (CR 603.3a). Bot1 takes Bot2's Strider with Act of Treason and sacrifices it for its own Memnite. It goes to Bot2's
+# graveyard, and Bot1 returns its own Hana Kami; Bot2's Wandering Ones stays.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Ruby
+Memnite
+Act of Treason
+Mountain
+Mountain
+Hana Kami
+Mountain x20
+
+[Bot2 Deck]
+Island
+Mox Jet
+Entomb
+Black Lotus
+Mox Pearl
+Moonlit Strider
+Island
+Island
+Wandering Ones
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Hana Kami)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Wandering Ones)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Moonlit Strider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Act of Treason.Cast(Moonlit Strider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Moonlit Strider.Activate(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+
+[Expect]
+Turn = 3
+Bot1.Hand = Hana Kami; Mountain; Mountain
+Bot1.Battlefield.Memnite.ProtectionFrom = Green
+Bot2.Graveyard.Count = 4
