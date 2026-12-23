@@ -1,12 +1,10 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{players, triggers};
 use cantrip_oracle as oracle;
 
-/// The sole player with more life than every other player still in the game (CR 800.4a).
+/// The one player with more life than each other player.
 fn life_leader(q: &dyn Query) -> Option<PlayerId> {
-    let leader = q.state().apnap().max_by_key(|&p| q.state().player(p).life)?;
-    let life = q.state().player(leader).life;
-    q.state().apnap().all(|p| p == leader || q.state().player(p).life < life).then_some(leader)
+    players::with_more_than_each_other(q, |p| i64::from(q.state().player(p).life))
 }
 
 /// The intervening condition is checked both when the ability triggers and as it resolves (CR 603.4).
