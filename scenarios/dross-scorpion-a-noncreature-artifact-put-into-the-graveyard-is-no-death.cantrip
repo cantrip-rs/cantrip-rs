@@ -1,0 +1,54 @@
+# Dross Scorpion (CR 700.4, 603.6c): only an artifact that is a creature dies. On turn 3 Shatter destroys Mox Emerald and nothing triggers.
+# On turn 5 Lightning Bolt kills Bot1's Ornithopter; the Scorpion, tapped by attacking and still on the battlefield, triggers once. It is
+# the only artifact left, so the trigger targets it, and Bot1 untaps it.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Emerald
+Dross Scorpion
+Ornithopter
+Shatter
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dross Scorpion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald = (absent)
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Dross Scorpion > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Dross Scorpion.Tapped = true
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Dross Scorpion.Tapped = false
+Bot1.Battlefield.Ornithopter = (absent)

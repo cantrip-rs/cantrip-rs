@@ -1,0 +1,75 @@
+# Dross Scorpion (CR 603.6c, 603.10a, 700.4): "Whenever this creature or another artifact creature dies, you may untap target artifact." On turn 3
+# Pyroclasm kills Bot1's Scorpion and Ornithopter and Bot2's Ornithopter and Muck Rats at once. The Scorpion sees itself and both artifact creatures
+# die, whoever controlled them, and not the Rats: three triggers. None can target Bot1's Mountain. Bot1 untaps Bot2's Mox Sapphire, declines
+# for Mox Jet, which stays tapped, and untaps Mox Ruby.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Jet
+Mox Ruby
+Dross Scorpion
+Ornithopter
+Pyroclasm
+Island x20
+[Bot2 Deck]
+Swamp
+Muck Rats
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dross Scorpion.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot2.Battlefield.Mox Sapphire.Tapped = false
