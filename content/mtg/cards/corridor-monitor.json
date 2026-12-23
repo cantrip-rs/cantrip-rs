@@ -1,0 +1,8 @@
+{
+  "name": "Corridor Monitor",
+  "manaCost": "{1}{U}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When this creature enters, untap target artifact or creature you control."
+}

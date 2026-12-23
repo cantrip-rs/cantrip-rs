@@ -1,0 +1,29 @@
+# Corridor Monitor: "When this creature enters, untap target artifact or creature you control." (CR 603.2, 701.26b). Bot1 pays for
+# Corridor Monitor by tapping Mox Sapphire and an Island; the trigger then untaps the tapped Mox Sapphire, an artifact Bot1
+# controls.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Corridor Monitor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Corridor Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Corridor Monitor.Power = 1
+Bot1.Battlefield.Corridor Monitor.Toughness = 4
