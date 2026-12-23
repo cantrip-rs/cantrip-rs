@@ -1,0 +1,44 @@
+# Holy Strength is attached to Krond, so his attack triggers and exiles Bot2's Island, a land: any permanent will do.
+# He attacks without tapping (vigilance), and Memnite cannot block him (flying): 7 damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Krond the Dawn-Clad
+Plains
+Holy Strength
+Plains x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Krond the Dawn-Clad.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Krond the Dawn-Clad)
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Krond the Dawn-Clad > Bot2)
+Bot1.Target(Bot2.Battlefield.Island)
+? Stack.Count = 1
+! Bot2.Block(Memnite > Krond the Dawn-Clad)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Island
+Bot1.Battlefield.Krond the Dawn-Clad.Tapped = false
+Bot2.Life = 13
+Bot2.Battlefield.Memnite.Power = 1
