@@ -1,0 +1,8 @@
+{
+  "name": "Maestros Initiate",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Citizen",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{4}{U/R}, Exile this card from your graveyard: Draw two cards, then discard a card."
+}
