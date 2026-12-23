@@ -1,0 +1,52 @@
+# Beloved Beggar disturbed for {4}{W}{W} (six mana on turn 3, from Black Lotus and three Gleemox): its back face Generous Soul is a 4/4 flyer with vigilance.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Lightning Bolt
+Island
+Beloved Beggar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Beloved Beggar)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Graveyard.Beloved Beggar.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Generous Soul.Power = 4
+Bot1.Battlefield.Generous Soul.Toughness = 4
+Bot1.Battlefield.Generous Soul.Keywords = Flying; Vigilance

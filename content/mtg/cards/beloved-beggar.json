@@ -1,0 +1,22 @@
+{
+  "name": "Beloved Beggar",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Peasant",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Disturb {4}{W}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Generous Soul",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Spirit",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Flying, vigilance\nIf Generous Soul would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying",
+      "Vigilance"
+    ]
+  }
+}
