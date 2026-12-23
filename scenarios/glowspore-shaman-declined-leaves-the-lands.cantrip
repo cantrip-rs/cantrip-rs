@@ -1,0 +1,47 @@
+# Glowspore Shaman: mill three, then a land card from the graveyard may go on top. Bot1 declines, so the milled Plains and
+# Mountain stay in the graveyard with the Lightning Bolt. The library count (9) shows exactly three were milled, none put back.
+
+[Bot1 Deck]
+Swamp
+Forest
+Glowspore Shaman
+Lightning Bolt
+Grizzly Bears
+Memnite
+Ornithopter
+Island
+Plains
+Lightning Bolt
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glowspore Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Grizzly Bears; Memnite; Ornithopter; Island
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 9
+Bot1.Battlefield.Glowspore Shaman.Power = 3
+Bot1.Battlefield.Glowspore Shaman.Toughness = 1
+Bot2.Graveyard.Count = 1

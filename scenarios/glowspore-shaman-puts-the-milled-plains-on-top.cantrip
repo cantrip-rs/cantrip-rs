@@ -1,0 +1,49 @@
+# Glowspore Shaman: "mill three cards. You may put a land card from your graveyard on top of your library." The milled cards are a
+# Plains, a Lightning Bolt and a Mountain. The Bolt is refused (no land), and so are both lands together ("a land card" is one). The
+# Plains goes on top of the library (10 cards, so exactly three were milled) and is the card Bot1 draws on turn 5.
+
+[Bot1 Deck]
+Swamp
+Forest
+Glowspore Shaman
+Lightning Bolt
+Grizzly Bears
+Memnite
+Ornithopter
+Island
+Plains
+Lightning Bolt
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glowspore Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Plains; Mountain)
+Bot1.Choose(Plains)
+? Bot1.Library.Count = 10
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Grizzly Bears; Memnite; Ornithopter; Island; Plains
+Bot1.Graveyard = Mountain; Lightning Bolt
+Bot1.Library.Count = 9
+Bot1.Battlefield.Glowspore Shaman.Power = 3
+Bot1.Battlefield.Glowspore Shaman.Toughness = 1
