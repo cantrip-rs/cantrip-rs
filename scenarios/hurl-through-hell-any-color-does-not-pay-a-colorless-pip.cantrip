@@ -1,0 +1,65 @@
+# Hurl Through Hell: "you may spend mana as though it were mana of any color to cast that spell" - colorless is not a color (CR 105.1), so
+# the {C} of It That Heralds the End ({1}{C}) needs colorless mana (CR 107.4c). Bot1 exiles it on turn 3 and on turn 5 is refused with
+# Mox Pearl's white, Mox Ruby's red and a Swamp; then it casts Sol Ring, whose {C} pays for it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hurl Through Hell
+Sol Ring
+Island x15
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+It That Heralds the End
+Swamp x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.It That Heralds the End.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hurl Through Hell.Cast(Bot2.Battlefield.It That Heralds the End)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.It That Heralds the End.Cast(Mana: short)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.It That Heralds the End.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.It That Heralds the End.Power = 2
+Bot2.Battlefield = Mox Jet; Sol Ring
+Exile.Count = 0

@@ -1,0 +1,72 @@
+# Hurl Through Hell on turn 3: Black Lotus (three black) and Mox Ruby pay {2}{B}{R} for it, and Bot1 cannot target its own Swamp (not a creature).
+# Hurl exiles Bot2's Blacksnag Buzzard. On turn 5 Bot1 casts the Buzzard from exile for {2}{B}: its {B} pip is paid with Mox Pearl's white
+# (spend as though any color), and generic with Mox Ruby's red and Plains' white. Expect the Buzzard on Bot1's battlefield, Bot2 at 20.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hurl Through Hell
+Plains
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Blacksnag Buzzard
+Swamp x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Blacksnag Buzzard.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Hurl Through Hell.Cast(Bot1.Battlefield.Swamp)
+Bot1.Hand.Hurl Through Hell.Cast(Bot2.Battlefield.Blacksnag Buzzard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Exile.Blacksnag Buzzard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blacksnag Buzzard.Power = 2
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Black Lotus
+Exile.Count = 0
+Bot1.Graveyard = Hurl Through Hell; Black Lotus
