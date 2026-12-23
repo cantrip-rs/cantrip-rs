@@ -1,0 +1,41 @@
+# Tithe Taker taxes "your opponents" only. On its own turn, with no mana left, Bot1 still casts Memnite and Mishra's Bauble for
+# {0} and activates the Bauble for no mana.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Tithe Taker
+Memnite
+Mishra's Bauble
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Tithe Taker.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Target: Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Island; Memnite; Mox Pearl; Tithe Taker
+Bot1.Graveyard = Mishra's Bauble
+Stack.Count = 0

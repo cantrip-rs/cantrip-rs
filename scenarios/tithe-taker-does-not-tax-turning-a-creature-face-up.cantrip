@@ -1,0 +1,50 @@
+# Turning a face-down creature face up is a special action, not an activated ability (CR 116.2b), so Tithe Taker does not tax
+# it: on Bot1's turn Bot2, whose only mana source is gone, turns up Zombie Cutthroat for its morph cost of 5 life and nothing
+# more.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Tithe Taker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Zombie Cutthroat
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Tithe Taker.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.#1.Activate(Ability: morph cost)
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot2.Battlefield = Zombie Cutthroat
+Bot2.Battlefield.Zombie Cutthroat.Power = 3
