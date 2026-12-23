@@ -1,0 +1,51 @@
+# Bot2's Memnite deals combat damage to Bot1 and Witch-king of Angmar triggers; with the trigger on the stack Bot1 kills Memnite with
+# Lightning Bolt. As the trigger resolves no creature Bot2 controls dealt Bot1 combat damage, Bot2's Ornithopter included, so nothing is
+# sacrificed, and the Ring tempts Bot1 all the same (CR 608.2c, 701.54a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Witch-king of Angmar
+Lightning Bolt
+Swamp x11
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Witch-king of Angmar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Count: 0)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose()
+Bot1.Choose(Witch-king of Angmar)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Battlefield = Ornithopter
+Bot1.RingTempted = 1
+Bot1.Battlefield.Witch-king of Angmar.RingBearer = true
