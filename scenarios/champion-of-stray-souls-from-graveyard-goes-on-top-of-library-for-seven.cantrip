@@ -1,0 +1,91 @@
+# Champion of Stray Souls: "{5}{B}{B}: Put this card from your graveyard on top of your library." Bot1 casts Champion on turn 11 with
+# six Swamps. Bot2's two Lightning Bolts kill it on turn 12 (3 + 3 damage to a 4/4). From the graveyard, its ability costs seven mana,
+# which Bot1 has on turn 13 with the seventh Swamp. Champion is then on top of the library, so Bot1 draws it on turn 15 and casts it.
+
+[Bot1 Deck]
+Swamp x2
+Champion of Stray Souls
+Swamp x10
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Champion of Stray Souls.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Champion of Stray Souls)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Champion of Stray Souls)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Champion of Stray Souls
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Graveyard.Champion of Stray Souls.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Battlefield.Swamp#7.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 0
+? Bot1.Mana =
+[T15 Bot1.Main1]
+Bot1.Hand.Champion of Stray Souls.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Mana =
