@@ -186,7 +186,7 @@ pub(crate) fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
     // value") is announced by no one: the cast pays the generic mana it comes to, and the total contains {X} (below).
     let instead_x = instead.is_some_and(|c| c.x_defined);
@@ -259,6 +259,7 @@ pub(crate) fn cast(
     let way_x = cost.mana.x;
     cost = cost.try_plus_life(u32::from(life)).ok_or(Stop::Cancel)?;
     cost.mana.generic += more;
+    cost.mana = cost.mana.plus(&added);
 
     // CR 601.2a: the card moves to the stack first. Its permanent remains prepared until the copy becomes cast
     // (CR 723.3c, 601.2i), including while its costs are paid.

@@ -164,6 +164,9 @@ pub struct CastTerms {
     pub any_color: bool,
     /// Generic mana added to its cost (CR 601.2f).
     pub more: u32,
+    /// Mana added to its cost beside `more`, its colors included (CR 118.8, 601.2f): "by paying {R}{R} in addition to its other
+    /// costs" (Ogre Battlecaster). It is owed whatever the spell is cast for, and is no part of its mana cost.
+    pub added: ManaCost,
     /// Generic mana taken off what an {X} in `instead` adds, as X is announced and before anything increases the cost, never
     /// below nothing (CR 107.3a, 118.7a): what a reduction of a cost paid instead leaves for X once the cost's own generic
     /// mana is gone (Aminatou, Veil Piercer's "its mana cost reduced by {4}" on The Meathook Massacre).
