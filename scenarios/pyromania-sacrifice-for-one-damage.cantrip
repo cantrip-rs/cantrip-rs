@@ -1,0 +1,45 @@
+# Pyromania ({2}{R}): its second ability, "{1}{R}, Sacrifice this enchantment: It deals 1 damage to any target.", is used
+# on turn 3. Mox Ruby and Mox Pearl pay {1}{R}, the enchantment is sacrificed, and 1 damage goes to Bot2 (20 - 1 = 19).
+# Its first ability is not used (CR 602.2, 701.21a, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Pyromania
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyromania.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pyromania.Activate(Bot2; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Pyromania
