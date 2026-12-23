@@ -1,0 +1,16 @@
+{
+  "name": "Invasion of Kylem",
+  "manaCost": "{2}{R}{W}",
+  "type": "Battle — Siege",
+  "defense": 5,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, up to two target creatures each get +2/+0 and gain vigilance and haste until end of turn.",
+  "backFace": {
+    "name": "Valor's Reach Tag Team",
+    "colorIndicator": [
+      "Red",
+      "White"
+    ],
+    "type": "Sorcery",
+    "oracleText": "Create two 3/2 red and white Warrior creature tokens with \"Whenever this token and at least one other creature token attack, put a +1/+1 counter on this token.\""
+  }
+}

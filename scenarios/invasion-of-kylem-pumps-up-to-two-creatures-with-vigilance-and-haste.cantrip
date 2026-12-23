@@ -1,0 +1,72 @@
+# Invasion of Kylem: up to two target creatures each get +2/+0 and gain vigilance and haste until end of turn (CR 611.2a).
+# Three targets, or a noncreature, are refused. Memnite and Ornithopter, both cast this turn, attack for 3 and 2 and stay
+# untapped; by the next turn the effect is over. A second Siege is given no target at all. Four mana with no white do not
+# pay {2}{R}{W}.
+
+[Bot1 Deck]
+Invasion of Kylem
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Memnite
+Ornithopter
+Plains
+Invasion of Kylem
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Invasion of Kylem.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Invasion of Kylem.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste; Vigilance
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Attack(Memnite; Ornithopter > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Invasion of Kylem.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Invasion of Kylem#2.Counters.Defense = 5
