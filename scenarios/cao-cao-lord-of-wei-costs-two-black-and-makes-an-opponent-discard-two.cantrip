@@ -1,0 +1,45 @@
+# Cao Cao, Lord of Wei costs {3}{B}{B}: five untapped sources of which only the Swamp is black are not enough, and with Mox Jet
+# the five mana are exact. In Bot1's main phase of turn 3 the ability makes Bot2 discard two cards of Bot2's choice (CR 701.9a).
+[Bot1 Deck]
+Cao Cao, Lord of Wei
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cao Cao, Lord of Wei.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cao Cao, Lord of Wei.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cao Cao, Lord of Wei.Activate(Bot2)
+? Step = Main1
+? Bot1.Battlefield.Cao Cao, Lord of Wei.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Unsummon)
+? Bot2.Graveyard = Unsummon; Shock
+? Bot2.Hand.Count = 5
