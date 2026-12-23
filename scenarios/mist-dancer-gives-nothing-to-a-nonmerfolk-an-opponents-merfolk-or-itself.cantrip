@@ -1,0 +1,71 @@
+# Encore {5}{U}{U} (CR 702.141a), two players: Mox Jet pays for Entomb, which puts Mist Dancer into Bot1's graveyard, and Bot1 casts
+# Memnite. Bot2 casts Merfolk Looter on turn 2. On turn 3 three Black Lotus make nine blue mana, seven for the encore. The token gives
+# nothing to Memnite, which is no Merfolk, to the Looter, which Bot1 does not control, or to itself: it is a 3/3 with its own flying.
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Island
+Mist Dancer
+Island x18
+
+[Bot2 Deck]
+Lotus Petal
+Merfolk Looter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Mist Dancer)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk Looter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Mist Dancer.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mist Dancer
+? Stack.Count = 0
+? Bot1.Battlefield.Mist Dancer.Keywords = Flying; Haste
+? Bot1.Battlefield.Mist Dancer.Power = 3
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Merfolk Looter.Power = 1
+? Bot2.Battlefield.Merfolk Looter.Keywords = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mist Dancer > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Mist Dancer
+Bot1.Battlefield.Mist Dancer = (absent)

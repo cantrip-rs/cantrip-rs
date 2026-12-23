@@ -1,0 +1,78 @@
+# Encore {5}{U}{U} (CR 702.141a), three players: Mox Jet pays for Entomb, which puts Mist Dancer into Bot1's graveyard. Bot1 casts
+# Atlantean Skirmisher (1/2 Merfolk, {1}{U}) first; three Black Lotus then give nine blue mana: two for the Skirmisher and seven for
+# the encore. Each token is a Merfolk, so each gives the other +1/+0 and flying: each token is 4/3 flying. The Skirmisher gets +1/+0
+# from each token, so it is 3/2 with flying. The tokens attack each opponent for four.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Atlantean Skirmisher
+Island
+Island
+Mist Dancer
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Mist Dancer)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Atlantean Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Mist Dancer.Activate(Ability: Encore)
+? Exile = Mist Dancer
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mist Dancer#1.Token = true
+? Bot1.Battlefield.Mist Dancer#2.Token = true
+? Bot1.Battlefield.Mist Dancer#1.Power = 4
+? Bot1.Battlefield.Mist Dancer#2.Power = 4
+? Bot1.Battlefield.Atlantean Skirmisher.Power = 3
+? Bot1.Battlefield.Atlantean Skirmisher.Toughness = 2
+? Bot1.Battlefield.Mist Dancer#1.Toughness = 3
+? Bot1.Battlefield.Mist Dancer#2.Toughness = 3
+? Bot1.Battlefield.Atlantean Skirmisher.Keywords = Flying
+? Bot1.Battlefield.Mist Dancer#1.Keywords = Flying; Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Mist Dancer#1 > Bot2; Mist Dancer#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+? Bot3.Life = 16
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Mist Dancer = (absent)
+
+[Expect]
+Exile = Mist Dancer
+Bot2.Life = 16
+Bot3.Life = 16
