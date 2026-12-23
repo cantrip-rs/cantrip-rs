@@ -536,6 +536,7 @@ mod tests {
             "Beast, Erudite Aerialist | Beast | rn, he has flying. / Whenever [Beast] deals combat damage to  | name",
             "Camel | Camel | not in its text | -",
             "Cockatrice | Cockatrice | not in its text | -",
+            "Coward | Coward | ock this turn and becomes a [Coward] in addition to its othe | type",
             "Forest | Forest | not in its text | -",
             "Homarid | Homarid | not in its text | -",
             "Island | Island | not in its text | -",
@@ -571,10 +572,10 @@ mod tests {
         ];
         let found = own_names(true);
         assert_eq!(found, DECIDED, "\n{}\n", found.join("\n"));
-        // Of every card's own one-word names, wherever its text says them, only those two are types.
+        // Of every card's own one-word names, wherever its text says them, only those three are types.
         let every = own_names(false);
         let types: Vec<&String> = every.iter().filter(|line| line.ends_with("| type")).collect();
-        assert_eq!(types.len(), 2, "{types:#?}");
+        assert_eq!(types.len(), 3, "{types:#?}");
         assert!(every.len() > 700, "{}", every.len());
 
         let cards = crate::cards();
