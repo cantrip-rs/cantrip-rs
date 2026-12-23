@@ -1,0 +1,74 @@
+# Topography Tracker and a creature that has left the battlefield (CR 701.44c, the rulings): Bot2 kills Emissary of Sunrise with its explore on the
+# stack. It still explores, as a creature Bot1 controlled, so the Tracker makes it two explores: the Swamp to the hand, then the Lightning Bolt,
+# which gives nobody a counter and which Bot1 puts into the graveyard. "Whenever a creature you control explores" of Wildgrowth Walker triggers for
+# each: two counters and 6 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Topography Tracker
+Wildgrowth Walker
+Emissary of Sunrise
+Island
+Swamp
+Lightning Bolt
+Forest
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Topography Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wildgrowth Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Emissary of Sunrise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Emissary of Sunrise)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Emissary of Sunrise; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Triggers(Wildgrowth Walker; Wildgrowth Walker)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Revealed = Swamp; Lightning Bolt
+Bot1.Hand = Island; Swamp
+Bot1.Graveyard = Lightning Bolt; Emissary of Sunrise; Black Lotus
+Bot1.Battlefield.Wildgrowth Walker.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Topography Tracker.Counters.PlusOnePlusOne = (absent)
+Bot1.Life = 26
+Stack.Count = 0
