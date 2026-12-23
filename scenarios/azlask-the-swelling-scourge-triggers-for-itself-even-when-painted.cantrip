@@ -1,0 +1,59 @@
+# Azlask, the Swelling Scourge: "Whenever Azlask or another colorless creature you control dies". Painter's Servant, blue chosen,
+# makes everything blue, so when Bot2's Wrath of God destroys all of Bot1's creatures, Memnite and the Servant were not colorless
+# as they last were (CR 603.10a) and give nothing. Azlask is named by its own ability and needs no color: one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Azlask, the Swelling Scourge
+Memnite
+Painter's Servant
+Island x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Wrath of God
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Azlask, the Swelling Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Memnite.Colors = Blue
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Experience = 1
