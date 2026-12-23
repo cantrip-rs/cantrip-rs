@@ -1,0 +1,42 @@
+# Sphinx of Enlightenment: "Flying." Two Black Lotus (blue) pay {4}{U}{U} on turn 1. Bot2 casts Grizzly Bears on turn 2 with its own Lotus. On
+# turn 3 the Sphinx attacks for 5 and Bears cannot block it: Bot2 goes to 15.
+
+[Bot1 Deck]
+Black Lotus x2
+Sphinx of Enlightenment
+Island x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of Enlightenment.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sphinx of Enlightenment > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears#1 > Sphinx of Enlightenment)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Count = 1
