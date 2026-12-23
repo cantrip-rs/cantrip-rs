@@ -1,0 +1,51 @@
+# In a game of three Bot1 counters Bot2's Memnite and clashes with Bot3: "that spell's controller" who mills four cards is Bot2, not the
+# player clashed with.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Broken Ambitions
+Island x5
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Memnite
+Island x7
+Shock
+Swamp
+Plains
+Forest
+Mountain
+
+[Bot3 Deck]
+Island x7
+Shock
+Swamp
+Plains
+Forest
+Mountain
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Broken Ambitions.Cast(Stack.Memnite; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+Bot1.ChoosePlayer(Bot3)
+Bot3.Decline
+Bot1.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Forest; Plains; Swamp; Shock; Memnite
+Bot3.Graveyard.Count = 0
+Bot3.Library.Count = 5
