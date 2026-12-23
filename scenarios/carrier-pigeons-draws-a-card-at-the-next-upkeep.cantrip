@@ -1,0 +1,41 @@
+# Carrier Pigeons: "When this creature enters, draw a card at the beginning of the next turn's upkeep." Cast on turn 1 for {3}{W} off Black Lotus
+# (three white) and Mox Pearl (CR 603.6a). Entering draws nothing; the delayed draw waits for the next upkeep, Bot2's on turn 2, where Bot1
+# draws the Lightning Bolt (CR 603.7b, 121.1). Bot1 does not draw again until its own turn 3.
+
+[Bot1 Deck]
+Carrier Pigeons
+Black Lotus
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Shock
+Forest x10
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carrier Pigeons.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 7
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Battlefield = Carrier Pigeons; Mox Pearl
+Bot1.Hand = Plains; Plains; Plains; Plains; Lightning Bolt
