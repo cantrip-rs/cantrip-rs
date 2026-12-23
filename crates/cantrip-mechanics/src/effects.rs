@@ -944,6 +944,16 @@ pub fn plus_one_counters_on_target<const N: i32>(g: &mut dyn Game, item: &StackI
     Ok(())
 }
 
+/// "Put N [kind] counters on target [creature]" (CR 122.1, 608.2b) for a kind other than +1/+1, the first target still legal on
+/// resolution; with none chosen or none legal nothing is put on. `KIND` is `CounterKind::X as usize`. Perrie, the
+/// Pulverizer and Singer of Swift Rivers (shield), Alchemist's Assistant (lifelink), Lyna, Veil of Vengeance (shadow) and Armor
+/// Thrull (+1/+2) print it.
+pub fn put_counters_on_target<const KIND: usize, const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.add_counters(object, CounterKind::ALL[KIND], N);
+    Ok(())
+}
+
 /// "Distribute N +1/+1 counters among [one or more target creatures]" (CR 601.2d, 122.1): each target its share, fixed as
 /// the spell or ability was put on the stack, a target illegal as it resolves left out with its share (CR 608.2b; the
 /// rulings of Jade Seedstones and The Earth Crystal). Jade Seedstones, Elusive Otter's Grove's Bounty, The Earth
