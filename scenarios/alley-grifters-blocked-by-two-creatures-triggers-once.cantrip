@@ -1,0 +1,36 @@
+# Alley Grifters is blocked by two creatures. "Whenever this creature becomes blocked" triggers once per combat however
+# many creatures block it (CR 509.3c), so one ability is on the stack and Bot2 discards a card of its choice once.
+
+[Bot1 Deck]
+Black Lotus
+Alley Grifters
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Alley Grifters.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Alley Grifters > Bot2)
+Bot2.Block(Memnite#1 > Alley Grifters; Memnite#2 > Alley Grifters)
+? Stack.Count = 1
+? Bot2.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Stack.Count = 0
+? Bot2.Hand.Count = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 5
