@@ -1,0 +1,8 @@
+{
+  "name": "Cyclops Gladiator",
+  "manaCost": "{1}{R}{R}{R}",
+  "type": "Creature — Cyclops Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, you may have it deal damage equal to its power to target creature defending player controls. If you do, that creature deals damage equal to its power to this creature."
+}
