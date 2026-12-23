@@ -1,0 +1,69 @@
+# Somnophore ({2}{U}{U}, 2/2 flying) (CR 509.1b, 702.9): Grizzly Bears has no flying or reach, so it cannot block Somnophore. Somnophore
+# attacks on turn 9 (20 to 18), the block is refused, and its trigger taps Grizzly Bears, which stays tapped while Somnophore remains.
+
+[Bot1 Deck]
+Island x4
+Somnophore
+Island x20
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Somnophore.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Somnophore > Bot2)
+! Bot2.Block(Grizzly Bears > Somnophore)
+[T9 Bot1.CombatDamage]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears.Tapped = true
