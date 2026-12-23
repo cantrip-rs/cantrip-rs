@@ -1,0 +1,11 @@
+{
+  "name": "Dream Thief",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, draw a card if you've cast another blue spell this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
