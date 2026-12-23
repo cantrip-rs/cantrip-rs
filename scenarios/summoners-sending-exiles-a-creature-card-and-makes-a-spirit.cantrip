@@ -1,0 +1,56 @@
+# Summoner's Sending: "At the beginning of your end step, you may exile target creature card from a graveyard. If you do, create a 1/1 white
+# Spirit creature token with flying." Bot2's Ornithopter (mana value 0) dies to Bot1's Lightning Bolt on turn 5. Bot1 accepts at its end step:
+# the Ornithopter is exiled and Bot1 gets a 1/1 white flying Spirit with no +1/+1 counter.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mox Ruby
+Summoner's Sending
+Lightning Bolt
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Summoner's Sending.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Exile = Ornithopter
+Stack.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = White
