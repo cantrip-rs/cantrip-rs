@@ -1,0 +1,50 @@
+# Impromptu Raid: "{2}{R/G}: Reveal the top card of your library. If it isn't a creature card, put it into your graveyard." Turn 1 casts
+# the Raid with five mana (Forest and four moxen; no red source is among them). On turn 3 the activation is paid with three green-only
+# sources (two Forests and Mox Emerald), so the hybrid symbol is paid green. Line 9, Instant Ramen, is an artifact that is not a creature
+# card: it goes to the graveyard, not the battlefield.
+
+[Bot1 Deck]
+Impromptu Raid
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest
+Forest
+Island
+Instant Ramen
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Impromptu Raid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Impromptu Raid.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Instant Ramen
+Bot1.Hand = Island
+Bot1.Battlefield.Count = 7

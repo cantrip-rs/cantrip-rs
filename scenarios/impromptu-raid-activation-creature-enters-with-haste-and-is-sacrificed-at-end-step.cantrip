@@ -1,0 +1,63 @@
+# Impromptu Raid {3}{R/G}: "{2}{R/G}: Reveal the top card of your library. If it isn't a creature card, put it into your graveyard.
+# Otherwise, put that card onto the battlefield. That creature gains haste. Sacrifice it at the beginning of the next end step."
+# Turn 1 casts the Raid off a Mountain and five moxen (four of the six mana). Bot1's turn-3 draw step draws line 8 (an Island), so
+# the activation in the turn-3 main phase reveals Juggernaut (line 9): it enters, gains haste, and attacks (Bot2 20 -> 15), and it
+# is sacrificed at the turn-3 end step, so it is in the graveyard.
+
+[Bot1 Deck]
+Impromptu Raid
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Island
+Juggernaut
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Impromptu Raid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Impromptu Raid.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Attack(Juggernaut > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Juggernaut
+Bot1.Revealed = Juggernaut
