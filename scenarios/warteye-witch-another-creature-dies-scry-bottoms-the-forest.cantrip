@@ -1,0 +1,52 @@
+# Warteye Witch stays on the battlefield while Bot1's Ornithopter dies to Lightning Bolt on turn 5: "another creature you control"
+# is enough for the scry 1 (CR 701.22a). Bot1 puts the Forest on the bottom, so the top becomes the Plains. Library 15.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Ornithopter
+Warteye Witch
+Mountain
+Lightning Bolt
+Forest
+Island
+Swamp
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Warteye Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Warteye Witch.Toughness = 2
+Bot1.Graveyard = Ornithopter; Lightning Bolt
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 15

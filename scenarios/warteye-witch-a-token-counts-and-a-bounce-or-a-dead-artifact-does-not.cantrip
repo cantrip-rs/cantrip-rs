@@ -1,0 +1,60 @@
+# Warteye Witch: "Whenever this creature or another creature you control dies, scry 1." Bot1's Black Lotus, an artifact that is
+# no creature, is sacrificed on turn 3 and nothing triggers; Ornithopter goes back to hand with Unsummon, which is not dying,
+# and nothing triggers (CR 700.4). On turn 7 a Goblin token dies to Shock: a token is a creature that died like any other (CR
+# 111.7), and the scry bottoms the Plains.
+[Bot1 Deck]
+Black Lotus
+Warteye Witch
+Ornithopter
+Black Lotus
+Dragon Fodder
+Mox Sapphire
+Unsummon
+Mox Ruby
+Shock
+Forest
+Plains
+Swamp
+Island x12
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Warteye Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Plains)
+[Expect]
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 14
