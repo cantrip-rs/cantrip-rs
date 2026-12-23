@@ -1,0 +1,63 @@
+# Blossom Prancer has reach, so it can block Wind Drake (flying) on T4 (CR 702.17b). Blossom takes nothing on T1 and gains 4 life (Bot1 at 24);
+# the block deals 4 to the Drake, which dies, and nothing reaches Bot1.
+[Bot1 Deck]
+Blossom Prancer
+Black Lotus
+Mox Sapphire
+Mox Jet
+Forest
+Island
+Island
+Island
+Mountain
+Forest
+Plains
+Mox Ruby
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Blossom Prancer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Island; Mountain; Forest; Plains; Mox Ruby)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake)
+Bot1.Block(Blossom Prancer > Wind Drake)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Battlefield.Wind Drake = (absent)

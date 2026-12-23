@@ -1,0 +1,46 @@
+# Blossom Prancer: Bot1 takes Memnite (a creature) from the top five, so the "gain 4 life" half does not happen. Life stays at 20.
+# The other four go to the bottom; the library goes from ten cards to nine.
+
+[Bot1 Deck]
+Blossom Prancer
+Black Lotus
+Mox Sapphire
+Mox Jet
+Forest
+Island
+Island
+Memnite
+Island
+Mountain
+Forest
+Hill Giant
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Blossom Prancer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Memnite | Island; Mountain; Forest; Hill Giant)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Memnite.Power = 1
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 9
