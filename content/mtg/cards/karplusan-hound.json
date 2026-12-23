@@ -1,0 +1,8 @@
+{
+  "name": "Karplusan Hound",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dog",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, if you control a Chandra planeswalker, this creature deals 2 damage to any target."
+}

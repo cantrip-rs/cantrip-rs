@@ -1,0 +1,27 @@
+# No Chandra planeswalker is on the battlefield, so the intervening "if" is false and the attack trigger does not go on the stack (CR 603.4).
+# Hound deals only its 3 combat damage: Bot2 goes from 20 to 17.
+[Bot1 Deck]
+Black Lotus
+Mountain
+Karplusan Hound
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Karplusan Hound.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Karplusan Hound)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

@@ -1,0 +1,56 @@
+# Karplusan Hound: Chandra, Torch of Defiance is on the battlefield as the Hound attacks, so the trigger goes on the stack with
+# Bot2 as its target. Bot2 returns Chandra to hand with Boomerang in response, so "if you control a Chandra planeswalker" is false
+# as the trigger would resolve and it does nothing (CR 603.4). Bot2 takes only the 3 combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Karplusan Hound
+Mox Ruby
+Mox Jet
+Chandra, Torch of Defiance
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Boomerang
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Karplusan Hound.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chandra, Torch of Defiance.Cast
+Bot1.Attack(Karplusan Hound > Bot2)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Chandra, Torch of Defiance)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

@@ -1,0 +1,41 @@
+# "If you control a Chandra planeswalker, this creature deals 2 damage to any target": Chandra, Torch of Defiance is on the battlefield when
+# Hound attacks, so the intervening "if" is met; "any target" refuses Mox Jet and Bot1 targets Bot2 for 2. Hound's 3 combat damage is unblocked: Bot2 goes from 20 to 15
+# (CR 603.4, 115.1, 120.3).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Karplusan Hound
+Mox Ruby
+Mox Jet
+Chandra, Torch of Defiance
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Karplusan Hound.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chandra, Torch of Defiance.Cast
+Bot1.Attack(Karplusan Hound)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
