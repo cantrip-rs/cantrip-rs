@@ -58,6 +58,8 @@ fn play_condition_holds(cx: &Cx, player: PlayerId, when: PlayCondition) -> bool 
             .any(|r| matches!(r.event, Event::CountersPut { object: o, kind: k, by, .. } if o == object && k == kind && by == player)),
         // "During your turn" (CR 500.1): the player is the turn's active player, asked as the card would be cast.
         PlayCondition::DuringYourTurn => cx.s().turn.active == player,
+        // Asked before the card itself is cast (CR 601.2i), so a spell cast is another spell.
+        PlayCondition::CastASpellThisTurn => cx.history().casts_by(player).next().is_some(),
     }
 }
 
