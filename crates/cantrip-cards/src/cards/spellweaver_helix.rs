@@ -21,10 +21,10 @@ fn may_exile_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// "Whenever a player casts a card, if it has the same name as one of the cards exiled with this artifact" (CR 603.2, 603.4, 201.2):
-/// any player, from anywhere; a copy that is cast is no card (CR 707.12). The card of that name is kept for "the other".
+/// any player, from anywhere; a copy that is cast is no card (CR 108.2, 707.12).
 fn a_card_with_an_exiled_cards_name_is_cast(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     let Event::SpellCast { spell, .. } = event else { return None };
-    if q.obj(*spell).token {
+    if !q.obj(*spell).is_card() {
         return None;
     }
     let named = q.exiled_with(q.linked_to(asker)).into_iter().find(|&card| same_name(q, *spell, card))?;

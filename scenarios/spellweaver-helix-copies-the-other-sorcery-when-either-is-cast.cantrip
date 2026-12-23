@@ -37,6 +37,7 @@ Bot2.Battlefield.Swamp.Activate
 Bot2.Hand.Sign in Blood.Cast(Bot1)
 Bot1.Accept
 Bot1.Accept
+? Stack = Dragon Fodder; Sign in Blood
 [T2 Bot2.Main2]
 
 [Expect]
