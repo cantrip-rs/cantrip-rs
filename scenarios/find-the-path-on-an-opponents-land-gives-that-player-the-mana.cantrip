@@ -1,0 +1,29 @@
+# Find the Path on Bot2's Maze of Ith: Bot1 ventures, and Bot2, who controls the land, gets the {G}{G} (CR 113.8).
+
+[Bot1 Deck]
+Black Lotus
+Find the Path
+Island x30
+
+[Bot2 Deck]
+Maze of Ith
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Maze of Ith.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Find the Path.Cast(Bot2.Battlefield.Maze of Ith)
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Maze of Ith.Activate(Ability: Add {G}{G})
+[T4 Bot2.Main1]
+Bot2.Battlefield.Maze of Ith.Activate(Ability: Add {G}{G})
+? Bot2.Mana = {G}{G}
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot2.Dungeon = (absent)
