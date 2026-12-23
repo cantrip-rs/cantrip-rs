@@ -1,0 +1,6 @@
+{
+  "name": "Stone of Erech",
+  "manaCost": "{1}",
+  "type": "Legendary Artifact",
+  "oracleText": "If a creature an opponent controls would die, exile it instead.\n{2}, {T}, Sacrifice Stone of Erech: Exile target player's graveyard. Draw a card."
+}
