@@ -54,6 +54,7 @@ fn keyword_abilities() -> Vec<(&'static str, &'static str)> {
         (text(evoke::GIVEN_SACRIFICE), "evoke"),
         (text(blitz::DELAYED[0]), "blitz"),
         (text(blitz::DELAYED[1]), "blitz"),
+        (text(encore::SACRIFICE), "encore"),
     ]
 }
 

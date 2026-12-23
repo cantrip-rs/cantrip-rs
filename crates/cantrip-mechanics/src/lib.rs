@@ -145,6 +145,7 @@ pub mod rooms;
 pub mod undaunted;
 pub mod unleash;
 pub mod embalm;
+pub mod encore;
 pub(crate) mod copy_from_graveyard;
 pub mod undying;
 pub(crate) mod returns_with_counter;

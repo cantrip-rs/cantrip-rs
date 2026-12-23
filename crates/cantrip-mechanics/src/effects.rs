@@ -4004,7 +4004,7 @@ pub fn gain_lifelink_until_end_of_turn(g: &mut dyn Game, source: ObjectId, targe
 
 /// "It gains haste" with no duration (CR 611.2a, 613.1f): a layer 6 keyword for as long as the object stays the object it is
 /// (a new one, CR 400.7, has none). Anzrag's Rampage, Sneak Attack, Through the Breach, Emperor of Bones, Goryo's Vengeance,
-/// Earthbend, unearth and Chandra, Acolyte of Flame print it.
+/// Earthbend, unearth, encore and Chandra, Acolyte of Flame print it.
 pub fn gain_haste(g: &mut dyn Game, source: ObjectId, object: ObjectId) {
     g.add_effect(source, object, EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste])), Duration::Indefinite);
 }
