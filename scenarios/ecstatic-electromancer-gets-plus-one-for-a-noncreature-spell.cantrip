@@ -1,0 +1,27 @@
+# Ecstatic Electromancer (2/3): prowess. Bot1 casts Black Lotus (blue) and pays {1}{U/R}{U/R} for the Electromancer, declining its discard on
+# entering. Casting the second Black Lotus, a noncreature spell, gives prowess +1/+1 until end of turn: 3/4.
+
+[Bot1 Deck]
+Black Lotus x2
+Ecstatic Electromancer
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ecstatic Electromancer.Cast
+Bot1.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ecstatic Electromancer.Power = 3
+Bot1.Battlefield.Ecstatic Electromancer.Toughness = 4

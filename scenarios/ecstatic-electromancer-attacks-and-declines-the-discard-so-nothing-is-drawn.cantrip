@@ -1,0 +1,31 @@
+# Ecstatic Electromancer: Bot1 chooses no card on entering, then on turn 3 chooses no card on attacking, so nothing is discarded and
+# the Shock drawn on turn 3 is kept: six cards in hand. The Lotus is the only card in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Ecstatic Electromancer
+Island x5
+Shock
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ecstatic Electromancer.Cast
+Bot1.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ecstatic Electromancer > Bot2)
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1
