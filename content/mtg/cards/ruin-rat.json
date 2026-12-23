@@ -1,0 +1,11 @@
+{
+  "name": "Ruin Rat",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhen this creature dies, exile target card from an opponent's graveyard.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
