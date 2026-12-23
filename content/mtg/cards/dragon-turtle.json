@@ -1,0 +1,11 @@
+{
+  "name": "Dragon Turtle",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Dragon Turtle",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flash\nDrag Below — When this creature enters, tap it and up to one target creature an opponent controls. They don't untap during their controllers' next untap steps.",
+  "keywords": [
+    "Flash"
+  ]
+}
