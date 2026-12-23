@@ -1,0 +1,6 @@
+{
+  "name": "Case of the Shifting Visage",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment — Case",
+  "oracleText": "At the beginning of your upkeep, surveil 1.\nTo solve — There are fifteen or more cards in your graveyard. (If unsolved, solve at the beginning of your end step.)\nSolved — Whenever you cast a nonlegendary creature spell, copy that spell. (The copy becomes a token.)"
+}
