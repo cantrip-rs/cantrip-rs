@@ -1,0 +1,35 @@
+# Molten Vortex ({R}): "{R}, Discard a land card: This enchantment deals 2 damage to any target." Bot1 casts it on turn 1
+# with Mox Ruby's R. On turn 3 Mox Ruby pays {R} and an Island is discarded as the land card, so 2 damage goes to Bot2 (20
+# - 2 = 18) (CR 602.2, 701.9a, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Molten Vortex
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Molten Vortex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Molten Vortex.Activate(Bot2)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Island
