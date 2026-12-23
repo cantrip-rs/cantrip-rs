@@ -1,0 +1,8 @@
+{
+  "name": "Senate Guildmage",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: You gain 2 life.\n{U}, {T}: Draw a card, then discard a card."
+}

@@ -1,0 +1,31 @@
+# Senate Guildmage: "{W}, {T}: You gain 2 life." On turn 3 it is refused with {U} alone. With {U}{W} it is activated, the {U}
+# is left over, and Bot1 goes from 20 to 22.
+
+[Bot1 Deck]
+Black Lotus
+Senate Guildmage
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senate Guildmage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Senate Guildmage.Activate(Ability: {W}; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Senate Guildmage.Activate(Ability: {W})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Senate Guildmage.Tapped = true

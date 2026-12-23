@@ -1,0 +1,36 @@
+# Senate Guildmage: "{U}, {T}: Draw a card, then discard a card." On turn 3 it is refused with {W} alone. With {U} as well Bot1
+# draws the Mountain on top of its library and can discard that card: the draw comes first. The {W} is left over.
+
+[Bot1 Deck]
+Black Lotus
+Senate Guildmage
+Plains
+Island x5
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Senate Guildmage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Senate Guildmage.Activate(Ability: {U}; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Senate Guildmage.Activate(Ability: {U})
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Mountain; Black Lotus
+Bot1.Life = 20
+Bot1.Battlefield.Senate Guildmage.Tapped = true
