@@ -146,6 +146,18 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
             zones = zones.with(zone);
         }
     }
+    // "If [this] is in your graveyard", by whatever words name it, "or on the battlefield" being the battlefield besides (CR
+    // 113.6b, Firemane Angel).
+    if !put_into.contains(ZoneKind::Graveyard)
+        && let Some((before, after)) = text.split_once(" is in your graveyard")
+        && let subject = before.rsplit("if ").next().unwrap_or_default()
+        && itself(subject, subject.len(), name)
+    {
+        zones = zones.with(ZoneKind::Graveyard);
+        if after.starts_with(" or on the battlefield") {
+            zones = zones.with(ZoneKind::Battlefield);
+        }
+    }
     if zones == ZoneKinds::NONE { ON_THE_BATTLEFIELD } else { zones }
 }
 
@@ -168,6 +180,9 @@ fn the_reader_reads_the_printed_forms() {
         ("Whenever another card is put into a graveyard from anywhere, exile it.", "Planar Void", ON_THE_BATTLEFIELD),
         ("Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.", "Vengevine", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
+        ("At the beginning of your upkeep, if Firemane Angel is in your graveyard or on the battlefield, you may gain 1 life.", "Firemane Angel", ZoneKinds(IN_A_GRAVEYARD.0 | ON_THE_BATTLEFIELD.0)),
+        ("At the beginning of your upkeep, if Firemane Angel is in your graveyard, you may gain 1 life.", "Firemane Angel", IN_A_GRAVEYARD),
+        ("At the beginning of your upkeep, if your commander is in your graveyard or on the battlefield, you gain 1 life.", "Test", ON_THE_BATTLEFIELD),
         // CR 113.6m's exception: the condition puts the card into the graveyard, so it functions where it triggers from.
         ("When this creature dies, return this card from your graveyard to the battlefield.", "Test", ON_THE_BATTLEFIELD),
         ("When Test dies, return this card from your graveyard to your hand.", "Test", ON_THE_BATTLEFIELD),
