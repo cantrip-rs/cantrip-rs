@@ -1,0 +1,47 @@
+# Disciple of the Sun: "When this creature enters, return target permanent card with mana value 3 or less from your graveyard to your hand."
+# Turn 1: Mox Ruby and Lightning Bolt (cast at Bot2) leave no creature in the graveyard. Turn 3: Black Lotus pays for Disciple with two
+# Plains and is sacrificed, so it is the only permanent card in the graveyard (Lightning Bolt is not a permanent). Disciple returns it,
+# with no choice asked.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Lightning Bolt
+Disciple of the Sun
+Black Lotus
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Disciple of the Sun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Black Lotus
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Disciple of the Sun.Power = 3

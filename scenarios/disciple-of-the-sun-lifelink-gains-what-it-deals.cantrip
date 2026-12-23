@@ -1,0 +1,52 @@
+# Disciple of the Sun (3/3 lifelink, {4}{W}) is cast on turn 3 with three Moxen and two Plains (five mana; W from Mox Pearl). The enters
+# trigger has no target: no permanent card with mana value 3 or less is in the graveyard. It attacks on turn 5 into an empty board:
+# lifelink gains 3 (20 to 23) and Bot2 goes 20 to 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Disciple of the Sun
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Disciple of the Sun.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Disciple of the Sun > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
