@@ -857,6 +857,16 @@ pub fn you_sacrifice_a_land(q: &dyn Query, me: &Asker, event: &Event) -> Option<
 
 pub const YOU_SACRIFICE_A_LAND: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_a_land);
 
+/// "Whenever you sacrifice a creature" (CR 701.21a, 603.10a): a creature of yours that a sacrifice moved from the battlefield, read as
+/// it was when it left (CR 603.10a), so a creature that was also a land or an artifact counts. One trigger for each creature, however
+/// many are sacrificed together (CR 603.2c). Ruthless Deathfang prints it.
+pub fn you_sacrifice_a_creature(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let sacrificed = sacrificed_by(q, me.controller, event)?;
+    if q.chars(sacrificed).is(CardType::Creature) { Fired::PLAIN } else { None }
+}
+
+pub const YOU_SACRIFICE_A_CREATURE: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_a_creature);
+
 /// "Whenever you sacrifice a permanent" (CR 701.21a, 603.10a): any permanent of yours that moved from the battlefield by a sacrifice, the
 /// source itself included, read as it was when it left. One trigger for each permanent, however many are sacrificed together.
 /// Popular Egotist prints it.
