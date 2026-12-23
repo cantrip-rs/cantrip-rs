@@ -1,0 +1,51 @@
+# Recross the Paths reveals Grizzly Bears, Shock and Forest. Forest enters untapped, and Bot1 puts Shock above the Bears on the bottom.
+# The card then on top, Hill Giant, wins the clash, so Recross the Paths goes to Bot1's hand. {W}{R}{B} can't pay {2}{G};
+# {W}{R}{G} pays it exactly.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Recross the Paths
+Island x3
+Grizzly Bears
+Shock
+Forest
+Hill Giant
+Plains
+
+[Bot2 Deck]
+Island x8
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Recross the Paths.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Recross the Paths.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock; Grizzly Bears)
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Library = Hill Giant; Plains; Shock; Grizzly Bears
+Bot1.Hand = Recross the Paths; Island; Island; Island
+Bot1.Graveyard.Count = 0
