@@ -1,0 +1,6 @@
+{
+  "name": "Executioner's Capsule",
+  "manaCost": "{B}",
+  "type": "Artifact",
+  "oracleText": "{1}{B}, {T}, Sacrifice this artifact: Destroy target nonblack creature."
+}

@@ -1,0 +1,49 @@
+# Executioner's Capsule: {1}{B}, {T}, Sacrifice this artifact: Destroy target nonblack creature. Bot2's black Black Knight
+# is not a legal target while three Swamps are ready; the colourless Memnite is destroyed, the Capsule is sacrificed, and
+# the cost takes exactly two of the three black mana, leaving {B} (CR 115.1, 602.2, 105.2a).
+[Bot1 Deck]
+Swamp
+Executioner's Capsule
+Swamp x30
+
+[Bot2 Deck]
+Swamp
+Swamp
+Black Knight
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Executioner's Capsule.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Executioner's Capsule.Activate(Bot2.Battlefield.Black Knight)
+Bot1.Battlefield.Executioner's Capsule.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {B}
+? Bot1.Graveyard = Executioner's Capsule
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Executioner's Capsule

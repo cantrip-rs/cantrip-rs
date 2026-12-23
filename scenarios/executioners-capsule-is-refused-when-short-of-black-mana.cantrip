@@ -1,0 +1,36 @@
+# Executioner's Capsule costs {1}{B}. With only one Swamp tapped for {B} and no Island yet, the ability is refused as
+# short by {1} against Bot2's Memnite; after an Island is played and tapped, {B} plus {U} pays exactly and the pool is
+# empty afterwards (CR 602.2, 118.3).
+[Bot1 Deck]
+Swamp
+Executioner's Capsule
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Executioner's Capsule.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Executioner's Capsule.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Executioner's Capsule.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Executioner's Capsule
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Executioner's Capsule
