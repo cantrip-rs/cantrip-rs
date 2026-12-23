@@ -1,0 +1,40 @@
+# Lampad of Death's Vigil: with no other creature it sacrifices itself (no choice asked). Turn 3: Mox Jet pays {1}: Bot2 20 -> 19, Bot1 20 -> 21, the Lampad is gone.
+
+[Bot1 Deck]
+Black Lotus
+Lampad of Death's Vigil
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lampad of Death's Vigil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lampad of Death's Vigil.Activate(Ability: Each opponent loses 1 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Battlefield.Lampad of Death's Vigil = (absent)
