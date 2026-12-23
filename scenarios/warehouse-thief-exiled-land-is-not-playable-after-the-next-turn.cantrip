@@ -1,0 +1,56 @@
+# Warehouse Thief exiles Swamp on turn 5. The card may be played until the end of Bot1's next turn (turn 7). Bot1 does not play it
+# on turns 5 or 7, so on turn 9 the refusal holds and Swamp stays in exile.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Warehouse Thief
+Island
+Island
+Island
+Island
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Warehouse Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Warehouse Thief.Activate
+Bot1.Choose(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Exile.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Swamp
+Bot1.Graveyard = Mox Emerald
