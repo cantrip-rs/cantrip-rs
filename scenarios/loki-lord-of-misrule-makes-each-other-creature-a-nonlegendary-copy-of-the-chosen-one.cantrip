@@ -1,0 +1,45 @@
+# Loki ({3}{U}, 3/4) is cast on turn 1 with three Moxen and an Island, and an Ornithopter (0/2 flying) is cast beside it for no mana.
+# On turn 3 Bot1 pays {U} and {T} and chooses Loki: the Ornithopter becomes a copy of Loki until end of turn, except it isn't
+# legendary (CR 707.9b). Loki is the chosen creature, so it is not copied. The copy is not legendary, so the legend rule
+# (CR 704.5j) does not put one of the two Lokis into the graveyard. The copy ends at the cleanup of turn 3 (CR 611.2a): on turn 4 it is an Ornithopter again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Loki, Lord of Misrule
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loki, Lord of Misrule.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Loki, Lord of Misrule.Activate(Target: Bot1.Battlefield.Loki, Lord of Misrule)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot1.Battlefield.Island.Types = Land
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield = Island; Loki, Lord of Misrule; Mox Jet; Mox Pearl; Mox Sapphire; Ornithopter

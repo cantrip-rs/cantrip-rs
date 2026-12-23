@@ -1,0 +1,8 @@
+{
+  "name": "Loki, Lord of Misrule",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — God Sorcerer Villain",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{U}, {T}: Choose target creature you control. Each creature you control other than the chosen creature becomes a copy of that creature until end of turn, except it isn't legendary. Activate only as a sorcery."
+}
