@@ -1,0 +1,6 @@
+{
+  "name": "Molten Vortex",
+  "manaCost": "{R}",
+  "type": "Enchantment",
+  "oracleText": "{R}, Discard a land card: This enchantment deals 2 damage to any target."
+}
