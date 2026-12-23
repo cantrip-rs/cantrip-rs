@@ -1,0 +1,30 @@
+# Semblance Anvil: Bot1 exiles nothing (CR 603.5), so no spell shares a type with an exiled card and Grizzly Bears cost their {1}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Semblance Anvil
+Grizzly Bears
+Mox Emerald
+Forest
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Semblance Anvil.Cast
+Bot1.Choose()
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Semblance Anvil; Mox Emerald; Forest; Grizzly Bears
