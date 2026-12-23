@@ -1,0 +1,8 @@
+{
+  "name": "Somnomancer",
+  "manaCost": "{1}{W/U}",
+  "type": "Creature — Kithkin Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may tap target creature."
+}
