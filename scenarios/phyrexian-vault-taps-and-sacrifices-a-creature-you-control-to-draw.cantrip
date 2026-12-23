@@ -1,0 +1,67 @@
+# Phyrexian Vault: "{2}, {T}, Sacrifice a creature: Draw a card." (CR 602.2b, 701.21a) With {W}{R} ready and no creature the cost
+# can't be paid. On turn 3 Bot2's creature and Bot1's Mox may not be sacrificed; Memnite is. The tapped Vault can't be used again,
+# though Ornithopter is left and mana is ready.
+
+[Bot1 Deck]
+Phyrexian Vault
+Black Lotus
+Mox Pearl
+Mox Ruby
+Memnite
+Ornithopter
+Forest
+Plains
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Phyrexian Vault.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Phyrexian Vault.Activate
+! Bot1.Choose(Phyrexian Walker)
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Phyrexian Vault.Activate(Cost: short)
+
+[Expect]
+Bot1.Hand = Storm Crow
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Phyrexian Vault.Tapped = True
