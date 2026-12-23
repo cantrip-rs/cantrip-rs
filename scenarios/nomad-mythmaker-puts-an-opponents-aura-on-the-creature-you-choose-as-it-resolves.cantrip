@@ -1,0 +1,50 @@
+# "Put target Aura card from a graveyard onto the battlefield under your control attached to a creature you control": the Aura is the
+# only target, from any graveyard, and an enchantment card that is no Aura (Crusade) is refused. The creature is chosen as the ability
+# resolves (CR 608.2d), among both of Bot1's; Bot2's Memnite is no choice, nor is no creature at all. Bot1 takes Bot2's Pacifism.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Nomad Mythmaker
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Entomb x2
+Memnite
+Swamp x4
+Pacifism
+Crusade
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nomad Mythmaker.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Pacifism)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Crusade)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Nomad Mythmaker.Activate(Bot2.Graveyard.Crusade)
+Bot1.Battlefield.Nomad Mythmaker.Activate(Bot2.Graveyard.Pacifism)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Ornithopter
+Bot2.Graveyard = Entomb; Crusade; Entomb; Black Lotus
