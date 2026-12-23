@@ -1,0 +1,24 @@
+# Needle Spires enters tapped on turn 1, untaps on turn 3, and taps for {W} as an ordinary land.
+
+[Bot1 Deck]
+Needle Spires
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Needle Spires.Play
+? Bot1.Battlefield.Needle Spires.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Battlefield.Needle Spires.Activate(Color: White)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Needle Spires.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Needle Spires.Types = Land
+Bot2.Life = 20

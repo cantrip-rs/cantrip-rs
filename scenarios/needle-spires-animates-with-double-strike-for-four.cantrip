@@ -1,0 +1,52 @@
+# Needle Spires enters tapped on turn 1. On turn 9 Mountain, Plains, Mountain and Plains pay {2}{R}{W} and it attacks as a 2/1
+# red-and-white Elemental with double strike. Unblocked, the two strikes deal 4 to Bot2 (20 to 16). On turn 11 it is only a land
+# again.
+
+[Bot1 Deck]
+Needle Spires
+Mountain
+Plains
+Mountain
+Plains
+Mountain
+Plains
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Needle Spires.Play
+? Bot1.Battlefield.Needle Spires.Tapped = True
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Needle Spires.Activate(Ability: {2}{R}{W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Needle Spires.Types = Land; Creature
+? Bot1.Battlefield.Needle Spires.Subtypes = Elemental
+? Bot1.Battlefield.Needle Spires.Toughness = 1
+? Bot1.Battlefield.Needle Spires.Colors = Red; White
+? Bot1.Battlefield.Needle Spires.Power = 2
+? Bot1.Battlefield.Needle Spires.Keywords = DoubleStrike
+Bot1.Attack(Needle Spires > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 16
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Needle Spires.Types = Land
+
+[Expect]
+Turn = 11
+Bot2.Life = 16
+Bot1.Battlefield.Needle Spires.Types = Land
