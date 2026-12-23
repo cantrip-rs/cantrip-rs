@@ -1,0 +1,61 @@
+# Koll: "Creature tokens you control that are enchanted or equipped get +1/+1", once however many Auras a token has (the
+# 2021-02-05 rulings). The 1/1 Spirit token is 1/1 bare, 3/4 with one Holy Strength (+1/+2) and 4/6 with two. Koll,
+# enchanted but not a token, gets only the Aura's own bonus: 3/4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Koll, the Forgemaster
+Plains
+Spiritual Visit
+Holy Strength
+Holy Strength
+Holy Strength
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Koll, the Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spiritual Visit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 3
+? Bot1.Battlefield.Spirit Token.Toughness = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 4
+? Bot1.Battlefield.Spirit Token.Toughness = 6
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Koll, the Forgemaster)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Koll, the Forgemaster.Power = 3
+Bot1.Battlefield.Koll, the Forgemaster.Toughness = 4
+Bot1.Battlefield.Spirit Token.Power = 4
+Bot1.Battlefield.Spirit Token.Toughness = 6
