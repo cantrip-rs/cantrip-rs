@@ -1,0 +1,8 @@
+{
+  "name": "Frontier Warmonger",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever one or more creatures attack one of your opponents or a planeswalker they control, those creatures gain menace until end of turn."
+}
