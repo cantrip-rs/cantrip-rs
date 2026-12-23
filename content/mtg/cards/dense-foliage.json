@@ -1,0 +1,6 @@
+{
+  "name": "Dense Foliage",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures can't be the targets of spells."
+}

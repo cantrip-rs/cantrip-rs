@@ -1,0 +1,51 @@
+# Dense Foliage: an Aura spell is a spell, so Pacifism can't be cast at Bot2's Grizzly Bears (CR 601.2c, 303.4a) although its {1}{W} is there.
+# Bot1 then destroys the Foliage with Disenchant, and the same Pacifism is cast at the same Bears with the rest of the mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Ruby
+Dense Foliage
+Pacifism
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dense Foliage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Pacifism.Cast(Grizzly Bears)
+Bot1.Hand.Disenchant.Cast(Dense Foliage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pacifism.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Pacifism.Types = Enchantment
+Bot1.Graveyard = Disenchant; Dense Foliage; Black Lotus
