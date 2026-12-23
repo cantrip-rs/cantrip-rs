@@ -1,0 +1,83 @@
+# Inner-Flame Igniter: two activations in one turn give +2/+0 and no first strike. One more on Bot1's next turn is the first of
+# that turn, not the third, so it gives no first strike either.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Inner-Flame Igniter
+Mountain
+Mountain
+Mountain
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Inner-Flame Igniter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T17 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Inner-Flame Igniter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inner-Flame Igniter.Power = 3
+? Bot1.Battlefield.Inner-Flame Igniter.Keywords = (absent)
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Battlefield.Inner-Flame Igniter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inner-Flame Igniter.Power = 4
+? Bot1.Battlefield.Inner-Flame Igniter.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Inner-Flame Igniter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inner-Flame Igniter.Power = 3
+? Bot1.Battlefield.Inner-Flame Igniter.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.Main1]
+
+[Expect]
+Turn = 21
+Bot1.Battlefield.Inner-Flame Igniter.Power = 2
+Bot1.Battlefield.Inner-Flame Igniter.Keywords = (absent)

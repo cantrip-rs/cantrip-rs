@@ -1,0 +1,93 @@
+# Inner-Flame Igniter: "{2}{R}: Creatures you control get +1/+0 until end of turn. If this is the third time this ability has
+# resolved this turn, creatures you control gain first strike until end of turn." Three activations in one turn: only the third
+# gives first strike, and the Igniter is 5/2. An Ornithopter cast afterwards and Bot2's Ornithopter get nothing; on Bot1's next
+# turn all is as printed.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Inner-Flame Igniter
+Mountain
+Mountain
+Mountain
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Inner-Flame Igniter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T17 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Inner-Flame Igniter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inner-Flame Igniter.Power = 3
+? Bot1.Battlefield.Inner-Flame Igniter.Keywords = (absent)
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Battlefield.Inner-Flame Igniter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inner-Flame Igniter.Power = 4
+? Bot1.Battlefield.Inner-Flame Igniter.Keywords = (absent)
+Bot1.Battlefield.Mountain#7.Activate
+Bot1.Battlefield.Mountain#8.Activate
+Bot1.Battlefield.Mountain#9.Activate
+Bot1.Battlefield.Inner-Flame Igniter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inner-Flame Igniter.Power = 5
+? Bot1.Battlefield.Inner-Flame Igniter.Toughness = 2
+? Bot1.Battlefield.Inner-Flame Igniter.Keywords = FirstStrike
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Inner-Flame Igniter.Keywords = FirstStrike
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+
+[Expect]
+Turn = 19
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Inner-Flame Igniter.Keywords = (absent)
+Bot1.Battlefield.Inner-Flame Igniter.Power = 2
