@@ -1,0 +1,45 @@
+# Atzocan Archer has reach: it may block Bot2's attacking Ornithopter, which flies (CR 702.17b). Its enters trigger's fight
+# was declined.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Atzocan Archer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atzocan Archer.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Decline
+[Bot1.Main2]
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Atzocan Archer > Ornithopter)
+? Combat.Blocks = Atzocan Archer > Ornithopter
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Atzocan Archer.Damage = 0
