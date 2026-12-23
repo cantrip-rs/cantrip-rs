@@ -1,0 +1,48 @@
+# Game Preserve: "If all cards revealed this way are creature cards, put those cards onto the battlefield under their owners' control."
+# The same board as the creature scenario, but Bot1's top card is an Island. Grizzly Bears is Bot2's top card and is a creature, yet it
+# is not put onto the battlefield: the condition is about all the cards revealed, and an Island is one of them. Both cards stay on top
+# of their libraries (revealing does not move them). Bot1 then draws the Island in its draw step, so Juggernaut is on top at the end.
+
+[Bot1 Deck]
+Game Preserve
+Forest
+Mox Emerald
+Mox Pearl
+Island
+Island
+Island
+Island
+Juggernaut
+Island x11
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Game Preserve.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Library.Top = Juggernaut
+Bot1.Battlefield.Count = 4
+Bot1.Revealed = Island
+Bot2.Revealed = Grizzly Bears
+Bot2.Library.Top = Grizzly Bears
+Bot2.Battlefield.Grizzly Bears = (absent)

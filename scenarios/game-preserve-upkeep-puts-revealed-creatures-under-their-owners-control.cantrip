@@ -1,0 +1,50 @@
+# Game Preserve {2}{G} (enchantment): "At the beginning of your upkeep, each player reveals the top card of their library. If all cards
+# revealed this way are creature cards, put those cards onto the battlefield under their owners' control." Turn 1 Bot1 casts two moxen
+# and pays Game Preserve with Forest, Mox Emerald and Mox Pearl. On Bot1's turn-3 upkeep the top cards are Juggernaut (Bot1's) and
+# Grizzly Bears (Bot2's): both are creatures, so both enter. The Bears enter under Bot2's control, not Bot1's.
+
+[Bot1 Deck]
+Game Preserve
+Forest
+Mox Emerald
+Mox Pearl
+Island
+Island
+Island
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Game Preserve.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juggernaut.Tapped = false
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Juggernaut.Power = 5
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Revealed = Juggernaut
+Bot2.Revealed = Grizzly Bears
+Bot1.Library.Top = Island
+Bot2.Library.Top = Island
