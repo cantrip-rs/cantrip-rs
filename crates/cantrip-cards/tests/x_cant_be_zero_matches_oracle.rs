@@ -9,9 +9,12 @@
 //! - an activated ability's line ("{X}{G}: ... X can't be 0.") governs that ability's X: the ability whose text says it
 //!   has the flag, and its activation cost has an {X} in mana; a suspend cost's X ("Suspend X-{X}{W}{W}. X can't be 0.") is
 //!   read the same way, suspend being a special action the card lists among its abilities;
+//! - a modal activated ability ("{X}, Remove X +1/+1 counters from Marath: Choose one -" and its modes) announces one X for the
+//!   ability as it is activated (CR 602.2b, 601.2b), so its header and its modes are read as one line where every mode says
+//!   the sentence: the ability has the flag, once. Where a mode doesn't say it, that X may be 0 and no flag covers the rest;
 //! - any other X the sentence governs has no flag yet, and a card that prints one fails here until one is built for it:
-//!   a mode's X ("• Put X +1/+1 counters ... X can't be 0.", Marath), the X of one way of casting it only ("If you cast
-//!   this spell this way, X can't be 0.", Light Up the Night),
+//!   the X of a mode of a spell or of a triggered ability ("• Put X +1/+1 counters ... X can't be 0."), the X of one way of
+//!   casting it only ("If you cast this spell this way, X can't be 0.", Light Up the Night),
 //!   an activation cost's X that is not mana ("Sacrifice X artifacts: ... X can't be 0.", Ruthless Technomancer).
 //!
 //! The other way round, no card and no ability declares the flag without saying the words.
@@ -52,6 +55,27 @@ fn lines(text: &str) -> Vec<String> {
         .collect()
 }
 
+/// The lines of an Oracle text (`lines`), a modal activated ability's header and modes joined into one line where every mode
+/// says "X can't be 0" and the header's cost has the {X} they are about. All other modes stay lines of their own.
+fn rules_lines(text: &str) -> Vec<String> {
+    let lines = lines(text);
+    let mut out = Vec::new();
+    let mut at = 0;
+    while at < lines.len() {
+        let header = &lines[at];
+        let modes = lines[at + 1..].iter().take_while(|l| l.starts_with('\u{2022}')).count();
+        let ability = &lines[at..=at + modes];
+        let modal = header.contains(": choose ") && header.ends_with(" -") && governs(header, false) == Governs::Ability;
+        if modal && modes > 0 && ability[1..].iter().all(|l| l.contains(WORDS)) {
+            out.push(ability.join(" "));
+        } else {
+            out.extend_from_slice(ability);
+        }
+        at += modes + 1;
+    }
+    out
+}
+
 /// What X `line` governs, for a card whose mana cost has an {X} or not (`mana_x`).
 fn governs(line: &str, mana_x: bool) -> Governs {
     if line.starts_with("kicker {x}") {
@@ -77,7 +101,7 @@ fn x_cant_be_zero_is_declared_exactly_where_the_oracle_text_says_it() {
     let mut wrong = Vec::new();
     let mut said = 0;
     for card in table.cards.iter() {
-        let says: Vec<(String, Governs)> = lines(card.text).into_iter().filter(|l| l.contains(WORDS)).map(|l| {
+        let says: Vec<(String, Governs)> = rules_lines(card.text).into_iter().filter(|l| l.contains(WORDS)).map(|l| {
             let g = governs(&l, card.cost.x > 0);
             (l, g)
         }).collect();
@@ -136,5 +160,22 @@ fn each_x_cant_be_zero_line_is_read_as_the_x_it_governs() {
         ("Draw X cards. X can't be 0.", false, Governs::Uncovered),
     ] {
         assert_eq!(governs(&lines(line)[0], mana_x), governs_x, "{line}");
+    }
+}
+
+#[test]
+fn a_modal_activated_abilitys_modes_are_read_as_the_abilitys_one_x() {
+    let read = |text: &str| -> Vec<Governs> { rules_lines(text).iter().filter(|l| l.contains(WORDS)).map(|l| governs(l, false)).collect() };
+    let marath = "Marath enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\n{X}, Remove X +1/+1 counters from Marath: Choose one \u{2014}\n\u{2022} Put X +1/+1 counters on target creature. X can't be 0.\n\u{2022} Marath deals X damage to any target. X can't be 0.\n\u{2022} Create an X/X green Elemental creature token. X can't be 0.";
+    assert_eq!(read(marath), [Governs::Ability], "one X for the three modes");
+    assert_eq!(rules_lines(marath).len(), 2, "its other line stays its own");
+    // A mode that may have X 0, a cost with no {X}, a triggered ability and a spell: no flag covers these.
+    for text in [
+        "{X}: Choose one \u{2014}\n\u{2022} Draw X cards. X can't be 0.\n\u{2022} You gain X life.",
+        "{T}: Choose one \u{2014}\n\u{2022} Draw X cards. X can't be 0.",
+        "When this creature enters, choose one \u{2014}\n\u{2022} Draw X cards. X can't be 0.",
+        "Choose one \u{2014}\n\u{2022} Draw X cards. X can't be 0.",
+    ] {
+        assert_eq!(read(text), [Governs::Uncovered], "{text}");
     }
 }
