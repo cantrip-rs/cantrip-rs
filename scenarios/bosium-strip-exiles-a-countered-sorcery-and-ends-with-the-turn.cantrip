@@ -1,0 +1,75 @@
+# Bösium Strip: "If a spell cast this way would be put into a graveyard, exile it instead" (CR 614.1a) holds for a countered spell (CR 701.6a). On turn
+# 7 Bot1 casts Dragon Fodder, a sorcery, from the top of its graveyard and Bot2's Counterspell counters it: it is exiled, and the Counterspell goes
+# to Bot2's graveyard. A Lightning Bolt cast from hand the same turn was not cast this way and goes to the graveyard. On turn 9 the permission is
+# over, and the Bolt on top of the graveyard is refused with the mana ready.
+
+[Bot1 Deck]
+Black Lotus
+Bösium Strip
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Dragon Fodder
+Mountain
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bösium Strip.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bösium Strip.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Dragon Fodder)
+Bot2.Pass
+Bot1.Pass
+? Exile = Dragon Fodder
+? Bot2.Graveyard = Counterspell
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt; Black Lotus
+[T9 Bot1.Main1]
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Turn = 9
+Bot2.Life = 17
+Exile = Dragon Fodder
+Bot1.Battlefield.Count = 9

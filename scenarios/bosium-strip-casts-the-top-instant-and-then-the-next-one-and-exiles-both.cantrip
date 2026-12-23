@@ -1,0 +1,65 @@
+# Bösium Strip: "Until end of turn, you may cast instant and sorcery spells from the top of your graveyard. If a spell cast this way would be put
+# into a graveyard, exile it instead" (CR 601.3, 404.2, 614.1a). On turn 5 Shock lies on Lightning Bolt, and the Bolt on a Black Lotus. The Shock is
+# refused before the ability is activated for exactly {3}. After it the Bolt is refused while it is under the Shock. The Shock is cast and exiled,
+# then the Bolt is on top and is cast and exiled too. The Black Lotus is on top at last and is refused: it is an artifact card. Bot2: 20 - 3 - 2 - 2 - 3.
+
+[Bot1 Deck]
+Black Lotus
+Bösium Strip
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bösium Strip.Cast
+? Bot1.Mana =
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Shock; Lightning Bolt; Black Lotus
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Shock.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bösium Strip.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Bösium Strip.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Shock.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+! Bot1.Graveyard.Black Lotus.Cast
+
+[Expect]
+Turn = 5
+Bot2.Life = 10
+Exile = Lightning Bolt; Shock
+Bot1.Graveyard = Black Lotus
