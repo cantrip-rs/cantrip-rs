@@ -1,0 +1,11 @@
+{
+  "name": "Storm, Queen of Wakanda",
+  "manaCost": "{3}{G}{W}",
+  "type": "Legendary Creature — Mutant Noble Hero",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever Storm attacks, until end of turn, another target attacking creature gains flying and gets +X/+0, where X is Storm's power.\nWhenever a creature with flying attacks you, Storm deals damage equal to her power to that creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

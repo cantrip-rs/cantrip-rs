@@ -1,0 +1,54 @@
+# Storm, Queen of Wakanda: Bot2's Ornithopter (0/2, flying) attacks Bot1 and Bot2 casts Befuddle on Storm (-4/-0) while her
+# trigger is on the stack. Her power is 0 as it resolves, so Ornithopter is dealt no damage (CR 120.8).
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Storm, Queen of Wakanda
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Befuddle
+Ornithopter
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+? Stack.Count = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Befuddle.Cast(Bot1.Battlefield.Storm, Queen of Wakanda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot1.Block()
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 0

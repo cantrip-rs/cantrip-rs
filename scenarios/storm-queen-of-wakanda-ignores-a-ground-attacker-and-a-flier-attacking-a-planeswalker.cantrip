@@ -1,0 +1,56 @@
+# Storm, Queen of Wakanda: "a creature with flying attacks you" needs both a flier and an attack on the player. Bot2's Memnite (no
+# flying) attacks Bot1, and Ornithopter (flying) attacks Bot1's Karn, Scion of Urza, not Bot1 (CR 508.5). Neither triggers Storm,
+# so the stack stays empty; Bot1 takes 1 from Memnite and Ornithopter's 0 power leaves Karn at 6 loyalty.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Storm, Queen of Wakanda
+Black Lotus
+Karn, Scion of Urza
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Karn, Scion of Urza.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Karn, Scion of Urza.Activate(Ability: Reveal the top two)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1.Battlefield.Karn, Scion of Urza)
+? Stack.Count = 0
+Bot1.Block()
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 6
