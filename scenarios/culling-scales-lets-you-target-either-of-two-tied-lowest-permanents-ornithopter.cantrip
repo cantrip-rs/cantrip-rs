@@ -1,0 +1,40 @@
+# Culling Scales: "If two or more permanents are tied for lowest, target any one of them." Bot2's Memnite and Ornithopter both have
+# mana value 0 and cost nothing, so they tie for lowest. Bot2's Forest is a land and is not a legal target even though its mana value
+# is also 0; Bot1's own Culling Scales (mana value 3) is not among the lowest. The upkeep trigger targets the Ornithopter, which is
+# destroyed, and the Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Culling Scales
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Culling Scales.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Culling Scales)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Culling Scales
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Memnite; Forest
