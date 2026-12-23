@@ -1,0 +1,23 @@
+# Lavaclaw Reaches is on the battlefield from turn 1 and taps for {B} as an ordinary land on turn 3 (black).
+
+[Bot1 Deck]
+Lavaclaw Reaches
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lavaclaw Reaches.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lavaclaw Reaches.Activate(Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Lavaclaw Reaches.Types = Land
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana = 
+Bot1.Battlefield.Lavaclaw Reaches.Types = Land
+Bot2.Life = 20
