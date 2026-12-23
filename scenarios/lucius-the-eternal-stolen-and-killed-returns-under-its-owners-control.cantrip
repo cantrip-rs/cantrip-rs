@@ -1,0 +1,57 @@
+# Lucius the Eternal: "return this card from exile to the battlefield under its owner's control". On turn 2 Bot2 takes Bot1's Lucius with
+# Act of Treason and Terminates it. The ability is Bot2's, so it targets a creature of Bot2's opponent, Bot1's Memnite. Bot2 then Shocks
+# the Memnite, and Lucius returns to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Lucius the Eternal
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Mox Jet
+Mox Ruby
+Act of Treason
+Terminate
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lucius the Eternal.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Lucius the Eternal)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot2.Battlefield.Lucius the Eternal)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Lucius the Eternal
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Ruby; Lucius the Eternal
+Bot2.Battlefield = Mountain; Mox Jet; Mox Ruby
