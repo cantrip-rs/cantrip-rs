@@ -1,5 +1,6 @@
 # Orphans of the Wheat (2/1): attacking on turn 3, Bot1 taps Memnite and Ornithopter, the two other untapped creatures it
 # controls, and Orphans gets +1/+1 for each: a 4/3 for 4 damage (Bot2 20 -> 16). The bonus lasts until end of turn.
+# On turn 4 it is 2/1 again.
 
 [Bot1 Deck]
 Mox Pearl
@@ -28,9 +29,12 @@ Bot1.Choose(Memnite; Ornithopter)
 ? Bot1.Battlefield.Orphans of the Wheat.Power = 4
 ? Bot1.Battlefield.Orphans of the Wheat.Toughness = 3
 [T3 Bot1.Main2]
+? Bot1.Battlefield.Orphans of the Wheat.Power = 4
+[T4 Bot2.Main1]
 
 [Expect]
+Bot1.Battlefield.Orphans of the Wheat.Power = 2
+Bot1.Battlefield.Orphans of the Wheat.Toughness = 1
 Bot1.Battlefield.Memnite.Tapped = true
 Bot1.Battlefield.Ornithopter.Tapped = true
-Bot1.Battlefield.Orphans of the Wheat.Power = 4
 Bot2.Life = 16
