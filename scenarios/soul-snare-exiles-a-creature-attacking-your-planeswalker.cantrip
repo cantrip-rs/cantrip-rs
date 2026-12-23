@@ -1,0 +1,41 @@
+# Soul Snare: "Exile target creature that's attacking you or a planeswalker you control" (CR 508.5). Bot2's Memnite attacks Bot1's Ajani Resolute
+# and is exiled, so Ajani keeps its two loyalty counters. Bot2's Ornithopter, which stayed home, is refused.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Soul Snare
+Ajani Resolute
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul Snare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ajani Resolute.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1.Battlefield.Ajani Resolute)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Soul Snare.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Soul Snare.Activate(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 2
