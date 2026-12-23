@@ -1,0 +1,57 @@
+# Horncaller's Chant on Bot1's turn 3, with eight mana from five Moxen, Sol Ring and an Island: it makes a 4/4 Rhino with trample, and
+# populate copies that Rhino, the only creature token Bot1 controls, without asking (CR 111.1, 701.36a). The copy is a 4/4 green Rhino
+# with trample, the copy of the token that was made, and nothing else is copied (CR 707.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Sol Ring
+Island
+Horncaller's Chant
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Horncaller's Chant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Rhino Token#2.Keywords = Trample
+Bot1.Battlefield.Rhino Token#2.Power = 4
