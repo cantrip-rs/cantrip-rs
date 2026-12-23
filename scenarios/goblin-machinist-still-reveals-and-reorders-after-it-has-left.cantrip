@@ -1,0 +1,45 @@
+# Goblin Machinist is returned to hand in response to its ability. The ability still resolves: Island and Hill Giant are
+# revealed and put on the bottom under the Swamp, and only the pump does nothing (CR 113.7a, 608.2c). Cast again, it is 0/5.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Goblin Machinist
+Black Lotus
+Mox Sapphire
+Unsummon
+Black Lotus
+Island
+Hill Giant
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Machinist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Goblin Machinist.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Goblin Machinist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Island; Hill Giant
+Bot1.Arrange(Hill Giant; Island)
+? Bot1.Library = Swamp; Hill Giant; Island
+? Stack.Count = 0
