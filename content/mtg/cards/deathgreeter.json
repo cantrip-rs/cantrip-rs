@@ -1,0 +1,8 @@
+{
+  "name": "Deathgreeter",
+  "manaCost": "{B}",
+  "type": "Creature — Human Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another creature dies, you may gain 1 life."
+}

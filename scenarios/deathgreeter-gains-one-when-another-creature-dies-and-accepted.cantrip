@@ -1,0 +1,52 @@
+# Deathgreeter (1/1) is cast on turn 1 with Swamp. Bot2 casts Spectral Sailor (1/1) on turn 2. On turn 4 Bot1 Bolts the Sailor: it
+# dies, another creature, so Deathgreeter asks Bot1 and Accept gains 1 (20 to 21). Bot2 stays at 20: the Bolt hit the Sailor, not Bot2.
+
+[Bot1 Deck]
+Swamp
+Deathgreeter
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x21
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Deathgreeter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Spectral Sailor.Power = 1
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
