@@ -1,0 +1,55 @@
+# Amulet of Unmaking {5}: "Activate only as a sorcery" (CR 602.5d, 307.1). Black Lotus and two Moxes cast the Amulet on turn 1. On turn 2, Bot2's
+# main phase, a second Lotus and two more Moxes could pay {5} and Bot2's Memnite is a legal target, but it is not Bot1's turn. On turn 3 the
+# Amulet is refused again while Bot1's own Ornithopter spell is on the stack. Once that has resolved the same activation is allowed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Amulet of Unmaking
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Amulet of Unmaking.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Amulet of Unmaking.Activate(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+! Bot1.Battlefield.Amulet of Unmaking.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Amulet of Unmaking.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Amulet of Unmaking; Memnite
+Bot2.Battlefield.Count = 0

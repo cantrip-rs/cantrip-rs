@@ -1,0 +1,6 @@
+{
+  "name": "Amulet of Unmaking",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "{5}, {T}, Exile this artifact: Exile target artifact, creature, or land. Activate only as a sorcery."
+}
