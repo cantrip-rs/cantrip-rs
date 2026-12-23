@@ -1,0 +1,47 @@
+# Spectral Binding (the Binding Geist's disturb back face, an Aura for {1}{U}): "Enchanted creature gets -2/-0." (CR 613.4c, 303.4). Entomb's
+# search shuffles the library, which then holds only Islands. The Aura goes on Bot1's own Memnite (1/1): its power becomes -1 and its toughness
+# stays 1, since -2/-0 changes power only.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Memnite
+Island
+Binding Geist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Binding Geist)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Binding Geist.Cast(Memnite; Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = -1
+Bot1.Battlefield.Memnite.Toughness = 1

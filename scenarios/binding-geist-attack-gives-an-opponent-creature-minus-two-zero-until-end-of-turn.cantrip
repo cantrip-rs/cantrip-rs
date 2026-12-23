@@ -1,0 +1,50 @@
+# Binding Geist (front face, 3/1 for {2}{U}): "Whenever this creature attacks, target creature an opponent controls gets -2/-0 until end of
+# turn." (CR 508.3, 613.4c, 611.2a). Bot2's only creature is a Memnite (1/1), so it is the lone legal target and is not asked. On turn 3 the
+# Memnite's power drops to -1 mid-turn (checked after the trigger resolves) and is back to 1 at turn 4's upkeep, with its toughness at 1.
+
+[Bot1 Deck]
+Gleemox x3
+Binding Geist
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Binding Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Binding Geist > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.DeclareBlockers]
+[T3 Bot1.End]
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
