@@ -1,0 +1,31 @@
+# Iron Man, Armored Avenger: "Whenever you draw a card, put a +1/+1 counter on target creature." (CR 603.2, 121.2). Turn 1: two Black
+# Lotus (Blue) pay {3}{U} for Iron Man (2/2 flying) and {U} for Ancestral Recall, targeting its controller. Iron Man is the only
+# creature, so each of the three draws puts a counter on it: 2/2 becomes 5/5.
+
+[Bot1 Deck]
+Black Lotus x2
+Iron Man, Armored Avenger
+Ancestral Recall
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Iron Man, Armored Avenger.Cast
+Bot1.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Iron Man, Armored Avenger.Power = 5
+? Bot1.Battlefield.Iron Man, Armored Avenger.Toughness = 5
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Iron Man, Armored Avenger.Power = 5

@@ -1,0 +1,59 @@
+# Iron Man, Armored Avenger (2/2, flying): "Whenever Iron Man attacks, other attacking modified creatures gain flying until end
+# of turn." (CR 611.2c, 700.9, 702.9b). Turn 1: Ancestral Recall draws three cards, and each draw puts a +1/+1 counter on
+# Grizzly Bears; the turn-3 draw adds a fourth. The Bears is modified, 6/6, and Memnite is not modified. On turn 3 all three
+# attack: the Bears gains flying and Bot2's Memnite may not block it, while Memnite gains nothing and may be blocked. The two
+# Memnites trade: 20 - 2 - 6 = 12. On turn 4 the Bears' flying is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Iron Man, Armored Avenger
+Grizzly Bears
+Ancestral Recall
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Iron Man, Armored Avenger.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Draw]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Attack(Iron Man, Armored Avenger > Bot2; Grizzly Bears > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+! Bot2.Block(Memnite > Grizzly Bears)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Power = 6
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Grizzly Bears.Toughness = 6
+? Bot1.Battlefield.Iron Man, Armored Avenger.Keywords = Flying
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 12
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

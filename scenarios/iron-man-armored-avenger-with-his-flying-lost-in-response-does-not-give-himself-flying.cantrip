@@ -1,0 +1,41 @@
+# Iron Man, Armored Avenger (2/2, flying): "other attacking modified creatures gain flying" leaves out Iron Man, modified or not.
+# The turn-3 draw puts a +1/+1 counter on him, so he is modified (CR 700.9). With his attack trigger on the stack Bot2 casts Turn
+# to Frog on him: he is a 1/1 with no abilities and one counter, 2/2. The trigger then does not give him flying. 20 - 2 = 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Iron Man, Armored Avenger
+Plains x21
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Turn to Frog
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Iron Man, Armored Avenger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Iron Man, Armored Avenger.Power = 3
+Bot1.Attack(Iron Man, Armored Avenger > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Iron Man, Armored Avenger)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Iron Man, Armored Avenger.Keywords = (absent)
+? Bot1.Battlefield.Iron Man, Armored Avenger.Power = 2
+
+[Expect]
+Bot2.Life = 18
