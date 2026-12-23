@@ -1,0 +1,30 @@
+# Duskwielder's boast targets one opponent, not its controller, and not only the player it attacked. Three players: on turn 4 Duskwielder
+# attacks Bot2 (19), Bot1 is refused as the target, and Bot3 loses 1 (19) while Bot1 gains 1 (21).
+
+[Bot1 Deck]
+Mox Jet
+Duskwielder
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duskwielder.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Duskwielder > Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Duskwielder.Activate(Bot1)
+Bot1.Battlefield.Duskwielder.Activate(Bot3)
+? Bot1.Mana =
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
