@@ -1,0 +1,43 @@
+# Maeve, Insidious Singer: "Whenever that creature attacks one of your opponents this turn, you draw a card" (CR 603.7b). Bot1 casts
+# Maeve on turn 3 with Black Lotus and an Island, then on turn 5 goads Maeve herself with three Islands. Maeve is the only attacker
+# and attacks Bot2 (CR 701.15b), so the watched creature's own attack draws Bot1 one card (hand 5 at the end, not 4).
+[Bot1 Deck]
+Island
+Black Lotus
+Maeve, Insidious Singer
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Maeve, Insidious Singer.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Maeve, Insidious Singer.Activate(Target: Bot1.Battlefield.Maeve, Insidious Singer)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maeve, Insidious Singer.GoadedBy = Bot1
+Bot1.Attack(Maeve, Insidious Singer > Bot2)
+[T5 Bot1.DeclareBlockers]
+[T5 Bot1.CombatDamage]
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
