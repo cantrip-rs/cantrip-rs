@@ -1,0 +1,45 @@
+# Death-Mask Duplicant exiles Raging Goblin (haste), Colossal Dreadmaw (trample) and Severed Legion (fear) over the first turn with ten
+# mana. The turn it came in it attacks for 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Black Lotus
+Black Lotus
+Death-Mask Duplicant
+Thought Scour
+Raging Goblin
+Colossal Dreadmaw
+Mox Jet
+Severed Legion
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Death-Mask Duplicant.Cast
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Raging Goblin)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Colossal Dreadmaw)
+Bot1.Attack(Death-Mask Duplicant > Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Severed Legion)
+
+[Expect]
+Bot2.Life = 15
+Exile = Raging Goblin; Colossal Dreadmaw; Severed Legion
+Bot1.Battlefield.Death-Mask Duplicant.Keywords = Fear; Haste; Trample
