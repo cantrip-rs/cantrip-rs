@@ -1,0 +1,36 @@
+# Fblthp, the Lost: "If it entered from your library... draw two cards instead." Bot1's Collected Company puts it onto the
+# battlefield from Bot1's library, so Bot1 draws the two cards that the Company left on top.
+
+[Bot1 Deck]
+Collected Company
+Black Lotus
+Mox Emerald
+Shock x4
+Fblthp, the Lost
+Mountain x5
+Plains
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Collected Company.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fblthp, the Lost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Fblthp, the Lost; Mox Emerald
+Bot1.Hand = Plains; Shock; Shock; Shock; Shock; Swamp
