@@ -1,0 +1,57 @@
+# Burning-Eye Zubera: the 4 damage need not be what kills it (CR 700.4). Bot1 gives the 3/3 +3/+3 with Giant Growth and Shocks it twice: 4
+# damage marked and it lives. Terminate then destroys it, and the 3 damage goes to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Burning-Eye Zubera
+Giant Growth
+Shock
+Shock
+Mox Emerald
+Mox Jet
+Terminate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burning-Eye Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Burning-Eye Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Burning-Eye Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Burning-Eye Zubera)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burning-Eye Zubera.Damage = 4
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terminate.Cast(Burning-Eye Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 17

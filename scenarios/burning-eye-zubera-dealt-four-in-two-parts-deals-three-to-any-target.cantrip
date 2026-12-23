@@ -1,0 +1,56 @@
+# Burning-Eye Zubera: "if 4 or more damage was dealt to it this turn" counts all damage from all sources (the card's ruling). Bot1 Shocks
+# its 3/3 twice on turn 3: 2 and 2 make exactly 4. It dies and deals 3 damage to the target Bot1 chooses, Bot2's Glacial Wall (0/7), which
+# survives with 3 marked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Burning-Eye Zubera
+Mountain
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Glacial Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burning-Eye Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Glacial Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Burning-Eye Zubera)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burning-Eye Zubera.Damage = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Burning-Eye Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Glacial Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Glacial Wall.Damage = 3
+Bot1.Graveyard.Burning-Eye Zubera.Power = 3
