@@ -1,0 +1,49 @@
+# Aegis of Honor: "would deal damage to you" is not damage to a creature you control, and the effect lasts "this turn" (CR
+# 614.1a, 514.2). On turn 2 Bot1 activates it and Bot2's Shock deals 2 damage to Bot1's Yoked Ox (0/4); on turn 4 a second
+# Shock deals its 2 to Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Aegis of Honor
+Yoked Ox
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aegis of Honor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Yoked Ox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Aegis of Honor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 2
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

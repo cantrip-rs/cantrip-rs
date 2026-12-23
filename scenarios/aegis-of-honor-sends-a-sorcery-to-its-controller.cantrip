@@ -1,0 +1,54 @@
+# Aegis of Honor ({W}): "{1}: The next time an instant or sorcery spell would deal damage to you this turn, that spell
+# deals that damage to its controller instead." Bot2 casts Boltwave (a sorcery, {R}: 3 damage to each opponent) on turn 4.
+# Bot1 pays {1} with Mox Jet while Boltwave is on the stack, so the 3 damage goes to Bot2 instead (CR 614.1a, 614.9). Bot1
+# stays at 20; Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Aegis of Honor
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Boltwave
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aegis of Honor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Boltwave.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Aegis of Honor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
