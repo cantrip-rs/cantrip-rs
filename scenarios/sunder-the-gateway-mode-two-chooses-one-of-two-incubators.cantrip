@@ -1,0 +1,37 @@
+# Sunder the Gateway's second mode (CR 701.53a, 701.27a): Bot1 already has an Incubator from Searing Barb on turn 1 (one counter). On turn 3
+# Sunder incubates 2 more, so two Incubators are controlled and Bot1 chooses the newer one (`Incubator Token#2`) to transform. It becomes a
+# 2/2 Phyrexian, and the older Incubator keeps its one counter.
+
+[Bot1 Deck]
+Black Lotus
+Searing Barb
+Mox Pearl
+Sunder the Gateway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Searing Barb.Cast(Bot2)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Incubate 2, then transform)
+Bot1.Choose(Incubator Token#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Token.Power = 2
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 1

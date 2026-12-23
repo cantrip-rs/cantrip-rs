@@ -1,0 +1,48 @@
+# Sunder the Gateway's second mode: "an Incubator token you control". Bot1's Copy Artifact is a copy of Bot2's Incubator, but it is a card,
+# not a token (CR 111.1), and Bot2's Incubator is not Bot1's. So the one Sunder makes is the only choice and is transformed unasked.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Copy Artifact
+Sunder the Gateway
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Searing Barb
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Searing Barb.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Copy Artifact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Incubator Token)
+? Bot1.Battlefield.Incubator Token.Types = Artifact; Enchantment
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Incubate 2, then transform)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Token.Power = 2
+Bot1.Battlefield.Incubator Token.Types = Artifact; Enchantment
+Bot2.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 1

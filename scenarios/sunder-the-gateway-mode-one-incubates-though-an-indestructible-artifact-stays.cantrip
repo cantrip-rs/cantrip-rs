@@ -1,0 +1,30 @@
+# Sunder the Gateway's first mode on Bot2's Darksteel Citadel, an artifact land with indestructible (CR 702.12b): it is not destroyed, and
+# Bot1 still incubates 2, as that sentence does not depend on the first.
+
+[Bot1 Deck]
+Mox Pearl
+Sunder the Gateway
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sunder the Gateway.Cast
+Bot1.Modes(Destroy target nontoken)
+Bot1.Target(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Darksteel Citadel
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
