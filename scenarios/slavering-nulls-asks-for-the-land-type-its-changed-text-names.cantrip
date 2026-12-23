@@ -1,0 +1,38 @@
+# Slavering Nulls: Magical Hack changes Swamp to Island in its text (CR 612.1), so on turn 3 the condition is met by
+# Bot1's Island, with no Swamp on the battlefield, and Bot2 discards a card.
+
+[Bot1 Deck]
+Mox Ruby
+Slavering Nulls
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slavering Nulls.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Slavering Nulls)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Attack(Slavering Nulls > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Choose(Mountain)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Mountain
