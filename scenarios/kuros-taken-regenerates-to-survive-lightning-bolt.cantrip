@@ -1,0 +1,38 @@
+# Kuro's Taken: "{1}{B}: Regenerate this creature." (CR 701.19a) Lightning Bolt on turn 2 is lethal damage: the regeneration
+# shield (paid with the held Black Lotus) taps the 1/1 instead of destroying it. Bot2's Bolt goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kuro's Taken
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kuro's Taken.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kuro's Taken)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Kuro's Taken.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kuro's Taken.Tapped = true
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Kuro's Taken.Power = 1
+Bot2.Graveyard = Lightning Bolt
