@@ -398,6 +398,16 @@ pub fn plus_one_per_card_type_in_your_graveyard<const TYPE: u8>(view: &dyn Layer
     chars.toughness = chars.toughness.map(|v| v + n);
 }
 
+/// "This creature gets -1/-1 for each card in your hand" (CR 613.4c, layer 7c) as a static ability's `StaticDef::apply`: "your" is
+/// its controller's, and the count is taken whenever characteristics are computed, so it follows the hand as it changes. Stingerback
+/// Terror and Geralf's Masterpiece print it.
+pub fn minus_one_minus_one_per_card_in_your_hand(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let state = view.state();
+    let n = state.zone(Zone::hand(state.obj(source).controller)).len() as i32;
+    chars.power = chars.power.map(|v| v - n);
+    chars.toughness = chars.toughness.map(|v| v - n);
+}
+
 /// "... attacks each combat if able" (CR 508.1d, layer 6) as a static ability's `StaticDef::apply`: one more requirement to attack
 /// (`Chars::must_attack`), an ability of the creature it is applied to. Another permanent's "enchanted creature attacks each combat
 /// if able" gives no ability: it is a `CardDef::attack_requirements` entry (CR 613.11). Akoum Firebird, Alpine Guide, Anje's Ravager, Dragon's Rage Channeler (with delirium) and The Void, the
