@@ -894,6 +894,21 @@ pub fn sacrificed(event: &Event) -> Option<ObjectId> {
     }
 }
 
+/// "Whenever an opponent sacrifices [a permanent of a type]" (CR 701.21a, 603.10a): a permanent of the card type `kind` that a
+/// sacrifice moved from the battlefield under an opponent's control, read as it was when it left, so one sacrificed as a cost
+/// counts. One trigger for each permanent, however many are sacrificed together (CR 603.2c). The trigger is about that opponent
+/// ("them"), who is not a target. Vengeful Tracker (an artifact) prints it, and `AN_OPPONENT_SACRIFICES_A_CREATURE` is it of a creature.
+pub fn an_opponent_sacrifices(q: &dyn Query, me: &Asker, event: &Event, kind: CardType) -> Option<Fired> {
+    let old = sacrificed(event).filter(|&old| q.chars(old).is(kind))?;
+    let who = q.controller(old);
+    if q.state().opponents(me.controller).any(|opponent| opponent == who) { Fired::about(Target::Player(who)) } else { None }
+}
+
+/// "Whenever an opponent sacrifices a creature" (`an_opponent_sacrifices`). Legate Lanius, Caesar's Ace and Malik, Grim
+/// Manipulator print it.
+pub const AN_OPPONENT_SACRIFICES_A_CREATURE: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, |q, me, event| an_opponent_sacrifices(q, me, event, CardType::Creature));
+
 /// "Whenever you create [a token]" (CR 701.7a, 111.2): the token `player` created, for the card to judge the quality it names.
 /// The player who creates a token is its owner (CR 111.2). A creation, not an entry: a copy of a permanent spell that becomes a
 /// token as it resolves was not created (CR 111.13). Each token created is its own event, however many are created together
