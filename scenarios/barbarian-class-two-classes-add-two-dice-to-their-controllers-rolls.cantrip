@@ -1,0 +1,75 @@
+# Two Barbarian Classes: Bot1's d20 is three dice, 3, 5 and 16, and the two lowest are ignored: six {R}. Turn 2: Bot2's roll is
+# one die, 2, so four {R}, and it triggers nothing of Bot1's level 2 Class. Turn 3: Bot1's 20, 1 and 2 are one roll again, and the
+# Class at level 2 triggers once while the one at level 1 doesn't: 4 power, not 6.
+
+[Dice]
+3; 5; 16; 2; 20; 1; 2
+
+[Bot1 Deck]
+Mountain
+Barbarian Class
+Barbarian Class
+Mox Ruby
+Black Lotus
+"Name Sticker" Goblin
+"Name Sticker" Goblin
+Mountain x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+"Name Sticker" Goblin
+Plains x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}
+Bot1.Battlefield.Barbarian Class#1.Activate(Ability: Level 2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand."Name Sticker" Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {R}{R}{R}{R}
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}
+Bot1.Target("Name Sticker" Goblin#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield."Name Sticker" Goblin#1.Power = 4
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Barbarian Class#1.ClassLevel = 2
