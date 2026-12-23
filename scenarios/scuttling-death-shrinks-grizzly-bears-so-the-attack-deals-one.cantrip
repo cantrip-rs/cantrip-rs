@@ -1,0 +1,65 @@
+# Scuttling Death, "Sacrifice this creature: Target creature gets -1/-1 until end of turn." Grizzly Bears (2/2) is cast on turn 1 with Mox Pearl
+# and Mox Emerald. On turn 3 Bot1 sacrifices the Scuttling Death to give the Bears -1/-1 (1/1) and the Bears attack an empty board for 1
+# (20 -> 19). Bot1's graveyard holds Black Lotus and Scuttling Death (2 cards). A power change shows in Bot2's life, a toughness change in
+# the Bears dying.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Scuttling Death
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scuttling Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scuttling Death.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard.Count = 2
