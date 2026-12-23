@@ -1,0 +1,50 @@
+# Steamclaw {2}: "{3}, {T}: Exile target card from a graveyard." Bot2's Lightning Bolt goes to its graveyard on turn 2. Bot1 casts Steamclaw on turn 3 with two Islands,
+# then on turn 5 pays exactly three Islands and exiles the Bolt. Steamclaw stays on the battlefield, tapped, and is not sacrificed.
+
+[Bot1 Deck]
+Steamclaw
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Steamclaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Steamclaw.Activate(Ability: #1; Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+? Bot1.Battlefield.Steamclaw.Tapped = true
+? Bot1.Mana =
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Graveyard =
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard =
