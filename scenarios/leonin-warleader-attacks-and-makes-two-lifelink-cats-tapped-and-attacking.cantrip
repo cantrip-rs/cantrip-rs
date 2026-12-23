@@ -1,0 +1,38 @@
+# Leonin Warleader ({2}{W}{W}, 4/4): "Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped
+# and attacking." Turn 1 Bot1 pays {2}{W}{W} from Black Lotus (three white mana) and a Plains. Turn 3 Warleader attacks Bot2, which has no
+# creatures. Two Cat Tokens enter tapped and attacking, so Bot2 takes 4 + 1 + 1 (to 14), and the lifelink Cats gain Bot1 2 (to 22).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Leonin Warleader
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Leonin Warleader.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Attack(Leonin Warleader > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 22
+Bot1.Battlefield.Leonin Warleader.Tapped = true
+Bot1.Battlefield.Cat Token#1.Tapped = true
+Bot1.Battlefield.Cat Token#2.Tapped = true
+Bot1.Battlefield.Cat Token#1.Keywords = Lifelink
+Bot1.Battlefield.Count = 4
