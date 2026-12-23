@@ -1,0 +1,54 @@
+# Paladin Class (W): "Spells your opponents cast during your turn cost {1} more to cast" (CR 601.2f). Bot2's Ancestral Recall costs {U}.
+# On Bot2's own turn 2 it is cast with one Island and resolves (no tax on the opponent's turn). On turn 5, Bot1's turn, Bot2 has the
+# same single Island untapped: with the tax it costs {1}{U}, so the second Ancestral Recall is refused.
+[Bot1 Deck]
+Plains
+Paladin Class
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island
+Ancestral Recall
+Ancestral Recall
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Paladin Class.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+! Bot2.Hand.Ancestral Recall.Cast(Bot2; Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Plains; Paladin Class

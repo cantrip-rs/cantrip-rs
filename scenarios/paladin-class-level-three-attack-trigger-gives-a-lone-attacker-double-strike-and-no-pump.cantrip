@@ -1,0 +1,81 @@
+# Paladin Class at level 3 (CR 717.2a): "whenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking
+# creature and gains double strike" (CR 508.1, 702.4, 611.2a). The same board as the two-attacker scenario, but only one Grizzly Bears
+# attacks, so there is no other attacker and no +1/+1: the lone Bears (3/3 with level 2's anthem) gains double strike and deals 3 twice,
+# so Bot2 goes from 20 to 14.
+[Bot1 Deck]
+Plains
+Plains
+Forest
+Paladin Class
+Grizzly Bears
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Paladin Class.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate(Ability: Add)
+Bot1.Battlefield.Paladin Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paladin Class.ClassLevel = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Paladin Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paladin Class.ClassLevel = 3
+Bot1.Attack(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 14

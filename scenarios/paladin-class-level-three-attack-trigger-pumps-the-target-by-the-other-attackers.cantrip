@@ -1,0 +1,91 @@
+# Paladin Class (W): at level 2 creatures you control get +1/+1 (CR 613.4c, 717.2a); at level 3 "whenever you attack, until end of turn,
+# target attacking creature gets +1/+1 for each other attacking creature and gains double strike" (CR 508.1, 702.4, 611.2a).
+# Turn 3 Grizzly Bears (2/2 at level 1, checked); turn 5 level 2 makes it 3/3 (checked) and a second Grizzly Bears (3/3); turn 7 level 3,
+# both attack, the first Bears (the target) gets +1/+1 for the other attacker and double strike: 4/4 double strike deals 8, the
+# other deals 3, so Bot2 goes from 20 to 9.
+[Bot1 Deck]
+Plains
+Plains
+Forest
+Paladin Class
+Grizzly Bears
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Paladin Class.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate(Ability: Add)
+Bot1.Battlefield.Paladin Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paladin Class.ClassLevel = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Paladin Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paladin Class.ClassLevel = 3
+Bot1.Attack(Grizzly Bears#1; Grizzly Bears#2)
+Bot1.Target(Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 9
+Bot1.Battlefield.Paladin Class.ClassLevel = 3

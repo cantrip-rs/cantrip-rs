@@ -1,0 +1,65 @@
+# Paladin Class at level 2 (CR 717.2a): the level 3 "whenever you attack" ability is not yet active, so attacking with one Grizzly Bears
+# gives it no double strike. Level 2's anthem makes the Bears 3/3, so it deals 3 and Bot2 goes from 20 to 17.
+[Bot1 Deck]
+Plains
+Plains
+Forest
+Paladin Class
+Grizzly Bears
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Paladin Class.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate(Ability: Add)
+Bot1.Battlefield.Paladin Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paladin Class.ClassLevel = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Attack(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
