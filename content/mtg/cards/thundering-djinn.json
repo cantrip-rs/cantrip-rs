@@ -1,0 +1,11 @@
+{
+  "name": "Thundering Djinn",
+  "manaCost": "{3}{U}{R}",
+  "type": "Creature — Djinn",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature attacks, it deals damage to any target equal to the number of cards you've drawn this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
