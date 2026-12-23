@@ -1,0 +1,56 @@
+# Proper Burial: "a creature you control" only (CR 603.2). Bot2's own Ornithopter (cast turn 2) is Bolted by Bot2 on turn 4: Bot1 stays 20.
+# The control is in proper-burial-gains-the-toughness-of-a-creature-you-control-that-dies.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Proper Burial
+Plains
+Plains
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Proper Burial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Ornithopter; Lightning Bolt
