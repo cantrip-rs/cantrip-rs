@@ -1,0 +1,11 @@
+{
+  "name": "Overgrown Arch",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\n{T}: You gain 1 life.\n{2}, Sacrifice this creature: Learn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)",
+  "keywords": [
+    "Defender"
+  ]
+}
