@@ -1,0 +1,45 @@
+# "White" is a word of Angel's Feather's text (CR 612.2). Sleight of Mind turns it into red: Bot1's white spell then puts nothing on the stack, and
+# its red spell (Raging Goblin) does; Bot1 accepts and gains 1 (20 -> 21).
+
+[Bot1 Deck]
+Black Lotus
+Angel's Feather
+Mox Sapphire
+Mox Ruby
+Sleight of Mind
+Savannah Lions
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel's Feather.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Angel's Feather)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Red)
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
