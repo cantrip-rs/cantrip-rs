@@ -1,0 +1,38 @@
+# Pillaging Horde's entry trigger with three Islands and a Swamp in hand: Bot1 discards a card at random (the fourth, by Dice), so
+# the Horde stays (CR 608.2c, 118.12, 701.9a). Discarding the first card in hand
+# instead would leave the Swamp there and fail the Hand line.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Pillaging Horde
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pillaging Horde.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Pillaging Horde.Power = 5
+Bot1.Graveyard = Swamp; Black Lotus
+Bot1.Hand = Island; Island; Island
