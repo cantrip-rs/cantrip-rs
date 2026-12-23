@@ -1,0 +1,38 @@
+# "A spell or ability": Bot1 targets its own Lava Runner with the equip ability of Lightning Greaves, so Bot1, that
+# ability's controller, sacrifices its only land, a Forest, and the Greaves are attached all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lava Runner
+Lightning Greaves
+Forest
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lava Runner.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Lava Runner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield = Lava Runner; Lightning Greaves
+Bot1.Battlefield.Lightning Greaves.AttachedTo = Lava Runner
+Bot1.Graveyard = Forest; Black Lotus; Black Lotus
+Bot2.Battlefield = Island
