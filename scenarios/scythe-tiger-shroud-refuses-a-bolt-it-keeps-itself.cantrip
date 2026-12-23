@@ -1,0 +1,31 @@
+# Scythe Tiger {G}, 3/2 Shroud (its Oracle text): Bot2 holds Lightning Bolt and a Mountain. Bot1 pays the sacrifice of its only Forest to keep
+# the Tiger (CR 118.12a), then on Bot2's turn Bot2 tries to Bolt the Tiger. Shroud means no player can target it, so the Bolt is refused
+# (CR 702.18a) and the Tiger stays a 3/2 on the battlefield.
+
+[Bot1 Deck]
+Forest
+Scythe Tiger
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scythe Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Scythe Tiger)
+
+[Expect]
+Bot1.Battlefield.Scythe Tiger.Power = 3
+Bot2.Life = 20

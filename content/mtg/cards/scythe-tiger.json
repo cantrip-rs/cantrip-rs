@@ -1,0 +1,11 @@
+{
+  "name": "Scythe Tiger",
+  "manaCost": "{G}",
+  "type": "Creature — Cat",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Shroud (This creature can't be the target of spells or abilities.)\nWhen this creature enters, sacrifice it unless you sacrifice a land.",
+  "keywords": [
+    "Shroud"
+  ]
+}

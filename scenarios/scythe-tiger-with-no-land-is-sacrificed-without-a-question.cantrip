@@ -1,0 +1,28 @@
+# Scythe Tiger {G}, 3/2 Shroud: "When this creature enters, sacrifice it unless you sacrifice a land." Bot1 has no land in play, only
+# Mox Emerald for {G}, so it cannot pay the sacrifice of a land (CR 118.3) and the Tiger is sacrificed without being asked.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Scythe Tiger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scythe Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scythe Tiger = (absent)
+Bot1.Graveyard = Scythe Tiger
+Bot1.Battlefield.Count = 1
