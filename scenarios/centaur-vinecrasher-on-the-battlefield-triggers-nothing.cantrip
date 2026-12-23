@@ -1,0 +1,47 @@
+# Vinecrasher is on the battlefield when Bot1 sacrifices its second Evolving Wilds. It entered as a 3/3: the two land cards in graveyards
+# were Bot1's first Evolving Wilds and the Island Bot2 discarded to hand size on turn 2 (Bot2's deck is all Islands).
+# The land card goes to a graveyard, but Vinecrasher is not in one: its ability functions only from the graveyard, so nothing is asked
+# and nothing returns.
+
+[Bot1 Deck]
+Evolving Wilds
+Black Lotus
+Black Lotus
+Centaur Vinecrasher
+Evolving Wilds
+Island
+Island
+Island
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Forest)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Centaur Vinecrasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Island)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Centaur Vinecrasher.Power = 3
+Bot1.Battlefield.Centaur Vinecrasher.Toughness = 3
+Bot1.Graveyard.Count = 3

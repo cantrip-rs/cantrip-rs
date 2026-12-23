@@ -1,0 +1,40 @@
+# {G}{G} takes two green mana (CR 107.4a): with one {G} and one {R} in the pool Bot1 cannot pay for the trigger, and Centaur Vinecrasher
+# stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Sapphire
+Thought Scour
+Mox Emerald
+Mox Ruby
+Island x20
+Centaur Vinecrasher
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Centaur Vinecrasher)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+
+[Expect]
+Turn = 1
+Bot1.Graveyard.Count = 3
