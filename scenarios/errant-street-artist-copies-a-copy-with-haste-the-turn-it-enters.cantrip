@@ -1,0 +1,67 @@
+# Errant, Street Artist is cast on turn 5 and its {1}{U},{T} is activated the same turn, so only its haste lets the {T} be paid. Bot1
+# casts Lightning Bolt at Bot2, Fork copies it (the copy is not cast), and Errant copies that copy. Three Bolts resolve, 20 to 11.
+# Turn 5's six sources pay exactly: Mox Ruby (R) for the Bolt, Mountain and Mountain#2 (RR) for Fork, Mox Sapphire (U) for Errant's cast,
+# and Island (U) with Mox Jet for the ability.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Errant, Street Artist
+Lightning Bolt
+Fork
+Mountain
+Mountain
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Errant, Street Artist.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Errant, Street Artist.Activate(Stack.Lightning Bolt)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Errant, Street Artist.Tapped = true

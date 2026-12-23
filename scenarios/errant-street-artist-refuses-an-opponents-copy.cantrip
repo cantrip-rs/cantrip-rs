@@ -1,0 +1,50 @@
+# Errant, Street Artist targets a spell you control. On turn 2 Bot2 casts Lightning Bolt at Bot1 and copies it with Fork. The
+# copy wasn't cast, but it is Bot2's, so with {1}{U} in the pool Bot1's Errant is refused, and both Bolts hit Bot1: 20 to 14.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Island
+Errant, Street Artist
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Fork
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Errant, Street Artist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Errant, Street Artist.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot1.Battlefield.Errant, Street Artist.Tapped = false

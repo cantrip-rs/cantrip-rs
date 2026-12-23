@@ -1,0 +1,66 @@
+# Errant, Street Artist's {1}{U},{T} copies a copy of Lightning Bolt (made by Fork, a copy is never cast, CR 707.10), and the Artist's copy
+# may choose new targets (CR 707.10c). Bot1 gives it itself: one Bolt resolves at Bot1 (20 to 17), and the other two at Bot2 (20 to 14).
+# Turn 5's five sources pay Bolt {R}, Fork {R}{R} and the Artist's {1}{U} exactly, as in the copy-of-a-copy scenario.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Errant, Street Artist
+Lightning Bolt
+Fork
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Errant, Street Artist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Errant, Street Artist.Activate(Stack.Lightning Bolt)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Target(Bot1)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 14
+Bot1.Battlefield.Errant, Street Artist.Tapped = true
