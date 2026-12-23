@@ -1,0 +1,65 @@
+# Deity of Scars: "Trample" (CR 702.19b). Cast on turn 5 (a 5/5 with two -1/-1 counters). On turn 7 it attacks; Bot2's Memnite (1/1) blocks. Trample assigns lethal damage
+# (1) to Memnite and the other 4 to Bot2, so Bot2 goes to 16. Memnite dies.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Forest
+Deity of Scars
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Deity of Scars.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Deity of Scars > Bot2)
+Bot2.Block(Memnite > Deity of Scars)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Deity of Scars.Power = 5

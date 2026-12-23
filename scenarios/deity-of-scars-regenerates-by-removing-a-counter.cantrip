@@ -1,0 +1,84 @@
+# Deity of Scars: "{B/G}, Remove a -1/-1 counter from this creature: Regenerate this creature." (CR 701.19a, 118.3, 122.1). Cast on turn 5 with five B/G sources; it enters with two
+# -1/-1 counters, so it is 5/5. On turn 8 two Bolts (6 damage) are answered by a {B/G} payment (Mox Jet) and the removal of one counter: it is 6/6, survives tapped, with one counter left.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Forest
+Deity of Scars
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Deity of Scars.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deity of Scars)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deity of Scars)
+Bot1.Battlefield.Deity of Scars.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 8
+Bot1.Life = 20
+Bot1.Battlefield.Deity of Scars.Tapped = true
+Bot1.Battlefield.Deity of Scars.Damage = 0
+Bot1.Battlefield.Deity of Scars.Power = 6
+Bot1.Battlefield.Deity of Scars.Counters.MinusOneMinusOne = 1

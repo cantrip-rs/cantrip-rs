@@ -1,0 +1,11 @@
+{
+  "name": "Deity of Scars",
+  "manaCost": "{B/G}{B/G}{B/G}{B/G}{B/G}",
+  "type": "Creature — Spirit Avatar",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nThis creature enters with two -1/-1 counters on it.\n{B/G}, Remove a -1/-1 counter from this creature: Regenerate this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
