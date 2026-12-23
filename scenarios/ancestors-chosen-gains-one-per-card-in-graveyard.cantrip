@@ -1,0 +1,53 @@
+# Ancestor's Chosen (4/4 first strike): "When this creature enters, you gain 1 life for each card in your graveyard" (CR 119.3, 108.2b). Turn 3
+# Bot1 casts Lightning Helix at Bot2 (Bot2 20 -> 17, and Bot1 gains 3: 20 -> 23); the Helix is then the one card in Bot1's graveyard. On turn 13 the Chosen enters and gains 1
+# (23 -> 24). The Chosen is on the stack, not in the graveyard, so it does not count. Bot2's graveyard is not Bot1's.
+
+[Bot1 Deck]
+Mountain
+Lightning Helix
+Ancestor's Chosen
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ancestor's Chosen.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 17
