@@ -1,0 +1,43 @@
+# Bot1 has God-Pharaoh's Faithful and casts Memnite (colorless) and Llanowar Elves (green): neither triggers it. Shock
+# (red) then does: 20 to 21, once.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+God-Pharaoh's Faithful
+Memnite
+Llanowar Elves
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.God-Pharaoh's Faithful.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 18

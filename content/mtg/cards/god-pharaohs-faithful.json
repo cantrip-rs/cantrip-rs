@@ -1,0 +1,8 @@
+{
+  "name": "God-Pharaoh's Faithful",
+  "manaCost": "{W}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Whenever you cast a blue, black, or red spell, you gain 1 life."
+}
