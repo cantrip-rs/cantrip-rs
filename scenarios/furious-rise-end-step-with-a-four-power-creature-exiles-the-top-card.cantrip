@@ -1,0 +1,57 @@
+# Furious Rise: "At the beginning of your end step, if you control a creature with power 4 or greater, exile the top card of your
+# library. You may play that card until you exile another card with this enchantment." (CR 603.4, 611.2a). Juggernaut (5/3) is
+# cast on turn 1 with four mana and attacks on turn 3; Furious Rise is cast that turn, and at its controller's end step the
+# intervening "if" holds (power 5), so Lightning Bolt, the card on top after the turn-3 draw step, is exiled (Bolt is not cast here).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Juggernaut
+Furious Rise
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Juggernaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Furious Rise.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Juggernaut > Bot2)
+? Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Exile = Lightning Bolt
+Bot1.Battlefield.Juggernaut.Power = 5
