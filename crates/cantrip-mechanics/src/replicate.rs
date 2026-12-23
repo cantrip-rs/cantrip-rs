@@ -42,6 +42,12 @@ pub const fn granted(cost: ManaCost, text: &'static str) -> AbilityDef {
     paid_as_it_is_cast(OptionalCost::repeated(cost), copy_per_granted_payment, text)
 }
 
+/// `granted` with "the replicate cost is equal to its mana cost" (CR 202.1, 702.56a): whatever the spell itself is cast for, each
+/// payment is the mana cost the spell has (`OptionalCost::repeated_for_its_mana_cost`). Ian Chesterton prints it.
+pub const fn granted_for_its_mana_cost(text: &'static str) -> AbilityDef {
+    paid_as_it_is_cast(OptionalCost::repeated_for_its_mana_cost(), copy_per_granted_payment, text)
+}
+
 /// "Copy it for each time its replicate cost was paid. If the spell has any targets, you may choose new targets for the
 /// copies" (CR 702.56b, 707.10c): a copy of a permanent spell becomes a token as it resolves (CR 707.10f). The times are
 /// this instance's own (CR 702.56b), which the core gives the trigger as it fires (`Event::PaidRepeatedly`).
