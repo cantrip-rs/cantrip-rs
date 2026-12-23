@@ -1,0 +1,20 @@
+# Lantern Bearer cast from hand for {U} is a 1/1 creature with flying (its printed keyword, not the Aura's grant).
+
+[Bot1 Deck]
+Lantern Bearer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Lantern Bearer.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lantern Bearer.Power = 1
+Bot1.Battlefield.Lantern Bearer.Toughness = 1
+Bot1.Battlefield.Lantern Bearer.Keywords = Flying
