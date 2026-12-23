@@ -1,0 +1,11 @@
+{
+  "name": "Juvenile Mist Dragon",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nConfounding Clouds — When this creature enters, for each opponent, tap up to one target creature that player controls. Each of those creatures doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Flying"
+  ]
+}
