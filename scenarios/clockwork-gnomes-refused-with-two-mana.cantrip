@@ -1,0 +1,59 @@
+# Clockwork Gnomes: "{3}, {T}" (CR 118.3): Moxen Emerald and Pearl are spent on turn 3, so on turn 4 only Jet and Ruby (two mana) are untapped. The Gnomes' regeneration
+# of itself is refused for want of {3}; Bot2's Shock destroys it. Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Clockwork Gnomes
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Gnomes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Clockwork Gnomes)
+! Bot1.Battlefield.Clockwork Gnomes.Activate(Bot1.Battlefield.Clockwork Gnomes; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Clockwork Gnomes = (absent)
+Bot1.Graveyard = Clockwork Gnomes

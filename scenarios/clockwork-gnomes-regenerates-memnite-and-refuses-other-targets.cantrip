@@ -1,0 +1,54 @@
+# Clockwork Gnomes: "{3}, {T}: Regenerate target artifact creature." (CR 115.1, 701.19a). On turn 4 Mox Jet (an artifact, no creature) and Bot2's Llanowar Elves (a creature, no artifact) are refused.
+# Memnite is both: it survives Bot2's Shock, tapped and undamaged.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Clockwork Gnomes
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Gnomes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Clockwork Gnomes.Activate(Bot1.Battlefield.Mox Jet)
+! Bot1.Battlefield.Clockwork Gnomes.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Clockwork Gnomes.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Graveyard.Count = 0

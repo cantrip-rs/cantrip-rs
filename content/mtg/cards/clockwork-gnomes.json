@@ -1,0 +1,8 @@
+{
+  "name": "Clockwork Gnomes",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Gnome",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}, {T}: Regenerate target artifact creature."
+}
