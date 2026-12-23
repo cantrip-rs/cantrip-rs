@@ -3763,7 +3763,8 @@ out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`),
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
 `LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), `XCosts` only on a cost that
-contains {X} (Rosheen Meanderer; CR 107.3), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
+contains {X} (Rosheen Meanderer; CR 107.3), `ClassLevels` only on activating a class level ability (`ActivatedDef::class_level`, CR 717.2c;
+Sorcerer Class, in a union with instant and sorcery spells), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
 per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`

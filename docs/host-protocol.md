@@ -414,6 +414,12 @@ total cost of casting any spell - its mana cost or alternative cost and every ad
 included - and never an activated ability (a mana ability's included), a special action, cumulative upkeep or a cost paid
 as a spell or ability resolves. The pool chip reads "spells", its tooltip "Spend this mana only to cast spells." Version 260.
 
+**Mana for Class levels.** Mana that may be spent only to gain a Class level (CR 106.6, 717.2c: to activate a class level
+ability, "{cost}: Level N") is the `ManaSpendFilterView` `GainingClassLevels` (44), and Sorcerer Class's "Spend this mana only
+to cast an instant or sorcery spell or to gain a Class level" the one union `InstantOrSorcerySpellsOrGainingClassLevels` (45):
+no other ability of a Class, no other spell. The pool chip reads "instants, sorceries & Class levels", its tooltip "Spend this
+mana only to cast an instant or sorcery spell or to gain a Class level." Version 266.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -690,3 +696,6 @@ options that differ in `SourceWas` alone: a client matches a chip to its option 
 it apart by its source from other mana of that restriction, and `SourceWas` where it differs from that of any other mana in the pool. `Source` is set only where a rule asks whose mana it is ("mana
 produced by Barracks of the Thousand", a "when that mana is spent" ability's); where the rules ask only what the source was,
 it is none and the mana of every such source is one chip and one option, named by `SourceWas` ("Cave mana").
+
+Protocol 266 adds two mana spend filters, `GainingClassLevels` (44) and `InstantOrSorcerySpellsOrGainingClassLevels` (45; CR
+106.6, 717.2c), for Sorcerer Class. Prior filter values are unchanged.

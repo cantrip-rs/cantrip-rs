@@ -18,7 +18,7 @@ use crate::mana::available::{
     activation_covered, affordable_with, Available, available, available_in_public, available_without, Tap, TapFor,
 };
 use crate::pay::mana::{
-    ability_payment, activation_any, any_type_part, as_paid_on, convoked, mana_cost_share_judged, spell_payment,
+    ability_payment, activation_any, activation_any_of, activation_payment, any_type_part, as_paid_on, convoked, mana_cost_share_judged, spell_payment,
 };
 use crate::pay::offer::{
     activating, activation_takes, can_pay_other, imposed_takes, life_payable_fed, mana_feed, spell_takes,
@@ -733,8 +733,9 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
     // What mana may pay for the activation (CR 609.4b), as its payment asks, its cost having the {X} being announced; for a
     // spell, what the permission it is cast by lets be spent, a static ability's being asked of it on the stack
     // (`covers_spell`).
-    let any = match paid.costed {
-        XCosted::Ability(instance, _) => activation_any(cx, player, source, ability.is_some_and(|d| d.equip), true, instance),
+    let any = match (paid.costed, ability) {
+        (XCosted::Ability(instance, _), Some(def)) => activation_any_of(cx, player, source, def, true, instance),
+        (XCosted::Ability(instance, _), None) => activation_any(cx, player, source, false, true, instance),
         _ => paid.any,
     };
     let changes = !a.changers.is_empty()
@@ -783,7 +784,12 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
                 Some(def) => covers_spell(cx, a, player, source, def, total, paid.exiled, any, share, x_cost, n, &|| paid.takes, None),
                 None => match paid.costed {
                     XCosted::Ability(..) if total.mana_value() > 0 => {
-                        activation_covered(a, &total, &ability_payment(cx, source, &cx.chars(source), false, x_cost), any, &|| false)
+                        let chars = cx.chars(source);
+                        let payment = match ability {
+                            Some(def) => activation_payment(cx, source, &chars, def, x_cost),
+                            None => ability_payment(cx, source, &chars, false, x_cost),
+                        };
+                        activation_covered(a, &total, &payment, any, &|| false)
                     }
                     _ => affordable_with(cx, a, player, source, &total, x_cost, any),
                 },

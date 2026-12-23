@@ -1039,6 +1039,11 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { equip: true, ..activated(self, "only an activated ability equips") })
     }
 
+    /// A class level ability (CR 717.2a). For the Class mechanics alone.
+    pub const fn class_level(self) -> AbilityDef {
+        AbilityDef::Activated(ActivatedDef { class_level: true, ..activated(self, "only an activated ability gains a Class level") })
+    }
+
     /// A cycling ability (CR 702.29a, 702.29f): its cost's discard is cycling its card (`ActivatedDef::cycling`). For the
     /// keyword's shared mechanics alone.
     pub const fn cycling(self) -> AbilityDef {

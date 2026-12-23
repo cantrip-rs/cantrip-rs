@@ -564,7 +564,8 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   spell", `ManaRestriction::COLORLESS_SPELLS` "spend this mana only to cast colorless spells" (Shrine of the Forsaken Gods:
   colorless as the spell is on the stack; a part of an `AnyOf` union for "a colorless spell or ..."),
   `ManaRestriction::SPELLS` "spend this mana only to cast spells" (any spell; Klauth, Unrivaled Ancient, Leyline Immersion,
-  Piracy), `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`
+  Piracy), `ManaRestriction::CLASS_LEVELS` "to gain a Class level" (CR 717.2c), a part of the union
+  `INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS` (Sorcerer Class), `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`
   "... or spells with {X} in their mana costs"), `LegendarySpells` "spend this mana only to cast a legendary spell", `InstantOrSorceryUncounterable` "if
   that mana is spent on an instant or sorcery spell, that spell can't be countered" (Boseiju, Who Shelters All: no limit, only the
   effect), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` the rest. A mana ability's subtype is read through its source's words and its chosen type as it is activated; an effect

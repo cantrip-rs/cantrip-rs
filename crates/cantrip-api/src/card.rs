@@ -1543,6 +1543,9 @@ pub struct ActivatedDef {
     pub special_action: bool,
     /// An equip ability (CR 702.6a): "equip abilities" are named as a class by cards that change how they work.
     pub equip: bool,
+    /// A class level ability, "{cost}: Level N" (CR 717.2a): "to gain a Class level" is to activate one (CR 717.2c), which
+    /// mana may be limited to (`ManaRestriction::ClassLevels`).
+    pub class_level: bool,
     /// Its targets are chosen after X is announced (CR 601.2b-c by way of 602.2b), because what may be targeted depends on
     /// X ("target creature card in your graveyard with mana value X": Likeness Looter): never with the action, even for
     /// one slot of one target.
@@ -1666,6 +1669,7 @@ impl ActivatedDef {
         waterbend: false,
         paid_for_mana_by: None,
         equip: false,
+        class_level: false,
         late_targets: false,
         counted_by: None,
         plot: false,

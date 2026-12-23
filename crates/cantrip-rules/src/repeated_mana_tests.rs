@@ -278,7 +278,7 @@ fn what_it_makes_has_its_own_restriction_and_snow() {
 fn the_most_that_could_pay_counts_restricted_mana_only_where_it_may_be_spent() {
     let (mut g, _) = board(&[&WORKSHOP, &FOR_CREATURES, &GREEN]);
     let a = available(&cx(&mut g), YOU);
-    let ability = ManaPayment::Ability { source: ARTIFACT, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, x_cost: false };
+    let ability = ManaPayment::Ability { source: ARTIFACT, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, x_cost: false };
     assert_eq!(a.most_unrestricted(), 1, "the Emerald's {{G}} alone");
     assert_eq!(a.most_for(&ManaPayment::OTHER), 1, "nor the Workshop's {{C}}{{C}} for a cost to attack");
     assert_eq!(a.most_for(&ability), 3, "the Workshop's {{C}}{{C}} for an ability, and never the creature spells' {{G}}");

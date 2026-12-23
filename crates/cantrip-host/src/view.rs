@@ -194,6 +194,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::ARTIFACT_SPELLS => ManaSpendFilterView::ArtifactSpells,
         r if r == ManaRestriction::ENCHANTMENT_SPELLS => ManaSpendFilterView::EnchantmentSpells,
         r if r == ManaRestriction::UNLOCK_DOORS => ManaSpendFilterView::UnlockingDoors,
+        r if r == ManaRestriction::CLASS_LEVELS => ManaSpendFilterView::GainingClassLevels,
         r if r == ManaRestriction::FACE_DOWN_SPELLS => ManaSpendFilterView::FaceDownSpells,
         r if r == ManaRestriction::COLORLESS_SPELLS => ManaSpendFilterView::ColorlessSpells,
         r if r == ManaRestriction::TURN_FACE_UP => ManaSpendFilterView::TurningFaceUp,
@@ -217,6 +218,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             ManaSpendFilterView::EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp
         }
         r if r == ManaRestriction::FACE_DOWN_SPELLS_OR_TURNING_CREATURES_FACE_UP => ManaSpendFilterView::FaceDownSpellsOrTurningCreaturesFaceUp,
+        r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS => ManaSpendFilterView::InstantOrSorcerySpellsOrGainingClassLevels,
         // The card goes beside it as the viewer's handle for it (`spend_card`).
         ManaRestriction::Card(_) => ManaSpendFilterView::Card,
         r => panic!("a mana restriction the wire has no word for: {}", r.name()),
