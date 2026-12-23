@@ -1,0 +1,41 @@
+# Yawgmoth's Agenda: "You can't cast more than one spell each turn" (CR 101.2, 601.3). Bot1 casts the Agenda on turn 3, the
+# first spell of that turn, so casting Mox Jet from its hand is refused as its second spell that turn. Mox Jet is free to
+# cast, so only the limit stops it. Bot1 may cast a spell on the next turn (CR 601.2i counts casts this turn only).
+
+[Bot1 Deck]
+Mountain
+Swamp
+Swamp
+Lightning Bolt
+Yawgmoth's Agenda
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yawgmoth's Agenda.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mox Jet.Cast
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Lightning Bolt
+Bot1.Battlefield = Yawgmoth's Agenda; Mountain; Swamp
+Bot1.Hand = Mox Jet; Island; Swamp
