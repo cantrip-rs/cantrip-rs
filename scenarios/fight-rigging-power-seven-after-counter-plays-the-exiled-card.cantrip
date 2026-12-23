@@ -1,0 +1,53 @@
+# Fight Rigging's beginning-of-combat trigger (CR 507.2, 603.2): Bot1 casts Pugnacious Hammerskull (6/6) on turn 3 and Fight Rigging
+# on turn 5. The trigger has a real choice between Llanowar Elves and the Hammerskull; the counter goes on the Hammerskull, making it
+# 7/7 before the "Then" is checked (CR 608.2c). It now controls a creature with power 7 or greater, so the exiled Mox Ruby is offered
+# and played without paying its mana cost (CR 118.9, 608.2c).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Forest
+Pugnacious Hammerskull
+Forest
+Fight Rigging
+Island
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Pugnacious Hammerskull.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Fight Rigging.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island; Island)
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Pugnacious Hammerskull)
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Pugnacious Hammerskull.Power = 7
+Bot1.Battlefield.Pugnacious Hammerskull.Toughness = 7
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Exile.Count = 0
+Bot1.Library.Count = 20
