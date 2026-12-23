@@ -1,0 +1,55 @@
+# The other order (CR 613.11, 613.7): the Advisor returns to hand at Bot1's upkeep and is cast again after Bot2's Cursed
+# Rack came for Bot1. The Rack sets four and the newer Advisor adds two, so Bot1 discards from seven cards to six, not to
+# four.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Trusted Advisor
+Ancestral Recall
+Plains x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Cursed Rack
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trusted Advisor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cursed Rack.Cast
+Bot2.ChoosePlayer(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Trusted Advisor)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trusted Advisor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Hand.Count = 6
