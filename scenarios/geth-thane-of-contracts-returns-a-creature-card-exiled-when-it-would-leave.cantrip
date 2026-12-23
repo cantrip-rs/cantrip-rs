@@ -1,0 +1,63 @@
+# Bot2's Shock kills Ornithopter on T2. Geth (cast T3) taps on T5, sorcery speed, for {1}{B}{B}: Ornithopter returns to the
+# battlefield and gains "if it would leave the battlefield, exile it instead" (CR 614.1a). Lightning Bolt on T6 kills it, and it
+# is exiled, not put in Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Ornithopter
+Geth, Thane of Contracts
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ornithopter
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Geth, Thane of Contracts.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Geth, Thane of Contracts.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+
+[Expect]
+Bot1.Battlefield.Geth, Thane of Contracts.Tapped = true

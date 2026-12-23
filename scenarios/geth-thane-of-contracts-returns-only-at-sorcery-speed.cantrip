@@ -1,0 +1,32 @@
+# "Activate only as a sorcery": on Bot2's turn, with Geth untapped, Ornithopter in the graveyard and {B}{B}{B} in the pool, it is refused.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Entomb
+Geth, Thane of Contracts
+Swamp x2
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Geth, Thane of Contracts.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Geth, Thane of Contracts.Activate(Bot1.Graveyard.Ornithopter)
+
+[Expect]
+Bot1.Mana = {B}{B}{B}
+Bot1.Battlefield.Geth, Thane of Contracts.Tapped = false
