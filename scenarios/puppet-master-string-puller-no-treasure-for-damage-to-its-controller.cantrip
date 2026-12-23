@@ -1,0 +1,42 @@
+# Puppet Master, String Puller: damage to the controller is not damage to an opponent (CR 510.2, 603.2c). Bot3's Jeering Homunculus
+# (turn 3) goads Bot2's Grizzly Bears, so the Bears is a goaded creature that may attack Bot1. On turn 5 it attacks Bot1, the controller
+# of Puppet Master, and deals combat damage there: Bot1 loses 2 life and gets no Treasure.
+[Bot1 Deck]
+Black Lotus
+Puppet Master, String Puller
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Jeering Homunculus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Jeering Homunculus.Cast
+Bot3.Target(Bot2.Battlefield.Grizzly Bears)
+Bot3.Accept
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Puppet Master, String Puller.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T5 Bot2.CombatDamage]
+? Bot1.Life = 18
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Puppet Master, String Puller
+Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot3

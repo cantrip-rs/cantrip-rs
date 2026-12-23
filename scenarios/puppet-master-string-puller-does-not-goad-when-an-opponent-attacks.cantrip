@@ -1,0 +1,29 @@
+# Puppet Master, String Puller: "Whenever YOU attack" (CR 508.1m): an opponent's attack does not trigger it. On turn 4 Bot2 attacks Bot1
+# with its Grizzly Bears while Puppet Master is on the battlefield: no trigger is put on the stack and nothing is goaded.
+[Bot1 Deck]
+Black Lotus
+Puppet Master, String Puller
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Puppet Master, String Puller.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+Bot1.Life = 20

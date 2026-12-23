@@ -1,0 +1,67 @@
+# Puppet Master, String Puller: only goaded creatures count (CR 510.2, 603.2c). Turn 7 Puppet Master goads Bot2's Grizzly Bears, which
+# must attack a player other than Bot1 (CR 701.15a): on turn 8 it may not attack Bot1, so it attacks Bot3 and Bot1 gets the one Treasure.
+# On turn 9 Bot3's own Grizzly Bears, not goaded, attacks Bot2 (an opponent of Bot1) and deals combat damage: still just the one Treasure.
+# On turn 10, Bot1's next turn, the goad from turn 7 has ended, so the Bears is no longer goaded (CR 701.15a).
+[Bot1 Deck]
+Black Lotus
+Puppet Master, String Puller
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Puppet Master, String Puller.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Puppet Master, String Puller > Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+[T8 Bot2.Main1]
+! Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Attack(Grizzly Bears > Bot3)
+[T8 Bot2.CombatDamage]
+? Bot3.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Puppet Master, String Puller; Treasure Token
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+[T9 Bot3.Main1]
+Bot3.Attack(Grizzly Bears > Bot2)
+[T9 Bot3.CombatDamage]
+? Bot2.Life = 16
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Stack.Count = 0
+? Bot1.Battlefield = Puppet Master, String Puller; Treasure Token
+Bot3.Pass
+Bot3.Pass
+Bot3.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+
+[Expect]
+Bot1.Battlefield = Puppet Master, String Puller; Treasure Token
+Bot2.Life = 16

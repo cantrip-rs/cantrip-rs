@@ -1,0 +1,69 @@
+# Puppet Master, String Puller in a game of four: "Whenever one or more goaded creatures deal combat damage to one of your opponents,
+# create a Treasure token." (CR 603.2c). Disrupt Decorum goads Bot2's two Memnites on turn 5. On turn 6 one hits Bot3 and one hits Bot4 at
+# once: one trigger for each opponent damaged, so two Treasures.
+
+[Bot1 Deck]
+Black Lotus
+Puppet Master, String Puller
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Disrupt Decorum
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Bot4 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Puppet Master, String Puller.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disrupt Decorum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Bot2.Battlefield.Memnite#1.GoadedBy = Bot1
+? Bot2.Battlefield.Memnite#2.GoadedBy = Bot1
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot3; Memnite#2 > Bot4)
+[T6 Bot2.CombatDamage]
+? Bot3.Life = 19
+? Bot4.Life = 19
+Bot1.Triggers(Puppet Master, String Puller; Puppet Master, String Puller)
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Puppet Master, String Puller; Mountain; Mox Ruby; Mox Pearl; Mox Jet; Treasure Token; Treasure Token
