@@ -5,14 +5,6 @@ use cantrip_oracle as oracle;
 
 const PAY: Question = Question::new("Pay", "pay {cost} to put a +1/+1 counter on target creature?", "", "Pay {cost}", "Don't pay");
 
-/// The reflexive ability's counter, put by Ant-Man's controller (CR 122.6) on the target if it is still a legal target
-/// (CR 608.2b).
-fn put_the_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    g.add_counters(creature, CounterKind::PlusOne, 1);
-    Ok(())
-}
-
 /// "Whenever you put a +1/+1 counter on a creature" (CR 122.6, 122.6a, 603.2): +1/+1 counters put on a creature, on the battlefield or
 /// as it enters, by this creature's controller - the player who put them is the event's, so counters an opponent puts do not trigger it.
 /// Its trigger event is a single counter, so it triggers once for each counter put (CR 603.2c, `Trigger::each_counter`); "this
@@ -38,7 +30,7 @@ pub static CARD: CardDef = CardDef {
         )
         .triggers_each_turn(1),
     ],
-    delayed: &[delayed_trigger(put_the_counter, "When you do, put a +1/+1 counter on target creature.").targets(&[targets::CREATURE])],
+    delayed: &[delayed_trigger(effects::plus_one_counters_on_target::<1>, "When you do, put a +1/+1 counter on target creature.").targets(&[targets::CREATURE])],
     ..oracle::ANT_MAN_COLONY_COMMANDER
 };
 
