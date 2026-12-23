@@ -1,0 +1,46 @@
+# Enter the Unknown: "Target creature you control explores. You may play an additional land this turn." Memnite explores on turn 3;
+# the Plains on top is a land, so it goes to hand with no counter (CR 701.44a). The regular land drop plays the Plains and the
+# extra land plays an Island; a third land is refused because the extra land is only one.
+
+[Bot1 Deck]
+Memnite
+Enter the Unknown
+Forest
+Island
+Island
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x7
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Enter the Unknown.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Revealed = Plains
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard = Enter the Unknown
+Stack.Count = 0
