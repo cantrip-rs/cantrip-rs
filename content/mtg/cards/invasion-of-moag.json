@@ -1,0 +1,18 @@
+{
+  "name": "Invasion of Moag",
+  "manaCost": "{2}{G}{W}",
+  "type": "Battle — Siege",
+  "defense": 5,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, put a +1/+1 counter on each creature you control.",
+  "backFace": {
+    "name": "Bloomwielder Dryads",
+    "colorIndicator": [
+      "Green",
+      "White"
+    ],
+    "type": "Creature — Dryad",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nAt the beginning of your end step, put a +1/+1 counter on target creature you control."
+  }
+}

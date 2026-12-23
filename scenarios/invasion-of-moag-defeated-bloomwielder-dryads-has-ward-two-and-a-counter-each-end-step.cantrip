@@ -1,0 +1,88 @@
+# Defeated by Ball Lightning, Invasion of Moag is cast as Bloomwielder Dryads, 3/3 with ward {2} (CR 702.21a). At the
+# beginning of Bot1's end steps, not Bot2's, target creature Bot1 controls gets a +1/+1 counter: Memnite, then the Dryads;
+# Bot2's Ornithopter can't be chosen. On turn 4 Bot2 can't pay for ward and Shock is countered; on turn 6 it pays exactly
+# {2} and Shock deals its damage.
+
+[Bot1 Deck]
+Invasion of Moag
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Pearl
+Mox Emerald
+Memnite
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Shock
+Shock
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Moag.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Moag)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Bloomwielder Dryads.Power = 3
+? Bot1.Battlefield.Bloomwielder Dryads.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Bloomwielder Dryads)
+! Bot2.PayCost
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Shock
+? Bot1.Battlefield.Bloomwielder Dryads.Damage = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Bloomwielder Dryads)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Bloomwielder Dryads.Power = 4
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Bloomwielder Dryads)
+Bot2.PayCost
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Shock; Shock
+Bot1.Battlefield.Bloomwielder Dryads.Damage = 2

@@ -1,0 +1,44 @@
+# Invasion of Moag puts a +1/+1 counter on each creature Bot1 controls, Memnite and Ornithopter, not on Bot2's Ornithopter
+# (CR 122.1a). Four mana without green do not pay {2}{G}{W}.
+
+[Bot1 Deck]
+Invasion of Moag
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Memnite
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Invasion of Moag.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Moag.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Invasion of Moag.Counters.Defense = 5
