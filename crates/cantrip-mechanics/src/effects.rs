@@ -2048,6 +2048,22 @@ pub fn this_deals_that_much_damage_to_target(g: &mut dyn Game, item: &StackItem)
     Ok(())
 }
 
+/// "It deals that much damage to each other opponent" (CR 120.3, 608.2h, 101.4) for a triggered ability whose subject is the
+/// opponent hit (`.damage_amount()`): the source deals the amount to every opponent of its controller except that one, all at
+/// once. U.S.S. Prometheus Prototype, Amarant Coral, Hydra Omnivore and Vincent, Vengeful Atoner print it.
+pub fn this_deals_that_much_damage_to_each_other_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Player(hit) = item.subject else { return Ok(()) };
+    let amount = item.matched_damage_amount();
+    let hits: Vec<(ObjectId, Target, u32)> = g
+        .state()
+        .opponents(item.controller)
+        .filter(|&opponent| opponent != hit)
+        .map(|opponent| (item.object, Target::Player(opponent), amount))
+        .collect();
+    g.damage_together(&hits);
+    Ok(())
+}
+
 /// "[This source] deals `n` damage to each opponent and you gain `n` life" (CR 120.3, 119.3): `damage_each_opponent`, then the
 /// controller gains the life whether or not the damage was dealt (CR 608.2c). Extended Absence, Screeching Soulbreaker, Eye of
 /// Jace, Aurelia, the Law Above, Quintorius Kand, Sanctum Lurker, Ark of Hunger and Colossus of the Blood Age print it.
@@ -2067,6 +2083,15 @@ pub fn ping_subject_controller<const N: u32>(g: &mut dyn Game, item: &StackItem)
         let controller = g.controller(subject);
         g.damage(item.object, Target::Player(controller), N);
     }
+    Ok(())
+}
+
+/// "This creature deals N damage to that creature" (CR 120.3, 509.3b, 608.2h): the creature the trigger is about (`StackItem::subject`)
+/// is dealt N damage by the ability's source. If it has left the battlefield as the ability resolves it is a new object, and the
+/// damage deals nothing to it (CR 400.7). Inferno Elemental (3), Kolaghan Aspirant, Somberwald Vigilante, Ashmouth Hound, Ornery Goblin and
+/// Skewer Slinger (1), and Kessig Forgemaster (1, and 2 on its back) print it.
+pub fn damage_that_creature<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.damage(item.object, item.subject, N);
     Ok(())
 }
 

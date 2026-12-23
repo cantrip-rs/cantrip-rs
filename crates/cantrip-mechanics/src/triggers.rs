@@ -1039,6 +1039,18 @@ pub fn blocks_or_becomes_blocked_by_non_wall(q: &dyn Query, asker: &Asker, event
     Fired::about(Target::Object(other))
 }
 
+/// "Whenever this creature becomes blocked by a creature" (CR 509.3d, 603.2): each creature blocking this one is its own event, so
+/// two blockers trigger it twice, and the other creature is the subject (`blocks_or_becomes_blocked`, read with the attacker
+/// being this creature). Viashino Weaponsmith, Rabid Wolverines, Cave Tiger, Pygmy Troll and Vicious Battlerager print it,
+/// Retaliation grants it, and Tel-Jilad Wolf asks it of artifact creatures.
+pub fn becomes_blocked_by_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Blocks { attacker, .. } = event else { return None };
+    if *attacker != asker.source {
+        return None;
+    }
+    blocks_or_becomes_blocked(q, asker, event)
+}
+
 /// "Whenever this permanent enters or attacks" (CR 603.2, 603.6a): one triggered ability with two conditions, either its own entering the
 /// battlefield or its own attack. Overlord of the Balemurk, Overlord of the Mistmoors, Sentinel of the Nameless City, Archon of Cruelty
 /// Dragonhawk, Fate's Tempest and Dread Osseosaur print it. The `listens` mask is `ZONE_CHANGE` and `ATTACKS`.
@@ -2810,6 +2822,18 @@ pub fn creature_attacks_you_or_a_planeswalker_you_control(q: &dyn Query, me: &As
                 _ => false,
             };
             if at_you { Fired::about(Target::Object(*attacker)) } else { None }
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever one or more artifact creatures you control attack" (CR 508.1m, 603.2c): each artifact creature this ability's controller
+/// declares as an attacker, the ability being about it, so with `.once_per_batch()` the creatures of one declaration are one batch
+/// (`Query::event_objects`). Alibou, Ancient Witness and Aloy, Savior of Meridian print it.
+pub fn you_attack_with_an_artifact_creature(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } if q.controller(*attacker) == me.controller && q.chars(*attacker).is(CardType::Artifact) => {
+            Fired::about(Target::Object(*attacker))
         }
         _ => None,
     }
