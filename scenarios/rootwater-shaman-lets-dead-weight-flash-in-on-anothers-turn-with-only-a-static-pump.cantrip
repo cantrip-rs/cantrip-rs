@@ -1,0 +1,58 @@
+# Rootwater Shaman: "You may cast Aura spells with enchant creature as though they had flash" (CR 702.8a). Dead Weight is an Aura
+# whose only printed text is "Enchant creature" and a static -2/-2, so it has no ability besides the enchant. Shaman is cast on turn 3
+# with Mox Pearl, Island and Mountain, leaving Mox Jet untapped for Bot2's turn 4: Dead Weight ({B}) is cast on Bot2's Llanowar Elves
+# at flash speed and the 1/1 dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Island
+Mountain
+Rootwater Shaman
+Dead Weight
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rootwater Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dead Weight.Cast(Bot2.Battlefield.Llanowar Elves)
+? Turn = 4
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Rootwater Shaman.Power = 2
