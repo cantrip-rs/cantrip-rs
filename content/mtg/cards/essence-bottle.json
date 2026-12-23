@@ -1,0 +1,6 @@
+{
+  "name": "Essence Bottle",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T}: Put an elixir counter on this artifact.\n{T}, Remove all elixir counters from this artifact: You gain 2 life for each elixir counter removed this way."
+}
