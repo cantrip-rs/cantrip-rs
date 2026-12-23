@@ -1,0 +1,44 @@
+# Answered Prayers: "If this enchantment isn't a creature" is about the animation alone. Two Memnites enter on turn 3: each
+# gains 1 life (20 -> 22) and the enchantment is a 3/3 with flying after the first and the same after the second. On turn 4 it
+# is no creature any more.
+
+[Bot1 Deck]
+Gleemox x3
+Answered Prayers
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Answered Prayers.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Battlefield.Answered Prayers.Power = 3
+? Bot1.Battlefield.Answered Prayers.Keywords = Flying
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Answered Prayers.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Answered Prayers.Power = (absent)
+Bot1.Battlefield.Answered Prayers.Subtypes = (absent)
