@@ -1,0 +1,49 @@
+# Bot1's own Black Lotus gives Juri a +1/+1 counter; Bot2's doesn't, for "you sacrifice". Bot2's Lightning Bolt kills the
+# 2/2 Juri, and he deals 2 damage, the power he had on the battlefield (CR 608.2h), to Grizzly Bears, which dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Juri, Master of the Revue
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juri, Master of the Revue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Juri, Master of the Revue.Power = 2
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Juri, Master of the Revue)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Juri, Master of the Revue; Black Lotus
+Bot2.Graveyard = Grizzly Bears; Lightning Bolt; Black Lotus
+Bot2.Life = 20
