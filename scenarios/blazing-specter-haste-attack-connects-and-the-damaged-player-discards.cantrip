@@ -1,0 +1,35 @@
+# Blazing Specter (2/2 flying, haste) is cast on turn 1 with two Black Lotuses (black and red mana) and attacks Bot2 at once.
+# Its combat damage reaches Bot2, the damaged player, who discards a card of its choice (CR 702.10b, 510.2, 608.2c). Bot2
+# keeps 6 cards and is at 18 life; the discarded Island goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blazing Specter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blazing Specter.Cast
+Bot1.Attack(Blazing Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island

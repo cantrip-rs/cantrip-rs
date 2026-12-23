@@ -1,0 +1,40 @@
+# Blazing Specter (2/2 flying) is cast on turn 1 with two Black Lotuses and attacks Bot2 on turn 3. Bot2's Memnite (no flying)
+# cannot block it, so the block is refused (CR 702.9b). The combat damage reaches Bot2, which discards the Island it chooses
+# and keeps 6 cards at 18 life (CR 510.2, 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blazing Specter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blazing Specter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Blazing Specter > Bot2)
+! Bot2.Block(Memnite > Blazing Specter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island
