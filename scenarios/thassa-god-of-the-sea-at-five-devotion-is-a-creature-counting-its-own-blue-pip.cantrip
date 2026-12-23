@@ -1,0 +1,62 @@
+# Thassa again, on the other side of five. Turn 3: Thassa (1 blue pip) plus Coralhelm Commander (2) is devotion 3, not a creature. Turn 5: the
+# upkeep scry keeps the Plains on top and the draw takes it; Coralhelm Commander ({U}{U}) makes devotion 1 + 2 + 2 = 5 only
+# because Thassa's own {U} counts toward it. Thassa becomes a 5/5 indestructible creature (CR 700.5). Library 24 - 7 - 2 = 15.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Thassa, God of the Sea
+Coralhelm Commander
+Coralhelm Commander
+Forest
+Island
+Plains
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa, God of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Arrange(Plains | )
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thassa, God of the Sea.Types = Enchantment; Creature
+Bot1.Battlefield.Thassa, God of the Sea.Power = 5
+Bot1.Battlefield.Thassa, God of the Sea.Toughness = 5
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 15
+Bot1.Battlefield.Thassa, God of the Sea.Keywords = Indestructible

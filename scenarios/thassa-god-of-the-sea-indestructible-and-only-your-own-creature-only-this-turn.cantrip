@@ -1,0 +1,53 @@
+# Thassa, God of the Sea is no creature here (devotion 1) and still indestructible: Bot2's Disenchant does not destroy it (CR
+# 702.12b). "{1}{U}: Target creature you control can't be blocked this turn" can't target Bot2's Ornithopter. Bot1's Ornithopter
+# can't be blocked on turn 3; on turn 5 the same block is made (CR 514.2).
+[Bot1 Deck]
+Black Lotus
+Thassa, God of the Sea
+Ornithopter
+Mox Sapphire
+Mox Jet
+Island x19
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Ornithopter
+Island x21
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thassa, God of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Thassa, God of the Sea)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Thassa, God of the Sea.Types = Enchantment
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Thassa, God of the Sea.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Thassa, God of the Sea.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Ornithopter)
+[Expect]
+Bot2.Graveyard = Disenchant; Black Lotus
+Bot1.Battlefield.Thassa, God of the Sea.Types = Enchantment
