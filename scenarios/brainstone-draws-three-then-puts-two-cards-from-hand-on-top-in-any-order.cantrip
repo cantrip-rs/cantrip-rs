@@ -1,0 +1,46 @@
+# Brainstone: "{2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any
+# order." (CR 121.1, 401.4) Exactly two go back, one held before and one just drawn, the last named on top.
+
+[Bot1 Deck]
+Brainstone
+Forest
+Mox Pearl
+Mox Ruby
+Memnite
+Ornithopter
+Storm Crow
+Grizzly Bears
+Watchwolf
+Eager Cadet
+Savannah Lions
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Brainstone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brainstone.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Memnite; Storm Crow; Watchwolf)
+Bot1.Choose(Storm Crow; Eager Cadet)
+
+[Expect]
+Bot1.Library = Eager Cadet; Storm Crow; Savannah Lions; Island
+Bot1.Hand = Grizzly Bears; Memnite; Ornithopter; Watchwolf
+LeftBattlefield = Brainstone (tapped)
