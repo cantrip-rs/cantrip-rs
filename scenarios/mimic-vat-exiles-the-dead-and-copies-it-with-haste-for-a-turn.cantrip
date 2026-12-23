@@ -1,0 +1,58 @@
+# Mimic Vat (CR 607.2a, 700.4, 707.2): Bot2's Grizzly Bears die and Bot1 exiles that card. On its turn the Vat makes a token copy
+# that has haste: it attacks at once for 2. At the next end step the token is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mimic Vat
+Mox Ruby
+Shock
+Mox Jet
+Mox Pearl
+Island
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mimic Vat.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Accept
+[T3 Bot1.Main1]
+? Exile = Grizzly Bears
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mimic Vat.Activate
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears.Token = true
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Exile = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Mimic Vat.Tapped = true
+Bot2.Graveyard =
