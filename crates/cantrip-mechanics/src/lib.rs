@@ -49,6 +49,7 @@ pub mod party;
 pub mod players;
 pub mod poison;
 pub mod snow;
+pub mod populate;
 pub mod history;
 pub mod library;
 pub mod impending;
