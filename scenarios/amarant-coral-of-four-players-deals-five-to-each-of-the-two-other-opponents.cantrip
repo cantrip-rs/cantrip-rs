@@ -1,0 +1,43 @@
+# Amarant Coral: "it deals that much damage to each other opponent" (CR 120.3). Of four players, Bot1's 5/4 attacks Bot3 on turn 5.
+# Bot3 is dealt the 5 combat damage once (20 to 15), Bot2 and Bot4, the two other opponents, are dealt 5 each, and Bot1 nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Amarant Coral
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Bot4 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Amarant Coral.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Amarant Coral > Bot3)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot3.Life = 15
+Bot4.Life = 15
