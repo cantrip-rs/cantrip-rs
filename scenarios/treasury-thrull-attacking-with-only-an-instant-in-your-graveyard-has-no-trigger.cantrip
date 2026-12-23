@@ -1,0 +1,75 @@
+# Treasury Thrull: the attack trigger needs an artifact, creature, or enchantment card in YOUR graveyard. Turn 1 Bot1 casts Thrull from Black
+# Lotus and three Moxen (the Lotus goes to the graveyard). Turn 3 Bot1 Bolts Bot2 with the Mountain (Thrull's extort is declined), then Thrull
+# attacks: the Lotus is the only legal target, Bot1 accepts and it returns to hand. Turn 5 Thrull attacks again: the only card in Bot1's
+# graveyard is the Bolt, so no trigger goes on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Treasury Thrull
+Mountain
+Lightning Bolt
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treasury Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+Bot1.Attack(Treasury Thrull > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Black Lotus; Plains
+[T5 Bot1.Main1]
+Bot1.Attack(Treasury Thrull > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Lightning Bolt
+? Bot1.Hand = Black Lotus; Plains; Plains
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand = Black Lotus; Plains; Plains
+Bot2.Life = 9
+Stack.Count = 0
