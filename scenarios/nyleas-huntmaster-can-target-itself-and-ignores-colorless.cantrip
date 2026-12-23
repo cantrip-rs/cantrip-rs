@@ -1,0 +1,55 @@
+# Nylea's Huntmaster {3}{G}, 4/3: "When this creature enters, target creature you control gets +X/+0 until end of turn, where X is your
+# devotion to green." Only Nylea's own {G} is green among Bot1's permanents: Memnite ({0}) adds nothing, so X = 1 and Nylea herself,
+# the chosen target, becomes 5/3. Bot2's green Llanowar Elves is not counted. Memnite is a legal target too but is not picked: it
+# stays 1/1.
+
+[Bot1 Deck]
+Nylea's Huntmaster
+Memnite
+Mox Jet
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nylea's Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Nylea's Huntmaster)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nylea's Huntmaster.Power = 5
+? Bot1.Battlefield.Nylea's Huntmaster.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Nylea's Huntmaster.Power = 4
+
+[Expect]
+Bot1.Battlefield.Nylea's Huntmaster.Power = 4
+Bot1.Battlefield.Nylea's Huntmaster.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
