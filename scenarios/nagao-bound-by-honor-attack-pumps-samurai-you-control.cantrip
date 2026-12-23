@@ -1,0 +1,35 @@
+# Nagao, Bound by Honor: "Whenever Nagao attacks, Samurai creatures you control get +1/+1 until end of turn" (CR 611.2c).
+# Bot1's Nagao (3/3) and Devoted Retainer (1/1, a Samurai) attack Bot2 on turn 3 with no blockers: one trigger, Nagao is a
+# Samurai too, so it is 4/4 and the Retainer 2/2; Bot2 takes 6. Both are back to printed size on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nagao, Bound by Honor
+Devoted Retainer
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nagao, Bound by Honor.Cast
+Bot1.Hand.Devoted Retainer.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nagao, Bound by Honor > Bot2; Devoted Retainer > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nagao, Bound by Honor.Power = 4
+? Bot1.Battlefield.Devoted Retainer.Power = 2
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Nagao, Bound by Honor.Power = 3
+Bot1.Battlefield.Devoted Retainer.Power = 1

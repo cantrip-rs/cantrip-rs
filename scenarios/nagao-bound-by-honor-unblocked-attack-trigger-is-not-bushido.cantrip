@@ -1,0 +1,31 @@
+# Nagao, Bound by Honor (3/3) attacks Bot2 with no blockers on turn 3: only its attack trigger goes on the stack (bushido
+# needs a block, CR 702.45a). The trigger makes Nagao 4/4 (it is a Samurai), so Bot2 takes 4, and it is 3/3 again on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nagao, Bound by Honor
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nagao, Bound by Honor.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nagao, Bound by Honor > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nagao, Bound by Honor.Power = 4
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Nagao, Bound by Honor.Power = 3
+Bot1.Battlefield.Nagao, Bound by Honor.Toughness = 3
