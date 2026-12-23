@@ -1,0 +1,43 @@
+# The bestow cost is {2}{W}: Mox Sapphire, Mox Emerald and Mox Jet cannot pay it, with Mox Pearl in place of Mox Jet it
+# is paid.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Mox Pearl
+Indebted Spirit
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Indebted Spirit.Cast(Bot1.Battlefield.Memnite; Ability: Bestow; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Indebted Spirit.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Indebted Spirit.AttachedTo = Memnite
+Bot1.Battlefield.Mox Jet.Tapped = false
