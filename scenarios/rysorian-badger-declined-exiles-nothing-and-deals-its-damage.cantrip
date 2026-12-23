@@ -1,0 +1,55 @@
+# Rysorian Badger targets both creature cards in Bot2's graveyard, but Bot1 declines the "may" as the ability resolves:
+# nothing is exiled, no life is gained, and the Badger deals its 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Rysorian Badger
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rysorian Badger.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+? Bot2.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rysorian Badger > Bot2)
+Bot1.Target(Bot2.Graveyard.Memnite; Bot2.Graveyard.Ornithopter)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard.Count = 3
+Bot1.Life = 18
+Bot2.Life = 18
