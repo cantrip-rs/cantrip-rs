@@ -2695,6 +2695,18 @@ pub fn may_destroy_first_target(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+const MAY_TAP_TARGET: Question = Question::new("Tap", "tap the targeted permanent?", "", "Tap it", "Don't tap");
+
+/// "You may tap target [permanent]" (CR 701.26a, 608.2b, 603.3d): as `may_destroy_first_target`, the "may" asked as the ability
+/// resolves, only if the first target is still legal. Octopus Umbra prints it.
+pub fn may_tap_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_TAP_TARGET))? {
+        g.tap(permanent);
+    }
+    Ok(())
+}
+
 /// "Destroy target [permanent]. Its controller creates a [token]" (CR 701.8, 608.2h): the ability's first target, its
 /// controller read before the destroy, and the token created whether or not it was destroyed (indestructible, regenerated);
 /// an illegal target creates nothing (CR 608.2b). Stroke of Midnight and Bovine Intervention print it.

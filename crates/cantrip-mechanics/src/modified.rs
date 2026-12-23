@@ -32,12 +32,17 @@ fn modified(has_counters: bool, mut attachments: impl Iterator<Item = (Chars, Pl
         || attachments.any(|(chars, by)| chars.has_subtype(Subtype::Equipment) || chars.has_subtype(Subtype::Aura) && by == controller)
 }
 
-fn modified_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::on_battlefield(q, id)
-        && q.chars(id).is(CardType::Creature)
-        && q.controller(id) == asker.controller
-        && is_modified(q, id))
+fn modified_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if targets::on_battlefield(q, id) && q.chars(id).is(CardType::Creature) && is_modified(q, id))
 }
+
+fn modified_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    modified_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Modified creature" (CR 700.9), whoever controls it, as "Enchant modified creature" (CR 702.5a, 303.4c) asks while the Aura is
+/// attached too: the Aura itself is then one of the Auras that may keep the creature modified. Lion Umbra prints it.
+pub const MODIFIED_CREATURE: TargetSpec = target(modified_creature_filter);
 
 /// "Target modified creature you control" (CR 115.1, 700.9). Silver Sable, Mercenary Leader prints it.
 pub const MODIFIED_CREATURE_YOU_CONTROL: TargetSpec = target(modified_creature_you_control_filter);

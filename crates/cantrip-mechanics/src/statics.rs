@@ -689,6 +689,12 @@ pub fn have_reach_and_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars
     chars.keywords = chars.keywords.with(Keyword::Reach).with(Keyword::Trample);
 }
 
+/// "... has reach and vigilance" (CR 702.17, 702.20, layer 6) as a static ability's `StaticDef::apply`: both in the one
+/// function, so a card that gives the pair does not write it out. Lion Umbra prints it.
+pub fn have_reach_and_vigilance(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Reach).with(Keyword::Vigilance);
+}
+
 /// "... has first strike" (CR 702.7, layer 6) as a static ability's `StaticDef::apply`. Razorkin Needlehead and Skilled
 /// Battlecarver print it.
 pub fn have_first_strike(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {

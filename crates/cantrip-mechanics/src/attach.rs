@@ -260,6 +260,16 @@ pub fn equipped_creature_cant_be_blocked(q: &dyn Query, source: ObjectId, _: Obj
     q.obj(source).attached_to != Some(attacker)
 }
 
+/// "All creatures able to block enchanted creature do so." (CR 509.1c) as a `CardDef::block_requirements` entry: a requirement on every
+/// creature that the restrictions let block the creature this enchants - one able to block it, which is the core's to judge (CR
+/// 509.1b: a tapped creature, one that can't block, or one its evasion keeps out is not able, the rulings). It gives no creature
+/// the ability to block it (the ruling). The defending player obeys as many such requirements as any legal declaration could: with
+/// menace, two creatures able to block it both must, and one alone need not. The Aura's rule, no ability of the creature. Lure and
+/// Indrik Umbra print it.
+pub fn creatures_able_to_block_enchanted_creature_do_so(q: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
+    q.attached_to(source) == Some(attacker)
+}
+
 /// "Enchanted creature can't block" (CR 509.1b) as a `CardDef::block_rules` entry: no "has", so a rule of the Aura's, not an
 /// ability the creature gains (CR 113.1a). A creature that loses all its abilities is still under it (CR 613.1f). De-evolve,
 /// Convulsing Licid, Sluggishness and Visions of Brutality print it.
