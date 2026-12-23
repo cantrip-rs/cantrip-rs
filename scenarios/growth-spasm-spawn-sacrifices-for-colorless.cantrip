@@ -1,0 +1,32 @@
+# The Eldrazi Spawn that Growth Spasm makes has "Sacrifice this token: Add {C}." (CR 111.1, 605.1a): sacrificing it puts exactly one {C}
+# in the pool, and the token leaves the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Growth Spasm
+Forest x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Growth Spasm.Cast
+Bot1.Search(Island)
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Forest; Island; Mox Emerald; Mox Pearl
