@@ -1,0 +1,12 @@
+{
+  "name": "Transcendent Dragon",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, if you cast it, counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard, then you may cast it without paying its mana cost.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
