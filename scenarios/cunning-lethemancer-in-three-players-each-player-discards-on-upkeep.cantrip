@@ -1,0 +1,38 @@
+# Cunning Lethemancer, three players: on Bot1's turn-4 upkeep each player discards a card in turn order, Bot1, then Bot2, then Bot3.
+# Bot1 draws on turn 1 (CR 103.8a) and holds eight, plays a Swamp and casts Lethemancer with Lotus (BBB), leaving five, and discards
+# one before drawing again (six, then five after the draw step). Bot2 and Bot3 each draw to eight, discard to seven in cleanup
+# (CR 514.1) and discard one more: six cards each, two Islands in each graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Cunning Lethemancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cunning Lethemancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot1.Choose(Swamp)
+Bot2.Choose(Island)
+Bot3.Choose(Island)
+[T4 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 2
+Bot3.Hand.Count = 6
+Bot3.Graveyard.Count = 2

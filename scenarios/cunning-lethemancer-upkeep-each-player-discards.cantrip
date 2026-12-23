@@ -1,0 +1,30 @@
+# Cunning Lethemancer: on Bot1's turn-3 upkeep each player discards a card, Bot1 first (turn order). Bot1 chooses a Swamp and Bot2
+# chooses an Island. Bot2 draws to eight on turn 2 and discards to seven in cleanup (CR 514.1), so it holds six after the upkeep discard.
+
+[Bot1 Deck]
+Black Lotus
+Cunning Lethemancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cunning Lethemancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Choose(Swamp)
+Bot2.Choose(Island)
+[T3 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Swamp; Black Lotus
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 2
