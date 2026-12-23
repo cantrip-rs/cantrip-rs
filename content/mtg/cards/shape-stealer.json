@@ -1,0 +1,8 @@
+{
+  "name": "Shape Stealer",
+  "manaCost": "{U}{U}",
+  "type": "Creature — Shapeshifter Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature blocks or becomes blocked by a creature, this creature's base power and toughness become equal to that creature's power and toughness until end of turn."
+}
