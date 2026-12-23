@@ -1,0 +1,77 @@
+# The graveyard ability costs {4} less while an opponent controls four or more nonbasic lands (CR 601.2f, 602.2b). Bot2 plays one
+# nonbasic land on each of T4, T6, T8 and T10: with three, Bot1's two mana (Mox Jet and a Swamp) is refused for the full {4}{B}{B};
+# with four (T10), the reduced {B}{B} is paid on T11 and Razorlash returns with a +1/+1 counter.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Razorlash Transmogrant
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Tundra
+Underground Sea
+Bayou
+Volcanic Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Razorlash Transmogrant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Razorlash Transmogrant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Razorlash Transmogrant
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Underground Sea.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Bayou.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Graveyard.Razorlash Transmogrant.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Volcanic Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Razorlash Transmogrant.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Razorlash Transmogrant.Power = 4
+? Bot1.Battlefield.Razorlash Transmogrant.Toughness = 2
+
+[Expect]
+Bot2.Battlefield = Mox Ruby; Tundra; Underground Sea; Bayou; Volcanic Island
+Bot1.Battlefield.Razorlash Transmogrant.Tapped = false
