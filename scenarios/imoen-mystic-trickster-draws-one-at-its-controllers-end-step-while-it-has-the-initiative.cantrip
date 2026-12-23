@@ -1,0 +1,52 @@
+# Imoen, Mystic Trickster: "At the beginning of your end step, if you have the initiative, draw a card" (CR 603.4).
+# Bot1 casts Caves of Chaos Adventurer on turn 1, which takes the initiative (Secret Entrance fetches the Forest). On turn 3 Bot1 casts Imoen
+# with three Moxen, and at its turn-3 end step, while it still has the initiative, Imoen draws one card (one, not two: the dungeon is not completed).
+# Hand: 3 after turn 1 (Imoen, Island, Forest); turn-3 draw makes 4; Imoen is cast, leaving 3; the end-step draw makes 4.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Caves of Chaos Adventurer
+Imoen, Mystic Trickster
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Caves of Chaos Adventurer.Cast
+Bot1.Search(Forest)
+? Initiative = Bot1
+? Bot1.Hand.Count = 3
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Imoen, Mystic Trickster.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+? Initiative = Bot1
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Turn = 4
+Initiative = Bot1
+Bot1.Dungeon = Undercity: Lost Well
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Pearl; Mox Sapphire; Caves of Chaos Adventurer; Imoen, Mystic Trickster
+Bot2.Life = 20

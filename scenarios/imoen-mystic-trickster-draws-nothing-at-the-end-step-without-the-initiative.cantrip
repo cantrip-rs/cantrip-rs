@@ -1,0 +1,30 @@
+# Imoen, Mystic Trickster: "if you have the initiative" (CR 603.4). Bot1 casts Imoen on turn 1 with Black Lotus and never takes the initiative,
+# so at the turn-1 end step the intervening-if fails and Imoen draws nothing. Bot1 keeps the five Islands it held after casting: the checkpoint
+# on turn 2 shows a hand of five cards (the five Islands of the opening seven).
+
+[Bot1 Deck]
+Black Lotus
+Island
+Imoen, Mystic Trickster
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imoen, Mystic Trickster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Imoen, Mystic Trickster.Power = 2
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Imoen, Mystic Trickster.Power = 2
+Bot2.Life = 20
