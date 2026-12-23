@@ -1,0 +1,58 @@
+# Archon of Redemption: "you may gain life equal to that creature's power" is read as the ability resolves (CR 608.2h). Bot1
+# declines the Archon's own trigger. For Suntail Hawk (1/1 flying) Bot1 answers the trigger with Giant Growth, then returns
+# the Hawk to its hand with Unsummon: the Hawk last had power 4 on the battlefield, so accepting gains 4 (20 -> 24).
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Archon of Redemption
+Suntail Hawk
+Giant Growth
+Unsummon
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Archon of Redemption.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 20
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Suntail Hawk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Suntail Hawk.Power = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Suntail Hawk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Suntail Hawk
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Count = 3
+Bot1.Hand = Suntail Hawk
