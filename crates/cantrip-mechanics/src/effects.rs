@@ -1884,8 +1884,15 @@ pub fn gain_one_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
 /// and Thoughtleech print it.
 pub fn may_gain_1_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     const ASK: Question = Question::new("GainLife", "gain 1 life?", "", "Gain 1 life", "Don't gain life").amount(1);
-    if ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
-        g.gain_life(item.controller, 1);
+    may_gain_life(g, item, &ASK, 1)
+}
+
+/// "You may gain N life" (CR 608.2d, 119.3): asked of the ability's controller as it resolves, and gained only on a yes. `ask` is
+/// the card's own question ("gain 5 life?"), which names the number. Fangren Marauder, Shattered Angel and Savra, Queen of the
+/// Golgari print it (five, three and two).
+pub fn may_gain_life(g: &mut dyn Game, item: &StackItem, ask: &'static Question, n: i32) -> Result<(), Suspend> {
+    if ask_may(g, item.controller, item.object, Purpose::Ask(ask))? {
+        g.gain_life(item.controller, n);
     }
     Ok(())
 }
@@ -3591,6 +3598,18 @@ pub fn return_first_target_to_battlefield(g: &mut dyn Game, item: &StackItem) ->
     if let Some(card) = crate::targets::object(g, item, 0) {
         g.put_onto_battlefield(card, item.controller, false)?;
     }
+    Ok(())
+}
+
+/// "Exile target creature. Its controller gains life equal to its power." (CR 406.2, 119.3, 608.2h): the first target, if it is
+/// still legal, its power and its controller read as it leaves the battlefield. A power below zero gains none (CR 107.1b,
+/// `Game::gain_life`). Swords to Plowshares, Solitude and Captain Marvel, Shooting Star print it.
+pub fn exile_first_target_its_controller_gains_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let power = crate::targets::power_or_last_known(g, creature);
+    let controller = g.controller(creature);
+    g.exile(creature);
+    g.gain_life(controller, power);
     Ok(())
 }
 

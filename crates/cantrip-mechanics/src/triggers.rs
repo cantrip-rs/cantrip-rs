@@ -2858,6 +2858,20 @@ pub fn opponents_creature_enters(q: &dyn Query, me: &Asker, event: &Event) -> Op
     }
 }
 
+/// "Whenever a [kind of] land an opponent controls enters" (CR 603.6a): the land, under the control of a player other than this
+/// ability's controller as it entered, played or put there, for the card to judge the quality it names. Shattered Angel (any
+/// land) and Spectrum Sentinel (a nonbasic one) print it.
+pub fn opponents_land_entering(q: &dyn Query, me: &Asker, event: &Event) -> Option<ObjectId> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Battlefield) && q.controller(*new) != me.controller && q.chars(*new).is(CardType::Land) =>
+        {
+            Some(*new)
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever an artifact you control enters" (CR 603.6a): any artifact, this one included if it is one, under your control as
 /// it entered. Tezzeret, Cruel Captain and Chandra, Spark Hunter's emblem print it; Dowsing Device's "this artifact or another
 /// artifact you control enters" names itself whatever it is (CR 700.7), `this_or_another_of_types_you_control_enters`.

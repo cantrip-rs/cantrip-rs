@@ -502,6 +502,12 @@ pub fn creatures_of_color<const C: u8>(q: &dyn LayerQuery, source: ObjectId, _: 
     so_far.is(CardType::Creature) && so_far.colors.has(q.words(source).color(Color::ALL[C as usize]))
 }
 
+/// "Other [color] creatures you control" (CR 613.1f): `creatures_of_color` under the source's controller's control, without the
+/// source itself. Wilt-Leaf Liege (green, white) and Balefire Liege (red, white) use it as `StaticDef::affects`.
+pub fn other_creatures_of_color_you_control<const C: u8>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    other_creatures_you_control(q, source, affected, so_far) && creatures_of_color::<C>(q, source, affected, so_far)
+}
+
 /// "All [subtype]s" (CR 613.1f): every permanent, under either controller, that is the subtype `SUBTYPE` (a `Subtype` as `u16`,
 /// `lands::sub`) as the earlier layers made it, the type read through the words of the source's text (CR 612.2). Living Lands
 /// (Forests) and Kormus Bell (Swamps) print it.
