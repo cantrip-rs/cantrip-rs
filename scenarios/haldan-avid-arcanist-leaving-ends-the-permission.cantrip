@@ -1,0 +1,62 @@
+# Bot1 casts Bot2's exiled Swords to Plowshares, an instant, with green mana in Bot1's upkeep, on Haldan itself. A land
+# can't be played then. Once Haldan is gone, Bot1's Forest with a fetch counter stays in exile: in the main phase it can
+# no longer be played.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Haldan, Avid Arcanist
+Mox Sapphire
+Mox Pearl
+Forest
+Mox Jet
+Island x11
+
+[Bot2 Deck]
+Island x7
+Swords to Plowshares
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Haldan, Avid Arcanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Exile.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Swords to Plowshares.Cast(Haldan, Avid Arcanist)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Exile = Forest; Haldan, Avid Arcanist
+Bot1.Life = 21
+Bot2.Graveyard = Swords to Plowshares; Island; Island

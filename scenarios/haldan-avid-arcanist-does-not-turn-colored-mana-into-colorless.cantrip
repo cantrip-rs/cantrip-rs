@@ -1,0 +1,61 @@
+# "As though it were mana of any color" (CR 609.4b): colorless is no color (CR 105.1), so Haldan's permission does not turn
+# the white mana of Mox Pearl into the {C} that Eldritch Immunity costs. With Sol Ring's colorless mana the card, which Pako
+# exiled from the top of Bot2's library, is cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Haldan, Avid Arcanist
+Mox Sapphire
+Mox Pearl
+Forest
+Sol Ring
+Island x11
+
+[Bot2 Deck]
+Island x7
+Eldritch Immunity
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Haldan, Avid Arcanist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Eldritch Immunity.Cast(Pako, Arcane Retriever; Mana: short)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.Eldritch Immunity.Cast(Pako, Arcane Retriever)
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Forest
+Bot2.Graveyard = Eldritch Immunity; Island

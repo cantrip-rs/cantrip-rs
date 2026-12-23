@@ -1,0 +1,34 @@
+# Partner with Pako, Arcane Retriever (CR 702.124j): Bot1 targets itself, cannot take the Memnite, reveals Pako, Arcane
+# Retriever and puts it into its hand, then shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Haldan, Avid Arcanist
+Island x5
+Memnite
+Pako, Arcane Retriever
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Haldan, Avid Arcanist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Pako, Arcane Retriever)
+? Bot1.Revealed = Pako, Arcane Retriever
+
+[Expect]
+Bot1.Hand.Pako, Arcane Retriever.Power = 3
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
