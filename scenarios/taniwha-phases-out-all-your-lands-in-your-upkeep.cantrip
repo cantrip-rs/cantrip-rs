@@ -1,0 +1,55 @@
+# Taniwha (7/7, phasing): "At the beginning of your upkeep, all lands you control phase out." Taniwha is cast on turn 3. On turn 5
+# its own phasing phases it out in the untap step (CR 702.26a), so its upkeep trigger does nothing that turn. On turn 7 it phases
+# in, and with its upkeep trigger on the stack Bot1 can still tap an Island for mana. As the trigger resolves both of Bot1's Islands
+# phase out (CR 702.26b), and Bot2's Island stays. On turn 9 the Islands phase in and Taniwha phases out.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Black Lotus
+Taniwha
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Taniwha.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.PhasedOut = Taniwha
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Island#1.Activate
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.PhasedOut = Island; Island
+? Bot1.Battlefield.Taniwha.Keywords = Phasing; Trample
+? Bot2.Battlefield = Island
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.PhasedOut = Taniwha
+Bot1.Battlefield = Sol Ring; Island; Island
