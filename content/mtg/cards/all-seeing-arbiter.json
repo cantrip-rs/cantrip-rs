@@ -1,0 +1,11 @@
+{
+  "name": "All-Seeing Arbiter",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Avatar",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature enters or attacks, draw two cards, then discard a card.\nWhenever you discard a card, target creature an opponent controls gets -X/-0 until your next turn, where X is the number of different mana values among cards in your graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}

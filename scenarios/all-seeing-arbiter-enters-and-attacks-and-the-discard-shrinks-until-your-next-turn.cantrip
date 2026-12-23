@@ -1,0 +1,77 @@
+# All-Seeing Arbiter (CR 202.3b, 611.2a): it enters on turn 3, Bot1 draws two and discards a Forest, and the discard triggers
+# its last ability. Bot1's graveyard has one mana value, the land's 0, so X is 1; Shock (1) is in Bot2's graveyard and is not
+# counted. Bot1's own Memnite is no legal target. Bot2's Llanowar Elves is 0/1 through turn 4 and 1/1 again as turn 5 begins.
+# On turn 5 the Arbiter attacks and Bot1 discards Divination (3): X is 2 and the Elves are -1/1. Bot2's
+# Memnite may not block the Arbiter, which flies.
+
+[Bot1 Deck]
+All-Seeing Arbiter
+Island
+Island
+Mox Sapphire
+Mox Jet
+Sol Ring
+Memnite
+Forest
+Divination
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Memnite
+Mox Ruby
+Shock
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.All-Seeing Arbiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest
+? Bot1.Hand.Count = 2
+? Bot2.Battlefield.Llanowar Elves.Power = 0
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+[T4 Bot2.End]
+? Bot2.Battlefield.Llanowar Elves.Power = 0
+[T5 Bot1.Upkeep]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(All-Seeing Arbiter > Bot2)
+Bot1.Choose(Divination)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > All-Seeing Arbiter)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = -1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Life = 15
