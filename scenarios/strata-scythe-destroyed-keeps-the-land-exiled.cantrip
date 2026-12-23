@@ -1,0 +1,76 @@
+# Strata Scythe (CR 610.3, 607.2a): the search exiles the Forest with no "until this leaves" duration, so the exile is permanent. On turn 6
+# Bot2 destroys the Equipment with Shatter, and the Forest stays in exile.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Emerald
+Strata Scythe
+Grizzly Bears
+Mountain
+Plains
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shatter
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strata Scythe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Strata Scythe.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Strata Scythe)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Exile = Forest
+Exile.Count = 1
+Stack.Count = 0

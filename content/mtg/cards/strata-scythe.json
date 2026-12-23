@@ -1,0 +1,6 @@
+{
+  "name": "Strata Scythe",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Imprint — When this Equipment enters, search your library for a land card, exile it, then shuffle.\nEquipped creature gets +1/+1 for each land on the battlefield with the same name as the exiled card.\nEquip {3}"
+}
