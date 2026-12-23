@@ -1,0 +1,49 @@
+# Subterranean Spirit is red and has protection from red: its own ability deals 1 damage to Bot1's Phyrexian Walker and none to
+# the Spirit (CR 702.16e), and Bot2's Lightning Bolt can't target it, though it can target the Walker.
+
+[Bot1 Deck]
+Subterranean Spirit
+Black Lotus
+Mox Ruby
+Mountain
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Subterranean Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Subterranean Spirit.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+? Bot1.Battlefield.Subterranean Spirit.Damage = 0
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Subterranean Spirit)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby; Subterranean Spirit

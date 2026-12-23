@@ -1,0 +1,8 @@
+{
+  "name": "Subterranean Spirit",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Elemental Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Protection from red\n{T}: This creature deals 1 damage to each creature without flying."
+}
