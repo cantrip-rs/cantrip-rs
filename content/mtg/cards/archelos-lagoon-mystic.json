@@ -1,0 +1,8 @@
+{
+  "name": "Archelos, Lagoon Mystic",
+  "manaCost": "{1}{B}{G}{U}",
+  "type": "Legendary Creature — Turtle Shaman",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "As long as Archelos is tapped, other permanents enter tapped.\nAs long as Archelos is untapped, other permanents enter untapped."
+}

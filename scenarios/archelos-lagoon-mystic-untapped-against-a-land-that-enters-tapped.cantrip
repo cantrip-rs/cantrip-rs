@@ -1,0 +1,42 @@
+# Archelos, Lagoon Mystic: "As long as Archelos is untapped, other permanents enter untapped" against Coastal Tower's "This land
+# enters tapped": both replace the same event, and the Tower's controller, not Archelos's, chooses which applies first (CR
+# 616.1); the last one applied decides. Bot2 applies its Tower's first on turn 2 (untapped) and Archelos's first on turn 4
+# (tapped).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island
+Archelos, Lagoon Mystic
+Island x20
+
+[Bot2 Deck]
+Coastal Tower
+Coastal Tower
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Archelos, Lagoon Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Coastal Tower.Play
+Bot2.Replace(This land enters tapped)
+? Bot2.Battlefield.Coastal Tower.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Coastal Tower.Play
+Bot2.Replace(other permanents enter untapped)
+
+[Expect]
+Bot2.Battlefield.Coastal Tower#1.Tapped = false
+Bot2.Battlefield.Coastal Tower#2.Tapped = true

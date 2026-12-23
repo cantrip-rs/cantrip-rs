@@ -1,0 +1,74 @@
+# Archelos, Lagoon Mystic: each player controls one. Bot1's is tapped by its attack on turn 3 and Bot2's is untapped, so both
+# apply to every permanent that enters, and the controller of that permanent orders them (CR 616.1); the last one applied
+# decides. Bot1's Island enters tapped, Bot2's on turn 4 untapped, and Bot2's Arboreal Grazer has a Swamp, put onto the
+# battlefield tapped, enter untapped the same way.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island
+Archelos, Lagoon Mystic
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Island
+Archelos, Lagoon Mystic
+Arboreal Grazer
+Swamp
+Forest
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Archelos, Lagoon Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Archelos, Lagoon Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Archelos, Lagoon Mystic > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Island.Play
+Bot1.Replace(other permanents enter untapped)
+? Bot1.Battlefield.Island#2.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Replace(other permanents enter tapped)
+? Bot2.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Arboreal Grazer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Replace(other permanents enter untapped)
+? Bot2.Battlefield.Arboreal Grazer.Tapped = true
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Swamp)
+Bot2.Replace(other permanents enter tapped)
+
+[Expect]
+Bot2.Battlefield.Swamp.Tapped = false
