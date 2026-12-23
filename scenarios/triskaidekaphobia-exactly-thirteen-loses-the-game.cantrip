@@ -1,0 +1,57 @@
+# Triskaidekaphobia: the player with exactly 13 life loses the game (CR 104.3e). Turn 3's upkeep takes both players to 19 (mode two).
+# Bot1 then casts two Lightning Bolts at Bot2 (19 -> 16 -> 13). At turn 5's upkeep Bot2 has exactly 13, so Bot2 loses the game by
+# the card's effect; Bot1 is not at 13 and stays in the game.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mountain
+Mountain
+Triskaidekaphobia
+Lightning Bolt
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Triskaidekaphobia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Bot2.Life = 13
+Bot1.Modes(1)
+
+[Expect]
+Bot2.LostTo = Effect
