@@ -1,0 +1,8 @@
+{
+  "name": "Myr Propagator",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{3}, {T}: Create a token that's a copy of this creature."
+}
