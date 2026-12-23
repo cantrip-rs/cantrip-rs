@@ -1,0 +1,11 @@
+{
+  "name": "Skyward Eye Prophets",
+  "manaCost": "{3}{G}{W}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\n{T}: Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
