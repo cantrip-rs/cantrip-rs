@@ -1,0 +1,8 @@
+{
+  "name": "Acolyte Hybrid",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Tyranid Human",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Heavy Rock Cutter — Whenever this creature attacks, destroy up to one target artifact. If an artifact is destroyed this way, its controller draws a card."
+}

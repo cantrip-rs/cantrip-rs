@@ -1,0 +1,38 @@
+# Acolyte Hybrid attacks and destroys Bot2's Mox Ruby; Crimson Kobolds, which is no artifact, is
+# refused, as are two artifacts. Bot2, who
+# controlled the Mox, draws a card: its library goes from 14 to 13. Bot1 draws only for its turn.
+
+[Bot1 Deck]
+Black Lotus
+Acolyte Hybrid
+Mox Pearl
+Mountain x30
+
+[Bot2 Deck]
+Mox Ruby
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Acolyte Hybrid.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+? Bot2.Library.Count = 14
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Acolyte Hybrid > Bot2)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby; Bot1.Battlefield.Mox Pearl)
+! Bot1.Target(Bot2.Battlefield.Crimson Kobolds)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Mox Ruby
+Bot2.Library.Count = 13
+Bot1.Library.Count = 25
+Bot2.Life = 18
