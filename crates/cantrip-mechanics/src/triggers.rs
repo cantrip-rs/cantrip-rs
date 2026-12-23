@@ -2233,6 +2233,18 @@ pub fn you_cast_an_instant_or_sorcery_from_your_hand(q: &dyn Query, me: &Asker, 
     }
 }
 
+/// "Whenever you cast a spell from your graveyard" (CR 601.2a, 603.2, 109.5): any spell this ability's controller cast from
+/// their own graveyard (`cast_from_your_graveyard`: not from another player's), whatever let them; the spell is the subject.
+/// Burning Vengeance, Devoted Grafkeeper, Secrets of the Dead and Thalia's Geistcaller print it.
+pub fn you_cast_a_spell_from_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && crate::cast_from_your_graveyard(q, *spell, me.controller) => {
+            Fired::about(Target::Object(*spell))
+        }
+        _ => None,
+    }
+}
+
 /// "[When you next] cast an instant or sorcery spell with mana value `MAX` or less" (CR 202.3, 603.2): `you_cast_instant_or_sorcery`,
 /// the spell's mana value read as it stands on the stack once cast, so an X is what was chosen for it (CR 202.3e). Gadwick's First Duel
 /// (3) and Dual Strike (4) print it.
