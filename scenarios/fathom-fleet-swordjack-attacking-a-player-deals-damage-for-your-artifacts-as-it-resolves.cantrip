@@ -1,0 +1,54 @@
+# Fathom Fleet Swordjack attacks Bot3 with three artifacts under Bot1's control: Mox Ruby, Mox Pearl and Memnite. In
+# response Bot2 destroys Memnite with Lightning Bolt, so the trigger deals 2 (CR 608.2h), to Bot3 only; Bot2's own
+# artifact is not counted. Then combat deals 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Fathom Fleet Swordjack
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fathom Fleet Swordjack.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Swordjack > Bot3)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 18
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 14

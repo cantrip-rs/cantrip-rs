@@ -1,0 +1,47 @@
+# A battle is neither a player nor a planeswalker: Fathom Fleet Swordjack attacking Invasion of Gobakhan (defense 3),
+# which Bot2 protects, deals nothing with its trigger to the battle or to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Fathom Fleet Swordjack
+Mox Pearl
+Mox Pearl
+Invasion of Gobakhan
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fathom Fleet Swordjack.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Invasion of Gobakhan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fathom Fleet Swordjack > Bot1.Battlefield.Invasion of Gobakhan)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Invasion of Gobakhan.Counters.Defense = 3
+
+[Expect]
+Bot2.Life = 20
