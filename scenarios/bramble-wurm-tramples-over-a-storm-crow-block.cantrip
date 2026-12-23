@@ -1,0 +1,61 @@
+# Bramble Wurm {6}{G} (7/6, Reach and Trample): Bot1 casts it on turn 1 with two Black Lotuses and a Forest (life 20 to 25). On turn 3 the
+# Wurm attacks Bot2, who blocks with Storm Crow (1/2, cast on turn 2 with a Black Lotus). Trample assigns 2 lethal to the Crow and 5 to Bot2:
+# 20 to 15. The Crow dies; the Wurm survives the 1 damage it takes.
+
+[Bot1 Deck]
+Bramble Wurm
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Storm Crow
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bramble Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bramble Wurm > Bot2)
+Bot2.Block(Storm Crow > Bramble Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Storm Crow.Power = 1
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 25
+Bot2.Graveyard.Storm Crow.Power = 1
+Bot1.Battlefield.Bramble Wurm.Tapped = true
