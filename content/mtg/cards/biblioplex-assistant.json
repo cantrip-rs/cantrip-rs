@@ -1,0 +1,11 @@
+{
+  "name": "Biblioplex Assistant",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Gargoyle",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, put up to one target instant or sorcery card from your graveyard on top of your library.",
+  "keywords": [
+    "Flying"
+  ]
+}
