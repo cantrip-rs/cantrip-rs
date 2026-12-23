@@ -1,0 +1,62 @@
+# Feral Appetite's ability (CR 608.2h): Bot2's own Disenchant destroys its Mox Ruby on turn 4, and on turn 5 Bot1 pays {1}{G} to exile the
+# Mox Ruby from Bot2's graveyard. It is no creature card, so no Pest token is made. On turn 3, with the same two mana in the pool, the Mox
+# Ruby is refused as a target: it is still on the battlefield.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Feral Appetite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Plains
+Disenchant
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feral Appetite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Feral Appetite.Activate(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Feral Appetite.Activate(Bot2.Graveyard.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Mox Ruby
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Pest Token = (absent)

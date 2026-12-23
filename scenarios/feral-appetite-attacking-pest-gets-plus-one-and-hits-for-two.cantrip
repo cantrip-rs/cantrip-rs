@@ -1,0 +1,61 @@
+# Feral Appetite's static (CR 613.4c, layer 7c): the Pest token that its ability makes on turn 3 is 1/1 while it stays home, and on turn 5
+# it attacks as a 2/1 (+1/+0 applies only while attacking), so the unblocked Bot2 takes 2 and goes from 20 to 18. Bot2's Lightning Bolt
+# kills its own Ornithopter on turn 2 and Bot1 exiles it on turn 3, so Bot2 has no creature to block the Pest.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Feral Appetite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feral Appetite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Feral Appetite.Activate(Bot2.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Pest Token.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pest Token > Bot2)
+? Bot1.Battlefield.Pest Token.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Pest Token.Power = 1
