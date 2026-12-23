@@ -1,0 +1,44 @@
+# Trustworthy Scout: its search is for a card named Trustworthy Scout - a Plains is not offered - so the card named Trustworthy Scout is the only card searched for.
+
+[Bot1 Deck]
+Forest
+Greenseeker
+Trustworthy Scout
+Plains
+Plains
+Forest
+Forest
+Plains x12
+Trustworthy Scout
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Greenseeker.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Greenseeker.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Choose(Trustworthy Scout)
+Bot1.Search(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Graveyard.Trustworthy Scout.Activate(Ability: Search your library)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Search(Plains)
+Bot1.Search(Trustworthy Scout)
+
+[Expect]
+Bot1.Graveyard.Count = 0
