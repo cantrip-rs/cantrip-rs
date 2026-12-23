@@ -1,0 +1,48 @@
+# Erratic Cyclops {3}{R}, 0/8, trample: "Whenever you cast an instant or sorcery spell, this creature gets +X/+0 until end of turn, where X is
+# that spell's mana value." On turn 3 Bot1 casts Lightning Bolt (instant, mana value 1): the Cyclops is 1/8 until end of turn, and Bot2 takes 3
+# (20 -> 17).
+
+[Bot1 Deck]
+Erratic Cyclops
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Lightning Bolt
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Erratic Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Erratic Cyclops.Power = 1
+? Bot1.Battlefield.Erratic Cyclops.Toughness = 8
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Erratic Cyclops.Power = 1
+Bot2.Life = 17
+Bot1.Battlefield.Erratic Cyclops.Keywords = Trample
