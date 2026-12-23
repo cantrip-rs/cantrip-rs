@@ -1,0 +1,78 @@
+# The spell, not the blue and red Class, is the source of the level 3 damage (CR 608.2h): Ojer Axonil (power 4) raises a red
+# source's damage to 4. Opt, a blue spell, deals 1. Shock, countered in response to the trigger, is still the red source of its
+# two damage, raised to 4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Sorcerer Class
+Sol Ring
+Island
+Mountain
+Mountain
+Plains
+Plains
+Ojer Axonil, Deepest Might
+Opt
+Shock
+Plains x10
+
+[Bot2 Deck]
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sorcerer Class.Cast
+Bot1.Choose(Plains; Plains)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sorcerer Class.Activate(Ability: Level 2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sorcerer Class.Activate(Ability: Level 3)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Ojer Axonil, Deepest Might.Cast
+[T7 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | )
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Shock)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Ojer Axonil, Deepest Might.Power = 4

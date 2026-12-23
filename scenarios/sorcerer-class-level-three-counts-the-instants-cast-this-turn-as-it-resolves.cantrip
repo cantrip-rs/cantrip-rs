@@ -1,0 +1,76 @@
+# Sorcerer Class at level 3, three players. Opt is cast on turn 7 and Shock in response to its trigger: both triggers count the
+# spells as they resolve, two each, and each opponent is dealt two twice (Bot2 two more by Shock itself). Turn 10: Ornithopter, a
+# creature spell, triggers nothing and is not counted, nor are turn 7's spells, so Opt deals one to each.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Sorcerer Class
+Sol Ring
+Island
+Mountain
+Mountain
+Opt
+Plains
+Plains
+Shock
+Opt
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sorcerer Class.Cast
+Bot1.Choose(Plains; Plains)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sorcerer Class.Activate(Ability: Level 2)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sorcerer Class.Activate(Ability: Level 3)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Sorcerer Class.ClassLevel = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T8 Bot2.Main1]
+? Bot2.Life = 14
+? Bot3.Life = 16
+[T10 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+[T10 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot3.Life = 15

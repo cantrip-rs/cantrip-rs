@@ -1,0 +1,71 @@
+# Sorcerer Class draws two cards, then discards two. At level 1 an Ornithopter has no ability; at level 2 Bot1's Ornithopters
+# tap for {U} or {R} (not {G}), Bot2's does not. With that mana alone, a creature spell and Mishra's Factory's "{1}: ..." cannot
+# be paid for, a second Sorcerer Class's "{U}{R}: Level 2" can (CR 717.2c), and so can Shock (an instant) on turn 7. At level 2
+# no spell deals the level 3 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Sorcerer Class
+Sorcerer Class
+Ornithopter
+Ornithopter
+Mishra's Factory
+Island
+Plains
+Monastery Swiftspear
+Shock
+Island
+Plains
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sorcerer Class.Cast
+Bot1.Choose(Island; Plains)
+[T1 Bot1.Main2]
+? Bot1.Hand = Sorcerer Class
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ornithopter#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sorcerer Class.Activate(Ability: Level 2)
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Ornithopter.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: Add)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sorcerer Class.Cast
+Bot1.Choose(Island; Plains)
+[T5 Bot1.Main2]
+? Bot1.Hand = Monastery Swiftspear; Shock
+! Bot1.Battlefield.Ornithopter#1.Activate(Color: Green)
+Bot1.Battlefield.Ornithopter#1.Activate(Color: Red)
+Bot1.Battlefield.Ornithopter#2.Activate(Color: Blue)
+! Bot1.Hand.Monastery Swiftspear.Cast(Mana: short)
+! Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes; Mana: short)
+Bot1.Battlefield.Sorcerer Class#2.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Sorcerer Class#2.ClassLevel = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ornithopter#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 18
