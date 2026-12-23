@@ -1,0 +1,12 @@
+{
+  "name": "Chancellor of the Dross",
+  "manaCost": "{4}{B}{B}{B}",
+  "type": "Creature — Phyrexian Vampire",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent loses 3 life, then you gain life equal to the life lost this way.\nFlying, lifelink",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
