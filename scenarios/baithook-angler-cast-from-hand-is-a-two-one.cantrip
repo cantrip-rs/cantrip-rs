@@ -1,0 +1,24 @@
+# Baithook Angler cast from the hand for its mana cost {1}{U} is its front face, a 2/1 with no ability on the battlefield (CR 712.6c).
+
+[Bot1 Deck]
+Gleemox x2
+Baithook Angler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Baithook Angler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Baithook Angler.Power = 2
+Bot1.Battlefield.Baithook Angler.Toughness = 1
+Bot1.Battlefield.Baithook Angler.Keywords = (absent)
