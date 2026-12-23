@@ -1,0 +1,69 @@
+# Rampaging Raptor: "Whenever this creature deals combat damage to an opponent, it deals that much damage to target planeswalker that player
+# controls or battle that player protects." Bot1 casts the 4/4 on turn 1 with a Mountain, Mox Ruby, Mox Jet and Mox Emerald. On turn 2
+# Bot2 casts its three moxen and Tezzeret, Cruel Captain (loyalty 4). On turn 3 the Raptor attacks Bot2 unblocked: Bot2 takes 4 (20 to 16),
+# and the 4 goes to Tezzeret, which is Bot2's planeswalker, so it goes to 0 loyalty and dies.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Rampaging Raptor
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Tezzeret, Cruel Captain
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampaging Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tezzeret, Cruel Captain.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rampaging Raptor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot2.Battlefield.Tezzeret, Cruel Captain = (absent)

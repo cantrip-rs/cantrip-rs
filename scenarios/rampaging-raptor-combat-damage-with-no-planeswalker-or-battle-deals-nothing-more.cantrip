@@ -1,0 +1,48 @@
+# Rampaging Raptor: "Whenever this creature deals combat damage to an opponent, it deals that much damage to target planeswalker that player
+# controls or battle that player protects." Bot1 casts the 4/4 on turn 1 with a Mountain, Mox Ruby, Mox Jet and Mox Emerald. Bot2 controls no
+# planeswalker or battle, so the trigger has no legal target and nothing else is dealt: on turn 3 the Raptor's 4 combat damage takes Bot2
+# from 20 to 16 and no other damage is dealt.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Rampaging Raptor
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampaging Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rampaging Raptor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
