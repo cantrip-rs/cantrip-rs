@@ -1,0 +1,76 @@
+# Feldon of the Third Path: "{2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in
+# addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step." (CR 707.2, 707.9b, 613.1f, 603.7).
+# Myr Propagator (1/1 artifact creature) blocks and dies on turn 4. On turn 5 Feldon copies it from Bot1's graveyard: the token is a
+# Myr Propagator, an artifact creature with the artifact type it already has (Types shows Artifact; Creature), has haste, and is sacrificed at
+# the end of turn 5. The card in the graveyard stays there.
+
+[Bot1 Deck]
+Feldon of the Third Path
+Myr Propagator
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Myr Propagator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Feldon of the Third Path.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Myr Propagator > Grizzly Bears)
+[T4 Bot2.CombatDamage]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Feldon of the Third Path.Activate(Ability: {2}{R}; Bot1.Graveyard.Myr Propagator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Myr Propagator.Keywords = Haste
+? Bot1.Battlefield.Myr Propagator.Power = 1
+? Bot1.Battlefield.Myr Propagator.Types = Artifact; Creature
+[T5 Bot1.End]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Feldon of the Third Path; Mountain; Mountain; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Myr Propagator
+Bot2.Battlefield = Grizzly Bears
