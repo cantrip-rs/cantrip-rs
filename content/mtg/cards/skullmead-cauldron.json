@@ -1,0 +1,6 @@
+{
+  "name": "Skullmead Cauldron",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{T}: You gain 1 life.\n{T}, Discard a card: You gain 3 life."
+}
