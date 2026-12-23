@@ -1,0 +1,8 @@
+{
+  "name": "Thrashing Wumpus",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{B}: This creature deals 1 damage to each creature and each player."
+}
