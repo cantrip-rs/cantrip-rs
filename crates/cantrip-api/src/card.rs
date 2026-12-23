@@ -3657,6 +3657,12 @@ pub type InfectDamageRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 /// What it changes is asked through `Query::damage_source_chars` and `Query::damage_colors`, never of the object's colors.
 pub type ColorlessDamageSourceRule = fn(&dyn Query, &Asker, ColorSet, ZoneKind) -> bool;
 
+/// A static ability that has a player roll one more die than they would and ignore the lowest roll (CR 706.6): true for `player`,
+/// about to roll one or more dice. It is asked once of each roll, before any die is rolled
+/// (`cantrip_rules::static_rules::extra_dice`). Wyll, Blade of Frontiers's "if you would roll one or more dice, instead roll that
+/// many dice plus one and ignore the lowest roll".
+pub type DiceRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
+
 /// A static ability that says a permanent can't have counters of a kind put on it (CR 122.6, 101.2): true for `object` as
 /// it would have them - `controller` its controller then, which for a permanent entering with counters is the player it
 /// enters under - and `kind`. Melira, Sylvok Outcast; Solemnity.
@@ -4630,6 +4636,8 @@ pub struct CardDef {
     /// battlefield with its abilities: Ghostly Flame's "Black and/or red permanents and spells are colorless sources of
     /// damage". The objects keep their colors (the rulings); what looks at a source of damage sees none.
     pub colorless_damage_sources: &'static [ColorlessDamageSourceRule],
+    /// Its static abilities that have a player roll one more die and ignore the lowest roll (CR 706.6). See `DiceRule`.
+    pub dice_rules: &'static [DiceRule],
     /// Its static abilities that keep counters from being put on permanents (CR 122.6, 101.2), while it is on the battlefield
     /// with its abilities: Melira, Sylvok Outcast's "creatures you control can't have -1/-1 counters put on them", Solemnity's
     /// "artifacts, creatures, enchantments, and lands can't have counters put on them". It entering with counters is
@@ -4946,6 +4954,7 @@ impl CardDef {
         win_rules: &[],
         infect_damage_to: &[],
         colorless_damage_sources: &[],
+        dice_rules: &[],
         counter_bans: &[],
         counter_ceilings: &[],
         enter_rules: &[],
@@ -5397,6 +5406,7 @@ rule_lists! {
         WinRules => |d| d.win_rules.len(),
         InfectDamageTo => |d| d.infect_damage_to.len(),
         ColorlessDamageSources => |d| d.colorless_damage_sources.len(),
+        DiceRules => |d| d.dice_rules.len(),
         CounterBans => |d| d.counter_bans.len(),
         PlayerCounterBans => |d| d.player_counter_bans.len(),
         CostBans => |d| d.cost_bans.len(),

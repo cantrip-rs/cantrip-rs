@@ -145,6 +145,8 @@ mod cloak_tests;
 #[cfg(test)]
 mod coin_flip_rules_tests;
 #[cfg(test)]
+mod dice_rules_tests;
+#[cfg(test)]
 mod permission_caption_tests;
 #[cfg(test)]
 mod sideboard_tests;
@@ -4367,7 +4369,9 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn roll_die_modified(&mut self, player: PlayerId, sides: u32, modifier: i32) -> Roll {
-        let natural = self.roll_face(sides);
+        // An ignored roll never happened (CR 706.6): only the die that counts is recorded, and only it can trigger anything.
+        let extra = static_rules::extra_dice(self, self.cards(), player);
+        let natural = (0..=extra).map(|_| self.roll_face(sides)).max().expect("one die at least is rolled");
         let result = natural as i32 + modifier;
         self.emit(Event::DieRolled { player, sides: sides as u8, natural: natural as u8, result: result as i32 });
         Roll { natural, result }

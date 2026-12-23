@@ -1538,6 +1538,20 @@ pub fn damage_as_though_infect(q: &dyn Query, cards: &'static CardTable, player:
     any_static(q, cards, RuleList::InfectDamageTo, |d| d.infect_damage_to, |rule, asker| rule(q, asker, player))
 }
 
+/// How many more dice `player`, about to roll one or more, rolls, ignoring that many of the lowest rolls (CR 706.6): one for each
+/// static ability that says so (`CardDef::dice_rules`: Wyll, Blade of Frontiers's "instead roll that many dice plus one and ignore
+/// the lowest roll"), of a permanent with its abilities (CR 613.1f) or of an emblem. Two such abilities each add a die and each
+/// ignore the lowest of what is left.
+pub fn extra_dice(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> u32 {
+    let extra = std::cell::Cell::new(0);
+    // Never "enough": every one that applies is counted.
+    any_static(q, cards, RuleList::DiceRules, |d| d.dice_rules, |rule, asker| {
+        extra.set(extra.get() + u32::from(rule(q, asker, player)));
+        false
+    });
+    extra.get()
+}
+
 /// Whether `source`, whose own colors are `colors`, is colorless as a source of damage now (CR 609.7, 702.16e,
 /// `CardDef::colorless_damage_sources`): Ghostly Flame's "Black and/or red permanents and spells are colorless sources of
 /// damage", of a permanent with its abilities (CR 613.1f). The rule is told where the source is, or last was: a permanent
