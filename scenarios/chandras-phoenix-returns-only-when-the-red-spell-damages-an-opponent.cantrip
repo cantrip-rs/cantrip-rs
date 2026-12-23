@@ -1,0 +1,51 @@
+# Red spells with Chandra's Phoenix in the graveyard: a Lightning Bolt at Bot1's own face and one at Bot2's Memnite trigger nothing, as
+# neither deals damage to an opponent (CR 120.1). Firebolt, a sorcery, at Bot2 does, and the Phoenix returns without a question.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Firebolt
+Mountain
+Mountain x20
+Chandra's Phoenix
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Chandra's Phoenix)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Firebolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Graveyard = Memnite
+Bot1.Hand = Chandra's Phoenix; Mountain; Mountain
+Bot1.Graveyard.Count = 5

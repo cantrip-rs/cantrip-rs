@@ -1,0 +1,31 @@
+# "You control": Bot2 bolts itself on turn 2. An opponent of Bot1 is dealt damage by a red instant spell, but not by one Bot1 controls, so
+# nothing triggers.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mountain x20
+Chandra's Phoenix
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Chandra's Phoenix)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Entomb; Chandra's Phoenix

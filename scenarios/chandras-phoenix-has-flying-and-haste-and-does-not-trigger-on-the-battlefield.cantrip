@@ -1,0 +1,37 @@
+# Cast on turn 3, Chandra's Phoenix attacks at once (haste, CR 702.10b) and Memnite may not block it (flying, CR 702.9b). A Lightning Bolt
+# at Bot2 with the Phoenix on the battlefield triggers nothing: it returns only from the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Chandra's Phoenix
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Chandra's Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chandra's Phoenix > Bot2)
+! Bot2.Block(Memnite > Chandra's Phoenix)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Chandra's Phoenix; Mox Ruby

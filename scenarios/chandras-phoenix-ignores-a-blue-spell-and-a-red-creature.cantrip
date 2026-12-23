@@ -1,0 +1,44 @@
+# "By a red instant or sorcery spell you control or by a red planeswalker you control": Psionic Blast is a blue instant and Raging Goblin a
+# red creature. Both deal damage to Bot2 and the Phoenix stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Psionic Blast
+Mountain
+Raging Goblin
+Mountain x20
+Chandra's Phoenix
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Chandra's Phoenix)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Psionic Blast.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 0
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T1 Bot1.CombatDamage]
+? Bot2.Life = 15
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 18
+Bot1.Graveyard = Psionic Blast; Black Lotus; Entomb; Chandra's Phoenix
