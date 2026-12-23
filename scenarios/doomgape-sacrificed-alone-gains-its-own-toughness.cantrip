@@ -1,0 +1,44 @@
+# Doomgape's upkeep trigger with no other creature (CR 701.21a): the only creature Bot1 controls is Doomgape, so it is sacrificed without a
+# choice and Bot1 gains its toughness, 10 (20 to 30). Doomgape's toughness is read as it last existed on the battlefield (CR 608.2h).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Doomgape
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Doomgape.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 30

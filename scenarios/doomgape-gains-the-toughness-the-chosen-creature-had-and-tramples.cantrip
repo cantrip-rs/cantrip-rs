@@ -1,0 +1,44 @@
+# Glorious Anthem makes Ornithopter 1/3 and Doomgape 11/11. At Bot1's upkeep Bot1 chooses the Ornithopter and gains 3 life,
+# the toughness it had on the battlefield (CR 608.2h), not the 2 printed. Doomgape then tramples over Memnite for 10.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Doomgape
+Glorious Anthem
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Doomgape.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Attack(Doomgape > Bot2)
+Bot2.Block(Memnite > Doomgape)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 10
+Bot1.Battlefield = Doomgape; Glorious Anthem

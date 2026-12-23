@@ -1,0 +1,11 @@
+{
+  "name": "Doomgape",
+  "manaCost": "{4}{B/G}{B/G}{B/G}",
+  "type": "Creature — Elemental",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Trample\nAt the beginning of your upkeep, sacrifice a creature. You gain life equal to that creature's toughness.",
+  "keywords": [
+    "Trample"
+  ]
+}
