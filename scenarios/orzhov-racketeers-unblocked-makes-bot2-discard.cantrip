@@ -1,0 +1,50 @@
+# "Whenever this creature deals combat damage to a player, that player discards a card" (CR 603.2, 701.9a): unblocked for 3, Bot2
+# goes to 17 and chooses Mountain from its hand to discard. Bot2 plays an Island on turn 2 so it keeps seven cards and has no
+# cleanup discard. Racketeers costs {4}{B}: Black Lotus (black), Mox Pearl and Mox Ruby, cast on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Orzhov Racketeers
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Orzhov Racketeers.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Orzhov Racketeers > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mountain)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Mountain
+Bot2.Hand.Count = 6
