@@ -1,0 +1,6 @@
+{
+  "name": "Thran Tome",
+  "manaCost": "{4}",
+  "type": "Artifact — Book",
+  "oracleText": "{5}, {T}: Reveal the top three cards of your library. Target opponent chooses one of those cards. Put that card into your graveyard, then draw two cards."
+}

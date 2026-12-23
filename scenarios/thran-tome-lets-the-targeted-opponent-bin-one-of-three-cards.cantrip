@@ -1,0 +1,71 @@
+# Thran Tome: "{5}, {T}: Reveal the top three cards of your library. Target opponent chooses one of those cards. Put that card into
+# your graveyard, then draw two cards." (CR 115.1, 701.20a) Bot1 is no target. Bot3 must choose one of the three revealed, not the
+# fourth card, Savannah Lions: Watchwolf goes to Bot1's graveyard and the other two are drawn.
+
+[Bot1 Deck]
+Thran Tome
+Black Lotus
+Sol Ring
+Mox Pearl
+Forest
+Memnite
+Plains
+Swamp
+Mountain
+Storm Crow
+Watchwolf
+Grizzly Bears
+Savannah Lions
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Thran Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Forest.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{G}{C}{C}
+! Bot1.Battlefield.Thran Tome.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Thran Tome.Activate(Bot1)
+Bot1.Battlefield.Thran Tome.Activate(Bot3)
+? Bot1.Mana =
+? Bot1.Battlefield.Thran Tome.Tapped = True
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Choose()
+! Bot3.Choose(Savannah Lions)
+! Bot3.Choose(Storm Crow; Watchwolf)
+Bot3.Choose(Watchwolf)
+
+[Expect]
+Bot1.Revealed = Grizzly Bears; Storm Crow; Watchwolf
+Bot1.Graveyard = Watchwolf; Black Lotus
+Bot1.Hand = Grizzly Bears; Memnite; Mountain; Storm Crow; Swamp
+Bot1.Library = Savannah Lions; Island
