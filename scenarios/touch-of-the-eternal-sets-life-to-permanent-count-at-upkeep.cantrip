@@ -1,0 +1,67 @@
+# Touch of the Eternal ({5}{W}{W}): "At the beginning of your upkeep, count the number of permanents you control. Your life total becomes
+# that number." Bot1 casts Touch on turn 5 with four Mox Pearls and three Plains (7 mana). Turn 7 upkeep: Bot1 controls 8 permanents
+# (4 Moxen, 3 Plains, Touch), so life becomes 8 from 20. Bot2 controls no permanents. Life is still 20 on turn 6: the trigger
+# is at upkeep only, not at each end step (the turn 5 end step would already have set it to 8).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Touch of the Eternal
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Touch of the Eternal.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Life = 8
+
+[Expect]
+Bot1.Life = 8
+Bot2.Life = 20
