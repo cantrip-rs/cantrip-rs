@@ -1,0 +1,76 @@
+# Lavafume Invoker: "{8}: Creatures you control get +3/+0 until end of turn." Bot1 has eight lands on turn 15 and pays {8}
+# exactly. Bot1's Ornithopter (0/2) and the Invoker itself get +3/+0; Bot2's Ornithopter (0/2) does not ("you control").
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Ornithopter
+Ornithopter
+Lavafume Invoker
+Mountain x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Lavafume Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Lavafume Invoker.Power = 2
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Battlefield.Mountain#7.Activate
+Bot1.Battlefield.Mountain#8.Activate
+Bot1.Battlefield.Lavafume Invoker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lavafume Invoker.Power = 5
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Lavafume Invoker.Power = 5
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0
