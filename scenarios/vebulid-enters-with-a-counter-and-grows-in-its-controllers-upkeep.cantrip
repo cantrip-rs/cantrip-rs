@@ -1,0 +1,30 @@
+# Vebulid: "enters with a +1/+1 counter on it" (CR 122.1, 614.1c), so it is a 1/1 on Bot1's turn 2. Its upkeep trigger on turn 3 is
+# accepted (CR 603.5): the Vebulid gets a second counter and is 2/2.
+
+[Bot1 Deck]
+Swamp
+Vebulid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vebulid.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Vebulid.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Vebulid.Power = 1
+? Bot1.Battlefield.Vebulid.Toughness = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Vebulid.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Vebulid.Power = 2
+? Bot1.Battlefield.Vebulid.Toughness = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20

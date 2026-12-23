@@ -1,0 +1,26 @@
+# Vebulid: "you may put a +1/+1 counter on this creature" at the beginning of Bot1's upkeep (CR 603.5). Bot1 declines, so the Vebulid
+# keeps its one counter and stays a 1/1 (ruling 2004-10-04: a counter forgotten in the upkeep is not added later).
+
+[Bot1 Deck]
+Swamp
+Vebulid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vebulid.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Vebulid.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Vebulid.Power = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20

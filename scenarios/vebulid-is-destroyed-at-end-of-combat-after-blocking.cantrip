@@ -1,0 +1,35 @@
+# Vebulid blocks Aegis Turtle on turn 4 (its upkeep counter declined on turn 3, so it is 1/1): the Turtle deals no damage, and the
+# Vebulid's block trigger destroys it at end of combat (CR 509.3b, 603.7).
+
+[Bot1 Deck]
+Swamp
+Vebulid
+Island x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vebulid.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aegis Turtle > Bot1)
+Bot1.Block(Vebulid > Aegis Turtle)
+[T4 Bot2.Damage]
+? Bot1.Battlefield.Vebulid.Toughness = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Vebulid
+Bot1.Life = 20
