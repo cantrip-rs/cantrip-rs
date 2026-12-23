@@ -1,0 +1,40 @@
+# Matsu-Tribe Sniper (CR 120.3, 510.2, 502.3): "Whenever this creature deals damage to a creature" counts combat damage as well as its own
+# ability's. On turn 3 Wall of Wood blocks it and is dealt 1; the Wall is tapped, is still tapped on turn 4, and untaps on turn 6.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Matsu-Tribe Sniper
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Matsu-Tribe Sniper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Matsu-Tribe Sniper > Bot2)
+Bot2.Block(Wall of Wood > Matsu-Tribe Sniper)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Wall of Wood.Damage = 1
+? Bot2.Battlefield.Wall of Wood.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Wall of Wood.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Wall of Wood.Tapped = false
