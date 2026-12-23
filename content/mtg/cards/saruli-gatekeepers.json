@@ -1,0 +1,8 @@
+{
+  "name": "Saruli Gatekeepers",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, if you control two or more Gates, you gain 7 life."
+}

@@ -1,0 +1,33 @@
+# Saruli Gatekeepers: "if you control two or more Gates, you gain 7 life". Bot1 controls Selesnya Guildgate and Simic
+# Guildgate, exactly two: 20 -> 27.
+
+[Bot1 Deck]
+Saruli Gatekeepers
+Black Lotus
+Mox Emerald
+Selesnya Guildgate
+Simic Guildgate
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Selesnya Guildgate.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Simic Guildgate.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Saruli Gatekeepers.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 20
