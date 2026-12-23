@@ -1,0 +1,42 @@
+# Silverwing Squadron, two players: its power and toughness are the creatures Bot1 controls, itself included, so it is 1/1 alone and 2/2 once its attack
+# makes one Knight for the one opponent (2/2 white Knight, vigilance). It deals 2 damage: the Knight is out when damage is dealt.
+# Mana for {5}{W}: Black Lotus (three white) and the three Plains.
+[Bot1 Deck]
+Plains
+Black Lotus
+Plains
+Silverwing Squadron
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Silverwing Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Silverwing Squadron.Power = 1
+Bot1.Attack(Silverwing Squadron > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Knight Token.Power = 2
+Bot1.Battlefield.Knight Token.Toughness = 2
+Bot1.Battlefield.Knight Token.Keywords = Vigilance
+Bot1.Battlefield.Silverwing Squadron.Power = 2
+Bot1.Battlefield.Silverwing Squadron.Toughness = 2
+Bot1.Battlefield.Silverwing Squadron.Keywords = Flying; Vigilance
+Bot2.Life = 18
