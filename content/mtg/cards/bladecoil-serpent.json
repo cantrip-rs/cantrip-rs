@@ -1,0 +1,8 @@
+{
+  "name": "Bladecoil Serpent",
+  "manaCost": "{X}{6}",
+  "type": "Artifact Creature — Serpent",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "When this creature enters, for each {U}{U} spent to cast it, draw a card.\nWhen this creature enters, for each {B}{B} spent to cast it, each opponent discards a card.\nWhen this creature enters, for each {R}{R} spent to cast it, it gets +1/+0 and gains trample and haste until end of turn."
+}
