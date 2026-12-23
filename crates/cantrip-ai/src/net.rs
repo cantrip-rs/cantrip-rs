@@ -6,8 +6,10 @@
 //!
 //! The factoring leaves some properties of a whole answer to the validator (`Rejection::global`), so a walk can be
 //! refused. Then the deepest choice of it that had another option is banned and the walk made again, a bounded number of
-//! times; after that the walk that takes the first legal option at every step, banned and retried in the same way. A
-//! request that refuses all of them is an error the caller answers some other way.
+//! times; after that the walk that takes the first legal option at every step, banned and retried in the same way. The
+//! last of those stops choosing as soon as it may: where the validator refuses every second card ("with different names"
+//! among many of one name), banning one choice at a time does not get there. A request that refuses all of them is an
+//! error the caller answers some other way.
 
 use std::collections::HashSet;
 use std::time::{Duration, Instant};
@@ -15,7 +17,7 @@ use std::time::{Duration, Instant};
 use cantrip_engine::*;
 use cantrip_obs::InfoMode;
 use cantrip_obs::encode;
-use cantrip_obs::factor::{FactoredAnswer, Machine, Token};
+use cantrip_obs::factor::{FactoredAnswer, Machine, Tok, Token};
 
 use crate::cancel::{CancelGuard, board_hash};
 use crate::eval::{EvalError, Evaluator, FeatureBatch, MASKED};
@@ -306,6 +308,7 @@ pub fn answer_by(
         if attempt == RETRIES {
             banned.clear();
         }
+        let last = attempt + 1 == 2 * RETRIES;
         let mut m = Machine::new(&answering.ask, &names);
         // Each step's chosen token and whether the step had another to take.
         let mut walk: Vec<(Vec<Token>, Token, bool)> = Vec::new();
@@ -334,7 +337,8 @@ pub fn answer_by(
                 value.get_or_insert(out.value[0]);
                 pick(&out.policy[0], &open, choice, &mut random)
             } else {
-                open[0]
+                let stop = step.legal().find(|&i| last && step.tokens[i].kind == Tok::Done);
+                stop.unwrap_or(open[0])
             };
             walk.push((prefix, step.tokens[i], open.len() > 1));
             m.choose(i);
