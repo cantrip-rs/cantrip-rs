@@ -1,0 +1,46 @@
+# "Return it to the battlefield under its owner's control": Bot1 takes Bot2's Flickering Spirit with Act of Treason and blinks it, and it
+# comes back under Bot2's control. Before that the {W} of {3}{W} is refused from four mana that is not white.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Act of Treason
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Flickering Spirit
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Flickering Spirit.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Flickering Spirit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Flickering Spirit.Activate(Cost: short)
+? Bot1.Mana = {B}{B}{B}{B}
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Flickering Spirit.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Flickering Spirit.Tapped = false
+Bot1.Battlefield.Flickering Spirit = (absent)

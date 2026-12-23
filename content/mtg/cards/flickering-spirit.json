@@ -1,0 +1,11 @@
+{
+  "name": "Flickering Spirit",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{3}{W}: Exile this creature, then return it to the battlefield under its owner's control.",
+  "keywords": [
+    "Flying"
+  ]
+}
