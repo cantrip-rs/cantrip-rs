@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Distortion",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Wall",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Defender (This creature can't attack.)\n{2}{B}, {T}: Target player discards a card. Activate only as a sorcery.",
+  "keywords": [
+    "Defender"
+  ]
+}
