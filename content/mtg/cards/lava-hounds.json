@@ -1,0 +1,11 @@
+{
+  "name": "Lava Hounds",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dog",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Haste\nWhen this creature enters, it deals 4 damage to you.",
+  "keywords": [
+    "Haste"
+  ]
+}
