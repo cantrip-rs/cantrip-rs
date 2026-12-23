@@ -1,0 +1,54 @@
+# Cayth, Famed Mechanist on turn 1, Bot1 accepts its fabricate (one +1/+1 counter, 4/4). On turn 3 Bot1 pays {2}, {T} (two Gleemox, and
+# the Cayth is untapped and not summoning sick) and chooses Proliferate: it gives Cayth a second +1/+1 counter, so it is 5/5 (CR 701.34a).
+# Both {2} come from two Gleemox and the pool is empty after (CR 118.3); a second activation the same turn is refused by {T} (CR 602.2b).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Cayth, Famed Mechanist
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Cayth, Famed Mechanist.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Cayth, Famed Mechanist.Activate
+Bot1.Modes(Proliferate)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Cayth, Famed Mechanist)
+! Bot1.Battlefield.Cayth, Famed Mechanist.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Cayth, Famed Mechanist.Power = 5
+Bot1.Battlefield.Cayth, Famed Mechanist.Counters.PlusOnePlusOne = 2
