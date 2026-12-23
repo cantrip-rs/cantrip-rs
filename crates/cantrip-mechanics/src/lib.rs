@@ -816,6 +816,22 @@ pub fn each_in_turn(
     Ok(())
 }
 
+/// "Exile target [permanent], then return it to the battlefield tapped under its owner's control" (CR 608.2c, 110.5b): the first
+/// target, if it is still legal, leaves and comes back as a new object (CR 400.7), as `exile_and_return` does it but tapped. A merged
+/// permanent is exiled as each of its cards, and each returns (CR 731.3c). The Mighty Thor, Jane Foster and Eldrazi Confluence
+/// print it.
+pub fn exile_first_target_then_return_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
+    let returning: Vec<(ObjectId, PlayerId, bool)> = g
+        .exile_all(&[permanent])
+        .into_iter()
+        .filter(|&card| !g.obj(card).token && g.obj(card).zone.is(ZoneKind::Exile))
+        .map(|card| (card, g.obj(card).owner, true))
+        .collect();
+    g.put_all_onto_battlefield_as(&returning)?;
+    Ok(())
+}
+
 /// "Exile [it], then return it to the battlefield transformed under [a player's] control" (CR 712.11a): Ajani,
 /// Nacatl Pariah, Fable of the Mirror-Breaker and The Legend of Roku print it. Nothing if the permanent has left the
 /// battlefield already, since the new object is not the one the ability means (CR 400.7).

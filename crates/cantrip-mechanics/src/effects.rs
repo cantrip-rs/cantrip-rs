@@ -1565,16 +1565,24 @@ pub fn may_discard(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: S
     Ok(!g.discard_together(&chosen).is_empty())
 }
 
+/// "Sacrifice any number of lands" (CR 701.21a, 608.2d): the controller chooses, as the effect resolves and not as a cost, any number
+/// of the lands they control, none included, and they are sacrificed together. How many were actually sacrificed, a merged permanent
+/// once (CR 731.2) and not the cards it became, for "that many" (CR 608.2c); the instruction is ended, so what follows sees them gone.
+/// Scapeshift and Genesis Device (through `sacrifice_any_number_of_lands_for_lands`) and Mana Seism print it.
+pub fn sacrifice_any_number_of_lands(g: &mut dyn Game, you: PlayerId, source: ObjectId) -> Result<u32, Suspend> {
+    let lands: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&p| g.chars(p).is(CardType::Land)).collect();
+    let chosen = crate::choose::select(g, you, source, Purpose::Sacrifice, lands, crate::select::land_cards(crate::select::ANY_NUMBER))?;
+    let sacrificed = g.sacrifice(you, &chosen).count();
+    g.end_sentence();
+    Ok(sacrificed)
+}
+
 /// "Sacrifice any number of lands, then search your library for up to that many land cards, put them onto the battlefield
 /// tapped, then shuffle" (CR 701.21a, 608.2c-d, 701.23b). The number found is the number actually sacrificed; the search and
 /// shuffle still happen when the player sacrifices none. Scapeshift and Genesis Device print it.
 pub fn sacrifice_any_number_of_lands_for_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let lands: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&p| g.chars(p).is(CardType::Land)).collect();
-    let chosen = crate::choose::select(g, you, item.object, Purpose::Sacrifice, lands, crate::select::land_cards(crate::select::ANY_NUMBER))?;
-    // "That many" is the lands sacrificed, a merged permanent once (CR 731.2), not the cards they became.
-    let sacrificed = g.sacrifice(you, &chosen).count();
-    g.end_sentence();
+    let sacrificed = sacrifice_any_number_of_lands(g, you, item.object)?;
     crate::library::find_to_battlefield(g, you, item.object, crate::select::land_cards(crate::select::up_to(sacrificed)), true)?;
     Ok(())
 }
@@ -2393,6 +2401,20 @@ pub fn damage_target_exile_if_it_would_die<const N: u32>(g: &mut dyn Game, item:
         crate::replacements::exile_if_it_would_die(g, item, 0, creature);
         crate::damage_target(g, item, 0, N);
     }
+    Ok(())
+}
+
+/// "[Source] deals `A` damage to any target and `B` damage to any other target" (CR 120.3, 608.2b): the first two targets are dealt
+/// their amounts together, each only if it is still legal as the spell resolves. Which targets are allowed is the card's own.
+/// Arc Trail and Boulder Dash (2 and 1) and Explosive Welcome (5 and 3) print it.
+pub fn damage_first_two_targets<const A: u32, const B: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let hits: Vec<(ObjectId, Target, u32)> = [A, B]
+        .into_iter()
+        .enumerate()
+        .filter(|&(slot, _)| g.target_legal(item, slot))
+        .map(|(slot, amount)| (item.object, g.state().target(item, slot), amount))
+        .collect();
+    g.damage_together(&hits);
     Ok(())
 }
 
