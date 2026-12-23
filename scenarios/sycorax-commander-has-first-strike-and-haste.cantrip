@@ -1,0 +1,61 @@
+# The 4/2 attacks the turn it enters and Bot2's Grizzly Bears (2/2) blocks: the Bears die before they deal damage, so the Commander is unhurt.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Sycorax Commander
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sycorax Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Take damage equal to the number of cards in your hand)
+? Bot2.Life = 15
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sycorax Commander > Bot2)
+Bot2.Block(Grizzly Bears > Sycorax Commander)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Sycorax Commander.Damage = 0

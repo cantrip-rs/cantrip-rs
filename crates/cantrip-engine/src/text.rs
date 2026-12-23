@@ -416,6 +416,7 @@ mod tests {
             "Restoration Magic | {1} | rules text",
             "Restoration Magic | {3}{W} | rules text",
             "Stegron the Dinosaur Man | Dinosaur Formula | label",
+            "Sycorax Commander | When this creature enters, each opponent faces a villainous choice | rules text",
             "Tataru Taru | Scions' Secretary | label",
             "Test of Identity | \u{2022} I Am Klingon | label",
             "The Unbeatable Squirrel Girl | Do You Like Squirrels? | label",

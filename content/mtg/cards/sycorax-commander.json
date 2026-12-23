@@ -1,0 +1,12 @@
+{
+  "name": "Sycorax Commander",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Alien Soldier",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "First strike, haste\nSanctified Rules of Combat — When this creature enters, each opponent faces a villainous choice — That opponent discards all the cards in their hand, then draws that many cards minus one, or this creature deals damage to that player equal to the number of cards in their hand.",
+  "keywords": [
+    "FirstStrike",
+    "Haste"
+  ]
+}
