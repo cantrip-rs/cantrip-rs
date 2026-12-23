@@ -1,0 +1,22 @@
+# Araba Mothrider: flying (printed keyword, CR 702.9) and bushido 1. It is a 1/1 with Flying on the battlefield; it attacks
+# Bot2 on turn 3 and Bot2 (no fliers, no reach) takes its 1 damage in the air.
+
+[Bot1 Deck]
+Black Lotus
+Araba Mothrider
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Araba Mothrider.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Araba Mothrider.Keywords = Flying
+Bot1.Attack(Araba Mothrider > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
