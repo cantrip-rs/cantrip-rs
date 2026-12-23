@@ -1,0 +1,11 @@
+{
+  "name": "MACH-1, Swooping Scoundrel",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Artifact Creature — Human Villain",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen MACH-1 enters and whenever you gain life, surveil 1. This ability triggers only once each turn. (To surveil 1, look at the top card of your library. You may put it into your graveyard.)",
+  "keywords": [
+    "Flying"
+  ]
+}

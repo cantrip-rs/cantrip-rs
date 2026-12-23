@@ -1,0 +1,40 @@
+# MACH-1, Swooping Scoundrel: "This ability triggers only once each turn." On turn 1 MACH-1 enters and surveils a Mountain to the
+# graveyard; Bot1 then casts Lightning Helix, which gains 3 life, but the gain's trigger is the same ability and has already
+# triggered this turn. No second surveil: the graveyard still holds one Mountain.
+
+[Bot1 Deck]
+MACH-1, Swooping Scoundrel
+Mox Jet
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Mountain
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.MACH-1, Swooping Scoundrel.Cast
+Bot1.Arrange(| Mountain)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Helix; Mountain
+? Bot1.Life = 23
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Lightning Helix; Mountain
+Bot1.Life = 23
+Bot2.Life = 17

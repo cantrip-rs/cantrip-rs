@@ -1,0 +1,34 @@
+# MACH-1, Swooping Scoundrel: "When MACH-1 enters and whenever you gain life, surveil 1. This ability triggers only once each turn."
+# Bot1 casts MACH-1 on turn 1 with Mox Jet (B) and Mox Ruby (R) paying {1}{B}. Its enter trigger surveils one: the top card
+# (a Mountain) goes to the graveyard.
+
+[Bot1 Deck]
+MACH-1, Swooping Scoundrel
+Mox Jet
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Mountain
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.MACH-1, Swooping Scoundrel.Cast
+Bot1.Arrange(| Mountain)
+? Bot1.Graveyard = Mountain
+? Bot1.Battlefield.MACH-1, Swooping Scoundrel.Power = 1
+? Bot1.Battlefield.MACH-1, Swooping Scoundrel.Toughness = 3
+? Bot1.Battlefield.MACH-1, Swooping Scoundrel.Keywords = Flying
+
+[Expect]
+Bot1.Graveyard = Mountain

@@ -1,0 +1,48 @@
+# MACH-1: to surveil 1 is to look at the top card and leave it there or put it into the graveyard (CR 701.25a). Bot1 leaves
+# the Plains on top as MACH-1 enters. On Bot2's turn Bot2 gains 3 life with Lightning Helix: that is not Bot1 gaining life,
+# so nothing triggers.
+
+[Bot1 Deck]
+MACH-1, Swooping Scoundrel
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Lightning Helix
+Mox Pearl
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.MACH-1, Swooping Scoundrel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains)
+? Bot1.Graveyard.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Plains
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard.Count = 0
