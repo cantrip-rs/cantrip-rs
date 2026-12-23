@@ -1,0 +1,42 @@
+# Hostile Desert's cost exiles a land card from its controller's graveyard. With {G}{G}{G} floating on turn 3 it is refused:
+# Bot1's graveyard holds only Black Lotus, and the Evolving Wilds is in Bot2's. Once Bot1's own Evolving Wilds is in Bot1's
+# graveyard the same ability can be activated, and that card is exiled.
+
+[Bot1 Deck]
+Hostile Desert
+Evolving Wilds
+Black Lotus
+Forest x14
+
+[Bot2 Deck]
+Evolving Wilds
+Island x20
+
+[Actions]
+Bot1.Hand.Hostile Desert.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Island)
+? Bot2.Graveyard = Evolving Wilds
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Battlefield.Hostile Desert.Activate(Ability: {2}; Cost: short)
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Battlefield.Hostile Desert.Activate(Ability: {2})
+Bot1.Choose(Evolving Wilds)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Evolving Wilds
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Evolving Wilds
+Bot1.Battlefield.Hostile Desert.Types = Land; Creature

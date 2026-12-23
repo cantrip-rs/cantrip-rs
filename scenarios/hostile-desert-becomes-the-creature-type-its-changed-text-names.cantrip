@@ -1,0 +1,41 @@
+# Artificial Evolution replaces Elemental with Elf in Hostile Desert's text, so its ability makes it a Desert Elf (CR 612.2);
+# Desert is a land type and no word of its text.
+
+[Bot1 Deck]
+Hostile Desert
+Artificial Evolution
+Entomb
+Black Lotus
+Mox Sapphire
+Forest
+Forest
+Swamp
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hostile Desert.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Hostile Desert)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Elf)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+Bot1.Battlefield.Hostile Desert.Activate(Ability: {2})
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hostile Desert.Types = Land; Creature
+Bot1.Battlefield.Hostile Desert.Subtypes = Desert; Elf
+Bot1.Battlefield.Hostile Desert.Power = 3
