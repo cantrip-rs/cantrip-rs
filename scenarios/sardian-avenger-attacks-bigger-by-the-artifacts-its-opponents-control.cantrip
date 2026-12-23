@@ -1,0 +1,52 @@
+# Sardian Avenger (CR 608.2h): "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of artifacts your opponents
+# control." Bot2 casts Memnite, Mox Pearl and Mox Jet on turn 2, three artifacts. Bot1 casts Sardian Avenger on turn 3 (1/1) and attacks on turn 5:
+# it is 4/1 with first strike and trample, Bot2 does not block, and Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Sardian Avenger
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Sardian Avenger.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sardian Avenger.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sardian Avenger > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Sardian Avenger.Power = 4
+Bot1.Battlefield.Sardian Avenger.Toughness = 1
+Bot1.Battlefield.Sardian Avenger.Keywords = FirstStrike; Trample

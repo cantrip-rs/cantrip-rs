@@ -1,0 +1,43 @@
+# Sardian Avenger (CR 603.10a): "an artifact an opponent controls" is the only artifact that triggers it. Bot1 casts Memnite on turn 1 and Sardian Avenger
+# on turn 3; on turn 5 Lightning Bolt kills Bot1's own Memnite. It goes to the graveyard from the battlefield, but Bot1 controls it, so Sardian deals
+# no damage and Bot2 stays at 20.
+
+[Bot1 Deck]
+Memnite
+Lightning Bolt
+Sardian Avenger
+Mountain
+Mountain
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Sardian Avenger.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite = (absent)
