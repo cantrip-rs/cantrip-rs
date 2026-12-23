@@ -1,0 +1,50 @@
+# Same board as the keep scenario; the surveil 1 puts the Mountain (9) into the graveyard (CR 701.25a). The new top is the Swamp
+# (10). The deck has 23 cards: 23 - 7 - 1 draw - 1 = 14. The graveyard holds the Mountain.
+
+[Bot1 Deck]
+Mox Sapphire
+Larder Zombie
+Glistener Seer
+Ornithopter
+Mox Jet
+Island
+Forest
+Plains
+Mountain
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Larder Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Larder Zombie.Activate
+Bot1.Choose(Glistener Seer; Ornithopter; Larder Zombie)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+
+[Expect]
+Bot1.Graveyard = Mountain
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 14
