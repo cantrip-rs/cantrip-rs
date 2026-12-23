@@ -1,0 +1,62 @@
+# Doctor Jane Foster ("instead", decided on resolution) with exactly one life gained this turn: Yotian Medic (1/4 lifelink) attacks
+# unblocked on turn 5 and deals 1 damage, so Bot1 gains exactly 1 (20 to 21). Doctor Jane's "if you gained life" is then true (> 0),
+# so the Memnite in the graveyard goes to the battlefield, not to hand. A count test of "> 1" would send it to hand instead.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Lightning Bolt
+Yotian Medic
+Doctor Jane Foster
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yotian Medic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Yotian Medic > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doctor Jane Foster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Hand = Island
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Doctor Jane Foster.Power = 2
