@@ -1,0 +1,27 @@
+# Unblocked, Goblin Javelineer never becomes blocked, so its trigger does not happen and it deals only its 1 combat damage (CR 509.3c, 510.2).
+[Bot1 Deck]
+Mountain
+Goblin Javelineer
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Javelineer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Javelineer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Wall of Stone.Damage = 0

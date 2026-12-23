@@ -1,0 +1,40 @@
+# Goblin Javelineer: "whenever this creature becomes blocked" triggers once for two blockers (CR 509.3c), and its target is a
+# creature blocking it. Bot2's Ornithopter does not block, so it is refused; Bot1 chooses Memnite over Wall of Stone, and Memnite
+# is dealt 1 and dies.
+
+[Bot1 Deck]
+Mox Ruby
+Goblin Javelineer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Javelineer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Javelineer > Bot2)
+Bot2.Block(Wall of Stone > Goblin Javelineer; Memnite > Goblin Javelineer)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Memnite; Black Lotus
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20

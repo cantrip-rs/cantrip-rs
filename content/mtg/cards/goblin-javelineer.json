@@ -1,0 +1,11 @@
+{
+  "name": "Goblin Javelineer",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nWhenever this creature becomes blocked, it deals 1 damage to target creature blocking it.",
+  "keywords": [
+    "Haste"
+  ]
+}

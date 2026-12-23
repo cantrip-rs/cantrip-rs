@@ -1,0 +1,31 @@
+# Haste: Goblin Javelineer is cast on turn 3 and attacks the same turn; Wall of Stone blocks it. The trigger deals 1 to the Wall (its only
+# blocker, CR 115.1) and combat deals 1 more, so the Wall has 2 damage; Bot2 stays at 20 (CR 702.10b, 509.3c, 120.3).
+[Bot1 Deck]
+Mountain
+Goblin Javelineer
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Javelineer.Cast
+Bot1.Attack(Goblin Javelineer)
+Bot2.Block(Wall of Stone > Goblin Javelineer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Stone.Damage = 2

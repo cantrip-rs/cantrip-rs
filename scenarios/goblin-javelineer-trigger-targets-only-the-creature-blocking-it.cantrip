@@ -1,0 +1,34 @@
+# Laccolith Whelp is a creature Bot2 controls that is not blocking Goblin Javelineer, so the trigger may not target it (CR 115.1).
+# The only legal target is the Wall of Stone that blocks, which takes the trigger's 1 and the combat 1. Laccolith Whelp takes nothing.
+[Bot1 Deck]
+Mountain
+Goblin Javelineer
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Laccolith Whelp
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Javelineer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Laccolith Whelp.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Javelineer)
+Bot2.Block(Wall of Stone > Goblin Javelineer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Stone.Damage = 2
+Bot2.Battlefield.Laccolith Whelp.Damage = 0

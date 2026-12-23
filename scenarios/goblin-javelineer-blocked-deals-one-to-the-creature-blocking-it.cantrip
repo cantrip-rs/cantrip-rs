@@ -1,0 +1,30 @@
+# "Whenever this creature becomes blocked, it deals 1 damage to target creature blocking it": Wall of Stone is the only creature blocking
+# Goblin Javelineer, so it is the only legal target. The trigger deals 1 and combat deals 1 more, so the Wall has 2 damage; Bot2 stays at 20
+# (CR 509.3c, 510.1a, 120.3).
+[Bot1 Deck]
+Mountain
+Goblin Javelineer
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Javelineer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Javelineer)
+Bot2.Block(Wall of Stone > Goblin Javelineer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Stone.Damage = 2
