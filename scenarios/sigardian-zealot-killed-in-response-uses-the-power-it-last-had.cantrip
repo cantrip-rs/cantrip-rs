@@ -1,0 +1,40 @@
+# Sigardian Zealot (CR 608.2h): X is "this creature's power". Bot2 kills the Zealot with Lightning Bolt while the trigger is
+# on the stack, so X is the power it last had, 3: Memnite, chosen as the trigger resolves, is 4/4 with vigilance.
+
+[Bot1 Deck]
+Sigardian Zealot
+Mox Emerald
+Black Lotus
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sigardian Zealot.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sigardian Zealot)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sigardian Zealot = (absent)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Memnite.Keywords = Vigilance

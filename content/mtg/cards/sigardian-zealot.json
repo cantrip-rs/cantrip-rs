@@ -1,0 +1,8 @@
+{
+  "name": "Sigardian Zealot",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, choose any number of creatures with different powers. Each of them gets +X/+X and gains vigilance until end of turn, where X is this creature's power."
+}

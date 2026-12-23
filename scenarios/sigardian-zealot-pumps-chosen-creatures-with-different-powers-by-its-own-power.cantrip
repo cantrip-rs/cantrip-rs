@@ -1,0 +1,53 @@
+# Sigardian Zealot (CR 608.2d, 608.2h): "At the beginning of combat on your turn, choose any number of creatures with different powers. Each of them gets
+# +X/+X and gains vigilance until end of turn, where X is this creature's power." Turn 1 Bot1 casts Memnite (1/1); turn 3 Sol Ring is cast; turn 5
+# Sigardian Zealot (3/3) is cast with three Forests and Sol Ring. On turn 7 at the beginning of combat Bot1 chooses Sigardian Zealot and Memnite, which
+# have different powers: X is 3, so Sigardian Zealot is 6/6 and Memnite 4/4. Sigardian Zealot attacks and Bot2 goes from 20 to 14.
+
+[Bot1 Deck]
+Memnite
+Sol Ring
+Sigardian Zealot
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Sigardian Zealot.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sigardian Zealot; Memnite)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Sigardian Zealot > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Sigardian Zealot.Power = 6
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Sigardian Zealot.Keywords = Vigilance
+Bot1.Battlefield.Memnite.Keywords = Vigilance

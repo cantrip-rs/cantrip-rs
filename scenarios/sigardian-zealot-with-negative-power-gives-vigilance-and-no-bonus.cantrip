@@ -1,0 +1,46 @@
+# Sigardian Zealot (CR 107.1b): X is "this creature's power", and a negative power is used as 0. On turn 3 Bot2 casts Befuddle
+# (-4/-0) on the Zealot in the first main phase, so its power is -1 as combat begins. Bot1 chooses Memnite, which gains
+# vigilance and stays 1/1 instead of shrinking to 0/0.
+
+[Bot1 Deck]
+Sigardian Zealot
+Mox Emerald
+Black Lotus
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Sol Ring
+Befuddle
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sigardian Zealot.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Befuddle.Cast(Bot1.Battlefield.Sigardian Zealot)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sigardian Zealot.Power = -1
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Vigilance
