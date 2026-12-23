@@ -1,0 +1,51 @@
+# Daring Apprentice: "{T}, Sacrifice this creature: Counter target spell." is not limited to noncreature spells. On turn 4 Bot2 casts
+# Grizzly Bears; Bot1's Apprentice (no longer sick) taps, sacrifices itself and counters the Bears. The Bears are in Bot2's
+# graveyard and never reach the battlefield.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Daring Apprentice
+Island x14
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Forest x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Daring Apprentice.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Battlefield.Daring Apprentice.Activate(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Daring Apprentice
