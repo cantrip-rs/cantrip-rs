@@ -1,0 +1,29 @@
+# Neverwinter Dryad: {2}, sacrifice it - a basic Forest is found and put onto the battlefield, so the two Forests in play and the found Forest remain (Count 3).
+
+[Bot1 Deck]
+Forest
+Neverwinter Dryad
+Forest x12
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Neverwinter Dryad.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Neverwinter Dryad.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Neverwinter Dryad
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Forest#3.Tapped = true
