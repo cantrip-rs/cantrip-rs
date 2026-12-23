@@ -1,0 +1,8 @@
+{
+  "name": "Vagrant Plowbeasts",
+  "manaCost": "{5}{G}{W}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "{1}: Regenerate target creature with power 5 or greater."
+}
