@@ -1,0 +1,51 @@
+# Kuro's Taken: "{1}{B}: Regenerate this creature." (CR 701.19a). The shield is paid with the Swamp (B) and a Plains (1) on
+# turn 4. With the Swamp alone, in turn 3's upkeep, it cannot be activated. Bot2's Lightning Bolt is lethal, so the shield
+# taps the 1/1 instead of destroying it.
+
+[Bot1 Deck]
+Black Lotus
+Kuro's Taken
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kuro's Taken.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Kuro's Taken.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kuro's Taken)
+Bot2.Pass
+Bot1.Battlefield.Kuro's Taken.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Battlefield.Swamp.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Kuro's Taken.Power = 1
+Bot2.Graveyard = Lightning Bolt
