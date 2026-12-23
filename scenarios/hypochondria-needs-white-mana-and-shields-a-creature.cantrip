@@ -1,0 +1,52 @@
+# Hypochondria: neither ability is paid with black mana (each costs {W}). With white mana and a discarded Island the shield of 3 is on Bot1's
+# Savannah Lions: Bot2's Lightning Bolt deals them nothing, and the shield is used up, so Shock kills them.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Hypochondria
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hypochondria.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Hypochondria.Activate(Savannah Lions; Ability: Discard a card; Mana: short)
+! Bot1.Battlefield.Hypochondria.Activate(Savannah Lions; Ability: Sacrifice this enchantment; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Hypochondria.Activate(Savannah Lions; Ability: Discard a card)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Savannah Lions.Damage = 0
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Savannah Lions; Island; Black Lotus

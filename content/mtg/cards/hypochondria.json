@@ -1,0 +1,6 @@
+{
+  "name": "Hypochondria",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "{W}, Discard a card: Prevent the next 3 damage that would be dealt to any target this turn.\n{W}, Sacrifice this enchantment: Prevent the next 3 damage that would be dealt to any target this turn."
+}
