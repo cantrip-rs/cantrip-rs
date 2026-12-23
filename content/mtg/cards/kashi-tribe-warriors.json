@@ -1,0 +1,8 @@
+{
+  "name": "Kashi-Tribe Warriors",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Snake Warrior",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step."
+}
