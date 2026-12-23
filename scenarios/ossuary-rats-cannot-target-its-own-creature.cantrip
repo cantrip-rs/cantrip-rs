@@ -1,0 +1,81 @@
+# Ossuary Rats cannot target a creature its controller controls. Bot1's Memnite is bolted on turn 2, so Bot1's graveyard holds one
+# creature card (X = 1). Bot2 has two creatures, so the trigger prompts. Bot1 tries to target Ossuary Rats itself (its own creature)
+# and is refused; then Bot1 targets Bot2's Memnite, which dies. Bot2's Phyrexian Walker is untouched.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Ossuary Rats
+Mountain x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Phyrexian Walker
+Island x16
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ossuary Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Battlefield.Ossuary Rats)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield = Mountain; Mountain; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire; Ossuary Rats
+Bot2.Battlefield = Mountain; Phyrexian Walker
