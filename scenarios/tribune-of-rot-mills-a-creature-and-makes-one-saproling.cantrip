@@ -1,0 +1,42 @@
+# Tribune of Rot (3/3, {1}{B/G}{B/G}) is cast on turn 3 with Black Lotus (Green), three mana. On turn 5 it attacks Bot2, and its trigger
+# mills two cards from Bot1's library: Lightning Bolt (not a creature), then Grizzly Bears (a creature). For each creature card milled
+# this way one 1/1 green Saproling is created, so exactly one (CR 701.17a, 111.1). Bot2 takes 3 (to 17).
+
+[Bot1 Deck]
+Black Lotus
+Tribune of Rot
+Forest x7
+Lightning Bolt
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tribune of Rot.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Attack(Tribune of Rot > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Tribune of Rot.Tapped = true
+Bot1.Graveyard.Count = 3
