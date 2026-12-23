@@ -1,0 +1,43 @@
+# Serum Visionary: "When this creature enters, draw a card, then scry 2." The draw comes first (CR 603.6a, 701.22a): the card drawn is
+# the Lightning Bolt on top, and the scry looks at the two cards under it, Shock and Grizzly Bears. Grizzly Bears stays on top, Shock goes
+# to the bottom. Bot1 skips its first-turn draw (CR 103.8a), so the top card of the library is drawn by Serum Visionary alone.
+
+[Bot1 Deck]
+Serum Visionary
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Plains
+Plains
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serum Visionary.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Arrange(Grizzly Bears | Shock)
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Serum Visionary
+Bot1.Hand = Lightning Bolt; Plains; Plains; Plains
+Bot1.Library = Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest; Shock

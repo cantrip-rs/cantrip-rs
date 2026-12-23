@@ -1,0 +1,41 @@
+# Serum Visionary's scry 2 (CR 701.22a) after its draw: both cards looked at go to the bottom, in the order given, and the
+# card drawn is the top one (CR 121.1). Grizzly Bears and Shock end up under the Forests, so the library is Hill Giant first.
+
+[Bot1 Deck]
+Serum Visionary
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Plains
+Plains
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serum Visionary.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Arrange( | Grizzly Bears; Shock)
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Plains; Plains; Plains
+Bot1.Library = Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest; Grizzly Bears; Shock
