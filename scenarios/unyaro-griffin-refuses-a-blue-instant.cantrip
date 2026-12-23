@@ -1,0 +1,40 @@
+# Unyaro Griffin targets only a red instant or sorcery spell (CR 105.2, 115.1): it is not offered against Bot2's blue Ancestral Recall,
+# and the Griffin stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Unyaro Griffin
+Island x20
+
+[Bot2 Deck]
+Island
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unyaro Griffin.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+! Bot1.Battlefield.Unyaro Griffin.Activate(Stack.Ancestral Recall)
+
+[Expect]
+Bot1.Battlefield.Unyaro Griffin.Types = Creature
+
+Bot1.Battlefield.Unyaro Griffin.Keywords = Flying
