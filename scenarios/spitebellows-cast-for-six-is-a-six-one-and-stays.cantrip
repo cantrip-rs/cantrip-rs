@@ -1,0 +1,40 @@
+# Spitebellows cast for {5}{R} (CR 601.2): Black Lotus (red) plus Mox Ruby, Mox Jet and Mox Emerald pay exactly six. Not
+# evoked, it is not sacrificed and stays as a 6/1. Its leaves-the-battlefield trigger does not happen while it stays.
+
+[Bot1 Deck]
+Spitebellows
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spitebellows.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Spitebellows
+Bot1.Battlefield.Spitebellows.Power = 6
+Bot1.Battlefield.Spitebellows.Toughness = 1
+Stack.Count = 0
