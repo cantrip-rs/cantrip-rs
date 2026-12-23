@@ -1,0 +1,40 @@
+# Indentured Djinn: "Flying." Black Lotus (blue) pays {1}{U}{U} on turn 1; Bot2 declines to draw. Bot2 casts Grizzly Bears on turn 2 with its
+# own Lotus. On turn 3 the Djinn attacks for 4 and Bears cannot block it: Bot2 goes to 16.
+
+[Bot1 Deck]
+Black Lotus
+Indentured Djinn
+Island x5
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Indentured Djinn.Cast
+Bot1.Pass
+Bot2.Number(0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Indentured Djinn > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears#1 > Indentured Djinn)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Count = 1

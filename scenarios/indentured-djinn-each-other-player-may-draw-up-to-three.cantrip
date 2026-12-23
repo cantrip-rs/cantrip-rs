@@ -1,0 +1,23 @@
+# Indentured Djinn: "Flying. When this creature enters, each other player may draw up to three cards." Black Lotus (blue) pays {1}{U}{U}.
+# Bot2 chooses to draw three (a Number answer); Bot1, which is not an other player, draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Indentured Djinn
+Island x5
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Indentured Djinn.Cast
+Bot1.Pass
+Bot2.Number(3)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 10
