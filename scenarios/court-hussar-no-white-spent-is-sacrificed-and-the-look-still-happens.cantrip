@@ -1,0 +1,49 @@
+# Court Hussar: "sacrifice it unless {W} was spent to cast it" (CR 601.2h, 701.21a) and its look at the top three cards
+# (CR 608.2c, 401.4). Bot1 casts it with three blue Gleemoxen only, so no white is spent and the Hussar goes to the graveyard.
+# Its look at the top three still happens: Mox Ruby is taken, and the other two go to the bottom in the order chosen.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Court Hussar
+Island
+Island
+Island
+Mox Jet
+Ornithopter
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Court Hussar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mox Ruby | Ornithopter; Mox Jet)
+
+[Expect]
+Bot1.Battlefield.Court Hussar = (absent)
+Bot1.Graveyard = Court Hussar
+Bot1.Hand = Island; Island; Island; Mox Ruby
+Bot1.Library.Count = 12
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Ornithopter; Mox Jet

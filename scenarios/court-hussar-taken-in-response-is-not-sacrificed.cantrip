@@ -1,0 +1,61 @@
+# Court Hussar: no {W} was spent, but Bot2 takes the Hussar with Ray of Command while its abilities are on the stack, and Bot1 can't
+# sacrifice a creature Bot2 controls (CR 701.21a). It comes back to Bot1 when the turn ends.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Court Hussar
+Island
+Island
+Island
+Mox Jet
+Mox Ruby
+Ornithopter
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ray of Command
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Court Hussar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Court Hussar)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mox Ruby | Ornithopter; Mox Pearl)
+? Stack.Count = 0
+? Bot2.Battlefield.Court Hussar.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Court Hussar.Power = 1
+Bot1.Graveyard.Count = 0

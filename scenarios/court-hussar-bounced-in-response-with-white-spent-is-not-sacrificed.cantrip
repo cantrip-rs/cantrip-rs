@@ -1,0 +1,58 @@
+# Court Hussar: its sacrifice-unless-{W} trigger reads the mana spent on the Hussar, which the object keeps after it
+# leaves (CR 113.7a, 601.2h). Bot1 casts the Hussar with one white Gleemox and two blue (white spent). While an enter trigger is on
+# the stack, Bot1 bounces the Hussar with Unsummon: the Hussar is in hand, the sacrifice does
+# nothing, and the look at the top three still happens (CR 401.4, 608.2c): Mox Ruby is taken.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Court Hussar
+Unsummon
+Island
+Mox Jet
+Ornithopter
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Court Hussar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Court Hussar)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mox Ruby | Ornithopter; Mox Jet)
+
+[Expect]
+Bot1.Battlefield.Court Hussar = (absent)
+Bot1.Graveyard = Unsummon
+Bot1.Hand = Island; Court Hussar; Mox Ruby
+Bot1.Library.Count = 12
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Ornithopter; Mox Jet
