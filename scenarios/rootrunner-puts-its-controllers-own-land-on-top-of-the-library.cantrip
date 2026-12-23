@@ -1,0 +1,38 @@
+# Rootrunner: the target is any land. Bot1 chooses its own Mountain, which goes on top of Bot1's library, above the Forests, and not to
+# its hand. No Spirit card but Rootrunner, of mana value 4, is in the graveyard: soulshift 3 has no target.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Rootrunner
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rootrunner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Rootrunner.Activate(Mountain)
+? Bot1.Mana = {G}
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 0
+Bot1.Library.Top = Mountain
+Bot1.Hand = Forest; Forest; Memnite
