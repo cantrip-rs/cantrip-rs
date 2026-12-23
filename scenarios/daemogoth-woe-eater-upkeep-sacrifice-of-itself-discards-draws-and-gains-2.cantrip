@@ -1,0 +1,38 @@
+# Daemogoth Woe-Eater: on Bot1's turn-5 upkeep its only creature is itself, so Bot1 sacrifices it; the sacrifice trigger makes
+# Bot2 discard a card, Bot1 draw one and gain 2 life (20 to 22). Bot2 draws to eight on turn 2 and turn 4 and discards to seven in
+# each cleanup (CR 514.1), so it has three cards in its graveyard by turn 5 and six in hand after its discard.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Daemogoth Woe-Eater
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Daemogoth Woe-Eater.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot2.Choose(Island)
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 6
+Bot1.Life = 22
+Bot1.Graveyard = Daemogoth Woe-Eater; Black Lotus
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Daemogoth Woe-Eater",
+  "manaCost": "{1}{B}{B/G}{G}",
+  "type": "Creature — Demon",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "At the beginning of your upkeep, sacrifice a creature.\nWhen you sacrifice this creature, each opponent discards a card, you draw a card, and you gain 2 life."
+}
