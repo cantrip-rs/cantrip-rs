@@ -1,0 +1,52 @@
+# Ajani's Aid ({2}{G}{W}): cast on turn 3 with two Moxes, Plains and Forest. Its enters trigger asks the "may" to search; Bot1 declines, since no card
+# named Ajani, Valiant Protector is on the main card table. Bot1 then sacrifices it, choosing Savannah Lions as the creature whose combat damage
+# is prevented this turn, and the Lions' attack deals no damage: Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Ajani's Aid
+Mox Pearl
+Mox Emerald
+Savannah Lions
+Forest
+Plains
+Island x16
+[Bot2 Deck]
+Swamp
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ajani's Aid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ajani's Aid.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Ajani's Aid
