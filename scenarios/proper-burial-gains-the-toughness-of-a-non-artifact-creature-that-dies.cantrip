@@ -1,0 +1,62 @@
+# Proper Burial ({3}{W}): "Whenever a creature you control dies, you gain life equal to that creature's toughness." Bot1 casts White Knight
+# (2/2, not an artifact) on turn 1 with two Moxen. Proper Burial is cast on turn 3 with four mana. On turn 4 Bot2 Lightning Bolts the
+# White Knight: +2, 20 -> 22. An artifact-type check on the dying creature would miss it and leave Bot1 at 20.
+
+[Bot1 Deck]
+White Knight
+Mox Pearl
+Mox Pearl
+Proper Burial
+Plains
+Plains
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Proper Burial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.White Knight)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = White Knight
