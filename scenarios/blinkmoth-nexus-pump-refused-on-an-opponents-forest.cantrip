@@ -1,0 +1,21 @@
+# Blinkmoth Nexus's pump ({1}, {T}) targets only a Blinkmoth creature: Bot2's Forest is refused on turn 3 though a Forest of Bot1's
+# has made the {1}.
+
+[Bot1 Deck]
+Blinkmoth Nexus
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Nexus.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Blinkmoth Nexus.Activate(Bot2.Battlefield.Forest; Ability: #3)
+
+[Expect]
+Bot1.Battlefield.Blinkmoth Nexus.Tapped = False
