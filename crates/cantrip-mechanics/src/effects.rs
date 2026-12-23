@@ -231,6 +231,16 @@ pub fn target_creature_gets_plus_x_plus_0_for_this_power(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "This creature gets +X/+X until end of turn, where X is its power" (CR 611.2a, 608.2h): X is the power this creature has as the
+/// ability resolves, or as it last was on the battlefield if it has left (CR 113.7a); a negative power gives zero (CR 107.1b). The
+/// pump is on this creature itself, so it does nothing once the creature has left the battlefield (CR 400.7). Yew Spirit and
+/// Chameleon Colossus print it.
+pub fn this_gets_plus_x_x_for_this_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = crate::targets::power_or_last_known(g, item.object).max(0);
+    crate::pump(g, item.object, item.object, x, x);
+    Ok(())
+}
+
 /// "Until end of turn, target creature gets +`P`/+`T` and gains 'When this creature dies, …'" (CR 611.2a, 613.1f): both are continuous
 /// effects of the resolving spell or ability on its first target, one instruction (CR 608.2b: nothing if it is no longer a legal
 /// target), the granted ability being the card's delayed ability `N`. Fake Your Own Death, Perigee Beckoner and Presumed Dead print it.
