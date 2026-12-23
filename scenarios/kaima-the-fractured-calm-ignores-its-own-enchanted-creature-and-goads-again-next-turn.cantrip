@@ -1,0 +1,90 @@
+# Kaima, the Fractured Calm: "goad each creature your opponents control" (CR 701.15a): Kaima is one of Bot1's creatures, so an Aura Bot1
+# attaches to it does not make it goaded or count for a counter. Turns 1-7 as in the first Kaima scenario: at Bot1's turn 7 end step the
+# first Elves is goaded and Kaima gets one counter. Turn 9: Bot1 plays a Mountain and enchants Kaima itself with its second Rancor; at
+# Bot1's turn 9 end step the first Elves is goaded again (its goad ended at the start of turn 9, CR 701.15a) and Kaima gets a second
+# counter. Kaima is not goaded.
+[Bot1 Deck]
+Forest
+Mountain
+Forest
+Mountain
+Rancor
+Rancor
+Kaima, the Fractured Calm
+Mountain
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Rancor
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rancor.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Rancor.Cast(Bot2.Battlefield.Llanowar Elves#2)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Kaima, the Fractured Calm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = Bot1
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)
+? Bot1.Battlefield.Kaima, the Fractured Calm.Counters.PlusOnePlusOne = 1
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Kaima, the Fractured Calm)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = Bot1
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)
+? Bot1.Battlefield.Kaima, the Fractured Calm.GoadedBy = (absent)
+? Bot1.Battlefield.Kaima, the Fractured Calm.Counters.PlusOnePlusOne = 2

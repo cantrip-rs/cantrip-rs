@@ -1,0 +1,67 @@
+# Kaima, the Fractured Calm: "goad each creature your opponents control that's enchanted by an Aura you control" (CR 701.15a, 303.4b):
+# only creatures are goaded, so an Aura Bot1 controls on an opponent's land (Wild Growth, "Enchant land") adds no goad and no counter.
+# Turn 1: Bot1 plays a Forest. Turn 2: Bot2 plays its Forest. Turn 3: Bot1 enchants Bot2's Forest with Wild Growth. Turn 7: Bot1 casts
+# Kaima; at Bot1's end step Kaima has no counter, and Bot2's Forest is not goaded.
+[Bot1 Deck]
+Forest
+Mountain
+Forest
+Mountain
+Wild Growth
+Rancor
+Kaima, the Fractured Calm
+Mountain
+Plains x13
+
+[Bot2 Deck]
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Kaima, the Fractured Calm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Forest.GoadedBy = (absent)
+? Bot1.Battlefield.Kaima, the Fractured Calm.Counters.PlusOnePlusOne = (absent)
