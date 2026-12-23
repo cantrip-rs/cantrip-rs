@@ -1,0 +1,43 @@
+# Dune Diviner: "{1}, Tap an untapped Desert you control: You gain 1 life." On turn 3, with {U} in the pool, it is refused
+# while the only untapped Desert is Bot2's and Bot1 has an untapped Forest. With a Desert of its own Bot1 taps that as the cost
+# and gains 1 (20 to 21). With {R} in the pool a second activation is refused: the Desert is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Dune Diviner
+Forest
+Mox Sapphire
+Mox Ruby
+Desert
+Forest x20
+
+[Bot2 Deck]
+Desert
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dune Diviner.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Desert.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Dune Diviner.Activate(Cost: short)
+Bot1.Hand.Desert.Play
+Bot1.Battlefield.Dune Diviner.Activate
+Bot1.Choose(Bot1.Battlefield.Desert)
+? Bot1.Battlefield.Desert.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Dune Diviner.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Desert.Tapped = false
