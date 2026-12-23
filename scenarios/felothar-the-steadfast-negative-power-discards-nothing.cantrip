@@ -1,0 +1,58 @@
+# Felothar: Fleeting Distraction makes Alabaster Wall -1/4 before it is sacrificed. Bot1 draws four and, a negative power counting as 0
+# (CR 107.1b), discards nothing.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Emerald
+Felothar the Steadfast
+Alabaster Wall
+Plains
+Fleeting Distraction
+Forest
+Swamp
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Felothar the Steadfast.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alabaster Wall.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fleeting Distraction.Cast(Bot1.Battlefield.Alabaster Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alabaster Wall.Power = -1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Felothar the Steadfast.Activate
+Bot1.Choose(Alabaster Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Mountain; Mountain; Mountain; Mountain; Swamp
+Bot1.Graveyard = Alabaster Wall; Fleeting Distraction
