@@ -1,0 +1,32 @@
+# Hapless Researcher's draw-then-discard: the discard is a choice among the whole hand, the drawn card included. Bot1 sacrifices the
+# Researcher on turn 1, draws the Island (8th card) and discards Shock, a card it already held, keeping the drawn Island.
+
+[Bot1 Deck]
+Hapless Researcher
+Island
+Shock
+Forest
+Mountain
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hapless Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hapless Researcher.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Shock; Hapless Researcher
+Bot1.Hand = Forest; Giant Growth; Island; Lightning Bolt; Mountain
+Bot1.Life = 20

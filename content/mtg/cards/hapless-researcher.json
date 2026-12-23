@@ -1,0 +1,8 @@
+{
+  "name": "Hapless Researcher",
+  "manaCost": "{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Draw a card, then discard a card."
+}
