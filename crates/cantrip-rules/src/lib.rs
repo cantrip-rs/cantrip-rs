@@ -1600,6 +1600,8 @@ impl Game {
                     attacked: Target::None,
                     enchanted: false,
                     suspected: false,
+                    goaded: false,
+                    blocking: false,
                     blocked_creatures: Default::default(),
                     blocking_creatures: Default::default(),
                     banded_creatures: Default::default(),
