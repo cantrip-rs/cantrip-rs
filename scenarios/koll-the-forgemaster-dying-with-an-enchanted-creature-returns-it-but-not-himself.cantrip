@@ -1,0 +1,59 @@
+# Creatures that die together see each other die (CR 603.10a): Bot2's Wrath of God destroys Koll and Memnite, each wearing a
+# Lance. Koll's trigger is for another creature, so the Memnite returns to Bot1's hand and Koll himself stays in the
+# graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Koll, the Forgemaster
+Memnite
+Lance
+Lance
+Island x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Wrath of God
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Koll, the Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lance.Cast(Bot1.Battlefield.Koll, the Forgemaster)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Hand.Koll, the Forgemaster = (absent)
+Bot1.Graveyard.Koll, the Forgemaster.Power = 2
+Bot1.Graveyard.Count = 4

@@ -1,0 +1,67 @@
+# Koll: "nontoken" and "tokens you control". Bot2's Spirit token under Bot2's own Lance stays 1/1. Bot1's under a Lance is
+# 2/2, and when Lightning Bolt kills it nothing goes on the stack, though it was enchanted.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Koll, the Forgemaster
+Plains
+Spiritual Visit
+Lance
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Spiritual Visit
+Lance
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Koll, the Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spiritual Visit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Spiritual Visit.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lance.Cast(Bot2.Battlefield.Spirit Token)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Spirit Token.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lance.Cast(Bot1.Battlefield.Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Spirit Token = (absent)
+Bot2.Battlefield.Spirit Token.Power = 1
+Bot2.Battlefield.Spirit Token.Toughness = 1

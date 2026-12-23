@@ -1,0 +1,55 @@
+# Koll's bonus follows the Equipment: the Spirit token is 2/2 while Paradise Mantle, which changes no power, is attached to
+# it, and 1/1 again once the Mantle moves to Memnite, which is not a token and stays 1/1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Koll, the Forgemaster
+Plains
+Spiritual Visit
+Paradise Mantle
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Koll, the Forgemaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spiritual Visit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 2
+? Bot1.Battlefield.Spirit Token.Toughness = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1
