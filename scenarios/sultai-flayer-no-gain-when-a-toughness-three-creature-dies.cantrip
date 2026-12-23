@@ -1,0 +1,71 @@
+# Sultai Flayer (3/4, "toughness 4 or greater") is cast on turn 1 with Forest and Black Lotus (green). On turn 4 Bot1 casts Regal Unicorn
+# (2/3, white, {2}{W}) with a second Black Lotus, then Bot2's Lightning Bolt kills it. Its toughness is 3, so its death does not fire the
+# Flayer and Bot1 stays at 20. A "toughness 3 or greater" reading would gain 4 here (24).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Sultai Flayer
+Regal Unicorn
+Forest x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sultai Flayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Regal Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Regal Unicorn.Toughness = 3
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Regal Unicorn)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20

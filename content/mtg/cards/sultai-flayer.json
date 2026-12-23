@@ -1,0 +1,8 @@
+{
+  "name": "Sultai Flayer",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Snake Shaman",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever a creature you control with toughness 4 or greater dies, you gain 4 life."
+}
