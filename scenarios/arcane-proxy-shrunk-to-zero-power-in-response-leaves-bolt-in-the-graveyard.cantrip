@@ -1,0 +1,46 @@
+# Arcane Proxy (prototyped 2/1) targets Lightning Bolt, mana value 1. Disfigure (-2/-2) in response kills the Proxy; its last
+# known power is 0, so as the trigger resolves the Bolt is no longer a legal target (CR 608.2b, 113.7a): it is not exiled and not
+# cast again.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Mox Jet
+Arcane Proxy
+Disfigure
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Arcane Proxy)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Exile =
+Bot1.Graveyard = Arcane Proxy; Disfigure; Black Lotus; Lightning Bolt

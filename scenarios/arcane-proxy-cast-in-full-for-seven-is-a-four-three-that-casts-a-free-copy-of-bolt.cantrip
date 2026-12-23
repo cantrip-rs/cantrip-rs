@@ -1,0 +1,67 @@
+# Arcane Proxy cast in full for {7} is a 4/3. Bolt goes to the graveyard on turn 1; on turn 3 Mox Ruby is drawn and
+# Ruby, Sapphire, Jet, Emerald and Black Lotus UUU give exactly seven mana. The enters trigger (if cast) exiles Bolt and copies it at Bot2.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Arcane Proxy
+Mox Ruby
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Proxy.Cast
+? Stack.Arcane Proxy.ManaValue = 7
+? Stack.Arcane Proxy.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 14
+Exile = Lightning Bolt
+Bot1.Battlefield.Arcane Proxy.Power = 4
+Bot1.Battlefield.Arcane Proxy.Toughness = 3
+Bot1.Battlefield.Arcane Proxy.Colors = (absent)
+Bot1.Battlefield.Arcane Proxy.ManaValue = 7

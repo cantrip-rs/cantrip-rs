@@ -1,0 +1,13 @@
+{
+  "name": "Arcane Proxy",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Wizard",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Prototype {1}{U}{U} — 2/1 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nWhen this creature enters, if you cast it, exile target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard. Copy that card. You may cast the copy without paying its mana cost.",
+  "prototype": {
+    "manaCost": "{1}{U}{U}",
+    "power": 2,
+    "toughness": 1
+  }
+}

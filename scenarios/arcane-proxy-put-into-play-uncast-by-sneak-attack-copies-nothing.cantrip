@@ -1,0 +1,47 @@
+# Arcane Proxy put onto the battlefield by Sneak Attack is not cast, so its enters trigger does nothing: Bolt stays in the graveyard,
+# nothing is exiled and Bot2 keeps 17 life. Bolt (Mountain R) on turn 1; turn 3 Lotus RRR, Mox Ruby R and Forest G pay Sneak Attack {3}{R} plus {R}.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Mox Ruby
+Sneak Attack
+Arcane Proxy
+Forest
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Choose(Arcane Proxy)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Arcane Proxy.Power = 4
+Bot1.Battlefield.Arcane Proxy.Prototyped = (absent)

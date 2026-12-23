@@ -1,0 +1,68 @@
+# Arcane Proxy cast in full for {7} is a 4/3 (power 4). Divination (a sorcery, MV 3 <= 4) goes to the graveyard on turn 1 (Mountain, Mox
+# Sapphire, Mox Jet pay {2}{U}); its draw puts Mox Ruby in hand. On turn 3 Ruby, Sapphire, Jet, Emerald and Black Lotus UUU give exactly
+# seven. The enters trigger (if cast) exiles Divination, and the free copy is cast and draws two. A sorcery is a legal target; a
+# mana value of 3 is allowed only because the power is 4 (CR 115.1, 202.3).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Divination
+Arcane Proxy
+Black Lotus
+Mox Ruby
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Proxy.Cast
+? Stack.Arcane Proxy.ManaValue = 7
+? Stack.Arcane Proxy.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile = Divination
+Bot1.Battlefield = Arcane Proxy; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Arcane Proxy.Power = 4
+Bot1.Battlefield.Arcane Proxy.Toughness = 3

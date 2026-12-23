@@ -1,0 +1,73 @@
+# Arcane Proxy prototyped has power 2. Ancestral Recall and Lightning Bolt (mana value 1) in your graveyard are legal targets;
+# Divination (mana value 3) is not, and neither is Shock in the opponent's graveyard. The target is exiled even when its owner
+# declines to cast the copy: Bot1 draws nothing more.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Divination
+Arcane Proxy
+Ancestral Recall
+Black Lotus
+Island x23
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Proxy.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Divination)
+! Bot1.Target(Bot2.Graveyard.Shock)
+Bot1.Target(Bot1.Graveyard.Ancestral Recall)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Exile = Ancestral Recall
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Black Lotus; Lightning Bolt; Divination
