@@ -1,0 +1,44 @@
+# Combat Thresher prototyped (a 1/1 with double strike): on Bot1's turn 3 it attacks alone into an empty board and deals 1 first-strike
+# damage and 1 regular damage, so Bot2 goes from 20 to 18. A single strike would leave 19. The prototyped permanent keeps double strike.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Combat Thresher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Combat Thresher.Cast(Ability: Prototype)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Combat Thresher > Bot2)
+[T3 Bot1.CombatDamage]
+? Step = Damage
+[T3 Bot1.EndCombat]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Combat Thresher.Keywords = DoubleStrike

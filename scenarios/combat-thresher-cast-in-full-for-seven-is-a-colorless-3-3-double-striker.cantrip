@@ -1,0 +1,63 @@
+# Combat Thresher cast in full for {7} (no Prototype): Black Lotus (three blue) and four moxes make exactly seven. With two moxes
+# (two mana) the cast is refused, and with three that make no white the prototype cast ({2}{W}) is refused. The permanent is the printed 3/3 colourless
+# double striker with mana value 7 and not prototyped (CR 719.3). Its enters trigger draws the top card of the library (a Forest).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Combat Thresher
+Island
+Forest
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Combat Thresher.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Combat Thresher.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Combat Thresher.Cast
+? Stack.Combat Thresher.ManaValue = 7
+? Stack.Combat Thresher.Prototyped = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Combat Thresher.Power = 3
+? Bot1.Battlefield.Combat Thresher.Toughness = 3
+? Bot1.Battlefield.Combat Thresher.Colors = (absent)
+? Bot1.Battlefield.Combat Thresher.ManaValue = 7
+? Bot1.Battlefield.Combat Thresher.Prototyped = (absent)
+? Bot1.Battlefield.Combat Thresher.Keywords = DoubleStrike
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Mox Sapphire; Combat Thresher
+Bot1.Battlefield.Combat Thresher.Power = 3
+Bot1.Battlefield.Combat Thresher.Toughness = 3
+Bot1.Battlefield.Combat Thresher.Colors = (absent)
+Bot1.Battlefield.Combat Thresher.ManaValue = 7
+Bot1.Battlefield.Combat Thresher.Prototyped = (absent)
+Bot1.Battlefield.Combat Thresher.Keywords = DoubleStrike
+Bot1.Hand = Island; Forest
+Bot1.Mana =

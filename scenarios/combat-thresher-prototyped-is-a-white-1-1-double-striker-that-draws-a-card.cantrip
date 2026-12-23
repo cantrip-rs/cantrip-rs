@@ -1,0 +1,53 @@
+# Combat Thresher prototyped (CR 719.3b): Prototype {2}{W} costs exactly three mana. With two sources (Mox Pearl and Mox Jet) the
+# prototyped cast is refused; with Mox Ruby as the third it is offered. Paying it taps the three moxes and leaves the pool empty. The
+# permanent is a white 1/1 with double strike and mana value 3; its enters trigger still draws a card (CR 719.3b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Combat Thresher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Combat Thresher.Cast(Ability: Prototype; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Combat Thresher.Cast(Ability: Prototype)
+? Stack.Combat Thresher.ManaValue = 3
+? Stack.Combat Thresher.Prototyped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Combat Thresher.Power = 1
+? Bot1.Battlefield.Combat Thresher.Toughness = 1
+? Bot1.Battlefield.Combat Thresher.Colors = White
+? Bot1.Battlefield.Combat Thresher.ManaValue = 3
+? Bot1.Battlefield.Combat Thresher.Prototyped = true
+? Bot1.Battlefield.Combat Thresher.Keywords = DoubleStrike
+? Bot1.Hand = Island; Island; Island; Island
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Combat Thresher
+Bot1.Battlefield.Combat Thresher.Power = 1
+Bot1.Battlefield.Combat Thresher.Toughness = 1
+Bot1.Battlefield.Combat Thresher.Colors = White
+Bot1.Battlefield.Combat Thresher.ManaValue = 3
+Bot1.Battlefield.Combat Thresher.Prototyped = true
+Bot1.Battlefield.Combat Thresher.Keywords = DoubleStrike
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 16
