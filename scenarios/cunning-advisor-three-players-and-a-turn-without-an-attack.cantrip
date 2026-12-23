@@ -1,0 +1,48 @@
+# In a game of three Cunning Advisor's "target opponent" is a choice: Bot1 itself is refused and Bot3 is taken. On turn 4 nobody
+# attacks, and in the main phase after that combat the ability is refused all the same: the point where attackers would have
+# been declared is past (CR 506.8a). On turn 7 it works again.
+[Bot1 Deck]
+Cunning Advisor
+Black Lotus
+Mox Jet
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Shock
+Unsummon
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Advisor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot1.Main2]
+! Bot1.Battlefield.Cunning Advisor.Activate(Bot3)
+? Turn = 4
+? Step = Main2
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Cunning Advisor.Activate(Bot1)
+Bot1.Battlefield.Cunning Advisor.Activate(Bot3)
+? Turn = 7
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Shock)
+? Bot3.Graveyard = Shock
+? Bot2.Graveyard =
