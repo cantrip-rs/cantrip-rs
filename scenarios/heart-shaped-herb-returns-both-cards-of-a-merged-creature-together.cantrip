@@ -1,0 +1,53 @@
+# The cards of a sacrificed merged permanent return in one event (CR 731.3c), so Satoru, the Infiltrator draws one card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Heart-Shaped Herb
+Ornithopter
+Mox Jet
+Satoru, the Infiltrator
+Black Lotus
+Cubwarden
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Heart-Shaped Herb.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cubwarden.Cast(Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Satoru, the Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Heart-Shaped Herb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Cubwarden)
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Cubwarden.Counters.PlusOnePlusOne = 3
+? Monarch = Bot1
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3

@@ -9,18 +9,16 @@ fn an_opponents_source_would_damage_you(q: &dyn Query, asker: &Asker, d: &Damage
 }
 
 /// "You may sacrifice a creature. If you do, return that card to the battlefield under its owner's control with three +1/+1
-/// counters on it and you become the monarch." (CR 608.2c, 400.7, 122.6): a token has no card to return, and its sacrifice still
-/// makes its controller the monarch.
+/// counters on it and you become the monarch." (CR 608.2c, 400.7, 122.6): the cards of a merged permanent return
+/// together (CR 731.3c); a token has no card to return, and its sacrifice still makes its controller the monarch.
 fn sacrifice_a_creature_to_return_it_and_become_the_monarch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rule = select::creature_permanents(select::up_to(1));
     let sacrificed = effects::may_sacrifice(g, item.controller, item.object, rule)?;
     if sacrificed.is_empty() {
         return Ok(());
     }
-    for left in sacrificed.permanents() {
-        for card in g.found_all_after_move(*left) {
-            g.put_onto_battlefield_with_counters(card, g.obj(card).owner, false, &[(CounterKind::PlusOne, 3)])?;
-        }
+    for &left in sacrificed.permanents() {
+        effects::return_what_it_became(g, left, false, &[(CounterKind::PlusOne, 3)])?;
     }
     g.become_monarch(item.controller);
     Ok(())
