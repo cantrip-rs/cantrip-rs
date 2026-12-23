@@ -1,0 +1,43 @@
+# Erinis, Gloom Stalker's trigger is "Whenever Erinis attacks", so a turn in which it does not attack returns nothing. The Forest
+# milled into Bot1's graveyard on turn 3 stays there through Bot1's turn 5 main phase, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Erinis, Gloom Stalker
+Mox Sapphire
+Thought Scour
+Island
+Island
+Island
+Swamp
+Forest
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Erinis, Gloom Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Battlefield.Forest = (absent)
