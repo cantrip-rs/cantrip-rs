@@ -1,0 +1,33 @@
+# Bot1's library is empty when Augury Owl's scry 3 resolves on turn 1. No card is looked at, and "whenever you scry" triggers
+# all the same (CR 701.22d): Arwen Undómiel gets her counter.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Arwen Undómiel
+Black Lotus
+Augury Owl
+Island
+Island
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arwen Undómiel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Augury Owl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Arwen Undómiel)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Arwen Undómiel.Power = 3
+Bot1.Library.Count = 0

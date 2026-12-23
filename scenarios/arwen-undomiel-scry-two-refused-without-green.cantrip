@@ -1,0 +1,63 @@
+# Arwen Undómiel "{4}{G}{U}: Scry 2." Its green mana has to be green. Mox Emerald (G) is the only green source and it is tapped
+# in the upkeep of turn 7 (its mana empties), so turn 7 has six non-green mana: Island, Plains, Mountain, Swamp, Mox Sapphire
+# (U), Mox Jet (B). The ability is refused. Library 24 - 7 - 3 draws = 14, top Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Arwen Undómiel
+Island
+Mox Jet
+Plains
+Mountain
+Swamp
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arwen Undómiel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Arwen Undómiel.Activate(Cost: short)
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Library.Count = 14
