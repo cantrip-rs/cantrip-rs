@@ -1,0 +1,49 @@
+# Astonishing Spider-Man: before attacking, Bot1 discards the Plains to Iron-Shield Elf. The attack trigger discards the one card left, a
+# Swamp, and draws two: every card discarded this turn counts, not only the hand discarded for it.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Astonishing Spider-Man
+Iron-Shield Elf
+Plains
+Swamp
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Iron-Shield Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Astonishing Spider-Man.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Iron-Shield Elf.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Astonishing Spider-Man > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest
+Bot1.Graveyard = Swamp; Plains; Black Lotus
