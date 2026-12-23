@@ -1,0 +1,40 @@
+# Sylvan Basilisk is blocked by Aegis Turtle and Steel Wall; it triggers once for each blocker (CR 509.3d) and destroys
+# both. The Basilisk stays blocked (CR 509.1h), so Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sylvan Basilisk
+Forest x20
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sylvan Basilisk.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sylvan Basilisk > Bot2)
+Bot2.Block(Aegis Turtle > Sylvan Basilisk; Steel Wall > Sylvan Basilisk)
+Bot1.Triggers(Sylvan Basilisk; Sylvan Basilisk)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Aegis Turtle; Steel Wall
+Bot2.Life = 20

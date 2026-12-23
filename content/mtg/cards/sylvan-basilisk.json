@@ -1,0 +1,8 @@
+{
+  "name": "Sylvan Basilisk",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Basilisk",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever this creature becomes blocked by a creature, destroy that creature."
+}
