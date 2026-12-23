@@ -1,0 +1,6 @@
+{
+  "name": "Kefnet's Monument",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact",
+  "oracleText": "Blue creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, target creature an opponent controls doesn't untap during its controller's next untap step."
+}
