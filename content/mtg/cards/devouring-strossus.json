@@ -1,0 +1,12 @@
+{
+  "name": "Devouring Strossus",
+  "manaCost": "{5}{B}{B}{B}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Flying, trample\nAt the beginning of your upkeep, sacrifice a creature.\nSacrifice a creature: Regenerate this creature.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

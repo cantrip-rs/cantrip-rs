@@ -1,0 +1,58 @@
+# Devouring Strossus: "At the beginning of your upkeep, sacrifice a creature." (CR 603.2, 701.21a). Cast on turn 5 with eight mana (six Moxen and two Swamps); Strossus is Bot1's only creature,
+# so the mandatory upkeep trigger on turn 7 takes it and it goes to the graveyard.
+[Bot1 Deck]
+Devouring Strossus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Swamp
+Island x20
+[Bot2 Deck]
+Island x27
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Devouring Strossus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 7
+Bot1.Battlefield.Devouring Strossus = (absent)
+Bot1.Graveyard = Devouring Strossus
