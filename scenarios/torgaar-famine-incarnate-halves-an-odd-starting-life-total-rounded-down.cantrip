@@ -1,0 +1,37 @@
+# Torgaar: "becomes half their starting life total, rounded down". Bot2 began at 25, not 20, so its life total becomes 12.
+# Bot1 sacrifices nothing and pays the whole {6}{B}{B}.
+
+[Variant]
+Bot2: life 25
+
+[Bot1 Deck]
+Torgaar, Famine Incarnate
+Black Lotus
+Black Lotus
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Torgaar, Famine Incarnate.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
