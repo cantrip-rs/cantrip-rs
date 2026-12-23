@@ -1,0 +1,55 @@
+# "If you cycled two or more cards this turn": Bot1 cycles one card on turn 1, Bot2 cycles two on turn 2, and Bot1 cycles one more on turn
+# 3. No end step finds two cards cycled by Bot1 that turn, so nothing triggers.
+
+[Bot1 Deck]
+Skycrash
+Skycrash
+Mox Ruby
+Mox Jet
+Entomb
+Mountain x20
+Spellpyre Phoenix
+
+[Bot2 Deck]
+Skycrash
+Skycrash
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skycrash.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Spellpyre Phoenix)
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Skycrash.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Skycrash.Activate
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skycrash.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Skycrash; Entomb; Spellpyre Phoenix; Skycrash

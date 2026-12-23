@@ -1,0 +1,35 @@
+# "At the beginning of each end step": Bot1 cycles two Skycrash during Bot2's turn 2, and the Phoenix returns at the end of that turn.
+
+[Bot1 Deck]
+Skycrash
+Skycrash
+Mox Ruby
+Mox Ruby
+Mox Jet
+Entomb
+Mountain x20
+Spellpyre Phoenix
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Spellpyre Phoenix)
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Skycrash.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Skycrash.Activate
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Skycrash; Skycrash; Entomb

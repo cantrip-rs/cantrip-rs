@@ -1,0 +1,40 @@
+# Two Skycrash are cycled and only then does Entomb put Spellpyre Phoenix into the graveyard: the end step asks how many cards Bot1 cycled
+# this turn, wherever the Phoenix was then (CR 603.4). It returns to hand without a question.
+
+[Bot1 Deck]
+Skycrash
+Skycrash
+Mox Ruby
+Mox Ruby
+Mox Jet
+Entomb
+Mountain x20
+Spellpyre Phoenix
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skycrash.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Skycrash.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Spellpyre Phoenix)
+? Bot1.Graveyard = Entomb; Spellpyre Phoenix; Skycrash; Skycrash
+[T1 Bot1.End]
+? Stack.Count = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Entomb; Skycrash; Skycrash
+Bot1.Hand.Count = 4

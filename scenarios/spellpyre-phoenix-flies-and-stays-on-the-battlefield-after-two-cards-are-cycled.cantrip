@@ -1,0 +1,45 @@
+# "Return this card from your graveyard": with the Phoenix on the battlefield two cycled cards trigger nothing at the end step. On turn 3 it
+# attacks for 4, and Memnite, which has no flying, may not block it (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spellpyre Phoenix
+Skycrash
+Skycrash
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Spellpyre Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Skycrash.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skycrash.Activate
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spellpyre Phoenix > Bot2)
+! Bot2.Block(Memnite > Spellpyre Phoenix)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Mox Ruby; Spellpyre Phoenix
