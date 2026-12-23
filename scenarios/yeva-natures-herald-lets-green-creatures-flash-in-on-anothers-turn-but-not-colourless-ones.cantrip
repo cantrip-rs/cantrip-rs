@@ -1,0 +1,82 @@
+# Yeva, Nature's Herald: "You may cast green creature spells as though they had flash" (CR 702.8a). Bot1 controls Yeva. On Bot2's turn 6
+# Bot1 flashes in Llanowar Elves (green creature, {G}); the colourless Ornithopter, cost 0, is refused on the same turn: a creature that
+# is not green gets no flash from Yeva. Commune with Nature, a green sorcery for {G}, is refused with {G} in the pool: it is no creature.
+# "You": on Bot1's turn 5 Bot2, with {G} in the pool, is refused Llanowar Elves of its own.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Forest
+Yeva, Nature's Herald
+Forest
+Llanowar Elves
+Ornithopter
+Commune with Nature
+Forest x10
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yeva, Nature's Herald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yeva, Nature's Herald.Tapped = false
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Llanowar Elves.Cast
+? Bot2.Mana = {G}
+? Turn = 5
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Turn = 6
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Hand.Commune with Nature.Cast
+? Bot1.Mana = {G}
+? Turn = 6
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Hand = Ornithopter; Commune with Nature
