@@ -4120,6 +4120,10 @@ pub enum PlayRule {
     /// way when the rule is judged, so it may vary: Winter, Misanthropic Guide's seven minus the card types in its
     /// controller's graveyard (Cursed Rack's is always four).
     MaximumHandSizeOf(fn(&dyn Query, &Asker, PlayerId) -> bool, fn(&dyn Query, &Asker) -> Option<u32>),
+    /// "Your maximum hand size is increased by N" (CR 402.2): Trusted Advisor. Added to what the maximum-hand-size effects
+    /// with an earlier timestamp left, seven if there are none (CR 613.11, 613.7): a later one that sets the maximum replaces
+    /// the increased one, and no maximum stays none.
+    MaximumHandSizeIncreased(u32),
 }
 
 /// What else may pay a spell's total cost besides mana (CR 601.2f-h): convoke (CR 702.51a), delve (CR 702.66a) and

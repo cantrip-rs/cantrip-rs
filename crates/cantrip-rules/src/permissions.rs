@@ -240,7 +240,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
         PlayRule::LibraryTop | PlayRule::LibraryTopLands => {
             rules.top_lands.push(Grant { object: source, ability });
         }
-        PlayRule::HandRevealed(_) | PlayRule::LibraryTopSpells(..) | PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) | PlayRule::LookAtLibraryTop | PlayRule::LibraryTopPlot | PlayRule::LookAtFaceDown(_) | PlayRule::RevealLibraryTop | PlayRule::PlayersRevealLibraryTop | PlayRule::While(..) => {}
+        PlayRule::HandRevealed(_) | PlayRule::LibraryTopSpells(..) | PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) | PlayRule::MaximumHandSizeIncreased(_) | PlayRule::LookAtLibraryTop | PlayRule::LibraryTopPlot | PlayRule::LookAtFaceDown(_) | PlayRule::RevealLibraryTop | PlayRule::PlayersRevealLibraryTop | PlayRule::While(..) => {}
     });
     // "Each player may play an additional land on each of their turns" (CR 305.2): another player's permanent says so of
     // this one too. Whose turn it is is not asked here: nobody plays a land on another player's turn (CR 305.3).
@@ -265,41 +265,46 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
 
 /// `player`'s maximum hand size (CR 402.2), `None` when they have no maximum: seven unless an effect says otherwise - a
 /// permanent they control, an emblem they have (CR 114.4), a permanent anyone controls that names them (Cursed Rack's
-/// chosen player), or an effect a resolved spell made - the newest of those deciding, whichever way it reads (CR 613.11,
-/// 613.7).
+/// chosen player), or an effect a resolved spell made. They apply in timestamp order (CR 613.11, 613.7): one that sets the
+/// maximum replaces what the earlier ones left, one that increases it (Trusted Advisor) adds to it, and no maximum stays none.
 pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
-    let mut newest: Option<(u32, Option<u32>)> = None;
-    let mut says = |stamp: u32, maximum: Option<u32>| {
-        if newest.is_none_or(|(at, _)| stamp >= at) {
-            newest = Some((stamp, maximum));
-        }
-    };
+    enum Says {
+        Is(Option<u32>),
+        IncreasedBy(u32),
+    }
+    let mut effects: Vec<(u32, Says)> = Vec::new();
     for e in &cx.s().effects {
         if let EffectKind::MaximumHandSize(maximum) = e.kind
             && e.controller == player
         {
-            says(e.timestamp, maximum);
+            effects.push((e.timestamp, Says::Is(maximum)));
         }
     }
     // Each player's permanents: "your maximum hand size" of `player`'s own, and of anyone's a rule that names `player`.
     for controller in cx.s().seats() {
         each_play_rule_named(cx, cx.cards(), controller, true, |source, ability, rule| {
-            let maximum = match *rule {
-                PlayRule::MaximumHandSize(maximum) if controller == player => maximum,
+            let says = match *rule {
+                PlayRule::MaximumHandSize(maximum) if controller == player => Says::Is(maximum),
+                PlayRule::MaximumHandSizeIncreased(by) if controller == player => Says::IncreasedBy(by),
                 PlayRule::MaximumHandSizeOf(applies, maximum) => {
                     let asker = play_rule_asker(cx, cx.cards(), controller, Grant { object: source, ability });
                     if !applies(cx, &asker, player) {
                         return;
                     }
-                    maximum(cx, &asker)
+                    Says::Is(maximum(cx, &asker))
                 }
                 _ => return,
             };
-            says(rule_timestamp(cx, source, ability), maximum);
+            effects.push((rule_timestamp(cx, source, ability), says));
         });
     }
-    // With nothing saying otherwise, the player's own: seven, or what a variant set (CR 402.2, 902.5b).
-    newest.map_or(Some(cx.s().player(player).maximum_hand_size), |(_, maximum)| maximum)
+    // A stable sort: of two with one timestamp, the one found later applies later.
+    effects.sort_by_key(|&(timestamp, _)| timestamp);
+    // Before any of them, the player's own: seven, or what a variant set (CR 402.2, 902.5b).
+    effects.iter().fold(Some(cx.s().player(player).maximum_hand_size), |maximum, (_, says)| match says {
+        Says::Is(set) => *set,
+        Says::IncreasedBy(by) => maximum.map(|m| m.saturating_add(*by)),
+    })
 }
 
 /// Whether `player` may look at the top card of their library any time (CR 401.2): a permanent they control says so (Bolas's
