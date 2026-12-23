@@ -1,0 +1,11 @@
+{
+  "name": "Vengeant Vampire",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Lifelink\nWhen this creature dies, destroy target creature an opponent controls and you gain 4 life.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
