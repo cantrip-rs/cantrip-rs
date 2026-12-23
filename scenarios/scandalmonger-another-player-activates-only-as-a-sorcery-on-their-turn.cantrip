@@ -1,0 +1,58 @@
+# Scandalmonger is Bot1's, and Bot2 may activate it, on Bot2's own sorcery timing (CR 602.5d). With {2} available all along Bot2
+# is refused in Bot1's main phase, with a spell on the stack in its own, and in its own declare attackers step; in its second
+# main phase it pays {2} and makes Bot1 discard a card of Bot1's choice.
+[Bot1 Deck]
+Scandalmonger
+Black Lotus
+Mox Jet
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scandalmonger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+! Bot2.Battlefield.Scandalmonger.Activate(Bot1)
+? Turn = 3
+? Step = Main1
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+! Bot2.Battlefield.Scandalmonger.Activate(Bot1)
+? Turn = 4
+? Step = Main1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot2.Battlefield.Scandalmonger.Activate(Bot1)
+? Step = Attackers
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Scandalmonger.Activate(Bot1)
+? Turn = 4
+? Step = Main2
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Shock)
+? Bot1.Graveyard = Shock; Black Lotus

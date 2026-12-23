@@ -1,0 +1,67 @@
+# Scandalmonger costs {3}{B}: four untapped moxen without a black one refuse the cast, and with Mox Jet it is paid exactly. "Any
+# player may activate this ability but only as a sorcery" (CR 602.5d): its controller is refused in Bot2's main phase and with a
+# spell on the stack, and allowed in its own main phase for exactly {2}, then for {2} more with its controller as the target,
+# who discards too.
+[Bot1 Deck]
+Scandalmonger
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Ornithopter
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Scandalmonger.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scandalmonger.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+! Bot1.Battlefield.Scandalmonger.Activate(Bot2)
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Scandalmonger.Activate(Bot2)
+? Turn = 3
+? Step = Main1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+? Bot2.Graveyard = Shock
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Scandalmonger.Activate(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Graveyard = Plains
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+! Bot1.Battlefield.Scandalmonger.Activate(Bot2)
+? Turn = 4
+? Step = Main1
