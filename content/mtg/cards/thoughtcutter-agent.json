@@ -1,0 +1,8 @@
+{
+  "name": "Thoughtcutter Agent",
+  "manaCost": "{U}{B}",
+  "type": "Artifact Creature — Human Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}{B}, {T}: Target player loses 1 life and reveals their hand."
+}

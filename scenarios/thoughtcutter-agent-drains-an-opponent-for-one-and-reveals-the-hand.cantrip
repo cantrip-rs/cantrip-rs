@@ -1,0 +1,41 @@
+# Thoughtcutter Agent ({U}{B} 1/1 artifact creature): "{U}{B}, {T}: Target player loses 1 life and reveals their hand." Turn 1: Mox Sapphire pays {U} and a Swamp pays {B}
+# for the Agent. Turn 3 the same two sources pay {U}{B} and the Agent taps: Bot2 20 -> 19, and Bot2's hand is revealed.
+
+[Bot1 Deck]
+Mox Sapphire
+Thoughtcutter Agent
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtcutter Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Thoughtcutter Agent.Activate(Ability: loses 1 life; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Thoughtcutter Agent.Tapped = true
+Bot2.Revealed = Island; Island; Island; Island; Island; Island; Island
