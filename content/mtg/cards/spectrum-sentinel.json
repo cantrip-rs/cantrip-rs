@@ -1,0 +1,8 @@
+{
+  "name": "Spectrum Sentinel",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Soldier",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Protection from multicolored (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything multicolored.)\nWhenever a nonbasic land an opponent controls enters, you gain 1 life."
+}

@@ -1,0 +1,35 @@
+# Bot1's own Tundra, a nonbasic land, triggers nothing. Bot2's Savannah, nonbasic, gains Bot1 1 life (20 to 21), and
+# Bot2's basic Island gains nothing.
+
+[Bot1 Deck]
+Gleemox
+Spectrum Sentinel
+Tundra
+Plains x20
+
+[Bot2 Deck]
+Savannah
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Spectrum Sentinel.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tundra.Play
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Savannah.Play
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

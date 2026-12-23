@@ -1,0 +1,40 @@
+# Bot2's Watchwolf (green and white) can't block Spectrum Sentinel, and Lightning Helix (red and white) can't target it.
+# Shatter, of one color, can.
+
+[Bot1 Deck]
+Gleemox
+Spectrum Sentinel
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Watchwolf
+Lightning Helix
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Spectrum Sentinel.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Watchwolf.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectrum Sentinel > Bot2)
+! Bot2.Block(Watchwolf > Spectrum Sentinel)
+[T4 Bot2.Main1]
+? Bot2.Life = 19
+! Bot2.Hand.Lightning Helix.Cast(Bot1.Battlefield.Spectrum Sentinel)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Spectrum Sentinel)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Spectrum Sentinel
