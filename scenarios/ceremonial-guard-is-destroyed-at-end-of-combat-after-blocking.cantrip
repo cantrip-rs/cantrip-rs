@@ -1,0 +1,27 @@
+# Ceremonial Guard blocks Aegis Turtle on turn 4; the Guard's block trigger destroys it at end of combat, and the Turtle, with no power, deals nothing.
+# Bot1 keeps the Guard back on turn 3, so it is untapped to block on turn 4 (CR 509.3b, 603.7c).
+[Bot1 Deck]
+Black Lotus
+Ceremonial Guard
+Mountain x20
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ceremonial Guard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aegis Turtle > Bot1)
+Bot1.Block(Ceremonial Guard > Aegis Turtle)
+[T4 Bot2.Damage]
+? Bot1.Battlefield.Ceremonial Guard.Toughness = 4
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Graveyard = Ceremonial Guard; Black Lotus
+Bot1.Life = 20

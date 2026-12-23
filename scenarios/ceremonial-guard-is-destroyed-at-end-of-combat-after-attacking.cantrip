@@ -1,0 +1,27 @@
+# Ceremonial Guard attacks on turn 3 and Aegis Turtle blocks it; the Turtle deals no damage and the Guard is destroyed at end of combat.
+# Black Lotus pays the Guard's {2}{R} on turn 1 with exactly three red mana (CR 508.1, 603.7c).
+[Bot1 Deck]
+Black Lotus
+Ceremonial Guard
+Mountain x20
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ceremonial Guard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ceremonial Guard > Bot2)
+Bot2.Block(Aegis Turtle > Ceremonial Guard)
+[T3 Bot1.Damage]
+? Bot1.Battlefield.Ceremonial Guard.Toughness = 4
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Ceremonial Guard; Black Lotus
+Bot2.Life = 20
