@@ -1,0 +1,50 @@
+# Sidisi's "Whenever Sidisi enters or attacks, mill three cards" on turn 3: the attack mills two Grizzly Bears and a Plains. The two
+# creature cards are one batch, so one Zombie is made, not two (CR 603.2c). Sidisi, unblocked, deals 3: Bot2 goes to 17.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Sidisi, Brood Tyrant
+Plains x2
+Plains x3
+Grizzly Bears x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sidisi, Brood Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sidisi, Brood Tyrant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Count = 6
+Bot1.Hand.Count = 3
+Stack.Count = 0
