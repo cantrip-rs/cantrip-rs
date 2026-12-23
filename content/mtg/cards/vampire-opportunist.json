@@ -1,0 +1,8 @@
+{
+  "name": "Vampire Opportunist",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{6}{B}: Each opponent loses 2 life and you gain 2 life."
+}
