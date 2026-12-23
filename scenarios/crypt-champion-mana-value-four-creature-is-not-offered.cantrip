@@ -1,0 +1,71 @@
+# Crypt Champion: "put a creature card with mana value 3 or less from your graveyard onto the battlefield" (CR 202.3). Bot1 entombs
+# Borderland Minotaur, a creature of mana value exactly 4, so it is not offered: the Champion asks Bot1 nothing, and the Minotaur
+# stays in the graveyard. Bot2 entombs Grizzly Bears (mana value 2) and gets it back. The Champion stays (four Gleemoxen, red
+# spent).
+
+[Bot1 Deck]
+Swamp
+Entomb
+Crypt Champion
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Borderland Minotaur
+Swamp x12
+
+[Bot2 Deck]
+Swamp
+Entomb
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Swamp x11
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Borderland Minotaur)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Crypt Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+Bot2.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crypt Champion.Power = 2
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard = Entomb

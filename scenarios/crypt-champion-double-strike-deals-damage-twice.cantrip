@@ -1,0 +1,72 @@
+# Crypt Champion (2/2, Double strike): kept by {R} (Gleemox#2 Red), and Bot2 gets its Grizzly Bears back from the graveyard. On
+# turn 5 Bot2 does not block, so the Champion's first-strike and regular damage both reach Bot2: 2 + 2 = 4, 20 -> 16.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Crypt Champion
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Llanowar Elves
+Swamp x12
+
+[Bot2 Deck]
+Swamp
+Entomb
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Swamp x11
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Crypt Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot2.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Crypt Champion > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Crypt Champion.Power = 2

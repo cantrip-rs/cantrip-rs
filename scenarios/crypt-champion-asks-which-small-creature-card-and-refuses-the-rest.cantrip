@@ -1,0 +1,47 @@
+# Crypt Champion: Bot1's graveyard holds Llanowar Elves, Grizzly Bears, Hill Giant (mana value 4) and three Entombs. The Giant and
+# an Entomb are refused, putting nothing is refused, and Bot1 chooses the Bears; the Elves stays in the graveyard (CR 202.3,
+# 608.2c). Bot2 has no creature card and is asked nothing.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Entomb
+Entomb
+Crypt Champion
+Black Lotus
+Gleemox
+Llanowar Elves
+Grizzly Bears
+Hill Giant
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Crypt Champion.Cast
+! Bot1.Choose(Hill Giant)
+! Bot1.Choose(Entomb#1)
+! Bot1.Choose()
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Gleemox; Crypt Champion; Grizzly Bears
+Bot1.Graveyard.Count = 7
