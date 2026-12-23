@@ -1,0 +1,63 @@
+# Edgar, Master Machinist (CR 601.3, 604.1, 614.1d, 608.2h): "Once during each of your turns, you may cast an artifact spell from your graveyard.
+# If you cast a spell this way, that artifact enters tapped." and "Tools - Whenever Edgar attacks, it gets +X/+0 until end of turn, where X is the
+# greatest mana value among artifacts you control." Turn 1 Bot1 casts Memnite; turn 3 Lightning Bolt kills it. Turn 5 Sol Ring and Edgar are cast, and
+# Memnite is cast from the graveyard for {0}: it enters tapped. On turn 7 Edgar attacks as a 2/4 with Sol Ring (mana value 1) among its artifacts, so it
+# is 3/4 and Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Mountain
+Plains
+Sol Ring
+Edgar, Master Machinist
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Edgar, Master Machinist.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Memnite.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Edgar, Master Machinist.Power = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Edgar, Master Machinist > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Edgar, Master Machinist.Power = 3
+Bot1.Battlefield.Edgar, Master Machinist.Toughness = 4

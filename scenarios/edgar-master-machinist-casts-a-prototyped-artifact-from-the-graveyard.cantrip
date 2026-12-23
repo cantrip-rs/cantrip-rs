@@ -1,0 +1,44 @@
+# Edgar, Master Machinist (CR 702.160a): the permission to cast an artifact spell from the graveyard is no cost of its
+# own, so the card may be cast prototyped with it. Faithless Looting discards Blitz Automaton on turn 1. On turn 3 Bot1 casts
+# it from the graveyard prototyped for {2}{R}: it is a 3/2 that entered tapped.
+
+[Bot1 Deck]
+Edgar, Master Machinist
+Mox Pearl
+Black Lotus
+Faithless Looting
+Blitz Automaton
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Edgar, Master Machinist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Blitz Automaton; Mountain)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Blitz Automaton.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blitz Automaton.Prototyped = true
+Bot1.Battlefield.Blitz Automaton.Power = 3
+Bot1.Battlefield.Blitz Automaton.Tapped = true

@@ -1,0 +1,61 @@
+# Edgar, Master Machinist (CR 601.3, 604.1): "Once during each of your turns, you may cast an artifact spell from your graveyard." Only artifact spells:
+# Lightning Bolt, cast on turn 3 at Bot2 (20 to 17), is an instant in the graveyard afterward, and it is refused there from Edgar's permission on turn 5
+# even though it is Bot1's main phase with the permission unused. Sol Ring (an artifact) is on the battlefield, so Edgar attacks on turn 7 for 3,
+# and Bot2 goes from 17 to 14.
+
+[Bot1 Deck]
+Lightning Bolt
+Mountain
+Mountain
+Plains
+Sol Ring
+Edgar, Master Machinist
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Edgar, Master Machinist.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Edgar, Master Machinist.Power = 2
+? Bot1.Graveyard = Lightning Bolt
+! Bot1.Graveyard.Lightning Bolt.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Edgar, Master Machinist > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Edgar, Master Machinist.Power = 3
