@@ -1,0 +1,32 @@
+# Eager Construct in a game of three: Bot1, the active player, chooses first, then Bot2, then Bot3 (CR 101.4). Bot1 and Bot3
+# accept and Bot2 declines, all before any card is looked at; then Bot1 scries and Bot3 after (CR 701.22c). All decks are
+# Islands because a game of three shuffles them.
+[Bot1 Deck]
+Black Lotus
+Eager Construct
+Island x22
+[Bot2 Deck]
+Island x24
+[Bot3 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eager Construct.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Bot1.Battlefield.Eager Construct.Power = 2
+Bot2.Decline
+Bot3.Accept
+Bot1.Arrange( | Island)
+Bot3.Arrange( | Island)
+? Stack.Count = 0
+[Expect]
+Bot1.Library.Count = 16
+Bot2.Library.Count = 17
+Bot3.Library.Count = 17
