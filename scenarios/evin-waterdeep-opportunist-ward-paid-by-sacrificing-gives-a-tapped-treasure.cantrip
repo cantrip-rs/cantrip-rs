@@ -1,0 +1,48 @@
+# Bot2 pays Evin's ward by sacrificing its Ornithopter, so Lightning Bolt resolves for 3 and Bot1 gets a tapped Treasure from the sacrifice: Evin is 4/4 with that one Treasure.
+[Bot1 Deck]
+Black Lotus
+Evin, Waterdeep Opportunist
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Evin, Waterdeep Opportunist.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Evin, Waterdeep Opportunist)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Lightning Bolt; Ornithopter
+Bot1.Battlefield.Evin, Waterdeep Opportunist.Damage = 3
+Bot1.Battlefield.Evin, Waterdeep Opportunist.Power = 4
+Bot1.Battlefield.Evin, Waterdeep Opportunist.Toughness = 4
+Bot1.Battlefield = Evin, Waterdeep Opportunist; Swamp; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = true

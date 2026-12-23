@@ -1,0 +1,48 @@
+# Bot2's Lightning Bolt kills its own Ornithopter: the creature dies rather than being sacrificed, so Bot1 gets no Treasure. On turn 3 Bot1 sacrifices its second Black Lotus, which is not a creature, so Evin's creature-only trigger does not fire either. Evin stays a 2/4.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Evin, Waterdeep Opportunist
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Evin, Waterdeep Opportunist.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+
+[Expect]
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Ornithopter; Lightning Bolt
+Bot1.Battlefield.Evin, Waterdeep Opportunist.Power = 2
+Bot1.Battlefield = Evin, Waterdeep Opportunist; Swamp

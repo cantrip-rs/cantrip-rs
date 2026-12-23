@@ -1,0 +1,69 @@
+# Bot1 sacrifices Memnite and then Ornithopter to Carrion Feeder on turn 1 and gets one Treasure, for the ability triggers
+# once each turn; another Memnite on turn 3 makes a second. Evin, 6/4 with the two, can't be blocked by one creature but by
+# two (CR 702.111b).
+
+[Bot1 Deck]
+Black Lotus
+Evin, Waterdeep Opportunist
+Swamp
+Mox Jet
+Carrion Feeder
+Memnite
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Evin, Waterdeep Opportunist.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Evin, Waterdeep Opportunist.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Evin, Waterdeep Opportunist.Power = 6
+Bot1.Attack(Evin, Waterdeep Opportunist > Bot2)
+! Bot2.Block(Memnite > Evin, Waterdeep Opportunist)
+Bot2.Block(Memnite > Evin, Waterdeep Opportunist; Ornithopter > Evin, Waterdeep Opportunist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Carrion Feeder; Evin, Waterdeep Opportunist; Mox Jet; Swamp; Treasure Token; Treasure Token
+Bot2.Life = 20
