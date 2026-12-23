@@ -1,0 +1,8 @@
+{
+  "name": "Alibou, Ancient Witness",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Artifact Creature — Golem",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Other artifact creatures you control have haste.\nWhenever one or more artifact creatures you control attack, Alibou deals X damage to any target and you scry X, where X is the number of tapped artifacts you control."
+}

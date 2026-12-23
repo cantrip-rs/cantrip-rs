@@ -1,0 +1,52 @@
+# Alibou, Ancient Witness: "one or more artifact creatures YOU control attack". Bot2's Memnite is an artifact creature, but Bot2 controls
+# it: Bot2 attacks Bot1 with it on turn 4, and Alibou's trigger does not go on the stack. Bot1 takes 1 (20 to 19) and nothing is
+# asked of Bot1, so the stack stays empty at the declaration.
+
+[Bot1 Deck]
+Mountain
+Plains
+Sol Ring
+Black Lotus
+Alibou, Ancient Witness
+Mountain
+Forest
+Grizzly Bears
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Alibou, Ancient Witness.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+Bot1.Block()
+? Stack.Count = 0
+? Bot2.Life = 20
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

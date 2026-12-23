@@ -1,0 +1,58 @@
+# Alibou, Ancient Witness: X is the number of tapped artifacts you control, not just the attacking ones. On turn 5 Bot1 taps Sol Ring
+# for mana (it stays tapped), then attacks with an Ornithopter, which Alibou's haste lets attack the turn it was cast. Both are tapped
+# artifacts when the trigger resolves, so X is 2: Alibou deals 2 to Bot2 (20 to 18), and Bot1 scries 2, bottoming Savannah Lions and Island.
+
+[Bot1 Deck]
+Mountain
+Plains
+Sol Ring
+Black Lotus
+Alibou, Ancient Witness
+Ornithopter
+Mountain
+Forest
+Grizzly Bears
+Savannah Lions
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Alibou, Ancient Witness.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Savannah Lions; Island)
+? Bot2.Life = 18
+? Bot1.Library.Top = Island
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Top = Island
