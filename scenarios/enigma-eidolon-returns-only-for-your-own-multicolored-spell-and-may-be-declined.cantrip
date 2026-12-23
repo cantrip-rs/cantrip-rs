@@ -1,0 +1,53 @@
+# Enigma Eidolon is in Bot1's graveyard. Bot2's Lightning Helix, a red and white spell, triggers nothing, and neither does Bot1's Shock,
+# which has one color (CR 105.2b). Bot1's own Lightning Helix does; Bot1 declines and the Eidolon stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Pearl
+Shock
+Lightning Helix
+Island x20
+Enigma Eidolon
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Enigma Eidolon)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Graveyard = Lightning Helix; Shock; Black Lotus; Entomb; Enigma Eidolon
