@@ -1,0 +1,11 @@
+{
+  "name": "Sharpshooter Elf",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Ranger",
+  "power": "*",
+  "toughness": 2,
+  "oracleText": "Reach\nSharpshooter Elf's power is equal to the number of creatures you control.\nWhen this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.",
+  "keywords": [
+    "Reach"
+  ]
+}
