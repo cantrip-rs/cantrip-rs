@@ -1,0 +1,11 @@
+{
+  "name": "Destructor Dragon",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature dies, destroy target noncreature permanent.",
+  "keywords": [
+    "Flying"
+  ]
+}
