@@ -1,0 +1,51 @@
+# Asmodeus the Archfiend with three cards in the library: seven draws are replaced, three cards are exiled and the other four
+# draws do nothing, so Bot1 has drawn from no empty library and does not lose (the ruling, CR 704.5b). Returning the three
+# loses 3 life. Blue mana pays for neither ability.
+
+[Bot1 Deck]
+Asmodeus the Archfiend
+Black Lotus x5
+Swamp
+Forest x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Asmodeus the Archfiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Asmodeus the Archfiend.Activate(Ability: Draw seven; Mana: short)
+! Bot1.Battlefield.Asmodeus the Archfiend.Activate(Ability: Return all; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Asmodeus the Archfiend.Activate(Ability: Draw seven)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+? Exile.Count = 3
+? Result = InProgress
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Asmodeus the Archfiend.Activate(Ability: Return all)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Hand = Black Lotus; Forest; Forest; Forest
+Bot1.Life = 17
