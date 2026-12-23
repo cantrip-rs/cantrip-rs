@@ -1,0 +1,65 @@
+# Tempestra, Dame of Games: "{2}{R}, {T}, Sacrifice an artifact: ..." (CR 701.21a, 602.2). Mox Ruby is the only artifact Bot1 controls.
+# Turn 5: Bot1 pays {2}{R} with lands and sacrifices Mox Ruby, and a copy of Thalia, Guardian of Thraben is made. Turn 7: Tempestra is
+# untapped and Bot1 has mana for {2}{R}, but it controls no artifact, so the ability is refused (the sacrifice is the reason).
+
+[Bot1 Deck]
+Tempestra, Dame of Games
+Thalia, Guardian of Thraben
+Mox Ruby
+Mountain
+Plains
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tempestra, Dame of Games.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Tempestra, Dame of Games.Activate(Ability: {2}{R}; Bot1.Battlefield.Thalia, Guardian of Thraben)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Thalia, Guardian of Thraben#2.Keywords = FirstStrike; Haste
+[T5 Bot1.End]
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Tempestra, Dame of Games.Activate(Ability: {2}{R}; Bot1.Battlefield.Thalia, Guardian of Thraben; Cost: short)
+[T7 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Plains; Tempestra, Dame of Games; Thalia, Guardian of Thraben
+Bot1.Battlefield.Count = 6
