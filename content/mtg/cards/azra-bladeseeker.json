@@ -1,0 +1,8 @@
+{
+  "name": "Azra Bladeseeker",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Azra Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, each player on your team may discard a card, then each player who discarded a card this way draws a card."
+}

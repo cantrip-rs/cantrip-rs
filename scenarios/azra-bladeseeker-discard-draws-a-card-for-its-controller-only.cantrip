@@ -1,0 +1,39 @@
+# Azra Bladeseeker: with no teammates, "each player on your team" is Bot1 alone. It discards an Island and draws a Forest. Neither opponent
+# is asked, discards or draws.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Azra Bladeseeker
+Island
+Swamp
+Swamp
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Azra Bladeseeker.Cast
+Bot1.Choose(Island)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Swamp; Swamp; Swamp
+Bot1.Graveyard = Island
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 13
+Bot3.Hand.Count = 7
+Bot3.Library.Count = 13
