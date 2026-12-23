@@ -1,0 +1,6 @@
+{
+  "name": "Channel the Suns",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Add {W}{U}{B}{R}{G}."
+}
