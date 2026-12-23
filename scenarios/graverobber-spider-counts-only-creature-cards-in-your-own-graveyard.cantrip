@@ -1,0 +1,60 @@
+# Graverobber Spider's "{3}{B}" is refused with four green mana. On turn 3 Bot1's graveyard has Memnite, Altar's Reap and three
+# Black Lotuses, and Bot2's has Grizzly Bears: only Memnite is a creature card in Bot1's own graveyard, so the Spider (2/4) is
+# 3/5. The pump is over on Bot2's turn.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Graverobber Spider
+Memnite
+Altar's Reap
+Swamp
+Island x20
+
+[Bot2 Deck]
+Swamp
+Entomb
+Swamp x20
+Grizzly Bears
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Graverobber Spider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Grizzly Bears)
+? Bot2.Graveyard.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Graverobber Spider.Activate(Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar's Reap.Cast
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Graverobber Spider.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 5
+? Bot1.Battlefield.Graverobber Spider.Power = 3
+? Bot1.Battlefield.Graverobber Spider.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Graverobber Spider.Power = 2
+? Bot1.Battlefield.Graverobber Spider.Toughness = 4

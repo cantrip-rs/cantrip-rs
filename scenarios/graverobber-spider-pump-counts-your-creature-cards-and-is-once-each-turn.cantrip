@@ -1,0 +1,79 @@
+# "{3}{B}: This creature gets +X/+X ..., where X is the number of creature cards in your graveyard. Activate only once each turn"
+# (CR 608.2h, CR 602.5b): on turn 7 Bot1 murders its own Grizzly Bears, the one creature card in its graveyard. On turn 11 it taps
+# three lands (one short of {3}{B}) and is refused. On turn 15 it pays and Graverobber Spider (2/4) is 3/5; a second activation that
+# turn is refused with four lands open. On turn 17 it works again.
+
+[Bot1 Deck]
+Graverobber Spider
+Forest x3
+Swamp x3
+Grizzly Bears
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Graverobber Spider.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Graverobber Spider.Activate(Cost: short)
+? Bot1.Battlefield.Graverobber Spider.Power = 2
+? Bot1.Battlefield.Graverobber Spider.Keywords = Reach
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Graverobber Spider.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Graverobber Spider.Power = 3
+? Bot1.Battlefield.Graverobber Spider.Toughness = 5
+! Bot1.Battlefield.Graverobber Spider.Activate
+[T17 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Graverobber Spider.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Graverobber Spider.Power = 3
