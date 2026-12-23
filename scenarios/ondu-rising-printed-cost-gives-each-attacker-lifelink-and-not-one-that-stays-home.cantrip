@@ -1,0 +1,52 @@
+# Ondu Rising for its printed {1}{W}, refused without white and then paid exactly: two Memnites cast on turn 1 attack and each
+# gains lifelink as it attacks, so Bot1 gains 2; Ornithopter stays home and has none. No land becomes a creature. On turn 4
+# Bot2's Memnite attacks and Bot2 gains nothing: "this turn" is over.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Memnite
+Ornithopter
+Forest
+Ondu Rising
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Ondu Rising.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ondu Rising.Cast(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1; Memnite#2)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot1.Battlefield.Memnite#1.Keywords = Lifelink
+? Bot1.Battlefield.Memnite#2.Keywords = Lifelink
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 18
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Mountain.Types = Land
