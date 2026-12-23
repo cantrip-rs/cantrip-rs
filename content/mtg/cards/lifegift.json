@@ -1,0 +1,6 @@
+{
+  "name": "Lifegift",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a land enters, you may gain 1 life."
+}
