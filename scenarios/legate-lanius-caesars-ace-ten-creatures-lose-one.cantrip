@@ -1,0 +1,48 @@
+# Legate Lanius {2}{B}{R} 2/2: "Decimate — When Legate Lanius enters, each opponent sacrifices a tenth of the creatures they
+# control of their choice, rounded up." Bot2 has ten creatures and sacrifices one (the 2024-03-08 ruling), not two.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Legate Lanius, Caesar's Ace
+Swamp x24
+
+[Bot2 Deck]
+Memnite x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Legate Lanius, Caesar's Ace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite#1; Memnite#2)
+Bot2.Choose(Memnite#1)
+
+[Expect]
+Bot2.Battlefield.Count = 9
+Bot2.Graveyard.Count = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Legate Lanius, Caesar's Ace",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Decimate — When Legate Lanius enters, each opponent sacrifices a tenth of the creatures they control of their choice, rounded up.\nWhenever an opponent sacrifices a creature, put a +1/+1 counter on Legate Lanius."
+}
