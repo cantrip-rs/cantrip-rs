@@ -2465,12 +2465,51 @@ fn blocker_divisions(cx: &Cx, blockers: &[ObjectId]) -> Vec<(PlayerId, DamageDiv
     divisions
 }
 
+/// "You may have that creature assign its combat damage as though it weren't blocked" (CR 510.1b-c, 609.4), asked of the
+/// attacking creature's controller as its damage is assigned.
+const ASSIGN_AS_THOUGH_UNBLOCKED: Question = Question::new(
+    "AssignAsThoughUnblocked",
+    "have it assign its combat damage as though it weren't blocked?",
+    "All of its combat damage goes to what it attacks, none to its blockers",
+    "Assign as though unblocked",
+    "Assign as blocked",
+);
+
+/// Whether `attacker` is one whose controller has the choice to have it assign its combat damage as though it weren't blocked:
+/// a blocked creature with damage to assign, whose attack still has something to be dealt it, and an ability that allows it.
+/// A creature whose blockers have all left combat is still blocked (CR 509.1h), so it has the choice too.
+fn may_assign_as_though_unblocked(cx: &Cx, attacker: &Attacker) -> bool {
+    attacker.blocked
+        && crate::static_rules::may_assign_as_though_unblocked(cx, attacker.id)
+        && crate::static_rules::combat_damage_of(cx, attacker.id) > 0
+        && combat_defender_present(cx, attacker.target)
+}
+
+/// `attackers` as they assign their combat damage: each one whose controller chooses to have it assign as though it weren't
+/// blocked is an unblocked one here, and only here (CR 609.4), so that no division is asked of it and what it attacks is
+/// assigned all of it (CR 510.1b). A choice for each creature, made before any damage is assigned.
+fn attackers_as_they_assign(cx: &mut Cx, attackers: &[Attacker]) -> R<Vec<Attacker>> {
+    let mut assigning = attackers.to_vec();
+    for attacker in &mut assigning {
+        if live(cx.s(), attacker.id) && may_assign_as_though_unblocked(cx, attacker) {
+            let ask = RequestKind::May { source: attacker.id, purpose: Purpose::Ask(&ASSIGN_AS_THOUGH_UNBLOCKED) };
+            if cx.ask_rule(cx.s().obj(attacker.id).controller, ask)? == Some(Answer::Yes) {
+                attacker.blocked = false;
+            }
+        }
+    }
+    // A player who left as they were asked took their creatures with them (CR 800.4a).
+    assigning.retain(|a| live(cx.s(), a.id));
+    Ok(assigning)
+}
+
 /// The combat damage `attackers` and `blockers` assign (CR 510.1), each player announcing that of their creatures in APNAP order,
 /// its divisions asked of them. A player who leaves the game as one is asked (CR 104.3a) takes what is theirs with them (CR
 /// 800.4a), and what is still to be announced is worked out again without it (CR 800.4e). What was assigned by then is, and
 /// is dealt with the rest (CR 510.2), though its source has left - to whatever is still there to be dealt it
 /// (`ops::damage_source_order`). Each player knows the divisions announced before theirs (CR 101.4b, `Cx::at_once`).
 fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectId]) -> R<Vec<(ObjectId, Target, u32)>> {
+    let attackers = &attackers_as_they_assign(cx, attackers)?[..];
     let divisions_now = |cx: &Cx| {
         let mut divisions = attacker_divisions(cx, attackers);
         divisions.extend(blocker_divisions(cx, blockers));
@@ -2531,7 +2570,8 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
 }
 
 /// Whether `attacker` would assign combat damage now (CR 510.1a-c): more than 0, to what it attacks if it is unblocked, to
-/// its blockers if it is blocked - or, with trample and none left, to what it attacks (CR 702.19d).
+/// its blockers if it is blocked - or, with none left, to what it attacks with trample (CR 702.19d) or an ability that lets it
+/// assign as though it weren't blocked.
 fn attacker_would_assign(cx: &Cx, attacker: &Attacker) -> bool {
     if crate::static_rules::combat_damage_of(cx, attacker.id) == 0 {
         return false;
@@ -2539,7 +2579,9 @@ fn attacker_would_assign(cx: &Cx, attacker: &Attacker) -> bool {
     if !attacker.blocked {
         return combat_defender_present(cx, attacker.target);
     }
-    !blockers_of(cx, attacker.id).is_empty() || (cx.chars(attacker.id).has(Keyword::Trample) && combat_defender_present(cx, attacker.target))
+    !blockers_of(cx, attacker.id).is_empty()
+        || may_assign_as_though_unblocked(cx, attacker)
+        || (cx.chars(attacker.id).has(Keyword::Trample) && combat_defender_present(cx, attacker.target))
 }
 
 /// Whether `blocker` would assign combat damage now (CR 510.1a, 510.1d): more than 0, to a creature it still blocks.
