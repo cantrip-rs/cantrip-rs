@@ -1,0 +1,31 @@
+# Folk of An-Havva (1/1, {G}): blocking gives +2/+0, so Folk is 3/1. Bot2's Memnite (1/1) attacks on turn 4 and Folk blocks: the Memnite's 1 damage
+# kills the 1-toughness Folk. With 2 toughness it would live.
+
+[Bot1 Deck]
+Black Lotus
+Folk of An-Havva
+Forest x22
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Folk of An-Havva.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Folk of An-Havva > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Folk of An-Havva; Black Lotus
