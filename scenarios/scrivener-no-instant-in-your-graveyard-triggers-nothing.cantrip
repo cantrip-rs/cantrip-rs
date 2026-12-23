@@ -1,0 +1,44 @@
+# Scrivener {4}{U} 2/2: "When this creature enters, you may return target instant card from your graveyard to your hand." Bot1's only card in its
+# graveyard is a Memnite, which Bot2's Bolt killed; Bot2's graveyard holds the Bolt. Nothing is legal, so no trigger goes on the stack and the Bolt
+# in Bot1's hand stays there. Mox Ruby, Mox Jet and Black Lotus (blue x3) pay {4}{U} exactly.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Mox Jet
+Scrivener
+Island x17
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scrivener.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Memnite
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot1.Battlefield.Scrivener.Power = 2
+? Stack.Count = 0

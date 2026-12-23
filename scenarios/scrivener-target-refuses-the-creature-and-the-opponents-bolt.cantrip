@@ -1,0 +1,56 @@
+# Scrivener {4}{U} 2/2: "When this creature enters, you may return target instant card from your graveyard to your hand." Bot1's graveyard holds
+# two Bolts (one cast on Memnite, one cast at Bot2) and a Memnite; Bot2's graveyard holds a Bolt. Bot1 refuses the Memnite and Bot2's Bolt,
+# chooses the second Bolt, and accepts. Two Islands and Black Lotus (blue x3) pay {4}{U} exactly.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Lightning Bolt
+Black Lotus
+Mox Jet
+Scrivener
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Scrivener.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Lightning Bolt; Memnite
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot1.Battlefield.Scrivener.Power = 2
+? Bot1.Mana =
