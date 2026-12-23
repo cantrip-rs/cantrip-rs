@@ -1,0 +1,24 @@
+# Avaricious Dragon costs {2}{R}{R}. On turn 1 Bot1 has no mana sources, so the cast is refused for the short mana (CR 601.2h) and the Dragon
+# stays in hand with the rest of the opening hand.
+
+[Bot1 Deck]
+Avaricious Dragon
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain
+Island x24
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Avaricious Dragon.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Hand.Count = 7
+Bot1.Hand = Avaricious Dragon; Mox Ruby; Mox Jet; Mox Sapphire; Mountain; Mountain; Island
+Bot1.Life = 20
