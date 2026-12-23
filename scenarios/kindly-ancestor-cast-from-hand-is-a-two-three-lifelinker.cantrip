@@ -1,0 +1,23 @@
+# Kindly Ancestor cast from hand for {2}{W} is a 2/3 creature with lifelink (its printed keyword, not the Aura's grant).
+
+[Bot1 Deck]
+Black Lotus
+Kindly Ancestor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kindly Ancestor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kindly Ancestor.Power = 2
+Bot1.Battlefield.Kindly Ancestor.Toughness = 3
+Bot1.Battlefield.Kindly Ancestor.Keywords = Lifelink
