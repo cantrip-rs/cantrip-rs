@@ -1,0 +1,59 @@
+# Genju of the Realm needs five colours, so Bot1 draws one land of each colour over its first five turns (Plains, Island, Swamp,
+# Mountain, Forest) and casts the Aura on turn 9 with all five. On turn 11 its {2} ability animates the enchanted Plains into a
+# legendary 8/12 trample Spirit until end of turn (CR 611.2b), and the land is still a land: it taps for white mana as a creature.
+# The animation ends at the cleanup of turn 11, so turn 13 shows the Plains as a plain land again.
+
+[Bot1 Deck]
+Plains
+Island
+Swamp
+Mountain
+Forest
+Genju of the Realm
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Genju of the Realm.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Genju of the Realm.AttachedTo = Plains
+? Bot1.Battlefield.Plains.Power = (absent)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Genju of the Realm.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Power = 8
+? Bot1.Battlefield.Plains.Toughness = 12
+? Bot1.Battlefield.Plains.Supertypes = Basic; Legendary
+? Bot1.Battlefield.Plains.Keywords = Trample
+? Bot1.Battlefield.Plains.Types = Land; Creature
+? Bot1.Battlefield.Plains.Subtypes = Plains; Spirit
+? Bot1.Battlefield.Plains.Colors = (absent)
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Plains.Power = (absent)
+? Bot1.Battlefield.Plains.Supertypes = Basic
+? Bot1.Battlefield.Genju of the Realm.AttachedTo = Plains
