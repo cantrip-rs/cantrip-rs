@@ -1,0 +1,11 @@
+{
+  "name": "Phyrexian Slayer",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Phyrexian Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature becomes blocked by a white creature, destroy that creature. It can't be regenerated.",
+  "keywords": [
+    "Flying"
+  ]
+}

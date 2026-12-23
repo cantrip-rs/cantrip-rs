@@ -1,0 +1,44 @@
+# Pegasus Courser, a white flier, blocks Phyrexian Slayer, and Bot2 gives it a regeneration shield with Death Ward
+# while the trigger is on the stack. "It can't be regenerated": the Courser is destroyed all the same (CR 701.19c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Phyrexian Slayer
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Pegasus Courser
+Death Ward
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Slayer.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pegasus Courser.Cast
+? Bot2.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Slayer > Bot2)
+Bot2.Block(Pegasus Courser > Phyrexian Slayer)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Pegasus Courser)
+? Bot2.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Pegasus Courser = (absent)
+Bot2.Graveyard = Pegasus Courser; Death Ward; Black Lotus
+Bot1.Battlefield.Phyrexian Slayer.Damage = 0

@@ -1,0 +1,38 @@
+# Phyrexian Slayer is blocked by Pegasus Courser, a white creature, so the trigger destroys the Courser before damage and it
+# cannot be regenerated. The Slayer, a flier, can be blocked only by the Courser (CR 509.3d, 701.19c).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Phyrexian Slayer
+Swamp x20
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Pegasus Courser
+Plains x10
+Island x10
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Slayer.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Pegasus Courser.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Slayer > Bot2)
+Bot2.Block(Pegasus Courser > Phyrexian Slayer)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Pegasus Courser
+Bot2.Life = 20
+Bot1.Battlefield.Phyrexian Slayer.Damage = 0
