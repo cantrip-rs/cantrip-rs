@@ -1,0 +1,38 @@
+# Keen-Eared Sentry: "You have hexproof" (CR 702.11c). Bot2's Lightning Bolt can't target Bot1, and can target the
+# Sentry, which has no hexproof; with it dead a second Bolt can target Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Keen-Eared Sentry
+Island x30
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Keen-Eared Sentry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt#1.Cast(Bot1)
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Keen-Eared Sentry)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Keen-Eared Sentry
