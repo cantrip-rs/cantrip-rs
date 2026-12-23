@@ -1,0 +1,8 @@
+{
+  "name": "Snorting Gahr",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Rhino Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes blocked, it gets +2/+2 until end of turn."
+}
