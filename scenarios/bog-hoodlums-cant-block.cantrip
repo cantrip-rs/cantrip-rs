@@ -1,0 +1,73 @@
+# Bog Hoodlums: "This creature can't block." (CR 509.1b) Bot1's Hoodlums is untapped on turn 4 and could otherwise block Bot2's
+# Grizzly Bears, cast on turn 2 with Mox Ruby and a Forest; the block is refused and Bot1 takes the 2 damage (life 20 -> 18).
+# The Hoodlums' clash on turn 1 (Bot1 wins, Grizzly Bears against Shock) is answered as in the won scenario. Bot1 has no creature
+# that can block, so no block prompt opens after the refused declaration.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Bog Hoodlums
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Mox Ruby
+Forest
+Grizzly Bears
+Island x4
+Shock
+Plains
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Hoodlums.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Block(Bog Hoodlums > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Bog Hoodlums.Damage = 0
