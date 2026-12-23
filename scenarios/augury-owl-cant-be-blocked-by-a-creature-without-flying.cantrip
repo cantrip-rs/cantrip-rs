@@ -1,0 +1,33 @@
+# Augury Owl {1}{U}, 1/1, attacks on turn 3. Bot2's untapped Llanowar Elves can't block a creature with flying, its untapped
+# Ornithopter could (CR 702.9b). Bot2 blocks with neither and takes 1.
+[Bot1 Deck]
+Black Lotus
+Augury Owl
+Island x22
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Island x21
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Augury Owl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Augury Owl > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Llanowar Elves > Augury Owl)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 19
