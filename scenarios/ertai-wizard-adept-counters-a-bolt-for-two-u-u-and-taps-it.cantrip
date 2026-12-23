@@ -1,0 +1,60 @@
+# Ertai, Wizard Adept: "{2}{U}{U}, {T}: Counter target spell." Turn 1 Bot1 casts Ertai with Island, Mox Ruby and Mox Emerald (Mox
+# Sapphire stays untapped). On turn 4 Bot2 casts Lightning Bolt at Bot1's face; Ertai is no longer summoning sick, so Bot1 pays
+# {2}{U}{U} with Island, Mox Sapphire, Mox Ruby and Mox Emerald and taps Ertai. The Bolt is countered (Bot2's graveyard), Bot1
+# stays at 20, Ertai is tapped and the pool is empty.
+[Bot1 Deck]
+Island x2
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Ertai, Wizard Adept
+Island x14
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ertai, Wizard Adept.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ertai, Wizard Adept.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Ertai, Wizard Adept.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
