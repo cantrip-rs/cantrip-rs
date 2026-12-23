@@ -1,0 +1,35 @@
+# Rootha, Mercurial Artist's ability needs a target instant or sorcery spell you control. With the stack empty on turn 3 it cannot be
+# activated, so its {2} is not paid and Rootha stays on the battlefield as a 1/4 creature.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Mountain
+Rootha, Mercurial Artist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rootha, Mercurial Artist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Rootha, Mercurial Artist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rootha, Mercurial Artist.Power = 1
+Bot2.Life = 20
+Stack.Count = 0

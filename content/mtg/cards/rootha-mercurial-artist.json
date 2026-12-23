@@ -1,0 +1,8 @@
+{
+  "name": "Rootha, Mercurial Artist",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Orc Shaman",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{2}, Return Rootha to its owner's hand: Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+}
