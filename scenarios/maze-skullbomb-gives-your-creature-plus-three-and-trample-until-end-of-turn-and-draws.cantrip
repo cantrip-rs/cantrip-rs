@@ -1,0 +1,72 @@
+# Maze Skullbomb: "{2}{G}, Sacrifice this artifact: Target creature you control gets +3/+3 and gains trample until end of turn. Draw
+# a card." (CR 115.1, 611.2a) {C}{C}{R} can't pay it; with {G} added one mana is left. Bot2's creature is no target. Memnite attacks
+# as a 4/4, and one of its damage tramples over the 0/3 that blocks it (CR 702.19b). On turn 4 Memnite is 1/1 without trample again.
+
+[Bot1 Deck]
+Maze Skullbomb
+Black Lotus
+Sol Ring
+Mox Emerald
+Mox Ruby
+Memnite
+Phyrexian Walker
+Forest
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maze Skullbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Maze Skullbomb.Activate(Ability: gets +; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Maze Skullbomb.Activate(Bot2.Battlefield.Phyrexian Walker; Ability: gets +)
+Bot1.Battlefield.Maze Skullbomb.Activate(Bot1.Battlefield.Memnite; Ability: gets +; Spend: C, C)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Hand = Forest; Storm Crow
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Attack(Memnite > Bot2; Phyrexian Walker > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Maze Skullbomb; Black Lotus
