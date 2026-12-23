@@ -1,0 +1,42 @@
+# Varis, Silverymoon Ranger: a planeswalker spell (Liliana of the Veil) ventures too. Ward {1} (CR 702.21a): Bot2's
+# Shock is countered when Bot2 can't pay {1}.
+
+[Bot1 Deck]
+Black Lotus
+Varis, Silverymoon Ranger
+Black Lotus
+Liliana of the Veil
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Varis, Silverymoon Ranger.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Modes(Tomb of Annihilation)
+[T2 Bot2.Main1]
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Varis, Silverymoon Ranger)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Shock
+Bot1.Battlefield.Varis, Silverymoon Ranger.Damage = 0
+Bot1.Battlefield.Varis, Silverymoon Ranger.Keywords = Reach

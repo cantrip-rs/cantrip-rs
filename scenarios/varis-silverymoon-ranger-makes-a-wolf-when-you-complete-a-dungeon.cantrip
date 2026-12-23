@@ -1,0 +1,49 @@
+# Varis, Silverymoon Ranger: "Whenever you complete a dungeon, create a 2/2 green Wolf creature token." Three Radiant
+# Solars walk the Tomb on turn 3; the Oubliette takes Memnite, a creature, and has Bot1 give up Mox Jet, an artifact.
+# Discarding cards casts no spell, so only the Solars venture.
+
+[Bot1 Deck]
+Black Lotus
+Varis, Silverymoon Ranger
+Mox Jet
+Memnite
+Radiant Solar x3
+Black Lotus
+Mountain
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Varis, Silverymoon Ranger.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Oubliette)
+Bot1.Choose(Mountain)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Varis, Silverymoon Ranger
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Varis, Silverymoon Ranger; The Atropal; Wolf Token
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Toughness = 2
+Bot1.Battlefield.Wolf Token.Colors = Green
