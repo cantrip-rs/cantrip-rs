@@ -1,0 +1,36 @@
+# Children of Korlis {W} 1/1: "You gain life equal to the life you've lost this turn." Bot2 bolts Bot1 on turn 2 (20 goes to 17), and
+# Bot1 does not sacrifice Children that turn. On turn 3 the loss belongs to an earlier turn, so the sacrifice gains nothing: Bot1
+# stays at 17 and Children is in the graveyard.
+
+[Bot1 Deck]
+Children of Korlis
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Children of Korlis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Children of Korlis.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard.Count = 1

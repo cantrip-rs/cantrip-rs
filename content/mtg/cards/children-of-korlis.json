@@ -1,0 +1,8 @@
+{
+  "name": "Children of Korlis",
+  "manaCost": "{W}",
+  "type": "Creature — Human Rebel Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)"
+}
