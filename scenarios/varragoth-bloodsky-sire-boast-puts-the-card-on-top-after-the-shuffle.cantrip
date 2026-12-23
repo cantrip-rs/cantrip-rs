@@ -1,0 +1,50 @@
+# Varragoth's boast may target its controller. Bot1 searches for Black Lotus, the library is shuffled (here the shuffle reverses it), and
+# then the card goes on top: were it put there first, the shuffle would leave it at the bottom. The card is not revealed. Bot1 draws and
+# casts it on turn 5. Varragoth's deathtouch: its 2 damage destroys the blocking 0/3 Phyrexian Walker.
+
+[Bot1 Deck]
+Mox Jet x3
+Varragoth, Bloodsky Sire
+Swamp x8
+Black Lotus
+Swamp x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Varragoth, Bloodsky Sire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Varragoth, Bloodsky Sire > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Varragoth, Bloodsky Sire)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Phyrexian Walker
+? Bot1.Library.Top = Swamp
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Varragoth, Bloodsky Sire.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Black Lotus)
+? Bot1.Library.Top = Black Lotus
+? Bot1.Revealed = (absent)
+? Bot1.Shuffles = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Black Lotus.Tapped = false
