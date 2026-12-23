@@ -1,0 +1,8 @@
+{
+  "name": "Patchwork Gnomes",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Gnome",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Discard a card: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)"
+}
