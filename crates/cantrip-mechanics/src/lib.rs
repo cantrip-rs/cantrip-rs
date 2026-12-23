@@ -142,6 +142,7 @@ pub mod outside;
 pub mod persist;
 pub mod riot;
 pub mod rooms;
+pub mod umbra_armor;
 pub mod undaunted;
 pub mod unleash;
 pub mod embalm;
