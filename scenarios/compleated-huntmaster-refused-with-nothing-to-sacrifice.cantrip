@@ -1,0 +1,35 @@
+# Compleated Huntmaster's ability cannot be paid without another creature or artifact to sacrifice (CR 602.2, 118.3):
+# on turn 3 with only the Huntmaster on the battlefield it is refused. Mox Pearl is cast after that, and the ability then
+# sacrifices it, so the refusal is the only difference (positive control).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Compleated Huntmaster
+Swamp
+Swamp
+Island x3
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Compleated Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Compleated Huntmaster.Activate(Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Compleated Huntmaster.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3

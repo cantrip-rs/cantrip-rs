@@ -1,0 +1,34 @@
+# Compleated Huntmaster's ability (CR 602.1, 701.21a) sacrifices another artifact as a cost: the Mox Pearl is the only
+# other creature or artifact, so it goes, and the {1} is paid by a Swamp. Incubate 3 makes an Incubator with three counters.
+# The Huntmaster cast on turn 1 with Black Lotus's three black mana has been under control since then (CR 302.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Compleated Huntmaster
+Swamp
+Swamp
+Island x3
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Compleated Huntmaster.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Compleated Huntmaster.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
