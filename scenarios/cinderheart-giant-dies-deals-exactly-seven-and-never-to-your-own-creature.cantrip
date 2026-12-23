@@ -1,0 +1,64 @@
+# Cinderheart Giant: "it deals 7 damage to a creature an opponent controls chosen at random". As Terminate kills the Giant on
+# turn 3 there are two Memnites of Bot1's and Bot2's Glacial Wall (0/7). Bot2 gives the Wall +3/+3 in response: it is dealt exactly 7 and
+# lives as a 3/10. Bot1's Memnites are never chosen.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Memnite
+Memnite
+Cinderheart Giant
+Terminate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Glacial Wall
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cinderheart Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Glacial Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terminate.Cast(Cinderheart Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Glacial Wall)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Glacial Wall.Damage = 7
+Bot1.Battlefield.Memnite#1.Damage = 0
+Bot1.Battlefield.Memnite#2.Damage = 0
+Bot2.Life = 20

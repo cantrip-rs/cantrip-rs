@@ -1,0 +1,82 @@
+# Cinderheart Giant: "When this creature dies, it deals 7 damage to a creature an opponent controls chosen at random" (CR 603.10a,
+# 120.3). Bot1 plays a Mountain on turn 1 and casts the six moxen; on turn 3 it draws the Giant and casts it with six moxen and the
+# Mountain. Bot2 plays Islands on turns 2, 4 and 6 and casts Glacial Wall (0/7 defender) on turn 6: a creature with toughness 7 that
+# survives 6 damage and dies to 7. Bot1 Terminates the Giant on turn 7; the trigger deals 7 to the Wall, which dies. Life stays 20 and 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Jet
+Mountain
+Cinderheart Giant
+Terminate
+Mountain x12
+
+[Bot2 Deck]
+Glacial Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Cinderheart Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Glacial Wall.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Terminate.Cast(Bot1.Battlefield.Cinderheart Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Glacial Wall = (absent)
