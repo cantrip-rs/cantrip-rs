@@ -1,0 +1,51 @@
+# Leyline Tyrant: "any amount of {R}": green mana pays none of it. Bot1 has {R}{G} in its pool as Terminate has killed the Tyrant and pays one:
+# the {R} is spent and the {G} stays. The Tyrant deals 1 to the target Bot1 chooses, Bot2's Ornithopter (0/2), which lives with 1 marked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Jet
+Leyline Tyrant
+Terminate
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leyline Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Terminate.Cast(Leyline Tyrant)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(Times: 1)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana = {G}
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
