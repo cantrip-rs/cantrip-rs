@@ -906,6 +906,25 @@ pub fn permanents_targeted_as_cast(q: &dyn Query, spell: ObjectId) -> Vec<Object
     objects_targeted_as_cast(q, spell).into_iter().filter(|&id| permanent(q, id)).collect()
 }
 
+/// "Target spell or ability that targets [something]" (CR 115.1, 115.9b): whether `t` names a spell, or an activated or triggered
+/// ability, on the stack with at least one target that passes `test`. The targets are read as they are now, so the filter built
+/// on it answers for the spell or ability again as the ability resolves (CR 608.2b). Diplomatic Escort and Siren Stormtamer
+/// print it.
+pub fn spell_or_ability_with_a_target(q: &dyn Query, t: Target, test: impl Fn(Target) -> bool) -> bool {
+    let named = |i: &StackItem| match t {
+        Target::Object(id) => i.kind == StackKind::Spell && i.object == id,
+        Target::Ability(serial) => i.kind != StackKind::Spell && i.serial == serial,
+        _ => false,
+    };
+    q.state().stack.iter().any(|i| named(i) && q.state().targets(i).iter().any(|&target| test(target)))
+}
+
+/// "Target spell that targets [something]": `spell_or_ability_with_a_target` of a spell alone. Cerulean Drake, Vigilant Martyr
+/// and the two Hydromorphs (`SPELL_THAT_TARGETS_A_CREATURE_YOU_CONTROL`) print it.
+pub fn spell_with_a_target(q: &dyn Query, t: Target, test: impl Fn(Target) -> bool) -> bool {
+    matches!(t, Target::Object(_)) && spell_or_ability_with_a_target(q, t, test)
+}
+
 /// Whether this spell currently targets a permanent `player` controls (CR 115.1, 608.2b).
 /// Avoid Fate and Hindering Light check this both when cast and when their targets are rechecked.
 pub fn spell_targets_permanent_controlled_by(q: &dyn Query, item: &StackItem, player: PlayerId) -> bool {
@@ -1137,6 +1156,15 @@ fn artifact_or_creature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) ->
 /// "Target artifact or creature spell" (CR 115.1a): a spell on the stack with the card type artifact, creature, or both (an artifact
 /// creature is one spell, not two). Spectral Interference and Voracious Greatshark print it.
 pub const ARTIFACT_OR_CREATURE_SPELL: TargetSpec = target(artifact_or_creature_spell_filter);
+
+fn spell_that_targets_a_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_with_a_target(q, t, |target| creature_filter(q, asker, target) && matches!(target, Target::Object(id) if q.controller(id) == asker.controller))
+}
+
+/// "Target spell that targets a creature you control" (CR 115.1): a spell on the stack with at least one target that is, on the
+/// battlefield, a creature the ability's controller controls (CR 608.2b: asked again as the spell resolves). Hydromorph Guardian and
+/// Hydromorph Gull print it. A creature that has left the battlefield is no target (CR 400.7).
+pub const SPELL_THAT_TARGETS_A_CREATURE_YOU_CONTROL: TargetSpec = target(spell_that_targets_a_creature_you_control_filter);
 
 fn noncreature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).is(CardType::Creature))
