@@ -1,0 +1,42 @@
+# Hostile Realm on your Mountain: its granted "{T}: Target creature can't block this turn" stops Bot2's Memnite from blocking,
+# so your Memnite's attack gets through (CR 509.1a). The Lotus pays the Aura's {2}{R}.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Hostile Realm
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hostile Realm.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Mountain.Activate(Ability: can't block; Target: Bot2)
+Bot1.Battlefield.Mountain.Activate(Ability: can't block; Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Battlefield.Hostile Realm.AttachedTo = Mountain
