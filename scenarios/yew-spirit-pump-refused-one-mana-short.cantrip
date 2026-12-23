@@ -1,0 +1,50 @@
+# "{2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power" (CR 602.2b): on turn 11 Bot1 taps three of its six
+# Forests for mana that empties at the end of the main phase, so three untapped Forests are left: one mana short of {2}{G}{G}
+# (four mana), and the ability is refused. On turn 13 six Forests pay for it and Yew Spirit (3/3) is 6/6.
+
+[Bot1 Deck]
+Yew Spirit
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Yew Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yew Spirit.Power = 3
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Yew Spirit.Activate(Cost: short)
+? Bot1.Battlefield.Yew Spirit.Power = 3
+[T13 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Yew Spirit.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yew Spirit.Power = 6
+? Bot1.Battlefield.Yew Spirit.Toughness = 6

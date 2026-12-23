@@ -1,0 +1,46 @@
+# Yew Spirit's "{2}{G}{G}": three blue mana and one green are refused, since the cost has two green symbols. With a second green
+# mana it is paid and one blue is left; X is 3, so it is 6/6. A second activation has X = 6 and makes it 12/12.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Black Lotus
+Yew Spirit
+Forest
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yew Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Yew Spirit.Activate(Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Yew Spirit.Activate
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yew Spirit.Power = 6
+? Bot1.Battlefield.Yew Spirit.Toughness = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Yew Spirit.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yew Spirit.Power = 12
+? Bot1.Battlefield.Yew Spirit.Toughness = 12
