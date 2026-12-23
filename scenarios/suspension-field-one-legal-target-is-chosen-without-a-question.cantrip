@@ -1,0 +1,42 @@
+# Suspension Field, the one-legal-target case (CR 115.1): Bot2's only creature with toughness 3 or greater is Crystal Barricade (0/4),
+# and Ornithopter (0/2) is the only other creature. It is chosen without a Target question, so no
+# Target line is written; Bot1 accepts the exile and Crystal Barricade is exiled.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Suspension Field
+Disenchant
+Plains x15
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Crystal Barricade
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Crystal Barricade.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Suspension Field.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+[Expect]
+Exile = Crystal Barricade
+Stack.Count = 0
