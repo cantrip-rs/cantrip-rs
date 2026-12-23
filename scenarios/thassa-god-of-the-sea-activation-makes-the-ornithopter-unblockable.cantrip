@@ -1,0 +1,56 @@
+# Thassa, God of the Sea ({2}{U}, 5/5; not a creature below five devotion) and "{1}{U}: Target creature you control can't be blocked
+# this turn." Turn 1: Black Lotus (blue) pays for Thassa; Ornithopter (0) enters. Turn 3: Thassa's ability targets the Ornithopter
+# (paid with Mox Sapphire and two Islands), then the Ornithopter attacks and Bot2's Ornithopter may not block it (CR 509.1b).
+# Library 24 - 7 - 1 = 16 (one draw on turn 3).
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Thassa, God of the Sea
+Ornithopter
+Island
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa, God of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Thassa, God of the Sea.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
