@@ -1,0 +1,11 @@
+{
+  "name": "White Dragon",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nCold Breath — When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Flying"
+  ]
+}
