@@ -1,0 +1,52 @@
+# Words of War: the effect its ability made goes on without it (CR 611.2, 113.7a), and it deals the damage as it last
+# existed (CR 608.2h). Bot1 activates it targeting Bot2 and casts Ancestral Recall; Bot2 destroys it with Disenchant in
+# response. The first draw is still 2 damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Words of War
+Mox Sapphire
+Mox Jet
+Ancestral Recall
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Words of War.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Words of War.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Words of War)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Words of War; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 17
