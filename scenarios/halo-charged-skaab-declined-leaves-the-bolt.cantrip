@@ -1,0 +1,49 @@
+# Halo-Charged Skaab: the same game as the Bolt scenario, but Bot1 chooses none ("you may"). The Bolt stays in the graveyard, so the
+# graveyard holds the Bolt, Memnite and Lotus... and the milled Bears and Island: five cards.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Halo-Charged Skaab
+Island
+Forest
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Halo-Charged Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Halo-Charged Skaab.Power = 4
+Bot2.Graveyard.Count = 3

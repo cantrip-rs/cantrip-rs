@@ -1,0 +1,47 @@
+# Halo-Charged Skaab: a milled card may be chosen. Bot2 draws on its turn and discards one card at cleanup (graveyard 3: one discard, two milled). Bot1 keeps its first Lightning Bolt in hand (never cast), and the second Bolt is the
+# card the Skaab's mill puts into the graveyard. Bot1 chooses that milled Bolt, which goes on top of the library. The Bolt in hand stays.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Halo-Charged Skaab
+Island
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Halo-Charged Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Forest
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Halo-Charged Skaab.Power = 4
+Bot2.Graveyard.Count = 3

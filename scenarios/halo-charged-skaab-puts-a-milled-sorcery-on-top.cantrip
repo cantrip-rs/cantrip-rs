@@ -1,0 +1,55 @@
+# Halo-Charged Skaab: "you may put an instant, sorcery, or battle card from your graveyard on top of your library". Bot1's graveyard
+# holds a Lightning Bolt, a Memnite and a Black Lotus from before and the Raise Dead and Island just milled. The Memnite and the Island
+# are refused, and so are the Bolt and the Raise Dead together ("an ... card" is one). Bot1 puts the milled Raise Dead on top and
+# draws it on turn 5.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Memnite
+Lightning Bolt
+Black Lotus
+Halo-Charged Skaab
+Island
+Forest
+Raise Dead
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Halo-Charged Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Island)
+! Bot1.Choose(Lightning Bolt; Raise Dead)
+Bot1.Choose(Raise Dead)
+? Bot1.Graveyard.Count = 4
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Raise Dead
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Halo-Charged Skaab.Power = 4
