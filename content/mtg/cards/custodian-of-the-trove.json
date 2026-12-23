@@ -1,0 +1,11 @@
+{
+  "name": "Custodian of the Trove",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Defender\nThis creature enters tapped.",
+  "keywords": [
+    "Defender"
+  ]
+}
