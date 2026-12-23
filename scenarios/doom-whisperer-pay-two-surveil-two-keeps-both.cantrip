@@ -1,0 +1,59 @@
+# Doom Whisperer {3}{B}{B}, 6/6 flying trample: "Pay 2 life: Surveil 2." Turn 5 five sources pay for it (Mox Jet, Mox Ruby, two Swamps,
+# a Mountain). The draw on turn 3 is the Forest (8) and on turn 5 the Plains (9), so the surveil sees the Island (10) and Swamp (11).
+# Both stay on top: life 20 - 2 = 18, library 24 - 7 - 2 = 15 (CR 701.25a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Mountain
+Mountain
+Doom Whisperer
+Forest
+Plains
+Island
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Doom Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Doom Whisperer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Swamp | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Library.Top = Island
+Bot1.Library.Count = 15
+Bot1.Battlefield.Doom Whisperer.Keywords = Flying; Trample
