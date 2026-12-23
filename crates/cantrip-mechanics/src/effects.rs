@@ -2204,10 +2204,20 @@ pub fn search_for_a_basic_plains_card(g: &mut dyn Game, item: &StackItem) -> Res
     Ok(())
 }
 
+/// "As this permanent enters, choose a card name." (CR 614.12a, 201.3): any card's name, a land's too, recorded as the entering
+/// object's chosen name, for its other text to refer to (`GameState::chosen_card`). Gideon's Intervention and Runed Halo print it.
+pub fn as_this_enters_choose_a_card_name(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    enters_with_a_chosen_name(g, entering, NameKind::ANY)
+}
+
 /// "As this permanent enters, choose a nonland card name." (CR 614.12a, 201.3): recorded as the entering object's chosen name,
 /// for its other text to refer to (`GameState::chosen_card`). Kai Winn, Faithless Leader and Skyseer's Chariot print it.
 pub fn as_this_enters_choose_a_nonland_card_name(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let ask = RequestKind::ChooseName { source: entering.object, looked_at: Vec::new(), suggestion: None, kind: NameKind::NONLAND };
+    enters_with_a_chosen_name(g, entering, NameKind::NONLAND)
+}
+
+fn enters_with_a_chosen_name(g: &mut dyn Game, entering: &mut Entering, kind: NameKind) -> Result<(), Suspend> {
+    let ask = RequestKind::ChooseName { source: entering.object, looked_at: Vec::new(), suggestion: None, kind };
     if let Answer::Name(name) = g.ask(entering.controller, ask)? {
         entering.chosen_card = name;
     }
@@ -4068,6 +4078,36 @@ pub fn this_gains_hexproof_then_tap(g: &mut dyn Game, item: &StackItem) -> Resul
 pub fn becomes_subtype_until_end_of_turn(g: &mut dyn Game, source: ObjectId, target: ObjectId, subtype: Subtype) {
     let subtype = g.words(source).subtype(subtype);
     g.add_effect(source, target, EffectKind::AddSubtype(subtype), Duration::EndOfTurn);
+}
+
+/// "If this permanent is an enchantment" (CR 603.4), as a triggered ability's condition: as it is now, or as it last was on the
+/// battlefield once it has left (CR 608.2h). Opal Guardian and Opal Titan print it.
+pub fn this_is_an_enchantment(q: &dyn Query, asker: &Asker) -> bool {
+    q.chars(asker.source).is(CardType::Enchantment)
+}
+
+/// "This enchantment becomes a [power]/[toughness] [creature type] creature with [keywords and protection from colors]" (CR 205.1a,
+/// 611.2a, 613.1d, 613.1f, 613.4b), with no end: creature is its only card type from then on, so it is an enchantment no longer,
+/// its supertypes and the abilities it has stay, and its color is unchanged. The creature type is read through the words of its
+/// own text (CR 612); `protection` is the colors as they are now. Nothing if it has left the battlefield (CR 400.7). Opal Guardian
+/// and Opal Titan print it.
+pub fn this_becomes_only_a_creature(g: &mut dyn Game, item: &StackItem, creature_type: Subtype, (power, toughness): (i32, i32), keywords: Keywords, protection: ColorSet) {
+    let this = item.object;
+    if !crate::targets::permanent(g, this) {
+        return;
+    }
+    let creature_type = g.words(this).subtype(creature_type);
+    instruction(g, |g| {
+        for kind in [
+            EffectKind::SetTypes(TypeSet::of(&[CardType::Creature])),
+            EffectKind::SetCreatureType(creature_type),
+            EffectKind::SetPt(power, toughness),
+            EffectKind::AddKeywords(keywords),
+            EffectKind::Protection(protection),
+        ] {
+            g.add_effect(this, this, kind, Duration::Indefinite);
+        }
+    });
 }
 
 /// "Put `COUNTERS` +1/+1 counters on target creature. It gains [keywords] until end of turn" (CR 122.1, 611.2a, 608.2c): the first
