@@ -1,0 +1,50 @@
+# Swarm Guildmage (2/2, {B}{G}): "{1}{G}, {T}: You gain 2 life." Cast on turn 3 with Swamp and Forest; on turn 5 Forest and Plains pay for
+# the life gain (Bot1 goes 20 to 22). The Guildmage is tapped, so the ability is refused again the same turn.
+[Bot1 Deck]
+Swamp
+Forest
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Swarm Guildmage
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Swarm Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Swarm Guildmage.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+! Bot1.Battlefield.Swarm Guildmage.Activate(Ability: #2; Cost: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+
+[Expect]
+Turn = 7
+Bot1.Life = 22

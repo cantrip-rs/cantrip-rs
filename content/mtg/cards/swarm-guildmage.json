@@ -1,0 +1,8 @@
+{
+  "name": "Swarm Guildmage",
+  "manaCost": "{B}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{4}{B}, {T}: Creatures you control get +1/+0 and gain menace until end of turn. (They can't be blocked except by two or more creatures.)\n{1}{G}, {T}: You gain 2 life."
+}
