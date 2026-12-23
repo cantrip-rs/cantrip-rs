@@ -1,0 +1,28 @@
+# Minamo Scrollkeeper: "Defender" (CR 702.3b). On turn 3 it is untapped and under Bot1's control since turn 1, and an attack
+# with it is refused; the Memnite beside it attacks for 1.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Minamo Scrollkeeper
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Minamo Scrollkeeper.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Minamo Scrollkeeper > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Minamo Scrollkeeper.Tapped = false

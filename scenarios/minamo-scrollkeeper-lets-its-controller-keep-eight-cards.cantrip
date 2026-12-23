@@ -1,0 +1,33 @@
+# Minamo Scrollkeeper: "Your maximum hand size is increased by one" (CR 402.2, 613.11): Bot1 ends turn 9 with eight cards and
+# discards none; the ninth, drawn on turn 11, is discarded in that turn's cleanup step (CR 514.1). Bot2, who has drawn as many,
+# keeps seven. {1}{U} is paid exactly.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Minamo Scrollkeeper
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Minamo Scrollkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T10 Bot2.Main1]
+? Bot1.Hand.Count = 8
+? Bot1.Graveyard.Count = 0
+[T11 Bot1.Main1]
+? Bot1.Hand.Count = 9
+? Bot2.Hand.Count = 7
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Graveyard.Count = 1
