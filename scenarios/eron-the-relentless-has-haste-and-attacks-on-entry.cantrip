@@ -1,0 +1,37 @@
+# Eron the Relentless has haste (CR 702.10): cast on turn 1 with five Mox Rubies, it attacks the same turn. Bot2 has no blockers, so Bot2 goes from 20 to 15 life.
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Eron the Relentless
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Ruby#5.Activate
+Bot1.Hand.Eron the Relentless.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Eron the Relentless > Bot2)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[Expect]
+Turn = 2
+Bot2.Life = 15
+Bot1.Battlefield.Eron the Relentless.Tapped = true
