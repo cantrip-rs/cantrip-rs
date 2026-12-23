@@ -1,0 +1,56 @@
+# Same board as the paid scenario, but Bot1 declines the {B} payment when Brush with Death gains life. Veinwitch Coven's trigger
+# does nothing: Llanowar Elves stays in the graveyard, so Bot1's hand is empty and the graveyard holds the Elves too (6 cards).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Llanowar Elves
+Lightning Bolt
+Veinwitch Coven
+Brush with Death
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Veinwitch Coven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Brush with Death.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield = Veinwitch Coven
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 6

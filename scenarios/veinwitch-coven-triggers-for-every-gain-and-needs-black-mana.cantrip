@@ -1,0 +1,60 @@
+# "Whenever you gain life" is every time, not only the first of a turn. Radiant Fountain's 2 life: Black Lotus, no creature card, is
+# refused, Grizzly Bears is chosen and {B} from Mox Jet returns it. Zuran Orb's 2 life on the same turn trigger again, but the Fountain's
+# {C} cannot pay {B}, so Llanowar Elves stays. Bot2's own
+# gain on turn 2 triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Black Lotus
+Veinwitch Coven
+Zuran Orb
+Radiant Fountain
+Mox Jet
+Island x20
+Grizzly Bears
+Llanowar Elves
+
+[Bot2 Deck]
+Radiant Fountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears; Llanowar Elves)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Veinwitch Coven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Radiant Fountain.Play
+! Bot1.Target(Black Lotus)
+Bot1.Target(Grizzly Bears)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Hand = Grizzly Bears
+Bot1.Battlefield.Radiant Fountain.Activate
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Radiant Fountain)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+[T2 Bot2.Main1]
+Bot2.Hand.Radiant Fountain.Play
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Life = 24
+Bot1.Hand = Grizzly Bears

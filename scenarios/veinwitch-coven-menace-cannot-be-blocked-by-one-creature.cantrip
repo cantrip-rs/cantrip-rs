@@ -1,0 +1,43 @@
+# Veinwitch Coven has menace: on turn 3 Bot2's lone Llanowar Elves cannot block it alone, so the block is refused and the
+# 3 damage goes through (20 to 17). Without menace the single Elves block would be legal.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Veinwitch Coven
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Veinwitch Coven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Veinwitch Coven > Bot2)
+! Bot2.Block(Llanowar Elves > Veinwitch Coven)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Black Lotus; Black Lotus; Veinwitch Coven
+Bot2.Life = 17
