@@ -1,0 +1,6 @@
+{
+  "name": "Absolute Grace",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "All creatures have protection from black."
+}

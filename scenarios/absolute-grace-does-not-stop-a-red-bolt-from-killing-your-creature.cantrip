@@ -1,0 +1,43 @@
+# Absolute Grace (protection from black) is no protection from red: Bot2's Lightning Bolt targets Savannah Lions on turn 4, which has
+# protection from black only, so the Bolt resolves and the Lions die (CR 702.16b does not apply to red).
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Absolute Grace
+Plains
+Plains
+Plains
+Island x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Absolute Grace.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = Black
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Savannah Lions
