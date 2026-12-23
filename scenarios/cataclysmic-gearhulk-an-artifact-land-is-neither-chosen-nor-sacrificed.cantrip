@@ -1,0 +1,45 @@
+# Cataclysmic Gearhulk: "from among the nonland permanents they control": Darksteel Citadel is an artifact, but a land, so it is
+# refused as Bot2's artifact and is not sacrificed either (the ruling). Bot2 keeps one of two Gleemoxen beside it.
+
+[Bot1 Deck]
+Plains
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Cataclysmic Gearhulk
+Island x12
+
+[Bot2 Deck]
+Darksteel Citadel
+Gleemox
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Cataclysmic Gearhulk.Cast
+Bot1.Choose(Gleemox#1)
+! Bot2.Choose(Darksteel Citadel)
+Bot2.Choose(Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Darksteel Citadel; Gleemox
+Bot2.Graveyard = Gleemox
