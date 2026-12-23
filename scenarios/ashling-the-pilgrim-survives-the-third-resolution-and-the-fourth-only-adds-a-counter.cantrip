@@ -1,0 +1,88 @@
+# Ashling the Pilgrim with Glorious Anthem and Holy Strength is 3/4 without counters, so it survives its third resolution with
+# 3 damage, as Bot2's Tree of Redemption does. The fourth resolution of the turn is not the third: it puts one +1/+1 counter on
+# Ashling and deals nothing.
+
+[Bot1 Deck]
+Ashling the Pilgrim
+Mountain
+Mox Ruby
+Black Lotus x3
+Glorious Anthem
+Holy Strength
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Tree of Redemption
+Black Lotus
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashling the Pilgrim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Tree of Redemption.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Ashling the Pilgrim)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Battlefield.Ashling the Pilgrim.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashling the Pilgrim.Damage = 3
+? Bot1.Battlefield.Ashling the Pilgrim.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Tree of Redemption.Damage = 3
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ashling the Pilgrim.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ashling the Pilgrim.Damage = 3
+Bot2.Battlefield.Tree of Redemption.Damage = 3
+Bot1.Life = 17
+Bot2.Life = 17
