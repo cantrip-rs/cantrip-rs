@@ -1,0 +1,6 @@
+{
+  "name": "Tempered in Solitude",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control attacks alone, exile the top card of your library. You may play that card this turn."
+}

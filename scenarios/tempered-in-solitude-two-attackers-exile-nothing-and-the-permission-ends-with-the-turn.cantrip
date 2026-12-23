@@ -1,0 +1,42 @@
+# Tempered in Solitude: "Whenever a creature you control attacks alone" and "You may play that card this turn." On turn 3
+# two Memnites attack together, so neither attacks alone and nothing is exiled. On turn 5 one attacks and a Lightning Bolt
+# is exiled. On turn 7 that Bolt can't be cast, though the Mountain could pay for it.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Tempered in Solitude
+Memnite
+Memnite
+Island x4
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tempered in Solitude.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Memnite#1; Memnite#2 > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Exile.Count = 0
+? Bot2.Life = 18
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Memnite#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T7 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Bolt
