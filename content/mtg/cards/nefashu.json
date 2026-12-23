@@ -1,0 +1,8 @@
+{
+  "name": "Nefashu",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Zombie Mutant",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, up to five target creatures each get -1/-1 until end of turn."
+}

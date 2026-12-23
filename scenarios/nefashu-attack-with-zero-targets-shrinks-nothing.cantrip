@@ -1,0 +1,53 @@
+# Nefashu: "up to five target creatures" may be zero. With no target chosen on the attack trigger, nothing is shrunk: Bot2's Ornithopter (0/2)
+# stays 0/2 on turn 13 (CR 601.2c, 603.2). The library is listed top first, as in the one-target scenario.
+
+[Bot1 Deck]
+Swamp x6
+Nefashu
+Swamp x23
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Hand.Nefashu.Cast
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Nefashu > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Life = 15
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2
