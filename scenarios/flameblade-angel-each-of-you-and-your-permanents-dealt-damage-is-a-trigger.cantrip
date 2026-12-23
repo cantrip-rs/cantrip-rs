@@ -1,0 +1,58 @@
+# Flameblade Angel: "deals damage to you or a permanent you control" (CR 603.2c; the card's ruling): dealt to both at once, it triggers
+# twice. Bot2's Rampaging Raptor (4/4 trample) attacks on turn 2 and Bot1's Memnite blocks: 1 to Memnite, which dies, and 3 to Bot1 (20 to
+# 17). Bot1 accepts both: the Raptor's controller, Bot2, is dealt 1 twice (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Memnite
+Flameblade Angel
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Rampaging Raptor
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flameblade Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Rampaging Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Rampaging Raptor > Bot1)
+Bot1.Block(Memnite > Rampaging Raptor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 18
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Rampaging Raptor.Damage = 1
