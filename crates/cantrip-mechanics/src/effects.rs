@@ -2263,6 +2263,12 @@ pub fn scry_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     scry(g, item, 2)
 }
 
+/// "Scry 1" (CR 701.22) for the ability's controller, as a function the ability takes whole: `scry_two` with one. Sigiled
+/// Starfish ("{T}: Scry 1"), Geist of the Archives (at your upkeep) and Reaper of the Wilds (another creature dies) print it.
+pub fn scry_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    scry(g, item, 1)
+}
+
 /// "Flip a coin until you lose a flip" (CR 705.1, 705.2) for the ability's controller: the controller flips one coin after another
 /// and stops at the first flip they lose. Each flip they win is its own event, so "whenever a player wins a coin flip" triggers
 /// once for each (CR 603.2, 705.2). Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos print it.
