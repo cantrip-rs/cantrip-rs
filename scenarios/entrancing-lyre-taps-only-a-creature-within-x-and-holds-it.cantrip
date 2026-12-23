@@ -1,0 +1,72 @@
+# Entrancing Lyre's {X}, {T} with X = 2 on turn 3: Bot2's Mox Pearl, no creature, is refused and Savannah Lions (power 2) are tapped (CR
+# 107.3a, 601.2b-c). Bot1 leaves the Lyre tapped on turn 5, so the Lions stay tapped on turns 4 and 6, and untaps it on turn 7. With X = 1
+# the Lions are refused and Spectral Sailor (power 1) is tapped. On turn 8 the Lions untap, for the Lyre has been untapped since, and the
+# Sailor doesn't (CR 502.3, 611.2b).
+[Bot1 Deck]
+Entrancing Lyre
+Mox Pearl
+Mox Sapphire
+Island x20
+[Bot2 Deck]
+Savannah Lions
+Spectral Sailor
+Memnite
+Mox Pearl
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Entrancing Lyre.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Entrancing Lyre.Activate(X: 2)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Entrancing Lyre.Tapped = true
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+? Bot2.Battlefield.Spectral Sailor.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Entrancing Lyre.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Accept
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Entrancing Lyre.Tapped = false
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Entrancing Lyre.Activate(X: 1)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot2.Battlefield.Spectral Sailor)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+[Expect]
+Bot2.Battlefield.Spectral Sailor.Tapped = true
+Bot2.Battlefield.Savannah Lions.Tapped = false

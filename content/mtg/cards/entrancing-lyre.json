@@ -1,0 +1,6 @@
+{
+  "name": "Entrancing Lyre",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "You may choose not to untap this artifact during your untap step.\n{X}, {T}: Tap target creature with power X or less. It doesn't untap during its controller's untap step for as long as this artifact remains tapped."
+}
