@@ -1,0 +1,68 @@
+# Fin-Clade Fugitives can't be blocked by creatures with power 2 or less (CR 509.1b): Grizzly Bears (2/2) is refused,
+# Centaur Courser (3/3) blocks. Once it has blocked, the Courser losing power doesn't unblock the Fugitives (the
+# ruling): Turn to Frog makes it 1/1 and Bot2 still takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Fin-Clade Fugitives
+Turn to Frog
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Centaur Courser
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fin-Clade Fugitives.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fin-Clade Fugitives > Bot2)
+! Bot2.Block(Grizzly Bears > Fin-Clade Fugitives)
+Bot2.Block(Centaur Courser > Fin-Clade Fugitives)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Turn to Frog.Cast(Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Centaur Courser.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Centaur Courser; Black Lotus
+Bot1.Battlefield.Fin-Clade Fugitives.Damage = 1
