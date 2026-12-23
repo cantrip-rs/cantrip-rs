@@ -1,0 +1,51 @@
+# Ornery Dilophosaur (2/2, {3}{G}, deathtouch): "Whenever this creature attacks, if you control a creature with power 4 or greater, it gets +2/+2 until end
+# of turn." Eel-Hounds (power 4) is on the battlefield as Dilophosaur attacks, so the trigger goes on the stack. Bot2 answers with Lightning Bolt on
+# Eel-Hounds (4/2): it dies, and on resolution the condition is false, so Dilophosaur stays 2/2 and Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Ornery Dilophosaur
+Eel-Hounds
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornery Dilophosaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eel-Hounds.Cast
+Bot1.Attack(Ornery Dilophosaur > Bot2)
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eel-Hounds)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Ornery Dilophosaur.Power = 2
+Bot1.Battlefield.Ornery Dilophosaur.Toughness = 2
+Bot1.Battlefield.Eel-Hounds = (absent)
