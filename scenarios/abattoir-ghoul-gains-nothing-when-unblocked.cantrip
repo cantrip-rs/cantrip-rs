@@ -1,0 +1,45 @@
+# Abattoir Ghoul attacks on turn 4 with no blocker: its damage goes to the player, not to a creature, so no creature dealt damage dies and
+# nothing is gained. Bot2 goes 20 to 17 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Abattoir Ghoul
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Akrasan Squire
+Plains x21
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abattoir Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Abattoir Ghoul > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Abattoir Ghoul.Keywords = FirstStrike

@@ -1,0 +1,41 @@
+# Bot2's Memnite wears Holy Strength (+1/+2), so it is a 2/3 as it blocks Abattoir Ghoul and dies to 3 first-strike
+# damage. Bot1 gains 3, the toughness it last had on the battlefield (20 to 23), not its printed 1.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Abattoir Ghoul
+Swamp x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Abattoir Ghoul.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Abattoir Ghoul > Bot2)
+Bot2.Block(Memnite > Abattoir Ghoul)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Graveyard = Holy Strength; Memnite

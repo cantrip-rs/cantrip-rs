@@ -1,0 +1,51 @@
+# Abattoir Ghoul (3/2 first strike) is cast on turn 1 with Swamp and Black Lotus (black). On turn 4 it attacks and Bot2's Akrasan Squire (1/1)
+# blocks; first strike kills the Squire, so Bot1 gains the Squire's toughness, 1 (20 to 21).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Abattoir Ghoul
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Akrasan Squire
+Plains x21
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abattoir Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Akrasan Squire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Abattoir Ghoul > Bot2)
+Bot2.Block(Akrasan Squire > Abattoir Ghoul)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
