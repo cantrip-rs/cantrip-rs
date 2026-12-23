@@ -1,0 +1,51 @@
+# Planeswalker's Fury, "{3}{R}: Target opponent reveals a card at random from their hand. This enchantment deals damage
+# equal to that card's mana value to that player" (CR 701.9b, 202.3). Bot1 may not target itself. Of Bot2's seven cards
+# the third is revealed: Hill Giant, mana value 4. Bot2 goes from 20 to 16 and keeps the card.
+
+[Bot1 Deck]
+Black Lotus
+Planeswalker's Fury
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island
+Lightning Bolt
+Hill Giant
+Counterspell
+Murder
+Force of Will
+Shock
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Planeswalker's Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Planeswalker's Fury.Activate(Bot1)
+Bot1.Battlefield.Planeswalker's Fury.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Hill Giant
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot2.Hand.Count = 7
