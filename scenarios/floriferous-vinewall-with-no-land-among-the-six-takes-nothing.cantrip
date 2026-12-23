@@ -1,0 +1,36 @@
+# Floriferous Vinewall: none of the top six is a land, so Bot1 takes nothing and all six go to the bottom; the library keeps its nine cards.
+
+[Bot1 Deck]
+Floriferous Vinewall
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Mox Ruby
+Serra Angel
+Hill Giant
+Memnite
+Lightning Bolt
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Floriferous Vinewall.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Grizzly Bears; Mox Ruby; Serra Angel; Hill Giant; Memnite; Lightning Bolt)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 9
