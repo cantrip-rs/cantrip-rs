@@ -1,0 +1,32 @@
+# Geist of Saint Traft decoy: on turn 3 Geist stays home, so its attack trigger does not happen. No Angel token is made and Bot2 stays at 20.
+# Bot1's battlefield holds two Moxen, the Island and Geist: four permanents, and Geist is untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Island
+Geist of Saint Traft
+Plains x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Geist of Saint Traft.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Geist of Saint Traft.Tapped = false

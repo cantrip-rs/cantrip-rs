@@ -1,0 +1,39 @@
+# Geist of Saint Traft ({1}{W}{U}, 2/2, hexproof): "Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with
+# flying that's tapped and attacking. Exile that token at end of combat." Turn 1 Bot1 casts Geist with Mox Pearl (W), an Island (U) and Mox Jet (B, for the generic). Turn 3 Geist attacks Bot2, which has no creatures: the Angel enters tapped and attacking, so Bot2 takes 2 + 4 (to 14). At end
+# of combat the Angel is exiled, so after combat Bot1 has four permanents: two Moxen, the Island and Geist.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Island
+Geist of Saint Traft
+Plains x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Geist of Saint Traft.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Attack(Geist of Saint Traft > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel Token.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Geist of Saint Traft.Tapped = true
+Bot1.Battlefield.Geist of Saint Traft.Keywords = Hexproof
