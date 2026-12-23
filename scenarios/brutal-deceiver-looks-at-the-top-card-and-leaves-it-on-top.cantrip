@@ -1,0 +1,43 @@
+# Brutal Deceiver's {1} ability, paid by Mox Jet on turn 3, looks at the Mountain on top of the library. The card is looked at, not
+# revealed, and stays on top. The Deceiver stays a 2/2, since no land was revealed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Brutal Deceiver
+Mountain
+Plains
+Forest
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Brutal Deceiver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Brutal Deceiver.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Looked = Mountain
+Bot1.Revealed = (absent)
+Bot1.Library.Top = Mountain
+Bot1.Battlefield.Brutal Deceiver.Power = 2
