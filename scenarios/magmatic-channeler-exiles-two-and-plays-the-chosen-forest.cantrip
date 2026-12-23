@@ -1,0 +1,41 @@
+# Magmatic Channeler: "{T}, discard a card: exile the top two cards; choose one; you may play it this turn". On turn 3 Bot1 discards
+# Plains, exiles Forest and Grizzly Bears, chooses the Forest and plays it as its land drop. Grizzly Bears stays exiled for good.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Magmatic Channeler
+Plains
+Island
+Island
+Island
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magmatic Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magmatic Channeler.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Exile.Forest.Play
+
+[Expect]
+Bot1.Graveyard = Plains
+Exile = Grizzly Bears
+Bot1.Battlefield.Magmatic Channeler.Tapped = true
