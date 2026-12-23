@@ -937,16 +937,18 @@ impl TargetSpec {
     /// opponent of the controller (CR 601.2c, 115.1), at most one target each, in seat order. It is not valid inside a mode (a modal slot reads a `max` above 1 as a range). The slot for an opponent
     /// is asked about `Query::slot_opponent` (as is the opponent who chooses a slot of an opponent's choice,
     /// `TargetSpec::opponent_chooses`), and an opponent who has left the game keeps their slot, with nothing to
-    /// choose, so the others keep their places (CR 800.4a). Its `min` is 0.
+    /// choose, so the others keep their places (CR 800.4a). A `min` of 0 is "up to one target ..."; a `min` of 1 is "for each
+    /// opponent, target ...", which must choose for every opponent who has a legal target, and passes over one who has none.
     pub const EACH_OPPONENT: u32 = u32::MAX - 2;
 
     /// A bound of `if_paid` that is this is the slot's own `min` or `max` and one more for each time the spell was kicked:
     /// "choose another target for each time this spell was kicked" (CR 702.33d, 601.2c, `another_for_each_kick`).
     pub const ANOTHER_EACH: u32 = u32::MAX - 1;
 
-    /// Whether a legal target must exist to announce at all (CR 601.2c): a counted slot may be of zero.
+    /// Whether a legal target must exist to announce at all (CR 601.2c): a counted slot may be of zero, and one for each
+    /// opponent (`EACH_OPPONENT`) passes over those with no legal target.
     pub const fn required(&self) -> bool {
-        self.min > 0 && self.min != TargetSpec::COUNTED
+        self.min > 0 && self.min != TargetSpec::COUNTED && self.max != TargetSpec::EACH_OPPONENT
     }
 
     /// The slot as it is chosen for a spell or source whose optional additional cost was paid `paid` times (a kicker's
