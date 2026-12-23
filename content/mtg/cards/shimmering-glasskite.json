@@ -1,0 +1,11 @@
+{
+  "name": "Shimmering Glasskite",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.",
+  "keywords": [
+    "Flying"
+  ]
+}

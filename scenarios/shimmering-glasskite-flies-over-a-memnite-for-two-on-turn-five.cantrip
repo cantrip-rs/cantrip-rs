@@ -1,0 +1,48 @@
+# Shimmering Glasskite has flying (CR 702.9b): Bot2's Memnite may not block it. Bot1 casts the Glasskite on turn 3 with four mana (two Islands,
+# Mox Sapphire, Mox Jet; {3}{U}); on turn 5 it attacks, the Memnite block is refused, and its 2 power goes through (20 to 18).
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Jet
+Shimmering Glasskite
+Island x15
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Shimmering Glasskite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Shimmering Glasskite > Bot2)
+! Bot2.Block(Memnite > Shimmering Glasskite)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Shimmering Glasskite.Power = 2
