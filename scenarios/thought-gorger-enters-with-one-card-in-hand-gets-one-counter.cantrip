@@ -1,0 +1,64 @@
+# Thought Gorger: the Bolt is cast on turn 1, so on turn 5 the only card left in hand when Thought Gorger enters is an Island. Its
+# enters ability puts one +1/+1 counter on it (3/3) and discards that Island; the graveyard holds the Bolt and the Island (two cards).
+# Bot2 takes three from the Bolt (20 -> 17). A one-card hand must still count and discard.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Thought Gorger
+Lightning Bolt
+Swamp
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thought Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Life = 17
+Bot1.Battlefield.Thought Gorger.Power = 3
+Bot1.Battlefield.Thought Gorger.Toughness = 3
