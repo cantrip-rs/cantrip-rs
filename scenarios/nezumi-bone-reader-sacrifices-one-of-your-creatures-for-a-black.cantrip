@@ -1,0 +1,52 @@
+# Nezumi Bone-Reader costs {1}{B} and its ability {B} and a creature. Two moxen that are not black refuse both; with Mox Jet the
+# cast is exact, and with a Swamp the ability is. The cost takes a creature of Bot1's only: not Mox Pearl, not Bot2's
+# Ornithopter. Bot1 is a legal target and chooses the card.
+[Bot1 Deck]
+Nezumi Bone-Reader
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Swamp
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Nezumi Bone-Reader.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nezumi Bone-Reader.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Battlefield.Nezumi Bone-Reader.Activate(Bot1; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nezumi Bone-Reader.Activate(Bot1)
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Bot1.Graveyard = Shock; Memnite
+? Bot1.Hand = Unsummon
+? Turn = 3
