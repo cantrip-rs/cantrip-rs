@@ -1,0 +1,40 @@
+# Disruptive Student's {T} can counter any spell, a creature spell too (CR 115.1, 602.2). On turn 4 Bot2 casts a 0-cost
+# Ornithopter, Bot1 taps the Student, and Bot2 pays {1} with its Mountain: the Ornithopter resolves onto Bot2's battlefield.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Disruptive Student
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Disruptive Student.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Disruptive Student.Activate(Stack.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.PayCost
+? Bot2.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
