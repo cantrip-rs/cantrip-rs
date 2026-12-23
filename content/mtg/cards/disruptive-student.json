@@ -1,0 +1,8 @@
+{
+  "name": "Disruptive Student",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Counter target spell unless its controller pays {1}."
+}
