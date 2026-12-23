@@ -1,0 +1,63 @@
+# Splintering Wind: the token's leaving for any reason is what it triggers on (CR 603.6c). Bot2 kills the Splinter with
+# Shock on turn 4: 1 damage to Bot1 and to each creature Bot1 controls, all at once, so its Memnite (1/1) dies and its
+# Yoked Ox (0/4) is marked with 1; Bot2's Ornithopter (0/2) isn't Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Splintering Wind
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Yoked Ox
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Splintering Wind.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Splintering Wind.Activate(Bot1.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Splinter Token)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Life = 20
