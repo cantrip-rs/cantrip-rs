@@ -1,0 +1,8 @@
+{
+  "name": "Pulsemage Advocate",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Return three target cards from an opponent's graveyard to their hand. Return target creature card from your graveyard to the battlefield."
+}
