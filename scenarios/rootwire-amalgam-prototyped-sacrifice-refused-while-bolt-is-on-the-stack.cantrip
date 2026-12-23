@@ -1,0 +1,67 @@
+# Rootwire Amalgam prototyped for {1}{G} is a 2/3. On turn 3 Mountain R casts Lightning Bolt at Bot2; while the Bolt is on the stack the
+# sacrifice ability is refused (it is sorcery speed, CR 602.5d / 117.1a: needs an empty stack in your main phase). After the Bolt resolves
+# the same activation is allowed: Forest G, Mox Emerald G, Ruby R, Sapphire U, Jet B pay {3}{G}{G} and make a 6/6 Golem with haste.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Rootwire Amalgam
+Mountain
+Lightning Bolt
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rootwire Amalgam.Cast(Ability: Prototype)
+? Stack.Rootwire Amalgam.ManaValue = 2
+? Stack.Rootwire Amalgam.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rootwire Amalgam.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+! Bot1.Battlefield.Rootwire Amalgam.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Stack.Count = 0
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rootwire Amalgam.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Forest; Golem Token; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Golem Token.Power = 6
+Bot1.Battlefield.Golem Token.Toughness = 6
+Bot1.Battlefield.Golem Token.Keywords = Haste
