@@ -1,0 +1,57 @@
+# Rakdos Firewheeler: its enters trigger targets Bot2 and Bot2's Memnite. Bot1 pays {B}{B}{R}{R} with Swamp, Mox Jet, Mountain and
+# Mox Ruby on turn 4. Bot2 takes 2 and goes to 18, the Memnite dies, and Bot3 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Rakdos Firewheeler
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x19
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Firewheeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield = Swamp; Mountain; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire; Rakdos Firewheeler
+Bot2.Battlefield = Island

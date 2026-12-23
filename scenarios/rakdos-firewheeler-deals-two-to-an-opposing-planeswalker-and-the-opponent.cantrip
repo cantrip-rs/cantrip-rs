@@ -1,0 +1,74 @@
+# Rakdos Firewheeler: "up to one target creature or planeswalker" may be a planeswalker. Bot2 casts Tezzeret, Cruel Captain (loyalty 4) on
+# turn 2 with a Mountain and both Moxen. Bot3 casts Memnite on turn 3. Firewheeler's enters trigger targets Bot2 (2 damage: 20 to 18) and
+# Tezzeret (2 damage: loyalty 4 to 2). Bot3's Memnite is not targeted and stays.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Rakdos Firewheeler
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Tezzeret, Cruel Captain
+Island x16
+
+[Bot3 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Tezzeret, Cruel Captain.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Firewheeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Tezzeret, Cruel Captain)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield = Swamp; Mountain; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire; Rakdos Firewheeler
+Bot2.Battlefield = Mountain; Mox Jet; Mox Ruby; Tezzeret, Cruel Captain
+Bot2.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 2
+Bot3.Battlefield = Memnite
