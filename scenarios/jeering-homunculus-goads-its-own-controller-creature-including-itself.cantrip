@@ -1,0 +1,21 @@
+# Jeering Homunculus: "target creature" is any creature, not only an opponent's (CR 115.1), and the trigger's source is on the battlefield
+# when it targets, so it may target itself. It is the only creature there is, so it is the target without a choice; Bot1 accepts: the goad
+# is Bot1's.
+[Bot1 Deck]
+Black Lotus
+Jeering Homunculus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jeering Homunculus.Cast
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Jeering Homunculus.GoadedBy = Bot1
