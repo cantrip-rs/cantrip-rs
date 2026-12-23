@@ -1,0 +1,49 @@
+# Cream of the Crop: "Whenever a creature you control enters, you may look at the top X cards of your library, where X is that creature's
+# power." Alabaster Wall has power 0, so X is 0: it looks at nothing and is not even asked. Turn 3 casts the Wall; no question follows
+# (the refused accept checks that no question is waiting), and the library is unchanged beyond the turn-3 draw.
+
+[Bot1 Deck]
+Cream of the Crop
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Forest
+Alabaster Wall
+Forest
+Island
+Giant Growth
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cream of the Crop.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alabaster Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.Count = 7

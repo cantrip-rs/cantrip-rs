@@ -1,0 +1,47 @@
+# Cream of the Crop: X is the entering creature's power. Char-Rumbler enters with power -1, so there is no card to look at
+# (CR 107.1b) and no question; the library is as it was.
+
+[Bot1 Deck]
+Cream of the Crop
+Mox Sapphire
+Mox Ruby
+Forest
+Char-Rumbler
+Mountain
+Mox Pearl
+Mox Jet
+Giant Growth
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cream of the Crop.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Char-Rumbler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Char-Rumbler.Power = -1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Looked = (absent)
+Bot1.Library.Top = Giant Growth
+Stack.Count = 0

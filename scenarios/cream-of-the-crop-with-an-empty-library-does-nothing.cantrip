@@ -1,0 +1,32 @@
+# Cream of the Crop: Bot1's deck is seven cards, so its library is empty when Grizzly Bears enters. Bot1 may still say
+# yes to looking, but there is no card to look at.
+
+[Bot1 Deck]
+Cream of the Crop
+Grizzly Bears
+Black Lotus
+Forest x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cream of the Crop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Turn = 1
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Battlefield = Forest; Cream of the Crop; Grizzly Bears
