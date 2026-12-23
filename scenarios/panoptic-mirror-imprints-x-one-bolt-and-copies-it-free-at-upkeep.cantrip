@@ -1,0 +1,65 @@
+# Panoptic Mirror (CR 607.2a, 107.3, 603.2, 707.12): on turn 5 Bot1 taps six mana, casts the Mirror for {5} and activates it with X = 1 (the last
+# mana), exiling Lightning Bolt (mana value 1) from hand. Lightning Helix (mana value 2) is refused as the imprint. On turn 7 at the upkeep Bot1 copies
+# the exiled Bolt and casts the copy free at Bot2: 3 damage, Bot2 17. The Bolt card stays exiled (CR 707.10a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Panoptic Mirror
+Lightning Helix
+Mountain
+Forest
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Panoptic Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Panoptic Mirror.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Helix)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Life = 20
+Exile = Lightning Bolt
+Bot1.Hand.Count = 1
+Stack.Count = 0
