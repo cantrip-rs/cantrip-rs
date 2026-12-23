@@ -49,6 +49,9 @@ pub struct Chars {
     pub spell: bool,
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn.
     pub protection_colored_spells: bool,
+    /// Protection from multicolored (CR 702.16a): from objects that are two or more colors (CR 105.2b), which `has_protection`
+    /// and `protected_from` read like the others.
+    pub protection_multicolored: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
     /// Its "hexproof from [quality]" abilities (CR 702.11d). Each is a hexproof ability (702.11e): what takes hexproof away
@@ -334,6 +337,7 @@ impl Chars {
         protection_mana_value: None,
         spell: false,
         protection_colored_spells: false,
+        protection_multicolored: false,
         protection_everything: false,
         hexproof_from: HexproofFrom::NONE,
         must_attack: 0,
@@ -390,6 +394,7 @@ impl Chars {
         self.protection_mana_value = last.protection_mana_value;
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
+        self.protection_multicolored = last.protection_multicolored;
         self.protection_everything = last.protection_everything;
         self.hexproof_from = last.hexproof_from;
         self.must_attack = last.must_attack;
@@ -428,6 +433,7 @@ impl Chars {
             || !self.protection_creatures_without.is_empty()
             || self.protection_mana_value.is_some()
             || self.protection_colored_spells
+            || self.protection_multicolored
     }
 
     /// Whether its protection covers every source `controller` controls, whatever its characteristics: from everything (CR
@@ -453,6 +459,7 @@ impl Chars {
             || (source.is(CardType::Creature) && !self.protection_creatures_without.minus(source.subtypes).is_empty())
             || self.protection_mana_value.is_some_and(|least| mana_value() >= least)
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
+            || (self.protection_multicolored && source.colors.iter().count() >= 2)
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -510,6 +517,7 @@ impl Chars {
         self.protection_creatures_without = SubtypeSet::NONE;
         self.protection_mana_value = None;
         self.protection_colored_spells = false;
+        self.protection_multicolored = false;
         self.protection_everything = false;
         self.hexproof_from = HexproofFrom::NONE;
         self.must_attack = 0;

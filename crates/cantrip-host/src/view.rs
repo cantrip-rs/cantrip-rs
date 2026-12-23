@@ -1461,6 +1461,7 @@ impl<'a> Projector<'a> {
             given.protection_creatures_without = SubtypeSet::NONE;
             given.protection_mana_value = None;
             given.protection_colored_spells = false;
+            given.protection_multicolored = false;
             given.protection_everything = false;
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
                 match e.kind {
@@ -1471,6 +1472,7 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
                     EffectKind::ProtectionFromManaValueAtLeast(least) => given.protect_from_mana_value_at_least(least),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
+                    EffectKind::ProtectionFromMulticolored => given.protection_multicolored = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
                     EffectKind::ProtectionFromPlayer(p) => given.protection_players |= 1 << p.0,
                     _ => {}
@@ -2269,6 +2271,9 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     let mut words: Vec<String> = c.protection_colors().iter().map(|color| color.name().to_lowercase()).collect();
     if c.protection_colorless {
         words.push("colorless".to_string());
+    }
+    if c.protection_multicolored {
+        words.push("multicolored".to_string());
     }
     if c.protection_colored_spells {
         words.push("colored spells".to_string());
