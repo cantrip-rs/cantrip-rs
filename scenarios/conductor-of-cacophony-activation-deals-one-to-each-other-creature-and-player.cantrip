@@ -1,0 +1,76 @@
+# Conductor of Cacophony, cast on turn three with Black Lotus's black and a Swamp, has its {B} ability activated on turn five: 1 damage to each other
+# creature and each player. Bot2's Savannah Lions (2/1) dies, the Ornithopter takes 1 and survives, the Conductor itself is not dealt damage, and both players go to 19.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Swamp
+Conductor of Cacophony
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Conductor of Cacophony.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Conductor of Cacophony.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Conductor of Cacophony
+Bot1.Battlefield.Conductor of Cacophony.Damage = 0
+Bot1.Battlefield.Conductor of Cacophony.Counters.PlusOnePlusOne = 1
+Bot1.Life = 19
+Bot2.Battlefield = Plains; Ornithopter; Island
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Graveyard = Savannah Lions
+Bot2.Life = 19
