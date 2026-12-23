@@ -1,0 +1,23 @@
+# Bile Urchin: "Target player" may be its own controller. The same turn-1 line targets Bot1: Bot1 20 -> 19, Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Bile Urchin
+Swamp x5
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Battlefield.Bile Urchin.Activate(Ability: loses 1 life; Bot1)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Bile Urchin = (absent)
