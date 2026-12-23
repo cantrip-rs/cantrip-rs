@@ -1,0 +1,6 @@
+{
+  "name": "Aura Fracture",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice a land: Destroy target enchantment."
+}
