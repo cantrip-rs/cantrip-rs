@@ -1,0 +1,9 @@
+{
+  "name": "Banishment",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nWhen this enchantment enters, exile target nonland permanent an opponent controls and all other nonland permanents your opponents control with the same name as that permanent until this enchantment leaves the battlefield.",
+  "keywords": [
+    "Flash"
+  ]
+}
