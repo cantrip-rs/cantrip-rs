@@ -4046,7 +4046,7 @@ pub type FlashRule = fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool;
 pub type ActivationRule = fn(&dyn Query, &Asker, PlayerId, ObjectId, &ActivatedDef) -> bool;
 
 /// A permanent's standing rule about what its controller may play (CR 305.2, 305.1).
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy)]
 pub enum PlayRule {
     /// "You may play an additional land on each of your turns" (CR 305.2): Icetill Explorer.
     ExtraLandPlays(u8),
@@ -4075,6 +4075,10 @@ pub enum PlayRule {
     /// there when it resolves (the owner's ruling, as for Kess, Lier and Leonardo): Mikey & Don, Party Planners' "that
     /// creature enters with an additional +1/+1 counter on it". `None` for a rule with no such rider.
     LibraryTopSpells(fn(&dyn Query, &Asker, ObjectId) -> bool, Option<u8>),
+    /// "You may cast [spells that pass the filter] from the top of your library by [paying a cost] in addition to paying
+    /// their other costs" (CR 601.3, 118.8): Into the Pit's nonland permanent sacrificed. `LibraryTopSpells`, its filter
+    /// asked the same way, whose casts owe the cost besides the spell's own, as `GrantedWay::additional` is a granted way's.
+    LibraryTopSpellsFor(fn(&dyn Query, &Asker, ObjectId) -> bool, Cost),
     /// "You may play lands from the top of your library" (CR 305.1): Case of the Locked Hothouse, solved. Bolas's Citadel's
     /// `LibraryTop` includes it.
     LibraryTopLands,

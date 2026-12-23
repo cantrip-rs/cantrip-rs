@@ -100,12 +100,15 @@ impl Route {
     }
 
     /// A rule that lets `player` cast spells from the top of their library (CR 601.3), named by `g`: for life rather than its mana
-    /// cost (Bolas's Citadel, CR 118.9), or for its costs where the spell is one it allows (Mystic Forge). None for a rule that
-    /// lets lands alone be played.
-    fn library_top(q: &dyn Query, cards: &CardTable, player: PlayerId, g: Grant, rule: &PlayRule) -> Option<Route> {
+    /// cost (Bolas's Citadel, CR 118.9), or for its costs where the spell is one it allows (Mystic Forge), and what the
+    /// rule adds to them (Into the Pit, CR 118.8). None for a rule that lets lands alone be played.
+    fn library_top(q: &dyn Query, cards: &CardTable, player: PlayerId, g: Grant, rule: &'static PlayRule) -> Option<Route> {
         match rule {
             PlayRule::LibraryTop => Some(Route::permission(Some(g), PlayGrant { life_for_mana_value: true, ..PlayGrant::CAST })),
             PlayRule::LibraryTopSpells(f, _) => Some(Route { by: Some(g), allows: Allows::Top(play_rule_asker(q, cards, player, g), *f), ..Route::RULES }),
+            PlayRule::LibraryTopSpellsFor(f, cost) => {
+                Some(Route { by: Some(g), additional: cost, allows: Allows::Top(play_rule_asker(q, cards, player, g), *f), ..Route::RULES })
+            }
             _ => None,
         }
     }

@@ -237,6 +237,8 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
         PlayRule::LandsFromGraveyard => {
             rules.graveyard.push(Grant { object: source, ability });
         }
+        // Spells for a cost added to their own: a land is played, not cast (CR 305.1), and pays nothing.
+        PlayRule::LibraryTopSpellsFor(..) => {}
         PlayRule::LibraryTop | PlayRule::LibraryTopLands => {
             rules.top_lands.push(Grant { object: source, ability });
         }

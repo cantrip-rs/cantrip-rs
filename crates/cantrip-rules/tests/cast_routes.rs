@@ -150,6 +150,13 @@ static MANA_TOP: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+static COST_TOP: CardDef = CardDef {
+    name: "Route Library Cost Source",
+    types: TypeSet::of(&[CardType::Artifact]),
+    play_rules: &[PlayRule::LibraryTopSpellsFor(any_top_spell, Cost::sacrifice(1, route_sacrifice_filter))],
+    ..CardDef::BLANK
+};
+
 static PERMISSION_SOURCE: CardDef = CardDef { name: "Route Permission Source", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
 
 fn one_life(_: &dyn Query, _: &Asker, _: ObjectId, _: PlayerId) -> Option<Cost> {
@@ -644,6 +651,7 @@ fn table() -> &'static CardTable {
             &SPLIT,
             &LIFE_TOP,
             &MANA_TOP,
+            &COST_TOP,
             &PERMISSION_SOURCE,
             &FILLER,
             &GRANTOR_0,
@@ -819,6 +827,8 @@ fn resolve(game: &mut RulesGame) {
             }
             // The creature a harmonize cost taps (CR 702.180a, 601.2b): the first.
             RequestKind::TapToReduce { cards, .. } => Answer::Cards(vec![cards[0]]),
+            // What a sacrifice in the cost takes (CR 601.2h): the first.
+            RequestKind::ChooseCards { purpose: Purpose::SacrificeCost, cards, .. } => Answer::Cards(vec![cards[0]]),
             RequestKind::PayCosts { options, .. } => {
                 let confirm = options
                     .iter()
@@ -1021,6 +1031,33 @@ fn each_permission_for_the_top_of_the_library_offers_each_split_half_at_its_own_
     resolve(&mut game);
     assert!(game.log.iter().any(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Library && c.value(&game) == 4 && c.granted_by().is_some_and(|g| g.object == mana))));
     assert_eq!(game.state.player(ME).life, 20);
+}
+
+/// CR 118.8, 601.2b, 601.2h: a rule for the top card of the library that adds a cost has the spell owe it besides its mana
+/// cost: with nothing to sacrifice the cast is given up, and with something to sacrifice both are paid.
+#[test]
+fn a_rule_for_the_top_of_the_library_adds_its_cost_to_the_spells_own() {
+    let cast_with = |material: bool, mana: u8| {
+        let (mut game, top) = game_with("Route Probe", Zone::library, mana);
+        game.state.zone_remove(Zone::library(ME), top);
+        game.state.zone_insert(Zone::library(ME), 0, top);
+        let rule = put(&mut game, "Route Library Cost Source", ME);
+        let sacrifice = material.then(|| put(&mut game, "Route Sacrifice Material", ME));
+        game.run();
+        let option = casts_of(&game, top).into_iter().find(|o| by(o) == Some(rule)).expect("the rule offers the cast");
+        assert_eq!(looks(&game, &option), material && mana >= 2, "a sacrifice: {material}, {mana} mana");
+        if material && mana >= 2 {
+            take(&mut game, &option);
+            resolve(&mut game);
+            let sacrificed = sacrifice.unwrap();
+            assert!(game.state.obj(sacrificed).became.is_some_and(|id| game.state.obj(id).zone == Zone::graveyard(ME)));
+            return true;
+        }
+        pays(&mut game, &option)
+    };
+    assert!(cast_with(true, 2));
+    assert!(!cast_with(false, 2), "nothing to sacrifice");
+    assert!(!cast_with(false, 0));
 }
 
 /// CR 118.9, 119.4, 709.3a: an alternative cost of life equal to the spell's mana value is offered for each half of a split

@@ -806,7 +806,7 @@ pub(crate) fn cast(
     // CR 601.6: so is a spell the top-of-library permission it is cast by allows no longer, its X announced (CR 202.3e: Glarb,
     // Calamity's Augur's "mana value 4 or greater", which an X could give it as it was begun, `allowed_with_some_x`).
     if let Some(g) = by.by
-        && let Some(PlayRule::LibraryTopSpells(f, _)) = play_rule_at(cx.cards(), g.ability)
+        && let Some(PlayRule::LibraryTopSpells(f, _) | PlayRule::LibraryTopSpellsFor(f, _)) = play_rule_at(cx.cards(), g.ability)
         && !f(&*cx, &play_rule_asker(&*cx, cx.cards(), player, g), spell)
     {
         return Err(Stop::Cancel);
