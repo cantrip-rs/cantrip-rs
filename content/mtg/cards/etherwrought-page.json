@@ -1,0 +1,6 @@
+{
+  "name": "Etherwrought Page",
+  "manaCost": "{1}{W}{U}{B}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, choose one —\n• You gain 2 life.\n• Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\n• Each opponent loses 1 life."
+}

@@ -1,0 +1,58 @@
+# Etherwrought Page: mode three, "Each opponent loses 1 life." Bot1 casts the Page on turn 1 with four moxes and chooses the third mode at its turn 4
+# upkeep. Its two opponents, Bot2 and Bot3, lose 1 each (20 -> 19); Bot1 stays on 20, and nothing triggers at their upkeeps.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Etherwrought Page
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Etherwrought Page.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+[T5 Bot2.Upkeep]
+? Stack.Count = 0
+[T6 Bot3.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
