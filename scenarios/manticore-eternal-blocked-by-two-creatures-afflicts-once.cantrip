@@ -1,0 +1,45 @@
+# Afflict triggers when the creature becomes blocked, once however many creatures block it (CR 509.3c, 702.130a): two Memnites
+# block Manticore Eternal, one trigger is on the stack, and Bot2 loses 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Manticore Eternal
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Manticore Eternal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Manticore Eternal > Bot2)
+Bot2.Block(Memnite#1 > Manticore Eternal; Memnite#2 > Manticore Eternal)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
