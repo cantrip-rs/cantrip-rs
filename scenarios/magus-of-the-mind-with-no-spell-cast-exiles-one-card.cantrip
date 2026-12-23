@@ -1,0 +1,37 @@
+# Magus of the Mind's sacrifice ability on turn 5, with no spell cast this turn, shuffles and exiles X = 1 card, and the Magus goes to
+# the graveyard as its cost requires.
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Black Lotus
+Magus of the Mind
+Mox Ruby
+Mountain
+Grizzly Bears x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Magus of the Mind.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Magus of the Mind.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard = Magus of the Mind; Black Lotus; Black Lotus
