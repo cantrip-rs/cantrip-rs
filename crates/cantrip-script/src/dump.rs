@@ -437,11 +437,8 @@ impl StateDump {
             if !rolled.is_empty() {
                 d.list(&format!("{b}.DiceRolled"), rolled, false);
             }
-            if player.room != 0
-                && let Some(dungeon) = game.cards.undercity
-            {
-                let label = label_text(&Label::Card(dungeon, player.room - 1));
-                d.set(format!("{b}.Dungeon"), format!("Undercity: {}", label.split(" \u{2014} ").next().unwrap_or(&label)));
+            if let Some((dungeon, room)) = game.cards.dungeon_and_room(&game.state, p) {
+                d.set(format!("{b}.Dungeon"), format!("{dungeon}: {room}"));
             }
             let completed = game.history().select(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(p)).count();
             if completed > 0 {

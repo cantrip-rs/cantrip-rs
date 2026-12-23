@@ -19,7 +19,7 @@ fn you_attack_the_player_who_has_the_initiative(q: &dyn Query, me: &Asker, event
 /// "Whenever you complete a dungeon" (CR 701.49, 309.7).
 fn you_complete_a_dungeon(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::DungeonCompleted { player } if *player == me.controller => Fired::PLAIN,
+        Event::DungeonCompleted { player, .. } if *player == me.controller => Fired::PLAIN,
         _ => None,
     }
 }

@@ -1264,6 +1264,7 @@ static RULES: CardDef = CardDef {
     cant_gain_life: &[|q, me, _| hear(q, me.source, "gain life", false)],
     cant_lose_life: &[|q, me, _| hear(q, me.source, "lose life", false)],
     cant_draw: &[|q, me, _, _| hear(q, me.source, "draw", false)],
+    cant_venture: &[|q, me, _| hear(q, me.source, "venture", false)],
     sacrifice_bans: &[|q, me, _| hear(q, me.source, "sacrifice", false)],
     regeneration_bans: &[|q, me, _| hear(q, me.source, "regeneration", false)],
     damage_by_toughness: &[|q, me, _| hear(q, me.source, "damage by toughness", false)],
@@ -1379,6 +1380,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::cant_gain_life(cx, cards, YOU);
         rules::cant_lose_life(cx, cards, YOU);
         rules::cant_draw(cx, cards, YOU, 1);
+        rules::cant_venture(cx, cards, YOU);
         rules::cant_be_sacrificed(cx, cards, creature);
         rules::cant_be_regenerated(cx, cards, creature);
         rules::combat_damage_of(cx, creature);
@@ -1401,7 +1403,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 60, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 61, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

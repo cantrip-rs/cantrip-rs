@@ -489,7 +489,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // neither is last known as the other left it (CR 608.2h): the dungeon card goes first, with the permanents this check moves
     // still there (Painter's Servant dying in it), and that it was completed is said after the last of them has gone (Nadaar,
     // Selfless Paladin's "as long as you've completed a dungeon" never applied to a creature dying in it).
-    let completed = crate::designations::remove_finished_dungeons(cx);
+    let completed = crate::designations::finished_dungeons_removed(cx);
     if !sba_moves.is_empty() {
         ops::move_together(cx, &sba_moves, ZoneReason::StateBased);
         acted = true;
@@ -526,7 +526,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // The dungeons removed above are completed (CR 309.7), by a player who lost in this same check too: both happened (CR 704.3).
     // Nothing of theirs is left to see it (CR 800.4a), but what another player has may.
     if !completed.is_empty() {
-        crate::designations::completed(cx, &completed);
+        crate::designations::dungeons_completed(cx, &completed);
         acted = true;
     }
 
