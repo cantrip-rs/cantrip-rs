@@ -2662,6 +2662,15 @@ pub fn destroy_subject(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
+/// "Destroy it. It can't be regenerated" (CR 701.8a, 701.19c) for a trigger about an object: the trigger's subject, if it is an object.
+/// Phyrexian Slayer and Phyrexian Reaper print it for the creature that blocked them, Toxin Sliver for the creature dealt damage.
+pub fn destroy_subject_no_regen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(it) = item.subject {
+        g.destroy_no_regen(it);
+    }
+    Ok(())
+}
+
 /// "Destroy target [thing]" (CR 701.8): the ability's first target.
 pub fn destroy_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::destroy_target(g, item, 0);

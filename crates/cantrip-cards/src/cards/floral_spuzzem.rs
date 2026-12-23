@@ -2,19 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever this creature attacks and isn't blocked, you may destroy target artifact defending player controls. If you do, this creature assigns no combat damage this turn." (CR 115.1).
-fn destroy_target_artifact_defending_player_target_0(
-    q: &dyn Query,
-    asker: &Asker,
-    t: Target,
-) -> bool {
-    matches!(
-        t, Target::Object(id) if targets::permanent(q, id) && ((q
-        .chars(id).is(CardType::Artifact) && Some(asker.source).and_then(| o : ObjectId |
-        q.defending_player(o)) == Some(q.controller(id))))
-    )
-}
-
 /// "Whenever this creature attacks and isn't blocked, you may destroy target artifact defending player controls. If you do, this creature assigns no combat damage this turn." (CR 118.12, 611.2a, 701.8a).
 fn destroy_target_artifact_defending_player(
     g: &mut dyn Game,
@@ -36,7 +23,7 @@ pub static CARD: CardDef = CardDef {
                 destroy_target_artifact_defending_player,
                 "Whenever this creature attacks and isn't blocked, you may destroy target artifact defending player controls. If you do, this creature assigns no combat damage this turn.",
             )
-            .targets(&[target(destroy_target_artifact_defending_player_target_0)]),
+            .targets(&[targets::ARTIFACT_DEFENDING_PLAYER_CONTROLS]),
     ],
     ..oracle::FLORAL_SPUZZEM
 };

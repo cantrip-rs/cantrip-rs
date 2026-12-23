@@ -1013,6 +1013,17 @@ pub fn blocks_or_becomes_blocked(q: &dyn Query, asker: &Asker, event: &Event) ->
     Fired::about(Target::Object(other))
 }
 
+/// "Whenever this creature blocks or becomes blocked by a nonblack creature" (CR 509.3b, 509.3d, 603.2): `other_creature_in_block_with_this`
+/// when that creature is not black, the colour read through the words of the source's text (CR 612), about it. Deathgazer, Dread
+/// Specter and Gorgon Recluse print it.
+pub fn blocks_or_becomes_blocked_by_nonblack_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let other = other_creature_in_block_with_this(q, asker.source, event)?;
+    if q.chars(other).colors.has(q.words(asker.source).color(Color::Black)) {
+        return None;
+    }
+    Fired::about(Target::Object(other))
+}
+
 /// "The other creature in a block involving this one" (CR 509.1, 509.3b, 603.2): when `source` blocks a creature or is blocked
 /// by one, that creature, still a creature as the block happens. Aisling Leprechaun, Cockatrice and Abomination ("whenever this
 /// creature blocks or becomes blocked by ...") print it; each adds its own condition on the other creature.
@@ -1039,6 +1050,18 @@ pub fn blocks_or_becomes_blocked_by_non_wall(q: &dyn Query, asker: &Asker, event
     Fired::about(Target::Object(other))
 }
 
+/// "Whenever this creature becomes blocked by a creature" (CR 509.3d, 603.2): each creature blocking this one is its own event, so
+/// two blockers trigger it twice, and the other creature is the subject (`blocks_or_becomes_blocked`, read with the attacker
+/// being this creature). Viashino Weaponsmith, Rabid Wolverines, Cave Tiger, Pygmy Troll and Vicious Battlerager print it,
+/// Retaliation grants it, and Tel-Jilad Wolf asks it of artifact creatures.
+pub fn becomes_blocked_by_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Blocks { attacker, .. } = event else { return None };
+    if *attacker != asker.source {
+        return None;
+    }
+    blocks_or_becomes_blocked(q, asker, event)
+}
+
 /// "Whenever this permanent enters or attacks" (CR 603.2, 603.6a): one triggered ability with two conditions, either its own entering the
 /// battlefield or its own attack. Overlord of the Balemurk, Overlord of the Mistmoors, Sentinel of the Nameless City, Archon of Cruelty
 /// Dragonhawk, Fate's Tempest and Dread Osseosaur print it. The `listens` mask is `ZONE_CHANGE` and `ATTACKS`.
@@ -1050,6 +1073,15 @@ pub fn this_enters_or_attacks(q: &dyn Query, source: ObjectId, event: &Event) ->
 /// It looks back (CR 603.10a). Disturbing Mirth and Ordeal of Nylea print it. The `listens` mask is `ZONE_CHANGE`.
 pub fn you_sacrifice_this(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     if sacrificed_by(q, asker.controller, event) == Some(asker.source) { Fired::PLAIN } else { None }
+}
+
+/// "Whenever this creature becomes blocked by a [color] creature" (CR 509.3d, 603.2): `becomes_blocked_by_a_creature` for a blocker that
+/// is `COLOR` (a `Color` as `u8`) as it blocks, the colour a word of the source's text (CR 612.2). Phyrexian Slayer prints it with
+/// white, Phyrexian Reaper with green.
+pub fn becomes_blocked_by_creature_of_color<const COLOR: u8>(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let fired = becomes_blocked_by_a_creature(q, asker, event)?;
+    let Event::Blocks { blocker, .. } = event else { return None };
+    q.chars(*blocker).colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize])).then_some(fired)
 }
 
 /// "When this permanent enters and when you sacrifice it" (CR 603.2, 603.6a, 701.21a): one triggered ability with two conditions,

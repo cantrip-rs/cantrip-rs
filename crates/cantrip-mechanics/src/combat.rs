@@ -29,6 +29,14 @@ pub fn power_three_or_greater_cant_block(q: &dyn Query, source: ObjectId, blocke
     source != attacker || q.chars(blocker).power.unwrap_or(0) < 3
 }
 
+/// "Non-Eye creatures you control can't attack" (CR 508.1c) as a `CardDef::attack_rules` entry: a creature of your own that is not an Eye,
+/// the Eye read through the source's own text (CR 612), may not attack. Evil Eye of Orms-by-Gore and Evil Eye of Urborg print it.
+pub fn non_eye_creatures_you_control_cant_attack(q: &dyn Query, asker: &Asker, attacker: ObjectId, _: Target) -> bool {
+    let source = asker.source;
+    let chars = q.chars(attacker);
+    chars.has_subtype(q.words(source).subtype(Subtype::Eye)) || !chars.is(CardType::Creature) || q.controller(source) != q.controller(attacker)
+}
+
 /// "This creature can't block creatures with power 2 or greater" (CR 509.1b): as the source, a blocker, would block an attacker
 /// whose current power is 2 or more, as blockers are declared. Ironclaw Orcs and Brassclaw Orcs print it.
 pub fn this_cant_block_power_two_or_greater(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
@@ -472,4 +480,28 @@ pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// Champions of Minas Tirith and Unstable Glyphbridge's Sandswirl Wanderglyph print it.
 pub fn creature_of_the_active_player(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.controller(id) == q.state().turn.active
+}
+
+/// "Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield tapped and attacking
+/// and the rest on the bottom of your library in a random order" (CR 701.20, 508.4, 401.4): the creature enters attacking what its
+/// controller chooses (`choose_attack_target`), or is put onto the battlefield tapped if there is nothing to attack. Raph & Mikey,
+/// Troublemakers and Fireflux Squad print it.
+pub fn reveal_creature_onto_battlefield_attacking(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let (creature, revealed) = crate::library::reveal_until(g, you, &|q, card| q.chars(card).is(CardType::Creature));
+    if creature.is_none() && revealed.is_empty() {
+        return Ok(());
+    }
+    if let Some(card) = creature {
+        match choose_attack_target(g, you, item.object)? {
+            Some(defender) => {
+                g.put_onto_battlefield_attacking(card, you, defender, &[])?;
+            }
+            None => {
+                g.put_onto_battlefield(card, you, true)?;
+            }
+        }
+    }
+    g.bottom_in_random_order(you, &revealed);
+    Ok(())
 }

@@ -1,0 +1,45 @@
+# Bot2 returns the attacking Frenzied Trapbreaker to its owner's hand with its trigger on the stack. The defending player
+# is still Bot2, the player it was attacking as it left combat (CR 508.5), so Mox Jet is still a legal target and is
+# destroyed.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Outland Liberator
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Outland Liberator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+? DayNight = Night
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Frenzied Trapbreaker > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Frenzied Trapbreaker)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Frenzied Trapbreaker = (absent)
+? Bot2.Battlefield = Island; Mox Jet
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Outland Liberator.Power = 2
+Bot2.Battlefield = Island
+Bot2.Graveyard = Mox Jet; Unsummon
+Bot2.Life = 20

@@ -166,6 +166,17 @@ pub fn creature_defending_player_controls(q: &dyn Query, asker: &Asker, t: Targe
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == defending)
 }
 
+/// "Artifact defending player controls" for a trigger of an attacking creature (CR 508.5): the defending player is the source's
+/// (`Query::defending_player`), whether or not the event's subject is that creature, and still so once it has left combat.
+fn artifact_defending_player_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_filter(q, asker, t) && matches!(t, Target::Object(id) if q.defending_player(asker.source) == Some(q.controller(id)))
+}
+
+/// "Artifact or enchantment defending player controls", the defending player read as `artifact_defending_player_controls` reads it.
+fn artifact_or_enchantment_defending_player_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_or_enchantment_filter(q, asker, t) && matches!(t, Target::Object(id) if q.defending_player(asker.source) == Some(q.controller(id)))
+}
+
 /// "Target creature defending player controls" on a spell, which refers to no attacking creature: a creature an opponent of
 /// the active player controls, during combat. CR 506.2 has a defending player only during the combat phase, and the
 /// nonactive player is it in a two-player game whether or not they are attacked; CR 802.2 makes every opponent one in a
@@ -1230,6 +1241,14 @@ pub fn nontoken_artifact_or_creature_filter(q: &dyn Query, asker: &Asker, t: Tar
 /// "Target artifact or enchantment". Disenchant and Cathar Commando print it.
 pub const ARTIFACT_OR_ENCHANTMENT: TargetSpec = target(artifact_or_enchantment_filter);
 
+/// "Target artifact defending player controls" of an attacking creature's trigger (CR 115.1, 508.5). Goblin Vandal and Floral Spuzzem
+/// print it.
+pub const ARTIFACT_DEFENDING_PLAYER_CONTROLS: TargetSpec = target(artifact_defending_player_controls);
+
+/// "Target artifact or enchantment defending player controls" of an attacking creature's trigger (CR 115.1, 508.5). Rust Scarab and
+/// Frenzied Trapbreaker (Outland Liberator's back face) print it.
+pub const ARTIFACT_OR_ENCHANTMENT_DEFENDING_PLAYER_CONTROLS: TargetSpec = target(artifact_or_enchantment_defending_player_controls);
+
 fn other_artifact_or_enchantment_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     t != Target::Object(asker.source) && artifact_or_enchantment_filter(q, asker, t)
 }
@@ -1899,6 +1918,14 @@ pub fn card_in_your_graveyard_with_mana_value_at_most(q: &dyn Query, asker: &Ask
 /// Fiendish Panda print it.
 pub fn creature_card_in_your_graveyard_up_to_source_power(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     u32::try_from(power_or_last_known(q, asker.source)).is_ok_and(|power| card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], power))
+}
+
+/// "Target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard" (CR 115.1, 202.3,
+/// 113.7a), the power read as `creature_card_in_your_graveyard_up_to_source_power` reads it. Dreadhorde Arcanist and Helmut Zemo,
+/// Mastermind print it.
+pub fn instant_or_sorcery_card_in_your_graveyard_up_to_source_power(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    u32::try_from(power_or_last_known(q, asker.source))
+        .is_ok_and(|power| card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Instant, CardType::Sorcery], power))
 }
 
 /// "Target creature or [subtype] card from your graveyard" (CR 115.1, 205.3g): a card in the asker's own graveyard that is a creature card or has this
