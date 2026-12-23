@@ -1,0 +1,42 @@
+# Marath, Will of the Wild with three +1/+1 counters and four mana: X = 4 is refused, as only three counters can be removed, and X = 3
+# removes them all. Marath, a 0/0, is put into the graveyard before the ability resolves, and its 3 damage is dealt all the same.
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Marath, Will of the Wild
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Marath, Will of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Marath, Will of the Wild.Activate
+Bot1.Modes(2)
+! Bot1.PayCost(X: 4)
+Bot1.PayCost(X: 3)
+Bot1.Target(Bot2)
+Bot1.Pass
+? Bot1.Graveyard = Marath, Will of the Wild
+? Bot2.Life = 20
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

@@ -1,0 +1,40 @@
+# Marath enters with a +1/+1 counter for each mana spent to cast it: three colored mana, so three counters, a 3/3 with no cost to pay extra.
+# Cast with one Mountain, one Forest and one Plains; the pool is spent on the whole cost (CR 601.2h).
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Marath, Will of the Wild
+Forest
+Plains
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Marath, Will of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Marath, Will of the Wild.Power = 3
+Bot1.Battlefield.Marath, Will of the Wild.Toughness = 3
+Bot1.Battlefield.Count = 4

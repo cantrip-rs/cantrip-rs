@@ -1,0 +1,50 @@
+# Marath, {X}, Remove X +1/+1 counters: Marath deals X damage to any target, here the opponent (X = 2, Marath 3/3 to 1/1). Bot2 goes from 20 to 18 life;
+# its Savannah Lions, not a target, is untouched.
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Marath, Will of the Wild
+Forest
+Plains
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Marath, Will of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Marath, Will of the Wild.Activate
+Bot1.Modes(2)
+! Bot1.PayCost(X: 0)
+Bot1.PayCost(X: 2)
+Bot1.Target(Bot2)
+
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Marath, Will of the Wild.Power = 1
+Bot2.Battlefield.Savannah Lions.Power = 2

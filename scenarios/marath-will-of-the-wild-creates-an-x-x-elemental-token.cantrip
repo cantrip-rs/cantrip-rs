@@ -1,0 +1,49 @@
+# Marath, {X}, Remove X +1/+1 counters: create an X/X green Elemental creature token (X = 2, Marath 3/3 to 1/1). The token is 2/2 as it is made (CR 111.4).
+[Bot1 Deck]
+Mountain
+Forest
+Plains
+Marath, Will of the Wild
+Forest
+Plains
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Marath, Will of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Marath, Will of the Wild.Activate
+Bot1.Modes(3)
+! Bot1.PayCost(X: 0)
+Bot1.PayCost(X: 2)
+
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elemental Token.Power = 2
+Bot1.Battlefield.Elemental Token.Toughness = 2
+Bot1.Battlefield.Marath, Will of the Wild.Power = 1
+Bot1.Battlefield.Count = 6
