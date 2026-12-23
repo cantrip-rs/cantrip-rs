@@ -2048,6 +2048,22 @@ pub fn this_deals_that_much_damage_to_target(g: &mut dyn Game, item: &StackItem)
     Ok(())
 }
 
+/// "It deals that much damage to each other opponent" (CR 120.3, 608.2h, 101.4) for a triggered ability whose subject is the
+/// opponent hit (`.damage_amount()`): the source deals the amount to every opponent of its controller except that one, all at
+/// once. Amarant Coral, Hydra Omnivore and Vincent, Vengeful Atoner print it.
+pub fn this_deals_that_much_damage_to_each_other_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Player(hit) = item.subject else { return Ok(()) };
+    let amount = item.matched_damage_amount();
+    let hits: Vec<(ObjectId, Target, u32)> = g
+        .state()
+        .opponents(item.controller)
+        .filter(|&opponent| opponent != hit)
+        .map(|opponent| (item.object, Target::Player(opponent), amount))
+        .collect();
+    g.damage_together(&hits);
+    Ok(())
+}
+
 /// "[This source] deals `n` damage to each opponent and you gain `n` life" (CR 120.3, 119.3): `damage_each_opponent`, then the
 /// controller gains the life whether or not the damage was dealt (CR 608.2c). Extended Absence, Screeching Soulbreaker, Eye of
 /// Jace, Aurelia, the Law Above, Quintorius Kand, Sanctum Lurker, Ark of Hunger and Colossus of the Blood Age print it.
