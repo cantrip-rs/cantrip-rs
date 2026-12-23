@@ -1,0 +1,40 @@
+# Engulfing Slagwurm attacks and is blocked by Steel Wall (toughness 4); the trigger destroys the Wall before damage and Bot1 gains 4 life.
+# The Slagwurm is cast on turn 1 with exactly seven mana from Black Lotus, three Moxes and a Forest (CR 509.3d, 119.3).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Engulfing Slagwurm
+Forest
+Forest x20
+[Bot2 Deck]
+Island
+Steel Wall
+Aegis Turtle
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Engulfing Slagwurm.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Engulfing Slagwurm > Bot2)
+Bot2.Block(Steel Wall > Engulfing Slagwurm)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Steel Wall
+Bot1.Life = 24
+Bot2.Life = 20
