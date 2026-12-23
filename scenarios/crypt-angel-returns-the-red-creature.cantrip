@@ -1,0 +1,41 @@
+# Crypt Angel's ETB returns a red creature card from your graveyard: Kobolds of Kher Keep (red, cost {0}) is the only legal target, so it
+# goes to hand with no question, and the Lightning Bolt (an instant, not a creature) stays in the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Kobolds of Kher Keep
+Lightning Bolt
+Black Lotus
+Mox Jet
+Crypt Angel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Kobolds of Kher Keep.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Kobolds of Kher Keep)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crypt Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Kobolds of Kher Keep
+Bot1.Graveyard = Black Lotus; Lightning Bolt
+Bot1.Battlefield.Crypt Angel.Power = 3
