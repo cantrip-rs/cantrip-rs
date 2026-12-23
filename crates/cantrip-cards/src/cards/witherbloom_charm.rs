@@ -11,12 +11,6 @@ fn sacrifice_to_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     Ok(())
 }
 
-/// "You gain 5 life."
-fn gain_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.gain_life(item.controller, 5);
-    Ok(())
-}
-
 /// "Destroy target nonland permanent with mana value 2 or less." (CR 701.8)
 fn destroy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     destroy_target(g, item, 0);
@@ -25,7 +19,7 @@ fn destroy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 static MODAL: ModalDef = modes(&[
     mode(sacrifice_to_draw, "You may sacrifice a permanent. If you do, draw two cards."),
-    mode(gain_life, "You gain 5 life."),
+    mode(effects::gain_life_amount::<5>, "You gain 5 life."),
     mode(destroy, "Destroy target nonland permanent with mana value 2 or less.")
         .targets(&[target(targets::nonland_permanent_with_mana_value_at_most::<2>)]),
 ]);

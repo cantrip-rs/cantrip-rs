@@ -3,11 +3,6 @@ use cantrip_mechanics::triggers::YOU_GAIN_LIFE;
 use cantrip_mechanics::{destroy_target, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// +2: "You gain 3 life." (CR 119.3)
-fn gain_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::gain_life(g, item, 3)
-}
-
 /// −3: "Destroy target creature." (CR 701.8)
 fn destroy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     destroy_target(g, item, 0);
@@ -33,7 +28,7 @@ pub static EMBLEM: CardDef = CardDef {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(loyalty(2), gain_three, "+2: You gain 3 life."),
+        ability(loyalty(2), effects::gain_life_amount::<3>, "+2: You gain 3 life."),
         ability(loyalty(0), effects::draw_a_card_and_lose_1_life, "0: You draw a card and lose 1 life."),
         ability(loyalty(-3), destroy, "\u{2212}3: Destroy target creature.").targets(&[targets::CREATURE]),
         ability(loyalty(-6), emblem, "\u{2212}6: You get an emblem with \"Whenever you gain life, target opponent loses that much life.\""),
