@@ -1,0 +1,66 @@
+# Filigree Angel (4/4 flying artifact creature): "When this creature enters, you gain 3 life for each artifact you control" (CR 119.3, 608.2c).
+# When the trigger resolves Bot1 controls a Memnite (an artifact) and the Angel itself (an artifact): 2 artifacts, so Bot1 gains 6 (20 -> 26).
+# Bot2's Memnite is not Bot1's and must not count. On turn 17 the Angel attacks; Bot2's Memnite cannot block it (CR 702.9b): Bot2 takes 4, 20 -> 16.
+
+[Bot1 Deck]
+Memnite
+Filigree Angel
+Island
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Filigree Angel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T17 Bot1.Main1]
+[T17 Bot1.DeclareAttackers]
+Bot1.Attack(Filigree Angel > Bot2)
+! Bot2.Block(Memnite > Filigree Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 16
+Bot2.Battlefield.Memnite.Tapped = false
