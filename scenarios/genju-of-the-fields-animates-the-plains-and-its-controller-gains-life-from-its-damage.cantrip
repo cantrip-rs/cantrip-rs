@@ -1,0 +1,49 @@
+# Genju of the Fields on Bot1's Plains. On turn 5 Bot1 pays {2} from its Mountain and Island; the Plains is a 2/5 white Spirit until end
+# of turn, and it attacks. Its granted trigger gains Bot1 the 2 life it dealt to Bot2 (CR 603.2, 119.3).
+
+[Bot1 Deck]
+Plains
+Mountain
+Genju of the Fields
+Island
+Island x30
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Genju of the Fields.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Genju of the Fields.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Power = 2
+? Bot1.Battlefield.Plains.Toughness = 5
+? Bot1.Battlefield.Plains.Types = Land; Creature
+? Bot1.Battlefield.Plains.Colors = White
+? Bot1.Battlefield.Plains.Subtypes = Plains; Spirit
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Plains > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
