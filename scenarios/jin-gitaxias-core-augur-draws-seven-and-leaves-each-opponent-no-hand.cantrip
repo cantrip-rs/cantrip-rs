@@ -1,0 +1,47 @@
+# Jin-Gitaxias, Core Augur: "At the beginning of your end step, draw seven cards" (CR 513.1a): Bot1 goes from three cards to ten
+# and discards down to its own seven. "Each opponent's maximum hand size is reduced by seven" (CR 402.2, 613.11): with three
+# players, Bot2 and Bot3 each discard all eight cards in their own cleanup steps. {8}{U}{U} is paid exactly.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Jin-Gitaxias, Core Augur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jin-Gitaxias, Core Augur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 7
+? Bot1.Graveyard.Count = 6
+[T3 Bot3.Main1]
+? Bot2.Hand.Count = 0
+? Bot2.Graveyard.Count = 8
+? Bot3.Hand.Count = 8
+? Bot1.Hand.Count = 7
+[T4 Bot1.Main1]
+
+[Expect]
+Bot3.Hand.Count = 0
+Bot3.Graveyard.Count = 8
+Bot1.Hand.Count = 8

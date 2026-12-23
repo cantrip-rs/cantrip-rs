@@ -1,0 +1,42 @@
+# Jin-Gitaxias, Core Augur: "Flash" (CR 702.8a): Bot1 casts it in Bot2's turn 2 main phase. "Your end step": nothing is drawn in
+# Bot2's end step of that turn, and seven cards are drawn in Bot1's own on turn 3. Bot2's Reliquary Tower gives it no maximum
+# hand size, and a reduction of no maximum is still none (CR 402.2): Bot2 keeps every card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Jin-Gitaxias, Core Augur
+Island x20
+
+[Bot2 Deck]
+Reliquary Tower
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Reliquary Tower.Play
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jin-Gitaxias, Core Augur.Cast
+? Turn = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Jin-Gitaxias, Core Augur.Power = 5
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 7
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot2.Graveyard.Count = 0

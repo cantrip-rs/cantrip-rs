@@ -1,0 +1,45 @@
+# Jin-Gitaxias, Core Augur: "Each opponent's maximum hand size is reduced by seven" is a subtraction, not "no hand". Bot2's Minamo
+# Scrollkeeper entered on turn 2 and Jin-Gitaxias on turn 3, so in timestamp order (CR 613.11, 613.7) Bot2's maximum is 7 + 1 - 7 = 1:
+# in its turn 4 cleanup step Bot2 keeps one of six cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Jin-Gitaxias, Core Augur
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Minamo Scrollkeeper
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Minamo Scrollkeeper.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Minamo Scrollkeeper.Tapped = false
+? Bot2.Hand.Count = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jin-Gitaxias, Core Augur.Cast
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Jin-Gitaxias, Core Augur.Tapped = false
+? Bot2.Hand.Count = 6
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Hand.Count = 1
+Bot2.Graveyard.Count = 5
