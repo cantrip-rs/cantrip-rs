@@ -1119,6 +1119,13 @@ pub fn creatures_you_control(q: &dyn Query, player: PlayerId) -> usize {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).count()
 }
 
+/// "The number of other creatures [player] controls" (CR 109.1): every creature `player` controls except `except`, the
+/// ability's own source, whether or not it is still on the battlefield. Speakeasy Server and Goldnight Redeemer print
+/// "for each other creature you control".
+pub fn creatures_you_control_except(q: &dyn Query, player: PlayerId, except: ObjectId) -> usize {
+    q.permanents_of(player).into_iter().filter(|&id| id != except && q.chars(id).is(CardType::Creature)).count()
+}
+
 /// "The number of attacking creatures" (CR 508.1k, 611.2c): every creature attacking right now, whoever controls it, counted as
 /// the ability resolves. Marshal of the Lost and Raffine, Scheming Seer count it for their triggers, Jazal Goldmane for its pump.
 pub fn attacking_creatures(q: &dyn Query) -> usize {

@@ -1814,6 +1814,29 @@ pub fn gain_life_for_differently_named_lands(g: &mut dyn Game, item: &StackItem)
     gain_life(g, item, n)
 }
 
+/// "You gain N life for each creature you control" (CR 119.3, 608.2c): counted as the ability resolves, so the creature that has
+/// the ability counts only if it is still on the battlefield. Angel of Renewal and Dwarven Priest print it.
+pub fn gain_life_per_creature_you_control<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = crate::creatures_you_control(g, item.controller) as i32;
+    gain_life(g, item, N * creatures)
+}
+
+/// "You gain N life for each other creature you control" (CR 119.3, 608.2c): the ability's own source is not counted, on the
+/// battlefield or not. Speakeasy Server and Goldnight Redeemer print it.
+pub fn gain_life_per_other_creature_you_control<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let others = crate::creatures_you_control_except(g, item.controller, item.object) as i32;
+    gain_life(g, item, N * others)
+}
+
+/// "Target player's life total becomes N" (CR 119.5): the target gains or loses the difference, so a player who can't gain life
+/// keeps a total below N (CR 119.7), and one who can't lose life a total above it (CR 119.8). A target that is no longer legal
+/// changes nothing. Blessed Wind (20) and Magister Sphinx (10) print it.
+pub fn target_player_life_total_becomes<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.target(0).player() else { return Ok(()) };
+    g.set_life_total(player, N);
+    Ok(())
+}
+
 /// "You gain life equal to its toughness" (CR 119.3, 608.2h) as a triggered ability's callback: the toughness of the trigger's
 /// subject (`StackItem::subject`, a permanent that entered or a creature that died) as the layers make it, or as it last
 /// existed on the battlefield if it has left. A permanent that is not a creature as the ability resolves has no toughness (CR 208.3) and
