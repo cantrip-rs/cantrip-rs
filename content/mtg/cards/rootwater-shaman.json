@@ -1,0 +1,8 @@
+{
+  "name": "Rootwater Shaman",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "You may cast Aura spells with enchant creature as though they had flash."
+}
