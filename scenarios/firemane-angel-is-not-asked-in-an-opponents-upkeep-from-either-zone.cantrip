@@ -1,0 +1,47 @@
+# Firemane Angel is on Bot1's battlefield in Bot2's turn-2 upkeep and triggers nothing there. Bot2's Lightning Bolt
+# kills it, and in Bot2's turn-4 upkeep it triggers nothing from the graveyard, nor can Bot1 return it then.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Firemane Angel
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Firemane Angel.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Firemane Angel)
+Bot2.Battlefield.Mountain.Activate
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+! Bot1.Graveyard.Firemane Angel.Activate
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Firemane Angel

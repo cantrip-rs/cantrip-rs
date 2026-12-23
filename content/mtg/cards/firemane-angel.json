@@ -1,0 +1,12 @@
+{
+  "name": "Firemane Angel",
+  "manaCost": "{3}{R}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying, first strike\nAt the beginning of your upkeep, if Firemane Angel is in your graveyard or on the battlefield, you may gain 1 life.\n{6}{R}{R}{W}{W}: Return this card from your graveyard to the battlefield. Activate only during your upkeep.",
+  "keywords": [
+    "Flying",
+    "FirstStrike"
+  ]
+}
