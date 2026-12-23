@@ -1,0 +1,45 @@
+# Necrogenesis's target is a creature card (CR 115.1): on turn 3 Bot1 has the mana for the ability, yet Bot2's Lightning Bolt in Bot2's
+# graveyard is refused as its target, so no Saproling is made. Bot2's Bolt goes to Bot1's face on turn 2 (Bot1 goes from 20 to 17).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Mox Ruby
+Necrogenesis
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necrogenesis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Necrogenesis.Activate(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Saproling Token = (absent)
