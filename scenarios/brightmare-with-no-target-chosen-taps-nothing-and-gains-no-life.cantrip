@@ -1,0 +1,40 @@
+# Brightmare: "up to one target creature" includes none. With none chosen the enters ability does nothing: Bot2's Grizzly Bears
+# stays untapped and Bot1 stays at 20 life, since no creature's power is read (CR 608.2b).
+
+[Bot1 Deck]
+Plains x4
+Brightmare
+Island x2
+Plains x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Ornithopter
+Island x3
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Brightmare.Cast
+Bot1.Target()
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false
