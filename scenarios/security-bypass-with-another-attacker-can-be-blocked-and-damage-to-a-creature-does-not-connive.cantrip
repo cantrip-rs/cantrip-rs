@@ -1,0 +1,70 @@
+# Security Bypass: "attacking alone". Savannah Lions wears it but attacks beside Memnite, so Bot2's Ornithopter may block it.
+# The Lions' combat damage goes to the Ornithopter, not to a player, so it does not connive: no question is asked and nothing
+# is discarded. Memnite, which has no Aura, deals 1 to Bot2 and does not connive either. On turn 5 Memnite attacks alone, and
+# Bot2's second Ornithopter may block it: only the enchanted creature can't be blocked.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Savannah Lions
+Security Bypass
+Memnite
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Security Bypass.Cast(Bot1.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2; Memnite > Bot2)
+Bot2.Block(Ornithopter > Savannah Lions)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Hand = Island; Lightning Bolt
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard =
+Bot1.Hand = Island; Lightning Bolt; Island
+Bot1.Battlefield.Savannah Lions.Power = 2
