@@ -1,0 +1,43 @@
+# Corpsehatch's "nonblack creature" refuses Bot2's black Dark Confidant (CR 115.1a): with the mana already in its pool (Black Lotus's
+# BBB and two Moxes), the refusal is for the target alone, and no Eldrazi Spawn token is made.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Corpsehatch
+Swamp x20
+[Bot2 Deck]
+Swamp
+Mox Jet
+Dark Confidant
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Corpsehatch.Cast(Bot2.Battlefield.Dark Confidant)
+
+[Expect]
+Bot2.Battlefield.Dark Confidant.Toughness = 1
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
