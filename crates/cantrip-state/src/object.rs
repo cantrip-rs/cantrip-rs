@@ -2703,6 +2703,10 @@ pub enum PlayCondition {
     PutCounterOnThisTurn(ObjectId, CounterKind),
     /// It is the permitted player's own turn (CR 500.1): Hama, the Bloodbender's "you may cast the exiled card during your turn".
     DuringYourTurn,
+    /// The permitted player has cast a spell this turn (CR 601.2i): the "as long as you've cast another spell this turn" of the
+    /// card Monk Class exiles. The card asked about is not cast yet, so any spell of theirs in this turn's history is another
+    /// one, resolved, countered or still on the stack.
+    CastASpellThisTurn,
 }
 
 impl PlayGrant {

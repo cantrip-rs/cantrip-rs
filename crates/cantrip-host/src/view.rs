@@ -1587,6 +1587,7 @@ impl<'a> Projector<'a> {
                 text.push_str(&format!(", during any turn {who} put a {} counter on {name}", kind.name()))
             }
             Some(PlayCondition::DuringYourTurn) => text.push_str(&format!(", during {whose} turn")),
+            Some(PlayCondition::CastASpellThisTurn) => text.push_str(&format!(", if {who} cast another spell this turn")),
             None => {}
         }
         // "A card exiled with [it]" (CR 607.2a): one card of those it covers, then it is used up.
