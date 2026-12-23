@@ -1,0 +1,6 @@
+{
+  "name": "Winter Moon",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Players can't untap more than one nonbasic land during their untap steps."
+}

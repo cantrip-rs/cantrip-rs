@@ -1,0 +1,58 @@
+# Winter Moon: "Players can't untap more than one nonbasic land during their untap steps" (CR 502.3). On turn 5 Bot1 has two nonbasic lands
+# and a Mox tapped and untaps one of the lands and the Mox. On turn 6 Bot2, an opponent, is limited the same way. On turn 7 Bot1's tapped
+# Island, a basic land, untaps beside the one nonbasic land chosen.
+[Bot1 Deck]
+Winter Moon
+Mox Pearl
+Mox Sapphire
+Mishra's Factory
+Blasted Landscape
+Island x20
+[Bot2 Deck]
+Mishra's Factory
+Blasted Landscape
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Winter Moon.Cast
+? Bot1.Mana =
+Bot1.Hand.Mishra's Factory.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Blasted Landscape.Play
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: Add)
+Bot1.Battlefield.Blasted Landscape.Activate(Ability: Add)
+[T4 Bot2.Main1]
+Bot2.Hand.Blasted Landscape.Play
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: Add)
+Bot2.Battlefield.Blasted Landscape.Activate(Ability: Add)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Untap]
+! Bot1.Choose(Mishra's Factory; Blasted Landscape)
+Bot1.Choose(Blasted Landscape)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mishra's Factory.Tapped = true
+? Bot1.Battlefield.Blasted Landscape.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Blasted Landscape.Activate(Ability: Add)
+[T6 Bot2.Untap]
+! Bot2.Choose(Mishra's Factory; Blasted Landscape)
+Bot2.Choose(Mishra's Factory)
+[T7 Bot1.Untap]
+Bot1.Choose(Mishra's Factory)
+[T7 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Mishra's Factory.Tapped = false
+Bot1.Battlefield.Blasted Landscape.Tapped = true
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Mishra's Factory.Tapped = false
+Bot2.Battlefield.Blasted Landscape.Tapped = true
