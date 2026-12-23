@@ -1,0 +1,70 @@
+# Murkfiend Liege (CR 502.3, 613.4c): Merfolk Looter is a blue, non-green creature, so the 1/1 is a 2/2. It attacks on turn 9 and is
+# tapped; the Liege untaps it in Bot2's turn-10 untap step.
+
+[Bot1 Deck]
+Island x5
+Merfolk Looter
+Murkfiend Liege
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Murkfiend Liege.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merfolk Looter.Power = 2
+? Bot1.Battlefield.Merfolk Looter.Toughness = 2
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk Looter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Merfolk Looter.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Merfolk Looter.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk Looter.Tapped = false
