@@ -1893,6 +1893,15 @@ pub fn card_in_your_graveyard_with_mana_value_at_most(q: &dyn Query, asker: &Ask
     card_in_your_graveyard(q, asker, t, types) && matches!(t, Target::Object(id) if q.mana_value(id) <= max)
 }
 
+/// "Creature card with mana value X or less from your graveyard, where X is the amount of life you gained this turn" (CR 115.1,
+/// 202.3): the life gained is read from the history each time the target is judged, as it is chosen and again as the ability
+/// resolves (CR 608.2b); life lost takes nothing from it (Rodolf Duskbringer's ruling). Moseo, Vein's New Dean and Rodolf
+/// Duskbringer print it.
+pub fn creature_card_in_your_graveyard_up_to_life_gained_this_turn(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    let gained = q.history().life_gained(asker.controller);
+    card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], gained)
+}
+
 /// "Target creature card with mana value less than or equal to this creature's power from your graveyard" (CR 115.1, 202.3, 113.7a):
 /// the power of the creature whose ability this is, as it is now or as it last was on the battlefield once it has left
 /// (`power_or_last_known`). A power below 0 allows no card: no mana value is less than 0. Alesha, Who Laughs at Fate and
