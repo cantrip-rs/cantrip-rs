@@ -1,0 +1,47 @@
+# Plasm Capture {G}{G}{U}{U}: with Bot2's Dragonrage on the stack Bot1 has only the green mana of Forest and Mox Emerald, so both blue
+# are missing. The cast is refused for its cost, Dragonrage resolves, and Plasm Capture stays in hand.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Plasm Capture
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Dragonrage
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragonrage.Cast
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Plasm Capture.Cast(Stack.Dragonrage; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Dragonrage
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 5

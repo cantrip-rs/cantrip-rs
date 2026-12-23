@@ -1,0 +1,42 @@
+# Plasm Capture counters Ornithopter (mana value 0): X is 0 (CR 608.2h). The delayed ability still triggers at the beginning of Bot1's
+# next first main phase, but it asks for no color and adds no mana.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Plasm Capture
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plasm Capture.Cast(Stack.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Plasm Capture; Black Lotus

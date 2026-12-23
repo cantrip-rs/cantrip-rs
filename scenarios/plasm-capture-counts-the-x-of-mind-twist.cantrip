@@ -1,0 +1,43 @@
+# Plasm Capture: "where X is that spell's mana value". Mind Twist ({X}{B}) cast with X = 2 has mana value 3 on the stack (CR 202.3e), so
+# Bot1 adds three mana, not one. Two of them are the same color: each mana's color is chosen on its own.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Plasm Capture
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mind Twist
+Swamp x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mind Twist.Cast(Bot1; X: 2)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plasm Capture.Cast(Stack.Mind Twist)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Colors(Red; Red; Green)
+? Bot1.Mana = {R}{R}{G}
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Mind Twist; Black Lotus
