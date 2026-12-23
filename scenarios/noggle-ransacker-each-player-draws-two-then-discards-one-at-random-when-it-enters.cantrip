@@ -1,0 +1,47 @@
+# Noggle Ransacker, "When this creature enters, each player draws two cards, then discards a card at random." Bot1 plays an Island on each of turns
+# 1, 3 and 5 and casts the Ransacker with the three Islands on turn 5. Bot1 and Bot2 each draw two Islands (CR 121.2c), then each discards one
+# Island at random (CR 701.9b). Every card in both hands is an Island, so the result is fixed: Bot1 keeps six, Bot2 keeps eight.
+
+[Bot1 Deck]
+Noggle Ransacker
+Island x29
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Noggle Ransacker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Noggle Ransacker
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 8
+Bot1.Library.Count = 19
+Bot2.Library.Count = 19
+Bot1.Life = 20
+Bot2.Life = 20
