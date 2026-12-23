@@ -1,0 +1,8 @@
+{
+  "name": "Paperfin Rascal",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)"
+}
