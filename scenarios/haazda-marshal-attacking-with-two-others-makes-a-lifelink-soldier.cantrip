@@ -1,0 +1,49 @@
+# Haazda Marshal ({W}, 1/1): "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token
+# with lifelink." Turn 1 Bot1 casts Thraben Inspector (1/2). Turn 3 Bot1 casts Haazda Marshal and Akrasan Squire (1/1), one white mana
+# each from the two Plains. Turn 5 all three attack Bot2, which has no creatures: three attackers, so the trigger makes one Soldier
+# token (not attacking, untapped). Bot2 takes 3 (Haazda 1, Inspector 1, Squire 1) and goes to 17. Bot1 stays at 20: the token did not
+# attack, so its lifelink gains nothing. Akrasan Squire's exalted does not trigger because three creatures attack.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Haazda Marshal
+Akrasan Squire
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Haazda Marshal.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Haazda Marshal > Bot2; Thraben Inspector > Bot2; Akrasan Squire > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Keywords = Lifelink
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield.Soldier Token.Subtypes = Soldier
+Bot1.Battlefield.Haazda Marshal.Tapped = true
+Bot1.Battlefield.Count = 8

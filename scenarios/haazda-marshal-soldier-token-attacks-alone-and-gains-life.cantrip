@@ -1,0 +1,49 @@
+# Haazda Marshal's Soldier token is a 1/1 white creature with lifelink. Turn 5 Haazda Marshal, Thraben Inspector and Akrasan Squire attack
+# Bot2 (no blockers): the trigger makes a Soldier token, and Bot2 goes to 17. On turn 7 the Soldier attacks Bot2 alone. Akrasan Squire's
+# exalted (CR 702.83a) gives the token +1/+1 when a creature attacks alone, so it deals 2 and its lifelink gains Bot1 2 life (to 22).
+# Bot2 goes to 15.
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Haazda Marshal
+Akrasan Squire
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Haazda Marshal.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Haazda Marshal > Bot2; Thraben Inspector > Bot2; Akrasan Squire > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Attack(Soldier Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 22
+Bot1.Battlefield.Soldier Token.Tapped = true
