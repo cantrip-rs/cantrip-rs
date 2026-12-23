@@ -1,0 +1,40 @@
+# Iron-Craw Crusher's prototype needs {G}{G}. With four mana in the pool (Mana Crypt 2 + Mox Jet + Mox Ruby) and no green, the
+# prototype cast is refused. The same line is allowed once Black Lotus adds green (GGG).
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Black Lotus
+Iron-Craw Crusher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Iron-Craw Crusher.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Iron-Craw Crusher.Cast(Ability: Prototype)
+? Stack.Iron-Craw Crusher.Prototyped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Jet; Mox Ruby; Iron-Craw Crusher
+Bot1.Battlefield.Iron-Craw Crusher.Power = 2
+Bot1.Battlefield.Iron-Craw Crusher.Toughness = 5
+Bot1.Battlefield.Iron-Craw Crusher.Colors = Green
+Bot1.Battlefield.Iron-Craw Crusher.Prototyped = true

@@ -1,0 +1,61 @@
+# Iron-Craw Crusher cast in full for {7} is a colorless 4/6. Its attack trigger targets itself for +4/+0 (its power), so it hits
+# for 8 (Bot2 20 -> 12). The payment is exact: Mana Crypt (2) + Mox Jet + Mox Ruby + Black Lotus (3) = 7, empty pool afterwards.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Black Lotus
+Iron-Craw Crusher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Iron-Craw Crusher.Cast
+? Stack.Iron-Craw Crusher.ManaValue = 7
+? Stack.Iron-Craw Crusher.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Iron-Craw Crusher > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.CombatDamage]
+? Step = Damage
+[T3 Bot1.EndCombat]
+? Bot2.Life = 12
+? Bot1.Battlefield.Iron-Craw Crusher.Power = 8
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Iron-Craw Crusher.Power = 4
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Jet; Mox Ruby; Iron-Craw Crusher
+Bot1.Battlefield.Iron-Craw Crusher.Power = 4
+Bot1.Battlefield.Iron-Craw Crusher.Toughness = 6
+Bot1.Battlefield.Iron-Craw Crusher.Colors = (absent)
+Bot1.Battlefield.Iron-Craw Crusher.ManaValue = 7
+Bot1.Battlefield.Iron-Craw Crusher.Prototyped = (absent)
+Bot2.Life = 12

@@ -1,0 +1,86 @@
+# Iron-Craw Crusher prototyped for {2}{G}{G} is a green 2/5. On turn 3 it attacks Bot2 alone; its attack trigger has one legal target, the
+# attacking Crusher, and is put on the stack. In response Bot2 casts Caught Red-Handed ({4}{R}, instant: gain control of target creature
+# until end of turn), so Bot2 controls the Crusher. A creature is removed from combat when its controller changes (CR 506.4), so the
+# Crusher stops attacking: the trigger's target is illegal as it resolves and the trigger does nothing (CR 608.2b). The Crusher stays 2/5
+# and deals no combat damage, so Bot2 stays at 20. Black Lotus (GGG) plus Mox Jet (B) pay the prototype on turn 1. Bot2 pays {4}{R} exactly with
+# Mountain (R) and four moxen on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Iron-Craw Crusher
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Caught Red-Handed
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron-Craw Crusher.Cast(Ability: Prototype)
+? Stack.Iron-Craw Crusher.ManaValue = 4
+? Stack.Iron-Craw Crusher.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Iron-Craw Crusher > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Caught Red-Handed.Cast(Iron-Craw Crusher)
+? Stack.Count = 2
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Iron-Craw Crusher.Power = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.CombatDamage]
+? Step = Damage
+[T3 Bot1.EndCombat]
+? Bot2.Life = 20
+? Bot2.Battlefield.Iron-Craw Crusher.Power = 2
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot2.Battlefield = Iron-Craw Crusher; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Life = 20
+Bot2.Battlefield.Iron-Craw Crusher.Power = 2
+Bot2.Battlefield.Iron-Craw Crusher.Toughness = 5

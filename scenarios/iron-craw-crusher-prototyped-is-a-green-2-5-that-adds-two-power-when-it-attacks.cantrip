@@ -1,0 +1,54 @@
+# Iron-Craw Crusher prototyped for {2}{G}{G} is a green 2/5. When it attacks alone, its trigger targets itself and gives +X/+0,
+# X = its power (2), so it hits as a 4/5 for 4 (Bot2 20 -> 16). The pump ends at the end of turn: on turn 4 its power is 2.
+# Black Lotus (GGG) plus Mox Jet (B) pays the four mana exactly.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Iron-Craw Crusher
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron-Craw Crusher.Cast(Ability: Prototype)
+? Stack.Iron-Craw Crusher.ManaValue = 4
+? Stack.Iron-Craw Crusher.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Iron-Craw Crusher > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.CombatDamage]
+? Step = Damage
+[T3 Bot1.EndCombat]
+? Bot2.Life = 16
+? Bot1.Battlefield.Iron-Craw Crusher.Power = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Iron-Craw Crusher.Power = 2
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Iron-Craw Crusher
+Bot1.Battlefield.Iron-Craw Crusher.Power = 2
+Bot1.Battlefield.Iron-Craw Crusher.Toughness = 5
+Bot1.Battlefield.Iron-Craw Crusher.Colors = Green
+Bot1.Battlefield.Iron-Craw Crusher.ManaValue = 4
+Bot1.Battlefield.Iron-Craw Crusher.Prototyped = true
+Bot2.Life = 16

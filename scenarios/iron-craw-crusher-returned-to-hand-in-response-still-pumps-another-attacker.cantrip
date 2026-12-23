@@ -1,0 +1,56 @@
+# Iron-Craw Crusher (prototyped 2/5) attacks with Memnite. Its trigger may target any attacking creature, so Memnite is legal and
+# Ornithopter, which stayed home, is not. Unsummon returns the Crusher to hand in response: X is the power it last had, 2 and not
+# 4 (CR 608.2h, 113.7a), so Memnite is a 3/1 and Bot2 goes to 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Iron-Craw Crusher
+Memnite
+Ornithopter
+Unsummon
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron-Craw Crusher.Cast(Ability: Prototype)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Iron-Craw Crusher > Bot2; Memnite > Bot2)
+! Bot1.Target(Ornithopter)
+Bot1.Target(Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Iron-Craw Crusher)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 3

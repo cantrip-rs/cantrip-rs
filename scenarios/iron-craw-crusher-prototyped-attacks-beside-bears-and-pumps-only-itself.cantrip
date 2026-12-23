@@ -1,0 +1,59 @@
+# Iron-Craw Crusher prototyped for {2}{G}{G} is a green 2/5. Grizzly Bears is cast on turn 3 and is summoning sick, so it is not attacking.
+# When the Crusher attacks alone (with Bears present but not attacking), its trigger has one legal target, the attacking Crusher, and
+# gives +2/+0: it hits as a 4/5 for 4 (Bot2 20 -> 16). The pump ends at the end of turn; on turn 4 its power is 2.
+# Black Lotus (GGG) plus Mox Jet (B) pays the four mana exactly on turn 1; Forest G plus Mox Jet pay Bears on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Iron-Craw Crusher
+Forest
+Grizzly Bears
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron-Craw Crusher.Cast(Ability: Prototype)
+? Stack.Iron-Craw Crusher.ManaValue = 4
+? Stack.Iron-Craw Crusher.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Iron-Craw Crusher > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.CombatDamage]
+? Step = Damage
+[T3 Bot1.EndCombat]
+? Bot2.Life = 16
+? Bot1.Battlefield.Iron-Craw Crusher.Power = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Iron-Craw Crusher.Power = 2
+
+[Expect]
+Bot1.Battlefield = Forest; Grizzly Bears; Iron-Craw Crusher; Mox Jet
+Bot1.Battlefield.Iron-Craw Crusher.Power = 2
+Bot1.Battlefield.Iron-Craw Crusher.Toughness = 5
+Bot2.Life = 16
