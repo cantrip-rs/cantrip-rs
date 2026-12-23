@@ -1,0 +1,8 @@
+{
+  "name": "Barrowin of Clan Undurr",
+  "manaCost": "{2}{W}{B}",
+  "type": "Legendary Creature — Dwarf Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Barrowin enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nWhenever Barrowin attacks, return up to one creature card with mana value 3 or less from your graveyard to the battlefield if you've completed a dungeon."
+}
