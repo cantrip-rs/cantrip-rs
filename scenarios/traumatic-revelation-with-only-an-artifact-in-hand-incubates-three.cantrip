@@ -1,0 +1,27 @@
+# Traumatic Revelation: Bot2's hand is Mox Pearl, an artifact that is neither a creature nor a battle card, and six Islands. Bot1 sees the
+# hand and may not choose the Pearl, so it chooses nothing and incubates 3 ("if you don't"). Bot2 keeps all seven cards.
+
+[Bot1 Deck]
+Black Lotus
+Traumatic Revelation
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Traumatic Revelation.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Incubator Token
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0

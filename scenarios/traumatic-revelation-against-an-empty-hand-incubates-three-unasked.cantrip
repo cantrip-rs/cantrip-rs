@@ -1,0 +1,41 @@
+# Traumatic Revelation against an empty hand: Bot2 played its whole hand on turn 2, so there is no card to choose and Bot1 is asked
+# nothing. It didn't choose one, so it incubates 3.
+
+[Bot1 Deck]
+Black Lotus
+Traumatic Revelation
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Traumatic Revelation.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Incubator Token
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
