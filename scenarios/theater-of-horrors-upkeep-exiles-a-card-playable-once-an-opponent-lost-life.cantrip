@@ -1,0 +1,58 @@
+# Theater of Horrors: "At the beginning of your upkeep, exile the top card of your library. During your turn, if an opponent lost life this
+# turn, you may play lands and cast spells from among cards exiled with this enchantment." Bot1 casts Theater of Horrors on turn 1 off
+# three moxen. On turn 3 the upkeep exiles Lightning Bolt (line 8). Before any opponent loses life the exiled Bolt cannot be cast, even
+# with a red source untapped. Bot1 then casts the Bolt from hand at Bot2 (Bot2 loses life), and the exiled Bolt
+# can be cast with the Mountain's red, not with the black and white of the other moxen.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Theater of Horrors
+Lightning Bolt
+Island x2
+Lightning Bolt
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Theater of Horrors.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Pearl; Mountain; Theater of Horrors
+Bot1.Library.Count = 12
