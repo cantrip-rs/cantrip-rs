@@ -1,0 +1,40 @@
+# "From your graveyard" is the graveyard of the trigger's controller (CR 109.5). Bot2 controls Bot1's Genju of the Cedars with
+# Confiscate as Stone Rain destroys the Forest. The Aura goes to Bot1's graveyard, its owner's (CR 400.3), so Bot2 has nothing to return.
+
+[Bot1 Deck]
+Forest
+Genju of the Cedars
+Forest x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Confiscate
+Stone Rain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Genju of the Cedars.Cast(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Genju of the Cedars)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Genju of the Cedars.AttachedTo = Forest
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Forest)
+[T4 Bot2.Main2]
+? Bot1.Graveyard = Genju of the Cedars; Forest
+? Bot2.Graveyard = Confiscate; Stone Rain; Black Lotus

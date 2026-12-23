@@ -1,0 +1,24 @@
+# "Enchant Forest" (CR 702.5a, 303.4a): Genju of the Cedars cannot target Bot1's Mountain, a permanent that is not a Forest, so the
+# cast is refused; it then goes on the Forest (CR 601.2c). The Mountain is a land: only the subtype keeps the Aura off it.
+
+[Bot1 Deck]
+Mountain
+Forest
+Genju of the Cedars
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Genju of the Cedars.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Genju of the Cedars.Cast(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Genju of the Cedars.AttachedTo = Forest

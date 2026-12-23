@@ -1,0 +1,37 @@
+# "Spirit" is a creature type word of the Aura's text (CR 612.2): after Artificial Evolution changes it to Goblin, the ability makes the
+# Forest a green Goblin creature.
+
+[Bot1 Deck]
+Forest
+Genju of the Cedars
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Artificial Evolution
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Genju of the Cedars.Cast(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Genju of the Cedars)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Genju of the Cedars.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Subtypes = Forest; Goblin
+? Bot1.Battlefield.Forest.Colors = Green
+? Bot1.Battlefield.Forest.Power = 4
