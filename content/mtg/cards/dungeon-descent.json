@@ -1,0 +1,5 @@
+{
+  "name": "Dungeon Descent",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {C}.\n{4}, {T}, Tap an untapped legendary creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)"
+}

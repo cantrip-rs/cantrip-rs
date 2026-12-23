@@ -1,0 +1,47 @@
+# Dungeon Descent enters tapped. On turn 5 {4}, {T} and tapping an untapped legendary creature ventures: with only
+# Memnite, which is not legendary, the cost can't be paid on turn 3; Rograkh, cast this turn, pays it (CR 302.6).
+
+[Bot1 Deck]
+Dungeon Descent
+Black Lotus
+Mox Pearl
+Memnite
+Rograkh, Son of Rohgahh
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Rograkh, Son of Rohgahh
+Island x30
+
+[Actions]
+Bot1.Hand.Dungeon Descent.Play
+? Bot1.Battlefield.Dungeon Descent.Tapped = true
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Dungeon Descent.Activate(Ability: {4}; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dungeon Descent.Activate(Ability: {4}; Mana: short)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Dungeon Descent.Activate(Ability: {4})
+? Bot1.Mana =
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Rograkh, Son of Rohgahh.Tapped = false
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
