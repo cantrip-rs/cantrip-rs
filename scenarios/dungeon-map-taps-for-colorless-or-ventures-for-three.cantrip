@@ -1,0 +1,39 @@
+# Dungeon Map: tapped for {C} on turn 1, it can't be tapped again. On turn 3 {3}, {T} is refused with two mana and, with
+# three, ventures (CR 701.49a).
+
+[Bot1 Deck]
+Black Lotus
+Dungeon Map
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dungeon Map.Cast
+Bot1.Battlefield.Dungeon Map.Activate(Ability: {T}: Add)
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Dungeon Map.Activate(Ability: {T}: Add)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Dungeon Map.Activate(Ability: {3}; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dungeon Map.Activate(Ability: {3})
+? Bot1.Mana =
+? Bot1.Battlefield.Dungeon Map.Tapped = true
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Life = 19
