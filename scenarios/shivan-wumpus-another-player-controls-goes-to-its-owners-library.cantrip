@@ -1,0 +1,42 @@
+# Shivan Wumpus {3}{R}: "any player may sacrifice a land of their choice. If a player does, put this creature on top of its
+# owner's library." Bot2 makes Bot1 discard the Wumpus (Thoughtseize) and puts it onto the battlefield under its own control
+# (Reanimate). The ability is Bot2's. Bot1 has no land and is not asked; Bot2, who has two Swamps, may not sacrifice both, and
+# sacrifices one: the Wumpus goes on top of Bot1's library, its owner's, not of Bot2's (CR 400.3).
+
+[Bot1 Deck]
+Shivan Wumpus
+Mountain x24
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Thoughtseize
+Reanimate
+Swamp x24
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Thoughtseize.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Shivan Wumpus)
+Bot2.Hand.Reanimate.Cast(Bot1.Graveyard.Shivan Wumpus)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Shivan Wumpus.Power = 6
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Swamp#1; Swamp#2)
+Bot2.Choose(Swamp#1)
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Mox Jet; Swamp
+Bot1.Library.Top = Shivan Wumpus
+Bot2.Life = 14

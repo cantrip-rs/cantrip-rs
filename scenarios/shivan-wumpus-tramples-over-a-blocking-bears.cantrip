@@ -1,0 +1,50 @@
+# Shivan Wumpus {3}{R} 6/6 Trample: on entry both players decline to sacrifice a land, so the Wumpus stays. On turn 9 it attacks Bot2, which blocks
+# with its Grizzly Bears. The Wumpus assigns lethal 2 to the Bears and tramples 4 over to Bot2, which goes to 16 (CR 702.19b).
+
+[Bot1 Deck]
+Mountain x5
+Shivan Wumpus
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shivan Wumpus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose()
+[T9 Bot1.Main1]
+Bot1.Attack(Shivan Wumpus > Bot2)
+Bot2.Block(Grizzly Bears > Shivan Wumpus)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Shivan Wumpus.Power = 6
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Life = 16
