@@ -1,0 +1,86 @@
+# Myojin of Cryptic Dreams: "permanent spell" covers a creature spell too. On turn 7 Bot1 casts Spectral Sailor (a blue, non-legendary
+# creature spell with no enters trigger, so the three copies add nothing to the stack but themselves), and Myojin copies it three times.
+# Three Spectral Sailor tokens and the original enter.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Myojin of Cryptic Dreams
+Mox Pearl
+Mox Emerald
+Spectral Sailor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Myojin of Cryptic Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Battlefield.Myojin of Cryptic Dreams.Activate(Target: Stack.Spectral Sailor)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 13
+? Bot1.Battlefield.Spectral Sailor#1.Token = true
+? Bot1.Battlefield.Spectral Sailor#4.Power = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
+Bot1.Battlefield.Spectral Sailor#4.Power = 1
