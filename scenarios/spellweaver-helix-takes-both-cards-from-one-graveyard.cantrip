@@ -1,0 +1,44 @@
+# Spellweaver Helix: "two target sorcery cards from a single graveyard" (CR 115.1, 601.2c). With Sign in Blood chosen in Bot1's graveyard, Bot2's
+# Stone Rain can't be the second target, nor can the Shock beside it; Dragon Fodder can. Bot1 then declines, and its Dragon Fodder
+# later is copied by nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Thought Scour
+Black Lotus
+Black Lotus
+Spellweaver Helix
+Island
+Sign in Blood
+Dragon Fodder
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Island x7
+Stone Rain
+Sleight of Hand
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spellweaver Helix.Cast
+! Bot1.Target(Thought Scour)
+Bot1.Target(Sign in Blood)
+! Bot1.Target(Stone Rain)
+Bot1.Target(Graveyard.Dragon Fodder)
+Bot1.Decline
+Bot1.Hand.Dragon Fodder.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mox Sapphire; Spellweaver Helix; Goblin Token; Goblin Token

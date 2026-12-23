@@ -1,0 +1,49 @@
+# Spellweaver Helix: Bot2's Cling to Dust takes Dragon Fodder from the graveyard in answer to the trigger, so only Sign in Blood is still a
+# legal target and is exiled alone (CR 608.2b). Bot1's Sign in Blood then has the exiled card's name, but there is no other card to copy.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Spellweaver Helix
+Sign in Blood
+Mox Jet
+Swamp
+Sign in Blood
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Mox Jet
+Cling to Dust
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellweaver Helix.Cast
+Bot1.Target(Graveyard.Sign in Blood)
+Bot1.Target(Dragon Fodder)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cling to Dust.Cast(Bot1.Graveyard.Dragon Fodder)
+Bot1.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sign in Blood.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Sign in Blood; Dragon Fodder
+Bot2.Life = 18
+Bot1.Battlefield = Mox Sapphire; Spellweaver Helix; Mox Jet; Swamp

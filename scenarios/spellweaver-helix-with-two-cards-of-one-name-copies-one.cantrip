@@ -1,0 +1,49 @@
+# Spellweaver Helix with two Dragon Fodders exiled: a Dragon Fodder cast has the name of both, but only "the other" is copied,
+# once (the 2004-12-01 ruling; CR 707.12). Four Goblins in all. When the Helix is destroyed both cards stay exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Spellweaver Helix
+Dragon Fodder
+Mox Ruby
+Mountain
+Dragon Fodder
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Nature's Claim
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellweaver Helix.Cast
+Bot1.Target(Graveyard.Dragon Fodder#1)
+Bot1.Target(Graveyard.Dragon Fodder#2)
+Bot1.Accept
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Accept
+Bot1.Accept
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Nature's Claim.Cast(Spellweaver Helix)
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Spellweaver Helix = (absent)
+Exile = Dragon Fodder; Dragon Fodder
+Bot1.Battlefield.Goblin Token#4.Power = 1
+Bot1.Battlefield.Goblin Token#5 = (absent)

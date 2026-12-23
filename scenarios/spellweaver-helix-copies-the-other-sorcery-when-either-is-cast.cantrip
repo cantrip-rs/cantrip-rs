@@ -1,0 +1,46 @@
+# Spellweaver Helix (CR 607.2a, 201.2, 707.12): it exiles Sign in Blood and Dragon Fodder from Bot1's graveyard. When Bot2 casts its own Sign in
+# Blood, Bot1 copies the other card, Dragon Fodder, and casts the copy for free: two Goblins for Bot1. The copy is no card, so
+# casting it triggers nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Spellweaver Helix
+Island x3
+Sign in Blood
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Sign in Blood
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellweaver Helix.Cast
+Bot1.Target(Sign in Blood)
+Bot1.Target(Dragon Fodder)
+Bot1.Accept
+? Exile = Sign in Blood; Dragon Fodder
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Sign in Blood.Cast(Bot1)
+Bot1.Accept
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Exile = Sign in Blood; Dragon Fodder
+Bot1.Battlefield = Mox Sapphire; Spellweaver Helix; Goblin Token; Goblin Token
+Bot1.Life = 18
+Bot2.Battlefield = Mox Jet; Swamp
