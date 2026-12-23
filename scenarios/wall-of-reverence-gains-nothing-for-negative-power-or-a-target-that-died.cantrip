@@ -1,0 +1,64 @@
+# Wall of Reverence, 1/6, has Weakness (-2/-1) and is a -1/5. Bot1 targets it and accepts: a power below zero gains
+# nothing, and Bot1 stays at 20. On turn 3 Bot1 targets Memnite and Bot2's Shock kills it in response: the ability does
+# nothing and asks nothing.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wall of Reverence
+Weakness
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Wall of Reverence.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Weakness.Cast(Wall of Reverence)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Reverence.Power = -1
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.End]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Memnite

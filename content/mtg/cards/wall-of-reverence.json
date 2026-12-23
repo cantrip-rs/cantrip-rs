@@ -1,0 +1,12 @@
+{
+  "name": "Wall of Reverence",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit Wall",
+  "power": 1,
+  "toughness": 6,
+  "oracleText": "Defender, flying\nAt the beginning of your end step, you may gain life equal to the power of target creature you control.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}
