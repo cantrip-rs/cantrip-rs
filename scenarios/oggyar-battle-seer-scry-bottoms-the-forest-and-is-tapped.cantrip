@@ -1,0 +1,44 @@
+# Oggyar Battle-Seer's scry 1 with the Forest put on the bottom (CR 701.22a): the Plains is the new top card. Its {T} cost is paid
+# once: a second activation is refused while it is tapped, and nothing else is scried.
+
+[Bot1 Deck]
+Oggyar Battle-Seer
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Mountain
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Oggyar Battle-Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Oggyar Battle-Seer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+! Bot1.Battlefield.Oggyar Battle-Seer.Activate(Cost: short)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 22
