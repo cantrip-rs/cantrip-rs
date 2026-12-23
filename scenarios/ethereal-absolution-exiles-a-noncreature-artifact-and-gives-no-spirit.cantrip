@@ -1,0 +1,65 @@
+# Ethereal Absolution's ability (CR 608.2h): Bot1's Disenchant destroys Bot2's Mox Ruby, a noncreature artifact, so it goes to Bot2's
+# graveyard. On turn 7 Bot1 pays {2}{W}{B} and exiles the Mox Ruby. "If it was a creature card"
+# is false, so no Spirit token is made (CR 111.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ethereal Absolution
+Plains
+Swamp
+Disenchant
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Mox Ruby)
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ethereal Absolution.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ethereal Absolution.Activate(Bot2.Graveyard.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Exile = Mox Ruby
+Bot1.Graveyard = Disenchant
+Bot1.Battlefield.Spirit Token = (absent)
