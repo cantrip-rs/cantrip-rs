@@ -1,0 +1,36 @@
+# Rabid Wolverines blocked by one Ornithopter: it gets +1/+1 until end of turn, so it is 5/5 while blocked and back to 4/4 at cleanup (CR 509.3d, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Rabid Wolverines
+Forest x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rabid Wolverines.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rabid Wolverines > Bot2)
+Bot2.Block(Ornithopter > Rabid Wolverines)
+? Bot1.Battlefield.Rabid Wolverines.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabid Wolverines.Power = 5
+? Bot1.Battlefield.Rabid Wolverines.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Rabid Wolverines.Power = 4
+? Bot1.Battlefield.Rabid Wolverines.Toughness = 4

@@ -1,0 +1,8 @@
+{
+  "name": "Rabid Wolverines",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Wolverine",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature becomes blocked by a creature, this creature gets +1/+1 until end of turn."
+}

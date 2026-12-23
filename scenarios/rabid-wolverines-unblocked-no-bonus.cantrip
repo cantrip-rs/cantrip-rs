@@ -1,0 +1,30 @@
+# Rabid Wolverines attacks unblocked: it never becomes blocked, so it stays 4/4 and Bot2 takes 4 (CR 509.1, 510.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Rabid Wolverines
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rabid Wolverines.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rabid Wolverines > Bot2)
+? Bot1.Battlefield.Rabid Wolverines.Power = 4
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Rabid Wolverines.Power = 4
