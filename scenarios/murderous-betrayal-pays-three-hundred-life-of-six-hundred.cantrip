@@ -1,0 +1,39 @@
+# Murderous Betrayal: the life is half of whatever the total is (CR 107.1a, 118.8), however large. At 600 Bot1 pays 300 and Bot2's Memnite is
+# destroyed; its Ornithopter was the other legal target.
+
+[Life]
+Bot1: 600
+
+[Bot1 Deck]
+Black Lotus
+Murderous Betrayal
+Mox Jet
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murderous Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Murderous Betrayal.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 300
+Bot2.Graveyard = Memnite

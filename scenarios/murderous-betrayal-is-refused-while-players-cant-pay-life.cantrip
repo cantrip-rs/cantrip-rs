@@ -1,0 +1,40 @@
+# Murderous Betrayal beside Bot2's Yasharn, Implacable Earth: "Players can't pay life ... to cast spells or activate abilities" (CR 101.2,
+# 118.3), so the half of Bot1's life can't be paid though {B}{B} is in the pool, and the ability is refused.
+
+[Bot1 Deck]
+Black Lotus
+Murderous Betrayal
+Mox Jet
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Ornithopter
+Yasharn, Implacable Earth
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murderous Betrayal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yasharn, Implacable Earth.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Murderous Betrayal.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Toughness = 2
