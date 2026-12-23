@@ -1,0 +1,66 @@
+# Vincent, Vengeful Atoner: Chaos — "Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent
+# if Vincent's power is 7 or greater." Three players: Bot1 casts the 3/3 on turn 1 with three moxen. On turn 4 it attacks Bot2 for 3
+# (Bot2 to 17) and gets a +1/+1 counter, making it 4/4. On turn 7 it attacks Bot2 and Bot1 casts Giant Growth on it after the attack is
+# declared, so it is 7/7 when combat damage is dealt: Bot2 takes 7 (to 10), and Chaos deals that 7 to Bot3 (to 13).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Vincent, Vengeful Atoner
+Giant Growth
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vincent, Vengeful Atoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Vincent, Vengeful Atoner > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Vincent, Vengeful Atoner > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Vincent, Vengeful Atoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 10
+Bot3.Life = 13
+Bot1.Battlefield.Vincent, Vengeful Atoner.Counters.PlusOnePlusOne = 2

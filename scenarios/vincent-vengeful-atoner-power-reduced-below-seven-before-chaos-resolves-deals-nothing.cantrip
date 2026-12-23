@@ -1,0 +1,69 @@
+# Vincent, Vengeful Atoner: what his power was as he dealt the damage doesn't matter, only what it is as Chaos resolves (the card's ruling,
+# CR 608.2h). Of three players, Vincent hits Bot2 for 9 with two Giant Growths. Chaos is on top of the stack, and Bot2 answers with Last
+# Gasp (-3/-3): power 6, so Bot3 stays at 20. The counter then makes it 7, too late.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Vincent, Vengeful Atoner
+Giant Growth
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Last Gasp
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vincent, Vengeful Atoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Vincent, Vengeful Atoner > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Vincent, Vengeful Atoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Giant Growth.Cast(Vincent, Vengeful Atoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Triggers(put a +1/+1 counter; Chaos)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Last Gasp.Cast(Vincent, Vengeful Atoner)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 2
+? Bot1.Battlefield.Vincent, Vengeful Atoner.Power = 6
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot3.Life = 20
+Bot1.Battlefield.Vincent, Vengeful Atoner.Power = 7

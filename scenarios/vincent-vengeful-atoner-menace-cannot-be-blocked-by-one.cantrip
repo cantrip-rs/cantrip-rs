@@ -1,0 +1,37 @@
+# Vincent, Vengeful Atoner: Menace (CR 702.111b). Bot2 has two Memnites as Vincent (3/3) attacks on turn 3. One Memnite alone may not block
+# him; both together may, and no combat damage reaches Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Vincent, Vengeful Atoner
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vincent, Vengeful Atoner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vincent, Vengeful Atoner > Bot2)
+! Bot2.Block(Memnite#1 > Vincent, Vengeful Atoner)
+Bot2.Block(Memnite#1 > Vincent, Vengeful Atoner; Memnite#2 > Vincent, Vengeful Atoner)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Vincent, Vengeful Atoner.Damage = 2
