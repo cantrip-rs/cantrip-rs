@@ -1,0 +1,38 @@
+# Stone Haven Pilgrim (2/2, {1}{W}): "Whenever this creature attacks, if you control an artifact or enchantment, it gets +1/+1 and gains lifelink until
+# end of turn." A Memnite (artifact) is on the battlefield: the Pilgrim attacks as 3/3 with lifelink. Bot2 takes 3 (20 to 17) and Bot1 gains 3 (20 to 23).
+# On turn 4 it is 2/2 with no lifelink again.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Stone Haven Pilgrim
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stone Haven Pilgrim.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Stone Haven Pilgrim > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Stone Haven Pilgrim.Power = 3
+? Bot1.Battlefield.Stone Haven Pilgrim.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Stone Haven Pilgrim.Power = 2
+Bot1.Battlefield.Stone Haven Pilgrim.Toughness = 2
+Bot1.Battlefield.Stone Haven Pilgrim.Keywords = (absent)
+Bot2.Life = 17
+Bot1.Life = 23
