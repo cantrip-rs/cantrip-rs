@@ -1,0 +1,35 @@
+# Two Ornithopters block Slashing Tiger: the ability triggers once (CR 509.3c), not per blocker, so it gets +2/+2 once.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Slashing Tiger
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Slashing Tiger.Cast
+Bot1.Battlefield.Forest#1.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Slashing Tiger > Bot2)
+Bot2.Block(Ornithopter#1 > Slashing Tiger; Ornithopter#2 > Slashing Tiger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slashing Tiger.Power = 5
+? Bot1.Battlefield.Slashing Tiger.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Slashing Tiger.Power = 3
+
+[Expect]
+Bot1.Battlefield.Slashing Tiger.Power = 3
