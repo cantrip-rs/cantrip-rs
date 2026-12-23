@@ -1,0 +1,11 @@
+{
+  "name": "Prescient Chimera",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Chimera",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast an instant or sorcery spell, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "keywords": [
+    "Flying"
+  ]
+}
