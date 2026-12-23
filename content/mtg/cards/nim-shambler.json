@@ -1,0 +1,8 @@
+{
+  "name": "Nim Shambler",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature gets +1/+0 for each artifact you control.\nSacrifice a creature: Regenerate this creature."
+}
