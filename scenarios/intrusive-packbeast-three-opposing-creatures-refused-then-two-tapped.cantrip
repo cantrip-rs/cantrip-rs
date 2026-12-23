@@ -1,0 +1,45 @@
+# Intrusive Packbeast: "up to two target creatures your opponents control" allows at most two: three of Bot2's Ornithopters
+# are refused, and the two chosen are tapped while the third stays untapped.
+
+[Bot1 Deck]
+Plains x5
+Intrusive Packbeast
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter x3
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Intrusive Packbeast.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2; Bot2.Battlefield.Ornithopter#3)
+Bot1.Target(Bot2.Battlefield.Ornithopter#2; Bot2.Battlefield.Ornithopter#3)
+
+[Expect]
+Bot2.Battlefield.Ornithopter#1.Tapped = false
+Bot2.Battlefield.Ornithopter#2.Tapped = true
+Bot2.Battlefield.Ornithopter#3.Tapped = true
