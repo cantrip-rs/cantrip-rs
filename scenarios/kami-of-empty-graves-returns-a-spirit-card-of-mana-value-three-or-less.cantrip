@@ -1,0 +1,79 @@
+# Kami of Empty Graves with Soulshift 3 (CR 702.46a). It dies to Murder. The Spirit ladder: Gnarled Mass, Kami of Old Stone, Hana Kami are in the graveyard;
+# Gnarled Mass (mana value 3) is returned. Black Lotus, Wandering Ones in Bot2's graveyard, Kami of Old Stone (mana value 4) are refused.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Buried Alive
+Sol Ring
+Mox Emerald
+Mox Pearl
+Kami of Empty Graves
+Swamp
+Gnarled Mass
+Kami of Old Stone
+Hana Kami
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island
+Wandering Ones
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Gnarled Mass; Kami of Old Stone; Hana Kami)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Wandering Ones)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kami of Empty Graves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kami of Empty Graves.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Kami of Empty Graves)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Kami of Empty Graves)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Wandering Ones)
+! Bot1.Target(Bot1.Graveyard.Kami of Old Stone)
+Bot1.Target(Bot1.Graveyard.Gnarled Mass)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Hand = Gnarled Mass
+Bot1.Graveyard.Count = 5
