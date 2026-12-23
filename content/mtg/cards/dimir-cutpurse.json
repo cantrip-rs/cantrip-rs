@@ -1,0 +1,8 @@
+{
+  "name": "Dimir Cutpurse",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, that player discards a card and you draw a card."
+}

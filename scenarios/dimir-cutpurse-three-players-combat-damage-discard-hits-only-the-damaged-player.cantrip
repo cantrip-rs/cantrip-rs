@@ -1,0 +1,45 @@
+# Three players: Bot1's Dimir Cutpurse attacks Bot2 on turn 4 and connects. Only the damaged player, Bot2, discards a card of
+# its choice; Bot3 is not affected and keeps its hand. Bot1, the controller, draws the one card: it holds 6 before the
+# attack and 7 after (CR 510.2, 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dimir Cutpurse
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dimir Cutpurse.Cast
+[T2 Bot2.Main1]
+[T3 Bot3.Main1]
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Dimir Cutpurse > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 7
+Bot3.Life = 20
+Bot1.Hand.Count = 7
