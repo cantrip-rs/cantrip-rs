@@ -1,0 +1,8 @@
+{
+  "name": "Rielle, the Everwise",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Rielle gets +1/+0 for each instant and sorcery card in your graveyard.\nWhenever you discard one or more cards for the first time each turn, draw that many cards."
+}

@@ -1,0 +1,59 @@
+# Rielle, the Everwise: on turn 3 Raven's Crime makes Bot2 discard, which draws nothing for Bot1. Bot1 then discards Shock to Iron-Shield
+# Elf, its first discard of the turn, and draws a Swamp. Discarding that Swamp to the Elf is its second, and draws nothing.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Ruby
+Rielle, the Everwise
+Iron-Shield Elf
+Mox Jet
+Raven's Crime
+Shock
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rielle, the Everwise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Iron-Shield Elf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raven's Crime.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Bot2.Graveyard = Island
+? Stack.Count = 0
+? Bot1.Hand = Shock
+Bot1.Battlefield.Iron-Shield Elf.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Swamp
+? Stack.Count = 0
+Bot1.Battlefield.Iron-Shield Elf.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Swamp; Shock; Raven's Crime; Black Lotus
+Bot1.Library.Count = 20
