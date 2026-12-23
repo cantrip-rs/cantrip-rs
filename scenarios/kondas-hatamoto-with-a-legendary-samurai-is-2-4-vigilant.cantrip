@@ -1,0 +1,38 @@
+# Konda's Hatamoto: "As long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance" (CR 604.1,
+# 613.1f). With Konda, Lord of Eiganjo (a legendary Samurai) on the battlefield the Hatamoto (1/2) is 2/4 with vigilance: it
+# attacks on turn 3 and stays untapped. Konda is still on the battlefield on turn 4, so the Hatamoto is still 2/4 then (a
+# static ability, CR 611.3a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Konda, Lord of Eiganjo
+Konda's Hatamoto
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Konda, Lord of Eiganjo.Cast
+Bot1.Hand.Konda's Hatamoto.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Konda's Hatamoto > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Konda's Hatamoto.Power = 2
+? Bot1.Battlefield.Konda's Hatamoto.Toughness = 4
+? Bot1.Battlefield.Konda's Hatamoto.Tapped = false
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Konda's Hatamoto.Power = 2
+Bot1.Battlefield.Konda's Hatamoto.Toughness = 4
