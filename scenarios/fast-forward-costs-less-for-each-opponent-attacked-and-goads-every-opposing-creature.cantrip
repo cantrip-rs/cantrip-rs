@@ -1,0 +1,64 @@
+# Fast Forward: "This spell costs {1} less to cast for each opponent you attacked this turn. Goad all creatures your opponents
+# control." On turn four Bot1's two Memnites attack Bot2 and Bot3, two opponents attacked, so the {4}{R} spell costs {2}{R} and
+# Black Lotus's three red mana alone pays it. Bot2's Llanowar Elves, the only creature an opponent controls, is goaded by Bot1; Bot1's own
+# Memnites are not. Bot2 declines to block, so it takes one damage; Bot3 has no creature to block with.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Black Lotus
+Fast Forward
+Mountain
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Island x18
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+Bot2.Block(Count: 0)
+[T4 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fast Forward.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot3.Life = 19
+Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+Bot1.Battlefield.Black Lotus = (absent)
