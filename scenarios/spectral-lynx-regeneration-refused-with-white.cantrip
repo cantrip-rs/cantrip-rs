@@ -1,0 +1,42 @@
+# Spectral Lynx: "{B}: Regenerate this creature." (CR 701.19a). On turn 3 Bot1 taps Mox Jet for nothing, so on turn 4 only Mox Pearl (white) is untapped.
+# A white mana does not pay {B}: the regeneration is refused and Bot2's Shock kills the Lynx.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Spectral Lynx
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Mountain
+Mountain
+Shock
+Island x3
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Lynx.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Spectral Lynx)
+! Bot1.Battlefield.Spectral Lynx.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Spectral Lynx = (absent)
+Bot1.Graveyard = Spectral Lynx
