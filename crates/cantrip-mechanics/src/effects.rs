@@ -1067,7 +1067,7 @@ pub fn this_gets_and_gains_menace<const P: i32, const T: i32>(g: &mut dyn Game, 
 /// "[This creature] gets +`P`/+`T` and gains `keyword` until end of turn" (CR 611.2a, 613.4c): one instruction of two continuous
 /// effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7). The body of the
 /// `this_gets_and_gains_*` abilities, and called directly for a keyword only one card prints this way: Chandra's Pyreling
-/// (+1/+0 and double strike).
+/// (+1/+0 and double strike) and Bitterblade Warrior (+1/+0 and deathtouch).
 pub fn this_gets_and_gains(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
     g.one_instruction(&mut |g| {
         crate::pump(g, item.object, item.object, power, toughness);
@@ -1111,13 +1111,6 @@ pub fn this_gets_and_gains_indestructible<const P: i32, const T: i32>(g: &mut dy
 /// Kulrath Mystic (+2/+0) and Loxodon Eavesdropper (+1/+1) print it.
 pub fn this_gets_and_gains_vigilance<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gets_and_gains(g, item, P, T, Keyword::Vigilance)
-}
-
-/// "[This creature] gets +`P`/+`T` and gains deathtouch until end of turn" (CR 611.2a, 613.4c, 702.2): one instruction of two
-/// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
-/// Bitterblade Warrior (+1/+0, when it is exerted) prints it.
-pub fn this_gets_and_gains_deathtouch<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    this_gets_and_gains(g, item, P, T, Keyword::Deathtouch)
 }
 
 /// Every creature on the battlefield right now, whoever controls it, in battlefield order: what "all creatures" means as a
