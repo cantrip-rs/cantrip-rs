@@ -1,0 +1,36 @@
+# Warkite Marauder attacks; its trigger targets the lone Grizzly Bears, which become base 0/1 until end of turn, and Bot2 takes 2 from the flying Marauder (CR 508.1, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Island
+Warkite Marauder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Warkite Marauder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Warkite Marauder > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
