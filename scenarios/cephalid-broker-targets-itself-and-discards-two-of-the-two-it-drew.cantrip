@@ -1,0 +1,47 @@
+# Cephalid Broker, "{T}: Target player draws two cards, then discards two cards." Turn 1: an Island and three Moxen (Sapphire
+# gives the blue) pay {3}{U} for the Broker, the pool empty after. On turn 3 Bot1 taps it targeting itself: the turn draw is
+# Forest (8th card), the Broker's draws are Giant Growth and Shock (9th and 10th); Bot1 chooses those two drawn cards to discard
+# together (CR 121.1, 701.9). Hand 3 -> 5 -> 3 and the Broker is tapped.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Cephalid Broker
+Lightning Bolt
+Island
+Forest
+Giant Growth
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cephalid Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Cephalid Broker.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Giant Growth; Shock)
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Battlefield.Cephalid Broker.Tapped = true
+Bot1.Life = 20
