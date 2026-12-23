@@ -1,0 +1,8 @@
+{
+  "name": "Despoiler of Souls",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Horror",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "This creature can't block.\n{B}{B}, Exile two other creature cards from your graveyard: Return this card from your graveyard to the battlefield."
+}

@@ -1,0 +1,56 @@
+# "Exile two other creature cards": with one other creature card (Ornithopter) beside Buried Alive and Black Lotus the cost cannot be paid;
+# with Brass Man there too it can, and the noncreature cards stay. Despoiler of Souls can't block Grizzly Bears (CR 509.1b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Buried Alive
+Entomb
+Swamp x3
+Despoiler of Souls
+Ornithopter
+Brass Man
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Despoiler of Souls; Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Graveyard.Despoiler of Souls.Activate(Cost: short)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Brass Man)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Despoiler of Souls.Activate
+Bot1.Pass
+? Exile.Count = 2
+Bot2.Pass
+? Bot1.Battlefield.Despoiler of Souls.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Block(Despoiler of Souls > Grizzly Bears)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Entomb; Buried Alive; Black Lotus
