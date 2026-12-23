@@ -1,0 +1,63 @@
+# Avaricious Dragon, "At the beginning of your draw step, draw an additional card." and "At the beginning of your end step, discard your hand." Bot1
+# casts Mox Ruby, Mox Jet and Mox Sapphire on turn 1 and plays Mountains on turns 1 and 3. On turn 3 Mox Ruby, two Mountains and Mox Jet pay
+# {2}{R}{R} for the Dragon. On turn 5 the draw step draws one extra card, so Bot1 holds the three Islands it drew, plays one, and the end-step
+# trigger discards the hand (CR 504.1, 603.2). The library starts with 23 Islands and loses 3 cards.
+
+[Bot1 Deck]
+Avaricious Dragon
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain
+Island x24
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avaricious Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main2]
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Avaricious Dragon; Island; Mountain; Mountain; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Island; Island; Island
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 20
+Bot1.Life = 20
+Bot1.Battlefield.Avaricious Dragon.Keywords = Flying

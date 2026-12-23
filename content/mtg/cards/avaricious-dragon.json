@@ -1,0 +1,11 @@
+{
+  "name": "Avaricious Dragon",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your draw step, draw an additional card.\nAt the beginning of your end step, discard your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
