@@ -1,0 +1,11 @@
+{
+  "name": "Redoubled Stormsinger",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Orc Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nWhenever this creature attacks, for each creature token you control that entered this turn, create a tapped and attacking token that's a copy of that token. At the beginning of the next end step, sacrifice those tokens.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
