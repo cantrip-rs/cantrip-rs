@@ -1,0 +1,50 @@
+# Ox Drover: "Ox" is a creature type word in two of its abilities. Bot2 has an Ox from the Drover entering when Artificial
+# Evolution changes Ox to Goblin on it (CR 612.1). Attacking on turn 3 then gives Bot2 a Goblin token, which can't block the
+# Drover, and the Ox can.
+
+[Bot1 Deck]
+Ox Drover
+Artificial Evolution
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ox Drover.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Ox Drover)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ox)
+Bot1.Modes(Goblin)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ox Drover > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Goblin Token; Ox Token
+! Bot2.Block(Goblin Token > Ox Drover)
+Bot2.Block(Ox Token > Ox Drover)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ox Drover.Tapped = false

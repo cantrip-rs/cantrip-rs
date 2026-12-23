@@ -1,0 +1,45 @@
+# Ox Drover: "Vigilance." Bot1 casts Ox Drover on turn 1 (Black Lotus white, Mox Sapphire), so Bot2 gets an Ox token. On turn 3 the Drover
+# attacks for 4 and stays untapped (vigilance). On turn 4 Bot2's first Ox attacks Bot1, and the Drover, which has not tapped, can block it:
+# Bot1 takes nothing. Without vigilance the Drover is tapped and the block is impossible.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ox Drover
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ox Drover.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ox Drover > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ox Token#1 > Ox Drover)
+[T3 Bot1.Main2]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ox Token#1 > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Ox Drover > Ox Token#1)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
