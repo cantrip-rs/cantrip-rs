@@ -1,0 +1,49 @@
+# Soothing of Sméagol ({1}{U}): "Return target nontoken creature to its owner's hand. The Ring tempts you." Bot2 controls a Goblin
+# token, Ornithopter and Mountain; the token and the land are refused as the target (CR 115.1). Ornithopter goes to Bot2's hand and the
+# Ring tempts Bot1, which must choose its Memnite. Mox Sapphire and Island pay {1}{U}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Soothing of Sméagol
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Dragon Fodder
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Soothing of Sméagol.Cast(Bot2.Battlefield.Goblin Token#1)
+! Bot1.Hand.Soothing of Sméagol.Cast(Bot2.Battlefield.Mountain)
+Bot1.Hand.Soothing of Sméagol.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Hand.Ornithopter.Colors =
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
