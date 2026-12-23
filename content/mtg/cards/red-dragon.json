@@ -1,0 +1,11 @@
+{
+  "name": "Red Dragon",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nFire Breath — When this creature enters, it deals 4 damage to each opponent.",
+  "keywords": [
+    "Flying"
+  ]
+}
