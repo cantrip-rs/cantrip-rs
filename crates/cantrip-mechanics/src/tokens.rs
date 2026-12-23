@@ -1015,6 +1015,18 @@ pub static RHINO_WARRIOR: CardDef = CardDef {
     ..token!(Rhino Warrior)
 };
 
+/// The 4/4 green Rhino creature token with trample. Horncaller's Chant and Ghired, Conclave Exile make it. It is not the 4/4 Rhino
+/// Warrior of [`RHINO_WARRIOR`], which has no trample.
+pub static RHINO: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    keywords: Keywords::of(&[Keyword::Trample]),
+    text: "Trample",
+    ..token!(Rhino)
+};
+
 /// The 2/2 white Ox creature token. Bovine Intervention and Bruse Tarl, Roving Rancher make it.
 pub static OX: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
