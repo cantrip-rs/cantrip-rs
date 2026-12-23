@@ -1,0 +1,42 @@
+# Ichor Drinker's graveyard ability is sorcery speed (CR 602.5d): after Bot2's Lightning Bolt kills it on turn 2, Bot1 cannot
+# activate it on Bot2's turn even with an untapped Swamp (the Mox pays for the Drinker on turn 1, so the Swamp is untapped).
+# On turn 3 the same ability is activated, exiles the card as a cost and makes an Incubator with two +1/+1 counters.
+
+[Bot1 Deck]
+Ichor Drinker
+Mox Jet
+Swamp
+Swamp
+Island x17
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ichor Drinker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ichor Drinker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Graveyard.Ichor Drinker.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Ichor Drinker.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Ichor Drinker
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
