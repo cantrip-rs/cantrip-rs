@@ -1,0 +1,59 @@
+# Gale, Waterdeep Prodigy's target must be a card of the other type in your own graveyard. On turn 7 Bot1 casts a Bolt from the hand
+# while the first Bolt (an instant, the same type as the spell) lies in the graveyard, and Gale is on the battlefield. Gale (not in
+# a graveyard) and that first Bolt (the same type as the spell) are each refused as the target. Duress, the sorcery in the
+# graveyard, is then accepted: that accepted target is the positive control that shows the refusals were about the candidates.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Swamp
+Duress
+Gale, Waterdeep Prodigy
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gale, Waterdeep Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Target(Gale, Waterdeep Prodigy)
+! Bot1.Target(Lightning Bolt)
+Bot1.Target(Duress)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Duress)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Exile = Duress
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Hand = Plains; Plains; Plains

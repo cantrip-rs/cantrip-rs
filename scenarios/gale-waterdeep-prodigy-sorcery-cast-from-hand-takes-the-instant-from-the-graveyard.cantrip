@@ -1,0 +1,58 @@
+# Gale, Waterdeep Prodigy: a card of the other type in your graveyard may be cast with the spell's type excluded. Turn 1: Bot1 casts
+# Lightning Bolt at Bot2 (20 to 17). Turn 3: Duress is cast (a sorcery, now in the graveyard). Turn 5: Gale is cast. Turn 7: Bot1 casts
+# the second Duress from its hand, a sorcery, so the other type is an instant. Duress in the graveyard is refused (same type as the spell,
+# a sorcery); Lightning Bolt in the graveyard is accepted and is cast from there at Bot2 (17 to 14), then exiled.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Swamp
+Duress
+Duress
+Gale, Waterdeep Prodigy
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gale, Waterdeep Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+! Bot1.Target(Duress)
+Bot1.Target(Lightning Bolt)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Exile = Lightning Bolt
+Bot1.Graveyard = Duress; Duress
+Bot1.Hand = Plains; Plains; Plains
