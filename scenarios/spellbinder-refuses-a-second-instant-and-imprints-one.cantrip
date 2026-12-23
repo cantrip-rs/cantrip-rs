@@ -1,0 +1,44 @@
+# Spellbinder's imprint (CR 603.1, 607.2a): "you may exile an instant card from your hand" is one card. Bot1 offers Lightning Helix and
+# Lightning Bolt together, which is refused; choosing Lightning Helix alone exiles it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Spellbinder
+Lightning Helix
+Mountain
+Lightning Bolt
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spellbinder.Cast
+Bot1.Pass
+! Bot1.Choose(Lightning Helix; Lightning Bolt)
+Bot1.Choose(Lightning Helix)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = Lightning Helix
+Exile.Count = 1
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Spellbinder.Tapped = false

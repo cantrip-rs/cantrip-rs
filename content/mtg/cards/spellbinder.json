@@ -1,0 +1,6 @@
+{
+  "name": "Spellbinder",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Imprint — When this Equipment enters, you may exile an instant card from your hand.\nWhenever equipped creature deals combat damage to a player, you may copy the exiled card. If you do, you may cast the copy without paying its mana cost.\nEquip {4}"
+}
