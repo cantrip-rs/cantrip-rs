@@ -1,0 +1,65 @@
+# Martha investigates as she enters. On turn 3 a sacrificed Black Lotus is no Clue and triggers nothing; the Clue, sacrificed with the
+# Lotus's mana, triggers her: she and Memnite can't be blocked this turn, while Elite Vanguard, attacking too, can be.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Martha Jones
+Memnite
+Elite Vanguard
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Martha Jones.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Stack.Count = 0
+Bot1.Battlefield.Clue Token.Activate
+! Bot1.Target(Martha Jones)
+Bot1.Target(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Martha Jones; Memnite; Elite Vanguard)
+! Bot2.Block(Ornithopter > Martha Jones)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Ornithopter > Elite Vanguard)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
