@@ -1,0 +1,76 @@
+# A Mirrorhall Mimic that copies nothing is a 0/0 and dies. Cast from the graveyard with disturb for {3}{U}{U} it is
+# Ghastly Mimicry, an Aura with the front face's mana value 4 (CR 202.3b), which can enchant a creature and no other
+# artifact. At Bot1's upkeep, not at Bot2's, it makes a token copy of Memnite that is a Spirit too. Destroyed, it is
+# exiled instead.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Ornithopter
+Mirrorhall Mimic
+Island
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mirrorhall Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Mirrorhall Mimic
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+! Bot1.Graveyard.Mirrorhall Mimic.Cast(Gleemox; Ability: Disturb)
+Bot1.Graveyard.Mirrorhall Mimic.Cast(Memnite; Ability: Disturb)
+? Bot1.Mana =
+? Stack.Ghastly Mimicry.ManaValue = 4
+? Stack.Ghastly Mimicry.Subtypes = Aura
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghastly Mimicry.AttachedTo = Memnite
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite#2 = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite#2.Token = true
+? Bot1.Battlefield.Memnite#2.Subtypes = Construct; Spirit
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Ghastly Mimicry)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ghastly Mimicry = (absent)
+Exile = Mirrorhall Mimic
+Bot1.Battlefield.Memnite#1.Token = (absent)
+Bot1.Battlefield.Memnite#2.Token = true
