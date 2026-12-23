@@ -1,0 +1,8 @@
+{
+  "name": "Rot Farm Skeleton",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Plant Skeleton",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "This creature can't block.\n{2}{B}{G}, Mill four cards: Return this card from your graveyard to the battlefield. Activate only as a sorcery."
+}

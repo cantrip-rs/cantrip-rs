@@ -1,0 +1,29 @@
+# A player can't pay a cost that mills more cards than the library has (CR 701.17b): with three cards left, the return is refused though
+# {B}{G}{G}{G} is in the pool, and nothing is milled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Swamp x4
+Rot Farm Skeleton
+Swamp x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Rot Farm Skeleton)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Rot Farm Skeleton.Activate(Cost: short)
+? Bot1.Mana = {B}{G}{G}{G}
+
+[Expect]
+Bot1.Library.Count = 3
+Bot1.Graveyard = Black Lotus; Entomb; Rot Farm Skeleton
