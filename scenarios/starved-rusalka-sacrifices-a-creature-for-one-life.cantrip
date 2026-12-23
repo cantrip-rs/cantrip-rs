@@ -1,0 +1,44 @@
+# Starved Rusalka {G} (1/1): "{G}, Sacrifice a creature: You gain 1 life." Black Lotus, a Forest and Llanowar Elves pay for Rusalka and Elves on turn 1;
+# on turn 3 Rusalka sacrifices Llanowar Elves (20 to 21) and stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Starved Rusalka
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Starved Rusalka.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Starved Rusalka.Activate(Sacrifice: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard.Llanowar Elves.Power = 1
+Bot1.Battlefield.Starved Rusalka.Power = 1
