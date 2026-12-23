@@ -1,0 +1,58 @@
+# Bohn, Beguiling Balladeer: "each nonland card in your hand without foretell has foretell. Its foretell cost is equal to its mana cost
+# reduced by {2}" (CR 702.143a, 116.2h). On turn 1 Bot1 foretells a Hill Giant ({3}{R}) for {2}; a land has no foretell, and the Giant
+# can't be cast that turn. Bohn then dies on Bot2's turn, which takes nothing from the foretold card: on turn 3 it is cast for exactly
+# {1}{R}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mountain
+Bohn, Beguiling Balladeer
+Hill Giant
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bohn, Beguiling Balladeer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Mountain.Activate(Ability: Foretell)
+Bot1.Hand.Hill Giant.Activate(Ability: Foretell)
+? Bot1.Mana = {R}
+? Exile.Count = 1
+! Bot1.Exile.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bohn, Beguiling Balladeer)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Bohn, Beguiling Balladeer; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile =
+Bot1.Battlefield.Hill Giant.Power = 3
