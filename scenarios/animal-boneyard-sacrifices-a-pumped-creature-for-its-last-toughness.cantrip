@@ -1,0 +1,51 @@
+# Animal Boneyard on Bot1's Plains (turn 5, three lands for {2}{W}). On turn 7 Bot1 pumps its Memnite with Giant Growth to 4/4 and then taps the
+# enchanted Plains, sacrificing that Memnite: Bot1 gains 4 life, the toughness it had when sacrificed, not its printed 1 (CR 608.2h).
+# Before the Aura is cast, Memnite can't be sacrificed (no Aura, no ability) and the Plains are tapped, so the refused line is shown too.
+
+[Bot1 Deck]
+Memnite
+Animal Boneyard
+Giant Growth
+Forest
+Plains x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Animal Boneyard.Cast(Bot1.Battlefield.Plains#1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Plains#1.Activate(Ability: You gain life; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Giant Growth.Cast(Target: Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Plains#1.Activate(Ability: You gain life; Sacrifice: Memnite)
+? Bot1.Battlefield.Plains#1.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
