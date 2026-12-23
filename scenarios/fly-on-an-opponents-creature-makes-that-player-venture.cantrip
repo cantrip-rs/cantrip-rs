@@ -1,0 +1,35 @@
+# Fly on Bot2's Memnite: the ability is the creature's, so Bot2, who controls it, ventures as it deals combat damage to
+# Bot1 (CR 113.8). Once Fly's creature is blocked by a flier and deals no damage to a player, nothing triggers.
+
+[Bot1 Deck]
+Mox Sapphire
+Fly
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fly.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Dungeon = (absent)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Modes(Tomb of Annihilation)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Dungeon = (absent)
+Bot1.Life = 18
