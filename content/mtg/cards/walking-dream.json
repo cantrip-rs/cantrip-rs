@@ -1,0 +1,11 @@
+{
+  "name": "Walking Dream",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Illusion",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature can't be blocked.\nThis creature doesn't untap during your untap step if an opponent controls two or more creatures.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

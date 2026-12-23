@@ -1,0 +1,51 @@
+# Walking Dream (CR 509.1b, 502.3): "This creature can't be blocked." and "This creature doesn't untap during your untap step if an
+# opponent controls two or more creatures." It attacks on turn 3 into two Ornithopters, neither of which may block it (20 to 17). Bot2
+# still controls both on turn 5, so it stays tapped through that untap step.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Walking Dream
+Island x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Dream.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Walking Dream > Bot2)
+! Bot2.Block(Ornithopter > Walking Dream)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Walking Dream.Tapped = true
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Walking Dream.Tapped = true
