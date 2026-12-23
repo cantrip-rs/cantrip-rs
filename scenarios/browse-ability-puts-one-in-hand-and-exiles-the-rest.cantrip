@@ -1,0 +1,59 @@
+# Browse: "{2}{U}{U}: Look at the top five cards of your library, put one of them into your hand, and exile the rest." Turn 1 an Island
+# and three moxen (Sapphire, Sapphire, Jet) pay for Browse. Turn 3 an Island is played and Pearl and Ruby are made into mana, which with
+# the two Islands pays {2}{U}{U}. Bot1 takes the Lightning Bolt; the Giant Growth, Shock, Forest and Mountain are exiled.
+
+[Bot1 Deck]
+Browse
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Island
+Mox Pearl
+Mox Ruby
+Island
+Lightning Bolt
+Giant Growth
+Shock
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Browse.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Browse.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot1.Hand = Lightning Bolt
+Exile = Giant Growth; Shock; Forest; Mountain
+Bot1.Looked = Lightning Bolt; Giant Growth; Shock; Forest; Mountain
