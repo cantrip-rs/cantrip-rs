@@ -1,0 +1,49 @@
+# Invasion of Ikoria cast with X = 2 finds a non-Human creature card with mana value 2 or less (CR 107.3m, 701.23a). Glory
+# Seeker (a Human), Centaur Courser (mana value 3) and Shock (no creature) are refused; Grizzly Bears is put onto the
+# battlefield and the library shuffled. With one green source {X}{G}{G} can't be paid.
+
+[Bot1 Deck]
+Invasion of Ikoria
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Forest
+Swamp
+Swamp
+Glory Seeker
+Centaur Courser
+Shock
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Ikoria.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Ikoria.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Glory Seeker)
+! Bot1.Search(Centaur Courser)
+! Bot1.Search(Shock)
+Bot1.Search(Grizzly Bears)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Library.Count = 23
+Bot1.Battlefield.Invasion of Ikoria.Counters.Defense = 6
