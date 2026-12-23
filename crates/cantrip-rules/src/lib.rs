@@ -1115,6 +1115,9 @@ impl Game {
             self.at_once = false;
             self.choices_waiting.clear();
             self.casting = None;
+            // A declaration a run stopped in is declared again by that run (`turn::declare_attackers`); after `Game::goto` left it
+            // for another position it is none.
+            self.declaring.clear();
             self.one_event = OneEvent::NONE;
             let (flow, asked_at) = {
                 let mut cx = Cx { g: self, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };

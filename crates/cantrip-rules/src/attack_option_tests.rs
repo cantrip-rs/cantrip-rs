@@ -75,6 +75,33 @@ static PUMPER: CardDef = CardDef {
 };
 static VIGILANT: CardDef =
     CardDef { name: "Attack Option Vigilant", types: CREATURE, power: Some(4), toughness: Some(4), keywords: Keywords::of(&[Keyword::Vigilance]), ..CardDef::BLANK };
+/// Vigilance, and "{T}: Add {G}."
+static VIGILANT_ELF: CardDef = CardDef {
+    name: "Attack Option Vigilant Elf",
+    types: CREATURE,
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    abilities: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}.")],
+    ..CardDef::BLANK
+};
+/// "A creature an opponent controls becomes tapped, if it isn't being declared as an attacker" (Rhoda, Geist Avenger).
+fn tapped_undeclared(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Tapped { permanent, .. } if q.controller(permanent) != me.controller && !q.is_being_declared_as_attacker(permanent) => Fired::PLAIN,
+        _ => None,
+    }
+}
+static WATCHER: CardDef = CardDef {
+    name: "Attack Option Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        when_asked(EventMask::TAPPED, tapped_undeclared),
+        gain_one,
+        "Whenever a creature an opponent controls becomes tapped, if it isn't being declared as an attacker, you gain 1 life.",
+    )],
+    ..CardDef::BLANK
+};
 static HASTY: CardDef = CardDef { name: "Attack Option Hasty", types: CREATURE, power: Some(1), toughness: Some(1), keywords: Keywords::of(&[Keyword::Haste]), ..CardDef::BLANK };
 /// "{T}: Add {G}."
 static ELF: CardDef =
@@ -130,7 +157,7 @@ static GIFT: CardDef = CardDef { name: "Attack Option Gift", types: TypeSet::of(
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &RECRUITER, &DOUBLE, &BEAR, &PUMPER, &VIGILANT, &HASTY, &ELF, &EXERTER, &CONDITIONAL, &TOLL, &GIFT, &ANNEX, &BLUE_ANNEX])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &RECRUITER, &DOUBLE, &BEAR, &PUMPER, &VIGILANT, &HASTY, &ELF, &EXERTER, &CONDITIONAL, &TOLL, &GIFT, &ANNEX, &BLUE_ANNEX, &VIGILANT_ELF, &WATCHER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -557,6 +584,37 @@ fn exert_choice_history_trigger_and_duration_survive_undo_redo_and_a_declined_br
     assert_eq!(g.state.player(YOU).life, 21, "redo trigger effect");
     g.goto(no);
     assert_eq!(g.state.obj(source).marks.exerted_by, 0, "undo across common ancestor");
+}
+
+/// A declaration left at its payment by going back in the game tree is no declaration any more (CR 508.1): the creature chosen to
+/// attack there, tapped for mana in the main phase before it, isn't being declared as an attacker. In the declaration, tapped
+/// to pay for it (CR 508.1i), it is.
+#[test]
+fn a_declaration_left_through_the_game_tree_declares_nobody() {
+    let mut g = game();
+    let elf = put(&mut g, &VIGILANT_ELF, YOU);
+    put(&mut g, &TOLL, THEM);
+    put(&mut g, &WATCHER, THEM);
+    g.run();
+    let main = g.pending().cloned().expect("priority in the main phase");
+    let before = g.checkpoint();
+    let tap = |r: &Request| {
+        let (RequestKind::Priority { options } | RequestKind::PayCosts { options, .. }) = &r.kind else { panic!("the elf can be tapped, not {:?}", r.kind) };
+        Answer::Act(Action::of(options.iter().find(|o| o.source == Some(elf) && o.kind == ActionKind::ActivateAbility).expect("the elf's mana ability")))
+    };
+    attack(&mut g, &[elf]);
+    let pay = next(&mut g);
+    assert!(matches!(pay.kind, RequestKind::PayCosts { .. }), "the toll, not {:?}", pay.kind);
+    let paying = g.checkpoint();
+    g.goto(before);
+    answer(&mut g, &main, tap(&main));
+    assert!(g.state.obj(elf).tapped);
+    next(&mut g);
+    assert_eq!(g.state.player(THEM).life, 21, "tapped in the main phase");
+    g.goto(paying);
+    answer(&mut g, &pay, tap(&pay));
+    to_blockers(&mut g);
+    assert_eq!(g.state.player(THEM).life, 20, "tapped as it is declared as an attacker");
 }
 
 #[test]
