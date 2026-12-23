@@ -1,0 +1,67 @@
+# Affirmative targets any legendary creature: Memnite is refused. Isamaru can't be blocked on turn 3; on turn 5 it can be again.
+# {1}{U} is needed: {W} and {R} alone are refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Black Lotus
+K-9, Mark I
+Isamaru, Hound of Konda
+Memnite
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.K-9, Mark I.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.K-9, Mark I.Activate(Isamaru, Hound of Konda; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.K-9, Mark I.Activate(Memnite)
+Bot1.Battlefield.K-9, Mark I.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda; Memnite)
+! Bot2.Block(Ornithopter > Isamaru, Hound of Konda)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda)
+Bot2.Block(Ornithopter > Isamaru, Hound of Konda)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

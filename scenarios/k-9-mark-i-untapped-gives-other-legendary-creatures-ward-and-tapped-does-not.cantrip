@@ -1,0 +1,83 @@
+# While K-9 is untapped, Isamaru has ward {1}: Bot2's Shock at it on turn 2, with no {1} left, is countered. Memnite is not legendary
+# and K-9 is not "other": Shocks at them resolve on turn 4. On turn 3 K-9 taps for its ability and a Shock at Isamaru resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+K-9, Mark I
+Isamaru, Hound of Konda
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Shock
+Shock
+Shock
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.K-9, Mark I.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 2
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Shock
+? Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.K-9, Mark I.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Isamaru, Hound of Konda
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.K-9, Mark I)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = K-9, Mark I; Memnite; Isamaru, Hound of Konda
