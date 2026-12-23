@@ -1,0 +1,102 @@
+# Pestilence Demon (7/6 flying, cast on turn seven with Black Lotus, Mox Jet and four Swamps) attacks on turn nine beside Bot1's Bog Rats. Bot2's
+# Bog Rats cannot block the Demon (refused), so the Demon deals 7 and Bot2 goes to 13; the Rats block Bot1's Rats and both die.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Pestilence Demon
+Bog Rats
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Pestilence Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Attackers]
+Bot1.Attack(Pestilence Demon; Bog Rats > Bot2)
+! Bot2.Block(Bog Rats > Pestilence Demon)
+Bot2.Block(Bog Rats > Bog Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Swamp; Swamp; Mox Jet; Pestilence Demon
+Bot1.Life = 20
+Bot2.Battlefield = Swamp
+Bot2.Life = 13
