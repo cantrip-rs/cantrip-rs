@@ -1,0 +1,32 @@
+# Pygmy Troll blocked by one Ornithopter: it gets +1/+1 until end of turn, so it is 2/2 while blocked and back to 1/1 at cleanup (CR 509.3d, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Pygmy Troll
+Forest x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pygmy Troll.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pygmy Troll > Bot2)
+Bot2.Block(Ornithopter > Pygmy Troll)
+? Bot1.Battlefield.Pygmy Troll.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pygmy Troll.Power = 2
+? Bot1.Battlefield.Pygmy Troll.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Pygmy Troll.Power = 1
+? Bot1.Battlefield.Pygmy Troll.Toughness = 1

@@ -1,0 +1,42 @@
+# Pygmy Troll blocked by two Ornithopters: "becomes blocked by a creature" triggers once for each creature that blocks it (CR
+# 509.3d). The first of the two abilities makes it 2/2 and the second 3/3, and it is 1/1 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Pygmy Troll
+Forest x24
+
+[Bot2 Deck]
+Ornithopter x2
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pygmy Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pygmy Troll > Bot2)
+Bot2.Block(Ornithopter#1 > Pygmy Troll; Ornithopter#2 > Pygmy Troll)
+Bot1.Triggers(Pygmy Troll; Pygmy Troll)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pygmy Troll.Power = 2
+? Bot1.Battlefield.Pygmy Troll.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pygmy Troll.Power = 3
+? Bot1.Battlefield.Pygmy Troll.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Pygmy Troll.Power = 1
+? Bot1.Battlefield.Pygmy Troll.Toughness = 1

@@ -1,0 +1,43 @@
+# Pygmy Troll's {G}: Regenerate (CR 701.19a): Bot1 pays {G} precombat for the shield. The Troll attacks and Grizzly Bears blocks;
+# its becomes-blocked bonus makes it 2/2, so it takes 2 lethal damage, the shield replaces destruction (tapped, damage removed) and the
+# Bears (2 power) dies to the 2-power Troll.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Pygmy Troll
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pygmy Troll.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Pygmy Troll.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pygmy Troll > Bot2)
+Bot2.Block(Grizzly Bears > Pygmy Troll)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Pygmy Troll.Damage = 0
+? Bot2.Graveyard.Count = 2
+
+[Expect]
+Bot1.Battlefield.Pygmy Troll.Tapped = true
+Bot1.Battlefield.Pygmy Troll.Damage = 0
