@@ -1,0 +1,61 @@
+# Merchant's Dockhand, cast on turn 1 for the Plains, is ready on turn 3. Its {3}{U}, {T}, Tap X untapped artifacts ability is paid
+# with Plains, Island, Mox Emerald and Mox Sapphire for the mana (one of them the blue {U}), and X is 2: the two Memnites are tapped
+# for it (CR 107.3a, 601.2b, 118.3). Mox Jet, drawn on turn 3 and not cast, is not on the battlefield, so it doesn't count. The top
+# two cards, Mountain and Swamp, are looked at; Bot1 takes Swamp into hand and Mountain goes to the bottom of the library, under the
+# twenty Islands. Looking reveals nothing.
+
+[Bot1 Deck]
+Plains
+Merchant's Dockhand
+Memnite
+Memnite
+Mox Emerald
+Mox Sapphire
+Island
+Mox Jet
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Merchant's Dockhand.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Merchant's Dockhand.Activate(X: 2)
+Bot1.Choose(Memnite; Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp; Mountain)
+! Bot1.Choose()
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mox Jet; Swamp
+Bot1.Looked = Mountain; Swamp
+Bot1.Revealed = (absent)
+Bot1.Library.Top = Island
+Bot1.Library.Count = 21
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Merchant's Dockhand.Tapped = true

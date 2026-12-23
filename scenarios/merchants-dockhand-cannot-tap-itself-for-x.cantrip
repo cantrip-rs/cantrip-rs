@@ -1,0 +1,56 @@
+# Merchant's Dockhand's {T} is paid as its ability is activated, so the Dockhand, though an artifact, is tapped and can't be tapped
+# again for X (CR 118.3). X of 1 is paid by a Memnite alone: the choice of Merchant's Dockhand is refused. The top card, Mountain, is
+# the one looked at: Bot1 takes it into hand, and nothing goes to the bottom of the library.
+
+[Bot1 Deck]
+Plains
+Merchant's Dockhand
+Memnite
+Memnite
+Mox Emerald
+Mox Sapphire
+Island
+Mox Jet
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Merchant's Dockhand.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Merchant's Dockhand.Activate(X: 1)
+! Bot1.Choose(Merchant's Dockhand)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mox Jet; Mountain
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 21
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = false
+Bot1.Battlefield.Merchant's Dockhand.Tapped = true
