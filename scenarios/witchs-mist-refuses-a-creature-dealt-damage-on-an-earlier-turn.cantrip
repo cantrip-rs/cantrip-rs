@@ -1,0 +1,44 @@
+# Witch's Mist: "that was dealt damage this turn" looks at the current turn alone. Bot2's Ornithopter is dealt 1 damage blocking Memnite on turn 5
+# and lives; on turn 7 Bot1 has {2}{B} in the pool and the Mist untapped, and the Ornithopter is refused.
+
+[Bot1 Deck]
+Memnite
+Swamp
+Mox Jet
+Witch's Mist
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Witch's Mist.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Witch's Mist.Activate(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Witch's Mist.Tapped = false
+Bot2.Battlefield = Ornithopter
