@@ -1,0 +1,69 @@
+# Samite Sanctuary ({2}: prevent the next 1 damage to target creature this turn; any player may activate it), activated by Bot2 on Bot1's own
+# attacking Savannah Lions (2/1). Gutter Skulk (2/2) blocks: the Skulk's 2 damage loses 1, so 1 is left and the Lions still die; the Skulk takes
+# the Lions' 2 and dies. A shield of 2 would prevent all of it and the Lions would survive.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Samite Sanctuary
+Plains
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Samite Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Samite Sanctuary.Activate(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Gutter Skulk > Savannah Lions)
+[T10 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Gutter Skulk; Black Lotus
