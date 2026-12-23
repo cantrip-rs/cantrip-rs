@@ -1,0 +1,36 @@
+# Forge Devil: "target creature" includes the Devil itself, so it may aim its own 1 damage at itself. The 1/1 dies, and Bot1
+# takes the 1 to itself. Bot2's Ornithopter (0/2) is the other creature on the board, so the choice is real.
+
+[Bot1 Deck]
+Mountain
+Forge Devil
+Mountain x19
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forge Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Forge Devil)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forge Devil
+? Bot2.Battlefield.Ornithopter.Damage = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield = Ornithopter
