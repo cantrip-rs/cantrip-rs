@@ -1,0 +1,41 @@
+# Blossoming Bogbeast's attack trigger gains 2 life, then creatures you control gain trample and get +X/+X, X the life gained this
+# turn (CR 608.2c, 608.2h). Only the 2 is gained, so X is 2: the Bogbeast is 5/5 with trample when it hits Bot2 for 5 (20 -> 15),
+# and Bot1 goes 20 -> 22.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Sol Ring
+Blossoming Bogbeast
+Grizzly Bears
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Blossoming Bogbeast.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blossoming Bogbeast)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 15
+Bot1.Battlefield.Blossoming Bogbeast.Power = 5
+Bot1.Battlefield.Blossoming Bogbeast.Toughness = 5
+Bot1.Battlefield.Blossoming Bogbeast.Keywords = Trample

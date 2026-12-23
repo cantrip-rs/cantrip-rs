@@ -1,0 +1,8 @@
+{
+  "name": "Blossoming Bogbeast",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, you gain 2 life. Then creatures you control gain trample and get +X/+X until end of turn, where X is the amount of life you gained this turn."
+}
