@@ -1,0 +1,8 @@
+{
+  "name": "Manaplasm",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Ooze",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a spell, this creature gets +X/+X until end of turn, where X is that spell's mana value."
+}

@@ -1,0 +1,40 @@
+# Manaplasm {2}{G}, 1/1: "Whenever you cast a spell, this creature gets +X/+X until end of turn, where X is that spell's mana value." Bot2 casts
+# Lightning Bolt (mana value 1) on its turn 2: that is not a spell Bot1 casts, so Bot1's Manaplasm stays 1/1 (and Bot1 is at 17 from the Bolt).
+
+[Bot1 Deck]
+Manaplasm
+Forest
+Mox Emerald
+Mox Pearl
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Manaplasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Manaplasm.Power = 1
+? Bot1.Life = 17
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Manaplasm.Power = 1
+Bot1.Battlefield.Manaplasm.Toughness = 1
+Bot1.Life = 17
