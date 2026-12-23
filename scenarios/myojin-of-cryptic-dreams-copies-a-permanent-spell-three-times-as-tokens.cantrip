@@ -1,0 +1,87 @@
+# Myojin of Cryptic Dreams: cast from hand on turn 5 with eight mana (three Islands and five Moxes) so it enters with an indestructible
+# counter. On turn 7 Bot1 casts a second Mox Sapphire and removes the counter to copy it three times: three tokens and the original
+# enter, and the counter is gone.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Myojin of Cryptic Dreams
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Myojin of Cryptic Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myojin of Cryptic Dreams.Counters.Indestructible = 1
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Myojin of Cryptic Dreams.Activate(Target: Stack.Mox Sapphire)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 4
+? Bot1.Battlefield.Myojin of Cryptic Dreams.Counters.Indestructible = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 13
+? Bot1.Battlefield.Mox Sapphire#2.Token = true
+? Bot1.Battlefield.Mox Sapphire#4.Token = true
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
+Bot1.Battlefield.Myojin of Cryptic Dreams.Counters.Indestructible = (absent)

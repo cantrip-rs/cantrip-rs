@@ -1,0 +1,74 @@
+# Myojin of Cryptic Dreams copies Bot1's Unholy Strength, an Aura spell that targets Memnite, three times. The card doesn't say
+# that you may choose new targets, so the copies target Memnite too (CR 707.10c), and Ornithopter stays 0/2. The three copies
+# become Aura tokens attached to Memnite, then the card's own Aura is: 1/1 with +2/+1 four times.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Myojin of Cryptic Dreams
+Unholy Strength
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Myojin of Cryptic Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Myojin of Cryptic Dreams.Activate(Stack.Unholy Strength)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Unholy Strength.Token = true
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 9
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Unholy Strength#3.Token = true
