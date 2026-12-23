@@ -1,0 +1,49 @@
+# Yawgmoth's Agenda: a spell cast from the graveyard may be cast for an alternative cost the card has (CR 118.9). Bot2's two Duresses put Lotus
+# Bloom and Fireblast in Bot1's graveyard. With Bot1's Agenda on the battlefield, Lotus Bloom, which has no mana cost, is refused (CR 118.6), and
+# Fireblast is cast by sacrificing two Mountains; then the Mountains and Fireblast are exiled.
+
+[Bot1 Deck]
+Fireblast
+Lotus Bloom
+Black Lotus
+Yawgmoth's Agenda
+Mountain x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Duress
+Duress
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Choose(Fireblast)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Choose(Lotus Bloom)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Yawgmoth's Agenda.Cast
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Lotus Bloom.Cast
+Bot1.Graveyard.Fireblast.Cast(Bot2; Ability: Sacrifice)
+Bot1.Choose(Mountain; Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Exile = Fireblast; Mountain; Mountain
+Bot1.Battlefield = Yawgmoth's Agenda
+Bot1.Graveyard = Black Lotus; Lotus Bloom
