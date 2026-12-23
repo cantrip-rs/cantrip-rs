@@ -1,0 +1,54 @@
+# Vigilant Martyr, "{W}{W}, {T}, Sacrifice this creature: Counter target spell that targets an enchantment" (CR 115.1): on turn 4,
+# with three white sources untapped and the Martyr no longer summoning sick, the ability is refused for a Lightning Bolt at
+# Memnite, a creature that has Pacifism on it but is no enchantment, and for a Lightning Bolt at Bot1, a player. Both Bolts
+# resolve.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Vigilant Martyr
+Memnite
+Pacifism
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vigilant Martyr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pacifism.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+! Bot1.Battlefield.Vigilant Martyr.Activate(Stack.Lightning Bolt; Ability: {W}{W}, {T}, Sacrifice this creature)
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Vigilant Martyr.Activate(Stack.Lightning Bolt; Ability: {W}{W}, {T}, Sacrifice this creature)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Vigilant Martyr.Tapped = false
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
