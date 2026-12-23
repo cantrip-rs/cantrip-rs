@@ -1,0 +1,48 @@
+# Tin Street Market on Bot2's Mountain (cast by Bot1 on turn 5). Bot2, the land's controller, taps it on turn 6 and discards a Mountain to draw:
+# Bot2 draws, Bot1 draws nothing from the Aura.
+
+[Bot1 Deck]
+Black Lotus
+Tin Street Market
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Island x30
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Tin Street Market.Cast(Target: Bot2.Battlefield.Mountain#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate(Ability: Draw a card)
+Bot2.Choose(Mountain)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mountain#1.Tapped = true
+? Bot1.Hand.Count = 4
