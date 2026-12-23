@@ -1,0 +1,53 @@
+# Rewards of Diversity: "Whenever an opponent casts a multicolored spell", in a three-player game. Bot1's own Lightning Helix
+# gains only its own 3 (23). Bot3, the opponent furthest away, casts one at Bot2: 4 more for Bot1 (27).
+
+[Bot1 Deck]
+Gleemox x4
+Gleemox
+Rewards of Diversity
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Gleemox
+Gleemox
+Lightning Helix
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Rewards of Diversity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 23
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox#1.Activate(Color: White)
+Bot3.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot3.Hand.Lightning Helix.Cast(Bot2)
+? Stack.Count = 2
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 27

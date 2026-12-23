@@ -1,0 +1,6 @@
+{
+  "name": "Rewards of Diversity",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a multicolored spell, you gain 4 life."
+}

@@ -1,0 +1,60 @@
+# Rewards of Diversity: a mono-coloured spell gains Bot1 nothing (CR 105.2a, 105.2b). Bot2's Lightning Bolt on turn 2 leaves Bot1 at 17. The control:
+# Bot2's Lightning Helix on turn 4 gains 4 and deals 3 to Bot1: 17 + 4 - 3 = 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Rewards of Diversity
+Plains
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains
+Lightning Helix
+Island x26
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rewards of Diversity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
