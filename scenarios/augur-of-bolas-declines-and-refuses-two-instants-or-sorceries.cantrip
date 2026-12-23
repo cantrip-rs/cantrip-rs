@@ -1,0 +1,35 @@
+# Augur of Bolas: of the top three, Duress (a sorcery) and Opt (an instant) are eligible and Grizzly Bears is not. Taking both is refused,
+# since it takes one at most. Bot1 can decline: all three go to the bottom in the order chosen, and the top card is an Island.
+
+[Bot1 Deck]
+Augur of Bolas
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Duress
+Opt
+Grizzly Bears
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Augur of Bolas.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange(Duress; Opt | Grizzly Bears)
+Bot1.Arrange( | Duress; Grizzly Bears; Opt)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 5
+Bot1.Library.Top = Island
