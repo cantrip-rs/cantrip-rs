@@ -1,0 +1,35 @@
+# Pooling Venom on Bot2's Swamp (cast by Bot1 on turn 3). The trigger names the enchanted land's controller, so Bot2 loses 2 when it taps the Swamp
+# for mana on turn 4; Bot1, who cast the Aura, loses nothing.
+
+[Bot1 Deck]
+Swamp
+Pooling Venom
+Swamp
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Pooling Venom.Cast(Bot2.Battlefield.Swamp)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+? Bot1.Life = 20
