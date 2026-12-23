@@ -1,0 +1,67 @@
+# Encore {4}{G}, three players: one 7/4 token must attack Bot2 and one Bot3. With {R} five times the cost can't be
+# paid; Mox Emerald makes it payable, leaving {R}. Bot2 leaves the game before combat, so its token has nobody it must
+# attack (CR 508.1d, 800.4a): attacking with none is still refused, for the other must attack Bot3, but the other may
+# attack alone. Both tokens, the one that stayed home too, are sacrificed at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Island x20
+Fin-Clade Fugitives
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Fin-Clade Fugitives)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Graveyard.Fin-Clade Fugitives.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Fin-Clade Fugitives.Activate(Ability: Encore)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Fin-Clade Fugitives#1.MustAttack = Bot2
+? Bot1.Battlefield.Fin-Clade Fugitives#2.MustAttack = Bot3
+Bot2.Concede
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack()
+! Bot1.Attack(Fin-Clade Fugitives#1 > Bot3; Alone: yes)
+Bot1.Attack(Fin-Clade Fugitives#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot3.Life = 13
+? Bot1.Battlefield.Fin-Clade Fugitives#1.Tapped = false
+? Bot1.Battlefield.Fin-Clade Fugitives#2.Tapped = true
+[T1 Bot1.End]
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Fin-Clade Fugitives = (absent)
+Exile = Fin-Clade Fugitives
+Stack.Count = 0
