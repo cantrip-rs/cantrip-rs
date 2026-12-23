@@ -1,0 +1,50 @@
+# Gustrider Exuberant (1/2 flying, {2}{W}): "Sacrifice this creature: Creatures you control with power 5 or greater gain flying until end of
+# turn." Sacrificed on turn 7 while Bot1 controls no creature of power 5 (Ornithopter is 0/2): nothing gains flying. Bombur, Gentle Dreamer cast
+# after the sacrifice is 5/3 without flying on turn 9.
+[Bot1 Deck]
+Plains
+Mountain
+Plains
+Mountain
+Plains
+Gustrider Exuberant
+Bombur, Gentle Dreamer
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gustrider Exuberant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gustrider Exuberant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Gustrider Exuberant.Power = 1
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Bombur, Gentle Dreamer.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Bombur, Gentle Dreamer.Power = 5
+Bot1.Battlefield.Bombur, Gentle Dreamer.Keywords = DoesNotUntap
