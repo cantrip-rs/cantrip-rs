@@ -1,0 +1,37 @@
+# Partner with Timin, Youthful Geist (CR 702.124j): Bot1 targets itself, cannot take the Memnite, reveals Timin,
+# Youthful Geist and puts it into its hand, then shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rhoda, Geist Avenger
+Island x4
+Memnite
+Timin, Youthful Geist
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhoda, Geist Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Timin, Youthful Geist)
+? Bot1.Revealed = Timin, Youthful Geist
+
+[Expect]
+Bot1.Hand.Timin, Youthful Geist.Power = 3
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

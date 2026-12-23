@@ -1,0 +1,11 @@
+{
+  "name": "Rhoda, Geist Avenger",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Partner with Timin, Youthful Geist (When this creature enters, target player may put Timin into their hand from their library, then shuffle.)\nVigilance\nWhenever a creature an opponent controls becomes tapped, if it isn't being declared as an attacker, put a +1/+1 counter on Rhoda.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

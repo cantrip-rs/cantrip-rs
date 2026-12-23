@@ -1,0 +1,60 @@
+# Rhoda, Geist Avenger: "a creature an opponent controls" (CR 109.4, 603.2). Bot1's Icy Manipulator taps Rhoda itself on
+# turn 3; a creature its controller controls becoming tapped puts no counter, so Rhoda stays 3/3 and tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rhoda, Geist Avenger
+Icy Manipulator
+Mox Jet
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhoda, Geist Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Icy Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Icy Manipulator.Activate(Bot1.Battlefield.Rhoda, Geist Avenger)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rhoda, Geist Avenger.Power = 3
+
+[Expect]
+Bot1.Battlefield.Rhoda, Geist Avenger.Power = 3
+Bot1.Battlefield.Rhoda, Geist Avenger.Tapped = true

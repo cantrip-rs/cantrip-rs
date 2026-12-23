@@ -1,0 +1,69 @@
+# Benalish Faithbonder, which has vigilance, attacks and Bot2 taps Grizzly Bears for its enlist (CR 702.154a): the Bears
+# is not the creature being declared, so Rhoda gets a counter. Then Icy Manipulator taps the Faithbonder: it is an
+# attacking creature, but no longer being declared as one, so Rhoda gets another.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rhoda, Geist Avenger
+Icy Manipulator
+Mox Jet
+Mox Ruby
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Benalish Faithbonder
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhoda, Geist Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Benalish Faithbonder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Icy Manipulator.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Benalish Faithbonder > Bot1)
+Bot2.Choose(Grizzly Bears)
+[T4 Bot2.DeclareAttackers]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Battlefield.Rhoda, Geist Avenger.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Icy Manipulator.Activate(Bot2.Battlefield.Benalish Faithbonder)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Benalish Faithbonder.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Rhoda, Geist Avenger.Counters.PlusOnePlusOne = 2
+Bot1.Life = 17
