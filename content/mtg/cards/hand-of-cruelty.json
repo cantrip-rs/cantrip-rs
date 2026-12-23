@@ -1,0 +1,8 @@
+{
+  "name": "Hand of Cruelty",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Human Samurai",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from white\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)"
+}
