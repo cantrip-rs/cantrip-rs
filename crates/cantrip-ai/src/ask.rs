@@ -342,17 +342,19 @@ fn tallied(part: &select::Part) -> Option<u32> {
 }
 
 /// A selection rule (`Selection`) in the ask's terms: the cards that may be chosen first (`first_choices`), the most that
-/// may be chosen (every one of those for any number), whether fewer may be (stopping at none as the rule allows: a search
+/// may be chosen (never more than there are of those), whether fewer may be (stopping at none as the rule allows: a search
 /// that fails to find, CR 701.19b), and the most of a running total of mana value where a part keeps one. The rest of the
 /// rule - what a card already chosen rules out, "as many as can" - is the validator's: an answer it refuses is one the
 /// caller backtracks from (`Rejection::global`).
 fn selection(game: &Game, request: &Request, rule: &Selection) -> (Vec<Target>, u32, bool, Option<u32>) {
     let eligible: Vec<Target> = first_choices(game, request).into_iter().map(Target::Object).collect();
     let none_complete = selection_verdict(game, request, &[]).is_some_and(|(_, v)| v.complete);
+    // "Up to" a number past the cards there are is any number of them: the count is a bound on the answer's steps.
+    let all = count_u32(eligible.len());
     let (count, up_to) = match rule.count {
         cantrip_engine::Count::Exactly(n) => (n, none_complete),
-        cantrip_engine::Count::UpTo(n) | cantrip_engine::Count::AsManyAsCan(n) => (n, true),
-        cantrip_engine::Count::AnyNumber => (count_u32(eligible.len()), true),
+        cantrip_engine::Count::UpTo(n) | cantrip_engine::Count::AsManyAsCan(n) => (n.min(all), true),
+        cantrip_engine::Count::AnyNumber => (all, true),
     };
     let most = rule.parts().find_map(tallied);
     (eligible, count, up_to, most)
