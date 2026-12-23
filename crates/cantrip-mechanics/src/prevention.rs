@@ -328,6 +328,23 @@ pub fn next_time_source_would_damage_you(g: &mut dyn Game, item: &StackItem, ind
     Ok(Some(source))
 }
 
+/// "The next time a source of your choice would deal damage to any target this turn, prevent that damage" (CR 609.7a, 615.8), as the
+/// whole of a resolving ability's effect: "any target" is the ability's first target, chosen as it was activated (CR 602.2b, 601.2c),
+/// and with it illegal the ability does nothing (CR 608.2b); the source is no target, but chosen as the ability resolves
+/// (`choose_source`). The next damage that source would deal to that permanent or player is prevented; its damage to anything else
+/// is dealt. The card lists `FROM_CHOSEN_SOURCE` first (index 0) in its `granted_preventions`. Circle of Despair and Martyr's Cause
+/// print it.
+pub fn next_time_chosen_source_would_damage_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if !g.target_legal(item, 0) {
+        return Ok(());
+    }
+    let to = g.state().target(item, 0);
+    if let Some(source) = choose_source(g, item, SOURCE)? {
+        g.add_effect(item.object, source, EffectKind::Prevention { card: item.ability.card, index: 0, to, shield: Shield::NextTime }, Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
 /// What a source of each set of colors (a `ColorSet`'s bits) is called in the question: "black or red source of damage".
 const COLORED_SOURCES: [&str; 32] = [
     "source of damage",
