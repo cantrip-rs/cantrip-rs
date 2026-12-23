@@ -1,0 +1,42 @@
+# Rabid Elephant blocked by one Ornithopter: +2/+2 for each creature blocking it, so one blocker gives +2/+2 until end of turn (CR 509.3c, 608.2h, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Rabid Elephant
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rabid Elephant.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rabid Elephant > Bot2)
+Bot2.Block(Ornithopter > Rabid Elephant)
+? Bot1.Battlefield.Rabid Elephant.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabid Elephant.Power = 5
+? Bot1.Battlefield.Rabid Elephant.Toughness = 6
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Rabid Elephant.Power = 3
+
+[Expect]
+Bot1.Battlefield.Rabid Elephant.Power = 3
+Bot1.Battlefield.Rabid Elephant.Toughness = 4
