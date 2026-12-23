@@ -842,6 +842,14 @@ pub fn completed_a_dungeon(q: &dyn Query, player: PlayerId) -> bool {
     q.history().any(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(player))
 }
 
+/// "If you've completed [that dungeon]" (CR 309.7), the dungeon by its name: whether `player` has completed it this game, another
+/// one not counting. Acererak the Archlich asks it of Tomb of Annihilation.
+pub fn completed_the_dungeon(q: &dyn Query, player: PlayerId, name: &str) -> bool {
+    q.history()
+        .select(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(player))
+        .any(|r| matches!(r.event, Event::DungeonCompleted { dungeon, .. } if q.card(dungeon).name == name))
+}
+
 /// The first noncreature spell a player casts this turn (CR 603.2), including spells cast before
 /// a permanent entered. Plan for All Outcomes and The Queen of Dale ask this same history question.
 pub fn first_noncreature_spell_this_turn(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {

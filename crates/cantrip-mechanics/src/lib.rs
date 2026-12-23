@@ -609,6 +609,13 @@ pub fn untapped_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId)
     untapped_you_control::<{ card_types(&[CardType::Creature]) }>(q, asker, id)
 }
 
+/// "An untapped legendary creature you control" as the permanent a cost taps (CR 118.3, 205.4a): legendary is a supertype, read
+/// as the layers made it. One that came under its controller's control this turn counts: the cost is not that creature's {T}
+/// (CR 302.6). Relic of Legends and Dungeon Descent print it.
+pub fn untapped_legendary_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    untapped_creature_you_control(q, asker, id) && q.chars(id).supertypes.legendary
+}
+
 /// "An untapped artifact you control" as the permanents a cost taps (CR 118.3): Urza, Lord High Artificer's mana ability taps
 /// one, Tenured Tethermage's two, Secluded Starforge's X (`tap_x_untapped`). An artifact creature that came under your control
 /// this turn counts (CR 302.6 limits only {T}).

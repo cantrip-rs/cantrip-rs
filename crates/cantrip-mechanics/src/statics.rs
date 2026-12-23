@@ -296,6 +296,13 @@ pub fn itself_while_you_gained_life(q: &dyn LayerQuery, source: ObjectId, affect
     source == affected && q.history().life_gained(q.state().obj(source).controller) > 0
 }
 
+/// "As long as you've completed a dungeon" (CR 309.7, 611.3a) as a static ability's condition: whether the controller of `source`
+/// has completed one this game, before the permanent arrived too. Nadaar, Selfless Paladin, Cloister Gargoyle and Precipitous
+/// Drop print it, each of its own creatures.
+pub fn you_have_completed_a_dungeon(q: &dyn LayerQuery, source: ObjectId) -> bool {
+    q.history().any(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(q.controller(source)))
+}
+
 /// "... as long as you've drawn two or more cards this turn" (CR 611.3a) as a static ability's `StaticDef::affects`: only the source
 /// itself, and only while its controller has drawn two or more cards this turn. The layers ask again whenever characteristics are
 /// computed, so it turns on with the second draw and off as the turn ends. Foggy Swamp Hunters and June, Bounty Hunter print it.
@@ -1141,6 +1148,13 @@ pub fn more_than_one_card_drawn_this_turn(q: &dyn Query, player: PlayerId, n: u3
 /// its controller. Narset, Parter of Veils and Leovold, Emissary of Trest print it.
 pub fn opponents_cant_draw_more_than_one_card_each_turn(q: &dyn Query, asker: &Asker, player: PlayerId, n: u32) -> bool {
     player != asker.controller && more_than_one_card_drawn_this_turn(q, player, n)
+}
+
+/// "Each opponent can't venture into the dungeon more than once each turn" (CR 101.2, 701.49) as a `CardDef::cant_venture` entry:
+/// every player but its controller who has ventured this turn, before the permanent arrived too, and into Undercity for the
+/// initiative as well (CR 701.49d). Keen-Eared Sentry prints it.
+pub fn opponents_cant_venture_more_than_once_each_turn(q: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player != asker.controller && q.history().any(EventQuery::kind(EventMask::VENTURED).player(player).this_turn())
 }
 
 /// "Damage can't be prevented" (CR 615.12) as a `CardDef::unpreventable_damage` entry: all damage, from any source, combat

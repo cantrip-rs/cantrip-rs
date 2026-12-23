@@ -1135,6 +1135,14 @@ fn noncreature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).is(CardType::Creature))
 }
 
+fn creature_or_planeswalker_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).is(CardType::Creature) || q.chars(id).is(CardType::Planeswalker))
+}
+
+/// "Target creature or planeswalker spell" (CR 115.1a): a spell on the stack with either card type. Bar the Gate prints it, and
+/// Subtlety as "creature spell or planeswalker spell".
+pub const CREATURE_OR_PLANESWALKER_SPELL: TargetSpec = target(creature_or_planeswalker_spell_filter);
+
 fn artifact_or_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.controller(id) == asker.controller && {
         let c = q.chars(id);

@@ -470,9 +470,13 @@ shapes have an example:
   the ability of the room is the ability of the same index, its label "Name — text"), whose card type is
   `CardType::Dungeon` (CR 309.1). The dungeon is one object in the command zone from the venture that enters it until it is
   completed or its owner leaves (CR 309.2b), and the source of its room abilities (CR 309.4c), so an effect on "cards that
-  aren't on the battlefield" reaches it through the layers (Painter's Servant). The Undercity is
-  `cards/undercity.rs`; `g.venture(p)` enters or moves on, and the rules complete it (CR 704.5t, `history::completed_a_dungeon`;
-  "whenever you complete a dungeon" listens for `EventMask::DUNGEON_COMPLETED`).
+  aren't on the battlefield" reaches it through the layers (Painter's Servant). "Venture into the dungeon" is
+  `effects::venture_into_the_dungeon` (`g.venture_into_the_dungeon(p)`): it enters a dungeon of the player's choice
+  (`CardTable::dungeons`: every dungeon card in the game but Undercity, a scenario's `BotN.Modes(Lost Mine of Phandelver)`) or
+  moves on in the one they are in. The initiative's "venture into Undercity" (CR 701.49d) is `g.venture(p)`, the same procedure
+  with Undercity (`cards/undercity.rs`) as the one dungeon to enter. The rules complete a dungeon (CR 704.5t, 701.49c):
+  `history::completed_a_dungeon` and `completed_the_dungeon` read it, and `triggers::YOU_COMPLETE_A_DUNGEON` triggers on it. Each
+  venture is recorded (`EventMask::VENTURED`), and a static ability that stops one is `cant_venture`.
 - **Cases** (CR 720): `cantrip_mechanics::solved`. A Case's file lists `solved::to_solve(condition, text)` with its own
   condition (an intervening "if" asked of the Case and its controller) and its "Solved" ability as `solved::triggered(trigger,
   effect, text)`, `solved::ability(cost, effect, text)` or, for play rules, `play_rules: &[solved::play_rules(&[..])]`. Solved

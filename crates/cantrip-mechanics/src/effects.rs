@@ -2271,6 +2271,12 @@ pub fn flip_coins_until_you_lose_a_flip(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// "Venture into the dungeon" (CR 701.49): the controller of the spell or ability moves on in the dungeon they are in, or enters
+/// one of their choice. Dungeon Map, Veteran Dungeoneer and Planar Ally print it.
+pub fn venture_into_the_dungeon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.venture_into_the_dungeon(item.controller)
+}
+
 /// "You become the monarch" (CR 726.1). Aragorn, King of Gondor and Court of Garenbrig print it.
 pub fn become_monarch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.become_monarch(item.controller);
