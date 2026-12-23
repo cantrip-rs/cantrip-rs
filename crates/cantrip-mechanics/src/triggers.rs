@@ -2183,6 +2183,14 @@ pub fn player_casts_spell_of_type(q: &dyn Query, event: &Event, kind: CardType) 
     }
 }
 
+/// "Whenever a player casts an instant or sorcery spell" (CR 603.2, 601.2i): any player's, the ability's controller included, read
+/// as the spell stands on the stack; a copy is not cast (CR 707.10). The spell is the subject. Niv-Mizzet, Parun and Rod of
+/// Absorption print it, and River Song's Diary asks it of a spell cast from a hand.
+pub fn player_casts_an_instant_or_sorcery_spell(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    player_casts_spell_of_type(q, event, CardType::Instant).or_else(|| player_casts_spell_of_type(q, event, CardType::Sorcery))
+}
+pub const INSTANT_OR_SORCERY_SPELL_A_PLAYER_CASTS: Trigger = when(EventMask::SPELL_CAST, player_casts_an_instant_or_sorcery_spell);
+
 /// "Whenever a player casts a noncreature spell" (CR 603.2, 601.2i): any player's, the ability's controller included, read as
 /// the spell stands on the stack. The ability is about the player who cast it (`StackItem::subject`). Magebane Lizard and Mai,
 /// Scornful Striker print it.
