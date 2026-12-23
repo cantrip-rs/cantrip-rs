@@ -1,0 +1,71 @@
+# Panoptic Mirror (CR 107.3, 202.3, 603.2, 707.12): "mana value X" means exactly X. On turn 5 with X = 2, Lightning Bolt (mana value 1) is
+# refused and Lightning Helix (mana value 2) is exiled. On turn 7 at the upkeep Bot1 copies the Helix and casts it free at Bot2: 3 damage,
+# Bot2 17, and Bot1 gains 3 life (20 -> 23).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Panoptic Mirror
+Lightning Helix
+Mountain
+Mox Pearl
+Lightning Bolt
+Island
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Panoptic Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Panoptic Mirror.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Lightning Helix)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Life = 23
+Exile = Lightning Helix
+Bot1.Hand.Count = 1
+Stack.Count = 0

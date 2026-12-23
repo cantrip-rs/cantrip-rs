@@ -1,0 +1,58 @@
+# Panoptic Mirror's upkeep trigger (CR 603.2, 603.5): "you may copy a card exiled with this artifact". Bot1 declined the imprint on turn 5,
+# so nothing is exiled and the turn 7 upkeep offers no copy: Bot1.Accept is refused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Panoptic Mirror
+Lightning Helix
+Mountain
+Forest
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Panoptic Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Panoptic Mirror.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Helix)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 7
+Exile.Count = 0
+Bot1.Hand.Count = 2
+Bot2.Life = 20
