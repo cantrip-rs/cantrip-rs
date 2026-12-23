@@ -204,6 +204,17 @@ fn color_rule(q: &dyn Query, choice: &Choice, color: u32) -> Verdict {
     Verdict::each(choice, |card| color.is_some_and(|color| q.chars(card).colors.has(color)))
 }
 
+fn printed_color_rule(q: &dyn Query, choice: &Choice, color: u32) -> Verdict {
+    let color = Color::ALL.get(color as usize).map(|&color| q.words(choice.source).color(color));
+    Verdict::each(choice, |card| color.is_some_and(|color| q.chars(card).colors.has(color)))
+}
+
+/// "[Color]" as a word the asking text prints (CR 105.2, 612.2): an object that is the color that word now is, read through the
+/// words of the source's text. "Return a black creature you control" (Skull Collector), "a blue creature" (Trusted Advisor).
+pub const fn of_printed_color(color: Color) -> Part {
+    part(&(printed_color_rule as SelectFn), color as u32, "")
+}
+
 /// "Of [color]" (CR 105.2): an object that is `color`, as it is now. Call the Spirit Dragons puts a counter on a Dragon of each.
 pub const fn of_color(color: Color) -> Part {
     part(&(color_rule as SelectFn), color as u32, "")
@@ -323,6 +334,13 @@ pub const PERMANENT_CARD: Part = part(&(permanent_card as SelectFn), 0, "");
 
 /// "An artifact card". Tinker, Goblin Engineer, Inventors' Fair and Transmute Artifact search for it.
 pub const ARTIFACT: Part = part(&(artifact as SelectFn), 0, "");
+
+fn enchantment(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |card| q.chars(card).is(CardType::Enchantment))
+}
+
+/// "An enchantment" or "an enchantment card" (CR 303). Riptide Chimera returns one, Sterling Grove searches for one.
+pub const ENCHANTMENT: Part = part(&(enchantment as SelectFn), 0, "");
 
 /// "An artifact and/or creature card or permanent": one that is an artifact, a creature, or both (an artifact creature).
 /// Kayla's Reconstruction puts them onto the battlefield and Skyship Weatherlight searches for them.

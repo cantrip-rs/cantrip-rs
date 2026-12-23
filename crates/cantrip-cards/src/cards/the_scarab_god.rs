@@ -19,15 +19,6 @@ fn exile_and_copy_as_a_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     copy::exile_first_target_creature_card_and_create_token_copy_except_its_a(g, item, Subtype::Zombie, ColorSet::of(Color::Black), 4, 4)
 }
 
-/// "Return it to its owner's hand" at the beginning of the next end step (CR 603.7, 603.7c, 400.3): the card this creature became in
-/// the graveyard, if it is still that card. One that left the graveyard first is a new object and stays where it went (CR 400.7,
-/// the ruling), and `return_to_hand` leaves it alone.
-fn return_carried_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let carried = g.event_objects(item).to_vec();
-    g.return_to_hand(&carried);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -47,6 +38,6 @@ pub static CARD: CardDef = CardDef {
             "When The Scarab God dies, return it to its owner's hand at the beginning of the next end step.",
         ),
     ],
-    delayed: &[delayed_trigger(return_carried_to_hand, "Return it to its owner's hand.")],
+    delayed: &[delayed_trigger(delayed::return_carried_to_hand, "Return it to its owner's hand.")],
     ..oracle::THE_SCARAB_GOD
 };

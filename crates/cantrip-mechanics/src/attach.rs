@@ -179,6 +179,18 @@ pub fn equipment_attached_to(q: &dyn Query, creature: ObjectId) -> Vec<ObjectId>
     q.state().battlefield().iter().copied().filter(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment)).collect()
 }
 
+/// "Enchanted or equipped" (CR 303.4b, 301.5a): an Aura or an Equipment is attached to `permanent`, whoever controls it. Asked by
+/// a look-back ability (CR 603.10a), `q` is the game as it was just before the event, so what left together with the permanent
+/// counts and what had left it earlier does not. Koll, the Forgemaster and Reyav, Master Smith print it.
+pub fn is_enchanted_or_equipped(q: &dyn Query, permanent: ObjectId) -> bool {
+    q.state().seats().flat_map(|p| q.permanents_of(p)).any(|id| {
+        q.attached_to(id) == Some(permanent) && {
+            let chars = q.chars(id);
+            chars.has_subtype(Subtype::Aura) || chars.has_subtype(Subtype::Equipment)
+        }
+    })
+}
+
 /// The Equipment attached to `permanent` as an ability about it asks when it resolves (CR 608.2h, 113.7a): those attached now
 /// while it is on the battlefield, or, once it has left, those that were as it last was there, wherever they have gone since:
 /// the ones that left with it included, one that had moved or left before it not (`Event::Unattached::equipped_left`). A

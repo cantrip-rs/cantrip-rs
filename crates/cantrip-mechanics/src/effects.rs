@@ -3402,6 +3402,18 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "Return a [quality] you control to its owner's hand" (CR 608.2d): nothing is targeted. As the ability resolves its controller
+/// chooses one permanent they control that `rule` takes ("creature", "blue creature", "enchantment", any permanent), asked
+/// whenever there is one to choose, and nothing happens with none. The chosen permanent may be the ability's own source. Trusted
+/// Advisor, Skull Collector and Roaring Primadox print it on upkeep; Cache Raiders, Riptide Chimera and Esperzoa print it with
+/// "a permanent", "an enchantment" and "an artifact".
+pub fn return_a_permanent_you_control_to_hand(g: &mut dyn Game, item: &StackItem, rule: crate::select::Selection) -> Result<(), Suspend> {
+    let permanents = g.permanents_of(item.controller);
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::ReturnToHand, permanents, rule)?;
+    g.return_to_hand(&chosen);
+    Ok(())
+}
+
 /// "Put this card from your graveyard into your library [second, third] from the top" (CR 401.7): the ability's own source, with
 /// `ABOVE` cards left on top of it, or on the bottom of a library with fewer. Nothing if it is no longer the object it was by
 /// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above) and Bookwurm (third, two) print it.

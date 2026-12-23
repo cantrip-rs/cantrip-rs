@@ -1323,6 +1323,18 @@ pub fn you_cycle_this_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
 
 pub const YOU_CYCLE_THIS_CARD: Trigger = when_asked(EventMask::CYCLED, you_cycle_this_card).functions_in(WHERE_A_DISCARD_ENDS);
 
+/// "Whenever a player cycles a card" (CR 702.29d): any player's cycling, the ability's controller included, once for each card
+/// cycled (a card discarded to pay a typecycling cost is cycled too, CR 702.29f). The trigger is about the player who cycled it.
+/// Fleeting Aven, Lightning Rift and Astral Slide print it.
+pub fn a_player_cycles_a_card(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Cycled { player, .. } => Fired::about(Target::Player(*player)),
+        _ => None,
+    }
+}
+
+pub const A_PLAYER_CYCLES_A_CARD: Trigger = when_asked(EventMask::CYCLED, a_player_cycles_a_card);
+
 /// "When this card becomes plotted" (CR 702.170a): the ability of a card with plot, functioning in exile where the plot action (or an
 /// effect that says it becomes plotted) has just put it (CR 113.6k). `Event::Plotted` names the card where it is in exile, the ability's
 /// source. Aloe Alchemist and Longhorn Sharpshooter print it.
@@ -4090,6 +4102,16 @@ pub fn another_nontoken_creature_you_control_dies(q: &dyn Query, me: &Asker, eve
         _ => another_creature_you_control_dies(q, me, event),
     }
 }
+
+/// `another_nontoken_creature_you_control_dies` for an ability about the creature that died (`StackItem::subject`), from which
+/// "return it" and "that card" find what it became (CR 400.7). Liesa, Forgotten Archangel and Koll, the Forgemaster print it.
+pub fn another_nontoken_creature_you_control_dies_about_it(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, Which::Another, event, |q, old| !q.obj(old).token && q.chars(old).is(CardType::Creature))?;
+    if q.controller(old) == me.controller { Fired::about(Target::Object(old)) } else { None }
+}
+pub const ANOTHER_NONTOKEN_CREATURE_YOU_CONTROL_DIES_ABOUT_IT: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, another_nontoken_creature_you_control_dies_about_it);
+
 /// "Whenever [this creature] or another nontoken creature you control dies" (CR 700.4, 603.10a, 201.5, 700.7): "nontoken" qualifies
 /// only "another ... creature", so this permanent triggers it whatever it is, a token copy of it or a noncreature included; any other creature you
 /// controlled as it died, looked back on as it last was on the battlefield, only if it was not a token (CR 111.7). The ability is
