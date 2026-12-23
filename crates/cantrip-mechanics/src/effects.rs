@@ -3173,6 +3173,19 @@ pub fn may_pay_to_return_this_to_hand(g: &mut dyn Game, item: &StackItem, cost: 
     Ok(())
 }
 
+const PAY_TO_RETURN_FIRST_TARGET_TO_HAND: Question =
+    Question::new("ReturnToHand", "pay {cost} to return the target card to your hand?", "", "Pay {cost}", "Leave it");
+
+/// "You may pay [cost]. If you do, return target [card] from your graveyard to your hand." (CR 608.2d, 118.12, 400.3) as the
+/// ability resolves: its controller is asked whether to pay `cost`, and the first target returns only if they did and it is
+/// still a legal target (CR 608.2b). Veinwitch Coven and Genesis print it.
+pub fn may_pay_to_return_first_target_to_hand(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, cost, &PAY_TO_RETURN_FIRST_TARGET_TO_HAND)? {
+        return_first_target_to_hand(g, item)?;
+    }
+    Ok(())
+}
+
 /// "[Player] may cast [card] without paying its mana cost" as the effect resolves (CR 608.2g, 118.9): `player` casts it then
 /// or not at all, its timing waived, X 0 (CR 107.3b), its additional costs paid. Nothing is asked when they could not cast
 /// it at all (a land, no legal target for them, split second on the stack), unless the card is hidden from another player
