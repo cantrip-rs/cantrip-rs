@@ -1,0 +1,36 @@
+# War Elemental: two Memnites and the Elemental itself deal Bot2 1 combat damage each at the same time: one trigger, for 3 (CR
+# 510.2, 603.2c), so the Elemental becomes 4/4. Lightning Bolt kept it on turn 1.
+
+[Bot1 Deck]
+Gleemox
+Black Lotus
+Lightning Bolt
+War Elemental
+Memnite
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.War Elemental.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; War Elemental > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.War Elemental.Power = 4
+Bot1.Battlefield.War Elemental.Counters.PlusOnePlusOne = 3
+Bot2.Life = 14

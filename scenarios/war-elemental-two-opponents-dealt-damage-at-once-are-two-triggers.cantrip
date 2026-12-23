@@ -1,0 +1,46 @@
+# War Elemental with three players: Sizzle deals 3 damage to each opponent at once, and each opponent dealt damage is a trigger of
+# its own (CR 603.2c), so the Elemental gets 3 + 3 counters. Damage to Bot3 alone kept it on turn 1.
+
+[Bot1 Deck]
+Gleemox
+Black Lotus
+Black Lotus
+Lightning Bolt
+War Elemental
+Sizzle
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.War Elemental.Cast
+[T4 Bot1.Main1]
+? Bot1.Battlefield.War Elemental.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sizzle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.War Elemental.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.War Elemental.Power = 7
+Bot2.Life = 17
+Bot3.Life = 14

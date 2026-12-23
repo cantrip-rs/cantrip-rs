@@ -1,0 +1,42 @@
+# War Elemental: the opponents are those of its controller now. Bot2 takes it with Act of Treason and attacks Bot1, who is dealt 1:
+# Bot1 is Bot2's opponent, so the Elemental gets a +1/+1 counter, which it keeps when it goes back to Bot1.
+
+[Bot1 Deck]
+Gleemox
+Black Lotus
+Lightning Bolt
+War Elemental
+Island x15
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.War Elemental.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.War Elemental)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(War Elemental > Bot1)
+[T2 Bot2.Main2]
+? Bot2.Battlefield.War Elemental.Power = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.War Elemental.Counters.PlusOnePlusOne = 1
