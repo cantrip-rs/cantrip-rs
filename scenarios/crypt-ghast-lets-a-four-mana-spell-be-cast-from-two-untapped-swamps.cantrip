@@ -1,0 +1,45 @@
+# A cast is legal when its cost could be paid with the mana abilities the player may activate while paying, the
+# triggered mana abilities those set off included (CR 601.2g-h, 605.1b, 605.4a). With an empty pool and two untapped
+# Swamps, each giving {B}{B}, Syndicate Heavy ({2}{W/B}{W/B}) is offered and paid from the two Swamps. Shriekmaw
+# ({4}{B}), one mana more, is not.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Crypt Ghast
+Swamp
+Syndicate Heavy
+Shriekmaw
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crypt Ghast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Mana =
+! Bot1.Hand.Shriekmaw.Cast(Ability: {4}{B})
+Bot1.Hand.Syndicate Heavy.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Crypt Ghast; Swamp; Swamp; Syndicate Heavy
+Bot1.Mana =
+Stack.Count = 0

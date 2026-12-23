@@ -1,0 +1,32 @@
+# Crypt Ghast's "Swamp" is any land with that type, not only the basic land (CR 205.3i): Watery Grave, an Island Swamp,
+# tapped for blue gives {U} and the additional {B}.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Crypt Ghast
+Watery Grave
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crypt Ghast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Watery Grave.Play
+Bot1.Accept
+Bot1.Battlefield.Watery Grave.Activate(Ability: {U})
+
+[Expect]
+Bot1.Mana = {U}{B}
+Stack.Count = 0

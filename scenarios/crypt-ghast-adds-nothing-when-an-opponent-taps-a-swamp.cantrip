@@ -1,0 +1,30 @@
+# Crypt Ghast: "Whenever you tap a Swamp for mana". Bot2 taps its own Swamp while Bot1 controls the Ghast: Bot2 has the
+# one {B} it makes and Bot1 has none.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Crypt Ghast
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crypt Ghast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+
+[Expect]
+Bot2.Mana = {B}
+Bot1.Mana =
