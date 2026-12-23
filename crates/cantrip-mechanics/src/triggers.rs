@@ -2043,6 +2043,14 @@ pub fn colorless_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Opt
     }
 }
 
+/// "Whenever you cast a colorless spell" (CR 603.2), about the spell cast, so the effect can read it (its mana value, a copy).
+/// Echoes of Eternity and Skittering Cicada print it.
+pub fn colorless_spell_you_cast_about(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    colorless_spell_you_cast(q, me, event)?;
+    let Event::SpellCast { spell, .. } = event else { return None };
+    Fired::about(Target::Object(*spell))
+}
+
 /// "Whenever you cast a noncreature spell" (CR 603.2): prowess, Displacer Kitten and Dragon's Rage Channeler print it.
 pub fn noncreature_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
