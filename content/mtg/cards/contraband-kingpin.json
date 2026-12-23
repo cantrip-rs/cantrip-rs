@@ -1,0 +1,11 @@
+{
+  "name": "Contraband Kingpin",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Aetherborn Rogue",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Lifelink\nWhenever an artifact you control enters, scry 1.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

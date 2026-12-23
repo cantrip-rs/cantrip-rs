@@ -1,0 +1,48 @@
+# Contraband Kingpin {U}{B}, 1/4 lifelink: "Whenever an artifact you control enters, scry 1." Turn 1 both Moxen pay for it. Turn
+# 3 Ornithopter (an artifact creature, {0}) enters; the draw is the Forest (8), so the scry looks at the Mountain (9) and
+# bottoms it (CR 603.6a, 701.22a). The new top is the Swamp (10). Library 24 - 7 - 1 = 16.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Contraband Kingpin
+Ornithopter
+Island
+Swamp
+Plains
+Forest
+Mountain
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contraband Kingpin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 16
+Bot1.Battlefield.Contraband Kingpin.Keywords = Lifelink
