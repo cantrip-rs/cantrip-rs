@@ -1,0 +1,11 @@
+{
+  "name": "Shrieking Mogg",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nWhen this creature enters, tap all other creatures.",
+  "keywords": [
+    "Haste"
+  ]
+}
