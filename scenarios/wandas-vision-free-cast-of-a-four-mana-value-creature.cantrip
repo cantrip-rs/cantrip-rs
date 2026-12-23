@@ -1,0 +1,57 @@
+# Wanda's Vision (an enchantment, {3}{R}{R}): "Whenever you cast your second spell each turn, exile cards from the top of your
+# library until you exile a nonland card. You may cast that card without paying its mana cost." The nonland card is Juggernaut
+# (mana value 4; the free cast has no mana-value limit): the Forest on top is exiled, Juggernaut is cast free onto the battlefield,
+# and both Bolts hit Bot2 for 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Wanda's Vision
+Lightning Bolt
+Lightning Bolt
+Mountain
+Swamp
+Forest
+Juggernaut
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Wanda's Vision.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand = Swamp
+Bot1.Exile.Forest.Colors.Count = 0
+Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Graveyard.Count = 3
