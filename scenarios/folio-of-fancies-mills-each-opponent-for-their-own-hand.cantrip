@@ -1,0 +1,65 @@
+# Folio of Fancies: "{2}{U}, {T}: Each opponent mills cards equal to the number of cards in their hand." (CR 701.17a) {C}{C}{R}
+# can't pay it; with {U} added one mana is left. Bot2 holds seven cards and mills seven, Bot3 holds eight and mills eight; Bot1
+# mills none.
+
+[Bot1 Deck]
+Folio of Fancies
+Black Lotus
+Sol Ring
+Mox Ruby
+Mox Sapphire
+Swamp
+Plains
+Storm Crow
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Folio of Fancies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Folio of Fancies.Activate(Ability: mills; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Folio of Fancies.Activate(Ability: mills; Spend: C, C)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Folio of Fancies.Tapped = True
+? Bot1.Mana = {R}
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 7
+Bot3.Hand.Count = 8
+Bot3.Graveyard.Count = 8
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Mountain; Plains; Storm Crow; Swamp
