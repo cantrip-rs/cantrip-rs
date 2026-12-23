@@ -1836,6 +1836,15 @@ pub fn object_has_an_adventure(obj: &Obj, printing: &CardDef) -> bool {
     !obj.face_down_card() && printing.adventure.is_some()
 }
 
+/// "Shuffle all creature cards from your graveyard into your library" (Barishi, Rooting Kavu): only the creature cards of
+/// `player`'s own graveyard (CR 404.1, by the characteristics they have there) go into the library, and it is shuffled
+/// (CR 701.24). The other cards stay in the graveyard, and the library is shuffled even when no creature card moves (CR 701.24d).
+pub fn shuffle_creature_cards_from_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
+    let creatures: Vec<ObjectId> = g.state().graveyard_cards(player).filter(|&card| g.chars(card).is(CardType::Creature)).collect();
+    g.put_into_library(&creatures, LibraryPlace::Top);
+    g.shuffle(player);
+}
+
 /// "[Player] shuffles their graveyard into their library" (CR 701.24c): every card in the graveyard goes into the library
 /// at once and the library is shuffled, which it is even when no card arrives. Emrakul, the Aeons Torn, Spirit Water
 /// Revival and Quest for Ancient Secrets print it.
