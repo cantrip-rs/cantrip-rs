@@ -1,0 +1,11 @@
+{
+  "name": "Tahngarth, Talruum Hero",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Minotaur Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Vigilance\n{1}{R}, {T}: Tahngarth deals damage equal to its power to target creature. That creature deals damage equal to its power to Tahngarth.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
