@@ -1,0 +1,58 @@
+# Widespread Thieving (CR 111.1, 118.12, 608.2c): the payment is {W}{U}{B}{R}{G}. Bot1 controls only white, blue, black and red sources (no green,
+# Mox Emerald is not in the deck), so the payment cannot be made. The Helix's multicolored cast makes a Treasure, but the payment is refused
+# and the Ornithopter stays exiled.
+
+[Bot1 Deck]
+Mountain
+Plains
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Widespread Thieving
+Ornithopter
+Island
+Island
+Island
+Island
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Widespread Thieving.Cast
+Bot1.Arrange(Ornithopter | Island; Island; Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 1
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot2.Life = 17
+Bot1.Life = 23

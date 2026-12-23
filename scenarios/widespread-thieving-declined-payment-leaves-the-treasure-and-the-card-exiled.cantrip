@@ -1,0 +1,57 @@
+# Widespread Thieving (CR 111.1, 118.12, 608.2c): as in the scenario where the payment is made, Lightning Helix on turn 3 makes a
+# Treasure, but Bot1 declines to pay {W}{U}{B}{R}{G}. Nothing is played: the Ornithopter stays exiled and the Treasure stays on the
+# battlefield; Helix resolves for 3 damage to Bot2.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Widespread Thieving
+Ornithopter
+Island
+Island
+Island
+Island
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Widespread Thieving.Cast
+Bot1.Arrange(Ornithopter | Island; Island; Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 1
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot2.Life = 17
+Bot1.Life = 23
