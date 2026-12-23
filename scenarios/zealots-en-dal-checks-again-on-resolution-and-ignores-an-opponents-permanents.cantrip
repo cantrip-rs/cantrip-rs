@@ -1,0 +1,41 @@
+# Bot1's only nonland permanent is Zealots en-Dal, and Bot2 has a colorless Memnite. On turn 3 the ability triggers and
+# gains 1 life (20 to 21): Bot2's permanents do not matter. On turn 5 it triggers again, and in response Bot1 flashes in
+# Spectral Sailor, which is blue: the condition is false as the ability resolves (CR 603.4), so Bot1 stays at 21.
+
+[Bot1 Deck]
+Black Lotus
+Zealots en-Dal
+Tundra
+Spectral Sailor
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zealots en-Dal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Life = 21
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Battlefield.Tundra.Activate(Ability: {U})
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot1.Battlefield.Spectral Sailor.Colors = Blue
