@@ -1,0 +1,6 @@
+{
+  "name": "Colfenor's Plans",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, exile the top seven cards of your library face down.\nYou may look at the cards exiled with this enchantment, and you may play lands and cast spells from among those cards.\nSkip your draw step.\nYou can't cast more than one spell each turn."
+}

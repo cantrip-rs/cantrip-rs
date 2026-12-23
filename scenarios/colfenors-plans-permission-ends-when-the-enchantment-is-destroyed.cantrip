@@ -1,0 +1,58 @@
+# Colfenor's Plans: the permission to play the exiled cards is the enchantment's static ability, so it ends when the
+# enchantment leaves (CR 611.3a). Seven cards are exiled face down on turn 1, a Lightning Bolt among them. On turn 3
+# Bot1's black and green mana can't pay for the Bolt, and its life can't either. Bot1 destroys the enchantment with
+# Naturalize. On turn 5 the Bolt can't be cast, though the Mountain could pay for it, and all seven cards stay exiled.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Colfenor's Plans
+Swamp
+Naturalize
+Forest
+Mountain
+Lightning Bolt
+Swamp
+Swamp
+Island
+Island
+Island
+Island
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Colfenor's Plans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Colfenor's Plans)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 7
+Bot2.Life = 20
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Colfenor's Plans = (absent)

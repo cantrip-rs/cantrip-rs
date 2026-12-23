@@ -1,0 +1,52 @@
+# Colfenor's Plans: "you may play lands and cast spells from among those cards" and "You can't cast more than one spell
+# each turn." On turn 3 Bot1 casts the Lightning Bolt exiled face down with the enchantment (Bot2 17), its one spell of
+# the turn, so the Mox Pearl in its hand is refused. It may still play a land: an exiled Island. Five of the seven cards
+# are left in exile. Only Bot1 may look at them, and Bot2, on its own turn, may not play the exiled Island.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Colfenor's Plans
+Mox Ruby
+Mox Pearl
+Forest
+Mountain
+Lightning Bolt
+Swamp x2
+Island x4
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Colfenor's Plans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 7
+? Bot1.Sees.Bot1.FaceDownExile = Lightning Bolt; Swamp; Swamp; Island; Island; Island; Island
+? Bot2.Sees.Bot1.FaceDownExile =
+[T2 Bot2.Main1]
+! Bot2.Exile.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mox Pearl.Cast
+Bot1.Exile.Island.Play
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 5
+Turn = 3
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Hand = Mox Pearl; Forest; Mountain
