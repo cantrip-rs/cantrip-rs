@@ -1,0 +1,8 @@
+{
+  "name": "Town Sentry",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature blocks, it gets +0/+2 until end of turn."
+}
