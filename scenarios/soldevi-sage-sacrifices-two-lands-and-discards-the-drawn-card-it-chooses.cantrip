@@ -1,0 +1,50 @@
+# Soldevi Sage, "{T}, Sacrifice two lands: Draw three cards, then discard one of them." Turn 1 Bot1 casts the Sage with two Moxen
+# (the Island stays untapped). On turn 3 it plays its second Island, so it has exactly two lands to sacrifice (the cost, CR 602.2b,
+# 118.8): both Islands go to the graveyard. Bot1 draws Giant Growth, Lightning Bolt and an Island, then chooses Giant Growth to
+# discard, of the three drawn cards only (CR 121.1, 701.9a).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Soldevi Sage
+Island
+Shock
+Forest
+Mountain
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soldevi Sage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Soldevi Sage.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock)
+Bot1.Choose(Giant Growth)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Soldevi Sage
+Bot1.Battlefield.Soldevi Sage.Tapped = true
+Bot1.Graveyard = Giant Growth; Island; Island
+Bot1.Hand = Forest; Island; Lightning Bolt; Mountain; Shock
+Bot1.Life = 20
