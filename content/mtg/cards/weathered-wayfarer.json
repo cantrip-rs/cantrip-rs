@@ -1,0 +1,8 @@
+{
+  "name": "Weathered Wayfarer",
+  "manaCost": "{W}",
+  "type": "Creature — Human Nomad Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you."
+}
