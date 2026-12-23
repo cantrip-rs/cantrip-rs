@@ -1,0 +1,37 @@
+# "Enchanted land loses all ... abilities" takes what other effects gave the land before (CR 613.7a): Security Blockade's prevention
+# ability works on turn 1, and is gone from the Swamp once Lithoform Blight enters. The Blight's own abilities stay.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Pearl
+Security Blockade
+Lithoform Blight
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Security Blockade.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate(Ability: Prevent the next 1 damage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lithoform Blight.Cast(Bot1.Battlefield.Swamp)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Swamp.Tapped = false
+! Bot1.Battlefield.Swamp.Activate(Ability: Prevent the next 1 damage)
+Bot1.Battlefield.Swamp.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
