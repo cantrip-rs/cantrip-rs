@@ -1,0 +1,52 @@
+# Hydromorph Guardian: "{U}, Sacrifice this creature: Counter target spell that targets a creature you control." is not offered for a spell
+# that targets only Bot1's face. On turn 4 Bot2 casts Lightning Bolt at Bot1; the Guardian's ability is refused, the Bolt resolves
+# (Bot1 at 17), and the Guardian stays on the battlefield untapped.
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Hydromorph Guardian
+Island x15
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hydromorph Guardian.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+! Bot1.Battlefield.Hydromorph Guardian.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Hydromorph Guardian.Tapped = false
+Bot2.Graveyard = Lightning Bolt
