@@ -1,0 +1,47 @@
+# Soratami Seer: with four Moxen for the {4} but only one land, the ability can't be activated (CR 602.2b, 601.2h). A second land is
+# played and it can. The hand is then the two returned lands, so two cards are drawn.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Soratami Seer
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Soratami Seer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Soratami Seer.Activate(Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Soratami Seer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Plains
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Soratami Seer
