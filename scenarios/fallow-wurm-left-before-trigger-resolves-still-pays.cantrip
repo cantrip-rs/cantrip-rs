@@ -1,0 +1,36 @@
+# Bot1 bounces Fallow Wurm with Unsummon in response to its entry trigger. The trigger still asks whether to discard
+# a land; paying discards the Forest, and nothing is sacrificed because the Wurm is in hand (CR 608.2c, 113.7a, 701.9a).
+[Bot1 Deck]
+Island
+Forest
+Black Lotus
+Fallow Wurm
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fallow Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Fallow Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Fallow Wurm = (absent)
+Bot1.Hand.Fallow Wurm.Power = 4
+Bot1.Hand.Forest = (absent)
+Bot1.Graveyard = Forest; Unsummon; Black Lotus

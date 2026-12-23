@@ -1,0 +1,32 @@
+# Fallow Wurm's entry trigger with no land card in Bot1's hand: no discard is offered, so the Wurm is sacrificed
+# without a question (CR 608.2c, 118.3, 701.21a). The hand holds only Lightning Bolts after the Forest is played.
+[Bot1 Deck]
+Forest
+Black Lotus
+Fallow Wurm
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fallow Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Fallow Wurm = (absent)
+Bot1.Graveyard = Fallow Wurm; Black Lotus
+Bot1.Hand = Lightning Bolt; Lightning Bolt; Lightning Bolt; Lightning Bolt
