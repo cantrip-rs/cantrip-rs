@@ -1,0 +1,24 @@
+# Beloved Beggar cast from the hand for its mana cost {1}{W} is its front face, a 0/4 with no ability on the battlefield (CR 712.6c).
+
+[Bot1 Deck]
+Gleemox x2
+Beloved Beggar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Beloved Beggar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Beloved Beggar.Power = 0
+Bot1.Battlefield.Beloved Beggar.Toughness = 4
+Bot1.Battlefield.Beloved Beggar.Keywords = (absent)
