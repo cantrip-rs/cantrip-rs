@@ -1,0 +1,8 @@
+{
+  "name": "Greenseeker",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, {T}, Discard a card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+}
