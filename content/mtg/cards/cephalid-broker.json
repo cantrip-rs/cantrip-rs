@@ -1,0 +1,8 @@
+{
+  "name": "Cephalid Broker",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Octopus",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Target player draws two cards, then discards two cards."
+}
