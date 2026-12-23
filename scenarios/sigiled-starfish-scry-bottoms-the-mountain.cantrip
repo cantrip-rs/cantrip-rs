@@ -1,0 +1,37 @@
+# Sigiled Starfish's scry 1 with the card put on the bottom (CR 701.22a): the Mountain goes under the library and the Plains,
+# the card beneath it, is the new top card. The library count is unchanged (22 after turn 3's draw).
+
+[Bot1 Deck]
+Sigiled Starfish
+Mox Sapphire
+Mox Jet
+Island x4
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sigiled Starfish.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sigiled Starfish.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+
+[Expect]
+Bot1.Battlefield.Sigiled Starfish.Toughness = 3
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 22
