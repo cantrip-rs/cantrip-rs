@@ -384,6 +384,10 @@ fn scenarios_that_once_failed_factor() {
             "orcish-conscripts-attacks-with-two-others",
             "orcish-conscripts-blocks-with-two-others",
             "errantry-attacks-alone",
+            // Tokens being created, their creator choosing which has the earlier timestamp before they enter (CR 613.7m): they
+            // are in no zone yet, and the observation holds them all the same.
+            "face-yourself-tokens-of-magus-of-the-moon-and-dryad-a-wasteland-with-the-dryad-first-is-a-mountain",
+            "face-yourself-tokens-of-magus-of-the-moon-and-dryad-a-wasteland-with-the-magus-first-is-every-basic-type",
         ]
         .iter()
         .map(|n| {

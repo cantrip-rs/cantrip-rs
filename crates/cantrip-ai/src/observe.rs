@@ -3,7 +3,7 @@
 //!
 //! Objects are numbered canonically: by place (each seat's library, hand, graveyard, exile and sideboard, then the
 //! battlefield, phased-out permanents, the stack and the command zone, then what a question the seat answers names that
-//! has since become another object), a library, a graveyard and the stack by
+//! has since become another object or is still being created), a library, a graveyard and the stack by
 //! position, any other zone by what is visible of each object, refs left out. Where two objects look alike the order
 //! they came into the zone breaks the tie, which every player saw. No engine id is in an observation.
 
@@ -61,11 +61,17 @@ pub fn observe_indexed(game: &Game, knowledge: &Knowledge, seat: PlayerId, mode:
     // it. It is in no zone, so it is placed where the observation keeps what is in none (`place_of`); only one the seat could
     // see where it last was (a permanent, a spell, a public card, a hand it may look into), face down only as the seat knew
     // it (`View::visible`) - the host shows such an object the same way, for the question's own list.
+    // A token being created is in no zone either until it enters, and has become nothing: which of several has the earlier
+    // timestamp is its creator's to say before they do (CR 613.7m), and it is no secret what is being created.
     if !extra.is_empty() {
+        let named_in_no_zone = |id: ObjectId| {
+            let o = s.obj(id);
+            (o.became.is_some() && (view.full || looks_into(s, seat, o.zone))) || (o.token && o.became.is_none() && o.zone.is(ZoneKind::Gone))
+        };
         let mut gone: Vec<(Vec<u8>, u32, Slot)> = extra
             .iter()
             .copied()
-            .filter(|&id| !is_ability_key(id) && id.index() < s.objects.len() && s.obj(id).became.is_some() && (view.full || looks_into(s, seat, s.obj(id).zone)))
+            .filter(|&id| !is_ability_key(id) && id.index() < s.objects.len() && named_in_no_zone(id))
             .map(|id| {
                 let obs = ObjectObs::Visible(Box::new(view.visible(id, place_of(Zone::GONE), None, &none)));
                 (cantrip_obs_bytes(&obs), id.index() as u32, Slot { id, stack: None, obs })
