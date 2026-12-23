@@ -1,0 +1,51 @@
+# Satyr Firedancer: "Whenever an instant or sorcery spell you control deals damage to an opponent, this creature deals that much damage to
+# target creature that player controls." Bot1 casts the 1/1 on turn 3 with two Mountains. On turn 5 it casts Fireball for X = 1 at Bot2 (20 to 19),
+# a sorcery costing two mana. Bot2's only creature is Memnite (1/1), so the trigger deals exactly 1 to it and it dies. A mutant that skips
+# one-damage triggers leaves Memnite alive.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Satyr Firedancer
+Fireball
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Satyr Firedancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield.Memnite = (absent)
