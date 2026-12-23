@@ -10,6 +10,29 @@ pub fn level(q: &dyn Query, source: ObjectId) -> u8 {
     q.obj(source).class_level.max(1)
 }
 
+/// "As long as this Class is level `n` or greater" (CR 717.2a), asked by a static ability's layer predicate, which has the game
+/// state and not the finished characteristics: `level_at_least` for every other ability. Alchemist's Talent gives its level 2
+/// static so.
+pub fn at_least(state: &GameState, source: ObjectId, n: u8) -> bool {
+    state.obj(source).class_level.max(1) >= n
+}
+
+/// "Creatures you control ..." the ability a Class has at level `N` (CR 717.2a), as a static ability's layer predicate:
+/// `statics::your_creatures`, and nothing below the bar. Paladin Class, Rogue Class, Sorcerer Class (level 2) and Barbarian Class
+/// (level 3) print it.
+pub fn your_creatures_at_level<const N: u8>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    at_least(q.state(), source, N) && crate::statics::your_creatures(q, source, affected, so_far)
+}
+
+/// "As long as this Class is level `N` or greater, it has [ability]" (CR 717.2a) as a `Condition`: a triggered ability below the
+/// bar does not exist until the level is reached, so it goes on the ability with `AbilityDef::only_if` (it decides whether it
+/// triggers and is not asked again as it resolves, unlike an intervening "if"), and a play permission below the bar is in a
+/// `PlayRule::While`. A Class keeps what an earlier level gave it, so the question is never "is level N". Warlock Class,
+/// Artificer Class and Ranger Class ask it.
+pub fn level_at_least<const N: u8>(q: &dyn Query, asker: &Asker) -> bool {
+    at_least(q.state(), asker.source, N)
+}
+
 fn at_level_one(q: &dyn Query, asker: &Asker) -> bool {
     level(q, asker.source) == 1
 }
