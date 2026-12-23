@@ -1,0 +1,38 @@
+# Defiler of Souls is black and red, so it is not a monocolored creature. At the beginning of Bot1's upkeep (turn 3), Bot1 has no
+# monocolored creature to sacrifice and keeps Defiler of Souls. The graveyard holds both Lotuses only.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Defiler of Souls
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Defiler of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Defiler of Souls.Power = 5
+Bot1.Graveyard = Black Lotus; Black Lotus
