@@ -1,0 +1,86 @@
+# Artificial Evolution makes He Who Hungers a Goblin and its cost "Sacrifice a Goblin" (CR 612.2): Wandering Ones, a Spirit, is
+# refused and Raging Goblin is sacrificed. The word Spirit in soulshift's rules is not printed on the card (CR 702.46a), so it does not
+# change: when He Who Hungers pays for its own ability, Wandering Ones, which died to a Lightning Bolt, is the card returned and not
+# Raging Goblin.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Black Lotus
+He Who Hungers
+Mox Ruby
+Mox Sapphire
+Artificial Evolution
+Wandering Ones
+Raging Goblin
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.He Who Hungers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(He Who Hungers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.He Who Hungers.Activate(Bot2)
+! Bot1.Choose(Wandering Ones)
+Bot1.Choose(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Wandering Ones)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.He Who Hungers.Activate(Bot2)
+Bot1.Choose(He Who Hungers)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Hand = Swamp; Wandering Ones
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Sol Ring; Swamp
+Bot1.Graveyard = He Who Hungers; Raging Goblin; Artificial Evolution; Black Lotus
+Bot2.Graveyard = Mountain; Lightning Bolt; Mountain
