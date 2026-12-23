@@ -1,0 +1,30 @@
+# Soulmender's tap ability is used once: after the first activation (20 to 21) it is tapped, so a second activation in the same turn is refused.
+
+[Bot1 Deck]
+Soulmender
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soulmender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Soulmender.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Soulmender.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 21
