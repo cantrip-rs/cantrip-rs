@@ -1,0 +1,40 @@
+# Cranial Archive: "{2}, Exile this artifact: Target player shuffles their graveyard into their library. Draw a card." (CR 701.24a,
+# 121.1) Bot1's library is empty and Black Lotus lies in its graveyard: the Lotus is shuffled in first, so it is the card drawn. The
+# Archive is exiled as a cost, so it is not shuffled in.
+
+[Bot1 Deck]
+Cranial Archive
+Black Lotus
+Mox Pearl
+Forest
+Memnite
+Swamp
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cranial Archive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Cranial Archive.Activate(Bot1)
+? Bot1.Mana =
+? Exile = Cranial Archive
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Black Lotus; Forest; Memnite; Plains; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 0
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

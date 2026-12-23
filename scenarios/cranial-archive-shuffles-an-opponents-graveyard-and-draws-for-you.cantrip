@@ -1,0 +1,52 @@
+# Cranial Archive: "Target player shuffles their graveyard into their library. Draw a card." (CR 115.1, 121.1) The target is Bot2,
+# whose Grizzly Bears goes back; Bot1's own graveyard stays, and the card is drawn by Bot1. The cost has no {T}, only {2} and the
+# exile.
+
+[Bot1 Deck]
+Cranial Archive
+Black Lotus
+Mox Pearl
+Forest
+Memnite
+Swamp
+Plains
+Ornithopter
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cranial Archive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Grizzly Bears
+? Bot2.Library.Count = 20
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Cranial Archive.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 21
+Bot2.Hand.Count = 7
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Memnite; Ornithopter; Plains; Storm Crow; Swamp
+Exile = Cranial Archive
