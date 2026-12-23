@@ -1,0 +1,11 @@
+{
+  "name": "Sister of Silence",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nPsychic Abomination — When this creature enters, counter target instant spell, sorcery spell, activated ability, or triggered ability.",
+  "keywords": [
+    "Flash"
+  ]
+}

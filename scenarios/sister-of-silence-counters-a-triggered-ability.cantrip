@@ -1,0 +1,49 @@
+# Sister of Silence, "When this creature enters, counter target instant spell, sorcery spell, activated ability, or triggered
+# ability" (CR 115.1, 113.3c): Bot2's Memnite enters and Impact Tremors triggers. The Sister comes in with that ability on the
+# stack and counters it (CR 701.6a), so Bot1 loses no life; Memnite and Impact Tremors stay.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Sister of Silence
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Impact Tremors
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Impact Tremors.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sister of Silence.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield = Impact Tremors; Memnite; Mountain; Mox Ruby

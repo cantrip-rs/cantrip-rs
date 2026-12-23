@@ -1,0 +1,39 @@
+# Sister of Silence, "When this creature enters, counter target instant spell, sorcery spell, activated ability, or triggered
+# ability" (CR 115.1, 702.8a): with flash she comes in while Bot2's Chain Lightning, a sorcery, is on the stack, and counters it
+# (CR 701.6a).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Sister of Silence
+Island x20
+
+[Bot2 Deck]
+Mountain
+Chain Lightning
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Chain Lightning.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sister of Silence.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Chain Lightning
