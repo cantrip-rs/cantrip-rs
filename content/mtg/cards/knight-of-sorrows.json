@@ -1,0 +1,8 @@
+{
+  "name": "Knight of Sorrows",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature can block an additional creature each combat.\nAfterlife 1 (When this creature dies, create a 1/1 white and black Spirit creature token with flying.)"
+}
