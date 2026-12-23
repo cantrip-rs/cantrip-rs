@@ -1,0 +1,30 @@
+# "Attacking a planeswalker": the trigger and the combat damage both hit the planeswalker Scorch Spitter attacks, not its controller
+# (CR 508.5, 120.3c). Karn, Scion of Urza starts at 5 loyalty: 1 from the trigger and 1 from combat leaves 3; Bot2 stays at 20.
+[Bot1 Deck]
+Mountain
+Scorch Spitter
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Karn, Scion of Urza
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorch Spitter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Scorch Spitter > Bot2.Battlefield.Karn, Scion of Urza)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 3
+Bot2.Life = 20
