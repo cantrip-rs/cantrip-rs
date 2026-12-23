@@ -1,0 +1,50 @@
+# A Role is an enchantment token, and a token is put into its owner's graveyard before it ceases to exist (CR 111.7). Spiteful Hexmage puts
+# a Cursed Role on Memnite and Lightning Bolt kills Memnite, so the Kami triggers at the end step. Bot1 declines. At the end step of turn 2
+# no enchantment has gone there that turn, and nothing triggers.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Spiteful Hexmage
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+Kami of Transience
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Kami of Transience)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spiteful Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Memnite; Lightning Bolt; Entomb; Kami of Transience

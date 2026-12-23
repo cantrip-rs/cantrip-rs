@@ -1,0 +1,42 @@
+# Kami of Transience (CR 603.4): Bot1's Lightning Bolt kills the Kami, then Gaea's Touch is sacrificed this turn, so an enchantment went to
+# the graveyard from the battlefield. At the beginning of the end step the Kami's ability may return it from the graveyard to hand: Bot1 accepts.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Kami of Transience
+Gaea's Touch
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Transience.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gaea's Touch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gaea's Touch.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kami of Transience)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 5
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 4
