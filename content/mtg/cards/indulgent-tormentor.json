@@ -1,0 +1,11 @@
+{
+  "name": "Indulgent Tormentor",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying\nAt the beginning of your upkeep, draw a card unless target opponent sacrifices a creature of their choice or pays 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

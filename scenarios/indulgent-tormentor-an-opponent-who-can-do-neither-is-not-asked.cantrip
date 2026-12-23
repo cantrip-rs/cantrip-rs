@@ -1,0 +1,30 @@
+# Bot2 controls no creature and has 2 life, so it can neither sacrifice a creature nor pay 3 life (CR 119.4). It is not
+# asked, and Bot1 draws: a fifth card in its upkeep beside the four it kept.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Indulgent Tormentor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot2: 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Indulgent Tormentor.Cast
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot2.Life = 2
