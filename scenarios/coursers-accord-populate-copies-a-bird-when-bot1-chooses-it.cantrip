@@ -1,0 +1,62 @@
+# Coursers' Accord: the same board as the Centaur choice, but Bot1 chooses a Bird for populate (CR 701.36a). The copy is a 1/1 white
+# Bird with flying, and the Centaur made by the Accord is not copied: no Centaur copy, ten permanents.
+
+[Bot1 Deck]
+Eyes in the Skies
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Coursers' Accord
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Eyes in the Skies.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Coursers' Accord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bird Token)
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Bird Token#3.Power = 1
+Bot1.Battlefield.Bird Token#3.Keywords = Flying
+Bot1.Battlefield.Centaur Token.Power = 3
+Bot1.Battlefield.Centaur Token#2 = (absent)
