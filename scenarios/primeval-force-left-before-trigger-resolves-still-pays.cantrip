@@ -1,0 +1,42 @@
+# Bot1 bounces Primeval Force with Unsummon in response to its entry trigger. The trigger still asks for three Forests;
+# paying sacrifices them and the Force is in hand (CR 608.2c, 113.7a, 701.21a). The second Lotus's blue, left over from
+# paying the cast, pays Unsummon.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Black Lotus
+Black Lotus
+Primeval Force
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Primeval Force.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Primeval Force)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2; Bot1.Battlefield.Forest#3)
+
+[Expect]
+Bot1.Battlefield.Primeval Force = (absent)
+Bot1.Hand = Primeval Force; Island; Island
+Bot1.Graveyard = Forest; Forest; Forest; Unsummon; Black Lotus; Black Lotus

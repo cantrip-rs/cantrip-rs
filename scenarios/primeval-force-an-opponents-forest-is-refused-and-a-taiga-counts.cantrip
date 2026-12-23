@@ -1,0 +1,41 @@
+# Primeval Force: "three Forests" are any three lands with that type, all of them yours (CR 205.3i, 701.21a). Bot2's Forest is
+# refused, and so are only two Forests; Bot1's two Forests and its Taiga, a Mountain Forest, pay.
+
+[Bot1 Deck]
+Forest
+Forest
+Taiga
+Black Lotus
+Black Lotus
+Primeval Force
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Taiga.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primeval Force.Cast
+Bot1.PayCost
+! Bot1.Choose(Bot2.Battlefield.Forest)
+! Bot1.Choose(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2)
+Bot1.Choose(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2; Bot1.Battlefield.Taiga)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Primeval Force.Power = 8
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield = Forest
