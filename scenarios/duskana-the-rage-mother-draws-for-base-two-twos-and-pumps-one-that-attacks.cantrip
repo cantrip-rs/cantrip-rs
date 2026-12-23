@@ -1,0 +1,70 @@
+# Duskana reads base power and toughness (CR 208.4b), what counters and "gets +1/+1" leave out. Under Glorious Anthem Bot1's
+# Runeclaw Bear is a 3/3 with base 2/2, and its Memnite a 2/2 with base 1/1, so Duskana draws one card: for the Bear, not for
+# the Memnite, nor for Bot2's Bear Cub. Bot2's Cub attacks on turn 6 and gets nothing: it isn't a creature Bot1 controls. On
+# turn 7 the Bear and the Memnite attack, and only the Bear gets +3/+3. It is a 3/3 again on turn 9.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Black Lotus
+Glorious Anthem
+Runeclaw Bear
+Memnite
+Black Lotus
+Duskana, the Rage Mother
+Island x11
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Bear Cub
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Bear Cub.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Runeclaw Bear.Power = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Duskana, the Rage Mother.Cast
+[T5 Bot1.Main2]
+? Bot1.Hand = Island
+[T6 Bot2.Main1]
+Bot2.Attack(Bear Cub > Bot1)
+? Stack.Count = 0
+[T6 Bot2.Main2]
+? Bot1.Life = 18
+[T7 Bot1.Main1]
+Bot1.Attack(Runeclaw Bear > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+[T7 Bot1.Blockers]
+? Bot1.Battlefield.Runeclaw Bear.Power = 6
+? Bot1.Battlefield.Runeclaw Bear.Toughness = 6
+? Bot1.Battlefield.Memnite.Power = 2
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Runeclaw Bear.Power = 3
+? Bot1.Battlefield.Runeclaw Bear.Toughness = 3
+
+[Expect]
+Turn = 9
+Bot1.Life = 18
+Bot2.Life = 12
