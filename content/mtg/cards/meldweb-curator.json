@@ -1,0 +1,8 @@
+{
+  "name": "Meldweb Curator",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Phyrexian Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, put up to one target instant or sorcery card from your graveyard on top of your library."
+}
