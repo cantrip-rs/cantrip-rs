@@ -1,0 +1,74 @@
+# Bhaal, Lord of Murder: Bot2's Lightning Bolt kills Bot1's Memnite on turn 2, so Bhaal's trigger goes on the stack. Bot1 may not target
+# Bot2's Mountain (not a creature, refused) and then targets Bot2's Ornithopter: it gets one +1/+1 counter and is goaded by Bot1
+# (CR 701.15a), and Bhaal itself gets nothing. The goad lasts until Bot1's next turn (turn 4), so it is gone by turn 4's end.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bhaal, Lord of Murder
+Memnite
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Ornithopter
+Mountain x20
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Bhaal, Lord of Murder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Ornithopter.GoadedBy = Bot1
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
+Bot1.Battlefield.Bhaal, Lord of Murder.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bhaal, Lord of Murder.GoadedBy = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Bhaal, Lord of Murder",
+  "manaCost": "{2}{B}{R}{G}",
+  "type": "Legendary Creature — God",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "As long as your life total is less than or equal to half your starting life total, Bhaal has indestructible.\nWhenever another nontoken creature you control dies, put a +1/+1 counter on target creature and goad it."
+}
