@@ -1,0 +1,12 @@
+{
+  "name": "Kangee, Sky Warden",
+  "manaCost": "{3}{W}{U}",
+  "type": "Legendary Creature — Bird Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, vigilance\nWhenever Kangee attacks, attacking creatures with flying get +2/+0 until end of turn.\nWhenever Kangee blocks, blocking creatures with flying get +0/+2 until end of turn.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

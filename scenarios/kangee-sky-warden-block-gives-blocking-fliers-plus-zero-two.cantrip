@@ -1,0 +1,48 @@
+# Kangee, Sky Warden (3/3, flying): "Whenever Kangee blocks, blocking creatures with flying get +0/+2 until end of turn." (CR
+# 611.2c). On turn 4 Bot2's Memnite attacks and Kangee, Ornithopter (0/2, flying) and Phyrexian Walker (0/3, no flying) all
+# block it: Kangee is 3/5, the Ornithopter 0/4 and the Walker stays 0/3; Suntail Hawk (1/1, flying), which
+# does not block, stays 1/1. On turn 5 the bonus is gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Kangee, Sky Warden
+Ornithopter
+Phyrexian Walker
+Mox Pearl
+Suntail Hawk
+Plains x21
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kangee, Sky Warden.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Suntail Hawk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Kangee, Sky Warden > Memnite; Ornithopter > Memnite; Phyrexian Walker > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Kangee, Sky Warden.Toughness = 5
+? Bot1.Battlefield.Kangee, Sky Warden.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+? Bot1.Battlefield.Suntail Hawk.Toughness = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Kangee, Sky Warden.Toughness = 3
+Bot1.Battlefield.Ornithopter.Toughness = 2
