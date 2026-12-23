@@ -1,0 +1,46 @@
+# "Exile another creature card": Entomb and Black Lotus in the graveyard cannot pay it; once Ornithopter is there it is the card exiled.
+# Scrapheap Scrounger can't block Grizzly Bears (CR 509.1b).
+
+[Bot1 Deck]
+Mox Jet
+Entomb x2
+Black Lotus
+Swamp x3
+Scrapheap Scrounger
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Scrapheap Scrounger)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Graveyard.Scrapheap Scrounger.Activate(Cost: short)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ornithopter)
+Bot1.Graveyard.Scrapheap Scrounger.Activate
+Bot1.Pass
+? Bot1.Mana =
+? Exile = Ornithopter
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Block(Scrapheap Scrounger > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Scrapheap Scrounger.Tapped = false

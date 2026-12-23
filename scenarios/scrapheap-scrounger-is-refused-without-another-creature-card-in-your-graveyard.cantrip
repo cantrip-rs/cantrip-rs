@@ -1,0 +1,49 @@
+# Scrapheap Scrounger is cast on T3 and killed by a Lightning Bolt on T6. Bot1 never casts another creature, so the only creature card in its
+# graveyard is the Scrounger itself. On T11 the {1}{B} is floated, but the exile of another creature card cannot be paid, so the return is refused.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Scrapheap Scrounger
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Scrapheap Scrounger.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Scrapheap Scrounger)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Scrapheap Scrounger
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Graveyard.Scrapheap Scrounger.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Scrapheap Scrounger
