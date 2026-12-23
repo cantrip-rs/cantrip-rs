@@ -1,0 +1,50 @@
+# Righteous War (white creatures you control have protection from black): Savannah Lions, a white creature Bot1 controls, gets protection from
+# black once Righteous War resolves on turn 5, so Bot2's black Gutter Skulk is refused as a blocker on turn 7 and the Lions' 2 damage goes through.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Swamp
+Righteous War
+Plains
+Swamp
+Plains
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Righteous War.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = Black
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Gutter Skulk > Savannah Lions)
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18

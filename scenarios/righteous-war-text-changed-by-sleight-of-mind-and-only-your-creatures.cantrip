@@ -1,0 +1,66 @@
+# Righteous War: Bot1's Savannah Lions (white) have protection from black and its Gutter Skulk (black) from white; Bot2's Lions have none. Sleight of
+# Mind changes "black" to "blue" in both sentences (CR 612.2): the Lions have protection from blue, the Skulk has none, and Bot1's blue Prodigal
+# Sorcerer has protection from white.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Righteous War
+Savannah Lions
+Gutter Skulk
+Prodigal Sorcerer
+Mox Sapphire
+Mox Sapphire
+Black Lotus
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gutter Skulk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Righteous War.Cast
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = Black
+? Bot1.Battlefield.Gutter Skulk.ProtectionFrom = White
+? Bot1.Battlefield.Prodigal Sorcerer.ProtectionFrom = (absent)
+? Bot2.Battlefield.Savannah Lions.ProtectionFrom = (absent)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Sleight of Mind.Cast(Righteous War)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.ProtectionFrom = Blue
+Bot1.Battlefield.Gutter Skulk.ProtectionFrom = (absent)
+Bot1.Battlefield.Prodigal Sorcerer.ProtectionFrom = White
+Bot2.Battlefield.Savannah Lions.ProtectionFrom = (absent)
