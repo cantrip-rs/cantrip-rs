@@ -1,0 +1,37 @@
+# Arrogant Bloodlord blocks Bot2's Memnite (power 1, CR 509.3b): it deals its damage, is still there as the combat damage step
+# ends, and is destroyed as the end of combat step begins (CR 511.2).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Arrogant Bloodlord
+Swamp x24
+
+[Bot2 Deck]
+Memnite
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Arrogant Bloodlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Arrogant Bloodlord > Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Arrogant Bloodlord.Power = 4
+[T4 Bot2.CombatDamage]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Arrogant Bloodlord.Power = 4
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Arrogant Bloodlord = (absent)
