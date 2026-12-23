@@ -26,9 +26,12 @@ pub fn enters_with_a_plus_one_counter_for_each_color_spent(g: &mut dyn Game, ent
 /// Adamant (an ability word, CR 207.2c): "if at least three [color] mana was spent to cast this spell". `M` is the kind of mana as a
 /// `Mana` (`spent::three::<{ Mana::R as u8 }>`), colorless included, counted over the whole payment, generic costs too (CR 601.2h).
 /// A copy of the spell was not cast and has had nothing spent (CR 707.10). Slaying Fire, Outmuscle and Unexplained Vision print it
-/// of a color, Desecrate Reality of colorless mana.
+/// of a color, Desecrate Reality of colorless mana. The color is a color word of the object's text, read through text changes (CR 612.1,
+/// 612.2); "colorless" is none.
 pub fn three<const M: u8>(q: &dyn Query, object: ObjectId) -> bool {
-    q.obj(object).spent.get(Mana::ALL[M as usize]) >= 3
+    let printed = Mana::ALL[M as usize];
+    let mana = printed.color().map_or(printed, |color| q.words(object).color(color).mana());
+    q.obj(object).spent.get(mana) >= 3
 }
 
 /// Adamant for any one color (CR 207.2c): "if at least three mana of the same color was spent to cast" the object. Three of one color,

@@ -1,0 +1,28 @@
+# Vantress Paladin cast with three red and a blue, "blue" changed to red on the stack: a counter.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Vantress Paladin
+Sleight of Mind
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vantress Paladin.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Vantress Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vantress Paladin.Power = 3

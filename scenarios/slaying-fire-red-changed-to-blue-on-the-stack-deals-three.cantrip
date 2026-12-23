@@ -1,0 +1,27 @@
+# Slaying Fire cast with three red mana, "red" changed to blue on the stack: 3 damage.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Slaying Fire
+Sleight of Mind
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Slaying Fire.Cast(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Slaying Fire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
