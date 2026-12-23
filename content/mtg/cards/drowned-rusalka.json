@@ -1,0 +1,8 @@
+{
+  "name": "Drowned Rusalka",
+  "manaCost": "{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}, Sacrifice a creature: Discard a card, then draw a card."
+}

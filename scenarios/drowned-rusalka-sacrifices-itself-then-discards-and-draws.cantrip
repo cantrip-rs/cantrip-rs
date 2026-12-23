@@ -1,0 +1,40 @@
+# Drowned Rusalka, "{U}, Sacrifice a creature: Discard a card, then draw a card." Turn 1 Bot1 casts the Rusalka for {U}. On turn 3 it
+# pays {U} and sacrifices the Rusalka, its only creature (CR 118.8, 602.2b). Bot1 discards Shock, then draws the Island (9th card)
+# (CR 701.9a, 121.1). The Rusalka is in the graveyard.
+
+[Bot1 Deck]
+Drowned Rusalka
+Island
+Shock
+Island
+Forest
+Mountain
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drowned Rusalka.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Drowned Rusalka.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Shock; Drowned Rusalka
+Bot1.Hand = Forest; Giant Growth; Island; Island; Lightning Bolt; Mountain
+Bot1.Life = 20
