@@ -1,0 +1,50 @@
+# Wicked Guardian: Bot1 chooses its only other creature, so Phyrexian Walker (0/3) takes 2 damage and survives with 2 damage, and Bot1 draws the second library card.
+# (Bot1 draws Hill Giant on turn 3 as the natural draw, then Grizzly Bears from the Guardian's trigger.)
+
+[Bot1 Deck]
+Swamp
+Phyrexian Walker
+Wicked Guardian
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mountain
+Hill Giant
+Grizzly Bears
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wicked Guardian.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Phyrexian Walker)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Library.Count = 10

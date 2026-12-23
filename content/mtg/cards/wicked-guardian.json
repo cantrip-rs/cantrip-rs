@@ -1,0 +1,8 @@
+{
+  "name": "Wicked Guardian",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Noble",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may have it deal 2 damage to another creature you control. If you do, draw a card."
+}
