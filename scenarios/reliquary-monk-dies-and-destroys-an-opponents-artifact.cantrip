@@ -1,0 +1,57 @@
+# Reliquary Monk ({2}{W}, 2/2): "When this creature dies, destroy target artifact or enchantment." Bot1 casts it on turn 1 with Black Lotus
+# (white for three) and Terminates it on turn 3. Bot2 has four Moxen (artifacts) and Goblin Spelunkers (a creature, refused).
+# Bot1 targets Bot2's Mox Emerald, which is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Reliquary Monk
+Mox Jet
+Mox Ruby
+Terminate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Goblin Spelunkers
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Reliquary Monk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Goblin Spelunkers.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Terminate.Cast(Bot1.Battlefield.Reliquary Monk)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Goblin Spelunkers)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Terminate; Reliquary Monk; Black Lotus
+Bot2.Graveyard = Mox Emerald; Black Lotus
+Bot2.Battlefield = Island; Goblin Spelunkers; Mox Ruby; Mox Pearl; Mox Jet
