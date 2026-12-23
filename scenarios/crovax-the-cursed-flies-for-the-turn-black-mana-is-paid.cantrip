@@ -1,0 +1,52 @@
+# On turn 3 Bot1 pays {B}: Bot2's Memnite can't block the flying Crovax, only its Ornithopter can (CR 702.9b). On turn 5,
+# with nothing paid, the Memnite blocks him. He lost a counter at each of Bot1's two upkeeps, declining to sacrifice
+# himself, so he is 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Crovax the Cursed
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crovax the Cursed.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Crovax the Cursed.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Crovax the Cursed > Bot2)
+! Bot2.Block(Memnite > Crovax the Cursed)
+Bot2.Block(Ornithopter > Crovax the Cursed)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Main1]
+Bot1.Attack(Crovax the Cursed > Bot2)
+Bot2.Block(Memnite > Crovax the Cursed)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite; Ornithopter
+Bot2.Life = 20
+Bot1.Battlefield.Crovax the Cursed.Power = 2
+Bot1.Battlefield.Crovax the Cursed.Damage = 1

@@ -1,0 +1,43 @@
+# Crovax the Cursed's upkeep trigger (CR 701.21a, 400.7): Bot1 sacrifices Crovax itself, its only creature, so the "if you do" counter lands on
+# nothing and Crovax is gone. The graveyard then holds the Black Lotus (sacrificed for mana on turn 3) and Crovax.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Crovax the Cursed
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crovax the Cursed.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Crovax the Cursed)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Crovax the Cursed; Black Lotus
