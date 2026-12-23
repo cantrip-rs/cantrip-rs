@@ -1,0 +1,45 @@
+# Lurking Predators: Bot1's deck is seven cards, so its library is empty. The ability triggers on Bot2's Mox Pearl and has
+# no card to reveal, and the game goes on.
+
+[Bot1 Deck]
+Lurking Predators
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+
+[Bot2 Deck]
+Mox Pearl
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lurking Predators.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Battlefield.Count = 7
