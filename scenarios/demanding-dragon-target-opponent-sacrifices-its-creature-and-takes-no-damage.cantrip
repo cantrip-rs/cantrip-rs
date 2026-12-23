@@ -1,0 +1,44 @@
+# Demanding Dragon {3}{R}{R}, 5/5 Flying: "When this creature enters, it deals 5 damage to target opponent unless that player sacrifices a
+# creature of their choice." Bot2's only creature is an Ornithopter, which Bot2 sacrifices rather than take the 5 (CR 608.2c, 701.21a),
+# so Bot2 stays at 20 life. The Dragon is cast on Bot1's fifth turn with five Mountains.
+
+[Bot1 Deck]
+Mountain x5
+Demanding Dragon
+Island x21
+
+[Bot2 Deck]
+Ornithopter
+Island x25
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Demanding Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.PayCost
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0

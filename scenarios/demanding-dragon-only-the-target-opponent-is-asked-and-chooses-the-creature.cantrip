@@ -1,0 +1,50 @@
+# Demanding Dragon {3}{R}{R}: "it deals 5 damage to target opponent unless that player sacrifices a creature of their choice."
+# In a game of three Bot1 targets Bot3, who alone is asked. Bot3 sacrifices the creature it chooses, Ornithopter, and keeps
+# Memnite; nobody loses life, and Bot2 keeps its Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Demanding Dragon
+Mountain x24
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demanding Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.PayCost
+Bot3.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Life = 20
+Bot3.Battlefield = Memnite
+Bot3.Life = 20

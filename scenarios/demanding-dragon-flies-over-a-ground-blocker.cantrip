@@ -1,0 +1,52 @@
+# Demanding Dragon has flying (its Oracle text). Bot2 has a Grizzly Bears and declines to sacrifice it, so the Dragon deals 5 to Bot2 on entry
+# (CR 608.2c). On turn 11 the Dragon attacks Bot2 and the Bears, a creature with no flying or reach, may not block it: Bot2 takes 5 more.
+
+[Bot1 Deck]
+Mountain x5
+Demanding Dragon
+Island x21
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Island x25
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Demanding Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T11 Bot1.Main1]
+Bot1.Attack(Demanding Dragon > Bot2)
+! Bot2.Block(Grizzly Bears > Demanding Dragon)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Demanding Dragon.Power = 5
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 10

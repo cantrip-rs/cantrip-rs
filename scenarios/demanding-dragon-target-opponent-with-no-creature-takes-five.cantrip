@@ -1,0 +1,36 @@
+# Demanding Dragon {3}{R}{R}, 5/5 Flying: "When this creature enters, it deals 5 damage to target opponent unless that player sacrifices a
+# creature of their choice." Bot2 controls no creature, so it cannot sacrifice one (CR 118.3) and is not asked; it takes the 5 (CR 608.2c).
+
+[Bot1 Deck]
+Mountain x5
+Demanding Dragon
+Island x21
+
+[Bot2 Deck]
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Demanding Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Demanding Dragon.Power = 5
