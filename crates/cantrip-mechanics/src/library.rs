@@ -1588,6 +1588,22 @@ pub fn random_of<T: Copy>(g: &mut dyn Game, items: &[T]) -> Option<T> {
     }
 }
 
+/// "Return an instant or sorcery card at random from your graveyard to your hand" (CR 400.7): the candidates are the instant and
+/// sorcery cards in your graveyard as the ability resolves, one picked by `random_of`; with none, nothing. Charmbreaker Devils and
+/// Exalted Flamer of Tzeentch print it, each at the beginning of your upkeep.
+pub fn return_an_instant_or_sorcery_at_random_from_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let cards: Vec<ObjectId> = g
+        .graveyard_of(you)
+        .into_iter()
+        .filter(|&card| instant_or_sorcery_card(&*g, card))
+        .collect();
+    if let Some(card) = random_of(g, &cards) {
+        g.return_to_hand(&[card]);
+    }
+    Ok(())
+}
+
 /// Whether `card` has the name `wanted`, the name of a card (CR 201.2a). A split card has the name of each half in
 /// common with a card of that name (CR 201.2a, 201.4b: a player naming a split card names one of its halves).
 pub fn card_has_name(q: &dyn Query, card: CardId, wanted: CardId) -> bool {
