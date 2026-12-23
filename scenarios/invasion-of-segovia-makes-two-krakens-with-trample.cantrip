@@ -1,0 +1,39 @@
+# Invasion of Segovia makes two 1/1 blue Kraken creature tokens with trample (CR 111.4). Three mana without blue do not pay
+# {2}{U}.
+
+[Bot1 Deck]
+Invasion of Segovia
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Segovia.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Segovia.Cast
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Invasion of Segovia; Kraken Token; Kraken Token; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Kraken Token#2.Power = 1
+Bot1.Battlefield.Kraken Token#2.Toughness = 1
+Bot1.Battlefield.Kraken Token#2.Colors = Blue
+Bot1.Battlefield.Kraken Token#2.Subtypes = Kraken
+Bot1.Battlefield.Kraken Token#2.Keywords = Trample
+Bot1.Battlefield.Invasion of Segovia.Counters.Defense = 4
