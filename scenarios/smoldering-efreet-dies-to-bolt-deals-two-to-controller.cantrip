@@ -1,0 +1,44 @@
+# Smoldering Efreet: "When this creature dies, it deals 2 damage to you" (CR 603.10a, 120.3). Bot1 casts it on turn 3 and Bolts it
+# on turn 5; the death trigger hits Bot1 (20 to 18) and leaves Bot2 at 20.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Smoldering Efreet
+Lightning Bolt
+Island
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Smoldering Efreet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Smoldering Efreet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 20
