@@ -1,0 +1,52 @@
+# Bot2 begins turn 4 with 5 life. Two Lightning Bolts take it to -1 and it loses the game: Bot1 gains 5, 20 to 25.
+
+[Life]
+Bot2: 5
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Sengir, the Dark Baron
+Lightning Bolt
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Sengir, the Dark Baron.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Sengir, the Dark Baron.Keywords = Flying
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Status = Lost
+Bot3.Life = 20

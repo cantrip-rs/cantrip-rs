@@ -1,0 +1,55 @@
+# On turn 4 Bot2 (20 life) gains 2 with Zuran Orb and is dealt 3 by a Lightning Bolt, so has 19 as it concedes: Bot1
+# gains 20, the life Bot2 began the turn with. Bot3 is still in the game.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Sengir, the Dark Baron
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Zuran Orb
+Island
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Sengir, the Dark Baron.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 19
+Bot2.Concede
+? Stack.Count = 1
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 40
+Bot2.Status = Lost
+Bot3.Life = 20
