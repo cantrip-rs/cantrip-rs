@@ -1,0 +1,52 @@
+# Skywarp Skaab: with one creature card in Bot1's graveyard, beside Buried Alive and two Black Lotuses, two can't be exiled,
+# so Bot1 is not asked (CR 118.3) and draws nothing.
+
+[Bot1 Deck]
+Skywarp Skaab
+Buried Alive
+Black Lotus
+Black Lotus
+Mox Sapphire
+Island
+Shock
+Grizzly Bears
+Hill Giant
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skywarp Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 4
+Bot1.Hand = Shock
