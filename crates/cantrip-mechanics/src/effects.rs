@@ -220,6 +220,16 @@ pub fn target_creature_gets_plus_x_x_for_this_power(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "[Target creature] gets -X/-X until end of turn, where X is this creature's power" (CR 611.2a, 608.2h):
+/// `target_creature_gets_plus_x_x_for_this_power`, taken away: the power it last had where it died or was sacrificed as the cost
+/// (CR 113.7a), and nothing for a negative power (CR 107.1b). Raffine's Silencer and Stalactite Stalker print it.
+pub fn target_creature_gets_minus_x_x_for_this_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = crate::targets::power_or_last_known(g, item.object).max(0);
+    crate::pump(g, item.object, creature, -x, -x);
+    Ok(())
+}
+
 /// "[Target creature] gets +X/+0 until end of turn, where X is this creature's power" (CR 611.2a, 608.2h): X is worked out once, as the
 /// ability resolves, from the source's power then, or as it last was on the battlefield if it has left (CR 113.7a); a negative power
 /// gives zero (CR 107.1b). With the target illegal the core does not resolve the ability (CR 608.2b). Brambleguard Captain and Gruul
@@ -3350,6 +3360,15 @@ pub fn return_what_it_became_to_hand(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "Return [target spell] to its owner's hand" (CR 400.3): it leaves the stack without being countered, so one that can't be
+/// countered goes too, and a copy ceases to exist (CR 707.10a). With no target, or with it no longer legal, nothing is returned
+/// (CR 608.2b). Hullbreaker Horror, Obscura Interceptor and Take It Back print it.
+pub fn return_target_spell_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.remove_spell(spell, CounterTo::Hand);
+    Ok(())
+}
+
 /// "Return target spell or permanent to its owner's hand": a spell leaves the stack for its owner's hand without being
 /// countered (CR 400.3, so one that can't be countered goes too); a permanent is returned (CR 400.7: a token ceases to
 /// exist, CR 111.7). Which it is is read from the stack. Jeskai Revelation and Sink into Stupor print it.
@@ -4527,6 +4546,15 @@ pub fn may_cast_this_from_your_graveyard_as_an_adventure(g: &mut dyn Game, item:
 /// Shredder, M.O.D.O.K., Madame Masque, Norman Osborn and Red Room Recruit print it.
 pub fn this_connives(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::connive(g, item.object, item.object)
+}
+
+/// "[This creature] connives. When it connives this way, ..." (CR 701.50f, 603.12): `this_connives`, and once that is complete, even
+/// if some or all of it was impossible or the creature has left the battlefield, the card's `delayed` ability number 0 triggers as
+/// a reflexive ability, its targets chosen as it goes on the stack. Obscura Interceptor and Psychic Pickpocket print it.
+pub fn this_connives_then_when_it_does(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_connives(g, item)?;
+    g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::None);
+    Ok(())
 }
 
 /// "Target [creature] connives" (CR 701.50): the first target, if it is still legal (CR 608.2b). Leader, Super-Genius and Villainous

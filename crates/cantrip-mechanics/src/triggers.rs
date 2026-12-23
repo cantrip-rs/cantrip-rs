@@ -3573,6 +3573,16 @@ pub fn you_scry_or_surveil(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
     you_scry(q, me, event).or_else(|| you_surveil(q, me, event))
 }
 
+/// "Whenever a creature you control connives" (CR 701.50, 603.2): each connive on its own, once it has been carried out, even if some
+/// or all of it was impossible (CR 701.50f), and never for connive 0 (CR 701.50e). The creature is the trigger's subject
+/// (`Fired::about`), as it last was if it has left the battlefield (CR 701.50b). Glorious Purpose and Ultron, Unlimited print it.
+pub fn creature_you_control_connives(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Connived { permanent, player } if player == me.controller && q.chars(permanent).is(CardType::Creature) => Fired::about(Target::Object(permanent)),
+        _ => None,
+    }
+}
+
 /// An explore by one of its controller's creatures (CR 701.44) as `Event::Explored` names it: the creature, as it last was if it has left
 /// the battlefield (CR 701.44c), under the controller it had, and what the explore revealed.
 fn your_creature_explored(q: &dyn Query, me: &Asker, event: &Event) -> Option<(ObjectId, ExploreReveal)> {
@@ -3736,6 +3746,7 @@ pub const ENCHANTMENT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_C
 pub const YOU_SCRY: Trigger = when_asked(EventMask::SCRIED, you_scry);
 pub const YOU_SURVEIL: Trigger = when_asked(EventMask::SURVEILLED, you_surveil);
 pub const YOU_SCRY_OR_SURVEIL: Trigger = when_asked(EventMask(EventMask::SCRIED.0 | EventMask::SURVEILLED.0), you_scry_or_surveil);
+pub const CREATURE_YOU_CONTROL_CONNIVES: Trigger = when_asked(EventMask::CONNIVED, creature_you_control_connives);
 pub const CREATURE_YOU_CONTROL_EXPLORES: Trigger = when_asked(EventMask::EXPLORED, creature_you_control_explores);
 pub const CREATURE_YOU_CONTROL_EXPLORES_A_LAND_CARD: Trigger = when_asked(EventMask::EXPLORED, creature_you_control_explores_a_land_card);
 pub const CREATURE_YOU_CONTROL_EXPLORES_A_NONLAND_CARD: Trigger = when_asked(EventMask::EXPLORED, creature_you_control_explores_a_nonland_card);

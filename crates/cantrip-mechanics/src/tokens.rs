@@ -571,6 +571,16 @@ pub static DOOMBOT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// The 2/2 colorless Robot Villain artifact creature token (CR 111.4: named for its subtypes). Ultron Drone and Ultron, Unlimited
+/// make it.
+pub static ROBOT_VILLAIN: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Robot Villain)
+};
+
 /// A colorless 3/3 Golem artifact creature token. Legion Extruder and Sandstorm Salvager make it.
 pub static GOLEM: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
