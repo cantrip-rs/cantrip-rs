@@ -1,0 +1,36 @@
+# Overgrown Pest: Graveyard Trespasser is a double-faced card, so the Pest's "land or double-faced card" choice accepts it. The other four go to the
+# bottom in random order, so the library goes from seven cards to six.
+
+[Bot1 Deck]
+Overgrown Pest
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Graveyard Trespasser
+Forest
+Serra Angel
+Island
+Memnite
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Overgrown Pest.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Graveyard Trespasser)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Revealed = Graveyard Trespasser
+Bot1.Library.Count = 6
