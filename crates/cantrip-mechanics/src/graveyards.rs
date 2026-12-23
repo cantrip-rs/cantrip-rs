@@ -10,6 +10,14 @@ pub fn cards_in_graveyards(s: &GameState) -> impl Iterator<Item = ObjectId> + '_
     s.seats().flat_map(|p| s.graveyard_cards(p))
 }
 
+/// "If this card is in your graveyard" (CR 603.4, 400.7), the condition of an ability that functions there: its source is still the
+/// card it was, in the graveyard of the ability's controller. Master of Death prints it, and Genesis in its older wording, "if this
+/// creature is in your graveyard".
+pub fn this_card_is_in_your_graveyard(q: &dyn Query, asker: &Asker) -> bool {
+    let obj = q.obj(asker.source);
+    obj.became.is_none() && obj.zone == Zone::graveyard(asker.controller)
+}
+
 /// "As this enters, exile [`count`] creature cards from your graveyard" (CR 614.1c, 614.12): a replacement effect, so the choice
 /// is made before the permanent is on the battlefield and nobody can respond to it. The cards are linked to the permanent
 /// `entering` becomes (CR 607.2b), for its other ability to find, and returned as they are in exile. Mimeoplasm, Revered One (up to X)
