@@ -1,0 +1,44 @@
+# Student of Ojutai (2/4) is cast on turn 1 with Mox Pearl, Plains and Black Lotus (white). On turn 4 Bot1 casts Holy Day (a white
+# noncreature spell, {W}) with Plains: the cast gains Bot1 2 life, so Bot1 goes from 20 to 22.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Student of Ojutai
+Holy Day
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Student of Ojutai.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Day.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22

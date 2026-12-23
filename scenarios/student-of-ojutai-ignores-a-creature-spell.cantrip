@@ -1,0 +1,45 @@
+# Student of Ojutai is on Bot1's battlefield from turn 1. On turn 4 Bot1 casts Spectral Sailor, a blue creature spell ({U}), paid
+# with an Island. A creature spell is not noncreature, so the Student does not trigger and Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Student of Ojutai
+Spectral Sailor
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Student of Ojutai.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
