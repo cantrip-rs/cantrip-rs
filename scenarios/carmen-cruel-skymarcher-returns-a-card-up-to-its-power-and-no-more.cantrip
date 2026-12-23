@@ -1,0 +1,46 @@
+# Carmen has power 2 as she attacks. Grizzly Bears (mana value 2) is a legal target; Hill Giant (4) costs too much, and
+# Careful Study (1) is not a permanent card. She flies past Memnite; Ornithopter could block her.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Careful Study
+Carmen, Cruel Skymarcher
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Grizzly Bears; Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Carmen, Cruel Skymarcher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Carmen, Cruel Skymarcher > Bot2)
+! Bot1.Target(Hill Giant)
+! Bot1.Target(Careful Study)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Carmen, Cruel Skymarcher)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Carmen, Cruel Skymarcher; Grizzly Bears
+Bot1.Life = 20
+Bot2.Life = 18
