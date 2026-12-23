@@ -1,0 +1,43 @@
+# Anurid Scavenger's upkeep trigger (CR 401.4): Bot1 put Lightning Bolt into its graveyard on turn 1, so at turn 3's upkeep it may
+# put that card on the bottom of its library, and accepts. The Scavenger is not sacrificed; the Bolt leaves the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Anurid Scavenger
+Lightning Bolt
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anurid Scavenger.Cast
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 0
+Bot2.Life = 17
+Stack.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Anurid Scavenger",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Frog Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Protection from black\nAt the beginning of your upkeep, sacrifice this creature unless you put a card from your graveyard on the bottom of your library."
+}

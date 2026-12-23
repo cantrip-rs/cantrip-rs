@@ -1,0 +1,33 @@
+# Anurid Scavenger (3/3, protection from black) cast with Black Lotus green mana on turn 1. Lightning Bolt is red, not black, so
+# it can target the Scavenger and deal 3 damage: the Scavenger dies, Bolt and Lotus go to the graveyard too.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Anurid Scavenger
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Anurid Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Anurid Scavenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Mountain
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 3

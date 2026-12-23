@@ -1,0 +1,45 @@
+# Anurid Scavenger's upkeep trigger (CR 608.2): with no card in Bot1's graveyard there is nothing to put on the bottom of the
+# library, so the trigger does not ask and the creature is sacrificed. The Scavenger, now in the graveyard, is its only card there.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Anurid Scavenger
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anurid Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+! Bot1.Accept
+! Bot1.Accept
+! Bot1.Accept
+
+[Expect]
+Bot1.Graveyard = Anurid Scavenger
+Bot1.Battlefield.Count = 3
+Stack.Count = 0
