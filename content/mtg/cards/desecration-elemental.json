@@ -1,0 +1,11 @@
+{
+  "name": "Desecration Elemental",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Elemental",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhenever a player casts a spell, sacrifice a creature.",
+  "keywords": [
+    "Fear"
+  ]
+}

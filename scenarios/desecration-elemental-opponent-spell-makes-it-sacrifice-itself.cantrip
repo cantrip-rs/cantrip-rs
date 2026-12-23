@@ -1,0 +1,36 @@
+# Bot2 casts Black Lotus, a spell, so Bot1 sacrifices a creature; Desecration Elemental is Bot1's only creature, so it sacrifices itself and the Swamp stays.
+[Bot1 Deck]
+Black Lotus
+Desecration Elemental
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Desecration Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp
+Bot1.Graveyard = Desecration Elemental; Black Lotus
+Bot2.Battlefield = Black Lotus

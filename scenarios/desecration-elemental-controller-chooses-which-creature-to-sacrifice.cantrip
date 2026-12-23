@@ -1,0 +1,38 @@
+# Bot2 casts Memnite on turn 2, so Bot1, who controls Desecration Elemental, sacrifices a creature. Of the Elemental,
+# Llanowar Elves and Ornithopter Bot1 chooses the Ornithopter. The trigger resolves before the Memnite does.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Desecration Elemental
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Desecration Elemental.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Ornithopter)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Desecration Elemental; Llanowar Elves
+Bot2.Battlefield = Memnite
