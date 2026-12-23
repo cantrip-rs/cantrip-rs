@@ -1,0 +1,35 @@
+# Two copies revealed work one after the other: Bot2 keeps Swamp of the first four cards, and the second ability looks at Swamp and
+# the next three, of which Bot2 keeps Shock and exiles Swamp too.
+
+[Bot1 Deck]
+Plains x20
+
+[Bot2 Deck]
+Devourer of Destiny
+Devourer of Destiny
+Island x5
+Forest
+Mountain
+Swamp
+Memnite
+Ornithopter
+Shock
+Divination
+Plains x20
+
+[Actions]
+Bot2.Accept
+Bot2.Accept
+[T2 Bot2.Upkeep]
+Bot2.Triggers(Devourer of Destiny; Devourer of Destiny)
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Swamp | Forest; Mountain; Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Shock | Swamp; Ornithopter; Divination)
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Divination; Forest; Memnite; Mountain; Ornithopter; Swamp
+Bot2.Hand = Devourer of Destiny; Devourer of Destiny; Island; Island; Island; Island; Island; Shock

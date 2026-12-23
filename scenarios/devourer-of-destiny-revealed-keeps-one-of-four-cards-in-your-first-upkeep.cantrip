@@ -1,0 +1,44 @@
+# Bot2 reveals Devourer of Destiny. Nothing happens in Bot1's upkeep of turn 1; in Bot2's of turn 2 it looks at Forest, Mountain,
+# Swamp and Memnite, can't put back two, puts back Swamp and exiles the other three, and draws the Swamp. Its upkeep of turn 4 does
+# nothing.
+
+[Bot1 Deck]
+Plains x20
+
+[Bot2 Deck]
+Devourer of Destiny
+Island x6
+Forest
+Mountain
+Swamp
+Memnite
+Ornithopter
+Shock
+Divination
+Plains x20
+
+[Actions]
+Bot2.Accept
+[T1 Bot1.Upkeep]
+? Bot2.Revealed = Devourer of Destiny
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack = Devourer of Destiny
+Bot2.Pass
+Bot1.Pass
+! Bot2.Arrange(Swamp; Memnite | Forest; Mountain)
+Bot2.Arrange(Swamp | Forest; Mountain; Memnite)
+? Exile = Forest; Memnite; Mountain
+? Bot2.Library.Count = 24
+[T2 Bot2.Main1]
+? Bot2.Hand = Devourer of Destiny; Island; Island; Island; Island; Island; Island; Swamp
+[T2 Bot2.End]
+Bot2.Discard(Island)
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Exile.Count = 3
+Bot2.Library.Count = 22
+Bot2.Hand = Devourer of Destiny; Island; Island; Island; Island; Island; Ornithopter; Swamp

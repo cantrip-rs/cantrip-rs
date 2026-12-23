@@ -1,0 +1,8 @@
+{
+  "name": "Devourer of Destiny",
+  "manaCost": "{5}{C}{C}",
+  "type": "Creature — Eldrazi",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "You may reveal this card from your opening hand. If you do, at the beginning of your first upkeep, look at the top four cards of your library. You may put one of those cards back on top of your library. Exile the rest.\nWhen you cast this spell, exile target permanent that's one or more colors."
+}

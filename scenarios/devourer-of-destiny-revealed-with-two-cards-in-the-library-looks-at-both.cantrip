@@ -1,0 +1,23 @@
+# A library of two cards shows both (CR 609.3): Bot2 keeps Forest, exiles Shock and draws the Forest, and the library is empty.
+
+[Bot1 Deck]
+Plains x20
+
+[Bot2 Deck]
+Devourer of Destiny
+Island x6
+Shock
+Forest
+
+[Actions]
+Bot2.Accept
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Forest | Shock)
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Shock
+Bot2.Library.Count = 0
+Bot2.Hand = Devourer of Destiny; Forest; Island; Island; Island; Island; Island; Island
