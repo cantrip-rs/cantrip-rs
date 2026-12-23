@@ -1,0 +1,39 @@
+# Blight Titan's enters trigger mills two Islands from Bot1's library, so no creature card is in the graveyard and X is 0. Incubate 0
+# still makes the Incubator Token, with no +1/+1 counters on it (CR 701.53a). Black Lotus and four Moxes pay for the Titan on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Blight Titan
+Island
+Island
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blight Titan.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Mox Sapphire; Blight Titan; Incubator Token
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard.Count = 3
