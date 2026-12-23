@@ -1,0 +1,51 @@
+# Biblioplex Assistant: "put up to one target instant or sorcery card from your graveyard on top of your library." Bot1's graveyard holds
+# the Lightning Bolt it cast on turn 1 and the Black Lotus that paid for the Assistant. The Lotus is refused; the Bolt goes on top of the
+# library and is the card Bot1 draws on turn 5.
+
+[Bot1 Deck]
+Mountain
+Island
+Lightning Bolt
+Black Lotus
+Biblioplex Assistant
+Grizzly Bears
+Ornithopter
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Biblioplex Assistant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Black Lotus)
+Bot1.Target(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 13
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Ornithopter; Forest; Lightning Bolt
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 12
+Bot1.Battlefield.Biblioplex Assistant.Power = 2
+Bot1.Battlefield.Biblioplex Assistant.Toughness = 1
+Bot2.Life = 17
