@@ -1,0 +1,63 @@
+# Happily Ever After: "six or more card types among permanents you control and/or cards in your graveyard". On turn 5 Bot1 has
+# artifact, creature, enchantment, land and instant: five. Bot2's Volcanic Hammer is a sorcery in the wrong graveyard. Nothing
+# triggers. Bot1's own Volcanic Hammer is the sixth type, and it wins on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Happily Ever After
+Transguild Courier
+Lightning Bolt
+Volcanic Hammer
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Volcanic Hammer
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Happily Ever After.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+? Bot2.Life = 25
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Volcanic Hammer.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Transguild Courier.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+? Bot1.Life = 22
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won

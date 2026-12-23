@@ -1,0 +1,32 @@
+# Happily Ever After: "each player gains 5 life and draws a card", all three of them. Bot1 drew for its first turn (CR
+# 103.8a), cast two of its eight cards and drew one: 7. The others go from seven to eight.
+
+[Bot1 Deck]
+Black Lotus
+Happily Ever After
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Happily Ever After.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 25
+Bot3.Life = 25
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 8

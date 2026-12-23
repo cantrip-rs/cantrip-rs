@@ -1,0 +1,80 @@
+# Happily Ever After's "if" is asked as the upkeep begins and again as the ability resolves (CR 603.4). On turn 5 all holds at
+# 20 life and it triggers; Bot2's Lightning Bolt in response makes it 17, below the starting 20, and Bot1 does not win. On
+# turn 7, still at 17, it does not trigger at all.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Happily Ever After
+Transguild Courier
+Lightning Bolt
+Volcanic Hammer
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Gleemox
+Shock
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Happily Ever After.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+? Bot2.Life = 25
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Transguild Courier.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Result = InProgress
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Result = InProgress
+Bot1.Life = 17
