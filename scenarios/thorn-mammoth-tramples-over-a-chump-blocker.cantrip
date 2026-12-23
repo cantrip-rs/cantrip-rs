@@ -1,0 +1,54 @@
+# Thorn Mammoth has trample (CR 702.19b): attacking Bot2 with the 6/6, Bot2 chump-blocks with its 1/1 Memnite. The Memnite takes lethal
+# damage (1) and the other 5 are dealt to Bot2 (20 to 15). The Mammoth takes the Memnite's 1 damage. Its enters trigger chose no target.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Thorn Mammoth
+Grizzly Bears
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thorn Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Thorn Mammoth > Bot2)
+Bot2.Block(Memnite > Thorn Mammoth)
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Battlefield.Thorn Mammoth.Damage = 1
+Bot2.Graveyard = Memnite
