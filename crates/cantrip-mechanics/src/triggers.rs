@@ -2123,6 +2123,21 @@ pub fn you_cast_a_spell_that_targets_a_creature_you_control(q: &dyn Query, me: &
 pub const YOU_CAST_A_SPELL_THAT_TARGETS_A_CREATURE_YOU_CONTROL: Trigger =
     when_asked(EventMask::SPELL_CAST, you_cast_a_spell_that_targets_a_creature_you_control);
 
+/// "Whenever you cast a spell that targets one or more permanents" (CR 603.2, 601.2c): a question about the spell, whose targets
+/// are public from the moment it was announced. A spell that targets only players, or only cards in a graveyard, sets nothing
+/// off. The ability is the source's: its controller must be the caster. One trigger for the spell however many permanents it
+/// targets (CR 603.2c). Dack Fayden's emblem and Tiller of Flesh print it.
+pub fn you_cast_a_spell_that_targets_a_permanent(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == q.controller(source) && !crate::targets::permanents_targeted_as_cast(q, *spell).is_empty() => {
+            Fired::about(Target::Object(*spell))
+        }
+        _ => None,
+    }
+}
+
+pub const YOU_CAST_A_SPELL_THAT_TARGETS_A_PERMANENT: Trigger = when(EventMask::SPELL_CAST, you_cast_a_spell_that_targets_a_permanent);
+
 /// Repartee (CR 207.2c, an ability word): "Whenever you cast an instant or sorcery spell that targets a creature" (CR 603.2,
 /// 601.2c). A question about the spell as it was cast, whose targets are public from the moment they were announced: any of
 /// its targets, in whatever mode was chosen, is a creature on the battlefield, whoever controls it. One trigger for the spell
