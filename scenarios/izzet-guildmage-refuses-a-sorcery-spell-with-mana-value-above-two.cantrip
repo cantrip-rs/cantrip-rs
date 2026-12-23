@@ -1,0 +1,43 @@
+# Izzet Guildmage's {2}{R} ability copies a sorcery spell with mana value 2 or less. Bot1's Divination has mana value 3 and is
+# refused with three mana, one of them red, in the pool. Bot1 draws two cards, not four.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Black Lotus
+Izzet Guildmage
+Divination
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Izzet Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Divination.Cast
+! Bot1.Battlefield.Izzet Guildmage.Activate(Ability: {2}{R}; Stack.Divination)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 18

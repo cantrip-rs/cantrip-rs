@@ -1,0 +1,53 @@
+# Izzet Guildmage's {2}{U} ability (copy target instant spell you control with mana value 2 or less) copies Bot1's Lightning Strike
+# ({1}{R}, mana value 2, 3 damage to any target) aimed at Bot2. The copy and the original each deal 3, so Bot2 goes 20 to 14.
+# Turn 5 taps five sources in one pool: Strike pays {1}{R}, the copy pays {2}{U}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Mountain
+Izzet Guildmage
+Lightning Strike
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Izzet Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Izzet Guildmage.Activate(Stack.Lightning Strike)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Stack.Count = 0

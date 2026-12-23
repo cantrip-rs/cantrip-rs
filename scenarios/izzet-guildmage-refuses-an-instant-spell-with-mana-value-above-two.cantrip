@@ -1,0 +1,58 @@
+# Izzet Guildmage's {2}{U} ability copies an instant spell with mana value 2 or less. Bot1's Opt and Brainsurge (mana value 3)
+# are on the stack, with {U}{U}{U} in the pool. Brainsurge is refused and Opt is copied: four cards drawn and two put back for
+# Brainsurge, two drawn for Opt and its copy, so the library goes from 19 to 15.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Black Lotus
+Izzet Guildmage
+Brainsurge
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Izzet Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Hand.Brainsurge.Cast
+! Bot1.Battlefield.Izzet Guildmage.Activate(Stack.Brainsurge)
+Bot1.Battlefield.Izzet Guildmage.Activate(Stack.Opt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 15

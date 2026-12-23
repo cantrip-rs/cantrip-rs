@@ -1,0 +1,60 @@
+# Izzet Guildmage's {2}{R} ability (copy target sorcery spell you control with mana value 2 or less) copies Bot1's Callous Dismissal
+# ({1}{U}, mana value 2) aimed at Bot2's Mox Jet. The copy resolves first and returns Mox Jet to Bot2's hand (the original fizzles).
+# Turn 5 taps five sources in one pool: Dismissal pays {1}{U}, the copy pays {2}{R}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Mountain
+Izzet Guildmage
+Callous Dismissal
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Izzet Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Callous Dismissal.Cast(Target: Bot2.Battlefield.Mox Jet)
+? Stack.Count = 1
+Bot1.Battlefield.Izzet Guildmage.Activate(Stack.Callous Dismissal)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Mox Jet = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Mox Jet = (absent)
+Stack.Count = 0
