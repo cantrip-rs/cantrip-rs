@@ -1,0 +1,8 @@
+{
+  "name": "Hyrax Tower Scout",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Scout",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, untap target creature."
+}
