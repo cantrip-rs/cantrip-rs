@@ -1,0 +1,11 @@
+{
+  "name": "Impossible Man",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Alien Shapeshifter",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\n{2}{U}: Impossible Man becomes a copy of another target permanent until end of turn, except his name is Impossible Man.",
+  "keywords": [
+    "Flying"
+  ]
+}
