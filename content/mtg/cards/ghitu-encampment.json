@@ -1,0 +1,5 @@
+{
+  "name": "Ghitu Encampment",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}.\n{1}{R}: This land becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land. (It deals combat damage before creatures without first strike.)"
+}
