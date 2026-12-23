@@ -1,0 +1,62 @@
+# Aragorn, Company Leader: "those kinds" are the kinds put on Aragorn in the event that triggered (CR 603.2c). With the trigger for a lifelink
+# counter on the stack Bot1 puts two +1/+1 counters on Aragorn with Efflorescence. That trigger resolves first and gives Memnite one +1/+1
+# counter; the older one then gives Memnite a lifelink counter and no second +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Aragorn, Company Leader
+Memnite
+Efflorescence
+Forest
+Forest
+Birthday Escape
+Mox Sapphire
+Forest x7
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Aragorn, Company Leader.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Lifelink counter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Efflorescence.Cast(Bot1.Battlefield.Aragorn, Company Leader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Counters.Lifelink = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Aragorn, Company Leader.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Aragorn, Company Leader.Counters.Lifelink = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.Lifelink = 1
