@@ -2,11 +2,13 @@ use cantrip_api::*;
 use cantrip_mechanics::{combat, partner_with, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever a creature dealt damage by Madame Vastra this turn dies, create a Clue token and a Food token" (CR 603.2): both
-/// tokens go to the ability's controller (CR 111.2). `tokens::investigate` is what creates a Clue token (CR 701.16a).
+/// "Whenever a creature dealt damage by Madame Vastra this turn dies, create a Clue token and a Food token" (CR 603.2): one
+/// instruction that creates both at once, under the ability's controller (CR 111.2), so what replaces the creation of "one or
+/// more tokens" applies to it once (CR 614.1a: Worldwalker Helm).
 fn create_a_clue_and_a_food(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::investigate(g, item.controller)?;
-    tokens::create_food(g, item.controller)
+    let (clue, food) = (g.card_id(&tokens::CLUE), g.card_id(&tokens::FOOD));
+    g.create_tokens_together(&[(clue, item.controller), (food, item.controller)])?;
+    Ok(())
 }
 
 pub static CARD: CardDef = CardDef {
@@ -24,3 +26,5 @@ pub static CARD: CardDef = CardDef {
     must_be_blocked: &[combat::this_must_be_blocked_if_able],
     ..oracle::MADAME_VASTRA
 };
+
+pub static EXTRA: &[&CardDef] = &[&tokens::CLUE, &tokens::FOOD];

@@ -1,0 +1,64 @@
+# "Create a Clue token and a Food token" is one instruction, so both are created at once. Bot1's Worldwalker Helm ("if you
+# would create one or more artifact tokens, instead create those tokens plus an additional Map token") applies to it once (CR
+# 614.1a, 614.5): when Grizzly Bears, dealt damage by Vastra in combat, dies, Bot1 gets a Clue, a Food and one Map - with four
+# Moxen, Vastra and the Helm nine permanents.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Madame Vastra
+Black Lotus
+Worldwalker Helm
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Madame Vastra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Worldwalker Helm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Madame Vastra > Bot2)
+Bot2.Block(Grizzly Bears > Madame Vastra)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Clue Token.Token = true
+? Bot1.Battlefield.Food Token.Token = true
+? Bot1.Battlefield.Map Token.Token = true
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Madame Vastra.Toughness = 3
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Food Token.Token = true
