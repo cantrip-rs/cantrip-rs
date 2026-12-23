@@ -1,0 +1,11 @@
+{
+  "name": "Waterspout Djinn",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Djinn",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you return an untapped Island you control to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
