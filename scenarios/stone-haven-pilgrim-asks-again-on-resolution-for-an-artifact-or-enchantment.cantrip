@@ -1,0 +1,37 @@
+# "If you control an artifact or enchantment" is asked again as the ability resolves (CR 603.4). Memnite is there as the Pilgrim attacks;
+# Bot2's Lightning Bolt kills it in response, so the Pilgrim stays 2/2 without lifelink.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Stone Haven Pilgrim
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stone Haven Pilgrim.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Stone Haven Pilgrim > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Stone Haven Pilgrim.Power = 2
+Bot1.Battlefield.Stone Haven Pilgrim.Toughness = 2
+Bot1.Life = 20
+Bot2.Life = 18
