@@ -1,0 +1,55 @@
+# Endless Atlas: "{2}, {T}: Draw a card. Activate only if you control three or more lands with the same name." (CR 602.5b, 201.2a)
+# On turn 5 Bot1 has Forest, Forest and Island, and Bot2 controls two Forests: the ability is refused. On turn 7 a third Forest lets
+# it be activated for {2}.
+
+[Bot1 Deck]
+Endless Atlas
+Black Lotus
+Sol Ring
+Forest
+Forest
+Island
+Forest
+Swamp
+Plains
+Mountain
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Endless Atlas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Endless Atlas.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Endless Atlas.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Endless Atlas.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Endless Atlas.Tapped = True
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mountain; Plains; Storm Crow; Swamp
+Bot2.Battlefield.Count = 2
