@@ -4596,6 +4596,13 @@ pub fn is_historic(q: &dyn Query, id: ObjectId) -> bool {
     is_historic_chars(&q.chars(id))
 }
 
+/// `you_cast_a_historic_spell` with the spell as the subject ("that spell's mana value", CR 608.2k). Jamie McCrimmon and Sarah Jane
+/// Smith use it.
+pub const HISTORIC_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, |q, me, event| match event {
+    Event::SpellCast { spell, .. } => you_cast_a_historic_spell(q, me, event).and(Fired::about(Target::Object(*spell))),
+    _ => None,
+});
+
 /// "Whenever you cast an Adventure spell" (CR 603.2, 716.3): the spell is the subject. Only the Adventure half is an Adventure spell
 /// (CR 716.3b); the creature or other permanent half of the same card, cast from exile later, is not. Chancellor of Tales and Storyteller Pixie print it.
 pub fn you_cast_an_adventure_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
