@@ -1,0 +1,48 @@
+# Flying: Wall of Stone has no reach, so Bot2 cannot declare it as a blocker for Flameblast Dragon; the refusal is checked. Bot1 pays {2}{R}
+# (X = 2) for 2 damage to Bot2 when the attack trigger resolves, and the Dragon's 5 flying combat damage gets through: Bot2 goes from 20 to 13
+# (CR 702.9b, 509.1b, 107.3f, 118.12).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Flameblast Dragon
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flameblast Dragon.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Flameblast Dragon)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost(X: 2)
+! Bot2.Block(Wall of Stone > Flameblast Dragon)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
