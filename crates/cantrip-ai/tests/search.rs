@@ -899,6 +899,56 @@ fn a_mana_ability_is_not_offered_inside_its_own_payment_so_its_scenario_is_searc
     assert!(t.searched > 0 && t.refused.is_empty(), "{t:#?}");
 }
 
+/// A mana ability that costs mana and no tap can be activated again once it has resolved (CR 605.3c), its cost paid with the
+/// mana it just made. Order of Leitbur's {W}{W} owed with one {W} in the pool, the AI's payment activated Farrelite Priest's
+/// "{1}: Add {W}" for the second, paid its {1} with the first, and stood where it had stood: it did so again until the
+/// search's limit on answers, the journal growing with every one, and ran out of memory (issue #4456). Each activation the
+/// scenario's player could make on the way is paid first, in a bounded number of answers, so that a regression fails here
+/// rather than run a search away; then the scenario's requests are searched as the corpus sample searches them.
+#[test]
+fn a_mana_ability_is_not_fed_the_mana_it_made_without_end_so_its_scenario_is_searched() {
+    const ANSWERS: usize = 30;
+    let path = root().join("scenarios/farrelite-priest-pays-an-ability-off-other-moxen-and-counts-each-activation.cantrip");
+    let mut game = cantrip_script::run(&GameScript::load(&path).unwrap()).unwrap().game;
+    let (mut paid, mut with_priest) = (0, 0);
+    for node in game.tree.path(game.at) {
+        game.goto(node);
+        let Some(request) = game.pending().cloned() else { continue };
+        let RequestKind::Priority { options } = &request.kind else { continue };
+        let order: Vec<ActionOption> = options
+            .iter()
+            .filter(|o| o.kind == ActionKind::ActivateAbility && o.source.is_some_and(|s| game.name(s) == "Order of Leitbur"))
+            .cloned()
+            .collect();
+        for option in &order {
+            game.answer(request.id, request.player, Answer::Act(Action::of(option))).expect("activated");
+            let (mut answers, mut priest) = (0, false);
+            while let Some(r) = game.pending().cloned().filter(|r| matches!(r.kind, RequestKind::PayCosts { .. })) {
+                assert!(answers < ANSWERS, "the payment gets no further: {r:?}");
+                // `None`: it can't be paid.
+                let Some(answer) = cantrip_ai::pay::pay(&game, &r, None) else { break };
+                priest |= matches!(&answer, Answer::Act(a) if a.source.is_some_and(|s| game.name(s) == "Farrelite Priest"));
+                game.answer(r.id, r.player, answer).expect("accepted");
+                answers += 1;
+            }
+            let done = !game.pending().is_some_and(|r| matches!(r.kind, RequestKind::PayCosts { .. }));
+            paid += usize::from(done);
+            with_priest += usize::from(done && priest);
+            game.goto(node);
+        }
+    }
+    assert!(paid > 0 && with_priest > 0, "Order of Leitbur is paid for with Farrelite Priest's mana: {paid} paid, {with_priest} with it");
+
+    let evaluator = TractEvaluator::load(&tiny(), table()).unwrap();
+    let tally = Mutex::new(Tally::default());
+    // The corpus sample's stack (`searched_answers_are_accepted`).
+    std::thread::scope(|s| {
+        std::thread::Builder::new().stack_size(256 << 20).spawn_scoped(s, || corpus_play(&path, &evaluator, &tally)).unwrap();
+    });
+    let t = tally.into_inner().unwrap();
+    assert!(t.searched > 0 && t.refused.is_empty(), "{t:#?}");
+}
+
 #[test]
 fn searched_answers_are_accepted() {
     let evaluator = TractEvaluator::load(&tiny(), table()).unwrap();
