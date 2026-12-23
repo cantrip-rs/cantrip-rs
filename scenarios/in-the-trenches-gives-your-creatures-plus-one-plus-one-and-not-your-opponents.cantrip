@@ -1,0 +1,41 @@
+# In the Trenches: "Creatures you control get +1/+1." Turn 1 Bot1 casts the enchantment (Plains, Mox Pearl, Mox Sapphire) and its Ornithopter
+# (cost {0}): Bot1's Ornithopter is 1/3 (base 0/2), while Bot2's Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Ornithopter
+In the Trenches
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.In the Trenches.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
