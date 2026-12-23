@@ -1,0 +1,45 @@
+# Tuya Bearclaw {1}{R}{G}, 2/2: "Whenever Tuya Bearclaw attacks, it gets +X/+X until end of turn, where X is the greatest power among other
+# creatures you control." Bot1 has no other creature on turn 3, so X = 0 and Tuya stays 2/2: its 2 damage takes Bot2 20 -> 18.
+
+[Bot1 Deck]
+Tuya Bearclaw
+Forest
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tuya Bearclaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tuya Bearclaw > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tuya Bearclaw.Power = 2
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Tuya Bearclaw.Power = 2
+Bot2.Life = 18
