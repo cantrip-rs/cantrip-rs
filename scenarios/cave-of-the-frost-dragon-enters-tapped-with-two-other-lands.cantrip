@@ -1,0 +1,23 @@
+# Cave of the Frost Dragon enters tapped if its controller controls two or more OTHER lands. Two Plains are in play when the
+# Cave is played on turn 5, so it enters tapped. (The Cave itself is not counted.)
+
+[Bot1 Deck]
+Plains
+Plains
+Cave of the Frost Dragon
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Cave of the Frost Dragon.Play
+? Bot1.Battlefield.Cave of the Frost Dragon.Tapped = True
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cave of the Frost Dragon.Tapped = True

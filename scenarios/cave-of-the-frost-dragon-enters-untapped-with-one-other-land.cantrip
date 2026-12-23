@@ -1,0 +1,21 @@
+# Cave of the Frost Dragon with exactly one other land in play, on turn 3, enters untapped: the threshold of two is not reached.
+
+[Bot1 Deck]
+Plains
+Cave of the Frost Dragon
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Cave of the Frost Dragon.Play
+? Bot1.Battlefield.Cave of the Frost Dragon.Tapped = False
+Bot1.Battlefield.Cave of the Frost Dragon.Activate(Ability: {T})
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cave of the Frost Dragon.Tapped = True
