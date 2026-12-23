@@ -1,0 +1,42 @@
+# Speakeasy Server: "each other creature" leaves out the Server itself, so with no other creature of Bot1's on the battlefield the trigger
+# gains 0 life (CR 119.3). Bot1 stays at 20; the Server would gain 1 if it counted itself, and Bot2's Memnite would add 1 more.
+
+[Bot1 Deck]
+Speakeasy Server
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Speakeasy Server.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
