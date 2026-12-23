@@ -1,0 +1,41 @@
+# Lumengrid Augur under Rest in Peace: the Memnite Bot1 discards is exiled instead of going to the graveyard. It was discarded
+# this way all the same (CR 701.9a, 614.1a), and it is an artifact, so the Augur untaps.
+[Bot1 Deck]
+Lumengrid Augur
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Rest in Peace
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lumengrid Augur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lumengrid Augur.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Graveyard =
+? Exile = Black Lotus; Memnite
+? Bot1.Battlefield.Lumengrid Augur.Tapped = false
