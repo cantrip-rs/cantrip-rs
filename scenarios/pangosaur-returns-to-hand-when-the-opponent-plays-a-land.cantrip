@@ -1,0 +1,45 @@
+# Pangosaur's trigger is "whenever a player plays a land": Bot2 plays a Mountain on its turn 2 and Pangosaur returns to hand. Bot1's
+# Pangosaur is cast on turn 1 with Mox Emerald, Mox Ruby, Mox Jet and the Forest.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Pangosaur
+Forest
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pangosaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Pangosaur.Power = 6
