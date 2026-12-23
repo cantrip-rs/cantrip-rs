@@ -1,0 +1,38 @@
+# Fifty Feet of Rope, Tie Up {3}, {T}: Bot2's Memnite attacks on turn 4 and is tapped; tied up, it stays tapped through
+# Bot2's untap step of turn 6 and untaps on turn 8 (CR 502.3). A Mox Emerald, no creature, is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Fifty Feet of Rope
+Black Lotus
+Island x30
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fifty Feet of Rope.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Memnite; Ability: Tie Up; Mana: short)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Mox Emerald; Ability: Tie Up)
+Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Memnite; Ability: Tie Up)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

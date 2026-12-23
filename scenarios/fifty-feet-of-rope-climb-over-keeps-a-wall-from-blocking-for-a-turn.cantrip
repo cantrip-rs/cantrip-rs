@@ -1,0 +1,42 @@
+# Fifty Feet of Rope, Climb Over: "Target Wall can't block this turn." Bot2's Ornithopter is no Wall and is refused; the
+# Wall of Wood can't block Memnite on turn 3, and blocks it on turn 5.
+
+[Bot1 Deck]
+Mox Pearl
+Fifty Feet of Rope
+Memnite
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fifty Feet of Rope.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Ornithopter; Ability: Climb Over)
+Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Wall of Wood; Ability: Climb Over)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Wall of Wood > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Wall of Wood > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

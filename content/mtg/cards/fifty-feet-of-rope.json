@@ -1,0 +1,6 @@
+{
+  "name": "Fifty Feet of Rope",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "Climb Over — {T}: Target Wall can't block this turn.\nTie Up — {3}, {T}: Target creature doesn't untap during its controller's next untap step.\nRappel Down — {4}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)"
+}

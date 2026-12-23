@@ -1,0 +1,49 @@
+# Artificial Evolution changes the Rope's word Wall to Elf (CR 612.2): Climb Over then takes Llanowar Elves, and refuses
+# the Wall of Wood.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Fifty Feet of Rope
+Memnite
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Wall of Wood
+Llanowar Elves
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fifty Feet of Rope.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Fifty Feet of Rope)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wall)
+Bot1.Modes(Elf)
+! Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Wall of Wood; Ability: Climb Over)
+Bot1.Battlefield.Fifty Feet of Rope.Activate(Bot2.Battlefield.Llanowar Elves; Ability: Climb Over)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

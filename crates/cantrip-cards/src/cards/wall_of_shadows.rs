@@ -14,14 +14,14 @@ fn prevent_all_damage_would_be_applies(q: &dyn Query, asker: &Asker, e: &DamageE
 /// every target of each is a Wall, and a Wall is all it can target.
 ///
 /// A card implemented later whose spell or ability can target only Walls must be added here: Blaster Mage ("{R}, {T},
-/// Discard a card: Destroy target Wall."), Fifty Feet of Rope (Climb Over, "{T}: Target Wall can't block this turn.") and
-/// Goblin Masons ("When this creature dies, destroy target Wall."). `only_walls_list_is_complete` (`tests`
-/// below) fails for an implemented card whose text targets a Wall and is in neither
+/// Discard a card: Destroy target Wall.") and Goblin Masons ("When this creature dies, destroy target Wall.").
+/// `only_walls_list_is_complete` (`tests` below) fails for an implemented card whose text targets a Wall and is in neither
 /// this list nor `NOT_ONLY_WALLS`. Chaos Charm is not here: its other modes target other things (ruling 2004-10-04).
-static ONLY_WALLS: [Targeter; 10] = [
+static ONLY_WALLS: [Targeter; 11] = [
     Targeter::ability(&super::ali_baba::CARD, "{R}: Tap target Wall."),
     Targeter::ability(&super::dwarven_demolition_team::CARD, "{T}: Destroy target Wall."),
     Targeter::ability(&super::goblin_digging_team::CARD, "{T}, Sacrifice this creature: Destroy target Wall."),
+    Targeter::ability(&super::fifty_feet_of_rope::CARD, "Climb Over \u{2014} {T}: Target Wall can't block this turn."),
     // "Enchant Wall": an Aura spell targets what it enchants (CR 303.4a, 303.4f).
     Targeter::spell(&super::animate_wall::CARD),
     Targeter::spell(&super::glyph_of_destruction::CARD),
@@ -57,11 +57,12 @@ static NOT_ONLY_WALLS: [(&str, &str); 2] = [
 
 /// The cards of `ONLY_WALLS`, for the completeness test.
 #[cfg(test)]
-fn only_walls_cards() -> [&'static CardDef; 10] {
+fn only_walls_cards() -> [&'static CardDef; 11] {
     [
         &super::ali_baba::CARD,
         &super::dwarven_demolition_team::CARD,
         &super::goblin_digging_team::CARD,
+        &super::fifty_feet_of_rope::CARD,
         &super::animate_wall::CARD,
         &super::glyph_of_destruction::CARD,
         &super::glyph_of_doom::CARD,
