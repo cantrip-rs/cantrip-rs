@@ -1,0 +1,11 @@
+{
+  "name": "Broodmate Tyrant",
+  "manaCost": "{4}{B}{R}{G}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, create a 5/5 red Dragon creature token with flying.\nEncore {5}{B}{R}{G}",
+  "keywords": [
+    "Flying"
+  ]
+}
