@@ -1,0 +1,38 @@
+# Glint-Nest Crane: of the top four, Mox Ruby is the artifact Bot1 takes. The three others go to the bottom in the order Bot1 names
+# (Grizzly Bears, Mox Jet, Island), under the Forest and two Islands that were already there. The library goes from seven to six.
+
+[Bot1 Deck]
+Glint-Nest Crane
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Grizzly Bears
+Mox Jet
+Island
+Forest
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Glint-Nest Crane.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Mox Ruby | Grizzly Bears; Mox Jet; Island)
+
+[Expect]
+Bot1.Battlefield.Glint-Nest Crane.Power = 1
+Bot1.Battlefield.Glint-Nest Crane.Toughness = 3
+Bot1.Hand.Count = 6
+Bot1.Revealed = Mox Ruby
+Bot1.Library = Forest; Island; Island; Grizzly Bears; Mox Jet; Island
