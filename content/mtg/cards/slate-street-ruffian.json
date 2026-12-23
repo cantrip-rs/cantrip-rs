@@ -1,0 +1,8 @@
+{
+  "name": "Slate Street Ruffian",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked, defending player discards a card."
+}
