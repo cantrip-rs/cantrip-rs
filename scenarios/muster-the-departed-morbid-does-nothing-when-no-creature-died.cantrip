@@ -1,0 +1,50 @@
+# Muster the Departed cast on turn 1 makes one Spirit. No creature dies on Bot1's turn 5 (Bot2's Grizzly Bears is on the battlefield),
+# so morbid is off at the end step: no populate, no copy (CR 603.4); Count 5 (Plains, Mox Pearl, Mox Ruby, Muster, one Spirit) is one short of the copy scenario's 6.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Muster the Departed
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Muster the Departed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 5
