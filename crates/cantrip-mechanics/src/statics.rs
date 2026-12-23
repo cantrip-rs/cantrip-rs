@@ -1085,6 +1085,26 @@ pub fn opponents_cant_gain_life(_: &dyn Query, asker: &Asker, player: PlayerId) 
     player != asker.controller
 }
 
+fn hand_of_its_controller(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player == asker.controller
+}
+
+fn hand_of_an_opponent(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player != asker.controller
+}
+
+/// "Your maximum hand size is reduced by `n`" (CR 402.2, 613.11) as a `CardDef::play_rules` entry. Thought Eater, Thought
+/// Nibbler and Thought Devourer print it.
+pub const fn your_maximum_hand_size_is_reduced_by(n: u32) -> PlayRule {
+    PlayRule::MaximumHandSizeReducedOf(hand_of_its_controller, n)
+}
+
+/// "Each opponent's maximum hand size is reduced by `n`" (CR 402.2, 102.2, 613.11) as a `CardDef::play_rules` entry. Gnat Miser,
+/// Locust Miser and Jin-Gitaxias, Core Augur print it.
+pub const fn each_opponents_maximum_hand_size_is_reduced_by(n: u32) -> PlayRule {
+    PlayRule::MaximumHandSizeReducedOf(hand_of_an_opponent, n)
+}
+
 /// "You can't lose the game" (CR 104.3) as a `CardDef::loss_rules` entry: however its controller would lose - 0 or less life, a
 /// draw from an empty library, ten poison counters, an effect that says so - they don't, while the permanent is on the
 /// battlefield with its abilities. A concession is no effect and still loses (CR 104.3a). Platinum Angel and Herald of
