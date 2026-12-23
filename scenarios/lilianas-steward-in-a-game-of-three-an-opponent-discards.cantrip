@@ -1,0 +1,42 @@
+# Liliana's Steward costs {B}: Mox Pearl refuses the cast, Mox Jet pays it. In a game of three "target opponent" is a choice:
+# Bot1 itself is refused, Bot3 is taken and chooses the card it discards. The Steward is sacrificed as the cost.
+[Bot1 Deck]
+Liliana's Steward
+Mox Pearl
+Mox Jet
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Shock
+Unsummon
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Liliana's Steward.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Liliana's Steward.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Liliana's Steward.Activate(Bot1)
+Bot1.Battlefield.Liliana's Steward.Activate(Bot3)
+? Turn = 4
+? Step = Main1
+? Bot1.Graveyard = Liliana's Steward
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Shock)
+? Bot3.Graveyard = Shock
+? Bot2.Graveyard =

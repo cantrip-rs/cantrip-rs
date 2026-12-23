@@ -1,0 +1,32 @@
+# Liliana's Steward ({B} 1/2): "{T}, Sacrifice this creature: Target opponent discards a card. Activate only as a sorcery." Cast turn 1 with
+# Swamp. Its tap cost cannot be paid the turn it enters (summoning sickness), so the activation toward Bot2 is refused and Bot2 discards nothing.
+
+[Bot1 Deck]
+Liliana's Steward
+Swamp
+Swamp
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Liliana's Steward.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Liliana's Steward.Activate(Bot2; Cost: short)
+? Bot1.Battlefield.Liliana's Steward.Tapped = false
+? Bot2.Graveyard.Count = 0
