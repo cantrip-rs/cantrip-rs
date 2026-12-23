@@ -1,0 +1,64 @@
+# Sontaran General: battalion needs this creature and at least two other creatures to attack. Bot1 attacks Bot2 on turn 7 with the
+# General and one Llanowar Elves (two attackers), so no battalion trigger goes on the stack or asks for targets, no Elves is goaded, and
+# Bot2's Elves blocks Bot1's.
+[Bot1 Deck]
+Forest
+Forest
+Mountain
+Black Lotus
+Llanowar Elves
+Llanowar Elves
+Sontaran General
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Bot3 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sontaran General.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Sontaran General > Bot2; Llanowar Elves > Bot2)
+! Bot1.Target
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = (absent)
+? Bot3.Battlefield.Llanowar Elves.GoadedBy = (absent)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Llanowar Elves > Llanowar Elves)
+[T7 Bot1.CombatDamage]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
