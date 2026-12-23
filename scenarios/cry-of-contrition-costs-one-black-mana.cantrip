@@ -1,0 +1,30 @@
+# Cry of Contrition costs {B}: Mox Sapphire can't pay for it, Mox Jet does.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Cry of Contrition
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cry of Contrition.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cry of Contrition.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Graveyard = Cry of Contrition

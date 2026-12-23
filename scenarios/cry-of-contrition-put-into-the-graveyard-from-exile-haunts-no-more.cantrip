@@ -1,0 +1,61 @@
+# Cry of Contrition haunts Memnite. Bot2's Binding Negotiation puts the exiled card into Bot1's graveyard: it haunts
+# nothing any more (CR 702.55b, 400.7). Memnite's death triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Ornithopter
+Cry of Contrition
+Memnite
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Binding Negotiation
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cry of Contrition.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Cry of Contrition
+[T2 Bot2.Main1]
+Bot2.Hand.Binding Negotiation.Cast(Bot1; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose()
+Bot2.Choose(Cry of Contrition)
+? Exile =
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot1.Battlefield = Omniscience; Ornithopter

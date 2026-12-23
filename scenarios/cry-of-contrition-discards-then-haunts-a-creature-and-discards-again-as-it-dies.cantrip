@@ -1,0 +1,69 @@
+# Cry of Contrition: Bot2 discards a card, and the resolved spell's card is exiled from the graveyard haunting Memnite
+# (CR 702.55a). Ornithopter, which it does not haunt, dies and nothing happens. Memnite dies and the card's ability
+# triggers from exile (CR 702.55c), with a target of its own: Bot1 this time. The card stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Cry of Contrition
+Memnite
+Ornithopter
+Ancestral Recall
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cry of Contrition.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Cry of Contrition
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 0
+? Bot1.Hand.Count = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot2.Hand.Count = 5
+Exile = Cry of Contrition
