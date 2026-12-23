@@ -1,0 +1,54 @@
+# "{3}{G}: Target creature gets +X/+X until end of turn, where X is the number of creatures you control" (CR 608.2h): Bot1 has
+# Elder of Laurels and Memnite (two creatures); Bot2's Llanowar Elves is not counted. Memnite (1/1) gets +2/+2 to 3/3, not 4/4.
+# The pump is over on the next turn (CR 514.2).
+
+[Bot1 Deck]
+Elder of Laurels
+Memnite
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elder of Laurels.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Elder of Laurels.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Elder of Laurels.Power = 2
+? Bot1.Battlefield.Elder of Laurels.Toughness = 3
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
