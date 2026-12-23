@@ -1,0 +1,60 @@
+# Scion of Vitu-Ghazi cast from Bot1's hand on turn 1 makes a Bird and populates it (two Birds). On turn 3 Ephemerate exiles the Scion and
+# returns it: the returned Scion was not cast (CR 400.7), so its "if you cast it from your hand" trigger does nothing and no Bird is
+# made. Five Gleemox, the Scion and two Birds: eight permanents. The Scion's own trigger needs a second pass pair to resolve on turn 1, and
+# two pass pairs after Ephemerate let any trigger it wrongly made resolve before the Expect.
+
+[Bot1 Deck]
+Scion of Vitu-Ghazi
+Ephemerate
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Scion of Vitu-Ghazi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Scion of Vitu-Ghazi)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Scion of Vitu-Ghazi.Power = 4
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#2.Power = 1
+Bot1.Battlefield.Bird Token#3 = (absent)
