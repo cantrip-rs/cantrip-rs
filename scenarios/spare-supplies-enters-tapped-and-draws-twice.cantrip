@@ -1,0 +1,49 @@
+# Spare Supplies: "This artifact enters tapped. When this artifact enters, draw a card." (CR 614.12, 603.6a) While it is tapped the
+# {T} of its ability can't be paid, though {2} is ready; on turn 3 "{2}, {T}, Sacrifice this artifact: Draw a card." is activated.
+
+[Bot1 Deck]
+Spare Supplies
+Black Lotus
+Mox Pearl
+Forest
+Memnite
+Swamp
+Plains
+Storm Crow
+Mountain
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spare Supplies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spare Supplies.Tapped = True
+? Bot1.Hand = Forest; Memnite; Mox Pearl; Plains; Storm Crow; Swamp
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{W}
+! Bot1.Battlefield.Spare Supplies.Activate(Cost: short)
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Spare Supplies.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Memnite; Mountain; Plains; Storm Crow; Swamp
+LeftBattlefield = Black Lotus (tapped); Spare Supplies (tapped)
