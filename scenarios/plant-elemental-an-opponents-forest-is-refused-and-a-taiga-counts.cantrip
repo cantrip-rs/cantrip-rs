@@ -1,0 +1,35 @@
+# Plant Elemental: "a Forest" is any land with that type, and only one you control can be sacrificed (CR 205.3i, 701.21a). Bot2's
+# Forest is refused; Bot1's Taiga, a Mountain Forest, pays.
+
+[Bot1 Deck]
+Taiga
+Gleemox
+Gleemox
+Plant Elemental
+Island x15
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Taiga.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Plant Elemental.Cast
+Bot1.PayCost
+! Bot1.Choose(Bot2.Battlefield.Forest)
+Bot1.Choose(Taiga)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Plant Elemental.Power = 3
+Bot1.Graveyard = Taiga
+Bot2.Battlefield = Forest
