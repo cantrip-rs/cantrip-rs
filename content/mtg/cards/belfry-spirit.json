@@ -1,0 +1,11 @@
+{
+  "name": "Belfry Spirit",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nHaunt (When this creature dies, exile it haunting target creature.)\nWhen this creature enters or the creature it haunts dies, create two 1/1 black Bat creature tokens with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
