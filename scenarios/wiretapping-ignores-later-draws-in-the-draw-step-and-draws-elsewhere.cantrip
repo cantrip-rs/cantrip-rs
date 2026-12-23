@@ -1,0 +1,40 @@
+# Wiretapping triggers for the first card drawn in Bot1's draw step only (CR 603.2). Bot1 casts Ancestral Recall in that step, after the trigger,
+# and another in the main phase: each draws three and no more. 2 cards + 2 (draw step) - 1 + 3 - 1 + 3 = 8. Bot2's own draw
+# on turn 2 brings no second card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wiretapping
+Ancestral Recall
+Ancestral Recall
+Mox Sapphire
+Island
+Island x35
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wiretapping.Cast
+Bot1.Arrange(Island | Island; Island; Island; Island)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot2.Hand.Count = 7
