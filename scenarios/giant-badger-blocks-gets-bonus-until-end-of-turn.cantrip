@@ -1,0 +1,37 @@
+# Giant Badger ({1}{G}{G}, blocks +2/+2): "Whenever this creature blocks" gets a bonus until end of turn (CR 603.2, 611.2a). Bot2's Memnite (1/1) attacks on turn 4
+# and Giant Badger blocks it: in combat it is 4/4 and Memnite dies; on turn 5 it is back to 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Giant Badger
+Forest x22
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Badger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Giant Badger > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Giant Badger.Power = 4
+? Bot1.Battlefield.Giant Badger.Toughness = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Giant Badger.Power = 2
+? Bot1.Battlefield.Giant Badger.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Giant Badger.Power = 2
+Bot1.Battlefield.Giant Badger.Toughness = 2

@@ -1,0 +1,30 @@
+# Giant Badger ({1}{G}{G}, blocks +2/+2): the block bonus does not apply when it attacks. Bot2 has no creature, so Giant Badger hits for 2 on turn 3 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Giant Badger
+Forest x22
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Badger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Giant Badger > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Giant Badger.Power = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Giant Badger.Power = 2
+Bot1.Battlefield.Giant Badger.Toughness = 2
