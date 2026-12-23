@@ -1,0 +1,54 @@
+# Blocked by Steel Wall and Aegis Turtle, Ogre Leadfoot triggers once, for the artifact creature. With the trigger on
+# the stack Bot2 gives the Wall a regeneration shield with Death Ward: nothing forbids regenerating, so the Wall stays,
+# tapped and out of combat (CR 701.19).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ogre Leadfoot
+Mountain x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Aegis Turtle
+Steel Wall
+Death Ward
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ogre Leadfoot.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steel Wall.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ogre Leadfoot > Bot2)
+Bot2.Block(Aegis Turtle > Ogre Leadfoot; Steel Wall > Ogre Leadfoot)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Steel Wall)
+? Bot2.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Death Ward
+Bot2.Battlefield.Steel Wall.Tapped = true
+Bot2.Battlefield.Steel Wall.Damage = 0
+Bot2.Battlefield.Aegis Turtle.Damage = 3

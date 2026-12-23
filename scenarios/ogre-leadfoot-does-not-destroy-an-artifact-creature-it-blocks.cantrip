@@ -1,0 +1,39 @@
+# Ogre Leadfoot triggers as it becomes blocked, not as it blocks: it blocks Yotian Soldier, a 1/4 artifact creature, and
+# nothing triggers. The Soldier is dealt 3 damage and stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ogre Leadfoot
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Yotian Soldier
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ogre Leadfoot.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Yotian Soldier.Cast
+? Bot2.Mana =
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Yotian Soldier > Bot1)
+Bot1.Block(Ogre Leadfoot > Yotian Soldier)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Yotian Soldier.Damage = 3
+Bot2.Graveyard = Black Lotus
+Bot1.Life = 20

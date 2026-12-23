@@ -1,0 +1,38 @@
+# Ogre Leadfoot becomes blocked by Steel Wall, an artifact creature, so the trigger destroys the Wall before damage.
+# Bot2's Aegis Turtle is not declared, so only the Wall goes to the graveyard (CR 509.3d, 603.2).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ogre Leadfoot
+Mountain x20
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ogre Leadfoot.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ogre Leadfoot > Bot2)
+Bot2.Block(Steel Wall > Ogre Leadfoot)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Steel Wall
+Bot2.Life = 20
+Bot1.Battlefield.Ogre Leadfoot.Damage = 0
