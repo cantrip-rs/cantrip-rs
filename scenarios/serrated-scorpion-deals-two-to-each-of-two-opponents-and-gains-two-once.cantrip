@@ -1,0 +1,39 @@
+# Serrated Scorpion: "it deals 2 damage to each opponent and you gain 2 life". Of three players, Bot2 Bolts Bot1's Scorpion: Bot2
+# and Bot3 are each dealt 2 (20 to 18), and Bot1, its controller, gains 2 once (20 to 22).
+
+[Bot1 Deck]
+Mox Jet
+Serrated Scorpion
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Serrated Scorpion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Serrated Scorpion)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
