@@ -1,0 +1,51 @@
+# Armorcraft Judge: "each creature you control with a +1/+1 counter on it". Only Bot2's Federation Field Medic has one, so
+# Bot1 draws nothing.
+
+[Bot1 Deck]
+Armorcraft Judge
+Black Lotus
+Mox Emerald
+Shock x4
+Shock
+Forest x20
+
+[Bot2 Deck]
+Federation Field Medic
+Black Lotus
+Mox Pearl
+Island x24
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Federation Field Medic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Federation Field Medic.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Armorcraft Judge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Shock; Shock; Shock; Shock; Shock
