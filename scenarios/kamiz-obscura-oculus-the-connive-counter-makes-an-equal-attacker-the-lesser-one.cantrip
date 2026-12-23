@@ -1,0 +1,77 @@
+# Kamiz, Obscura Oculus: Kamiz (2/4), Grizzly Bears (2/2) and Memnite (1/1) attack. Kamiz' ability targets the Bears, which
+# can't be blocked this turn: Bot2's Ornithopter is refused. The Bears connive, discarding Lightning Bolt, and are a 3/3, so
+# Kamiz with power 2 now has lesser power. Bot1 chooses it: the Bears themselves and Bot1's Ornithopter, which did not attack,
+# are refused. Kamiz gains double strike: 3 + 2 + 2 + 1 = 8.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Black Lotus
+Kamiz, Obscura Oculus
+Grizzly Bears
+Memnite
+Ornithopter
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kamiz, Obscura Oculus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kamiz, Obscura Oculus > Bot2; Grizzly Bears > Bot2; Memnite > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Kamiz, Obscura Oculus)
+? Bot1.Battlefield.Kamiz, Obscura Oculus.Keywords = DoubleStrike
+! Bot2.Block(Ornithopter > Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kamiz, Obscura Oculus.Keywords = (absent)
+Bot1.Graveyard = Lightning Bolt; Black Lotus
