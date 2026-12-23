@@ -1,0 +1,8 @@
+{
+  "name": "Burrenton Shield-Bearers",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Kithkin Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, target creature gets +0/+3 until end of turn."
+}
