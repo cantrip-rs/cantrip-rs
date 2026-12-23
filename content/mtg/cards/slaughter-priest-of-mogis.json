@@ -1,0 +1,8 @@
+{
+  "name": "Slaughter-Priest of Mogis",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Minotaur Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you sacrifice a permanent, this creature gets +2/+0 until end of turn.\n{2}, Sacrifice another creature or an enchantment: This creature gains first strike until end of turn."
+}
