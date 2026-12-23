@@ -1,0 +1,11 @@
+{
+  "name": "Flameblade Angel",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever a source an opponent controls deals damage to you or a permanent you control, you may have this creature deal 1 damage to that source's controller.",
+  "keywords": [
+    "Flying"
+  ]
+}
