@@ -1,0 +1,44 @@
+# Horizon Seeker's boast costs {1}{G}. The Seeker is cast on turn 1 with three Moxes. Turn 3: Moxes #1 and #2 are tapped into the
+# pool in Main1 and the mana drains unspent at the end of the phase. After the attack only Mox #3 is untapped: one source, one
+# short of {1}{G}, so the boast is refused.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Horizon Seeker
+Plains
+Plains
+Plains
+Swamp
+Swamp
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Horizon Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Attack(Horizon Seeker#1 > Bot2)
+! Bot1.Battlefield.Horizon Seeker#1.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Horizon Seeker.Power = 3
