@@ -1,0 +1,58 @@
+# Gilt-Leaf Seer's {G} cost: on turn 3 Mox Emerald is tapped, so one blue and one black unit in the pool (Mox Sapphire, Mox Jet) cannot pay
+# the {G}, and the activation is refused. On turn 5 the green unit alone pays it exactly, and the pool is empty afterwards.
+# The turn-5 draw takes Mountain; the two looked-at cards are Forest and Swamp.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Gilt-Leaf Seer
+Plains
+Plains
+Plains
+Island
+Mountain
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gilt-Leaf Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {U}{B}
+! Bot1.Battlefield.Gilt-Leaf Seer.Activate(Mana: short)
+? Bot1.Mana = {U}{B}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gilt-Leaf Seer.Activate
+? Bot1.Mana =
+Bot1.Arrange(Swamp; Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gilt-Leaf Seer.Tapped = true
+Bot1.Library.Top = Swamp
+Bot1.Revealed = (absent)

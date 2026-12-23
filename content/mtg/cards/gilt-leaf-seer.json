@@ -1,0 +1,8 @@
+{
+  "name": "Gilt-Leaf Seer",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, {T}: Look at the top two cards of your library, then put them back in any order."
+}
