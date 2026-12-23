@@ -5915,22 +5915,26 @@ pub(crate) fn together(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> i32
 }
 
 fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32> {
-    let (mut changes, mut discards, mut sacrifices, mut hits) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    let (mut changes, mut discards, mut leaving, mut hits) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
     let mut more = false;
     for &(by, part) in parts {
         match part {
             Together::Life { player, amount } if amount != 0 => changes.push(LifePart { player, amount: i64::from(amount), paid: false, by }),
             Together::Discard { card } => discards.extend(doing(cx, by, |cx| discard_moves(cx, &[card], &[], false))),
-            Together::Sacrifice { player, permanent } => sacrifices.extend(doing(cx, by, |cx| sacrifice_moves(cx, &[(player, permanent)]))),
+            Together::Sacrifice { player, permanent } => leaving.extend(doing(cx, by, |cx| sacrifice_moves(cx, &[(player, permanent)]))),
+            Together::Destroy { permanent } if cx.can_destroy(permanent) => {
+                let to = Zone::graveyard(cx.s().obj(permanent).owner);
+                leaving.push(Moving { reason: Some(ZoneReason::Destroy), ..Moving::to(permanent, to) });
+            }
             // Zero damage is no event (CR 120.8).
             Together::Damage { source, to, amount } if amount != 0 => hits.push((source, to, amount)),
-            Together::Life { .. } | Together::Damage { .. } => {}
+            Together::Life { .. } | Together::Damage { .. } | Together::Destroy { .. } => {}
             _ => more = true,
         }
     }
     let discarding = discards.len();
     let mut moves = discards;
-    moves.append(&mut sacrifices);
+    moves.append(&mut leaving);
     if moves.is_empty() && hits.is_empty() && !more {
         return Ok(life_together(cx, &changes));
     }
@@ -5967,7 +5971,7 @@ fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32>
             lost
         } else {
             with.dealt = &dealt;
-            let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
+            let moved = |part: &Together| matches!(part, Together::Sacrifice { .. } | Together::Destroy { .. } | Together::Discard { .. } | Together::ExileFromTop { .. } | Together::Mill { .. });
             let (_, seen, lost) = as_one(cx, parts, moved, |cx| move_together_in_event(cx, &moves, ZoneReason::Other, with));
             let events = discarded_events(cx, &moves[..discarding], &seen);
             if !events.is_empty() {
