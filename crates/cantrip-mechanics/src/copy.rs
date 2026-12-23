@@ -479,6 +479,15 @@ pub fn copy_target_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
+/// "Copy that spell", of the spell a triggered ability is about. The text gives no new targets, so the copy keeps the spell's
+/// (CR 707.10). It is not cast, so it sets nothing off (CR 707.10), and a copy of a permanent spell becomes a token as it
+/// resolves (CR 608.3f). Double Down, Reflections of Littjara and Case of the Shifting Visage print it.
+pub fn copy_that_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = item.subject.object() else { return Ok(()) };
+    g.copy_spell(spell, item.controller, false)?;
+    Ok(())
+}
+
 /// The delayed ability of "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets
 /// for the copy" (CR 603.7b, 707.10), for the card's `delayed` list: set up by `delayed::next_this_turn`, it triggers once on the next
 /// instant or sorcery spell its controller casts this turn (the copy is not cast, CR 707.10) and ends with the turn if none is.
