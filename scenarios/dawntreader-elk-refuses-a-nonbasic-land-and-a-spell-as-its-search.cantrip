@@ -1,0 +1,37 @@
+# Dawntreader Elk: its search is for a basic land card only - a nonbasic land (Volcanic Island) and a nonland card (Lightning Bolt)
+# are not offered - the Elk is sacrificed for {G}, and the basic land found enters tapped.
+
+[Bot1 Deck]
+Forest
+Forest
+Dawntreader Elk
+Forest x12
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Dawntreader Elk.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Dawntreader Elk.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Volcanic Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Dawntreader Elk
