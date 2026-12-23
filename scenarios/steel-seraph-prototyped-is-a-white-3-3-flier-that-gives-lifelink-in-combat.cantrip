@@ -1,0 +1,54 @@
+# Steel Seraph prototyped for {1}{W}{W} is a white 3/3 flier. On Bot1's turn 3 its beginning-of-combat trigger gives itself lifelink;
+# it attacks alone for 3 (Bot2 20 -> 17) and gains 3 (Bot1 20 -> 23). On turn 4 the lifelink is gone and only flying is left.
+# On Bot2's turn 2 nothing triggers as combat begins, although the Seraph could be the target.
+# Black Lotus gives exactly WWW, so the prototype is paid exactly with an empty pool afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Steel Seraph
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steel Seraph.Cast(Ability: Prototype)
+? Stack.Steel Seraph.ManaValue = 3
+? Stack.Steel Seraph.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Modes(Lifelink)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Steel Seraph > Bot2)
+[T3 Bot1.CombatDamage]
+? Step = Damage
+[T3 Bot1.EndCombat]
+? Bot2.Life = 17
+? Bot1.Life = 23
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Steel Seraph.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Steel Seraph
+Bot1.Battlefield.Steel Seraph.Power = 3
+Bot1.Battlefield.Steel Seraph.Toughness = 3
+Bot1.Battlefield.Steel Seraph.Colors = White
+Bot1.Battlefield.Steel Seraph.ManaValue = 3
+Bot1.Battlefield.Steel Seraph.Prototyped = true
+Bot1.Battlefield.Steel Seraph.Keywords = Flying
+Bot2.Life = 17
+Bot1.Life = 23
