@@ -1,0 +1,49 @@
+# Sanctuary Raptor (2/1 flying): a Memnite (no flying) cannot block it, so the block is refused and Bot2 takes 4 (20 to 16).
+# Three Flayer Husk tokens (Germs) give the +2/+0 and first strike bonus, so the Raptor attacks as 4/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Flayer Husk
+Flayer Husk
+Flayer Husk
+Sanctuary Raptor
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctuary Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Sanctuary Raptor > Bot2)
+! Bot2.Block(Memnite > Sanctuary Raptor)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Sanctuary Raptor.Power = 4
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Sanctuary Raptor.Power = 4
+Bot1.Battlefield.Sanctuary Raptor.Toughness = 1

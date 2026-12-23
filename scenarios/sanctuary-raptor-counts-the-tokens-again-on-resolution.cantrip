@@ -1,0 +1,44 @@
+# "If you control three or more tokens" is asked again as the ability resolves (CR 603.4). Three Germs as the Raptor attacks put the
+# ability on the stack; Bot2's Lightning Bolt kills one in response, and the Raptor stays 2/1 without first strike.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Flayer Husk
+Flayer Husk
+Flayer Husk
+Sanctuary Raptor
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Hand.Flayer Husk.Cast
+Bot1.Hand.Flayer Husk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctuary Raptor.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Sanctuary Raptor > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Germ Token#1)
+? Stack.Count = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Island
+Bot1.Battlefield.Sanctuary Raptor.Power = 2
+Bot1.Battlefield.Sanctuary Raptor.Keywords = Flying
+Bot2.Life = 18
