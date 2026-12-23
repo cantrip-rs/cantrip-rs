@@ -1,0 +1,65 @@
+# Kalastria Nightwatch (4/5, five mana) is cast on turn 1 from Plains, Mox Jet and Black Lotus (black). Soul Warden (cast on turn 4) gains
+# Bot1 1 when Bot2's Spectral Sailor enters on turn 5: the Nightwatch gains flying until end of turn. Before that it has no keyword.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Black Lotus
+Kalastria Nightwatch
+Soul Warden
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Island
+Spectral Sailor
+Island x20
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kalastria Nightwatch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalastria Nightwatch.Keywords = (absent)
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Kalastria Nightwatch.Keywords = Flying
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20

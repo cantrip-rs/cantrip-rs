@@ -1,0 +1,8 @@
+{
+  "name": "Kalastria Nightwatch",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Vampire Warrior Ally",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Whenever you gain life, this creature gains flying until end of turn."
+}
