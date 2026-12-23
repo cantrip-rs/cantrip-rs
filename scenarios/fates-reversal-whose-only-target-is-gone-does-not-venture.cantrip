@@ -1,0 +1,36 @@
+# Fates' Reversal: its one target, Memnite in Bot1's graveyard, is exiled in response by Bot2's Tormod's Crypt; with
+# every target illegal the spell doesn't resolve and nobody ventures (CR 608.2b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Shock
+Memnite
+Fates' Reversal
+Island x30
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fates' Reversal.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Fates' Reversal
+Bot1.Dungeon = (absent)
