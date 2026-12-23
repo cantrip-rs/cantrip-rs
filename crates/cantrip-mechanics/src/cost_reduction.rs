@@ -174,6 +174,15 @@ pub fn colored_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, sou
     if player == q.controller(source) && q.chars(spell).colors.has(q.words(source).color(Color::ALL[COLOR as usize])) { CostDelta::less(1) } else { CostDelta::NONE }
 }
 
+/// "[Color] creature spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): `colored_spells_you_cast_cost_one_less` for a
+/// spell that is a creature spell as it is cast besides. Bontu's Monument (black) and Kefnet's Monument (blue) print it.
+pub fn colored_creature_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
+    match costed {
+        Costed::Spell(spell) if q.chars(spell).is(CardType::Creature) => colored_spells_you_cast_cost_one_less::<COLOR>(q, source, player, costed, targets),
+        _ => CostDelta::NONE,
+    }
+}
+
 /// "[Color] spells and [color] spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): a spell of the source's controller that is
 /// either color, or both, costs {1} less once (the Familiars' ruling of 2022-12-08: a blue and red spell costs {1} less, not {2});
 /// the colors are read through the words of the source's text (CR 612). Nightscape Familiar (blue and red), Sunscape Familiar (green
