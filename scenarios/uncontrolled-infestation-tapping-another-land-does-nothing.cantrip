@@ -1,0 +1,37 @@
+# Uncontrolled Infestation: "Enchant nonbasic land" (CR 303.4a) and "When enchanted land becomes tapped, destroy it" (CR 603.2, 701.8a).
+# On turn 5 Bot1 taps its basic Mountain, which is not enchanted: no trigger goes on the stack. Tapping the enchanted Mutavault
+# then destroys it.
+
+[Bot1 Deck]
+Uncontrolled Infestation
+Mountain
+Mutavault
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mutavault.Activate(Ability: Add {C})
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Uncontrolled Infestation.Cast(Bot1.Battlefield.Mutavault)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 0
+Bot1.Battlefield.Mutavault.Activate(Ability: Add {C})
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mutavault = (absent)
+? Bot1.Battlefield.Mountain.Tapped = true
+
+[Expect]
+Bot1.Graveyard = Uncontrolled Infestation; Mutavault
