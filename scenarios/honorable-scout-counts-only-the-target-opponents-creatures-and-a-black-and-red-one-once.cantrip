@@ -1,0 +1,64 @@
+# Honorable Scout: "you gain 2 life for each black and/or red creature target opponent controls", in a game of three. Bot1
+# can't target itself and targets Bot3, who controls Footlight Fiend (a creature both black and red: counted once), the red
+# enchantment Mass Hysteria (no creature, not counted) and the green Llanowar Elves (not counted): Bot1 gains 2 (20 -> 22).
+# Bot2's two red Raging Goblins are not Bot3's and are not counted.
+
+[Bot1 Deck]
+Honorable Scout
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Raging Goblin
+Raging Goblin
+Mox Ruby
+Mountain x20
+
+[Bot3 Deck]
+Footlight Fiend
+Mass Hysteria
+Llanowar Elves
+Mox Emerald
+Mox Ruby
+Swamp x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Battlefield.Swamp.Activate
+Bot3.Hand.Footlight Fiend.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Mass Hysteria.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Hand.Honorable Scout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot3.Life = 20
