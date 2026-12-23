@@ -1,0 +1,45 @@
+# Lunk Errant (4/4, {5}{R}): "Whenever this creature attacks alone, it gets +1/+1 and gains trample until end of turn." Two Black Lotuses (RRR + RRR) pay
+# {5}{R} on turn 1. On turn 3 Lunk attacks alone; Bot2's Memnite (1/1) blocks it. Trample: 5 power, 1 to the Memnite, 4 to Bot2 (20 to 16).
+# On turn 5 it is a 4/4 without trample again.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Lunk Errant
+Memnite
+Black Lotus
+Mountain x19
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lunk Errant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lunk Errant > Bot2)
+Bot2.Block(Memnite > Lunk Errant)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Lunk Errant.Power = 5
+? Bot1.Battlefield.Lunk Errant.Toughness = 5
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Lunk Errant.Power = 4
+
+[Expect]
+Bot1.Battlefield.Lunk Errant.Keywords = (absent)
+Bot2.Life = 16
+Bot1.Battlefield.Lunk Errant.Power = 4
+Bot1.Battlefield.Lunk Errant.Toughness = 4

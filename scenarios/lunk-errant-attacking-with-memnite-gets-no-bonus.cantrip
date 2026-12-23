@@ -1,0 +1,38 @@
+# Lunk Errant (4/4): "attacks alone" is a limit. With a Memnite attacking beside it there is no bonus and no trample: Bot2 has no creature, so
+# Lunk hits for 4 and the Memnite for 1 on turn 3 (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Lunk Errant
+Memnite
+Black Lotus
+Mountain x19
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lunk Errant.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lunk Errant; Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Lunk Errant.Power = 4
+Bot1.Battlefield.Lunk Errant.Toughness = 4
