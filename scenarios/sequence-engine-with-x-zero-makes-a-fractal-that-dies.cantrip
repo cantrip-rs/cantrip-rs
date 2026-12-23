@@ -1,0 +1,51 @@
+# Sequence Engine with X = 0 (CR 107.3a, 704.5f): the Memnite and the Ornithopter in Bot2's graveyard have mana value 0 and are legal; Llanowar
+# Elves (1) is refused. The Memnite is exiled for {T} alone, and the 0/0 Fractal gets no counter, so no Fractal is left on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Black Lotus
+Black Lotus
+Sequence Engine
+Wheel of Fortune
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Runeclaw Bear
+Centaur Courser
+Counterspell
+Memnite
+Ornithopter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Sequence Engine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 7
+Bot1.Battlefield.Sequence Engine.Activate(Ability: {X}; X: 0)
+! Bot1.Target(Bot2.Graveyard.Llanowar Elves)
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile = Memnite
+Bot1.Battlefield.Fractal Token = (absent)
+Bot1.Battlefield.Sequence Engine.Tapped = true
+Bot2.Graveyard.Count = 6

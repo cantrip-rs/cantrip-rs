@@ -1,0 +1,64 @@
+# Sequence Engine: "Exile target creature card with mana value X from a graveyard. Create a 0/0 green and blue Fractal creature token. Put X +1/+1
+# counters on it" (CR 107.3a, 202.3, 111.1, 122.1). Wheel of Fortune discards both hands on turn 1. For X = 2 Bot1 is refused the cards of mana
+# value 1 (Llanowar Elves) and 3 (Centaur Courser) and Counterspell, which has mana value 2 but is no creature card. It takes Bot2's Runeclaw Bear,
+# not its own Grizzly Bears, which stays. The Mox and the Forest pay exactly {2}, and the Fractal is a 2/2.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Black Lotus
+Black Lotus
+Sequence Engine
+Wheel of Fortune
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Runeclaw Bear
+Centaur Courser
+Counterspell
+Memnite
+Ornithopter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Sequence Engine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 7
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sequence Engine.Activate(Ability: {X}; X: 2)
+! Bot1.Target(Bot2.Graveyard.Llanowar Elves)
+! Bot1.Target(Bot2.Graveyard.Centaur Courser)
+! Bot1.Target(Bot2.Graveyard.Counterspell)
+Bot1.Target(Bot2.Graveyard.Runeclaw Bear)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Fractal Token.Colors = Blue; Green
+? Bot1.Battlefield.Fractal Token.Types = Creature
+? Bot1.Battlefield.Fractal Token.Subtypes = Fractal
+
+[Expect]
+Turn = 1
+Exile = Runeclaw Bear
+Bot1.Battlefield.Fractal Token.Power = 2
+Bot1.Battlefield.Fractal Token.Toughness = 2
+Bot1.Battlefield.Fractal Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Sequence Engine.Tapped = true
+Bot1.Graveyard = Wheel of Fortune; Grizzly Bears; Black Lotus; Black Lotus
+Bot2.Graveyard.Count = 6
