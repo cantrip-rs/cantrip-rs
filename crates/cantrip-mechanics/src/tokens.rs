@@ -1318,9 +1318,35 @@ pub static ELDRAZI_SPAWN: CardDef = CardDef {
 /// ability (CR 111.1): one `ELDRAZI_SPAWN` under `item`'s controller, the card file listing it in its `EXTRA`. Glaring
 /// Fleshraker, Nest Invader, Idol of False Gods and Propagator Drone print it.
 pub fn create_an_eldrazi_spawn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    create(g, item.controller, &ELDRAZI_SPAWN, 1)?;
+    create_eldrazi_spawns::<1>(g, item)
+}
+
+/// "Create `COUNT` 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token: Add {C}."" (CR 111.1, 111.4): all
+/// made at once under `item`'s controller. Corpsehatch makes two, Essence Feed three and Skittering Invasion five;
+/// `create_an_eldrazi_spawn` is the one-token case.
+pub fn create_eldrazi_spawns<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELDRAZI_SPAWN, COUNT)?;
     Ok(())
 }
+
+/// "Create `COUNT` 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."" (CR 111.1, 111.4): all
+/// made at once under `item`'s controller. Eldrazi Confluence makes one and Spawning Bed three.
+pub fn create_eldrazi_scions<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELDRAZI_SCION, COUNT)?;
+    Ok(())
+}
+
+/// The 1/1 colorless Eldrazi Scion creature token with "Sacrifice this token: Add {C}." (CR 111.4, 605.1a). Spawning Bed and
+/// Eldrazi Confluence make it.
+pub static ELDRAZI_SCION: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this token: Add {C}.")],
+    text: "Sacrifice this token: Add {C}.",
+    ..token!(Eldrazi Scion)
+};
 
 /// The 2/2 red Mutant creature token. Jennika, Bad Apple Big Sister, Mighty Mutanimals, Sally Pride, Slash, Turtle Blimp, Wooden
 /// Cane, Old Hob and Splinter & Leo make it.
