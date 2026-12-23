@@ -1,0 +1,11 @@
+{
+  "name": "Loch Dragon",
+  "manaCost": "{U/R}{U/R}{U/R}{U/R}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature enters or attacks, you may discard a card. If you do, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
