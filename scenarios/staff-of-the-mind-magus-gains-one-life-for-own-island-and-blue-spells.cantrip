@@ -1,0 +1,48 @@
+# Staff of the Mind Magus ({3}): "Whenever you cast a blue spell or an Island you control enters, you gain 1 life." Bot1 casts the Staff with three
+# moxes on turn 1. Turn 3: an Island entering gains 1 (20 -> 21), then Bot1's Cloud Sprite ({U}) gains 1 more (-> 22).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Staff of the Mind Magus
+Island
+Cloud Sprite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Staff of the Mind Magus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20

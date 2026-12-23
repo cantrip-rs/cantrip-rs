@@ -1,0 +1,66 @@
+# "Blue" and "Island" are words of Staff of the Mind Magus's text (CR 612.2). Sleight of Mind, itself a blue spell (20 -> 21), turns blue
+# into red, and Magical Hack Island into Mountain: Magical Hack, an Island and a blue spell on turn 3 gain nothing, a red spell on turn 5
+# gains 1 (-> 22) and a Mountain on turn 7 1 more (-> 23).
+
+[Bot1 Deck]
+Black Lotus
+Staff of the Mind Magus
+Mox Sapphire
+Mox Ruby
+Sleight of Mind
+Magical Hack
+Island
+Cloud Sprite
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Staff of the Mind Magus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Staff of the Mind Magus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Staff of the Mind Magus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Mountain)
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cloud Sprite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
