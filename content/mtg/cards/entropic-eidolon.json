@@ -1,0 +1,8 @@
+{
+  "name": "Entropic Eidolon",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{B}, Sacrifice this creature: Target player loses 1 life and you gain 1 life.\nWhenever you cast a multicolored spell, you may return this card from your graveyard to your hand."
+}
