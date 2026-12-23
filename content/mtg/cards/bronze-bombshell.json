@@ -1,0 +1,8 @@
+{
+  "name": "Bronze Bombshell",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "When a player other than this creature's owner controls it, that player sacrifices it. If the player does, this creature deals 7 damage to the player."
+}

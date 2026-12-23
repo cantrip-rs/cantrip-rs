@@ -1,0 +1,30 @@
+# Bot1 owns and controls Bronze Bombshell: nothing triggers, and it attacks on turn 3 for 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Bronze Bombshell
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Bronze Bombshell.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Bronze Bombshell > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Bronze Bombshell; Mox Jet
+Bot1.Life = 20
