@@ -1,0 +1,35 @@
+# Sparring Golem blocked by two Ornithopters: each blocker adds +1/+1, so two give +2/+2 until end of turn (CR 509.3c, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Sparring Golem
+Forest x20
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sparring Golem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sparring Golem > Bot2)
+Bot2.Block(Ornithopter#1 > Sparring Golem; Ornithopter#2 > Sparring Golem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sparring Golem.Power = 4
+? Bot1.Battlefield.Sparring Golem.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Sparring Golem.Power = 2
+
+[Expect]
+Bot1.Battlefield.Sparring Golem.Power = 2
+Bot1.Battlefield.Sparring Golem.Toughness = 2
