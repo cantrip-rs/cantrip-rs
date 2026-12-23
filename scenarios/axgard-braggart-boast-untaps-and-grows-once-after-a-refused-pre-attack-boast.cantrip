@@ -1,0 +1,54 @@
+# Axgard Braggart (3/3, {3}{W}; Boast {1}{W}: untap it and put a +1/+1 counter on it). Turn 1: four Pearls pay for the Braggart. Turn 3:
+# two pooled sources are refused before the attack; the attack then pays {1}{W} from fresh sources: untapped, 4/4 (CR 602.2, 701.21, 122.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Axgard Braggart
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Axgard Braggart.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Battlefield.Axgard Braggart#1.Activate
+Bot1.Attack(Axgard Braggart#1 > Bot2)
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Axgard Braggart#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Axgard Braggart.Power = 4
+? Bot1.Battlefield.Axgard Braggart.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Axgard Braggart.Power = 4
+Bot1.Battlefield.Axgard Braggart.Toughness = 4
