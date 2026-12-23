@@ -226,6 +226,14 @@ pub fn you_control_two_or_more_tapped_creatures(q: &dyn Query, asker: &Asker) ->
     q.permanents_of(asker.controller).into_iter().filter(|&id| q.obj(id).tapped && q.chars(id).is(CardType::Creature)).count() >= 2
 }
 
+/// An intervening "if you control two or more [subtype]s" (CR 603.4), as the subtype's number (`lands::sub`), read through the
+/// source's own text (CR 612.2): checked as the ability triggers and again as it resolves, the permanents need not be the same ones.
+/// Ubul Sar Gatekeepers and Saruli Gatekeepers (Gates) and Selkie Hedge-Mage (Forests, Islands) print it.
+pub fn you_control_two_or_more<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker) -> bool {
+    let subtype = crate::lands::word(q, asker.source, SUBTYPE);
+    crate::permanents_with_subtype_you_control(q, asker.controller, subtype) >= 2
+}
+
 /// An intervening "if you control three or more creatures" (CR 603.4), checked as the ability triggers and again as it
 /// resolves, off the board as it stands: the creatures need not be the same ones. Dundoolin Weaver and Leonin Vanguard print it.
 pub fn you_control_three_or_more_creatures(q: &dyn Query, asker: &Asker) -> bool {
@@ -2936,6 +2944,15 @@ pub fn another_creature_you_control_with_flying_enters(q: &dyn Query, me: &Asker
     if q.chars(*new).has(Keyword::Flying) { Fired::PLAIN } else { None }
 }
 
+/// "Whenever this creature or another creature you control with flying enters" (CR 603.6a, 702.9): the source itself entering, flying
+/// or not, or another creature you control that has flying as it enters. The subject is the creature that entered. Archon of Redemption
+/// and Plumecreed Mentor print it.
+pub fn this_or_another_creature_you_control_with_flying_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    this_enters(q, me.source, event).or_else(|| another_creature_you_control_with_flying_enters(q, me, event))?;
+    let Event::ZoneChange { new, .. } = event else { return None };
+    Fired::about(Target::Object(*new))
+}
+
 /// Card-type sets for the `TYPES` parameter of the "[types] dies" and "[types] enters" matchers: `TypeSet(..).0`, an object
 /// qualifying if it has any one of them. Card types are no words a text-changing effect can change (CR 612.2), so the set is
 /// fixed.
@@ -4057,6 +4074,8 @@ pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enter
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_with_flying_enters);
+pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, this_or_another_creature_you_control_with_flying_enters);
 pub const CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, creature_dies);
 /// "Whenever this creature or another creature dies" (CR 700.7): Blood Artist.
 pub const THIS_OR_ANOTHER_CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, this_or_another_of_types_dies::<{ types::CREATURE }>);
