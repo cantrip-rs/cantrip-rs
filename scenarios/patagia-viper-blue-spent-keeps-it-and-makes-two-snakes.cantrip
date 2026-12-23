@@ -1,0 +1,54 @@
+# Patagia Viper: "When this creature enters, create two 1/1 green and blue Snake creature tokens." (CR 111.1, 111.4, 603.2)
+# and "sacrifice it unless {U} was spent to cast it" (CR 601.2h, 701.21a). Bot1 casts it with one blue Gleemox and three
+# green, exactly {3}{G}, so blue is spent and the Viper stays. Both Snake tokens are green and blue.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Patagia Viper
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Patagia Viper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Patagia Viper.Power = 2
+Bot1.Battlefield.Snake Token#1.Colors = Blue; Green
+Bot1.Battlefield.Snake Token#2.Colors = Blue; Green
+Bot1.Battlefield.Snake Token#1.Types = Creature
+Bot1.Battlefield.Snake Token#2.Types = Creature
+Bot1.Battlefield.Snake Token#3 = (absent)
+Bot1.Battlefield.Snake Token#1.Power = 1
+Bot1.Battlefield.Snake Token#1.Toughness = 1
+Bot1.Battlefield.Snake Token#2.Power = 1
+Bot1.Battlefield.Snake Token#2.Toughness = 1
+Bot1.Hand = Island; Island
+Bot1.Graveyard.Count = 0
