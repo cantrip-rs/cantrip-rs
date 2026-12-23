@@ -1,0 +1,33 @@
+# Lae'zel, Vlaakith's Champion: "that many plus one of each of those kinds of counters" (CR 614.1a, 122.1), with the smallest number.
+# Greenbelt Rampager can't be paid for, so it goes back to Bot1's hand and Bot1 gets {E}: with Lae'zel, two. Only energy is a kind
+# being put, so Bot1 gets no poison and no rad counter.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Forest
+Greenbelt Rampager
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Greenbelt Rampager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 2
+Bot1.Poison = 0
+Bot1.Rad = (absent)

@@ -1,0 +1,36 @@
+# Lae'zel, Vlaakith's Champion (CR 122.1, 122.6, 614.1a): Rogue Refiner's "you get {E}{E}" puts two energy counters on Bot1, the
+# player who controls Lae'zel, so Bot1 gets three (one more than the two Rogue Refiner gives). Lae'zel is on the battlefield from
+# turn 1 (Black Lotus, white); Rogue Refiner is cast on turn 5 with a Plains, a Forest and an Island.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Forest
+Island
+Rogue Refiner
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rogue Refiner.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 3

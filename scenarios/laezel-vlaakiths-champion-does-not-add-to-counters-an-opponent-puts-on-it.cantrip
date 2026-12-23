@@ -1,0 +1,34 @@
+# Lae'zel, Vlaakith's Champion: "if you would put" is about who puts the counters, not whose creature gets them (CR 614.1a, 122.6).
+# Bot2's Stigma Lasher (2/2, wither) blocks Lae'zel: its controller, Bot2, puts two -1/-1 counters on her (CR 702.80a), not three, and
+# she survives as a 1/1.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Lae'zel, Vlaakith's Champion
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Stigma Lasher
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lae'zel, Vlaakith's Champion.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Stigma Lasher.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Lae'zel, Vlaakith's Champion > Bot2)
+Bot2.Block(Stigma Lasher > Lae'zel, Vlaakith's Champion)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Lae'zel, Vlaakith's Champion.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Lae'zel, Vlaakith's Champion.Toughness = 1
