@@ -1,0 +1,53 @@
+# Tumble Magnet enters with three charge counters; "{T}, Remove a charge counter from this artifact" taps target artifact or creature (CR
+# 122.1, 701.26a). On turn 3 Bot2's Island is refused and Bot1's own Mox Pearl, an artifact that isn't a creature, is tapped; on turn 5 it
+# taps Bot2's Spectral Sailor, a creature that isn't an artifact; turn 7 spends the last counter. On turn 9 the untapped Magnet has no
+# counter to remove, so the ability can't be activated (CR 602.2b, 118.3).
+[Bot1 Deck]
+Tumble Magnet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Spectral Sailor
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tumble Magnet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tumble Magnet.Counters.Charge = 3
+! Bot1.Battlefield.Tumble Magnet.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Tumble Magnet.Activate(Bot1.Battlefield.Mox Pearl)
+? Bot1.Battlefield.Tumble Magnet.Tapped = true
+? Bot1.Battlefield.Tumble Magnet.Counters.Charge = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tumble Magnet.Activate(Bot2.Battlefield.Spectral Sailor)
+? Bot1.Battlefield.Tumble Magnet.Counters.Charge = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Spectral Sailor.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Tumble Magnet.Activate(Bot2.Battlefield.Spectral Sailor)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Tumble Magnet.Tapped = false
+! Bot1.Battlefield.Tumble Magnet.Activate(Bot2.Battlefield.Spectral Sailor; Cost: short)
+[Expect]
+Bot1.Battlefield.Tumble Magnet.Counters.Charge = (absent)
+Bot2.Battlefield.Spectral Sailor.Tapped = false
