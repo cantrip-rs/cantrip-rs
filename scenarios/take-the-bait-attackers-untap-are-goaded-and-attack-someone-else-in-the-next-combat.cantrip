@@ -1,0 +1,67 @@
+# Take the Bait in a game of three (CR 615.1, 701.26b, 701.15a, 500.8). On turn 5 Bot2 attacks Bot1 with two Memnites and keeps an
+# Ornithopter home. On turn 2, outside combat, Bot1 can't cast it; it is cast once the attack is declared: the damage to Bot1 is
+# prevented, the Memnites untap and are goaded, and the Ornithopter is not. In the additional combat, which follows with no main phase
+# between, the Memnites must attack, and attack Bot3, whose damage is not prevented.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Plains
+Plains
+Take the Bait
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Take the Bait.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Take the Bait.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite#1.Tapped = false
+? Bot2.Battlefield.Memnite#2.Tapped = false
+? Bot2.Battlefield.Memnite#1.GoadedBy = Bot1
+? Bot2.Battlefield.Memnite#2.GoadedBy = Bot1
+? Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
+[T5 Bot2.EndCombat]
+? Bot1.Life = 20
+[T5 Bot2.BeginCombat]
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Memnite#1 > Bot3; Memnite#2 > Bot1)
+Bot2.Attack(Memnite#1 > Bot3; Memnite#2 > Bot3)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot3.Life = 18

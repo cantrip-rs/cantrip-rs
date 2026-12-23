@@ -1,0 +1,6 @@
+{
+  "name": "Take the Bait",
+  "manaCost": "{2}{R}{W}",
+  "type": "Instant",
+  "oracleText": "Cast this spell only during combat on an opponent's turn.\nPrevent all combat damage that would be dealt to you and planeswalkers you control this turn. Untap all attacking creatures and goad them. After this phase, there is an additional combat phase."
+}

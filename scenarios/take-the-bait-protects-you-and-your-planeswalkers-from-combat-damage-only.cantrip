@@ -1,0 +1,74 @@
+# Take the Bait: "prevent all combat damage that would be dealt to you and planeswalkers you control this turn" (CR 615.1). On turn 6
+# Bot2 attacks Bot1 with one Memnite, Wrenn and Six with another, and a third is blocked by Bot1's Memnite. The player and the
+# planeswalker lose nothing and the two in the block kill each other. The two left are goaded and must attack Bot1 again, the only
+# player there is, and that damage is prevented too. A Lightning Bolt is no combat damage: Bot1 is at 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Wrenn and Six
+Take the Bait
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wrenn and Six.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Take the Bait.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1.Battlefield.Wrenn and Six; Memnite#3 > Bot1)
+Bot1.Block(Memnite > Memnite#3)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Take the Bait.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.EndCombat]
+? Bot1.Life = 20
+? Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+? Bot1.Graveyard = Memnite; Take the Bait
+? Bot2.Graveyard = Memnite
+[T6 Bot2.BeginCombat]
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T6 Bot2.Main2]
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Life = 17
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 3
