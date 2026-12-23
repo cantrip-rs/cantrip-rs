@@ -1,0 +1,8 @@
+{
+  "name": "Lagomos, Hand of Hatred",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Human Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "At the beginning of combat on your turn, create a 2/1 red Elemental creature token with trample and haste. Sacrifice it at the beginning of the next end step.\n{T}: Search your library for a card, put it into your hand, then shuffle. Activate only if five or more creatures died this turn."
+}

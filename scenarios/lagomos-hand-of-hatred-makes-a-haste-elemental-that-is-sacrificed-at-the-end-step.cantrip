@@ -1,0 +1,41 @@
+# Lagomos, Hand of Hatred: "At the beginning of combat on your turn, create a 2/1 red Elemental creature token with trample and
+# haste. Sacrifice it at the beginning of the next end step." Turn 1 Bot1 casts it off a Mountain and a Black Lotus (BBB, plus the
+# Mountain's R); at the beginning of combat the trigger makes one Elemental, which has haste, so it attacks at once (Bot2 20 -> 18),
+# is still there in the second main phase, and is gone at the end step (CR 603.7c). Lagomos itself stays.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Lagomos, Hand of Hatred
+Mountain x10
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lagomos, Hand of Hatred.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Attackers]
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.Elemental Token.Colors = Red
+? Bot1.Battlefield.Elemental Token.Toughness = 1
+Bot1.Attack(Elemental Token > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Count = 3
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Count = 2
+
+[Expect]
+Bot1.Battlefield = Lagomos, Hand of Hatred; Mountain
+Bot2.Life = 18

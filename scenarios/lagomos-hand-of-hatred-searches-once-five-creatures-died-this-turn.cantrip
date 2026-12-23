@@ -1,0 +1,58 @@
+# Lagomos, Hand of Hatred: "{T}: Search your library for a card, put it into your hand, then shuffle. Activate only if five or
+# more creatures died this turn." On turn 2 Bot2 casts five Memnite (cost {0}). On turn 3 Bot1 casts Pyroclasm (2 damage to each
+# creature), which kills all five Memnite and leaves Lagomos (toughness 3) alive; five creatures died this turn, so Lagomos's {T}
+# search is allowed and finds a Mountain and puts it into Bot1's hand (CR 700.4). The card is in hand before attackers are
+# declared: at the end step the sacrificed Elemental would be a sixth death.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Lagomos, Hand of Hatred
+Mountain x4
+Pyroclasm
+Mountain x10
+
+[Bot2 Deck]
+Memnite x5
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lagomos, Hand of Hatred.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 5
+Bot1.Battlefield.Lagomos, Hand of Hatred.Activate
+Bot1.Search(Mountain)
+[T3 Bot1.Attackers]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Graveyard.Count = 5
