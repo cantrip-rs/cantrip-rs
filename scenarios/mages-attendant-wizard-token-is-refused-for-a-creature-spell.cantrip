@@ -1,0 +1,50 @@
+# Mage's Attendant on turn 1 makes a 1/1 blue Wizard token (the ETB trigger). On turn 4 Bot2 casts Grizzly Bears, a creature spell. The token's ability counters a
+# noncreature spell only, so with Bot1's mana up it is refused with `!` and the Bears resolve; the token stays on the battlefield.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mage's Attendant
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mage's Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Wizard Token.Activate(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Wizard Token.Power = 1
+Bot1.Battlefield.Mage's Attendant.Power = 3

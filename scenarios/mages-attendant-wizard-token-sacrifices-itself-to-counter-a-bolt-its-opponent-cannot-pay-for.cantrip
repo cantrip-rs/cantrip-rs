@@ -1,0 +1,51 @@
+# Mage's Attendant ({2}{W}; ETB creates a 1/1 blue Wizard token with "{1}, Sacrifice this token: Counter target noncreature spell unless its controller pays {1}.").
+# Bot1 casts the Attendant on turn 1 with Mox Pearl, Mox Sapphire and Plains; the token comes in on the trigger. On turn 4 Bot2 casts Lightning Bolt at the
+# Attendant with its only Mountain, so Bot2 has no {1} to pay. Bot1 pays {1} with Mox Pearl and sacrifices the token: the Bolt is countered (CR 701.6),
+# so the Attendant keeps its 3 power and the token is gone.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mage's Attendant
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mage's Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mage's Attendant)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Wizard Token.Activate(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Mage's Attendant.Power = 3
+Bot1.Battlefield.Wizard Token = (absent)
+Bot1.Life = 20
