@@ -1,0 +1,60 @@
+# Thraximundar attacks Bot2, which controls two creatures, Llanowar Elves and Ornithopter (neither is the Thraximundar's controller's). Bot2 chooses the
+# Elves to sacrifice (CR 508.1m, 701.21a), so the Ornithopter stays. Bot1 accepts the optional counter; Thraximundar is 7/7 with one counter.
+
+[Bot1 Deck]
+Black Lotus x3
+Thraximundar
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thraximundar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Thraximundar > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Thraximundar.Power = 7
+Bot1.Battlefield.Thraximundar.Counters.PlusOnePlusOne = 1
