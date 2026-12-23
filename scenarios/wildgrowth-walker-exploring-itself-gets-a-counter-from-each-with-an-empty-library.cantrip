@@ -1,0 +1,39 @@
+# Wildgrowth Walker (1/3) is a creature Bot1 controls too: Enter the Unknown makes it explore. Bot1's library is empty, so no card is revealed and
+# the Walker gets the explore's +1/+1 counter (CR 701.44b); it has explored all the same, so its own ability triggers once: a second counter, and
+# 3 life.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Wildgrowth Walker
+Enter the Unknown
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wildgrowth Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Enter the Unknown.Cast(Bot1.Battlefield.Wildgrowth Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wildgrowth Walker.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Wildgrowth Walker.Counters.PlusOnePlusOne = 2
+Bot1.Life = 23
+Stack.Count = 0
