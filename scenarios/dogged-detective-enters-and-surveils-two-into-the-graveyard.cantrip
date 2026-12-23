@@ -1,0 +1,32 @@
+# Dogged Detective's "When this creature enters, surveil 2" (CR 701.46a): Bot1 looks at the top two Plains and puts both into its
+# graveyard, so the library's top is no longer the first card that was there.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Dogged Detective
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dogged Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Plains; Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Plains; Plains
+Bot1.Library.Top = Plains
+Bot1.Battlefield = Dogged Detective; Mox Jet; Swamp
+Bot1.Hand = Plains; Plains; Plains; Plains

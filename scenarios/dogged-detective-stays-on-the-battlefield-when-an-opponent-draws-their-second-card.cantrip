@@ -1,0 +1,46 @@
+# Dogged Detective is on the battlefield when Bot2 draws its second card of the turn with Ancestral Recall. Its "may return" works only
+# from the graveyard (CR 113.6k), so nothing triggers and nothing is asked: the Detective stays where it is.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Dogged Detective
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Lightning Bolt
+Ancestral Recall
+Mountain x3
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dogged Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains; Plains |)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Dogged Detective; Mox Jet; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot2.Graveyard.Count = 3
+Stack.Count = 0
