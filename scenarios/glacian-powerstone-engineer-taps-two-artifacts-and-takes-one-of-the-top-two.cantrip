@@ -1,0 +1,65 @@
+# Glacian, Powerstone Engineer's "{T}, Tap X untapped artifacts you control: Look at the top X cards of your library. Put one of
+# those cards into your hand and the rest into your graveyard." Glacian is cast on turn 3 off four Moxen, Plains and Island, so
+# it can tap on turn 5. X is 2: Mox Emerald and Mox Sapphire are tapped for it (CR 118.3) and Mox Jet stays untapped. The top two
+# cards are Mountain and Swamp; Bot1 takes Mountain into hand, Swamp goes to the graveyard, and the Island under them stays on top
+# of the rest of the library. Looking reveals nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Glacian, Powerstone Engineer
+Plains
+Island
+Forest
+Plains
+Mountain
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glacian, Powerstone Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Glacian, Powerstone Engineer.Activate(X: 2)
+Bot1.Choose(Mox Emerald; Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains; Mountain
+Bot1.Graveyard = Swamp
+Bot1.Looked = Mountain; Swamp
+Bot1.Revealed = (absent)
+Bot1.Library.Top = Island
+Bot1.Library.Count = 20
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Glacian, Powerstone Engineer.Tapped = true
