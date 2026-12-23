@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::{BEGINNING_OF_YOUR_COMBAT, THIS_ENTERS};
+use cantrip_mechanics::triggers::{self, BEGINNING_OF_YOUR_COMBAT, THIS_ENTERS};
 use cantrip_mechanics::{earthbend, effects, library, statics};
 use cantrip_oracle as oracle;
 
@@ -11,22 +11,6 @@ fn look_for_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     let creature = |q: &dyn Query, c: ObjectId| q.chars(c).is(CardType::Creature) && q.mana_value(c) <= 4;
     library::look_at_top_onto_battlefield(g, item.controller, item.object, 5, 1, "creature", creature, None, false, library::Rest::BottomRandom)?;
     Ok(())
-}
-
-/// "When another creature you control leaves the battlefield" (CR 603.6c, 603.10a), looked back on: a creature other than
-/// Aang, under its controller's control as it last was on the battlefield, to whichever zone it went.
-fn another_creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, .. }
-            if *old != me.source
-                && from.is(ZoneKind::Battlefield)
-                && q.chars(*old).is(CardType::Creature)
-                && q.obj(*old).controller == me.controller =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
 }
 
 /// "Transform Aang at the beginning of the next upkeep": a delayed triggered ability (CR 603.7), the next upkeep of
@@ -49,7 +33,7 @@ pub static BACK: CardDef = CardDef {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, look_for_a_creature, "When Aang enters, look at the top five cards of your library. You may put a creature card with mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order."),
-        triggered(when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_leaves), transform_at_the_next_upkeep, "When another creature you control leaves the battlefield, transform Aang at the beginning of the next upkeep."),
+        triggered(triggers::ANOTHER_CREATURE_YOU_CONTROL_LEAVES, transform_at_the_next_upkeep, "When another creature you control leaves the battlefield, transform Aang at the beginning of the next upkeep."),
     ],
     delayed: &[delayed_trigger(effects::transform_self, "Transform Aang.")],
     back: Some(&BACK),
