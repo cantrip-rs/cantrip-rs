@@ -1,0 +1,8 @@
+{
+  "name": "Bane's Invoker",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Wind Walk — {8}: Up to two target creatures each get +2/+2 and gain flying until end of turn."
+}

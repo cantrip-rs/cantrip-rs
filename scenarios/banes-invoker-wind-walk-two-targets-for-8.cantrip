@@ -1,0 +1,80 @@
+# Bane's Invoker (2/2, {1}{W}), Wind Walk {8}: "Up to two target creatures each get +2/+2 and gain flying until end of turn."
+# Cast on turn 3; the eight-mana ability is refused on turn 13 with seven Plains. On turn 15 it targets Bot1's Ornithopter and
+# Bot2's Ornithopter: both become 2/4. Bane's Invoker itself is not targeted and stays 2/2.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Ornithopter
+Ornithopter
+Bane's Invoker
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Bane's Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Bane's Invoker.Activate(Mana: short)
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Battlefield.Plains#7.Activate
+Bot1.Battlefield.Plains#8.Activate
+Bot1.Battlefield.Bane's Invoker.Activate
+! Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Bane's Invoker)
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Bane's Invoker.Power = 2
+? Bot1.Battlefield.Bane's Invoker.Keywords = (absent)
+[T17 Bot1.Main1]
+
+[Expect]
+Turn = 17
+Bot1.Battlefield.Bane's Invoker.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Toughness = 2
