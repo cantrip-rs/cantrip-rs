@@ -1,0 +1,47 @@
+# Initiate's Companion ({1}{G}, 3/1): "Whenever this creature deals combat damage to a player, untap target creature or land."
+# (CR 510.2, 603.3d). Bot1 taps Forest#1 on turn 5, then attacks with the Companion into an empty board. The Companion deals 3 to
+# Bot2 (20 to 17), and its trigger targets the tapped Forest#1, which untaps.
+
+[Bot1 Deck]
+Forest
+Forest
+Initiate's Companion
+Forest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Initiate's Companion.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Initiate's Companion > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Forest#1.Tapped = false
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Forest#1.Tapped = false
