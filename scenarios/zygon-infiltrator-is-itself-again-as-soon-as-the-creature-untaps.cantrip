@@ -1,0 +1,67 @@
+# Zygon Infiltrator is a copy of Bot2's Ornithopter "for as long as that creature remains tapped" (CR 611.2b). Twiddle would
+# untap the Ornithopter, and removes its stun counter instead: it is still tapped and the copy goes on. A second Twiddle untaps
+# it, and Zygon Infiltrator is a 3/2 at once, in the same main phase.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Zygon Infiltrator
+Twiddle
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Zygon Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Zygon Infiltrator.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Ornithopter.Counters.Stun = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Zygon Infiltrator.Power = 3
+Bot1.Battlefield.Zygon Infiltrator.Toughness = 2
+Bot1.Battlefield.Zygon Infiltrator.Keywords = (absent)
