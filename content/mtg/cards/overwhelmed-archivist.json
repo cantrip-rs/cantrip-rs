@@ -1,0 +1,21 @@
+{
+  "name": "Overwhelmed Archivist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card, then discard a card.\nDisturb {3}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Archive Haunt",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Spirit Wizard",
+    "power": 2,
+    "toughness": 1,
+    "oracleText": "Flying\nWhenever this creature attacks, draw a card, then discard a card.\nIf Archive Haunt would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

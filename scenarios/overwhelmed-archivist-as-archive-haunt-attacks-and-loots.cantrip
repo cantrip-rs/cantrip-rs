@@ -1,0 +1,62 @@
+# Overwhelmed Archivist cast from the graveyard with disturb (CR 702.146): Entomb puts it into the graveyard, then the back face Archive Haunt
+# (2/1 flying) is cast for {3}{U}. On turn 3 it attacks: "Whenever this creature attacks, draw a card, then discard a card." Entomb's search
+# shuffles the library, which then holds only Islands, so the loot draws an Island and Bot1 discards one of the two Islands in hand. Bot2 has no
+# creature, so the 2 flying damage goes through (Bot2.Life 18).
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Island
+Mountain
+Overwhelmed Archivist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Overwhelmed Archivist)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Overwhelmed Archivist.Cast(Ability: Disturb)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Archive Haunt > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Archive Haunt.Power = 2
+Bot1.Battlefield.Archive Haunt.Toughness = 1
+Bot1.Battlefield.Archive Haunt.Keywords = Flying
+Bot1.Hand = Island
