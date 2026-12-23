@@ -1,0 +1,78 @@
+# Aragorn, Company Leader: four temptations in one turn, Memnite chosen each time, give Aragorn a first strike, a vigilance, a deathtouch
+# and a lifelink counter in turn. "Up to one other target creature" may be no creature: Bot1 chooses none each time and Memnite gets no
+# counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Aragorn, Company Leader
+Memnite
+Black Lotus
+Birthday Escape
+Birthday Escape
+Birthday Escape
+Mox Sapphire
+Birthday Escape
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aragorn, Company Leader.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(First strike counter)
+Bot1.Target()
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance counter)
+Bot1.Target()
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Deathtouch counter)
+Bot1.Target()
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Lifelink counter)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Aragorn, Company Leader.Counters.FirstStrike = 1
+Bot1.Battlefield.Aragorn, Company Leader.Counters.Vigilance = 1
+Bot1.Battlefield.Aragorn, Company Leader.Counters.Deathtouch = 1
+Bot1.Battlefield.Aragorn, Company Leader.Counters.Lifelink = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.RingBearer = true

@@ -1,0 +1,61 @@
+# Aragorn, Company Leader ({1}{G}{W}, 3/3): "Whenever the Ring tempts you, if you chose a creature other than Aragorn as your Ring-bearer, put
+# your choice of a counter from among first strike, vigilance, deathtouch, and lifelink on Aragorn. Whenever you put one or more counters on
+# Aragorn, put one of each of those kinds of counters on up to one other target creature." Birthday Escape tempts Bot1, which chooses Memnite
+# and a lifelink counter; Aragorn himself is refused as the target, and Memnite gets a lifelink counter too. On turn 3 Bot1 chooses Aragorn
+# as its Ring-bearer: nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Aragorn, Company Leader
+Memnite
+Birthday Escape
+Birthday Escape
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aragorn, Company Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Lifelink counter)
+? Bot1.Battlefield.Aragorn, Company Leader.Counters.Lifelink = 1
+! Bot1.Target(Bot1.Battlefield.Aragorn, Company Leader)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Counters.Lifelink = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Aragorn, Company Leader)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.RingTempted = 2
+Bot1.Battlefield.Aragorn, Company Leader.RingBearer = true
+Bot1.Battlefield.Aragorn, Company Leader.Counters.Lifelink = 1
+Bot1.Battlefield.Aragorn, Company Leader.Keywords = Lifelink
+Bot1.Battlefield.Memnite.Keywords = Lifelink
