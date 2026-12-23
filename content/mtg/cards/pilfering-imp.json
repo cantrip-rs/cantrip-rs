@@ -1,0 +1,11 @@
+{
+  "name": "Pilfering Imp",
+  "manaCost": "{B}",
+  "type": "Creature — Imp",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{1}{B}, {T}, Sacrifice this creature: Target opponent reveals their hand. You choose a nonland card from it. That player discards that card. Activate only as a sorcery.",
+  "keywords": [
+    "Flying"
+  ]
+}

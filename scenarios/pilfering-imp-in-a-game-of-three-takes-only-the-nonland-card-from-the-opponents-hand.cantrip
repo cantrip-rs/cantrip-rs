@@ -1,0 +1,55 @@
+# Pilfering Imp ({B} 1/1 flying), in a game of three: "{1}{B}, {T}, Sacrifice this creature: Target opponent reveals their hand. You choose a nonland card from it.
+# That player discards that card. Activate only as a sorcery." Cast on turn 1 with Swamp. Turn 4: Swamp and Plains pay {1}{B}; Bot3's hand is revealed and
+# Bot1 may not target itself, and takes Mox Pearl; a Mountain is refused.
+
+[Bot1 Deck]
+Pilfering Imp
+Swamp
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pilfering Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Pilfering Imp.Activate(Bot1)
+Bot1.Battlefield.Pilfering Imp.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Mountain)
+Bot1.Choose(Mox Pearl)
+? Bot1.Mana =
+? Bot3.Graveyard = Mox Pearl
+? Bot3.Hand.Count = 6
