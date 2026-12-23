@@ -1,0 +1,61 @@
+# Razor Hippogriff: "When this creature enters, return target artifact card from your graveyard to your hand. You gain life equal to that
+# card's mana value." Turn 3: Mind Stone (mana value 2) is cast with two Plains. Turn 5: a Plains pays {1} to sacrifice Mind Stone for a
+# card (it goes to the graveyard), Black Lotus is cast and sacrificed for WWW, and Razor Hippogriff is cast with that mana and two Plains.
+# Black Lotus (mana value 0) is also an artifact card in the graveyard, so Bot1 chooses Mind Stone. Bot1 gains 2 life (20 to 22).
+
+[Bot1 Deck]
+Plains
+Plains
+Mind Stone
+Black Lotus
+Razor Hippogriff
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Razor Hippogriff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mind Stone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Plains; Mind Stone
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Razor Hippogriff.Power = 3
+Bot1.Life = 22

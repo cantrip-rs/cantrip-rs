@@ -1,0 +1,60 @@
+# Razor Hippogriff: "return target artifact card from your graveyard to your hand". Gray Slaad's Entropic Decay (turn 3, paid with Swamp
+# and Plains) mills four Plains, which are non-artifact cards in Bot1's graveyard. Black Lotus (sacrificed on turn 5 for WWW) is the
+# only artifact there, so it returns to hand and gains no life (mana value 0). The four milled Plains stay in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Plains
+Gray Slaad
+Black Lotus
+Razor Hippogriff
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Razor Hippogriff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Black Lotus; Island; Plains; Plains
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Razor Hippogriff.Power = 3
+Bot1.Life = 20
