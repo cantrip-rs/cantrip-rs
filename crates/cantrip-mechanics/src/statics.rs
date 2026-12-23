@@ -1267,6 +1267,15 @@ pub fn grant_activated_abilities_from(view: &dyn LayerQuery, cards: &[(ObjectId,
     grant_activated_from(view, cards.iter().copied(), chars);
 }
 
+/// "Has all activated abilities of the exiled card" / "of all cards exiled with it" (CR 602.1, 607.2a, 613.1f), a layer-6 apply: each
+/// ability of each card still exiled with the source is the source's own as written, so "this artifact" in it means the source (the
+/// rulings), and an exiled basic land's mana ability (CR 305.6) is one of them. Territory Forge and Myr Welder print it.
+pub fn has_activated_abilities_of_cards_exiled_with_it(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let exiled = view.exiled_with(view.linked_to(source));
+    let cards: Vec<_> = exiled.iter().map(|&c| (c, view.state().obj(c).card)).collect();
+    grant_activated_abilities_from(view, &cards, chars);
+}
+
 /// "Has all activated abilities of [these battlefield permanents]" (CR 613.1f, layer 6), in battlefield order: the abilities each
 /// permanent has now - printed, or given by an effect before this one (`view.chars`), not its card's printed ones - except a
 /// special action (CR 116.2), each lent with its physical donor, which `AbilityInstance::acquisition.lent_by` (CR 609.4b) and the
