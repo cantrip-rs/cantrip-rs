@@ -1,0 +1,60 @@
+# Mageta the Lion's cost, part by part. On turn one it is summoning sick, so it can't be tapped (CR 302.6). On turn three four
+# mana with a single white is not {2}{W}{W}, and with the white there Bot1's one card in hand is not two to discard. Bot2's
+# Ornithopter survives.
+
+[Bot1 Deck]
+Mageta the Lion
+Black Lotus x5
+Mox Pearl
+Darksteel Relic
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mageta the Lion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Mageta the Lion.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Mageta the Lion.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+? Bot1.Hand = Darksteel Relic
+! Bot1.Battlefield.Mageta the Lion.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Mageta the Lion.Tapped = false
+Bot2.Battlefield = Ornithopter
