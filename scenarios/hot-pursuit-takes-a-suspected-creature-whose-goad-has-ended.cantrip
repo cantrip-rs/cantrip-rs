@@ -1,0 +1,115 @@
+# Hot Pursuit: Nelly Borca suspects Bot2's Llanowar Elves on T5 and goads it until Bot1's next turn (T9). Its suspicion stays after the
+# goad ends, so on T9 the Elves is suspected but not goaded. Hot Pursuit's own ETB goads Grizzly Bears, not the Elves. At T9 beginning of
+# combat, with Bot3 and Bot4 lost, Hot Pursuit takes the Elves because it is suspected (CR 701.60a), untaps it and gives it haste.
+# Turn-by-turn, Nelly's goad forces the Elves to attack Bot3 on T6 (CR 701.15b); Nelly's draw triggers are not asserted.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Nelly Borca, Impulsive Accuser
+Hot Pursuit
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nelly Borca, Impulsive Accuser.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nelly Borca, Impulsive Accuser > Bot2)
+! Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Target(Llanowar Elves)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Llanowar Elves.Suspected = true
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+[T6 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot3)
+[T6 Bot2.DeclareBlockers]
+[T6 Bot2.CombatDamage]
+? Bot3.Life = 19
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.Main2]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T7 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T9 Bot1.Main1]
+Bot3.Concede
+Bot4.Concede
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = (absent)
+? Bot2.Battlefield.Llanowar Elves.Suspected = true
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Hot Pursuit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = (absent)
+[T9 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = CantBlock; Haste; Menace
+? Bot1.Battlefield.Llanowar Elves.Suspected = true
+? Bot1.Battlefield.Grizzly Bears.Keywords = CantBlock; Haste; Menace
+? Bot2.Battlefield.Llanowar Elves = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Hot Pursuit",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, suspect target creature an opponent controls. As long as this enchantment remains on the battlefield, that creature is also goaded.\nAt the beginning of combat on your turn, if two or more players have lost the game, gain control of all goaded and/or suspected creatures until end of turn. Untap them. They gain haste until end of turn."
+}
