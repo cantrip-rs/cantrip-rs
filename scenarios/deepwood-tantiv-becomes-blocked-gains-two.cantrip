@@ -1,0 +1,46 @@
+# Deepwood Tantiv becomes blocked when Bot2's Defender of Law blocks it, so Bot1 gains 2 (20 -> 22). The block takes the 2 damage, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Black Lotus
+Deepwood Tantiv
+Forest x16
+
+[Bot2 Deck]
+Black Lotus
+Defender of Law
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deepwood Tantiv.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Defender of Law.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deepwood Tantiv)
+Bot2.Block(Defender of Law > Deepwood Tantiv)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
