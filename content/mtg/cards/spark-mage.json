@@ -1,0 +1,8 @@
+{
+  "name": "Spark Mage",
+  "manaCost": "{R}",
+  "type": "Creature — Dwarf Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, you may have this creature deal 1 damage to target creature that player controls."
+}
