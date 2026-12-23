@@ -1,0 +1,52 @@
+# Howltooth Hollow's {B}, {T} ability (CR 608.2c): "if each player has no cards in hand" requires every player to be empty. Hideaway 4
+# exiles Memnite (a creature, so a play is a real prompt; an Island would be unplayable after the turn's land drop). On turn 3 Bot1 has an
+# empty hand (Lightning Bolt is the draw, cast at Bot2) but Bot2 still holds cards, so the ability resolves without playing Memnite.
+
+[Bot1 Deck]
+Howltooth Hollow
+Swamp
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Memnite
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Howltooth Hollow.Play
+Bot1.Arrange(Memnite | Island; Island; Island)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Howltooth Hollow.Activate(Ability: You may play)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 3
+Exile.Count = 1
+Bot1.Battlefield.Howltooth Hollow.Tapped = true
+Bot1.Hand.Count = 0
+Bot2.Life = 17

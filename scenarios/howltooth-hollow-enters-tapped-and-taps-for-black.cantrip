@@ -1,0 +1,31 @@
+# Howltooth Hollow enters tapped (CR 614.1d) and hides Mox Ruby (hideaway 4, CR 702.75a). On turn 3 its untapped "{T}: Add {B}"
+# ability is activated, so the Hollow taps again: the ability exists and is usable once it has untapped.
+[Bot1 Deck]
+Howltooth Hollow
+Swamp
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Howltooth Hollow.Play
+Bot1.Arrange(Mox Ruby | Island; Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Howltooth Hollow.Activate(Ability: Add)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Howltooth Hollow.Tapped = true
+Exile.Count = 1

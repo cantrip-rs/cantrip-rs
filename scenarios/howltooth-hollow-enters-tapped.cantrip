@@ -1,0 +1,26 @@
+# Howltooth Hollow enters tapped (CR 614.1d): straight after it is played on turn 1 it is tapped, not untapped.
+[Bot1 Deck]
+Howltooth Hollow
+Swamp
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Howltooth Hollow.Play
+Bot1.Arrange(Mox Ruby | Island; Island; Island)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Howltooth Hollow.Tapped = true
+Exile.Count = 1
