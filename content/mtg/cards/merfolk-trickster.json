@@ -1,0 +1,11 @@
+{
+  "name": "Merfolk Trickster",
+  "manaCost": "{U}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.",
+  "keywords": [
+    "Flash"
+  ]
+}
