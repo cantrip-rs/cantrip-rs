@@ -1004,6 +1004,24 @@ pub fn exile_target_until_leaves_effect(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+const EXILE_UNTIL_LEAVES: Question = Question::new(
+    "ExileUntilLeaves",
+    "exile the target until {source} leaves the battlefield?",
+    "It returns to the battlefield then",
+    "Exile it",
+    "Don't",
+);
+
+/// "You may exile target ... until this leaves the battlefield" as a triggered ability's effect (CR 603.1, 610.3): the target is
+/// chosen as the ability goes on the stack, and whether to exile it as it resolves; a no exiles nothing. It is not exiled at all
+/// if the source already left (CR 610.3b). Angel of Sanctions and Suspension Field print it.
+pub fn may_exile_target_until_leaves_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&EXILE_UNTIL_LEAVES))? {
+        exile_target_until_leaves(g, item, 0);
+    }
+    Ok(())
+}
+
 /// "Exile <target> until this enchantment leaves the battlefield. You gain 2 life." (CR 610.3), whatever the slot 0 target
 /// is: the life is gained whether or not a target was chosen (an "up to one" slot). A target that was chosen and is illegal as
 /// the ability resolves makes the whole ability not resolve, the life included (CR 608.2b, the rulings): the core never runs
