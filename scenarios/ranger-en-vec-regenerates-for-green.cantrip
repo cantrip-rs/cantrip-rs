@@ -1,0 +1,45 @@
+# Ranger en-Vec: "{G}: Regenerate this creature." (CR 701.19a). Mox Emerald, Mox Pearl and Mox Jet cast the 2/2 on turn 1. On turn 4 Bot2's Shock is lethal; the
+# first Mox Emerald (untapped since turn 3) pays {G} and the Ranger survives tapped with its damage removed.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Jet
+Ranger en-Vec
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ranger en-Vec.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ranger en-Vec)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Ranger en-Vec.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Ranger en-Vec.Tapped = true
+Bot1.Battlefield.Ranger en-Vec.Damage = 0
