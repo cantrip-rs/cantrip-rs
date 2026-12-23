@@ -1,0 +1,72 @@
+# Glóin, Dwarf Emissary: "Whenever you cast a historic spell, create a Treasure token. This ability triggers only once each turn."
+# On turn 4 Bot1 casts Glóin ({2}{R}: Mountain, Mox Ruby, Plains). Then it casts Ornithopter (an artifact, so historic) and
+# gets one Treasure. Mox Jet is also historic, but the once-each-turn limit means it makes no second Treasure. Mox Ruby and
+# Mox Pearl were cast on turn 1 before Glóin was on the battlefield, so they made none.
+
+[Bot1 Deck]
+Mountain
+Plains
+Mox Ruby
+Mox Pearl
+Glóin, Dwarf Emissary
+Ornithopter
+Mox Jet
+Mountain x8
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glóin, Dwarf Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Glóin, Dwarf Emissary.Power = 3
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Treasure Token#2 = (absent)
