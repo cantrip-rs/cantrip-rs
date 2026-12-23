@@ -1,0 +1,49 @@
+# Caelorna, Coral Tyrant, a 0/8, blocks the 6/3 Evil Eye of Urborg. The Eye's 6 damage would leave it alive; the
+# trigger destroys it as it blocks (CR 509.3d). Bot2's own non-Eye creatures are not held back: Memnite attacks on turn
+# 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Evil Eye of Urborg
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Caelorna, Coral Tyrant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evil Eye of Urborg.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+? Bot2.Mana =
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Evil Eye of Urborg > Bot2)
+Bot2.Block(Caelorna, Coral Tyrant > Evil Eye of Urborg)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Caelorna, Coral Tyrant
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

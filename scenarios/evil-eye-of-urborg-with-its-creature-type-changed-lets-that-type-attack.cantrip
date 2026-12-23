@@ -1,0 +1,44 @@
+# Artificial Evolution changes Evil Eye of Urborg's "Eye" to "Construct" (CR 612.2), in its text and on its type line.
+# Memnite, a Construct, and the Evil Eye itself can now attack; Ornithopter, a Thopter, still cannot.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Evil Eye of Urborg
+Memnite
+Ornithopter
+Artificial Evolution
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evil Eye of Urborg.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Evil Eye of Urborg)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eye)
+Bot1.Modes(Construct)
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Evil Eye of Urborg; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13

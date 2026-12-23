@@ -1,0 +1,31 @@
+# Evil Eye of Urborg stops its controller's non-Eye creature attacking, while the Eye itself attacks and is unblocked for 6.
+# No blocker is declared, so no becomes-blocked trigger fires and Bot2 takes exactly the Eye's 6 damage (CR 508.1c, 604.1).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Evil Eye of Urborg
+Ornithopter
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evil Eye of Urborg.Cast
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Evil Eye of Urborg > Bot2)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Evil Eye of Urborg.Tapped = true
