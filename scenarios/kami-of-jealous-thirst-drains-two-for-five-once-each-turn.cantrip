@@ -1,0 +1,54 @@
+# Kami of Jealous Thirst ({2}{B} 1/3 Deathtouch): "{4}{B}: Each opponent loses 2 life and you gain 2 life." Turn 1: Black Lotus pays the cast and five Moxen are cast.
+# Turn 3: the five Moxen pay {4}{B} and the Kami drains Bot2 for two: 20 -> 18, Bot1 20 -> 22 (three cards are not drawn, so the cost is full).
+
+[Bot1 Deck]
+Black Lotus
+Kami of Jealous Thirst
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kami of Jealous Thirst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Kami of Jealous Thirst.Activate(Ability: Each opponent loses 2 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Kami of Jealous Thirst.Keywords = Deathtouch
