@@ -1,0 +1,47 @@
+# Unsettled Mariner, "Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls,
+# counter that spell or ability unless its controller pays {1}" (CR 603.2, 118.12a): an ability counts too. On turn 4 Prodigal
+# Sorcerer's ability targets Bot1; Bot2 declines to pay and it is countered. On turn 6 Bot2 pays with its one red mana, {1} and no
+# more, and Bot1 takes 1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Unsettled Mariner
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unsettled Mariner.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Decline
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.PayCost
+? Bot2.Mana =
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Prodigal Sorcerer.Tapped = true
