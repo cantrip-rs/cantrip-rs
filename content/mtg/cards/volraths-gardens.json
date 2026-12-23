@@ -1,0 +1,6 @@
+{
+  "name": "Volrath's Gardens",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "{2}, Tap an untapped creature you control: You gain 2 life. Activate only as a sorcery."
+}
