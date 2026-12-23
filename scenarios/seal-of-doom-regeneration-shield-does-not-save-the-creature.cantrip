@@ -1,0 +1,44 @@
+# A regeneration shield (Welding Jar, sacrificed in response) does not save the creature from Seal of Doom: "It can't be regenerated" (CR 701.19c). The Ornithopter goes to the graveyard, the Jar with it.
+[Bot1 Deck]
+Seal of Doom
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Welding Jar
+Ornithopter
+Swamp
+Mox Jet
+Dark Confidant
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Seal of Doom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seal of Doom.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Welding Jar
+Bot1.Graveyard = Seal of Doom

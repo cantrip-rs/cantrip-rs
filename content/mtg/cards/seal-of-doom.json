@@ -1,0 +1,6 @@
+{
+  "name": "Seal of Doom",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice this enchantment: Destroy target nonblack creature. It can't be regenerated."
+}
