@@ -1,0 +1,8 @@
+{
+  "name": "Veilborn Ghoul",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "This creature can't block.\nWhenever a Swamp you control enters, you may return this card from your graveyard to your hand."
+}
