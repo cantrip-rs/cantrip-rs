@@ -1,0 +1,46 @@
+# Answered Prayers: "If this enchantment isn't a creature, it becomes a 3/3". The first Memnite makes it a 3/3 Angel; Bot1's
+# Diminish makes that a 1/1. When the second Memnite enters it is a creature already, so Bot1 gains 1 life and it stays 1/1
+# (CR 608.2c).
+
+[Bot1 Deck]
+Gleemox x4
+Answered Prayers
+Memnite
+Memnite
+Diminish
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Answered Prayers.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Answered Prayers.Power = 3
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Diminish.Cast(Answered Prayers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Answered Prayers.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Answered Prayers.Power = 1
+Bot1.Battlefield.Answered Prayers.Toughness = 1

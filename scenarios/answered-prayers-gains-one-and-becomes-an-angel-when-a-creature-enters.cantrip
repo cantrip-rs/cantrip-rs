@@ -1,0 +1,58 @@
+# Answered Prayers ({1}{W}{W}): "Whenever a creature you control enters, you gain 1 life. If this enchantment isn't a creature, it becomes
+# a 3/3 Angel creature with flying in addition to its other types until end of turn." Bot1 casts it on turn 1 (two Mox Pearls and a Plains).
+# Turn 3 Bot1 casts Memnite: 20 -> 21 and the enchantment becomes a 3/3 flying Angel. It has been under Bot1's control since turn 1, so it
+# attacks: unblockable by Bot2's ground Memnite, 3 damage, Bot2 20 -> 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Plains
+Answered Prayers
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Answered Prayers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Battlefield.Answered Prayers.Power = 3
+? Bot1.Battlefield.Answered Prayers.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Answered Prayers > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 17
+Bot1.Battlefield.Answered Prayers.Subtypes = Angel
+Bot1.Battlefield.Answered Prayers.Colors = White
