@@ -1,0 +1,11 @@
+{
+  "name": "Thought Eater",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nYour maximum hand size is reduced by three.",
+  "keywords": [
+    "Flying"
+  ]
+}
