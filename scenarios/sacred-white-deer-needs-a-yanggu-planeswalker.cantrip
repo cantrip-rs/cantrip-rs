@@ -1,0 +1,61 @@
+# Sacred White Deer: "{3}{G}, {T}: You gain 4 life. Activate only if you control a Yanggu planeswalker." On turn 5 Bot1
+# controls an untapped Deer and Vivien Reid, a planeswalker of another type, and has {G}{G}{G}{G} in the pool: the ability is
+# refused. The same mana then casts Jiang Yanggu, Never Alone, a creature with no planeswalker type, and on turn 7 the ability
+# is still refused. No card in the engine is a Yanggu planeswalker yet, so no scenario activates the ability.
+
+[Bot1 Deck]
+Sacred White Deer
+Black Lotus
+Black Lotus
+Black Lotus
+Vivien Reid
+Jiang Yanggu, Never Alone
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sacred White Deer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Vivien Reid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+! Bot1.Battlefield.Sacred White Deer.Activate
+Bot1.Hand.Jiang Yanggu, Never Alone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+! Bot1.Battlefield.Sacred White Deer.Activate
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Sacred White Deer.Tapped = false
+Bot1.Battlefield.Vivien Reid.Types = Planeswalker
+Bot1.Battlefield.Jiang Yanggu, Never Alone.Types = Creature

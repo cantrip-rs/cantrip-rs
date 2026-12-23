@@ -1,0 +1,8 @@
+{
+  "name": "Sacred White Deer",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}{G}, {T}: You gain 4 life. Activate only if you control a Yanggu planeswalker."
+}
