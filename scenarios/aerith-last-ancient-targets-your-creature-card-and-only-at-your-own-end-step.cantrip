@@ -1,0 +1,51 @@
+# Raise - "At the beginning of your end step, if you gained life this turn": after Radiant Fountain's 2 life Black Lotus is refused as a
+# target and Grizzly Bears, chosen over Llanowar Elves, returns to hand. On Bot2's turn 2 Bot1 gains 2 life again and Bot2's end step
+# triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Aerith, Last Ancient
+Black Lotus
+Buried Alive
+Radiant Fountain
+Zuran Orb
+Island x20
+Grizzly Bears
+Llanowar Elves
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aerith, Last Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears; Llanowar Elves)
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Radiant Fountain.Play
+[T1 Bot1.End]
+! Bot1.Target(Black Lotus)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Grizzly Bears
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Radiant Fountain)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+? Bot1.Life = 24
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Hand = Grizzly Bears
