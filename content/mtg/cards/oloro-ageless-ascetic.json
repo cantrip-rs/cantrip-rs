@@ -1,0 +1,8 @@
+{
+  "name": "Oloro, Ageless Ascetic",
+  "manaCost": "{3}{W}{U}{B}",
+  "type": "Legendary Creature — Giant Soldier",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "At the beginning of your upkeep, you gain 2 life.\nWhenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.\nAt the beginning of your upkeep, if Oloro is in the command zone, you gain 2 life."
+}
