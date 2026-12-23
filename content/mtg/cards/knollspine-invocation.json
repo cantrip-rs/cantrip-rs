@@ -1,0 +1,6 @@
+{
+  "name": "Knollspine Invocation",
+  "manaCost": "{1}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "{X}, Discard a card with mana value X: This enchantment deals X damage to any target."
+}
