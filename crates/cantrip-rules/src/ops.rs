@@ -1036,7 +1036,10 @@ fn move_together_entering_moves(
     // come to stand (what a mana ability did, carried over a take-back, `takeback::placed_event`).
     for player in shuffled {
         let back = (cx.g.log.len() - start) as u32;
-        cx.record(Event::Shuffled { player, with_move: Some(back) });
+        let at = cx.g.log.len();
+        let event = Event::Shuffled { player, with_move: Some(back) };
+        cx.record(event);
+        settle::collect_triggers(cx, &event, None, at);
     }
     // What happens instead of the destructions regeneration shields and shield counters replaced (CR 701.19a, 122.1c): with
     // the moves, so nothing that left in them sees a permanent become tapped or a counter removed (CR 603.10), and what entered
