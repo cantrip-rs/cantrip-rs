@@ -1,0 +1,28 @@
+# Injector Crocodile's Swampcycling {2} (CR 702.29a, 205.3i): paying {2} and discarding it from hand searches the library
+# for a Swamp card and puts it into hand. Black Lotus's three black mana pays the {2}; the Crocodile goes to the graveyard
+# and the Swamp is fetched in place of the card that was discarded.
+# An Island is refused.
+
+[Bot1 Deck]
+Injector Crocodile
+Black Lotus
+Island x5
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Injector Crocodile.Activate(Ability: Swampcycling)
+! Bot1.Search(Island)
+Bot1.Search(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Swamp
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 2

@@ -1,0 +1,46 @@
+# Injector Crocodile's dies trigger (CR 700.4) makes an Incubator Token with three +1/+1 counters (CR 701.53a) when Bot1's
+# own Murder destroys it on turn 3. Turn 1 Black Lotus, Mox Jet, Mox Pearl and a Swamp pay the {4}{B}{B}.
+
+[Bot1 Deck]
+Injector Crocodile
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Swamp
+Murder
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Injector Crocodile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incubator Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Injector Crocodile)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Injector Crocodile = (absent)
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
