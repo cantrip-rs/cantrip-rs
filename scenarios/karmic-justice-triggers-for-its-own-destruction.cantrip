@@ -1,0 +1,32 @@
+# Karmic Justice sees itself destroyed (CR 603.10a, the ruling): Bot2's Disenchant destroys it, and Bot1 may still destroy a permanent Bot2
+# controls. Bot1 picks Bot2's Plains over its Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Karmic Justice
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Karmic Justice.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Karmic Justice)
+Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Karmic Justice; Black Lotus
+Bot2.Battlefield = Mox Pearl
+Bot2.Graveyard = Plains; Disenchant
