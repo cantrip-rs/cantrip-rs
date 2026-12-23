@@ -1,0 +1,54 @@
+# Nefarious Imp again: Pyroclasm kills the Imp and the Ornithopter together, and there is one scry 1 (CR 603.2c). Bot1 puts the
+# Forest on the bottom (CR 701.22a), so the top is the Plains. Library 15: a second scry would have needed a second Arrange.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Ornithopter
+Nefarious Imp
+Mountain
+Pyroclasm
+Forest
+Island
+Swamp
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nefarious Imp.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nefarious Imp.Keywords = Flying
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Arrange( | Forest)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Nefarious Imp; Ornithopter; Pyroclasm
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 15
