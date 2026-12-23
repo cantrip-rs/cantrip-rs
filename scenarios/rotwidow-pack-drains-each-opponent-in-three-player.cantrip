@@ -1,0 +1,56 @@
+# Rotwidow Pack in a game of three: "each opponent loses 1 life for each Spider you control" hits both Bot2 and Bot3 (20 to 18 each: the Pack and the token), and
+# Bot1 stays at 20. Turn 1 Rank Officer's trigger discards Grizzly Bears; turn 4 Bot1 casts Rotwidow; turn 7 the ability is paid.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rank Officer
+Grizzly Bears
+Rotwidow Pack
+Swamp
+Forest
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rank Officer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rotwidow Pack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Rotwidow Pack.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Life = 20
+? Bot1.Battlefield.Rotwidow Pack.Keywords = Reach
