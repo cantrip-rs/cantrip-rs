@@ -1,0 +1,41 @@
+# Sacred Guide's ability ({1}{W}, sacrifice it) reveals Island, Forest, then Savannah Lions, the first white card: the Lions go to
+# Bot1's hand, the Island and Forest revealed above them go to exile, and Bog Rats and the three Islands below stay in the library.
+# Black Lotus and a Plains pay the {W} to cast the Guide and the {1}{W} of its ability, all in Bot1's first main phase.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Sacred Guide
+Plains
+Plains
+Plains
+Plains
+Island
+Forest
+Savannah Lions
+Bog Rats
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sacred Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sacred Guide.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Plains; Plains; Plains; Plains; Savannah Lions
+Bot1.Battlefield = Plains
+Bot1.Graveyard = Sacred Guide; Black Lotus
+Exile.Count = 2
+Bot1.Library = Bog Rats; Island; Island; Island
