@@ -1,0 +1,52 @@
+# Viconia, Drow Apostate needs FOUR creature cards in your graveyard (CR 603.4); this is the edge below. Turn 3: Thought Scour (Mox
+# Sapphire) mills two Grizzly Bears, and Thought Scour (Island) mills a Grizzly Bears and a Lightning Bolt: three creature cards and
+# one instant. On turn 5 the upkeep check finds three, so nothing goes on the stack and the Bolt stays in the graveyard with the rest.
+
+[Bot1 Deck]
+Black Lotus
+Viconia, Drow Apostate
+Mox Sapphire
+Thought Scour
+Thought Scour
+Island
+Island
+Swamp
+Grizzly Bears
+Grizzly Bears
+Swamp
+Grizzly Bears
+Lightning Bolt
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Viconia, Drow Apostate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 7
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 7
+
+[Expect]
+Turn = 5

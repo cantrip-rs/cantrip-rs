@@ -1,0 +1,74 @@
+# Viconia, Drow Apostate counts only the creature cards in ITS CONTROLLER'S graveyard (CR 404.1). Turn 2: Bot2's Thought Scour mills
+# two Hill Giants into Bot2's graveyard, so five creature cards lie across both graveyards. Bot1 has three Grizzly Bears in its own
+# graveyard, one short of four, so Viconia does not trigger on turn 5. Bot2 discards a Swamp to hand size in its turn-4 cleanup (CR 514.1),
+# so its graveyard then holds the Swamp too; Bot2 upkeep on turn 4 is not Bot1's, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Viconia, Drow Apostate
+Mox Sapphire
+Thought Scour
+Thought Scour
+Island
+Island
+Swamp
+Grizzly Bears
+Grizzly Bears
+Swamp
+Grizzly Bears
+Lightning Bolt
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Thought Scour
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Hill Giant
+Hill Giant
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Viconia, Drow Apostate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 7
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+? Bot2.Graveyard = Swamp; Thought Scour; Hill Giant; Hill Giant
+? Bot1.Graveyard.Count = 7
+
+[Expect]
+Turn = 5

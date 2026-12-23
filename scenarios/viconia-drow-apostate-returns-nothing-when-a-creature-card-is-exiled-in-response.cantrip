@@ -1,0 +1,57 @@
+# Viconia, Drow Apostate: "if there are four or more creature cards in your graveyard" is asked again as the ability resolves (CR 603.4).
+# There are exactly four at Bot1's upkeep; in response Bot2's Scavenging Ooze exiles the Memnite. Three are left: nothing returns.
+
+[Bot1 Deck]
+Black Lotus
+Viconia, Drow Apostate
+Mox Sapphire
+Thought Scour
+Thought Scour
+Island
+Island
+Swamp
+Grizzly Bears
+Memnite
+Swamp
+Ornithopter
+Llanowar Elves
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Mox Emerald
+Scavenging Ooze
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Viconia, Drow Apostate.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Scavenging Ooze.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Memnite)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Exile = Memnite
+Bot1.Graveyard = Thought Scour; Llanowar Elves; Ornithopter; Thought Scour; Grizzly Bears; Black Lotus
