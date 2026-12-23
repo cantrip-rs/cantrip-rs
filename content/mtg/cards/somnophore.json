@@ -1,0 +1,11 @@
+{
+  "name": "Somnophore",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Illusion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature deals damage to a player, tap target creature that player controls. That creature doesn't untap during its controller's untap step for as long as this creature remains on the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
