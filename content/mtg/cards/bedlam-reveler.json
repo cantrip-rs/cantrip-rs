@@ -1,0 +1,8 @@
+{
+  "name": "Bedlam Reveler",
+  "manaCost": "{6}{R}{R}",
+  "type": "Creature — Devil Horror",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "This spell costs {1} less to cast for each instant and sorcery card in your graveyard.\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, discard your hand, then draw three cards."
+}

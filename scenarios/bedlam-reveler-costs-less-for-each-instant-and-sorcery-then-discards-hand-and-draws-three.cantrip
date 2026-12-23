@@ -1,0 +1,68 @@
+# Bedlam Reveler, "This spell costs {1} less to cast for each instant and sorcery card in your graveyard." and "When this creature enters,
+# discard your hand, then draw three cards." Turn 1 Bot1 plays a Mountain, casts Mox Ruby, Mox Jet and Mox Sapphire, then Shock and Lightning
+# Bolt at Bot2, so two instants are in the graveyard (CR 601.2f). Turns 3 and 5 each add a Mountain, so on turn 5 six mana pays {4}{R}{R}.
+# The Reveler enters with an empty hand, and Bot1 draws three Islands.
+
+[Bot1 Deck]
+Bedlam Reveler
+Shock
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bedlam Reveler.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bedlam Reveler; Mountain; Mountain; Mountain; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Lightning Bolt; Shock
+Bot1.Hand = Island; Island; Island
+Bot1.Life = 20
