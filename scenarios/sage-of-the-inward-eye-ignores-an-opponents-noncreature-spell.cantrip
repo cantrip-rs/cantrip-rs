@@ -1,0 +1,48 @@
+# Sage of the Inward Eye is on Bot1's battlefield from turn 1. On turn 2 Bot2 casts Holy Day, a noncreature spell, with Plains.
+# The Sage's trigger is for its controller's spells only: the Sage keeps only Flying, and Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Black Lotus
+Sage of the Inward Eye
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Holy Day
+Island x21
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage of the Inward Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Holy Day.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot1.Battlefield.Sage of the Inward Eye.Keywords = Flying
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

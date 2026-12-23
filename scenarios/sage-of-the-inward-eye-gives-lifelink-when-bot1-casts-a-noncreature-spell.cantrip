@@ -1,0 +1,54 @@
+# Sage of the Inward Eye (3/4 flying) is cast on turn 1 with Plains, Mox Ruby and Black Lotus (blue, UUU) for {2}{U}{R}{W}.
+# On turn 4 Bot1 casts Lightning Bolt (noncreature) at Bot2 with Mox Ruby: the Sage gains lifelink until end of turn, so when it
+# attacks Bot2 for 3 Bot1 gains 3 (20 to 23). Bot2 takes 3 from the Bolt and 3 from the Sage (20 to 14). On turn 7 the lifelink is
+# gone: the same attack gains nothing and Bot2 drops to 11, Bot1 stays at 23.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Black Lotus
+Sage of the Inward Eye
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage of the Inward Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sage of the Inward Eye.Keywords = Flying; Lifelink
+Bot1.Attack(Sage of the Inward Eye > Bot2)
+[T4 Bot1.Main2]
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sage of the Inward Eye.Keywords = Flying
+Bot1.Attack(Sage of the Inward Eye > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 11

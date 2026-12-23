@@ -1,0 +1,46 @@
+# Bot1 casts Darksteel Relic, a noncreature spell: Sage of the Inward Eye and Bot1's Memnite gain lifelink, Bot2's
+# Ornithopter does not. By turn 4 it has worn off.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sage of the Inward Eye
+Memnite
+Darksteel Relic
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Sage of the Inward Eye.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Darksteel Relic.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sage of the Inward Eye.Keywords = Flying; Lifelink
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Sage of the Inward Eye.Keywords = Flying
+Bot1.Battlefield.Memnite.Keywords = (absent)
