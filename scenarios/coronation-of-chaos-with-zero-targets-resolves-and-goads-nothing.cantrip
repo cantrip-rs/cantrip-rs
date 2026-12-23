@@ -1,0 +1,68 @@
+# Coronation of Chaos with zero targets ("up to three" allows none): the spell resolves and goads and stops nothing. Bot1's Memnite
+# attacks Bot2 and Bot2's Phyrexian Walker blocks it, since no creature was made unable to block; Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Coronation of Chaos
+Mountain
+Mountain
+Mountain
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x17
+
+[Bot3 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Coronation of Chaos.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.GoadedBy = (absent)
+Bot2.Battlefield.Phyrexian Walker.GoadedBy = (absent)

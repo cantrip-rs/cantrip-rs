@@ -1,0 +1,83 @@
+# Coronation of Chaos (Black Lotus, Red): "Up to three target creatures can't block this turn. Goad them." Bot1 targets two of Bot2's
+# creatures (Memnite and Ornithopter). Bot2's Phyrexian Walker is not targeted, so it still blocks Bot1's Memnite. The targeted
+# creatures are goaded by Bot1 until Bot1's next turn, so on Bot2's turn 5 they must attack Bot3 (not Bot1).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Coronation of Chaos
+Mountain
+Mountain
+Mountain
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x17
+
+[Bot3 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Coronation of Chaos.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+? Bot2.Battlefield.Ornithopter.GoadedBy = Bot1
+? Bot2.Battlefield.Phyrexian Walker.GoadedBy = (absent)
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Ornithopter > Bot1)
+Bot2.Attack(Memnite > Bot3; Ornithopter > Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 19
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot2.Battlefield.Ornithopter.GoadedBy = Bot1
+Bot2.Battlefield.Phyrexian Walker.GoadedBy = (absent)

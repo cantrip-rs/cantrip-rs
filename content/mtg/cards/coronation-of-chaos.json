@@ -1,0 +1,6 @@
+{
+  "name": "Coronation of Chaos",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Up to three target creatures can't block this turn. Goad them. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)"
+}
