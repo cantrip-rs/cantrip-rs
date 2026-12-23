@@ -1,0 +1,34 @@
+# Dream Thief: "draw a card if you've cast another blue spell this turn." The Thief is the only blue spell cast this turn (its own cast
+# does not count), so the trigger draws nothing (CR 608.2h). Merfolk Looter stays in hand.
+
+[Bot1 Deck]
+Dream Thief
+Merfolk Looter
+Black Lotus
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Merfolk Looter; Mox Pearl; Mox Sapphire; Mox Emerald
+Bot1.Library = Lightning Bolt; Shock; Grizzly Bears; Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest
