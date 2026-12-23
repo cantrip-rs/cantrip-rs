@@ -1,0 +1,65 @@
+# Xavier Sal, Infested Captain on turn 5: "{T}, Sacrifice another creature: Proliferate. Activate only as a sorcery." Bot1 sacrifices the
+# Grizzly Bears it cast on turn 5 (a sacrifice is no tap, so the Bears need no time to lose summoning sickness) and chooses the
+# Brambleback Brute, which has two -1/-1 counters, to proliferate: it gets a third (CR 701.34a). The Brute is 1/1 (4/4 base, three
+# counters). Bot1 chooses only the Brute, so nothing else gains a counter.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Xavier Sal, Infested Captain
+Brambleback Brute
+Mountain
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Xavier Sal, Infested Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brambleback Brute.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brambleback Brute.Power = 2
+Bot1.Battlefield.Xavier Sal, Infested Captain.Activate(Ability: Proliferate; Sacrifice: Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Brambleback Brute)
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Brambleback Brute.Power = 1
+Bot1.Battlefield.Brambleback Brute.Counters.MinusOneMinusOne = 3

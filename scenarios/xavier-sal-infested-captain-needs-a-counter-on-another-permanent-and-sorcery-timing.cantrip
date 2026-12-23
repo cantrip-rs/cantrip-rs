@@ -1,0 +1,73 @@
+# Xavier Sal's first ability removes a counter from "another permanent you control". On turn 3 the only counter is on Xavier himself (from
+# Snakeskin Veil), so the ability cannot be activated (CR 118.3). On turn 5 a second Veil puts a counter on a Goblin Token: the ability is
+# refused on Bot2's turn (activate only as a sorcery), and on turn 7 the Goblin's counter is removed and Bot1 populates, choosing between
+# two Goblins.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Xavier Sal, Infested Captain
+Dragon Fodder
+Snakeskin Veil
+Snakeskin Veil
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Xavier Sal, Infested Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Xavier Sal, Infested Captain)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Xavier Sal, Infested Captain.Activate(Ability: Populate; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Xavier Sal, Infested Captain.Activate(Ability: Populate)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Xavier Sal, Infested Captain.Activate(Ability: Populate)
+! Bot1.RemoveCounters(Xavier Sal, Infested Captain: 1)
+Bot1.RemoveCounters(Goblin Token#1: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Xavier Sal, Infested Captain.Counters.PlusOnePlusOne = 1
