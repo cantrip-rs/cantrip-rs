@@ -1,0 +1,45 @@
+# Elite Guardmage: "Flying." Bot1 pays {2}{W}{U} with Black Lotus (white) and Mox Sapphire (blue) on turn 1; the enters trigger gains 3 life
+# and draws. On turn 2 Bot2 casts Grizzly Bears with its own Lotus, so Bot2 has a ground blocker. On turn 3 the Guardmage attacks for 2 and
+# Bears cannot block it: Bot2 goes to 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Elite Guardmage
+Island x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Elite Guardmage.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Guardmage > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears#1 > Elite Guardmage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Count = 1
+Bot1.Life = 23

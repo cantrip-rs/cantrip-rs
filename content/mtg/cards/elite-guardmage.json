@@ -1,0 +1,11 @@
+{
+  "name": "Elite Guardmage",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you gain 3 life and draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

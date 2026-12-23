@@ -1,0 +1,27 @@
+# Elite Guardmage: "Flying. When this creature enters, you gain 3 life and draw a card." Black Lotus (three white) and Mox Sapphire
+# pay {2}{W}{U}. The ETB trigger gains Bot1 three life (20 to 23) and draws the Island that is next in the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Elite Guardmage
+Plains x4
+Island
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Elite Guardmage.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand.Count = 5
