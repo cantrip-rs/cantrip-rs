@@ -1,0 +1,11 @@
+{
+  "name": "Renegade Warlord",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nWhenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
