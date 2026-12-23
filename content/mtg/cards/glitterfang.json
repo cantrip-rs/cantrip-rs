@@ -1,0 +1,11 @@
+{
+  "name": "Glitterfang",
+  "manaCost": "{R}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nAt the beginning of the end step, return this creature to its owner's hand.",
+  "keywords": [
+    "Haste"
+  ]
+}
