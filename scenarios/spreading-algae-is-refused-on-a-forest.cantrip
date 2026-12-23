@@ -1,0 +1,29 @@
+# Spreading Algae: "Enchant Swamp" (CR 303.4a). Casting it on Bot1's Forest is refused; the Aura goes on the Swamp, and tapping the
+# Forest afterwards puts no trigger on the stack.
+
+[Bot1 Deck]
+Spreading Algae
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Spreading Algae.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Spreading Algae.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Stack.Count = 0
+? Bot1.Battlefield.Forest.Subtypes = Forest
+
+[Expect]
+Bot1.Battlefield.Spreading Algae.AttachedTo = Swamp
