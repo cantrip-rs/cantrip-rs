@@ -1,0 +1,51 @@
+# Wild Wasteland: "exile the top two cards of your library. You may play those cards this turn." The turn-3 upkeep exiles
+# an Island and a Shock; Bot1 plays the Island and leaves the Shock. The turn-5 upkeep exiles a Lightning Bolt and a
+# Forest. The Shock can't be cast any more, though the Mox Ruby could pay for it; the Bolt can (Bot2 17).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Wild Wasteland
+Swamp x3
+Island
+Shock
+Lightning Bolt
+Forest
+Swamp x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wild Wasteland.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+[T3 Bot1.Main1]
+Bot1.Exile.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+[T5 Bot1.Main1]
+! Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 2
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Library.Count = 9

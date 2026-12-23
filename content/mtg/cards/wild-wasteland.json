@@ -1,0 +1,6 @@
+{
+  "name": "Wild Wasteland",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Skip your draw step.\nAt the beginning of your upkeep, exile the top two cards of your library. You may play those cards this turn."
+}

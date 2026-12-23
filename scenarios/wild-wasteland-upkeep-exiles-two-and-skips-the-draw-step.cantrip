@@ -1,0 +1,43 @@
+# Wild Wasteland: "Skip your draw step. At the beginning of your upkeep, exile the top two cards of your library. You may play those
+# cards this turn." (CR 614.10, 505.1, 305.1). Cast on turn 1 with three mana from moxen. On turn 3 the upkeep trigger exiles Lightning
+# Bolt and Island, and the draw step that follows is skipped (CR 614.10): the hand gains no card, so the Forest below the two
+# stays on top of the library.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Wild Wasteland
+Mountain
+Island
+Forest
+Lightning Bolt
+Island
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wild Wasteland.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Lightning Bolt; Island
+Bot1.Hand = Mountain; Island; Forest
