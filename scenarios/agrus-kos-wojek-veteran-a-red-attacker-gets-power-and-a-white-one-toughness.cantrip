@@ -1,0 +1,47 @@
+# Agrus Kos, Wojek Veteran: "attacking red creatures get +2/+0 and attacking white creatures get +0/+2 until end of turn" (CR
+# 105.2). On turn 3 the red Raging Goblin (1/1) attacks as a 3/1 and the white Savannah Lions (2/1) as a 2/3, each getting only
+# its own color's bonus. The red Mons's Goblin Raiders, cast that turn, stays home and gets nothing. 20 - 5 - 3 - 2 = 10. On
+# turn 4 both bonuses are gone (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Agrus Kos, Wojek Veteran
+Savannah Lions
+Raging Goblin
+Plains
+Mons's Goblin Raiders
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Agrus Kos, Wojek Veteran.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Agrus Kos, Wojek Veteran > Bot2; Savannah Lions > Bot2; Raging Goblin > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Raging Goblin.Power = 3
+? Bot1.Battlefield.Raging Goblin.Toughness = 1
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+? Bot2.Life = 10
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Savannah Lions.Toughness = 1
