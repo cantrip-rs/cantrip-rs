@@ -1,0 +1,57 @@
+# Smuggler's Buggy, the same turn-3 attack as smugglers-buggy-cast-exiled-card-free-and-returns-to-hand: Bot2 takes 5, and Bot1 declines the
+# "you may cast the exiled card" prompt (CR 118.9). Mox Ruby stays exiled and the Vehicle stays on the battlefield, still tapped from attacking.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Smuggler's Buggy
+Mountain
+Grizzly Bears
+Forest
+Mox Ruby
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smuggler's Buggy.Cast
+Bot1.Arrange(Mox Ruby | Island; Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Smuggler's Buggy.Activate(Ability: Crew)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Smuggler's Buggy > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Exile.Count = 1
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Smuggler's Buggy.Tapped = true

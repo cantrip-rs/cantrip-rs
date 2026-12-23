@@ -1,0 +1,59 @@
+# Smuggler's Buggy (CR 118.9, 510.2, 702.75a): the oracle has no mana-value limit on the free cast, so the exiled Pugnacious Hammerskull
+# (mana value 3) is cast without paying its cost after the Vehicle's combat damage to Bot2. The Vehicle then returns to hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Smuggler's Buggy
+Mountain
+Grizzly Bears
+Forest
+Pugnacious Hammerskull
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smuggler's Buggy.Cast
+Bot1.Arrange(Pugnacious Hammerskull | Island; Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Smuggler's Buggy.Activate(Ability: Crew)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Smuggler's Buggy > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Exile.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Pugnacious Hammerskull.Tapped = false
