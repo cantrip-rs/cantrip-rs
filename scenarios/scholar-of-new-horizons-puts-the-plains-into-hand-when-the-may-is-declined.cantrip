@@ -1,0 +1,52 @@
+# Scholar of New Horizons: an opponent has more lands, so Bot1 is asked; declining puts the Plains found into Bot1's hand instead, with no card on the battlefield for it.
+
+[Bot1 Deck]
+Plains
+Forest
+Scholar of New Horizons
+Island
+Island
+Island
+Island
+Island x20
+Plains x3
+Forest x3
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Scholar of New Horizons.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Scholar of New Horizons.Activate
+Bot1.RemoveCounters(Scholar of New Horizons: PlusOnePlusOne 1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Plains)
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 8
+Bot1.Revealed = Plains
