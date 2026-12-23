@@ -1,0 +1,44 @@
+# Plagon, Lord of the Beach: "assigns combat damage equal to its toughness rather than its power this turn." The 0/2
+# Ornithopter attacks on turn 3 and, given the ability, deals 2 (CR 510.1a). On turn 5 it attacks again and deals 0: the
+# effect was for one turn.
+
+[Bot1 Deck]
+Plagon, Lord of the Beach
+Ornithopter
+Black Lotus
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Plagon, Lord of the Beach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plagon, Lord of the Beach.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

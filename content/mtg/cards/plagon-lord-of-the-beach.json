@@ -1,0 +1,8 @@
+{
+  "name": "Plagon, Lord of the Beach",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Starfish Wizard",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "When Plagon enters, draw a card for each creature you control with toughness greater than its power.\n{W/U}: Target creature you control assigns combat damage equal to its toughness rather than its power this turn."
+}

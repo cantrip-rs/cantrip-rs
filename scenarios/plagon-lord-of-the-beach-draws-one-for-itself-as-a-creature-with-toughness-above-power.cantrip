@@ -1,0 +1,37 @@
+# Plagon, Lord of the Beach: "draw a card for each creature you control with toughness greater than its power." Plagon is 0/3, so
+# it counts itself as its entry trigger resolves (CR 121.1, 608.2h). Only Plagon is on the battlefield: one card is drawn.
+
+[Bot1 Deck]
+Plagon, Lord of the Beach
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plagon, Lord of the Beach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Shock; Grizzly Bears
+Bot1.Library = Hill Giant; Forest; Forest; Forest; Forest; Forest; Forest
