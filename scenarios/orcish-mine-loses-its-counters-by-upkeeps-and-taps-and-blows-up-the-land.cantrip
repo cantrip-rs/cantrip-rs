@@ -1,0 +1,53 @@
+# Orcish Mine enters Bot2's Island on turn 3 with three ore counters. Bot2's upkeep and its other land take none off; tapping the Island
+# (turn 4), Bot1's upkeep (turn 5) and tapping it again (turn 6) take one each. The last one destroys the Island and deals 2 damage to
+# Bot2, the land's controller (CR 603.2, 701.8a).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Orcish Mine
+Mountain x20
+
+[Bot2 Deck]
+Island
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Orcish Mine.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orcish Mine.Counters.Ore = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+? Stack.Count = 0
+? Bot1.Battlefield.Orcish Mine.Counters.Ore = 3
+Bot2.Battlefield.Island.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Orcish Mine.Counters.Ore = 2
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Orcish Mine.Counters.Ore = 1
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Orcish Mine.Counters.Ore = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield = Island; Swamp
+? Bot2.Life = 20
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Island
+? Bot1.Graveyard = Orcish Mine; Black Lotus
+? Bot2.Life = 18
+? Bot1.Life = 20
