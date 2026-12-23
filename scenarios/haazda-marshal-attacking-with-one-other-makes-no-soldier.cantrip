@@ -1,0 +1,43 @@
+# Haazda Marshal decoy: "Whenever this creature and at least two other creatures attack" needs three attackers in all. Turn 5 only
+# Haazda Marshal and Thraben Inspector attack Bot2 (two creatures), and Akrasan Squire stays home. The trigger's condition is false, so
+# no Soldier token is created: Bot1 has no Soldier token, the battlefield holds seven cards (three Plains, Thraben Inspector and its
+# Clue, Haazda Marshal, Akrasan Squire), and Bot2 takes only 2 (to 18).
+
+[Bot1 Deck]
+Plains
+Thraben Inspector
+Haazda Marshal
+Akrasan Squire
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Haazda Marshal.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Haazda Marshal > Bot2; Thraben Inspector > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Haazda Marshal.Tapped = true
+Bot1.Battlefield.Akrasan Squire.Tapped = false
