@@ -1,0 +1,89 @@
+# Vagrant Plowbeasts: "Regenerate target creature with power 5 or greater" (CR 701.19a, 115.1). Bot2's Memnite (power 1) and Slumbering Cerberus (power 4) are not legal
+# targets, so Bot1 cannot activate targeting either one; Bot1's untapped Island pays the {1} in both refusals. On turn 6 Bot2's two Bolts kill the Plowbeasts with no shield.
+# Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Plains
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Vagrant Plowbeasts
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Memnite
+Slumbering Cerberus
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Slumbering Cerberus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Vagrant Plowbeasts.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vagrant Plowbeasts)
+! Bot1.Battlefield.Vagrant Plowbeasts.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Vagrant Plowbeasts.Activate(Bot2.Battlefield.Slumbering Cerberus)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vagrant Plowbeasts)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot1.Battlefield.Vagrant Plowbeasts = (absent)
+Bot1.Graveyard = Vagrant Plowbeasts
