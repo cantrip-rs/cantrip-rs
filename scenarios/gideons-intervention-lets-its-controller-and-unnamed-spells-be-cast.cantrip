@@ -1,0 +1,57 @@
+# Gideon's Intervention naming Savannah Lions: "Your opponents can't cast spells with the chosen name" only bars an opponent casting the named card. Bot2's
+# unnamed Gutter Skulk resolves on turn 4, and Bot1, the enchantment's controller, casts its own named Savannah Lions on turn 7 and it resolves too.
+# A mutant that bars both casts would leave neither creature on the battlefield.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Gideon's Intervention
+Mox Pearl
+Mox Pearl
+Island x16
+[Bot2 Deck]
+Swamp
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gideon's Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Gutter Skulk.Power = 2

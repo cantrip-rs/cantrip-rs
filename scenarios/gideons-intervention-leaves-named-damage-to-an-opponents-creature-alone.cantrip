@@ -1,0 +1,59 @@
+# Gideon's Intervention naming Savannah Lions prevents damage only to its controller and to permanents its controller controls. On turn 7 Bot1's named
+# Savannah Lions (2/1) attack Bot2 and Bot2's Gutter Skulk (2/2) blocks: the Lions' 2 damage to the Skulk is not prevented, so the Skulk dies. A mutant
+# that also prevented named damage to an opponent's permanent on the battlefield would leave the Skulk alive.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Gideon's Intervention
+Mox Pearl
+Mox Pearl
+Island x16
+[Bot2 Deck]
+Swamp
+Gutter Skulk
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gideon's Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Gutter Skulk > Savannah Lions)
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot2.Graveyard = Gutter Skulk
+Bot1.Graveyard = Savannah Lions
