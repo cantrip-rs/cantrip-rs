@@ -1,0 +1,75 @@
+# "{X}{B}{B}: Target creature gets -0/-X until end of turn and Drana gets +X/+0 until end of turn" (CR 107.3a, 602.2b, 608.2b):
+# on turn 11 Bot1 pays X = 1 on its own Grizzly Bears (2/2 -> 2/1) and Drana (4/4) becomes 5/4. On turn 13 X = 0 changes nothing:
+# the bears stay 2/2 and Drana is back to 4 power, because the first pump ended at the end of turn 11. After X = 2 on
+# Drana herself (6/2) one Swamp is left untapped: that would pay {X}{B} with X = 0, and {X}{B}{B} is refused.
+
+[Bot1 Deck]
+Drana, Kalastria Bloodchief
+Grizzly Bears
+Forest x2
+Swamp x6
+Island x12
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Drana, Kalastria Bloodchief.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Power = 4
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Keywords = Flying
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Drana, Kalastria Bloodchief.Activate(X: 1; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 1
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Power = 5
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Toughness = 4
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Drana, Kalastria Bloodchief.Activate(X: 0; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Power = 4
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Drana, Kalastria Bloodchief.Activate(X: 2; Bot1.Battlefield.Drana, Kalastria Bloodchief)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Toughness = 2
+? Bot1.Battlefield.Drana, Kalastria Bloodchief.Power = 6
+! Bot1.Battlefield.Drana, Kalastria Bloodchief.Activate(X: 0; Bot1.Battlefield.Grizzly Bears; Cost: short)

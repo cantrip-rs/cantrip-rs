@@ -1,0 +1,11 @@
+{
+  "name": "Drana, Kalastria Bloodchief",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Vampire Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{X}{B}{B}: Target creature gets -0/-X until end of turn and Drana gets +X/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
