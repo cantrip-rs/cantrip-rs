@@ -1,0 +1,11 @@
+{
+  "name": "Demanding Dragon",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, it deals 5 damage to target opponent unless that player sacrifices a creature of their choice.",
+  "keywords": [
+    "Flying"
+  ]
+}
