@@ -1,0 +1,29 @@
+# Sea's Claim on Bot2's Forest: Bot2 can tap it only for {U} (CR 305.7), and its {G} ability is gone (CR 305.6). Bot1 pays {U}
+# with Mox Sapphire on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Sea's Claim
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sea's Claim.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Sea's Claim.AttachedTo = Forest
+? Bot2.Battlefield.Forest.Subtypes = Island
+! Bot2.Battlefield.Forest.Activate(Ability: Add {G})
+Bot2.Battlefield.Forest.Activate(Ability: Add {U})
+? Bot2.Mana = {U}
