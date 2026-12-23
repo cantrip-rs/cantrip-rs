@@ -1,0 +1,8 @@
+{
+  "name": "Neverwinter Dryad",
+  "manaCost": "{G}",
+  "type": "Creature — Dryad",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."
+}

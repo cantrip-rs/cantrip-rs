@@ -1,0 +1,30 @@
+# Neverwinter Dryad: {2}, sacrifice it - cast on turn 3 with one of two Forests, so one Forest is untapped: a single mana, short of
+# {2}. The ability is refused (Mana: short) and the Dryad stays: two Forests and the Dryad (Count 3), nothing in the graveyard.
+
+[Bot1 Deck]
+Forest
+Neverwinter Dryad
+Forest x12
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Neverwinter Dryad.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Neverwinter Dryad.Activate(Ability: Search your library; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 3
