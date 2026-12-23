@@ -1,0 +1,51 @@
+# Depth Charge Colossus cast in full for {9} is a 9/9. Black Lotus UUU, Mana Crypt CC, Moxen Jet, Sapphire, Ruby, Emerald give exactly nine.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Depth Charge Colossus
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Depth Charge Colossus.Cast
+? Stack.Depth Charge Colossus.ManaValue = 9
+? Stack.Depth Charge Colossus.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Depth Charge Colossus.Power = 9
+Bot1.Battlefield.Depth Charge Colossus.Toughness = 9
+Bot1.Battlefield.Depth Charge Colossus.Colors = (absent)
