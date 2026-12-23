@@ -1,0 +1,8 @@
+{
+  "name": "Ertai, Wizard Adept",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{U}{U}, {T}: Counter target spell."
+}

@@ -1,0 +1,46 @@
+# Ertai, Wizard Adept: "{2}{U}{U}, {T}: Counter target spell." has {T} in its cost, so a creature cast this turn cannot pay it
+# (CR 302.6, 602.5a). Turn 1 Bot1 casts Ertai with Black Lotus (three blue). On turn 2 Bot2 casts Lightning Bolt at Bot1 while
+# Bot1 holds four untapped sources (Island, Mox Sapphire, Mox Ruby, Mox Emerald) that could pay {2}{U}{U}. The activation is
+# refused for the sickness alone, Ertai stays untapped, and the Bolt resolves (Bot1 at 17).
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Ertai, Wizard Adept
+Island x14
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ertai, Wizard Adept.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+! Bot1.Battlefield.Ertai, Wizard Adept.Activate(Stack.Lightning Bolt; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Ertai, Wizard Adept.Tapped = false
+Bot2.Graveyard = Lightning Bolt
