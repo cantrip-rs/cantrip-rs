@@ -3845,6 +3845,10 @@ pub type TapPowerRule = fn(&dyn Query, &Asker, i32, ObjectId) -> i32;
 /// (CR 510.1a, 609.4): given the rule's own asker. This changes combat assignment alone, never the creature's power.
 pub type DamageByAbsolutePowerRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// Whether a static ability lets this attacking creature's controller have it assign its combat damage as though it weren't
+/// blocked (CR 510.1b-c, 609.4): given the rule's own asker. The core asks that player as the damage is assigned.
+pub type DamageAsThoughUnblockedRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// Whether a static ability makes this creature station permanents using its toughness rather than its power (CR 702.184c):
 /// given the rule's own asker, and the creature as it last existed on the battlefield if it has left. It changes only how many
 /// charge counters a station ability puts, never the creature's power.
@@ -4697,6 +4701,11 @@ pub struct CardDef {
     /// (CR 510.1a, 609.4), while the source has its abilities: Loot, the Anomaly. The rule selects the creatures;
     /// the core computes the positive magnitude only where combat assignment uses their power.
     pub damage_by_absolute_power: &'static [DamageByAbsolutePowerRule],
+    /// "For each non-Human creature you control, you may have that creature assign its combat damage as though it weren't
+    /// blocked" (CR 510.1b-c, 609.4), while the source has its abilities: Zilortha, Apex of Ikoria. The rule selects the
+    /// creatures; the core asks the controller of each blocked one just before its damage is assigned, and all of it then goes
+    /// to what the creature attacks. The creature stays blocked for everything else, and its blockers still deal it damage.
+    pub damage_as_though_unblocked: &'static [DamageAsThoughUnblockedRule],
     /// "This creature stations Spacecraft and crews Vehicles as though its power were tripled" (CR 702.122b, 702.184a):
     /// what this creature, and no other, counts as towards a crew, saddle or station cost, given the power it has and the
     /// permanent being crewed or stationed, while it is on the battlefield with its abilities. Sulu, Heroic Helmsman. See
@@ -4965,6 +4974,7 @@ impl CardDef {
         cant_become_untapped: &[],
         damage_by_toughness: &[],
         damage_by_absolute_power: &[],
+        damage_as_though_unblocked: &[],
         tap_power: &[],
         stations_by_toughness: &[],
         damage_stays: &[],
@@ -5377,6 +5387,7 @@ rule_lists! {
         StationsByToughness => |d| d.stations_by_toughness.len(),
         DamageByToughness => |d| d.damage_by_toughness.len(),
         DamageByAbsolutePower => |d| d.damage_by_absolute_power.len(),
+        DamageAsThoughUnblocked => |d| d.damage_as_though_unblocked.len(),
         FlashRules => |d| d.flash_rules.len(),
         SpellGains => |d| d.spell_gains.len(),
         AbilityAlternatives => |d| d.ability_alternatives.len(),

@@ -34,12 +34,23 @@ static TOUGHNESS: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn creatures_you_control(q: &dyn Query, asker: &Asker, creature: ObjectId) -> bool {
+    q.controller(creature) == asker.controller
+}
+
+static UNBLOCKED: CardDef = CardDef {
+    name: "Assignment Test Unblocked",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    damage_as_though_unblocked: &[creatures_you_control],
+    ..CardDef::BLANK
+};
+
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 fn table(cards: &[(&'static CardDef, PlayerId)]) -> (Game, Vec<ObjectId>) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS, &UNBLOCKED])));
     let mut game = Game::new(table, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let ids = cards.iter().map(|&(def, owner)| {
         let id = game.state.push_obj(Obj::new(table.id_of(def), owner, Zone::BATTLEFIELD));
@@ -640,4 +651,81 @@ fn the_defending_player_knows_how_the_attackers_damage_is_divided() {
     assert_eq!(request.player, THEM);
     let share = |to, n| [(ME, one, ChoiceMade::Object(to)), (ME, one, ChoiceMade::Number(n))];
     assert_eq!(chose, [share(both, 1), share(other, total - 1)].concat());
+}
+
+/// The combat damage step with `answers` given in turn: each question asked, with the player it was asked of.
+fn deal_answering(game: &mut Game, answers: &[Answer]) -> Vec<(PlayerId, RequestKind)> {
+    let frame = game.state.agenda.len();
+    game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::BeginStep));
+    let mut cx = cx(game);
+    cx.frame = frame;
+    let mut asked = Vec::new();
+    for answer in answers {
+        cx.cursor = 0;
+        assert!(matches!(crate::turn::begin_step(&mut cx), Err(crate::Stop::Suspend)));
+        let request = cx.s().agenda[frame].pending.clone().expect("a question");
+        crate::check_answer(cx.g, &request, answer).expect("a legal answer");
+        asked.push((request.player, request.kind.clone()));
+        cx.st().update_frame(frame, |f| {
+            f.pending = None;
+            f.answers.push((None, answer.clone()));
+        });
+    }
+    cx.cursor = 0;
+    crate::turn::begin_step(&mut cx).expect("every question was answered");
+    asked
+}
+
+/// CR 510.1b-c, 609.4: a blocked creature whose controller so chooses assigns all of its combat damage to what it attacks, with
+/// one blocker, several (no division is asked) or none left; its blockers deal it theirs, and it stays blocked. Declined, it
+/// assigns as a blocked creature does.
+#[test]
+fn a_blocked_creature_may_assign_as_though_it_were_not_blocked() {
+    for blockers in 0..3 {
+        for yes in [true, false] {
+            let (mut game, ids) = table(&[(&UNBLOCKED, ME), (&ABSOLUTE, ME), (&ABSOLUTE, THEM), (&ABSOLUTE, THEM)]);
+            blocked_by(&mut game, ids[1], &ids[2..2 + blockers]);
+            let mut answers = vec![if yes { Answer::Yes } else { Answer::No }];
+            if blockers == 2 && !yes {
+                answers.push(Answer::Shares(vec![(ids[1], Some(ids[2]), 1), (ids[1], Some(ids[3]), 1)]));
+            }
+            let asked = deal_answering(&mut game, &answers);
+            assert!(matches!(asked[0], (ME, RequestKind::May { source, .. }) if source == ids[1]));
+            assert_eq!(game.state.player(THEM).life, if yes { 18 } else { 20 });
+            let to_blockers: u32 = ids[2..].iter().map(|&b| game.state.obj(b).damage).sum();
+            assert_eq!(to_blockers, if yes || blockers == 0 { 0 } else { 2 });
+            assert_eq!(game.state.obj(ids[1]).damage, 2 * blockers as u32);
+            assert!(game.state.attackers[0].blocked);
+        }
+    }
+}
+
+/// CR 510.1a-b, 613.1f: the choice is for each creature the rule selects and is asked of no other: not of an unblocked one, one
+/// with no damage to assign, another player's, or once what it attacks is gone or the source has lost its abilities.
+#[test]
+fn the_choice_to_assign_as_though_unblocked_is_for_each_creature_it_changes() {
+    let (mut game, ids) = table(&[(&UNBLOCKED, ME), (&ABSOLUTE, ME), (&ABSOLUTE, ME), (&NEGATIVE, ME), (&ABSOLUTE, ME), (&ABSOLUTE, ME)]);
+    let attacker = |id, target, blocked| Attacker { blocked, ..Attacker::new(id, target, THEM, TypeSet::NONE) };
+    let them = Target::Player(THEM);
+    let attackers = vec![
+        attacker(ids[1], them, true),
+        attacker(ids[2], them, true),
+        attacker(ids[3], them, true),
+        attacker(ids[4], them, false),
+        attacker(ids[5], Target::None, true),
+    ];
+    game.state.set_attackers(attackers.clone());
+    game.state.update_turn(|t| t.set_step(Step::CombatDamage));
+    let mut without = game.clone();
+    let asked = deal_answering(&mut game, &[Answer::No, Answer::Yes]);
+    let of: Vec<_> = asked.iter().map(|(_, kind)| match kind { RequestKind::May { source, .. } => *source, _ => ObjectId::NONE }).collect();
+    assert_eq!(of, [ids[1], ids[2]]);
+    assert_eq!(game.state.player(THEM).life, 16);
+    let mut theirs = without.clone();
+    theirs.state.update_obj(ids[0], |o| o.controller = THEM);
+    deal_answering(&mut theirs, &[]);
+    assert_eq!(theirs.state.player(THEM).life, 18);
+    cantrip_api::Game::add_effect(&mut cx(&mut without), ids[0], ids[0], EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+    deal_answering(&mut without, &[]);
+    assert_eq!(without.state.player(THEM).life, 18);
 }
