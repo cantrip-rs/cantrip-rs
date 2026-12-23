@@ -1,0 +1,76 @@
+# Kros, Defense Contractor: "target creature an opponent controls" (CR 115.1). On turn 9 Bot1 may not target Kros, its own creature,
+# although it is a creature on the battlefield with a legal-looking name. Bot1 then targets Grizzly Bears, which gets the shield counter
+# and the tap and goad of the second ability. Kros has no counter, no tap and no goad.
+[Bot1 Deck]
+Forest
+Plains
+Island
+Forest
+Kros, Defense Contractor
+Plains x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Kros, Defense Contractor.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+! Bot1.Target(Kros, Defense Contractor)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Counters.Shield = 1
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot1.Battlefield.Kros, Defense Contractor.Counters.Shield = (absent)
+? Bot1.Battlefield.Kros, Defense Contractor.Tapped = false
+? Bot1.Battlefield.Kros, Defense Contractor.GoadedBy = (absent)

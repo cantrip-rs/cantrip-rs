@@ -1,0 +1,56 @@
+# Kros, Defense Contractor: "target creature an opponent controls" is any opponent's. On turn 4 Bot1 puts the shield counter on Bot3's
+# Memnite: it is tapped and goaded, and Bot2's Memnite is not. On turn 6 Bot3's Memnite may neither stay home nor attack Bot1: it attacks
+# Bot2.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Kros, Defense Contractor
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kros, Defense Contractor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Upkeep]
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot3.Battlefield.Memnite.Counters.Shield = 1
+? Bot3.Battlefield.Memnite.Tapped = true
+? Bot3.Battlefield.Memnite.GoadedBy = Bot1
+? Bot2.Battlefield.Memnite.GoadedBy = (absent)
+[T6 Bot3.Main1]
+! Bot3.Attack()
+! Bot3.Attack(Memnite > Bot1)
+Bot3.Attack(Memnite > Bot2)
+[T6 Bot3.Main2]
+? Bot2.Life = 19
