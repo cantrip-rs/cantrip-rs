@@ -1,0 +1,61 @@
+# Fire Lord Ozai's {6} ability activated twice in one turn exiles Grizzly Bears and then Hill Giant from Bot2's library. Each
+# activation lets one of its own cards be played, so Bot1 casts both, neither using up the other's permission.
+
+[Bot1 Deck]
+Black Lotus x5
+Mox Jet
+Fire Lord Ozai
+Swamp x20
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fire Lord Ozai.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Fire Lord Ozai.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Fire Lord Ozai.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Hill Giant.Power = 3
+Exile.Count = 0
+Bot1.Mana =

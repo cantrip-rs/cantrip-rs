@@ -1,0 +1,49 @@
+# Fire Lord Ozai, cast on turn 1 with Black Lotus and a Mox Jet, attacks on turn 3 and sacrifices Grizzly Bears (power 2):
+# Bot1 adds {R}{R} as the ability resolves, with nothing more on the stack, and keeps it until end of combat. Ozai itself is
+# refused as the creature to sacrifice, since the trigger says "another creature".
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Fire Lord Ozai
+Grizzly Bears
+Forest
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fire Lord Ozai.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Fire Lord Ozai > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Fire Lord Ozai)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Mana = {R}{R} lasting {R}{R}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot1.Mana = {R}{R} lasting {R}{R}
+Bot1.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Fire Lord Ozai.Power = 4
+Bot2.Life = 16
