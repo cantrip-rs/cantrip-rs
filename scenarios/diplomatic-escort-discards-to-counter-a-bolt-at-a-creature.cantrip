@@ -1,0 +1,60 @@
+# Diplomatic Escort: "{U}, {T}, Discard a card: Counter target spell or ability that targets a creature." Turn 1 Bot1 casts the Escort with
+# Mox Sapphire and Mox Ruby; turn 3 Bot1 casts Soulsworn Jury with Plains, Mox Ruby and Mox Emerald, playing an Island. On turn 4 Bot2
+# casts Lightning Bolt at the Jury; Bot1 pays {U} (Mox Sapphire), taps the Escort and discards the Island in hand. The Bolt is countered into
+# Bot2's graveyard and the Jury survives.
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Diplomatic Escort
+Soulsworn Jury
+Island x14
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Diplomatic Escort.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Soulsworn Jury.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soulsworn Jury)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Diplomatic Escort.Activate(Stack.Lightning Bolt)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Island
+Bot1.Battlefield.Diplomatic Escort.Tapped = true
+Bot1.Battlefield.Soulsworn Jury.Power = 1

@@ -1,0 +1,35 @@
+# Diplomatic Escort's ability has {T} in its cost, so it can't be activated while the Escort is summoning sick (CR 302.6). Bot1
+# casts it on turn 1; on turn 2 Bot2's Lightning Bolt targets it, and with {U} in the pool and cards to discard, Bot1 still can't
+# pay the cost. The Bolt kills it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Diplomatic Escort
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Diplomatic Escort.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Diplomatic Escort)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Diplomatic Escort.Activate(Stack.Lightning Bolt; Cost: short)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Diplomatic Escort
+Bot2.Graveyard = Lightning Bolt

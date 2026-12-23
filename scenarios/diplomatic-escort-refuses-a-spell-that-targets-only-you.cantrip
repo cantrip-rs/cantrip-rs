@@ -1,0 +1,57 @@
+# Diplomatic Escort: "{U}, {T}, Discard a card: Counter target spell or ability that targets a creature." is not offered for a
+# spell that targets only Bot1's face, even with a Bolt at the Escort beneath it on the stack. Turn 4 Bot2 casts Lightning Bolt at
+# the Escort, then a second Lightning Bolt at Bot1 on top; the Escort's ability is refused for the top Bolt. That Bolt resolves
+# (Bot1 at 17), then the Bolt at the Escort resolves and kills it.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Diplomatic Escort
+Island x15
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Mountain x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Diplomatic Escort.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Diplomatic Escort)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+! Bot1.Battlefield.Diplomatic Escort.Activate(Stack.Lightning Bolt#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Diplomatic Escort = (absent)
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

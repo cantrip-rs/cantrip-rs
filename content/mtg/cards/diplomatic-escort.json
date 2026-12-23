@@ -1,0 +1,8 @@
+{
+  "name": "Diplomatic Escort",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}, {T}, Discard a card: Counter target spell or ability that targets a creature."
+}
