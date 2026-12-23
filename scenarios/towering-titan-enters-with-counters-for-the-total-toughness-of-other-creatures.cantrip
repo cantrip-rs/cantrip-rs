@@ -1,0 +1,63 @@
+# Towering Titan: "This creature enters with X +1/+1 counters on it, where X is the total toughness of other creatures you
+# control." Bot1 has Sylvan Caryatid (0/3) and an Ornithopter (0/2), so it is a 5/5; Bot2's Ornithopter is not counted.
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Sylvan Caryatid
+Towering Titan
+Forest
+Forest
+Ornithopter
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Sylvan Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Hand.Towering Titan.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Towering Titan.Power = 5
+? Bot1.Battlefield.Towering Titan.Toughness = 5
+? Bot1.Battlefield.Sylvan Caryatid.Toughness = 3
+[T13 Bot1.Main1]
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Towering Titan.Power = 5
+Bot1.Battlefield.Towering Titan.Toughness = 5
+Bot1.Battlefield.Sylvan Caryatid.Toughness = 3
