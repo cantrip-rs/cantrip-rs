@@ -1,0 +1,52 @@
+# Saskia the Unyielding: "Whenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player"
+# (CR 120.3): any creature you control, not only Saskia. Bot1 casts Memnite on turn 3 and Saskia on turn 7, choosing Bot2, and attacks with
+# Memnite alone. It deals 1 (20 to 19), and then that 1 again to Bot2, the chosen player (19 to 18).
+
+[Bot1 Deck]
+Swamp
+Mountain
+Forest
+Plains
+Saskia the Unyielding
+Memnite
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Saskia the Unyielding.Cast
+Bot1.ChoosePlayer(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Memnite.SummoningSick = false
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
