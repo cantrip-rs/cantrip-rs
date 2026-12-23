@@ -1,0 +1,63 @@
+# Same block as the winning scenario, but Bot1 reveals Plains (mana value 0) against Bot2's Shock (1). Bot1 loses the clash, so Fire Juggler
+# deals no damage to the Wall of Bone (1/4), which survives.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Fire Juggler
+Plains x5
+Grizzly Bears
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Wall of Bone
+Island x5
+Shock
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fire Juggler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Bone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fire Juggler > Bot2)
+Bot2.Block(Wall of Bone > Fire Juggler)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Wall of Bone.Power = 1
+Bot2.Library = Shock
+Bot2.Life = 20
