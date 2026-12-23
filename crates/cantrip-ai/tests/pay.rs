@@ -316,3 +316,229 @@ fn a_dual_land_and_a_basic_pay_both_colors() {
         "Hardened Academic was not paid for with Plateau and a Mountain"
     );
 }
+
+/// Farrelite Priest's "{1}: Add {W}" can be activated again once it has resolved (CR 605.3c), but fed the {W} it made it adds
+/// nothing. White Knight's {W}{W} is owed with a Mox Ruby and a Mox Emerald to pay with: each Mox pays for one activation.
+#[test]
+fn a_converter_is_paid_for_with_mana_the_spell_has_no_use_for() {
+    let mut game = played(
+        "\
+[Bot1 Deck]
+Farrelite Priest
+Black Lotus
+Mox Ruby
+Mox Emerald
+White Knight
+Plains x10
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Farrelite Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+",
+        "pay-converter",
+    );
+    assert!(cast_and_pay(&mut game, "White Knight"), "White Knight was not paid for with Farrelite Priest's mana");
+    assert!(tapped(&game, "Mox Ruby") && tapped(&game, "Mox Emerald"));
+}
+
+/// Prismite's "{2}: Add one mana of any color", its color chosen as it is activated: White Knight's {W}{W} takes four Moxen of
+/// other colors, two for each activation, and the {W} the first one made pays for nothing but White Knight.
+#[test]
+fn a_converter_that_costs_two_keeps_what_it_made() {
+    let mut game = played(
+        "\
+[Bot1 Deck]
+Prismite
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+White Knight
+Plains x10
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Prismite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+",
+        "pay-converter-of-two",
+    );
+    assert!(cast_and_pay(&mut game, "White Knight"), "White Knight was not paid for with Prismite's mana");
+}
+
+/// Azorius Signet's "{1}, {T}: Add {W}{U}" gets a payment further though it is paid for with mana the spell could use: a Plains
+/// and it pay Temmet, Vizier of Naktamun's {W}{U}.
+#[test]
+fn a_signet_is_paid_for_with_mana_the_spell_could_use() {
+    let mut game = played(
+        "\
+[Bot1 Deck]
+Azorius Signet
+Black Lotus
+Temmet, Vizier of Naktamun
+Mountain
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Azorius Signet.Cast
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+",
+        "pay-signet",
+    );
+    assert!(cast_and_pay(&mut game, "Temmet, Vizier of Naktamun"), "Temmet was not paid for");
+    assert!(tapped(&game, "Azorius Signet"), "only Azorius Signet adds {{U}}");
+}
+
+/// Takes the `kind` of option the pending priority or payment offers for `name`, with `color` for its mana and the first
+/// targets it can have.
+fn act(game: &mut Game, kind: ActionKind, name: &str, color: Option<Color>) {
+    let request = game.pending().cloned().expect("a request");
+    let (RequestKind::Priority { options } | RequestKind::PayCosts { options, .. }) = &request.kind else { panic!("{request:?}") };
+    let option = options.iter().find(|o| o.kind == kind && o.source.is_some_and(|s| game.name(s) == name)).expect("offered");
+    let targets = option.target_candidates.iter().copied().take(option.targets_required as usize).collect();
+    let action = Action { color, targets, ..Action::of(option) };
+    game.answer(request.id, request.player, Answer::Act(action)).expect("taken");
+}
+
+/// Mana Leak's {3} asked with one {W} in the pool, a payment whose question is its own (`RequestKind::UnlessPays`): two Moxen
+/// pay the rest, and Farrelite Priest beside them adds nothing to it.
+#[test]
+fn a_converter_adds_nothing_to_an_unless_payment() {
+    let mut game = played(
+        "\
+[Bot1 Deck]
+Farrelite Priest
+Black Lotus
+Black Lotus
+White Knight
+Mox Ruby
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mana Leak
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Farrelite Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+",
+        "pay-mana-leak",
+    );
+    let pass = |game: &mut Game| {
+        let request = game.pending().cloned().expect("priority");
+        game.answer(request.id, request.player, Answer::Pass).expect("passed");
+    };
+    // Pays what is asked for as long as a payment is: how many answers it took.
+    let pay_all = |game: &mut Game| {
+        let mut answers = 0;
+        while let Some(request) =
+            game.pending().cloned().filter(|r| matches!(r.kind, RequestKind::UnlessPays { .. } | RequestKind::PayCosts { .. }))
+        {
+            assert!(answers < 20, "the payment gets no further: {request:?}");
+            let answer = pay::pay(game, &request, None).expect("it can be paid");
+            game.answer(request.id, request.player, answer).expect("the answer is taken");
+            answers += 1;
+        }
+        answers
+    };
+    act(&mut game, ActionKind::ActivateAbility, "Black Lotus", Some(Color::White));
+    act(&mut game, ActionKind::CastSpell, "White Knight", None);
+    pay_all(&mut game);
+    pass(&mut game);
+    act(&mut game, ActionKind::CastSpell, "Mana Leak", None);
+    pay_all(&mut game);
+    pass(&mut game);
+    pass(&mut game);
+    assert!(pay_all(&mut game) > 0, "Mana Leak asks");
+    assert!(tapped(&game, "Mox Ruby") && tapped(&game, "Mox Emerald"));
+    assert!(game.state.stack.iter().any(|item| game.name(item.object) == "White Knight"), "Mana Leak was paid for");
+}
+
+/// White Knight's {W}{W}, with both Moxen spent on one activation of Prismite: {W} is in the pool, and only Farrelite Priest is
+/// left, which would turn it into {W} without end. There is no way to pay, and the payment is given up.
+#[test]
+fn a_payment_only_a_converter_is_left_for_is_given_up() {
+    let mut game = played(
+        "\
+[Bot1 Deck]
+Farrelite Priest
+Black Lotus
+Black Lotus
+Prismite
+White Knight
+Mox Ruby
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Farrelite Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Prismite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+",
+        "pay-converter-left",
+    );
+    act(&mut game, ActionKind::CastSpell, "White Knight", None);
+    act(&mut game, ActionKind::ActivateAbility, "Prismite", Some(Color::White));
+    for _ in 0..20 {
+        let request = game.pending().cloned().expect("White Knight is not paid for");
+        assert!(matches!(request.kind, RequestKind::PayCosts { .. }), "{request:?}");
+        let Some(answer) = pay::pay(&game, &request, None) else {
+            assert!(tapped(&game, "Mox Ruby") && tapped(&game, "Mox Emerald"), "Prismite was paid for first");
+            return;
+        };
+        game.answer(request.id, request.player, answer).expect("the answer is taken");
+    }
+    panic!("the payment gets no further: {:?}", game.pending());
+}
