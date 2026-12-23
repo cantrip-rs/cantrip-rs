@@ -1,0 +1,58 @@
+# Grafdigger's Cage keeps creature cards in libraries from entering the battlefield. Zoologist reveals Alpine Grizzly, which
+# is a creature card, so "otherwise" does not send it to the graveyard either: it stays on top of the library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Zoologist
+Forest
+Grafdigger's Cage
+Island
+Alpine Grizzly
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zoologist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Zoologist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = Alpine Grizzly
+Bot1.Battlefield.Alpine Grizzly = (absent)
+Bot1.Graveyard.Count = 0
+Bot1.Library.Top = Alpine Grizzly
