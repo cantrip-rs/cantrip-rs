@@ -2448,6 +2448,7 @@ fn triggered_mana(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::
         let (extra, produced, any) = if snow { (&mut a.extra_snow, &mut a.produced_snow, &mut a.any_snow) } else { (&mut a.extra, &mut a.produced, &mut a.any) };
         match t.mana_yield {
             TriggeredMana::One(mana) => extra[mana as usize] += times,
+            TriggeredMana::Several(mana, n) => extra[mana as usize] += times * u32::from(n),
             TriggeredMana::OneOfProduced => *produced += times,
             TriggeredMana::ChosenColor => {
                 if let Some(color) = cx.s().chosen_color(cx.linked_to(asker)) {
@@ -2455,6 +2456,7 @@ fn triggered_mana(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::
                 }
             }
             TriggeredMana::OneOfAnyColor => *any += times,
+            TriggeredMana::AnyCombination(n) => *any += times * u32::from(n),
             TriggeredMana::Unstated => {}
         }
     }
@@ -2612,6 +2614,39 @@ mod delayed_watched_mana_tests {
         delayed_mana_abilities(&mut c, &event, &mut statics).unwrap();
         assert_eq!(c.s().player(you).pool.get(Mana::G), 1);
         assert_eq!(c.s().delayed, vec![group]);
+    }
+
+    /// An ability that adds several mana at once is counted whole (CR 605.4a): Overgrowth's {G}{G} and Market Festival's two
+    /// mana in any combination of colors.
+    #[test]
+    fn a_trigger_adding_several_mana_is_counted_for_all_of_them() {
+        fn this_tapped(_: &dyn Query, a: &Asker, e: &Event) -> Option<Fired> {
+            if matches!(e, Event::TappedForMana { permanent, .. } if *permanent == a.source) { Fired::PLAIN } else { None }
+        }
+        const fn adds(what: TriggeredMana) -> AbilityDef {
+            triggered(when_asked(EventMask::TAPPED, this_tapped), add_green, "Whenever this is tapped for mana, add more.").mana_ability(what)
+        }
+        static TWO_GREEN: CardDef = CardDef { name: "Adds two green", types: TypeSet::of(&[CardType::Artifact]),
+            abilities: &[adds(TriggeredMana::Several(Mana::G, 2))], ..CardDef::BLANK };
+        static TWO_ANY: CardDef = CardDef { name: "Adds two of any colors", types: TypeSet::of(&[CardType::Artifact]),
+            abilities: &[adds(TriggeredMana::AnyCombination(2))], ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&TWO_GREEN, &TWO_ANY])));
+        let mut g = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let you = PlayerId(0);
+        let [green, any] = [&TWO_GREEN, &TWO_ANY].map(|def| {
+            let id = g.state.push_obj(Obj::new(cards.id_of(def), you, Zone::BATTLEFIELD));
+            g.state.zone_push(Zone::BATTLEFIELD, id);
+            id
+        });
+        let c = Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: vec![], damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        let waiting = waiting_mana_triggers(&c);
+        let counted = |source| {
+            let mut a = Alternative::tapping(Tap::Bends);
+            tap_triggers(&c, &waiting, &std::cell::RefCell::new(crate::settle::TriggerStatics::new(None)), source, you, 1 << Mana::G as usize, &mut a);
+            (a.extra[Mana::G as usize], a.any)
+        };
+        assert_eq!(counted(green), (2, 0));
+        assert_eq!(counted(any), (0, 2));
     }
 
     #[test]
