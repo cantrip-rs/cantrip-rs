@@ -1,0 +1,28 @@
+# Drekavac's entry trigger: Bot1 declines the discard, so Drekavac is sacrificed (CR 608.2c, 118.12, 701.21a).
+[Bot1 Deck]
+Island
+Black Lotus
+Drekavac
+Lightning Bolt
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drekavac.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Drekavac = (absent)
+Bot1.Graveyard = Drekavac; Black Lotus
+Bot1.Hand = Lightning Bolt; Grizzly Bears; Island; Island; Island

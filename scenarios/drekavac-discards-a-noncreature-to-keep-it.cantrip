@@ -1,0 +1,29 @@
+# Drekavac's entry trigger: Bot1 discards Lightning Bolt, a noncreature card, so Drekavac stays (CR 608.2c, 118.12, 701.9a).
+[Bot1 Deck]
+Island
+Black Lotus
+Drekavac
+Lightning Bolt
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drekavac.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot1.Battlefield.Drekavac.Power = 3
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Hand = Grizzly Bears; Island; Island; Island
