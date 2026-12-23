@@ -1,0 +1,51 @@
+# Two animations of one land in one turn: Disturbed Slumber makes Svogthos, the Restless Tomb a 4/4 Dinosaur, then its own
+# ability gives it "This creature's power and toughness are each equal to the number of creature cards in your graveyard." An
+# ability a permanent gives itself is not characteristic-defining (CR 604.3a), so it applies in layer 7b at the later timestamp
+# (CR 613.7a) and wins: a 1/1, which keeps the Dinosaur type (CR 205.1b), reach and haste.
+
+[Bot1 Deck]
+Svogthos, the Restless Tomb
+Disturbed Slumber
+Entomb
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Svogthos, the Restless Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Svogthos, the Restless Tomb)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 4
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 1
+Bot1.Battlefield.Svogthos, the Restless Tomb.Toughness = 1
+Bot1.Battlefield.Svogthos, the Restless Tomb.Subtypes = Dinosaur; Plant; Zombie
+Bot1.Battlefield.Svogthos, the Restless Tomb.Colors = Black; Green
+Bot1.Battlefield.Svogthos, the Restless Tomb.Keywords = Haste; Reach

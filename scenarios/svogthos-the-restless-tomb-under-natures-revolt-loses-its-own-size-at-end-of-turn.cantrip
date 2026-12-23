@@ -1,0 +1,53 @@
+# Nature's Revolt makes every land a 2/2 creature, so Svogthos, the Restless Tomb is still a creature when its own animation
+# ends. Animated on turn 3 it is a 1/1 for the Grizzly Bears in Bot1's graveyard, the later timestamp (CR 613.7). On turn 4 the
+# ability it gave itself has ended with the rest: it is a colorless 2/2 with no creature type.
+
+[Bot1 Deck]
+Svogthos, the Restless Tomb
+Nature's Revolt
+Black Lotus x3
+Mox Jet
+Mox Emerald
+Entomb
+Forest x11
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Svogthos, the Restless Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nature's Revolt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 1
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Svogthos, the Restless Tomb.Types = Land; Creature
+Bot1.Battlefield.Svogthos, the Restless Tomb.Subtypes = (absent)
+Bot1.Battlefield.Svogthos, the Restless Tomb.Colors = (absent)
+Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 2
+Bot1.Battlefield.Svogthos, the Restless Tomb.Toughness = 2

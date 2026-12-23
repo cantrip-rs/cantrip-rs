@@ -1,0 +1,54 @@
+# Artificial Evolution replaces Plant with Elf in Svogthos, the Restless Tomb's text for good, and on turn 3 Trait Doctoring
+# replaces black with red until end of turn (CR 612.1, 612.2). Animated that turn it is a red and green Elf Zombie, and still
+# costs {3}{B}{G}: mana symbols are not words.
+
+[Bot1 Deck]
+Svogthos, the Restless Tomb
+Artificial Evolution
+Trait Doctoring
+Entomb
+Black Lotus
+Black Lotus
+Mox Sapphire
+Forest
+Forest
+Forest
+Grizzly Bears
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Svogthos, the Restless Tomb.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Svogthos, the Restless Tomb)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plant)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trait Doctoring.Cast(Svogthos, the Restless Tomb)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a color word)
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Svogthos, the Restless Tomb.Subtypes = Elf; Zombie
+Bot1.Battlefield.Svogthos, the Restless Tomb.Colors = Green; Red
+Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 1

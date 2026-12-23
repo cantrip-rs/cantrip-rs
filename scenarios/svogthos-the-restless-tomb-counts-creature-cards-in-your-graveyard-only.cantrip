@@ -1,0 +1,86 @@
+# Svogthos, the Restless Tomb is sized by the creature cards in its controller's graveyard (CR 613.4b), counted again at every
+# moment. On turn 3 it costs exactly {3}{B}{G} and is a 1/1 black and green Plant Zombie: Grizzly Bears counts, Black Lotus and
+# Entomb do not, nor do the two creature cards in Bot2's graveyard. A second Entomb puts Memnite there and it is a 2/2, which
+# attacks for 2. On turn 5 it is only a land again.
+
+[Bot1 Deck]
+Svogthos, the Restless Tomb
+Entomb
+Entomb
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Memnite
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Entomb
+Entomb
+Island
+Island
+Island
+Island
+Island
+Air Elemental
+Hill Giant
+Island x12
+
+[Actions]
+Bot1.Hand.Svogthos, the Restless Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Types = Land
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Air Elemental)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Hill Giant)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Svogthos, the Restless Tomb.Activate(Ability: {3}{B}{G})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Types = Land; Creature
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Subtypes = Plant; Zombie
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Colors = Black; Green
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 1
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Toughness = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Power = 2
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Toughness = 2
+Bot1.Attack(Svogthos, the Restless Tomb > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Types = Land
+? Bot1.Battlefield.Svogthos, the Restless Tomb.Colors = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Entomb; Hill Giant; Entomb; Air Elemental; Black Lotus
