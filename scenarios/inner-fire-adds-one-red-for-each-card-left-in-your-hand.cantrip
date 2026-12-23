@@ -1,0 +1,33 @@
+# Inner Fire ("Add {R} for each card in your hand."): Black Lotus (three red) and a Mountain pay {3}{R}. Four Islands stay in
+# Bot1's hand, so the spell adds four red: it is not counted itself (it is on the stack as it resolves), and the opponent's hand
+# is not counted. The pool is empty after the first main phase.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Inner Fire
+Island x4
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Inner Fire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}
+? Bot1.Hand.Count = 4
+Bot1.Pass
+[Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Inner Fire; Black Lotus
