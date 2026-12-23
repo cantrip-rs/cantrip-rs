@@ -1,0 +1,6 @@
+{
+  "name": "Diviner's Lockbox",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Choose a card name, then reveal the top card of your library. If that card has the chosen name, sacrifice this artifact and draw three cards. Activate only as a sorcery."
+}
