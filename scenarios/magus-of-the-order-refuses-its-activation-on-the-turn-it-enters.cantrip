@@ -1,0 +1,59 @@
+# Magus of the Order: {G}, {T}, sacrifice this creature and another green creature - it has summoning sickness on the turn it enters
+# (CR 302.6), so its {T} cost can't be paid, even though a Forest stays untapped for the {G}: the ability is refused and Magus and
+# Llanowar Elves stay (Count 7: five Forests, Llanowar Elves and Magus). Magus is cast on turn 9 with five Forests in play.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Magus of the Order
+Forest
+Forest
+Forest
+Island
+Forest x12
+Dawntreader Elk
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Magus of the Order.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Magus of the Order.Activate(Ability: Search your library; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard.Count = 0

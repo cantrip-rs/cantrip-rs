@@ -1,0 +1,77 @@
+# Sleight of Mind changes Magus of the Order's color word from green to white (CR 612.2): its ability now sacrifices another white
+# creature and searches for a white creature card. Savannah Lions (white) is sacrificed and Serra Angel (white) is put onto the
+# battlefield; Llanowar Elves (green) is no longer what the ability asks for.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Magus of the Order
+Forest
+Forest
+Forest
+Plains
+Savannah Lions
+Forest x10
+Island x20
+Serra Angel
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Sleight of Mind
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Magus of the Order.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Magus of the Order)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Green)
+Bot2.Colors(White)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Magus of the Order.Activate(Ability: Search your library; Sacrifice: Savannah Lions)
+Bot1.Battlefield.Forest.Activate
+Bot1.Search(Serra Angel)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Battlefield.Llanowar Elves.Power = 1
