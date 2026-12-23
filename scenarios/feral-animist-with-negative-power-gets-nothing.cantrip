@@ -1,0 +1,46 @@
+# Feral Animist's X is its power as the ability resolves. Disorient (-7/-0) in response makes that -5, and X is then 0 (CR
+# 107.1b): the Animist stays -5/1 and does not become -10/1.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Feral Animist
+Disorient
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Feral Animist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Feral Animist.Activate
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Disorient.Cast(Bot1.Battlefield.Feral Animist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Feral Animist.Power = -5
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Feral Animist.Power = -5
+? Bot1.Battlefield.Feral Animist.Toughness = 1
