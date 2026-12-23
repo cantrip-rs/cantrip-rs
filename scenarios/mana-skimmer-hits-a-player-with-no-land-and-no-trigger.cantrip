@@ -1,0 +1,57 @@
+# Mana Skimmer (Flying, CR 510.2, 603.2): "Whenever this creature deals damage to a player, tap target land that player controls." On
+# turn 9 it hits Bot2 for 2 (20 to 18). Bot2 controls no land, so the trigger has no legal target (CR 603.3d) and nothing is tapped.
+
+[Bot1 Deck]
+Swamp x4
+Mana Skimmer
+Island x20
+[Bot2 Deck]
+Memnite
+Lightning Bolt x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Mana Skimmer.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Mana Skimmer > Bot2)
+[T9 Bot1.CombatDamage]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Mana Skimmer.Tapped = true
