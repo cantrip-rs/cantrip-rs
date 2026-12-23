@@ -1,0 +1,8 @@
+{
+  "name": "Viashino Lashclaw",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Lizard Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Discard a card: Creatures you control gain haste until end of turn."
+}
