@@ -1,0 +1,39 @@
+# Bot2 kills the Memnite with Shock in response to Redeem the Lost. With its only target gone the spell does nothing (CR 608.2b): no colour is
+# chosen, there is no clash, and Redeem the Lost goes to the graveyard although Bot1's Grizzly Bears would have won against Island.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Redeem the Lost
+Plains x5
+Grizzly Bears
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Redeem the Lost.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Redeem the Lost; Memnite
+Bot1.Revealed = (absent)
+Bot2.Revealed = (absent)

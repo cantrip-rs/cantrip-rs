@@ -1,0 +1,44 @@
+# Bot1 reveals Island (mana value 0) against Bot2's Shock (1) and loses the clash, so Redeem the Lost stays in the graveyard. The
+# protection from the chosen colour (green) still applies to Memnite this turn.
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Redeem the Lost
+Plains
+Island
+Island
+Island
+Island
+Grizzly Bears
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Redeem the Lost.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot2.Sees.Bot1.LibraryTop = Island
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.ProtectionFrom = Green
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Redeem the Lost
+Bot1.Library = Island; Grizzly Bears
