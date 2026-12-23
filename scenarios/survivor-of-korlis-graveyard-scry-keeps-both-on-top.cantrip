@@ -1,0 +1,50 @@
+# Survivor of Korlis {W}, 1/1 first strike: "{1}{W}, Exile this card from your graveyard: Scry 2." Turn 1 Mox Pearl pays {W}. On
+# turn 3 Lightning Bolt (paid by Mox Ruby) kills it; the Plains and Mox Pearl pay {1}{W} and the card is exiled from the graveyard.
+# The draw is the Island (8); the scry 2 sees the Swamp (9) and Mountain (10) and keeps both on top (CR 701.22a, 602.2).
+# Library 24 - 7 - 1 = 16. The graveyard holds only the Lightning Bolt.
+
+[Bot1 Deck]
+Mox Pearl
+Survivor of Korlis
+Mox Ruby
+Lightning Bolt
+Mountain
+Plains
+Forest
+Island
+Swamp
+Mountain
+Plains
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Survivor of Korlis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Survivor of Korlis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Survivor of Korlis.Activate
+Bot1.Arrange(Swamp; Mountain | )
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 16

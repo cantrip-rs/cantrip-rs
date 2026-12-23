@@ -1,0 +1,11 @@
+{
+  "name": "Survivor of Korlis",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "First strike\n{1}{W}, Exile this card from your graveyard: Scry 2.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

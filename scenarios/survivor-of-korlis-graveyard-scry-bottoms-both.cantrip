@@ -1,0 +1,49 @@
+# Same line as the keep scenario, but the scry 2 puts the Swamp (9) and Mountain (10) on the bottom (CR 701.22a). The new top is the
+# Plains (11). Library 16; the graveyard is the Lightning Bolt alone, the Survivor is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Survivor of Korlis
+Mox Ruby
+Lightning Bolt
+Mountain
+Plains
+Forest
+Island
+Swamp
+Mountain
+Plains
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Survivor of Korlis.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Survivor of Korlis.Keywords = FirstStrike
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Survivor of Korlis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Survivor of Korlis.Activate
+Bot1.Arrange( | Swamp; Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 16

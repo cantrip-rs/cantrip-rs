@@ -1,0 +1,64 @@
+# Survivor of Korlis {W}, 1/1 first strike, attacks on turn 3 and Llanowar Elves, 1/1, blocks: the Survivor's damage kills the
+# Elves before they deal any (CR 702.7b). Then Bot1's own Lightning Bolt kills the Survivor. "{1}{W}, Exile this card from your
+# graveyard: Scry 2" can't be paid with the black and green mana of Mox Jet and Mox Emerald; with a Plains played it can (Mox
+# Pearl was tapped in the upkeep), and exiling the card is part of the cost.
+[Bot1 Deck]
+Mox Pearl
+Survivor of Korlis
+Mox Ruby
+Lightning Bolt
+Mox Jet
+Mox Emerald
+Plains
+Forest
+Mountain
+Swamp
+Forest
+Island x13
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x22
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Survivor of Korlis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Attack(Survivor of Korlis > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Llanowar Elves > Survivor of Korlis)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Llanowar Elves
+? Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Survivor of Korlis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Survivor of Korlis.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Survivor of Korlis.Activate
+Bot1.Pass
+? Stack.Count = 1
+? Exile = Survivor of Korlis
+Bot2.Pass
+Bot1.Arrange( | Mountain; Swamp)
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 16
