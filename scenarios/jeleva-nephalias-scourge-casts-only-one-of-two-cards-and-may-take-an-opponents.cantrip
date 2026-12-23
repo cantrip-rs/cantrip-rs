@@ -1,0 +1,51 @@
+# Jeleva, Nephalia's Scourge (CR 608.2g): "you may cast an instant or sorcery spell from among cards exiled with Jeleva" is
+# one spell, of any player's exiled cards. Jeleva is cast for four mana on turn 1 and exiles Lightning Bolt, Grizzly Bears and
+# two Forests from Bot1's library, Shock and three Forests from Bot2's. On turn 3 Bot1 may not choose both instants, nor the
+# Bears; it casts Bot2's Shock at Bot2 for free (20 to 18), and Jeleva deals 1 (17).
+
+[Bot1 Deck]
+Jeleva, Nephalia's Scourge
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x7
+Shock
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jeleva, Nephalia's Scourge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Exile.Count = 8
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jeleva, Nephalia's Scourge > Bot2)
+! Bot1.Choose(Lightning Bolt; Shock)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Shock)
+Bot1.Accept
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+? Exile.Count = 7
+? Bot2.Graveyard.Count = 1
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 7
+Bot2.Graveyard = Shock
