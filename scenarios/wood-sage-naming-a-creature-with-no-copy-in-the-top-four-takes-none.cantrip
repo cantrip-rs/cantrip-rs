@@ -1,0 +1,43 @@
+# Wood Sage on turn 3 names Llanowar Elves, but the top four cards are an Island, a Forest, and two Shocks: none has the name, so
+# all four go to the graveyard and nothing reaches the hand. The fifth card, Llanowar Elves, is not revealed: it stays on top
+# of the library and Bot1 draws it on turn 5.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Wood Sage
+Forest
+Island
+Shock
+Shock
+Forest
+Island
+Forest
+Shock
+Shock
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wood Sage.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Wood Sage.Activate
+Bot1.Name(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wood Sage.Tapped = true
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Island; Shock; Shock; Llanowar Elves
+Bot1.Graveyard = Shock; Shock; Forest; Island
