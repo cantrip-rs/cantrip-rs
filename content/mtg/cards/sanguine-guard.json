@@ -1,0 +1,11 @@
+{
+  "name": "Sanguine Guard",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Phyrexian Zombie Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\n{1}{B}: Regenerate this creature.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
