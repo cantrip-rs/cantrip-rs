@@ -1,0 +1,8 @@
+{
+  "name": "Warmonger",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Minotaur Monger",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}: This creature deals 1 damage to each creature without flying and each player. Any player may activate this ability."
+}

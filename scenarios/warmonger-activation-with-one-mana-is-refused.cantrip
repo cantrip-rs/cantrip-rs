@@ -1,0 +1,67 @@
+# Bot2 holds one Plains on turn two, so its mana cannot pay the {2} of Warmonger's ability (any player may activate it): the activation
+# is refused as short of mana. Nothing is dealt, and Bot2's Savannah Lions and both players' life totals stay where they are.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Warmonger
+Plains
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Warmonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Warmonger.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Mountain; Warmonger
+Bot1.Battlefield.Warmonger.Damage = 0
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Savannah Lions
+Bot2.Life = 20
