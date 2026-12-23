@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Vandal",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks and isn't blocked, you may pay {R}. If you do, destroy target artifact defending player controls and this creature assigns no combat damage this turn."
+}

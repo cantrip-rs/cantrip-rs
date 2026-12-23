@@ -1,0 +1,36 @@
+# Goblin Vandal is blocked by Bot2's Ornithopter on turn 3. The trigger needs "attacks and isn't blocked" (CR 509.1h), so nothing is
+# asked and nothing is destroyed: Bot2's Ornithopter survives and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Goblin Vandal
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Vandal.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Vandal > Bot2)
+Bot2.Block(Ornithopter > Goblin Vandal)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Life = 20
