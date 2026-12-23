@@ -1,0 +1,8 @@
+{
+  "name": "Sandsteppe Outcast",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• Create a 1/1 white Spirit creature token with flying."
+}

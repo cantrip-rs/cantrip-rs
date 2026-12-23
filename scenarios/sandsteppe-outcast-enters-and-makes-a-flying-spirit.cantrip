@@ -1,0 +1,36 @@
+# Sandsteppe Outcast, ETB mode 2: a 1/1 white Spirit creature token with flying, and the Outcast stays 2/1 with no counter.
+# The Spirit shows Flying (the keyword it was made with); the battlefield is Plains, Outcast and Spirit.
+[Bot1 Deck]
+Black Lotus
+Sandsteppe Outcast
+Plains
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sandsteppe Outcast.Cast
+Bot1.Pass
+
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Battlefield.Spirit Token.Subtypes = Spirit
+Bot1.Battlefield.Sandsteppe Outcast.Power = 2
+Bot1.Battlefield.Sandsteppe Outcast.Toughness = 1
+Bot1.Life = 20
