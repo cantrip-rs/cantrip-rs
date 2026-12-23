@@ -1,0 +1,45 @@
+# Viashino Skeleton: "{1}{B}, Discard a card: Regenerate this creature." (CR 118.3). Bot1 casts its whole hand on turns 1 and 3. On turn 4 Mox Jet and Mox Sapphire could pay {1}{B}, but there is no card to discard:
+# the regeneration is refused and Bot2's Shock destroys the Skeleton.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Viashino Skeleton
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viashino Skeleton.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 0
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Viashino Skeleton)
+! Bot1.Battlefield.Viashino Skeleton.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Viashino Skeleton

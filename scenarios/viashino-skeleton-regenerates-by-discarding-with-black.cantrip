@@ -1,0 +1,60 @@
+# Viashino Skeleton: "{1}{B}, Discard a card: Regenerate this creature." (CR 701.19a, 118.3). Cast on turn 1 with four Moxen; on turn 4 Bot2's Shock kills the 2/1,
+# and Bot1 pays {1}{B} from Mox Jet and Island and discards a Mountain: the Skeleton survives tapped with no damage.
+[Bot1 Deck]
+Viashino Skeleton
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Island
+Mountain
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Viashino Skeleton.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Viashino Skeleton)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Viashino Skeleton.Activate
+Bot1.Choose(Mountain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Viashino Skeleton.Tapped = true
+Bot1.Battlefield.Viashino Skeleton.Damage = 0
+Bot1.Graveyard = Mountain
