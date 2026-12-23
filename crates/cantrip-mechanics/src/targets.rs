@@ -601,6 +601,13 @@ pub fn activated_ability_from_an_artifact_source(q: &dyn Query, _: &Asker, t: Ta
     q.state().stack.iter().any(|i| i.serial == serial && i.kind == StackKind::Activated && q.chars(i.object).is(CardType::Artifact))
 }
 
+/// "Target activated ability" (CR 115.1, 602.2a, 113.3b): an activated ability on the stack, whoever controls it or whatever its
+/// source is. A mana ability never is there (CR 605.3b), and a triggered ability is not activated. "Counter target activated
+/// ability" is printed by Rimewind Cryomancer and Voidmage Husher, and by Azorius Guildmage's second ability.
+pub fn activated_ability_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Ability(serial) if q.state().stack.iter().any(|i| i.serial == serial && i.kind == StackKind::Activated))
+}
+
 /// "Target noncreature artifact you control" (CR 115.1, 110.4): an artifact on the battlefield that is not also a creature, as the
 /// layers have it, controlled by the ability's controller. Animating Faerie and Tough Cookie print it.
 pub fn noncreature_artifact_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
