@@ -1,0 +1,38 @@
+# Raging Gorilla blocked by two Ornithopters: "becomes blocked" triggers once however many creatures block it (CR 509.3c), so
+# one +2/-2 makes it 4/1. It is 2/3 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Raging Gorilla
+Mountain x24
+
+[Bot2 Deck]
+Ornithopter x2
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Gorilla.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Gorilla > Bot2)
+Bot2.Block(Ornithopter#1 > Raging Gorilla; Ornithopter#2 > Raging Gorilla)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Raging Gorilla.Power = 4
+? Bot1.Battlefield.Raging Gorilla.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Raging Gorilla.Power = 2
+? Bot1.Battlefield.Raging Gorilla.Toughness = 3
