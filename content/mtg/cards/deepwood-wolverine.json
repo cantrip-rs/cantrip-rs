@@ -1,0 +1,8 @@
+{
+  "name": "Deepwood Wolverine",
+  "manaCost": "{G}",
+  "type": "Creature — Wolverine",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, it gets +2/+0 until end of turn."
+}
