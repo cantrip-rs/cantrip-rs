@@ -1,0 +1,31 @@
+# The Forest and Overgrowth together can pay {1}{G}{G} before the Forest is tapped (CR 605.4a): Trained Armodon is cast with an empty
+# pool and no other mana, then the Forest adds {G} and the trigger {G}{G}. Scarwood Treefolk ({3}{G}) is
+# refused there: three mana, not four.
+
+[Bot1 Deck]
+Overgrowth
+Black Lotus
+Forest
+Trained Armodon
+Scarwood Treefolk
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overgrowth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Hand.Scarwood Treefolk.Cast(Mana: short)
+Bot1.Hand.Trained Armodon.Cast
+? Turn = 1
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trained Armodon.Power = 3
