@@ -1,0 +1,6 @@
+{
+  "name": "Nylea's Presence",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nWhen this Aura enters, draw a card.\nEnchanted land is every basic land type in addition to its other types."
+}
