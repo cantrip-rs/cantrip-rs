@@ -1,0 +1,24 @@
+# Two copies revealed from Bot1's opening hand each mill Bot2 for seven cards in the first upkeep.
+
+[Bot1 Deck]
+Chancellor of the Spires
+Chancellor of the Spires
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Accept
+Bot1.Accept
+[T1 Bot1.Upkeep]
+Bot1.Triggers(Chancellor of the Spires; Chancellor of the Spires)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 7
+? Stack = Chancellor of the Spires
+[T1 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard.Count = 14
+Bot1.Graveyard.Count = 0

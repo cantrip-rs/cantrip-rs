@@ -1,0 +1,65 @@
+# Bot1 reveals Chancellor of the Spires and mills Lightning Bolt, Divination and Memnite from Bot2, then casts it for {4}{U}{U}{U}.
+# Its enters ability targets an instant or sorcery card in an opponent's graveyard: not Memnite there, nor the Shock in Bot1's own.
+# Bot1 casts the Bolt at Bot2 with an empty pool (2 and 3 damage in all), and it goes to its owner's graveyard, last in.
+
+[Bot1 Deck]
+Chancellor of the Spires
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Shock
+Plains x20
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Divination
+Memnite
+Island x20
+
+[Actions]
+Bot1.Accept
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chancellor of the Spires.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard.Count = 7
+Bot1.Graveyard = Black Lotus; Black Lotus; Shock
+Exile.Count = 0
+Bot1.Battlefield = Chancellor of the Spires; Mox Ruby; Mox Sapphire

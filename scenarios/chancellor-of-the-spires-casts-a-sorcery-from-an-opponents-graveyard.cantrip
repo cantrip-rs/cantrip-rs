@@ -1,0 +1,51 @@
+# A sorcery card can be the target too, and is cast while the ability resolves: Bot1 casts the Divination milled from Bot2 by the
+# revealed Chancellor of the Spires, and Bot1, not its owner, draws two cards. Shock beside it is left.
+
+[Bot1 Deck]
+Chancellor of the Spires
+Black Lotus
+Black Lotus
+Mox Sapphire
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x7
+Shock
+Divination
+Memnite
+Island x20
+
+[Actions]
+Bot1.Accept
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chancellor of the Spires.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Divination)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Accept
+? Stack = Divination
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 7
