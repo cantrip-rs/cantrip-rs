@@ -1,0 +1,30 @@
+# Sangromancer, three players: Bot2 and then Bot3 discard to seven cards in their cleanup steps (CR 514.1). Each is an
+# opponent of Bot1, so each discard offers the 3 life: 20, 23, 26.
+
+[Bot1 Deck]
+Black Lotus
+Sangromancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sangromancer.Cast
+[T2 Bot2.Cleanup]
+Bot1.Accept
+? Bot1.Life = 23
+[T3 Bot3.Cleanup]
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 26
+Bot2.Graveyard = Island
+Bot3.Graveyard = Island

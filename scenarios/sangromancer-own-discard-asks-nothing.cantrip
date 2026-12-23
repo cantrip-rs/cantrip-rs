@@ -1,0 +1,33 @@
+# Sangromancer, "Whenever an opponent discards a card": Bot1 discards two cards to its own Faithless Looting, no ability
+# goes on the stack, and Bot1 stays at 20. Bot2 plays a land on turn 2 so that it discards nothing in its cleanup step.
+
+[Bot1 Deck]
+Black Lotus
+Sangromancer
+Faithless Looting
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sangromancer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Swamp; Swamp)
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 0

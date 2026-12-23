@@ -1,0 +1,38 @@
+# Sangromancer, declined: the same opponent discard in Bot2's cleanup step on turn 4 gives Bot1 its "may gain 3 life" question, which Bot1
+# declines. Bot1 stays at 20 and Sangromancer stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Sangromancer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sangromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Cleanup]
+Bot1.Decline
+
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Count = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Count = 3
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 2
