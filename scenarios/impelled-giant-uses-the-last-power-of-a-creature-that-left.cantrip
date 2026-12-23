@@ -1,0 +1,51 @@
+# X is the tapped creature's power as Impelled Giant's ability resolves, or as it last was on the battlefield (CR 608.2h). In
+# response Mons's Goblin Raiders gets +3/+3 (power 4) and is then exiled: the Giant still gets +4/+0 and is 7/3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Impelled Giant
+Mons's Goblin Raiders
+Giant Growth
+Swords to Plowshares
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Impelled Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Impelled Giant.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 4
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mons's Goblin Raiders
+? Bot1.Battlefield.Impelled Giant.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impelled Giant.Power = 7
+? Bot1.Battlefield.Impelled Giant.Toughness = 3
