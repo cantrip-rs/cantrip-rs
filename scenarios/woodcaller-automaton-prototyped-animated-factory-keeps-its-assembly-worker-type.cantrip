@@ -1,0 +1,62 @@
+# Woodcaller Automaton prototyped for {2}{G}{G} targets a Mishra's Factory that is already an Assembly-Worker creature ({1}: 2/2 until end
+# of turn). "It's still a land" keeps all its prior subtypes (CR 205.1b), so the Factory is an Assembly-Worker Treefolk, not a Treefolk
+# alone. Mox Ruby pays the Factory's {1}; Forest G, Mox Emerald G, Mox Jet and Mox Sapphire pay the prototype exactly. The Woodcaller's
+# trigger has two legal lands (Forest, Factory), so the Factory is chosen. The Factory's power is 3 (the later 3/3 set wins over 2/2).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mishra's Factory
+Woodcaller Automaton
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: {1})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Subtypes = Assembly-Worker
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype)
+? Stack.Woodcaller Automaton.ManaValue = 4
+? Stack.Woodcaller Automaton.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mishra's Factory)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mishra's Factory.Types = Land; Artifact; Creature
+Bot1.Battlefield.Mishra's Factory.Subtypes = Assembly-Worker; Treefolk
+Bot1.Battlefield.Mishra's Factory.Power = 3
+Bot1.Battlefield.Mishra's Factory.Toughness = 3
+Bot1.Battlefield.Forest.Tapped = true

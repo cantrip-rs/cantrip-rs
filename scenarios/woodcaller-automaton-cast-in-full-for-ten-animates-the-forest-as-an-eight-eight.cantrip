@@ -1,0 +1,64 @@
+# Woodcaller Automaton cast in full for {10} is an 8/8. Turn 1: Forest, Black Lotus, Mana Crypt, Jet, Sapphire, Emerald are cast.
+# Turn 3: Mox Ruby is cast and all ten mana (Forest G, Lotus GGG, Crypt CC, four Moxen) is spent. The untapped Forest becomes an 8/8 haste Treefolk.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mana Crypt
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Woodcaller Automaton
+Mox Ruby
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Woodcaller Automaton.Cast
+? Stack.Woodcaller Automaton.ManaValue = 10
+? Stack.Woodcaller Automaton.Prototyped = (absent)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Forest.Power = 8
+Bot1.Battlefield.Forest.Toughness = 8
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Woodcaller Automaton.Power = 8
+Bot1.Battlefield.Woodcaller Automaton.Toughness = 8
+Bot1.Battlefield.Woodcaller Automaton.Colors = (absent)

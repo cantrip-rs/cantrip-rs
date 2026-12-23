@@ -1,0 +1,55 @@
+# Artificial Evolution changes Treefolk to Elf in Woodcaller Automaton while it is a spell, and the change lasts on the permanent
+# (CR 612.2). Its trigger can't target the opponent's Mountain. Your Forest is untapped and becomes an Elf, not a Treefolk, and
+# stays a Forest.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Mox Sapphire
+Woodcaller Automaton
+Artificial Evolution
+Island
+Island x23
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Woodcaller Automaton.Cast(Ability: Prototype)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Woodcaller Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Treefolk)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Subtypes = Elf; Forest
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Island.Types = Land
