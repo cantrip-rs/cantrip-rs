@@ -1,0 +1,47 @@
+# Goldmaw Champion's boast costs {1}{W}. On turn 3 the three Pearls pay for a second Goldmaw Champion, so only the land drop (Plains) is
+# untapped when the first Champion attacks: one mana, one short, so the boast is refused and Bot2's Ornithopter is not tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Goldmaw Champion
+Goldmaw Champion
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Goldmaw Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Goldmaw Champion.Cast
+Bot1.Attack(Goldmaw Champion#1 > Bot2)
+! Bot1.Battlefield.Goldmaw Champion#1.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Goldmaw Champion#1.Power = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Goldmaw Champion#1.Power = 2
