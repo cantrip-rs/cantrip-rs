@@ -1,0 +1,50 @@
+# Pako attacks on the turn it enters (haste) and exiles the top card of each of the three libraries, a fetch counter on
+# each. Bot1's Forest and Bot3's Lightning Bolt are noncreature cards, Bot2's Grizzly Bears is not: two +1/+1 counters,
+# so Bot2 takes 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Island x4
+Forest
+Island x11
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x12
+
+[Bot3 Deck]
+Island x7
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+? Stack.Count = 1
+[T1 Bot1.Main2]
+? Exile = Forest; Grizzly Bears; Lightning Bolt
+? Bot1.Exile.Forest.Counters.Fetch = 1
+? Bot2.Exile.Grizzly Bears.Counters.Fetch = 1
+? Bot3.Exile.Lightning Bolt.Counters.Fetch = 1
+
+[Expect]
+Bot1.Battlefield.Pako, Arcane Retriever.Counters.PlusOnePlusOne = 2
+Bot2.Life = 15
+Bot3.Life = 20

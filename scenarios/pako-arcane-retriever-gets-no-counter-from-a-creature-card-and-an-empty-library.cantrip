@@ -1,0 +1,36 @@
+# Bot1's library is empty as Pako attacks and Bot2's top card is a creature card: only that card is exiled, with a fetch
+# counter, and Pako gets no +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Pako, Arcane Retriever
+Island x3
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pako, Arcane Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Pako, Arcane Retriever > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Exile = Grizzly Bears
+Bot2.Exile.Grizzly Bears.Counters.Fetch = 1
+Bot1.Battlefield.Pako, Arcane Retriever.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 17
