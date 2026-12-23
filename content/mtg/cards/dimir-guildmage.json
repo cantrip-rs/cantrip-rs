@@ -1,0 +1,8 @@
+{
+  "name": "Dimir Guildmage",
+  "manaCost": "{U/B}{U/B}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "({U/B} can be paid with either {U} or {B}.)\n{3}{U}: Target player draws a card. Activate only as a sorcery.\n{3}{B}: Target player discards a card. Activate only as a sorcery."
+}
