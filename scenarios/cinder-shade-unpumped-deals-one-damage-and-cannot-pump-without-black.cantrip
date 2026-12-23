@@ -1,0 +1,47 @@
+# Cinder Shade with no black source untapped is refused its {B} pump (Cost: short) on Bot1's first turn. Sacrificed later as a 1/1 it deals 1 damage, so Bot2's 0/2 Ornithopter survives with 1 damage (CR 608.2h, 113.7a).
+[Bot1 Deck]
+Cinder Shade
+Mox Ruby x3
+Swamp x2
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cinder Shade.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cinder Shade.Activate(Ability: {B}; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Cinder Shade.Power = 1
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Cinder Shade.Activate(Ability: {R}; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Cinder Shade = (absent)
+Bot1.Graveyard = Cinder Shade
+Bot1.Graveyard.Cinder Shade.Power = 1

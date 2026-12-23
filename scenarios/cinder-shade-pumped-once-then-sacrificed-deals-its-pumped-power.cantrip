@@ -1,0 +1,50 @@
+# Cinder Shade is pumped once with {B} (1/1 becomes 2/2), then sacrificed with {R}: the damage is its power as it was, 2, which kills Bot2's 0/2 Ornithopter (CR 601.2h, 608.2h, 113.7a).
+[Bot1 Deck]
+Cinder Shade
+Mox Ruby x3
+Swamp x2
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cinder Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Cinder Shade.Activate(Ability: {B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cinder Shade.Power = 2
+? Bot1.Battlefield.Cinder Shade.Toughness = 2
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Cinder Shade.Activate(Ability: {R}; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Cinder Shade = (absent)
+Bot1.Graveyard = Cinder Shade
