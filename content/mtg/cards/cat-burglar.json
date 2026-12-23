@@ -1,0 +1,8 @@
+{
+  "name": "Cat Burglar",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Kor Rogue Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{B}, {T}: Target player discards a card. Activate only as a sorcery."
+}
