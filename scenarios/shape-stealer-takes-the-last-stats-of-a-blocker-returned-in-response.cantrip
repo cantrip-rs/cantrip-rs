@@ -1,0 +1,60 @@
+# Grizzly Bears block Shape Stealer; in response to the ability Bot2 gives them +3/+3 with Giant Growth and then returns them to
+# hand with Unsummon. The ability reads their power and toughness as they last were on the battlefield (CR 608.2h): 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Shape Stealer
+Island x24
+
+[Bot2 Deck]
+Mox Emerald x2
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Giant Growth
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shape Stealer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shape Stealer > Bot2)
+Bot2.Block(Grizzly Bears > Shape Stealer)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 5
+? Bot2.Battlefield.Grizzly Bears.Toughness = 5
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Shape Stealer.Power = 1
+? Bot1.Battlefield.Shape Stealer.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shape Stealer.Power = 5
+? Bot1.Battlefield.Shape Stealer.Toughness = 5
