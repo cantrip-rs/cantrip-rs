@@ -1,0 +1,60 @@
+# Faithbound Judge gets a judgment counter at each of Bot1's upkeeps, and at none of Bot2's. With two it can't attack,
+# as Ornithopter beside it can; with three it attacks as though it didn't have defender (CR 702.3b), for 4,
+# while Bot1's Steel Wall still can't. The Judge has defender all along, and at the next upkeep, with three counters,
+# gets no fourth.
+
+[Bot1 Deck]
+Gleemox x3
+Ornithopter
+Faithbound Judge
+Steel Wall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Faithbound Judge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 1
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 1
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 2
+! Bot1.Attack(Faithbound Judge > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+[T7 Bot1.BeginCombat]
+? Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 3
+! Bot1.Attack(Steel Wall > Bot2)
+Bot1.Attack(Faithbound Judge > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 16
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Faithbound Judge.Counters.Judgment = 3
+Bot1.Battlefield.Faithbound Judge.Keywords = Defender; Flying; Vigilance
+Bot2.Life = 16

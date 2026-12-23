@@ -1,0 +1,69 @@
+# Faithbound Judge cast with disturb for {5}{W}{W} is Sinner's Judgment, an Aura that enchants a player and no creature
+# (CR 303.4a). In a game of three Bot1 puts it on Bot3: at Bot1's third upkeep it gets its third judgment counter and
+# Bot3, not Bot2, loses the game. With nobody left to enchant the Aura is exiled instead of being put into the
+# graveyard.
+
+[Bot1 Deck]
+Island
+Gleemox
+Black Lotus
+Black Lotus
+Entomb
+Memnite
+Mind Stone
+Island
+Faithbound Judge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Faithbound Judge)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+! Bot1.Graveyard.Faithbound Judge.Cast(Memnite; Ability: Disturb)
+Bot1.Graveyard.Faithbound Judge.Cast(Bot3; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Sinner's Judgment.AttachedTo = Bot3
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Sinner's Judgment.Counters.Judgment = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sinner's Judgment.Counters.Judgment = 2
+? Bot3.Status = (absent)
+[T10 Bot1.Main1]
+
+[Expect]
+Bot3.Status = Lost
+Bot2.Status = (absent)
+Result = InProgress
+Exile = Faithbound Judge

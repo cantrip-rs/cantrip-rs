@@ -1,0 +1,68 @@
+# Eight mana with one {W} among it can't pay Faithbound Judge's disturb cost {5}{W}{W}; seven with {W}{W} does. On the
+# stack it is Sinner's Judgment, an Aura Curse with the front face's mana value 3 (CR 202.3b), and it has no judgment
+# counter as it enters.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Entomb
+Island
+Faithbound Judge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Faithbound Judge)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+! Bot1.Graveyard.Faithbound Judge.Cast(Bot2; Ability: Disturb; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Graveyard.Faithbound Judge.Cast(Bot2; Ability: Disturb)
+? Bot1.Mana =
+? Stack.Sinner's Judgment.ManaValue = 3
+? Stack.Sinner's Judgment.Subtypes = Aura; Curse
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sinner's Judgment.AttachedTo = Bot2
+Bot1.Battlefield.Sinner's Judgment.Counters.Judgment = (absent)
