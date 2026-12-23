@@ -1,0 +1,8 @@
+{
+  "name": "Debtors' Transport",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Thrull",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Afterlife 2 (When this creature dies, create two 1/1 white and black Spirit creature tokens with flying.)"
+}
