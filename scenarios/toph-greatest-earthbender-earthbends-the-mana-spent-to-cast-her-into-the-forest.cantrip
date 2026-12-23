@@ -1,0 +1,43 @@
+# Toph, Greatest Earthbender {2}{R}{G}, 3/3: "When Toph enters, earthbend X, where X is the amount of mana spent to cast her." Four Moxes
+# pay all four mana (Ruby R, Emerald G, Pearl, Jet), so X = 4. The only land Bot1 controls is the Forest, so it is the earthbend target
+# automatically: it becomes a land creature with four +1/+1 counters, so it is 4/4.
+
+[Bot1 Deck]
+Toph, Greatest Earthbender
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Toph, Greatest Earthbender.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 4
+? Bot1.Battlefield.Forest.Toughness = 4
+? Bot1.Battlefield.Forest.Types = Land; Creature
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Power = 4
+Bot1.Battlefield.Forest.Toughness = 4
+Bot1.Battlefield.Forest.Types = Land; Creature

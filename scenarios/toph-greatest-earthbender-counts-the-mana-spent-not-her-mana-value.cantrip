@@ -1,0 +1,40 @@
+# Toph, Greatest Earthbender: X is "the amount of mana spent to cast her" (CR 601.2h), not her mana value of 4. With Sphere of
+# Resistance she costs {1} more: Bot1 spends five mana on turn 3, and the Forest gets five +1/+1 counters.
+
+[Bot1 Deck]
+Toph, Greatest Earthbender
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Sphere of Resistance
+Forest x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Toph, Greatest Earthbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Forest.Power = 5

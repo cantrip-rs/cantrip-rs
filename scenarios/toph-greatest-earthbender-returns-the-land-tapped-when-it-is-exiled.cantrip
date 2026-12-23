@@ -1,0 +1,51 @@
+# Toph, Greatest Earthbender {2}{R}{G}, 3/3: "When Toph enters, earthbend X, where X is the amount of mana spent to cast her."
+# X = 4 (four Moxes), so the only land Bot1 controls, the Forest, becomes a 4/4 land creature with four +1/+1 counters.
+# Turn 3, Swords to Plowshares (paid with Mox Pearl, which untaps) exiles it. "When that land dies or is put into exile,
+# return it to the battlefield tapped under your control" (CR 701.66a, 603.7): the Forest comes back tapped, as a plain land
+# with no counters. Bot1 gains 4 life from Swords (the Forest's power) and goes to 24.
+
+[Bot1 Deck]
+Toph, Greatest Earthbender
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Swords to Plowshares
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Toph, Greatest Earthbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = (absent)
