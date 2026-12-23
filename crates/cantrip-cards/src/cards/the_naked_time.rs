@@ -17,18 +17,6 @@ fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// The delayed ability itself: the counter and the haste are one instruction about the creature that entered, which is the
-/// trigger's subject (CR 603.6a, 608.2h) - not a batch of `event_objects`, which a trigger that is not "one or more" does
-/// not carry.
-fn counter_and_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(creature) = item.subject else { return Ok(()) };
-    instruction(g, |g| {
-        g.add_counters(creature, CounterKind::PlusOne, 1);
-        cantrip_mechanics::haste_until_end_of_turn(g, item.object, creature);
-    });
-    Ok(())
-}
-
 /// III: "Sacrifice a land." (CR 701.21a): chosen and sacrificed as the chapter resolves; a player with no land sacrifices
 /// nothing.
 fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -44,7 +32,7 @@ pub static CARD: CardDef = CardDef {
     ],
     delayed: &[triggered(
         triggers::CREATURE_YOU_CONTROL_ENTERS,
-        counter_and_haste,
+        delayed::counter_and_haste_on_entered,
         "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn.",
     )],
     ..oracle::THE_NAKED_TIME
