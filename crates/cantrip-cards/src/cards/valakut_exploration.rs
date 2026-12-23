@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::{LANDFALL, YOUR_END_STEP};
+use cantrip_mechanics::triggers::{a_card_is_exiled_with_this, LANDFALL, YOUR_END_STEP};
 use cantrip_mechanics::{effects, top_of_library};
 use cantrip_oracle as oracle;
 
@@ -12,11 +12,6 @@ fn exile_top_card_play_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
         g.allow_play(card, item.controller, PlayGrant { lands: true, expiry: Expiry::Never, ..PlayGrant::CAST });
     }
     Ok(())
-}
-
-/// The intervening "if there are cards exiled with this enchantment" (CR 603.4), checked as it triggers and as it resolves.
-fn cards_exiled_with_this(q: &dyn Query, asker: &Asker) -> bool {
-    !q.exiled_with(q.linked_to(asker)).is_empty()
 }
 
 /// "Put them into their owner's graveyard, then this enchantment deals that much damage to each opponent" (CR 608.2c, 120.3a):
@@ -44,7 +39,7 @@ pub static CARD: CardDef = CardDef {
             put_them_into_graveyards_then_damage,
             "At the beginning of your end step, if there are cards exiled with this enchantment, put them into their owner's graveyard, then this enchantment deals that much damage to each opponent.",
         )
-        .condition(cards_exiled_with_this),
+        .condition(a_card_is_exiled_with_this),
     ],
     ..oracle::VALAKUT_EXPLORATION
 };

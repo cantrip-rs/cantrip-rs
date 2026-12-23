@@ -135,6 +135,13 @@ pub fn if_you_cast_it(q: &dyn Query, asker: &Asker) -> bool {
     crate::history::cast_of(q, asker.source).is_some_and(|cast| cast.player == asker.controller)
 }
 
+/// "If there are cards exiled with this" (CR 607.2a), a `condition`: a card its linked ability exiled is still in exile (CR 400.7).
+/// Valakut Exploration and Evercoat Ursine print it as an intervening "if" (CR 603.4); Soul Foundry's and Prototype Portal's
+/// "{X}, where X is the exiled card's mana value" can't be paid without one (the Prototype Portal ruling).
+pub fn a_card_is_exiled_with_this(q: &dyn Query, asker: &Asker) -> bool {
+    !q.exiled_with(q.linked_to(asker)).is_empty()
+}
+
 /// "Whenever this creature attacks for the first time each turn" (CR 508.1, 603.2): it was declared as an attacker and no
 /// earlier declaration this turn had it attack - the history is as it was just before this event, so it holds the earlier
 /// ones only. A trigger condition, not a limit on how often the ability triggers (CR 603.2d: Isshin doubles it). Aurelia, the
