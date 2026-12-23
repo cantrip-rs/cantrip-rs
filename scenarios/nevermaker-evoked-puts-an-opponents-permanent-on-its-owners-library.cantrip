@@ -1,0 +1,60 @@
+# Nevermaker evoked for {3}{U} with exactly four mana (CR 702.74a). The sacrifice makes it leave, and that trigger is asked
+# for a nonland permanent: Bot2's Island is refused, and Bot2's Llanowar Elves goes on top of its owner's library, Bot2's,
+# not Bot1's (CR 400.3): Bot2 draws it next turn.
+
+[Bot1 Deck]
+Nevermaker
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nevermaker.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot2.Hand.Count = 5
+? Bot2.Graveyard.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Nevermaker
+Bot2.Battlefield = Island; Mox Emerald
+Bot2.Hand.Llanowar Elves.Colors = Green
+Stack.Count = 0
