@@ -2101,6 +2101,16 @@ pub fn you_cast_a_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Asker, eve
     }
 }
 
+/// "Whenever you cast a [color] spell or a [subtype] you control enters" (CR 603.2, 601.2i, 603.6a): one triggered ability with two
+/// conditions, either a spell of `COLOR` its controller casts (`you_cast_a_spell_of_color`) or a permanent of `SUBTYPE` that enters
+/// under its controller's control (`of_subtype_you_control_enters`, the type read through the source's text, CR 612). `COLOR` is a
+/// `Color` as `u8`, `SUBTYPE` a `Subtype` as `u16` (`lands::sub`). The `listens` mask is `SPELL_CAST` and `ZONE_CHANGE`. Staff of the
+/// Death Magus (black, Swamp), Staff of the Sun Magus (white, Plains), Staff of the Wild Magus (green, Forest) and Staff of the Mind
+/// Magus (blue, Island) print it.
+pub fn you_cast_a_spell_of_color_or_a_subtype_you_control_enters<const COLOR: u8, const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    you_cast_a_spell_of_color::<COLOR>(q, me, event).or_else(|| of_subtype_you_control_enters::<SUBTYPE>(q, me, event))
+}
+
 /// "Whenever you cast a spell that targets a creature you control" (CR 603.2, 601.2c): a question about the spell as it is
 /// cast, whose targets are public from the moment it was announced. One trigger for the spell however many of the creatures it
 /// targets (CR 603.2c is about events: one cast is one event). A copy is not cast (CR 707.10), so it sets nothing off; a spell
