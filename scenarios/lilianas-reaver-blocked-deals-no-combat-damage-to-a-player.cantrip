@@ -1,0 +1,37 @@
+# Liliana's Reaver (4/3 deathtouch) attacks Bot2 on turn 3 and Bot2's Memnite (1/1) blocks it. The Reaver deals its combat
+# damage to the Memnite, not to a player, so its trigger does not fire: Bot2 keeps its 7 cards and 20 life (CR 510.1, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Liliana's Reaver
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Reaver.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Liliana's Reaver > Bot2)
+Bot2.Block(Memnite > Liliana's Reaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Memnite

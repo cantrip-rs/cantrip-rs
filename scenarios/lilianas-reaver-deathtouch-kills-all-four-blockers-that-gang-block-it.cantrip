@@ -1,0 +1,49 @@
+# Liliana's Reaver (4/3 deathtouch) attacks Bot2 on turn 3 and four creatures block it: three Memnites and an
+# Ornithopter. Deathtouch makes 1 damage lethal to each blocker (CR 702.2c), so the Reaver's 4 damage kills all four;
+# without it the Ornithopter's 2 toughness would leave one alive. No player is damaged, so there is no discard: Bot2
+# keeps the four cards it has left and 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Liliana's Reaver
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Reaver.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Liliana's Reaver > Bot2)
+Bot2.Block(Memnite#1 > Liliana's Reaver; Memnite#2 > Liliana's Reaver; Memnite#3 > Liliana's Reaver; Ornithopter > Liliana's Reaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 4
+Bot2.Graveyard.Count = 4
