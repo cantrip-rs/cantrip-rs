@@ -1,0 +1,6 @@
+{
+  "name": "Wake the Reflections",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Populate. (Create a token that's a copy of a creature token you control.)"
+}

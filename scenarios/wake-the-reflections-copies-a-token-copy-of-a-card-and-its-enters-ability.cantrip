@@ -1,0 +1,59 @@
+# Quasiduplicate makes a token copy of Wall of Blossoms, which draws a card. That token is the only creature token Bot1 controls, so Wake
+# the Reflections copies it without a question, and the new Wall enters with the same ability and draws another card (CR 701.36a, 707.2,
+# 603.6a). Two Walls were made as tokens: two cards are drawn on turn 3 on top of the turn's draw.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wall of Blossoms
+Quasiduplicate
+Wake the Reflections
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Wall of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Quasiduplicate.Cast(Bot1.Battlefield.Wall of Blossoms)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Wake the Reflections.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Wall of Blossoms#3.Toughness = 4
