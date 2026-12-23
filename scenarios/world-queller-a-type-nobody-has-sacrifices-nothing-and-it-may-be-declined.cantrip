@@ -1,0 +1,37 @@
+# Any card type may be chosen: on turn 3 Bot1 chooses instant, and nothing is sacrificed. On turn 5 Bot1 chooses no type, is
+# asked for none (the upkeep goes on), and nothing is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+World Queller
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.World Queller.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Name(Instant)
+? Bot2.Battlefield = Memnite
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = World Queller
+Bot2.Battlefield = Memnite
+Step = Upkeep
+Stack.Count = 0
