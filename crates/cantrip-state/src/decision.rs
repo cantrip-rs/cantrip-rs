@@ -458,6 +458,8 @@ impl NameKind {
     pub const NONLAND: NameKind = NameKind { non_types: TypeSet::of(&[CardType::Land]), ..NameKind::ANY };
     /// "A land card name".
     pub const LAND: NameKind = NameKind { types: TypeSet::of(&[CardType::Land]), ..NameKind::ANY };
+    /// "A creature card name".
+    pub const CREATURE: NameKind = NameKind { types: TypeSet::of(&[CardType::Creature]), ..NameKind::ANY };
     /// "A card name other than a basic land card name".
     pub const OTHER_THAN_BASIC_LAND: NameKind = NameKind { other_than_basic_land: true, ..NameKind::ANY };
 
