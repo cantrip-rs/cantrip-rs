@@ -1,0 +1,11 @@
+{
+  "name": "Smellerbee, Rebel Fighter",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Rebel Ally",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nOther creatures you control have haste.\nWhenever Smellerbee attacks, you may discard your hand. If you do, draw cards equal to the number of attacking creatures.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
