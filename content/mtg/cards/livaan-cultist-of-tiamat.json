@@ -1,0 +1,8 @@
+{
+  "name": "Livaan, Cultist of Tiamat",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Dragon Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a noncreature spell, target creature gets +X/+0 until end of turn, where X is that spell's mana value.\nChoose a Background (You can have a Background as a second commander.)"
+}
