@@ -1,0 +1,85 @@
+# Shadow of the Enemy: "Exile all creature cards from target player's graveyard. You may cast spells from among those cards for as long as
+# they remain exiled, and mana of any type can be spent to cast them." (CR 400.7, 601.3, 609.4b). Bot1 casts Grizzly Bears on turn 3,
+# Lightning Bolt kills it on turn 5 (its own graveyard), and Shadow of the Enemy (targeting Bot1) exiles the Bears alone (the Bolt is
+# an instant, not a creature card, and stays). On turn 7 the exiled Bears is cast with a red and a white source for its {1}{G}: the
+# permission lasts as long as the Bears stays in exile, and mana of any type pays the green.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Sol Ring
+Black Lotus
+Shadow of the Enemy
+Grizzly Bears
+Lightning Bolt
+Mountain
+Mountain x30
+
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadow of the Enemy.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Pearl; Mox Emerald; Sol Ring; Grizzly Bears
+Bot1.Graveyard.Count = 3
+Exile.Count = 0
