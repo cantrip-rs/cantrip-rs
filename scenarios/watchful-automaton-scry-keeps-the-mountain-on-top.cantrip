@@ -1,0 +1,50 @@
+# Watchful Automaton {3}, artifact creature 2/2: "{2}{U}: Scry 1." Turn 1 Bot1 casts it: Mox Pearl pays for Sol Ring, then Sol Ring
+# (2) and Mox Sapphire (1) pay {3}. Turn 3 Bot1 draws the Forest, plays an Island and pays {2}{U} with Island (U) and Sol Ring.
+# The top card, the Mountain, is kept on top (CR 701.22a).
+
+[Bot1 Deck]
+Watchful Automaton
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sol Ring
+Island
+Island
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Watchful Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Watchful Automaton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+
+[Expect]
+Bot1.Battlefield.Watchful Automaton.Power = 2
+Bot1.Battlefield.Watchful Automaton.Toughness = 2
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 22
