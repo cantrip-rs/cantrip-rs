@@ -1,0 +1,44 @@
+# Preferred Selection: declining the sacrifice-and-payment puts one of the two looked-at cards on the bottom of the library. Bot1 casts
+# Preferred Selection on turn 1 off three moxen and a Forest. On turn 3 the upkeep trigger looks at Grizzly Bears and Juggernaut; Bot1
+# declines to pay, and puts Grizzly Bears on the bottom. Juggernaut stays on top and is drawn in the draw step. The enchantment stays.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Preferred Selection
+Island x2
+Grizzly Bears
+Juggernaut
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Preferred Selection.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Forest; Preferred Selection
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 13
