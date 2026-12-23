@@ -1,0 +1,8 @@
+{
+  "name": "Rysorian Badger",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Badger",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks and isn't blocked, you may exile up to two target creature cards from defending player's graveyard. If you do, you gain 1 life for each card exiled this way and this creature assigns no combat damage this turn."
+}

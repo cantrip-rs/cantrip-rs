@@ -1,0 +1,46 @@
+# Rysorian Badger: its trigger is "whenever this creature attacks and isn't blocked", so a Memnite that blocks it means no trigger.
+# No target is chosen, nothing is exiled, Bot1 gains no life, and Bot2 takes no damage; the Badger's 2 damage kills the 1/1 Memnite
+# (CR 509.1h). The Memnite is the only creature card in Bot2's graveyard afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rysorian Badger
+Mountain
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rysorian Badger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Rysorian Badger > Bot2)
+Bot2.Block(Memnite > Rysorian Badger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Life = 20
+Bot2.Life = 20
