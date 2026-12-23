@@ -1,0 +1,41 @@
+# Selkie Hedge-Mage with two Islands and no Forest: only the second ability triggers. "Target tapped creature" may be Bot1's
+# own: Memnite, tapped from attacking this turn, goes back to its owner's hand.
+
+[Bot1 Deck]
+Selkie Hedge-Mage
+Mox Emerald
+Mox Ruby
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selkie Hedge-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Hand = Island; Memnite
