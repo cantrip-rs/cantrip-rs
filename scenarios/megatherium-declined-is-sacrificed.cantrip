@@ -1,0 +1,32 @@
+# Megatherium's entry trigger: Bot1 has three cards in hand and could pay {3} from a Lotus's blue, but declines, so the
+# Megatherium is sacrificed and the second Black Lotus stays in play (CR 608.2c, 118.12a, 701.21a).
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Megatherium
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Megatherium.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Megatherium = (absent)
+Bot1.Graveyard = Megatherium; Black Lotus
+Bot1.Hand = Island; Island; Island

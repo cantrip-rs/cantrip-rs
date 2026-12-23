@@ -1,0 +1,37 @@
+# Megatherium's entry trigger with four cards in hand: the payment is {4}, the full hand count, not half of it ({2}). Bot1 has
+# three mana left (the second Black Lotus, activated while the trigger is on the stack), so {4} is unpayable and {2} would be
+# payable. The question is asked but offers no payment (`! Bot1.PayCost`), Bot1 declines, and Megatherium is sacrificed
+# (CR 608.2c, 118.3, 701.21a). Black Lotus #1 paid the cast and Black Lotus #2 is the three mana left for the trigger.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Megatherium
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Megatherium.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Megatherium = (absent)
+Bot1.Graveyard = Megatherium; Black Lotus; Black Lotus
+Bot1.Hand = Island; Island; Island; Island
