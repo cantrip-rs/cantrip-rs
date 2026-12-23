@@ -1,0 +1,6 @@
+{
+  "name": "Field Trip",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a basic Forest card, put that card onto the battlefield tapped, then shuffle.\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)"
+}

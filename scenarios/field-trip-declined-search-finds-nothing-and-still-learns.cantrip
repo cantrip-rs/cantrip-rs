@@ -1,0 +1,39 @@
+# Field Trip (CR 701.23b): the search may find nothing. Bot1 declines the basic Forest search (`Bot1.Search()`), so no land enters the
+# battlefield and the library is only shuffled. Then learn: Bot1 discards an Island and draws, so the library goes 13 -> 12.
+# Same spell and mana as the search scenario: Forest, Mox Emerald (G) and Mox Jet (B) pay {2}{G}.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Field Trip
+Island x3
+Mountain
+Taiga
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Field Trip.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Shuffles = 1
+Stack.Count = 0
+Bot1.Graveyard = Field Trip; Island
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet
+Bot1.Library.Count = 12
