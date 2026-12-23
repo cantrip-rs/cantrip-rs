@@ -37,6 +37,14 @@ pub const fn ability(cost: ManaCost, text: &'static str) -> AbilityDef {
         .from(ZoneKind::Graveyard)
 }
 
+/// "If it has unearth" (CR 702.84a, 113.3): whether the object has an unearth ability now, printed or given (Dregscape Sliver), among
+/// the abilities the layers leave it (CR 613.1f) - whether or not it came back by it. Meticulous Excavation asks it.
+pub fn has_unearth(q: &dyn Query, id: ObjectId) -> bool {
+    q.chars(id)
+        .abilities()
+        .any(|r| q.activated_ability(r).is_some_and(|a| std::ptr::fn_addr_eq(a.effect, unearth as Effect)))
+}
+
 fn exile_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(it) = item.subject
         && g.is_on_battlefield(it)
