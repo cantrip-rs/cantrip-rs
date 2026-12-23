@@ -1,0 +1,36 @@
+# Locust Miser: "Each opponent's maximum hand size is reduced by two" (CR 402.2, 613.11). With three players, Bot2 and Bot3 each
+# discard three of eight cards in their own cleanup steps (CR 514.1), and Bot1, who controls the Miser, keeps six. {2}{B}{B} is
+# paid exactly.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Locust Miser
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Locust Miser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T3 Bot3.Main1]
+? Bot2.Hand.Count = 5
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard.Count = 3
+Bot3.Hand.Count = 5
+Bot3.Graveyard.Count = 3
