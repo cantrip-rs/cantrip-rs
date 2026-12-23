@@ -1,0 +1,82 @@
+# Reverend Mother Jessica (2/2): "for each opponent, tap up to one target creature that player controls with lesser power and goad it."
+# On turn 7 Bot1's Jessica attacks Bot2. Bot2 has a White Knight (2/2, equal power: refused) and a Plains (not a creature: refused)
+# beside its Memnite (power 1, the legal target). Bot3's Ornithopter (power 0) is the slot for the other opponent. Bot2's untapped
+# White Knight is then the only blocker, and it declines the block, so Bot2 takes Jessica's 2 damage.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Reverend Mother Jessica
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Memnite
+White Knight
+Island x18
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reverend Mother Jessica.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Reverend Mother Jessica > Bot2)
+! Bot1.Target(Bot2.Battlefield.White Knight)
+! Bot1.Target(Bot2.Battlefield.Plains#1)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot2.Block(Count: 0)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot2.Battlefield.White Knight.GoadedBy = (absent)
+Bot3.Battlefield.Ornithopter.Tapped = true
+Bot3.Battlefield.Ornithopter.GoadedBy = Bot1
