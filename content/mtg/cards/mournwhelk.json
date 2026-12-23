@@ -1,0 +1,8 @@
+{
+  "name": "Mournwhelk",
+  "manaCost": "{6}{B}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, target player discards two cards.\nEvoke {3}{B} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)"
+}
