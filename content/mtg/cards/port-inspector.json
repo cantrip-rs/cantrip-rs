@@ -1,0 +1,8 @@
+{
+  "name": "Port Inspector",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked, you may look at defending player's hand."
+}

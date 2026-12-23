@@ -1,0 +1,35 @@
+# Port Inspector becomes blocked and Bot1 accepts: it looks at the seven cards in the hand of Bot2, the defending player (CR
+# 701.20e). Nothing leaves that hand.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Port Inspector
+Island x24
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Port Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Port Inspector > Bot2)
+Bot2.Block(Ornithopter > Port Inspector)
+? Bot1.Looked = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Looked.Count = 7
+? Bot2.Hand.Count = 7
+? Bot2.Looked = (absent)

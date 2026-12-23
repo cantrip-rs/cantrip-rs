@@ -1,0 +1,33 @@
+# Two Ornithopters block Port Inspector: "becomes blocked" triggers once (CR 509.3c), so Bot1 is asked once.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Port Inspector
+Island x24
+
+[Bot2 Deck]
+Ornithopter x2
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Port Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Port Inspector > Bot2)
+Bot2.Block(Ornithopter#1 > Port Inspector; Ornithopter#2 > Port Inspector)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
