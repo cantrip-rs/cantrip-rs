@@ -654,6 +654,10 @@ fn choose_trigger_targets_after(
             let counted = u32::from(trigger_counted(cx, trigger));
             let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
+            // "For each opponent, target ...": an opponent with no legal target is passed over (`TargetSpec::EACH_OPPONENT`).
+            if candidates.is_empty() && slot_player.is_some() {
+                break 'slot;
+            }
             let (least, most) = spec.bounds(counted);
             if !crate::targets::enough_together(&own, &asker, &together, &candidates, least) {
                 // Fewer legal targets than the slot's minimum: it is removed from the stack (CR 603.3d, 601.2c).
@@ -806,7 +810,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         // too few left the ability is removed. As many eligible modes as it chooses is no choice, and is not asked.
         // "Choose up to that many" (`ModalDef::COUNTED`, CR 603.12a): as many as the ability's count, read now.
         let most = modal.most(cx, &asker, trigger_counted(cx, &trigger));
-        let eligible = crate::targets::eligible_modes(cx, &asker, modal);
+        let on = crate::targets::TriggeredOn { subject: trigger.subject, data: trigger.data, text: trigger.words.map(|w| (trigger.source, w)) };
+        let eligible = crate::targets::eligible_modes_on(cx, &asker, modal, &on);
         if eligible.len() < modal.min.max(1) as usize || most == 0 {
             return Ok(None);
         }

@@ -77,14 +77,28 @@ pub(crate) fn candidates(
     out
 }
 
+/// What a triggered ability being put on the stack triggered on (CR 603.3d), for the filters of its targets: the subject and data
+/// of its event (`Query::event_subject`, `Query::event_data`) and the words of the text that made it (`PendingTrigger::words`).
+#[derive(Clone, Copy)]
+pub(crate) struct TriggeredOn {
+    pub subject: Target,
+    pub data: [u32; 2],
+    pub text: Option<(ObjectId, Words)>,
+}
+
+impl TriggeredOn {
+    /// A spell or an activated ability, which triggers on nothing.
+    const NOTHING: TriggeredOn = TriggeredOn { subject: Target::None, data: [u32::MAX; 2], text: None };
+}
+
 /// Whether `spec` has at least `n` legal targets now, before X is announced (`target_candidates`): the candidates are looked
 /// at only until the `n`th, as an offer asks only that a legal announcement exists (CR 601.2c).
-fn has_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, n: usize) -> bool {
+fn has_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, n: usize, on: &TriggeredOn) -> bool {
     if n == 0 {
         return true;
     }
     let mut found = 0;
-    !each_candidate(cx, asker, spec, &[], Target::None, [u32::MAX; 2], None, None, false, None, &mut |_| {
+    !each_candidate(cx, asker, spec, &[], on.subject, on.data, None, None, false, on.text, &mut |_| {
         found += 1;
         found < n
     })
@@ -180,6 +194,12 @@ pub(crate) fn targets_with_activation(def: &ActivatedDef) -> bool {
 /// A slot whose targets together are judged (`TargetSpec::together`) needs that many the rule allows together, judged before X
 /// is announced with its rule's `COUNTED` unread, so as large as any X could make it.
 pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) -> bool {
+    slots_satisfiable_on(cx, asker, specs, &TriggeredOn::NOTHING)
+}
+
+/// `slots_satisfiable` for an ability that triggered `on` an event: a mode's one slot reads it, "target creature that player
+/// controls" (CR 603.3d). Several slots, where one could read an earlier choice, are searched without it.
+fn slots_satisfiable_on(cx: &Cx, asker: &Asker, specs: &[TargetSpec], on: &TriggeredOn) -> bool {
     if specs.len() > 1 && specs.iter().any(TargetSpec::required) {
         // Glyph of Delusion and Goblin Welder: a later slot may read the earlier choices. Asking each filter with
         // no earlier targets can both hide legal announcements and offer impossible ones. Reuse the ordered search.
@@ -199,9 +219,9 @@ pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) ->
             return true;
         }
         if spec.together.is_none() {
-            has_candidates(cx, asker, spec, spec.min as usize)
+            has_candidates(cx, asker, spec, spec.min as usize, on)
         } else {
-            let candidates = target_candidates(cx, asker, spec);
+            let candidates = candidates(cx, asker, spec, &[], on.subject, on.data, None, None, false, on.text);
             select::first_targets(cx, spec.together.as_ref(), asker.controller, asker.source, &candidates, spec.min as usize).is_some()
         }
     })
@@ -232,9 +252,15 @@ pub(crate) fn with_targets(cx: &Cx, asker: &Asker, specs: &[TargetSpec], option:
 /// The modes of `modal` that could be chosen now (CR 700.2a): those every one of whose target slots has a legal
 /// target, or is optional.
 pub(crate) fn eligible_modes(cx: &Cx, asker: &Asker, modal: &ModalDef) -> Vec<u8> {
+    eligible_modes_on(cx, asker, modal, &TriggeredOn::NOTHING)
+}
+
+/// `eligible_modes` of a modal ability that triggered `on` an event (CR 603.3c-d): "target creature that player controls" has a
+/// legal target only beside the player the event was about (Grenzo, Havoc Raiser).
+pub(crate) fn eligible_modes_on(cx: &Cx, asker: &Asker, modal: &ModalDef, on: &TriggeredOn) -> Vec<u8> {
     (0..modal.modes.len() as u8)
         .filter(|&i| {
-            slots_satisfiable(cx, asker, modal.modes[i as usize].targets)
+            slots_satisfiable_on(cx, asker, modal.modes[i as usize].targets, on)
                 && modal.allowed.is_none_or(|allowed| allowed(cx, asker, i))
         })
         .collect()
@@ -339,6 +365,10 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
             let slot_player = if spec.opponent_chooses { Some(opponent_choosing(cx, &asker, spec, &targets, counted, x)?) } else { *slot_player };
             let candidates = target_candidates_given(cx, &asker, spec, &targets, Target::None, slot_player, x);
             let (candidates, together) = within_together(cx, &asker, spec, counted, candidates);
+            // "For each opponent, target ...": an opponent with no legal target is passed over (`TargetSpec::EACH_OPPONENT`).
+            if candidates.is_empty() && slot_player.is_some() && !spec.opponent_chooses {
+                break 'slot;
+            }
             let (least, most) = spec.bounds(counted);
             // Fewer legal targets than the slot's minimum is not a legal announcement (CR 601.2c, 602.2b): given up whole.
             if !enough_together(cx, &asker, &together, &candidates, least) {

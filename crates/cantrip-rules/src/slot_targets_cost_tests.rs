@@ -473,11 +473,46 @@ static GRID: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn permanent_of_the_slots_opponent(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    permanent(q, asker, t) && matches!(t, Target::Object(id) if Some(q.obj(id).controller) == q.slot_opponent())
+}
+
+static ONE_OF_EACH_OPPONENT: [TargetSpec; 1] = [target(permanent_of_the_slots_opponent).between(1, TargetSpec::EACH_OPPONENT)];
+
+/// {4} sorcery: "This spell costs {4} less to cast if it has two or more targets. For each opponent, target permanent that
+/// player controls: you gain 3 life."
+static ENVOY: CardDef = CardDef {
+    name: "Slot Test Envoy",
+    cost: FOUR,
+    has_cost: true,
+    types: TypeSet::of(&[CardType::Sorcery]),
+    spell: spell(&ONE_OF_EACH_OPPONENT, gain_three),
+    own_cost_changes: &[less_for_two],
+    ..CardDef::BLANK
+};
+
+static ONE_AND_ONE_OF_EACH_OPPONENT: [TargetSpec; 2] =
+    [target(permanent), target(permanent_of_the_slots_opponent).between(1, TargetSpec::EACH_OPPONENT)];
+
+/// {4} sorcery: "Target permanent. For each opponent, target permanent that player controls: you gain 3 life."
+static ESCORT: CardDef = CardDef {
+    name: "Slot Test Escort",
+    cost: FOUR,
+    has_cost: true,
+    types: TypeSet::of(&[CardType::Sorcery]),
+    spell: spell(&ONE_AND_ONE_OF_EACH_OPPONENT, gain_three),
+    ..CardDef::BLANK
+};
+
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SPLIT_AND_PAIR, &SPLIT_AND_PAIR_TRIGGER, &FILLER, &BEAR, &TOWN, &PAIR, &SINGLE, &ENGINE, &CHOICE, &SWARM, &STRIKE, &DOUBLE, &BARGAIN, &BARGAIN_UP_TO, &PROMISE, &PAIR_PROMISED, &SPLIT, &RITE, &GRAFT, &SURGE, &WINGS, &WINGS_AURA, &DIAL, &HIVE, &BULK, &VOLLEY, &PAIRS, &COVENANT, &GRID])));
-    let deck = || vec![table.id_of(&FILLER); 20];
-    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    game_of(2)
+}
+
+fn game_of(players: usize) -> Game {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&SPLIT_AND_PAIR, &SPLIT_AND_PAIR_TRIGGER, &FILLER, &BEAR, &TOWN, &PAIR, &SINGLE, &ENGINE, &CHOICE, &SWARM, &STRIKE, &DOUBLE, &BARGAIN, &BARGAIN_UP_TO, &PROMISE, &PAIR_PROMISED, &SPLIT, &RITE, &GRAFT, &SURGE, &WINGS, &WINGS_AURA, &DIAL, &HIVE, &BULK, &VOLLEY, &PAIRS, &COVENANT, &GRID, &ENVOY, &ESCORT])));
+    let deck = vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck; players], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
     }
@@ -945,5 +980,52 @@ fn a_triggered_ability_asks_the_slots_after_its_divided_slot_and_keeps_them_thro
     check(&g);
     let life = g.state.player(YOU).life;
     pay_and_resolve(&mut g, after_targets);
+    assert_eq!(g.state.player(YOU).life, life + 3);
+}
+
+/// Beside another slot the ordered search judges the offer: an opponent with no target does not stop it either.
+#[test]
+fn a_target_of_each_opponent_beside_another_slot_is_offered_where_an_opponent_has_none() {
+    let mut g = game_of(3);
+    let card = put(&mut g, &ESCORT, YOU, Zone::hand(YOU));
+    assert!(offered(&mut g, card).is_none(), "no permanent for the first slot");
+    put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+    assert!(offered(&mut g, card).is_some());
+}
+
+/// "For each opponent, target ..." (`TargetSpec::EACH_OPPONENT` of at least 1; CR 601.2c): a target must be chosen for every
+/// opponent who has a legal one, and an opponent with none is passed over without stopping the cast.
+#[test]
+fn a_target_of_each_opponent_is_chosen_for_all_who_have_one() {
+    const THIRD: PlayerId = PlayerId(2);
+    let must_choose = |r: &Request, of: PlayerId| matches!(r.kind, RequestKind::ChooseTarget { slot_player, optional: false, least: 1, .. } if slot_player == Some(of));
+
+    // Both have one: free with its two targets, each of which must be chosen.
+    let mut g = game_of(3);
+    let theirs = put(&mut g, &BEAR, THEM, Zone::BATTLEFIELD);
+    let thirds = put(&mut g, &BEAR, THIRD, Zone::BATTLEFIELD);
+    let card = put(&mut g, &ENVOY, YOU, Zone::hand(YOU));
+    let option = offered(&mut g, card).unwrap();
+    let r = begin(&mut g, &option, &[]);
+    assert!(must_choose(&r, THEM), "{:?}", r.kind);
+    answer(&mut g, &r, Answer::Targets(vec![Target::Object(theirs)]));
+    let r = next(&mut g);
+    assert!(must_choose(&r, THIRD), "{:?}", r.kind);
+    answer(&mut g, &r, Answer::Targets(vec![Target::Object(thirds)]));
+
+    // Only the third player has one: the other is passed over, and the spell costs its {4}.
+    let mut g = game_of(3);
+    let thirds = put(&mut g, &BEAR, THIRD, Zone::BATTLEFIELD);
+    let card = put(&mut g, &ENVOY, YOU, Zone::hand(YOU));
+    assert!(payable_options(&mut cx(&mut g), YOU).iter().all(|o| o.source != Some(card)), "nothing to pay {{4}} with");
+    add_mana(&mut g, 4);
+    assert!(payable_options(&mut cx(&mut g), YOU).iter().any(|o| o.source == Some(card)), "payable with one target");
+    let option = offered(&mut g, card).unwrap();
+    let r = begin(&mut g, &option, &[]);
+    assert!(must_choose(&r, THIRD), "{:?}", r.kind);
+    answer(&mut g, &r, Answer::Targets(vec![Target::Object(thirds)]));
+    let life = g.state.player(YOU).life;
+    let r = next(&mut g);
+    pay_and_resolve(&mut g, r);
     assert_eq!(g.state.player(YOU).life, life + 3);
 }
