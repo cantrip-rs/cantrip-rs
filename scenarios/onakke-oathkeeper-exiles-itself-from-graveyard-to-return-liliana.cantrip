@@ -1,0 +1,89 @@
+# Onakke Oathkeeper: "{4}{W}{W}, Exile this card from your graveyard: Return target planeswalker card from your graveyard to the
+# battlefield." Bot2 casts Liliana of the Veil and Onakke on turn 2 (Black Lotus for black, Mox Pearl and Plains for white). Bot1's
+# Lightning Bolt kills Liliana on turn 3; two more Bolts kill Onakke (0/4) on turn 5. Black Lotus, sacrificed on turn 2, stays in
+# the graveyard. Bot2 has four Plains and Mox Pearl on turn 8, five mana, and the ability is refused (Cost: short). On turn 10 it
+# is paid exactly with six mana (five Plains and Mox Pearl): Liliana returns with three loyalty, Onakke is exiled as the cost, and
+# only Black Lotus is left in Bot2's graveyard.
+
+[Bot1 Deck]
+Mountain x2
+Lightning Bolt x3
+Island x14
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Onakke Oathkeeper
+Liliana of the Veil
+Plains x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Onakke Oathkeeper.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Onakke Oathkeeper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Onakke Oathkeeper)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot2.Graveyard.Onakke Oathkeeper.Activate(Cost: short)
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Graveyard.Onakke Oathkeeper.Activate(Target: Liliana of the Veil)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Battlefield.Plains#4.Activate
+Bot2.Battlefield.Plains#5.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+
+[Expect]
+Turn = 10
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Bot2.Graveyard = Black Lotus
+Bot2.Mana =
