@@ -643,6 +643,13 @@ pub fn a_creature_died_this_turn(q: &dyn Query, _: &Asker) -> bool {
     creatures_died_this_turn(q, None) > 0
 }
 
+/// "If a creature died under your control this turn" as a condition (CR 603.4, 700.4): one the ability's controller controlled as it
+/// died, whoever owned it, a token or the ability's own source included; asked of the history as the trigger event happens and again
+/// as the ability resolves. Barrensteppe Siege, Essenceknit Scholar, Faramir, Field Commander and Sméagol, Helpful Guide print it.
+pub fn a_creature_died_under_your_control_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    creatures_died_this_turn(q, Some(asker.controller)) > 0
+}
+
 /// "If N or more creatures died this turn" (CR 603.4, 700.4) as a condition: any creature's, a token's included, asked of the history as the
 /// trigger event happens and again as the ability resolves. Bloodline Recollector (three), Darklight Phoenix and Emeritus of Woe (two) print it.
 pub fn n_or_more_creatures_died_this_turn<const N: usize>(q: &dyn Query, _: &Asker) -> bool {

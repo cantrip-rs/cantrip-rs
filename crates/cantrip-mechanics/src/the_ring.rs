@@ -16,9 +16,9 @@
 //!   ask it read too), so nothing counts them as they happen. The Ring has tempted a player at least once wherever their
 //!   Ring exists, so its first ability needs no condition; each of the others asks the count as its event happens - a
 //!   triggered ability triggers only if its source has it then (CR 603.2), and the count never goes down.
-//! - **The events**: "whenever the Ring tempts you" is `RING_TEMPTS_YOU`, about the creature chosen, if any (what "if you
-//!   chose a creature other than [this] as your Ring-bearer" reads); "whenever you choose a creature as your Ring-bearer" is
-//!   `YOU_CHOOSE_A_RING_BEARER`, about that creature.
+//! - **The events**: "whenever the Ring tempts you" is `RING_TEMPTS_YOU`, about the creature chosen, if any, and with "if you
+//!   chose a creature other than [this] as your Ring-bearer" `RING_TEMPTS_YOU_CHOOSING_ANOTHER`; "whenever you choose a
+//!   creature as your Ring-bearer" is `YOU_CHOOSE_A_RING_BEARER`, about that creature.
 //!
 //! `THE_RING` is in every card table the cards crate makes (`cantrip_cards::all` registers it once), so no card that tempts
 //! lists it.
@@ -49,13 +49,27 @@ pub fn the_ring_tempts_you(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 }
 
 /// "Whenever the Ring tempts you" (CR 701.54d): the ability's controller was tempted, about the creature they chose as their
-/// Ring-bearer (`Target::None` when they controlled none). Aragorn, Company Leader, Faramir, Field Commander, Galadriel of
-/// Lothlórien, Gandalf, Friend of the Shire and Ringwraiths print it.
+/// Ring-bearer (`Target::None` when they controlled none). Ringwraiths and Sméagol, Helpful Guide print it.
 pub const RING_TEMPTS_YOU: Trigger = when_asked(EventMask::RING_TEMPTED, ring_tempts_you);
 
 fn ring_tempts_you(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     match *event {
         Event::RingTempted { player, bearer } if player == asker.controller => Fired::about(bearer.map_or(Target::None, Target::Object)),
+        _ => None,
+    }
+}
+
+/// "Whenever the Ring tempts you, if you chose a creature other than [this] as your Ring-bearer" (CR 701.54a, 701.54d, 603.4): about
+/// that creature. A temptation with no creature to choose chose none, so it is no such one. What was chosen is a past fact, which
+/// cannot have changed by the time the ability resolves, so the "if" is asked here once. Aragorn, Company Leader, Faramir, Field
+/// Commander, Galadriel of Lothlórien and Gandalf, Friend of the Shire print it.
+pub const RING_TEMPTS_YOU_CHOOSING_ANOTHER: Trigger = when_asked(EventMask::RING_TEMPTED, ring_tempts_you_choosing_another);
+
+fn ring_tempts_you_choosing_another(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::RingTempted { player, bearer: Some(bearer) } if player == asker.controller && bearer != asker.source => {
+            Fired::about(Target::Object(bearer))
+        }
         _ => None,
     }
 }
