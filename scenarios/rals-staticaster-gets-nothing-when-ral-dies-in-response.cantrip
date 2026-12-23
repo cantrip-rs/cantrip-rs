@@ -1,0 +1,73 @@
+# Ral's Staticaster (CR 603.4): the "if you control a Ral planeswalker" is asked again as the trigger resolves. Bot1 controls
+# Ral, Crackling Wit as the Staticaster attacks, so the ability triggers; Bot2 destroys Ral with Hero's Downfall while it is
+# on the stack. The Staticaster stays 3/3 with three cards in Bot1's hand, and Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Ral, Crackling Wit
+Ral's Staticaster
+Island
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Hero's Downfall
+Swamp x20
+
+[Variant]
+Bot1: hand 9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ral, Crackling Wit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ral's Staticaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ral's Staticaster > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hero's Downfall.Cast(Bot1.Battlefield.Ral, Crackling Wit)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ral, Crackling Wit = (absent)
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ral's Staticaster.Power = 3

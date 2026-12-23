@@ -1,0 +1,11 @@
+{
+  "name": "Ral's Staticaster",
+  "manaCost": "{2}{U}{R}",
+  "type": "Creature — Lizard Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever this creature attacks, if you control a Ral planeswalker, this creature gets +1/+0 for each card in your hand until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

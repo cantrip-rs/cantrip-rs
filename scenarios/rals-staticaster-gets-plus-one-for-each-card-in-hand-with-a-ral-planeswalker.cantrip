@@ -1,0 +1,67 @@
+# Ral's Staticaster {2}{U}{R}, 3/3 trample: "Whenever this creature attacks, if you control a Ral planeswalker, this creature
+# gets +1/+0 for each card in your hand until end of turn." Ral, Crackling Wit is cast on turn 1 from four Moxes and an
+# Island. Bot1 started with nine cards, so three Forests are in hand on turn 5: the Staticaster attacks as a 6/3 and Bot2 goes
+# from 20 to 14.
+
+[Bot1 Deck]
+Ral, Crackling Wit
+Ral's Staticaster
+Island
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Variant]
+Bot1: hand 9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ral, Crackling Wit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ral's Staticaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ral's Staticaster > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ral's Staticaster.Power = 6
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Ral's Staticaster.Power = 6
+Bot1.Battlefield.Ral's Staticaster.Toughness = 3
+Bot1.Battlefield.Ral's Staticaster.Keywords = Trample
