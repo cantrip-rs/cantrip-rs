@@ -1,0 +1,90 @@
+# Dennick, Pious Apparition investigates when creature cards are put into graveyards from anywhere. Lightning Bolt put
+# there after it resolves does nothing; Llanowar Elves and Savannah Lions discarded together make one Clue (CR 603.2c);
+# a third creature card that turn, from the library, makes none. On Bot2's turn a creature card put into Bot2's
+# graveyard makes the second Clue.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Careful Study
+Dennick, Pious Apprentice
+Island
+Careful Study
+Entomb
+Lightning Bolt
+Llanowar Elves
+Savannah Lions
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Entomb
+Island x10
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dennick, Pious Apprentice; Island)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Graveyard.Dennick, Pious Apprentice.Cast(Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dennick, Pious Apparition.Keywords = Flying
+? Bot1.Battlefield.Dennick, Pious Apparition.Transformed = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves; Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token.Token = true
+? Bot1.Battlefield.Clue Token#2 = (absent)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Clue Token#2 = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#2.Token = true
+Bot1.Battlefield.Clue Token#3 = (absent)
+Bot2.Battlefield.Clue Token = (absent)
+Bot1.Graveyard.Grizzly Bears.Power = 2
