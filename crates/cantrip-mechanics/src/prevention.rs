@@ -109,6 +109,35 @@ pub fn all_combat_damage_dealt_by_target_this_turn(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// The player the spell last had as a target (CR 601.2c), as recorded when it was cast or copied or its targets were changed
+/// (CR 115.7), so an effect can still tell who it was after the spell has left the stack. A spell resolves in the turn it is cast.
+fn player_targeted_by(q: &dyn Query, spell: ObjectId) -> Option<PlayerId> {
+    q.history().this_turn().iter().rev().find_map(|r| match r.event {
+        Event::BecameTarget { target: Target::Player(player), by, ability: false, .. } if by == spell => Some(player),
+        _ => None,
+    })
+}
+
+fn combat_by_creatures_target_player_controls(q: &dyn Query, _: &Asker, spell: ObjectId, d: &DamageEvent) -> bool {
+    d.combat && damage_by_a_creature(q, d) && player_targeted_by(q, spell) == Some(q.controller(d.source))
+}
+
+/// Combat damage (CR 510.2) dealt by creatures the player the resolving spell targeted controls (CR 615.1). It changes no object's
+/// characteristics, so it is asked as the damage would be dealt: a creature that came under that player's control later is
+/// one of them, and one they no longer control is not (CR 611.2c). Encircling Fissure prints it; the card gives its own words
+/// (`.text(..)`).
+pub const COMBAT_DAMAGE_BY_CREATURES_TARGET_PLAYER_CONTROLS: GrantedPreventionDef = GrantedPreventionDef { hint: "prevents all combat damage by that player's creatures", damage: "combat damage", of_it: None, applies: combat_by_creatures_target_player_controls, portion: None, then: None, gain_prevented: false, text: "" };
+
+/// "Prevent all combat damage that would be dealt this turn by creatures target opponent controls" (CR 615.1, 611.2a), for a spell
+/// whose first target is that player, if they are still a legal target (CR 608.2b). The card lists
+/// `COMBAT_DAMAGE_BY_CREATURES_TARGET_PLAYER_CONTROLS` first in its `granted_preventions`.
+pub fn all_combat_damage_by_target_players_creatures_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::targets::player(g, item, 0).is_some() {
+        this_turn(g, item, Target::None, 0, Shield::All);
+    }
+    Ok(())
+}
+
 /// "Prevent all damage that would be dealt by target creature this turn. That creature gets +0/+X until end of turn, where X is
 /// its mana value" (CR 615.1, 608.2h, 611.2a), for the creature the resolving ability or spell targeted in slot 0, if it is
 /// still a legal target (CR 608.2b): the prevention, then (CR 608.2c) the toughness. The card lists its prevention (all damage,

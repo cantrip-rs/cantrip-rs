@@ -20,6 +20,7 @@ pub mod bestow;
 pub mod boast;
 pub mod battle_cry;
 pub mod battlefront;
+pub mod awaken;
 pub mod backup;
 pub mod beam_me_up;
 pub mod dash;
