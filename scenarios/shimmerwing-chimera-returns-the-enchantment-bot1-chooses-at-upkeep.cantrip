@@ -1,0 +1,54 @@
+# Shimmerwing Chimera, "At the beginning of your upkeep, return up to one other target enchantment you control to its owner's hand."
+# Turn 1 Bot1 casts the Chimera for {3}{U}. Turn 3 Bot1 casts Pacifism on Bot2's Memnite (Bot1 controls the Aura). Turn 5 Bot1's upkeep
+# trigger targets Pacifism: it goes to Bot1's hand, the Memnite is free and the Chimera stays (it is not "other").
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Shimmerwing Chimera
+Pacifism
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shimmerwing Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pacifism = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Shimmerwing Chimera.Power = 3
+Bot2.Battlefield.Memnite.Tapped = false

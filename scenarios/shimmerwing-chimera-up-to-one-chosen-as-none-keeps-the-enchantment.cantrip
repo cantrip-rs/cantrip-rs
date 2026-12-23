@@ -1,0 +1,58 @@
+# Shimmerwing Chimera, "At the beginning of your upkeep, return up to one other target enchantment you control." Turn 3 Bot1 casts Pacifism
+# on Bot2's Memnite. On turn 5 Bot1's upkeep trigger has Pacifism as its one legal target, and Bot1 refuses the Memnite (not an enchantment),
+# and Bot1's own Island (not an enchantment), then chooses no target: Pacifism stays on the Memnite and the Chimera is not "other" (CR 601.2c, 115.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Shimmerwing Chimera
+Pacifism
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shimmerwing Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Island)
+! Bot1.Target(Bot1.Battlefield.Shimmerwing Chimera)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pacifism.Tapped = false
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Pacifism.Tapped = false
+Bot1.Battlefield.Shimmerwing Chimera.Power = 3
+Bot2.Battlefield.Memnite.Tapped = false
