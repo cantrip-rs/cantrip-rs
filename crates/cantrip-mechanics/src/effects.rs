@@ -131,6 +131,18 @@ pub fn enters_with_minus_one_counters<const N: i32>(_: &mut dyn Game, entering: 
     Ok(())
 }
 
+/// "This creature enters with `N` [kind] counters on it if you cast it from your hand" (CR 614.1c, 601.2a, 109.5), `KIND` a
+/// `CounterKind` as `usize`: the player it enters under the control of cast it, from their own hand
+/// (`history::you_cast_it_from_your_hand`). Put onto the battlefield any other way (reanimated, flickered, cast from exile, a
+/// graveyard or another player's hand, CR 400.3), it enters without them. Myojin of Cleansing Fire, Myojin of Infinite Rage and Myojin of
+/// Night's Reach (one divinity counter) and Patched Plaything (two -1/-1 counters) print it.
+pub fn enters_with_counters_if_cast_from_your_hand<const KIND: usize, const N: i32>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    if crate::history::you_cast_it_from_your_hand(g, entering.object, entering.controller) {
+        entering.counters[KIND] += N;
+    }
+    Ok(())
+}
+
 /// "Remove a -1/-1 counter from this creature" (CR 122.1): nothing from one that has left the battlefield or has none by now
 /// (CR 603.4, 608.2b). Moonshadow, Encumbered Reejerey and Reluctant Dounguard print it as a triggered ability's effect.
 pub fn remove_a_minus_one_counter_from_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

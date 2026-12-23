@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::{plus_pt, your_creatures};
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{copy, targets};
 use cantrip_oracle as oracle;
 
 /// "an enchantment source": the types of the source a copied ability may come from.
@@ -12,19 +12,11 @@ fn other_enchantment_creatures_you_control(q: &dyn LayerQuery, source: ObjectId,
     affected != source && so_far.is(CardType::Enchantment) && your_creatures(q, source, affected, so_far)
 }
 
-/// "Copy target activated or triggered ability you control from an enchantment source. You may choose new targets for the copy."
-/// (CR 707.10, 707.10c) The copy is neither activated nor triggered; its only target no longer legal, the ability does not
-/// resolve at all (CR 608.2b).
-fn copy_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.copy_ability(item.target(0), item.controller, true)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     statics: &[static_ability(Layer::PtModify, other_enchantment_creatures_you_control, plus_pt::<1, 1>, "Other enchantment creatures you control get +1/+1.")],
     abilities: &[ability(
         cost("{G}, {T}"),
-        copy_it,
+        copy::copy_target_ability,
         "{G}, {T}: Copy target activated or triggered ability you control from an enchantment source. You may choose new targets for the copy.",
     )
     .targets(&[target(targets::your_ability_from_a_source_of_types::<ENCHANTMENT_SOURCE>)])],

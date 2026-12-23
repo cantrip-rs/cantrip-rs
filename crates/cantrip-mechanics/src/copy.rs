@@ -288,7 +288,23 @@ pub fn exile_first_target_creature_card_and_create_token_copy_except_its_a(
 /// wanted, stays in exile, where it ceases to exist (CR 707.10a, 704.5e). Paradigm's recurring copy and Shiko, Paragon of the Way
 /// print it.
 pub fn may_cast_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<(), Suspend> {
-    let Some(copy) = g.create_copy_in_exile(of, player) else { return Ok(()) };
+    match g.create_copy_in_exile(of, player) {
+        Some(copy) => may_cast_this_copy_without_paying(g, player, copy),
+        None => Ok(()),
+    }
+}
+
+/// "Create a copy of the card with [a name]. You may cast the copy without paying its mana cost" (CR 707.12):
+/// `may_cast_a_copy_without_paying` for a card known by its name alone, wherever a card of that name is, if anywhere. Magar of the
+/// Magic Strings prints it.
+pub fn may_cast_a_copy_of_card_without_paying(g: &mut dyn Game, player: PlayerId, card: CardId) -> Result<(), Suspend> {
+    match g.create_copy_of_card_in_exile(card, player) {
+        Some(copy) => may_cast_this_copy_without_paying(g, player, copy),
+        None => Ok(()),
+    }
+}
+
+fn may_cast_this_copy_without_paying(g: &mut dyn Game, player: PlayerId, copy: ObjectId) -> Result<(), Suspend> {
     if g.could_cast_during_resolution_by(copy, player) && g.ask(player, RequestKind::May { source: copy, purpose: Purpose::CastCopyFree })? == Answer::Yes {
         g.cast_during_resolution_as(copy, CastTerms { instead: Some(ManaCost::ZERO), caster: Some(player), ..CastTerms::default() })?;
     }
@@ -401,14 +417,36 @@ pub fn create_token_copy_with_haste_sacrificed_at_end_step(g: &mut dyn Game, ite
     Ok(())
 }
 
+/// "Create a token that's a copy of [the first target]. It gains haste. Sacrifice it at the beginning of the next end step." as an
+/// ability's whole effect (`create_token_copy_with_haste_sacrificed_at_end_step`, the haste with no duration, the delayed ability the
+/// card's first): the target's copiable values as the ability resolves; nothing if the target is no longer legal (CR 608.2b). Chrome
+/// Dome and Orthion, Hero of Lavabrink print it.
+pub fn create_copy_of_target_with_haste_sacrificed_at_end_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let values = g.copiable_values(target);
+    create_token_copy_with_haste_sacrificed_at_end_step(g, item, values, Duration::Indefinite, 0)
+}
+
 /// "Create a token that's a copy of [it][, except ...]. It gains haste[ until end of turn]." (CR 707.2, 707.9b, 613.1f, 611.2a): the
 /// token has the copiable `values`, and its haste is a separate effect on the token lasting `haste`, not a copiable value. Each
 /// sentence ends where the text's does (CR 608.2c). The tokens made (a replacement may make more), for what the rest of the text does
 /// to them. Chrome Dome, Blastoneuron, Esper Terra, Gray and Adira, Forever Joined, Helm of the Host and Molten Duplication print it.
 pub fn create_token_copy_with_haste(g: &mut dyn Game, item: &StackItem, values: Copiable, haste: Duration) -> Result<Vec<ObjectId>, Suspend> {
-    let tokens = g.create_token_copies_of(values, item.controller, 1)?;
+    create_token_copies_with_haste(g, item, values, haste, 1)
+}
+
+/// `create_token_copy_with_haste` making `count` tokens, all at once: "Create five tokens that are copies of [it]. They gain haste."
+/// Orthion, Hero of Lavabrink prints it.
+pub fn create_token_copies_with_haste(
+    g: &mut dyn Game,
+    item: &StackItem,
+    values: Copiable,
+    haste: Duration,
+    count: u32,
+) -> Result<Vec<ObjectId>, Suspend> {
+    let tokens = g.create_token_copies_of(values, item.controller, count)?;
     g.end_sentence();
-    // "That token gains haste" is one instruction, applying to every token made (CR 608.2c).
+    // "That token gains haste" and "They gain haste" are one instruction, applying to every token made (CR 608.2c).
     g.one_instruction(&mut |g| {
         for &token in &tokens {
             g.add_effect(item.object, token, EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste])), haste);
@@ -466,6 +504,22 @@ pub fn copy_the_cast_spell_times(g: &mut dyn Game, item: &StackItem, times: u32)
     for _ in 0..times {
         copy_the_cast_spell(g, item)?;
     }
+    Ok(())
+}
+
+/// "Copy target [activated or triggered] ability [...]. You may choose new targets for the copy." (CR 707.10, 707.10c) for a spell or
+/// ability whose target 0 is the ability: the copy is neither activated nor triggered. With the ability no longer there it does nothing (CR
+/// 608.2b). Strionic Resonator, Virtue of Knowledge and Weaver of Harmony print it.
+pub fn copy_target_ability(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.copy_ability(item.target(0), item.controller, true)?;
+    Ok(())
+}
+
+/// "Copy that ability. You may choose new targets for the copy." (CR 707.10, 707.10c) for a trigger about the ability that was activated
+/// (`Fired::about`, `triggers::activated_ability_on_stack`): it is copied as it last was on the stack if it has left it. Pit Automaton,
+/// The Enigma Jewel and Dynaheir, Invoker Adept print it.
+pub fn copy_the_activated_ability(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.copy_ability(item.subject, item.controller, true)?;
     Ok(())
 }
 

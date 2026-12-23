@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::copy;
 use cantrip_mechanics::triggers::{activated_ability_on_stack, activation};
 use cantrip_mechanics::delayed;
 use cantrip_oracle as oracle;
@@ -13,16 +14,9 @@ fn you_activate_an_exhaust_ability_that_isnt_a_mana_ability(q: &dyn Query, me: &
     Fired::about(activated_ability_on_stack(q, event)?)
 }
 
-/// "Copy it. You may choose new targets for the copy." (CR 707.10, 707.10c) The ability the trigger is about, copied even if
-/// it has left the stack (as it last was there).
-fn copy_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.copy_ability(item.subject, item.controller, true)?;
-    Ok(())
-}
-
 const COPY_IT: AbilityDef = triggered(
     when_asked(EventMask::ABILITY_ACTIVATED, you_activate_an_exhaust_ability_that_isnt_a_mana_ability),
-    copy_it,
+    copy::copy_the_activated_ability,
     "When you next activate an exhaust ability that isn't a mana ability this turn, copy it. You may choose new targets for the copy.",
 );
 

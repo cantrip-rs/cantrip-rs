@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::{activated_ability_on_stack, activation, THIS_ENTERS};
-use cantrip_mechanics::{targets, tokens};
+use cantrip_mechanics::{copy, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Whenever you activate an ability that targets a creature or player" (CR 602.2, 603.2, 115.1): an ability this ability's
@@ -20,13 +20,6 @@ fn you_activate_an_ability_that_targets_a_creature_or_player(q: &dyn Query, me: 
     if creature_or_player { Fired::about(ability) } else { None }
 }
 
-/// "Copy that ability. You may choose new targets for the copy." (CR 707.10, 707.10c) The ability the trigger is about, copied even
-/// if it has left the stack (as it last was there).
-fn copy_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.copy_ability(item.subject, item.controller, true)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -36,7 +29,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             when_asked(EventMask::ABILITY_ACTIVATED, you_activate_an_ability_that_targets_a_creature_or_player),
-            copy_it,
+            copy::copy_the_activated_ability,
             "Whenever you activate an ability that targets a creature or player, copy that ability. You may choose new targets for the copy.",
         ),
     ],

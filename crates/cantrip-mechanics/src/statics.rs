@@ -1156,6 +1156,13 @@ pub fn itself_with_plus_one_counters<const N: u32>(q: &dyn LayerQuery, source: O
     source == affected && q.state().obj(source).counters(CounterKind::PlusOne) >= N as _
 }
 
+/// "As long as it has a [kind] counter on it" (CR 122.1, 604.1), `KIND` a `CounterKind` as `usize`: asked again whenever
+/// characteristics are computed. Myojin of Cleansing Fire, Myojin of Infinite Rage and Myojin of Night's Reach (divinity) and Thunderblust
+/// (-1/-1) print it.
+pub fn itself_with_a_counter_of_kind<const KIND: usize>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    source == affected && q.state().obj(source).counters(CounterKind::ALL[KIND]) > 0
+}
+
 /// "This creature ... as long as it's untapped" (CR 604.1): Giant Tortoise and Illusion Spinners.
 pub fn itself_while_untapped(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     source == affected && !q.state().obj(source).tapped

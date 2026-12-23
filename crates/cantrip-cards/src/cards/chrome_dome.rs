@@ -8,16 +8,6 @@ fn another_artifact_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool
     (targets::ARTIFACT_YOU_CONTROL.filter)(q, asker, t) && t != Target::Object(asker.source)
 }
 
-/// "Create a token that's a copy of another target artifact you control. That token gains haste. Sacrifice it at the beginning
-/// of the next end step" (CR 707.2, 613.1f, 603.7): the token copies exactly what was printed (the rulings), so its haste is an
-/// effect on the token, not a copiable value a copy of it would copy (CR 707.2); the copy's "enters" abilities trigger and a
-/// copied X is 0.
-fn copy_with_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(target);
-    copy::create_token_copy_with_haste_sacrificed_at_end_step(g, item, values, Duration::Indefinite, 0)
-}
-
 pub static CARD: CardDef = CardDef {
     statics: &[static_ability(
         Layer::PtModify,
@@ -27,7 +17,7 @@ pub static CARD: CardDef = CardDef {
     )],
     abilities: &[ability(
         cost("{5}"),
-        copy_with_haste,
+        copy::create_copy_of_target_with_haste_sacrificed_at_end_step,
         "{5}: Create a token that's a copy of another target artifact you control. That token gains haste. Sacrifice it at the beginning of the next end step.",
     )
     .targets(&[target(another_artifact_you_control)])],
