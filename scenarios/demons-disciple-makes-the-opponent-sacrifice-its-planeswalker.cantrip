@@ -1,0 +1,53 @@
+# Demon's Disciple {2}{B}, 3/1: "When this creature enters, each player sacrifices a creature or planeswalker of their choice." Bot2 has no creature,
+# only Chandra, Acolyte of Flame (a planeswalker), so Chandra is the one permanent it can sacrifice and it goes without a choice (CR 701.21a).
+# Bot1's Disciple is its only creature and goes too. A creature-only filter would leave Chandra on the battlefield.
+
+[Bot1 Deck]
+Swamp x3
+Demon's Disciple
+Swamp x20
+
+[Bot2 Deck]
+Chandra, Acolyte of Flame
+Mox Ruby
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Chandra, Acolyte of Flame.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon's Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Demon's Disciple = (absent)
+Bot2.Battlefield.Chandra, Acolyte of Flame = (absent)
+Bot2.Battlefield.Count = 3
