@@ -1,0 +1,62 @@
+# Graven Dominator enters: Bot2's Sengir Vampire (4/4) and Bot1's Ornithopter (0/2) become 1/1, the Dominator stays 4/4.
+# Giant Growth applies on top of the base (CR 613.4b, c). Shivan Dragon enters afterwards and is unaffected (CR 611.2c).
+# The next turn all is as before.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Graven Dominator
+Ornithopter
+Shivan Dragon
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Sengir Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sengir Vampire)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Graven Dominator.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sengir Vampire.Power = 1
+? Bot2.Battlefield.Sengir Vampire.Toughness = 1
+? Bot2.Battlefield.Sengir Vampire.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Power = 4
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Graven Dominator.Power = 4
+? Bot1.Battlefield.Graven Dominator.Toughness = 4
+? Bot1.Battlefield.Graven Dominator.Keywords = Flying
+? Bot1.Battlefield.Shivan Dragon.Power = 5
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Sengir Vampire.Power = 4
+Bot2.Battlefield.Sengir Vampire.Toughness = 4
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
