@@ -1,0 +1,11 @@
+{
+  "name": "M.O.D.O.K., Evil Intellect",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Artifact Creature — Villain",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever you draw your second card each turn, target opponent sacrifices a nontoken creature of their choice.",
+  "keywords": [
+    "Flying"
+  ]
+}
