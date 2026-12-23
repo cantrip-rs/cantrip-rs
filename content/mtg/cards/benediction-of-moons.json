@@ -1,0 +1,6 @@
+{
+  "name": "Benediction of Moons",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 1 life for each player.\nHaunt (When this spell card is put into a graveyard after resolving, exile it haunting target creature.)\nWhen the creature this card haunts dies, you gain 1 life for each player."
+}
