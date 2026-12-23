@@ -1,0 +1,74 @@
+# Selfless Cathar: "{1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn." Mox Ruby and Mox Emerald
+# make two mana but no {W}, so it is refused; no tap symbol is in the cost, so on the turn it enters it may be sacrificed for
+# {W}{W} from Black Lotus. The first Cathar pumps the second and Memnite; on turn 3 the second pumps Memnite alone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Selfless Cathar x2
+Black Lotus
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Selfless Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Selfless Cathar.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Selfless Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Selfless Cathar#1.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Selfless Cathar; Black Lotus
+? Bot1.Battlefield.Selfless Cathar.Power = 2
+? Bot1.Battlefield.Selfless Cathar.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Selfless Cathar.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

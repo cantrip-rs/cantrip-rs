@@ -1,0 +1,60 @@
+# Selfless Cathar (1/1, {W}): "{1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn."
+# On turn 1 the Cathar is cast and its ability is refused (the only Plains is tapped). On turn 3 two Plains pay for it:
+# the Cathar is sacrificed (it is in the graveyard, not pumped), Bot1's Ornithopter gets +1/+1, Bot2's Ornithopter does not.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Ornithopter
+Ornithopter
+Selfless Cathar
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Selfless Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Selfless Cathar.Power = 1
+! Bot1.Battlefield.Selfless Cathar.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Selfless Cathar.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Selfless Cathar.Power = 1
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
