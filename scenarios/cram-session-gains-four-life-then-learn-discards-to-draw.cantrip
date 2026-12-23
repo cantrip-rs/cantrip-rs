@@ -1,0 +1,31 @@
+# Cram Session (CR 119.3, 701.48a): "You gain 4 life": 20 -> 24. Cast on turn 1 with Mox Jet (B for the hybrid {B/G}) and Mox
+# Pearl (generic). Learn: Bot1 discards an Island and draws. Turn-1 casting: artifacts' mana abilities need no tap-untap wait.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Cram Session
+Island x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Cram Session.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+Bot1.Choose(Island)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Cram Session; Island
