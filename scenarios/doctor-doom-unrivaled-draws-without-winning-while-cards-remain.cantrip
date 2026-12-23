@@ -1,0 +1,32 @@
+# Doctor Doom, Unrivaled: the win needs an empty library. Bot1's deck has four cards left after the opening hand; turn 3's draw and the
+# ability's draw leave two, so nothing is won: Bot1 is at 19 (one life lost to the draw) and the library holds 2 cards. The
+# game goes on: Bot2 plays an Island on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Doctor Doom, Unrivaled
+Swamp x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Doctor Doom, Unrivaled.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Doctor Doom, Unrivaled.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 2
+? Bot1.Life = 19
+? Bot2.Life = 20
+? Bot1.Battlefield.Doctor Doom, Unrivaled.Keywords = Lifelink
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Count = 1
