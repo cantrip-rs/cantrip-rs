@@ -1,0 +1,37 @@
+# Blighted Burgeoning ({2}{G}: Forest, Mox Pearl, Mox Emerald) is cast on Bot1's own Forest on turn 3. Its enters trigger incubates 2 for the
+# Aura's controller, and the Aura stays attached to the Forest.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Emerald
+Blighted Burgeoning
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blighted Burgeoning.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Blighted Burgeoning.AttachedTo = Forest
