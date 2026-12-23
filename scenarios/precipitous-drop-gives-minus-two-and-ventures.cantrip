@@ -1,0 +1,36 @@
+# Precipitous Drop on Bot2's Craw Wurm (6/4): it enters, Bot1 ventures, and with no dungeon completed the Wurm is 4/2. A
+# Mox, no creature, can't be enchanted.
+
+[Bot1 Deck]
+Black Lotus
+Precipitous Drop
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Craw Wurm
+Mox Pearl
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Precipitous Drop.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Hand.Precipitous Drop.Cast(Bot2.Battlefield.Craw Wurm)
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Craw Wurm.Power = 4
+Bot2.Battlefield.Craw Wurm.Toughness = 2
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
