@@ -1,0 +1,36 @@
+# Runed Halo: "enchanted by anything with that name". Bot2's Curse of Predation is attached to Bot1; once Bot1's Halo names it, the Aura is put
+# into its owner's graveyard (CR 702.16c, 704.5m).
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Pearl
+Runed Halo
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Curse of Predation
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Curse of Predation.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Curse of Predation
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Runed Halo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Curse of Predation)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Curse of Predation; Black Lotus
