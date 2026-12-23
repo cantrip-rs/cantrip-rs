@@ -1,0 +1,32 @@
+# Opal Lake Gatekeepers: "When this creature enters, if you control two or more Gates, you may draw a card." Azorius Guildgate on turn 1 and
+# Dimir Guildgate on turn 3 make two Gates when it enters on turn 3. Bot1 accepts. Opal is not a Gate itself. Mox Sapphire and Black Lotus
+# (kept from turn 1) pay {3}{U}. Bot1 skips its first draw in a two-player game, so the first draw is the Dimir Guildgate on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Azorius Guildgate
+Opal Lake Gatekeepers
+Island x3
+Dimir Guildgate
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Azorius Guildgate.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dimir Guildgate.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opal Lake Gatekeepers.Cast
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand.Count = 4

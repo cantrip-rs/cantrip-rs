@@ -1,0 +1,46 @@
+# Opal Lake Gatekeepers: "if you control two or more Gates" is asked again as the trigger resolves (CR 603.4). Bot1 controls
+# two as it enters; Boomerang returns one with the trigger on the stack, so Bot1 is not offered the draw.
+
+[Bot1 Deck]
+Opal Lake Gatekeepers
+Boomerang
+Azorius Guildgate
+Dimir Guildgate
+Black Lotus
+Black Lotus
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dimir Guildgate.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opal Lake Gatekeepers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Dimir Guildgate)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand = Dimir Guildgate; Forest

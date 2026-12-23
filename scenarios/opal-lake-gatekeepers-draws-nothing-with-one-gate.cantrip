@@ -1,0 +1,32 @@
+# Opal Lake Gatekeepers: "When this creature enters, if you control two or more Gates, you may draw a card." Only Azorius Guildgate
+# (a Gate) is controlled when it enters, so the intervening "if" is false and no trigger goes on the stack. Mox Sapphire and Black Lotus
+# pay {3}{U}. Opening hand: Mox, Lotus, Azorius Guildgate, Opal, Island x3. Once Opal has resolved the stack must be empty: a wrong
+# trigger would be on the stack then. The turn 3 draw adds the only card: four.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Azorius Guildgate
+Opal Lake Gatekeepers
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opal Lake Gatekeepers.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 4
