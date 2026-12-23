@@ -412,6 +412,7 @@ mod tests {
             "Lizard, Connors's Curse | Lizard Formula | label",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
             "Quistis Trepe | Blue Magic | label",
+            "Red Death, Shipwrecker | Alluring Eyes | label",
             "Restoration Magic | {0} | rules text",
             "Restoration Magic | {1} | rules text",
             "Restoration Magic | {3}{W} | rules text",
