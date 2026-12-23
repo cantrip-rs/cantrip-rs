@@ -1,0 +1,36 @@
+# Howltooth Hollow hides Mox Ruby (hideaway 4, CR 702.75a) and enters tapped. Its {B}, {T} ability is activated as usual, but its
+# "You may play ... if each player has no cards in hand" is checked on resolution (CR 608.2c): both players still hold cards on turn 3,
+# so the cost is paid (the Swamp's B and the Hollow's tap) and nothing is played; Mox Ruby stays exiled and no prompt appears.
+[Bot1 Deck]
+Howltooth Hollow
+Swamp
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Howltooth Hollow.Play
+Bot1.Arrange(Mox Ruby | Island; Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Howltooth Hollow.Activate(Ability: You may play)
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Howltooth Hollow.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = true
+Exile.Count = 1
