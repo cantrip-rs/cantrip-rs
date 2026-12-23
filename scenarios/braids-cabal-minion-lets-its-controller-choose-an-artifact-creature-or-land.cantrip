@@ -1,0 +1,36 @@
+# At Bot1's upkeep on turn 3 Bot1 controls Braids, a Forest, a Mox Jet and Glorious Anthem. The enchantment is none of the
+# three kinds and is refused; Bot1 chooses the Mox Jet of the other three.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Braids, Cabal Minion
+Glorious Anthem
+Mox Jet
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Braids, Cabal Minion.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Glorious Anthem)
+Bot1.Choose(Mox Jet)
+
+[Expect]
+Bot1.Battlefield = Braids, Cabal Minion; Forest; Glorious Anthem
+Bot1.Graveyard = Mox Jet; Black Lotus; Black Lotus; Black Lotus
