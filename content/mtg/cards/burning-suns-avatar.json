@@ -1,0 +1,8 @@
+{
+  "name": "Burning Sun's Avatar",
+  "manaCost": "{3}{R}{R}{R}",
+  "type": "Creature — Dinosaur Avatar",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When this creature enters, it deals 3 damage to target opponent or planeswalker and 3 damage to up to one target creature."
+}
