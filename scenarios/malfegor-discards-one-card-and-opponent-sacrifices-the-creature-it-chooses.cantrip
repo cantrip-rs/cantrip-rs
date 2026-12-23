@@ -1,0 +1,63 @@
+# Malfegor {2}{B}{B}{R}{R} 6/6 Flying legendary: "When Malfegor enters, discard your hand. Each opponent sacrifices a creature of their choice for each
+# card discarded this way." Bot1 holds exactly one card, an Island, when it casts Malfegor, so it discards one (CR 701.9, 701.21a). Bot2 has a
+# Grizzly Bears and an Ornithopter and chooses to sacrifice the Bears, a non-artifact creature, so the Ornithopter stays. A single discard still
+# makes the opponent sacrifice (the discard count is not compared with one).
+
+[Bot1 Deck]
+Swamp x2
+Mountain x4
+Malfegor
+Ornithopter x4
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Malfegor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Malfegor.Power = 6
+Bot1.Hand.Count = 0
+Bot2.Battlefield.Count = 3
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0

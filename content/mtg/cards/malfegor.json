@@ -1,0 +1,11 @@
+{
+  "name": "Malfegor",
+  "manaCost": "{2}{B}{B}{R}{R}",
+  "type": "Legendary Creature — Demon Dragon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nWhen Malfegor enters, discard your hand. Each opponent sacrifices a creature of their choice for each card discarded this way.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,65 @@
+# Malfegor {2}{B}{B}{R}{R} 6/6 Flying: "When Malfegor enters, discard your hand. Each opponent sacrifices a creature of their choice for each card
+# discarded this way." Bot1 keeps its hand down to Malfegor alone: each turn it draws a Mox Pearl, casts it for free, and plays a land, so
+# the hand is empty once Malfegor is cast on turn 7. Nothing is discarded, so Bot2 sacrifices nothing and is not asked to choose (CR 701.9a,
+# 701.21a). The Grizzly Bears stays, and the opponent gets no pending choice that would block its later passes.
+
+[Bot1 Deck]
+Swamp x2
+Mountain x2
+Mox Jet
+Mox Ruby
+Malfegor
+Mox Pearl x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Malfegor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Malfegor.Power = 6
+Bot1.Hand.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 20

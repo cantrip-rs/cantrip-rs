@@ -1,0 +1,50 @@
+# Malfegor {2}{B}{B}{R}{R} 6/6 Flying legendary: "When Malfegor enters, discard your hand. Each opponent sacrifices a creature of their choice for each card discarded this way."
+# Bot1 holds five Islands when it casts Malfegor, so it discards five and Bot2, with seven Ornithopters, sacrifices five of its choice (CR 701.9, 701.21a).
+
+[Bot1 Deck]
+Swamp x2
+Mountain x4
+Malfegor
+Island x20
+
+[Bot2 Deck]
+Ornithopter x7
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Malfegor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter#1; Ornithopter#2; Ornithopter#3; Ornithopter#4; Ornithopter#5)
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot2.Battlefield.Count = 2
