@@ -1,0 +1,75 @@
+# Carnage Altar: "{3}, Sacrifice a creature: Draw a card." (CR 602.2b, 701.21a) {C}{C} is too little. Bot2's creature and Bot1's
+# Mox, no creature, may not be sacrificed. With no {T} in the cost it is activated twice in one turn; with no creature left it can't
+# be paid.
+
+[Bot1 Deck]
+Carnage Altar
+Black Lotus
+Sol Ring
+Mox Pearl
+Memnite
+Ornithopter
+Black Lotus
+Black Lotus
+Storm Crow
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Carnage Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Carnage Altar.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Carnage Altar.Activate
+! Bot1.Choose(Phyrexian Walker)
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Carnage Altar.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Black Lotus; Grizzly Bears; Storm Crow
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Carnage Altar.Activate(Cost: short)
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Storm Crow
+Bot1.Graveyard = Black Lotus; Ornithopter; Black Lotus; Memnite; Black Lotus
+Bot1.Battlefield.Carnage Altar.Tapped = False
