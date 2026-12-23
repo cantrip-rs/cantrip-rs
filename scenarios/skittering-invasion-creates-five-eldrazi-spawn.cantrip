@@ -1,0 +1,50 @@
+# Skittering Invasion {7}: Bot1 pays on turn 1 with Black Lotus's three red and four Moxes. Five 0/1 Eldrazi Spawn tokens are created
+# (CR 111.1), and each has "Sacrifice this token: Add {C}": Bot1 sacrifices one, and {C} is in its pool.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Skittering Invasion
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skittering Invasion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 9
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token#1.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Eldrazi Spawn Token; Eldrazi Spawn Token; Eldrazi Spawn Token; Eldrazi Spawn Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Skittering Invasion; Black Lotus
+Bot1.Hand = Island
