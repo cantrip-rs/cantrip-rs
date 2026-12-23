@@ -1,0 +1,55 @@
+# Thrull Parasite: "{T}, Pay 2 life: Remove a counter from target nonland permanent." Turn 1, Bot1 casts Walking Ballista with X 2 (two
+# +1/+1 counters) and Thrull Parasite from Black Lotus and three Moxen; the one red left in the pool is the sixth mana. Turn 3, Thrull taps and pays 2 life to remove one counter from the
+# Ballista: it keeps one counter, and Bot1 goes from 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Walking Ballista
+Thrull Parasite
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thrull Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thrull Parasite.Activate(Bot1.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Thrull Parasite.Tapped = true
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Stack.Count = 0

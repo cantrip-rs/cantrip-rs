@@ -1,0 +1,45 @@
+# Thrull Parasite's extort is a "may" (CR 702.101a): the same turn 3 cast of Mox Pearl, with extort declined. Bot1 pays nothing, so
+# Bot2 stays at 20 and Bot1 stays at 20, and the Mox resolves with no extort trigger left on the stack.
+
+[Bot1 Deck]
+Swamp
+Thrull Parasite
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thrull Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Stack.Count = 0

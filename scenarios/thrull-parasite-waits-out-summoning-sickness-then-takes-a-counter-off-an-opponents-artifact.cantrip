@@ -1,0 +1,48 @@
+# Thrull Parasite's {T} can't be paid the turn it arrives (CR 302.6), with Bot2's Everflowing Chalice, a legal target,
+# on the battlefield. On turn 5 it can: "nonland permanent" is any player's and of any other type, so the Chalice loses
+# its charge counter and Bot1 pays 2 life (20 to 18).
+
+[Bot1 Deck]
+Swamp
+Thrull Parasite
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Everflowing Chalice
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thrull Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thrull Parasite.Activate(Bot2.Battlefield.Everflowing Chalice; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Thrull Parasite.Activate(Bot2.Battlefield.Everflowing Chalice)
+? Bot1.Life = 18
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = (absent)
+Bot1.Battlefield.Thrull Parasite.Tapped = true
+Stack.Count = 0
