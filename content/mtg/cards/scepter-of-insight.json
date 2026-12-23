@@ -1,0 +1,6 @@
+{
+  "name": "Scepter of Insight",
+  "manaCost": "{1}{U}{U}",
+  "type": "Artifact",
+  "oracleText": "{3}{U}, {T}: Draw a card."
+}
