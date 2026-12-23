@@ -1,0 +1,8 @@
+{
+  "name": "Silhana Wayfinder",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, look at the top four cards of your library. You may reveal a creature or land card from among them and put it on top of your library. Put the rest on the bottom of your library in a random order."
+}
