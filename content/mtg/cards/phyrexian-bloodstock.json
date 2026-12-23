@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Bloodstock",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Phyrexian Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature leaves the battlefield, destroy target white creature. It can't be regenerated."
+}
