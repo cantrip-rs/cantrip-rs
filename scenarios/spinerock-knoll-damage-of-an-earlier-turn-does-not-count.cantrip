@@ -1,0 +1,43 @@
+# Spinerock Knoll (CR 608.2h): "dealt 7 or more damage this turn". Bot2 took 5 on turn 1 and takes 2 on turn 3: 7 in all, but not in one turn, so the ability
+# resolves and offers nothing.
+
+[Bot1 Deck]
+Spinerock Knoll
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Shock
+Lightning Bolt
+Shock
+Serra Angel
+Island x3
+Mountain
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Spinerock Knoll.Play
+Bot1.Arrange(Serra Angel | Island; Island; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Spinerock Knoll.Activate(Ability: You may play)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Exile.Count = 1
+Bot1.Battlefield.Spinerock Knoll.Tapped = true

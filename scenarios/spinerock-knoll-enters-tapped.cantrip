@@ -1,0 +1,28 @@
+# Spinerock Knoll enters tapped (CR 614.1d) and hides Mox Ruby (hideaway 4, CR 702.75a). Straight after it is played on turn 1 it is
+# tapped and the Mox Ruby is exiled.
+[Bot1 Deck]
+Spinerock Knoll
+Forest
+Mountain
+Island
+Island
+Island
+Island
+Mox Ruby
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spinerock Knoll.Play
+Bot1.Arrange(Mox Ruby | Island; Island; Island)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Spinerock Knoll.Tapped = true
+Exile.Count = 1
