@@ -1,0 +1,38 @@
+# Firebird, Blazing Ranger (1/3): "where X is Firebird's power". With the attack trigger on the stack, Bot2 gives Firebird -4/-0
+# with Depower, which costs {U} on an attacking creature. Firebird's power is -3 as the ability resolves, so X is 0 (CR 107.1b)
+# and Memnite stays 1/1. Only Memnite deals damage: 20 - 1 = 19.
+
+[Bot1 Deck]
+Black Lotus
+Firebird, Blazing Ranger
+Memnite
+Plains x21
+
+[Bot2 Deck]
+Island
+Depower
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firebird, Blazing Ranger.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Firebird, Blazing Ranger > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Depower.Cast(Bot1.Battlefield.Firebird, Blazing Ranger)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Firebird, Blazing Ranger.Power = -3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

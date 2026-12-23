@@ -1,0 +1,11 @@
+{
+  "name": "Firebird, Blazing Ranger",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Human Ranger Hero",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever Firebird attacks, other attacking creatures get +X/+0 until end of turn, where X is Firebird's power.",
+  "keywords": [
+    "Flying"
+  ]
+}
