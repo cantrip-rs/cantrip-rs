@@ -1,0 +1,8 @@
+{
+  "name": "Apprentice Necromancer",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice it."
+}
