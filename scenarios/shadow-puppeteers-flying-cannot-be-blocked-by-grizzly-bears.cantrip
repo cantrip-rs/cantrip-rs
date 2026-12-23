@@ -1,0 +1,40 @@
+# Shadow Puppeteers has flying (CR 702.9b): Grizzly Bears cannot block it, so its 4 damage goes through (Bot2 from 20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Shadow Puppeteers
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shadow Puppeteers.Cast
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shadow Puppeteers > Bot2)
+! Bot2.Block(Grizzly Bears > Shadow Puppeteers)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

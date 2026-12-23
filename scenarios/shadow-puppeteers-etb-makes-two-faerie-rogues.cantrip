@@ -1,0 +1,27 @@
+# Shadow Puppeteers enters and creates two 1/1 Faerie Rogue tokens with flying (CR 603.6a, 111.1, 111.4).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Shadow Puppeteers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shadow Puppeteers.Cast
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+? Bot1.Battlefield.Faerie Rogue Token#1.Power = 1
+? Bot1.Battlefield.Faerie Rogue Token#2.Power = 1
+? Bot1.Battlefield.Faerie Rogue Token#3 = (absent)

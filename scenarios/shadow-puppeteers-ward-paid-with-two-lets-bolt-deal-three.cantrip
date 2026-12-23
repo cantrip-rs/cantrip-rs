@@ -1,0 +1,41 @@
+# Ward {2} (CR 702.21a): Bot2 pays {2} from the Black Lotus mana it still has, so the Lightning Bolt resolves and deals 3 to the 4/4
+# Shadow Puppeteers, which survives. With ward {3} the two mana would not pay and the Bolt would be countered.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Shadow Puppeteers
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shadow Puppeteers.Cast
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shadow Puppeteers)
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Shadow Puppeteers.Damage = 3
+
+[Expect]
+Bot1.Battlefield.Shadow Puppeteers.Damage = 3
+Bot2.Life = 20

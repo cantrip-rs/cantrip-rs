@@ -1,0 +1,37 @@
+# Ward {2} (CR 702.21a): Bot2's Lightning Bolt at Shadow Puppeteers is countered when Bot2 does not pay {2}, so the Puppeteers takes no
+# damage and stays on the battlefield. Without the ward the Bolt would resolve for 3 damage on the Puppeteers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Shadow Puppeteers
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shadow Puppeteers.Cast
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shadow Puppeteers)
+Bot2.Pass
+Bot2.Decline
+? Bot2.Graveyard.Count = 1
+? Bot1.Battlefield.Shadow Puppeteers.Damage = 0
+
+[Expect]
+Bot1.Battlefield.Shadow Puppeteers.Damage = 0
+Bot2.Life = 20
