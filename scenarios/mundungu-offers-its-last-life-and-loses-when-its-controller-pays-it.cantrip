@@ -1,0 +1,44 @@
+# Mundungu's {T} counters Bot2's Lightning Bolt unless its controller pays {1} and 1 life (CR 118.12, 119.4). Bot2 is at 1 life, so the
+# payment is offered (CR 119.4: a player can pay life equal to their life total). Bot2 pays {1} and its last life, drops to 0, and loses
+# (CR 704.5a) before the Bolt would resolve.
+
+[Life]
+Bot2: 1
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mundungu
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mundungu.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mundungu.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+
+[Expect]
+Result = Bot1 won
