@@ -1,0 +1,55 @@
+# The token Ghastly Mimicry makes of a legendary creature is legendary too, only a Spirit in addition: Bot1 keeps the
+# original by the legend rule (CR 704.5j) and never has two.
+
+[Bot1 Deck]
+Plains
+Gleemox x3
+Black Lotus
+Entomb
+Isamaru, Hound of Konda
+Mirrorhall Mimic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mirrorhall Mimic)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Mirrorhall Mimic.Cast(Isamaru, Hound of Konda; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Supertypes = Legendary
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Subtypes = Dog; Spirit
+Bot1.Choose(Isamaru, Hound of Konda#1)
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda#2 = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.Token = (absent)
+Bot1.Battlefield.Ghastly Mimicry.AttachedTo = Isamaru, Hound of Konda
