@@ -1,0 +1,39 @@
+# Full Flowering with X = 0 costs {G} alone (CR 107.3a). Populate happens zero times, so Bot1 is not asked which of its two Goblin Tokens
+# to copy and no token is made.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Dragon Fodder
+Full Flowering
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Full Flowering.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Goblin Token#3 = (absent)
+Bot1.Graveyard = Full Flowering; Dragon Fodder
