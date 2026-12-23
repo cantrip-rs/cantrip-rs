@@ -1,0 +1,53 @@
+# Inscribed Tablet: "{1}, {T}, Sacrifice this artifact: Reveal the top five cards of your library. Put a land card from among them
+# into your hand and the rest on the bottom of your library in a random order." (CR 701.20a) Taking none, a nonland card or both
+# lands is refused; the fifth card, Island, is taken and no card is drawn. The sixth, Savannah Lions, is on top afterwards: Bot1
+# draws it on turn 3.
+
+[Bot1 Deck]
+Inscribed Tablet
+Mox Pearl
+Mox Ruby
+Memnite
+Swamp
+Plains
+Mountain
+Storm Crow
+Forest
+Watchwolf
+Eager Cadet
+Island
+Savannah Lions
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inscribed Tablet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Inscribed Tablet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Storm Crow)
+! Bot1.Choose(Forest; Island)
+Bot1.Choose(Island)
+? Bot1.Hand = Island; Memnite; Mountain; Plains; Swamp
+? Bot1.Revealed = Eager Cadet; Forest; Island; Storm Crow; Watchwolf
+? Bot1.Library.Count = 6
+? Bot1.Library.Top = Savannah Lions
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Memnite; Mountain; Plains; Savannah Lions; Swamp
+LeftBattlefield = Inscribed Tablet (tapped)
