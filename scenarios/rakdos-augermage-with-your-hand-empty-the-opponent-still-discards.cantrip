@@ -1,0 +1,41 @@
+# Rakdos Augermage with Bot1's hand empty: there is nothing for Bot2 to choose, and the second half goes on as printed: Bot2
+# reveals its hand and discards the card Bot1 chooses.
+[Bot1 Deck]
+Rakdos Augermage
+Black Lotus
+Mox Ruby
+Memnite
+Ornithopter
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Augermage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand =
+Bot1.Battlefield.Rakdos Augermage.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Unsummon)
+? Bot2.Graveyard = Unsummon
+? Bot1.Graveyard = Black Lotus

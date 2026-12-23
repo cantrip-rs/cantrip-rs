@@ -1,0 +1,40 @@
+# In a game of three Rakdos Augermage's "target opponent" is a choice: Bot1 itself is refused, and with Bot3 as the target it is
+# Bot3 that chooses Bot1's card and discards in turn. Bot2 keeps its hand.
+[Bot1 Deck]
+Rakdos Augermage
+Black Lotus
+Mox Ruby
+Shock
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Augermage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Rakdos Augermage.Activate(Bot1)
+Bot1.Battlefield.Rakdos Augermage.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Shock)
+Bot1.Choose(Ornithopter)
+? Bot1.Graveyard = Shock; Black Lotus
+? Bot3.Graveyard = Ornithopter
+? Bot2.Graveyard =
+? Turn = 4

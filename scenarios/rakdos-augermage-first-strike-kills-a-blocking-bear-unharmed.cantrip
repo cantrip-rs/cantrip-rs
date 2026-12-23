@@ -1,0 +1,32 @@
+# Rakdos Augermage, 3/2 with first strike, attacks and Grizzly Bears, 2/2, blocks: the Bears die in the first damage step and
+# deal no damage back (CR 702.7b).
+[Bot1 Deck]
+Rakdos Augermage
+Black Lotus
+Mox Ruby
+Plains x12
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Augermage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rakdos Augermage > Bot2)
+Bot2.Block(Grizzly Bears > Rakdos Augermage)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Rakdos Augermage.Damage = 0
+? Bot2.Life = 20

@@ -1,0 +1,42 @@
+# Rakdos Augermage: Bot2 makes Bot1 discard Fiery Temper, which goes to exile for its madness. The ability is still resolving,
+# so Bot1 first chooses Bot2's card; only then does the madness trigger let Bot1 cast the Temper for {R} (CR 702.35a, 608.2c).
+[Bot1 Deck]
+Rakdos Augermage
+Black Lotus
+Mox Ruby
+Fiery Temper
+Unsummon
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Augermage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Rakdos Augermage.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Fiery Temper)
+? Exile = Fiery Temper
+? Stack.Count = 1
+Bot1.Choose(Memnite)
+? Bot2.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Graveyard = Fiery Temper; Black Lotus
