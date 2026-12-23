@@ -1,0 +1,40 @@
+# Candles of Leng: "Otherwise, draw a card." With no card left in Bot1's library there is none to reveal, and none that has the name
+# of a card in the graveyard: Bot1 draws from an empty library and loses the game (CR 121.4, 704.5b).
+
+[Bot1 Deck]
+Candles of Leng
+Black Lotus
+Sol Ring
+Forest
+Plains
+Memnite
+Ornithopter
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Candles of Leng.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+? Bot1.Library =
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Candles of Leng.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.LostTo = EmptyLibrary
