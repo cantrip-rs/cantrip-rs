@@ -1,0 +1,39 @@
+# If Steam Vines has left the battlefield before its ability resolves, the land is still destroyed and its controller still dealt 1
+# damage, by the Aura as it last was (CR 608.2h), but the Aura is not brought back (CR 400.7): Bot2 answers the trigger with Naturalize.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Steam Vines
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Naturalize
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Steam Vines.Cast(Bot1.Battlefield.Mountain)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Steam Vines)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Steam Vines; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Graveyard = Mountain; Steam Vines; Black Lotus
+? Bot2.Battlefield = Forest; Mox Emerald
