@@ -1,0 +1,8 @@
+{
+  "name": "Breaching Leviathan",
+  "manaCost": "{7}{U}{U}",
+  "type": "Creature — Leviathan",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "When this creature enters, if you cast it from your hand, tap all nonblue creatures. Those creatures don't untap during their controllers' next untap steps."
+}

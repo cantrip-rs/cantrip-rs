@@ -1,0 +1,27 @@
+# Breaching Leviathan: "if you cast it from your hand" (CR 603.4). Show and Tell puts it onto the battlefield from Bot1's hand
+# without casting it, so the ability does not trigger and Bot1's Ornithopter stays untapped.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Show and Tell
+Breaching Leviathan
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Breaching Leviathan)
+Bot2.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Breaching Leviathan.Power = 9
+Bot1.Battlefield.Ornithopter.Tapped = false
