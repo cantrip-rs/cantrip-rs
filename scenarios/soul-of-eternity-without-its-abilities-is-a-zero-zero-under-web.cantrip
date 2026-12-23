@@ -1,0 +1,52 @@
+# Soul of Eternity, cast for {5}{W}{W}, is 20/20 at 20 life, and 20/22 enchanted with Web (+0/+2). On turn 3 Frozen in Ice takes all its
+# abilities away, the one that defines its power and toughness among them: each star is then 0 (CR 208.5), so with Web it is 0/2.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Emerald
+Soul of Eternity
+Web
+Frozen in Ice
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul of Eternity.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul of Eternity.Power = 20
+? Bot1.Battlefield.Soul of Eternity.Toughness = 20
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Web.Cast(Bot1.Battlefield.Soul of Eternity)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul of Eternity.Toughness = 22
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Soul of Eternity)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Soul of Eternity.Power = 0
+Bot1.Battlefield.Soul of Eternity.Toughness = 2
