@@ -12,13 +12,9 @@ fn grind(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static GRIND: CardDef = CardDef { spell: spell(&[targets::CREATURE.between(0, 2)], grind), ..oracle::GRIND };
 
-/// "Target creatures that have -1/-1 counters on them": one that has lost its counters is an illegal target (CR 608.2b, the
-/// ruling).
-fn creature_with_a_minus_one_counter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).counters(CounterKind::MinusOne) > 0)
-}
-
-pub static DUST: CardDef = CardDef { spell: spell(&[up_to(TargetSpec::ANY_NUMBER, creature_with_a_minus_one_counter)], effects::exile_targets), ..oracle::DUST };
+/// "Exile any number of target creatures that have -1/-1 counters on them": one that has lost its counters is an illegal target
+/// (CR 608.2b, the ruling).
+pub static DUST: CardDef = CardDef { spell: spell(&[targets::CREATURE_WITH_A_MINUS_ONE_COUNTER.between(0, TargetSpec::ANY_NUMBER)], effects::exile_targets), ..oracle::DUST };
 
 pub static CARD: CardDef = CardDef { split: Some((&GRIND, &DUST)), ..oracle::GRIND_DUST };
 

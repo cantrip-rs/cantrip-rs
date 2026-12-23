@@ -240,6 +240,16 @@ fn creature_with_toughness_four_or_greater_filter(q: &dyn Query, asker: &Asker, 
 /// "Target creature with toughness 4 or greater" (CR 115.1) as the layers give the toughness now, so a counter or an
 /// effect moves a creature in and out of range. Valorous Stance, Surgical Precision and Destroy Evil print it.
 pub const CREATURE_WITH_TOUGHNESS_4_OR_GREATER: TargetSpec = target(creature_with_toughness_four_or_greater_filter);
+
+/// "Creature with a -1/-1 counter on it" (CR 122.1) as a target filter: a creature on the battlefield, whoever controls it, that
+/// has one or more now, so one that has lost its counters is an illegal target (CR 608.2b).
+pub fn creature_with_a_minus_one_counter_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).counters(CounterKind::MinusOne) > 0)
+}
+/// "Target creature with a -1/-1 counter on it" (CR 115.1, 122.1). Crumbling Ashes prints it, and Dust (of Grind // Dust)
+/// exiles any number of them.
+pub const CREATURE_WITH_A_MINUS_ONE_COUNTER: TargetSpec = target(creature_with_a_minus_one_counter_filter);
+
 fn creature_with_power_four_or_greater_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|v| v >= 4))
 }
