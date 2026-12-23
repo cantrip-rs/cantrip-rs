@@ -1,0 +1,66 @@
+# Three players, turn 4: Bot1 gains 2 life from Zuran Orb, so its end step triggers. The target is a creature card in Bot1's graveyard:
+# Black Lotus is refused and Grizzly Bears is chosen over Llanowar Elves. Bot2 picks Ornithopter of its two creatures (CR 701.21a), Bot3
+# loses its only one, Llanowar Elves, as Mox Emerald is no creature, and Bot1 none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Witch of the Moors
+Black Lotus
+Buried Alive
+Zuran Orb
+Swamp
+Swamp x20
+Grizzly Bears
+Llanowar Elves
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Witch of the Moors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears; Llanowar Elves)
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+[T4 Bot1.End]
+! Bot1.Target(Black Lotus)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot1.Hand = Grizzly Bears; Swamp; Swamp
+Bot1.Battlefield = Witch of the Moors; Zuran Orb
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Mox Emerald
+Bot3.Graveyard = Llanowar Elves

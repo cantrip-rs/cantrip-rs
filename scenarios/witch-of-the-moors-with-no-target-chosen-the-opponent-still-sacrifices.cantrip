@@ -1,0 +1,47 @@
+# "You return up to one target creature card": Bot1 may choose none though Grizzly Bears is there. Bot2 still sacrifices its Memnite, and no
+# card returns.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Witch of the Moors
+Black Lotus
+Buried Alive
+Zuran Orb
+Swamp
+Swamp x20
+Grizzly Bears
+Llanowar Elves
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Witch of the Moors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears; Llanowar Elves)
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+[T3 Bot1.End]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand = Swamp
+Bot2.Graveyard = Memnite

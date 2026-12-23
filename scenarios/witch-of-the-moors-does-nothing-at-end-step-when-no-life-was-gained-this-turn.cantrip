@@ -1,0 +1,61 @@
+# Witch of the Moors on Bot1's first turn, with a creature card in the graveyard (Llanowar Elves, killed by Lightning Bolt) and no
+# life gained this turn. At the beginning of the end step the intervening "if" is false, so no trigger goes on the stack: the
+# Elves stay in the graveyard and nothing is returned.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Plains
+Witch of the Moors
+Llanowar Elves
+Lightning Bolt
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Swamp
+Swamp x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Witch of the Moors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield = Plains; Witch of the Moors
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 5
