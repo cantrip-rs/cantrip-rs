@@ -1,0 +1,54 @@
+# An untapped Static Orb: "players can't untap more than two permanents during their untap steps" (CR 502.3). On turn 4 Bot2, an opponent,
+# has an Island and two Moxen tapped and may not untap all three. On turn 5 Bot1 has an Island, a Forest and a Mox tapped and may not untap
+# all three either: lands and artifacts count alike.
+[Bot1 Deck]
+Static Orb
+Mox Pearl
+Mox Sapphire
+Island
+Forest
+Island x20
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Static Orb.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Untap]
+Bot1.Choose(Island; Mox Pearl)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T4 Bot2.Untap]
+! Bot2.Choose(Island; Mox Jet; Mox Ruby)
+Bot2.Choose(Island; Mox Jet)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+? Bot2.Battlefield.Mox Jet.Tapped = false
+? Bot2.Battlefield.Island.Tapped = false
+[T5 Bot1.Untap]
+! Bot1.Choose(Island; Forest; Mox Pearl)
+Bot1.Choose(Forest; Mox Pearl)
+[T5 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
