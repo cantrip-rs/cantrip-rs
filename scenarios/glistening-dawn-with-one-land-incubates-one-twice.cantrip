@@ -1,0 +1,29 @@
+# Glistening Dawn on turn 1 with one land: X is 1, counted once as it resolves, so both Incubators have one +1/+1 counter. Black Lotus
+# (3 Green) and the one Forest pay {2}{G}{G}. Bot1 ends with the Forest and two Incubators.
+
+[Bot1 Deck]
+Black Lotus
+Glistening Dawn
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Glistening Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Incubator Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Incubator Token#2.Counters.PlusOnePlusOne = 1
