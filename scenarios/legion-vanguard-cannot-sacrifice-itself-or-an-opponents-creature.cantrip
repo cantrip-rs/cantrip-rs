@@ -1,0 +1,50 @@
+# Legion Vanguard: "{1}, Sacrifice another creature: This creature explores." With {1} ready and only the Vanguard under Bot1's control, the ability cannot be
+# activated, though Bot2 has a Memnite: the Vanguard is not "another creature", and a player sacrifices only their own permanents (CR 701.21a). With
+# an Ornithopter beside it the same ability is activated, and the Swamp goes to Bot1's hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Legion Vanguard
+Ornithopter
+Island
+Island
+Island
+Swamp
+Island x11
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Legion Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Memnite
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Legion Vanguard.Activate(Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Legion Vanguard.Activate
+Bot1.Choose(Ornithopter)
+? Bot1.Graveyard = Ornithopter
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Revealed = Swamp
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Legion Vanguard.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

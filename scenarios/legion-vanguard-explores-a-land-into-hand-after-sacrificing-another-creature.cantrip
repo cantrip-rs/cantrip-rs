@@ -1,0 +1,50 @@
+# Legion Vanguard (2/2): "{1}, Sacrifice another creature: This creature explores." Turn 1 Bot1 casts Memnite (costs {0}) and Legion Vanguard
+# ({1}{B} from Mox Jet and Mox Pearl). On turn 3 Bot1 pays {1} from Mox Sapphire and sacrifices Memnite. The explore reveals the Plains (on top
+# after the turn-3 draw of the Island filler): a land, so it goes to hand and the Vanguard gets no counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Legion Vanguard
+Memnite
+Island
+Island
+Island
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Legion Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Legion Vanguard.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Legion Vanguard.Power = 2
+Bot1.Battlefield.Legion Vanguard.Toughness = 2
+Bot1.Battlefield.Legion Vanguard.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Revealed = Plains
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Graveyard = Memnite
+Bot1.Library.Count = 12
+Stack.Count = 0
