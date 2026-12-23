@@ -1,0 +1,63 @@
+# Great Whale: "When this creature enters, untap up to seven lands." Bot1 pays {5}{U}{U} by tapping its seven Islands; the ETB
+# ability chooses all seven as it resolves, not as targets, and all seven untap (CR 701.26b). Bot2's Forest is not chosen and
+# stays untapped.
+
+[Bot1 Deck]
+Island x6
+Great Whale
+Island x20
+
+[Bot2 Deck]
+Forest x7
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Island#6.Activate
+Bot1.Battlefield.Island#7.Activate
+Bot1.Hand.Great Whale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot1.Battlefield.Island#3; Bot1.Battlefield.Island#4; Bot1.Battlefield.Island#5; Bot1.Battlefield.Island#6; Bot1.Battlefield.Island#7)
+
+[Expect]
+Bot1.Battlefield.Great Whale.Tapped = false
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Battlefield.Island#3.Tapped = false
+Bot1.Battlefield.Island#4.Tapped = false
+Bot1.Battlefield.Island#5.Tapped = false
+Bot1.Battlefield.Island#6.Tapped = false
+Bot1.Battlefield.Island#7.Tapped = false
+Bot2.Battlefield.Forest#1.Tapped = false
