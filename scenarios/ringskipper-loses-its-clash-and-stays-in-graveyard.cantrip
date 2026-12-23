@@ -1,0 +1,50 @@
+# Same death as the winning scenario, but Bot1 reveals Plains (mana value 0) against Bot2's Shock (1). Bot1 loses the clash, so Ringskipper
+# stays in the graveyard, on top of the Shock.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ringskipper
+Shock
+Island
+Plains
+Island
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ringskipper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ringskipper.Keywords = Flying
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ringskipper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Plains
+Bot1.Graveyard = Ringskipper; Shock
+Bot1.Library = Plains; Swamp
+Bot2.Library = Swamp; Shock

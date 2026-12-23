@@ -1,0 +1,11 @@
+{
+  "name": "Ringskipper",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature dies, clash with an opponent. If you win, return this card to its owner's hand. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)",
+  "keywords": [
+    "Flying"
+  ]
+}

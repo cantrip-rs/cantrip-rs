@@ -1,0 +1,50 @@
+# Shock kills Ringskipper, so its dies-trigger clashes (CR 603.10a, 701.30): Bot1 reveals Grizzly Bears (mana value 2), Bot2 Shock (1).
+# Bot1 wins, so the card goes from the graveyard to hand; the Shock is in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ringskipper
+Shock
+Island
+Plains
+Island
+Grizzly Bears
+Swamp
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ringskipper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ringskipper.Keywords = Flying
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ringskipper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Plains; Ringskipper
+Bot1.Graveyard = Shock
+Bot1.Library = Grizzly Bears; Swamp
+Bot2.Library = Swamp; Shock
