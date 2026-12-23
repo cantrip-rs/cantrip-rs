@@ -1,0 +1,8 @@
+{
+  "name": "Abyssal Hunter",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}, {T}: Tap target creature. This creature deals damage equal to its power to that creature."
+}
