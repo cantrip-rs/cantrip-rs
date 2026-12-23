@@ -1,0 +1,12 @@
+{
+  "name": "Kari Zev, Skyship Raider",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Creature — Human Pirate",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "First strike, menace\nWhenever Kari Zev attacks, create Ragavan, a legendary 2/1 red Monkey creature token. Ragavan enters tapped and attacking. Exile that token at end of combat.",
+  "keywords": [
+    "FirstStrike",
+    "Menace"
+  ]
+}

@@ -1,0 +1,45 @@
+# Kari Zev, Skyship Raider (1/3 first strike, menace) is cast on turn 3 with two Mountains and attacks Bot2 on turn 5, which has no
+# creatures. Its attack trigger creates Ragavan, a legendary 2/1 red Monkey token, tapped and attacking (CR 508.4): it is on the
+# battlefield tapped during combat and is not declared as an attacker. At end of combat Ragavan is exiled (CR 511.3, 603.7), so
+# after combat Bot1 has only its two Mountains and Kari Zev. Bot2 takes 1 + 2 (to 17).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Kari Zev, Skyship Raider
+Mountain
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kari Zev, Skyship Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Kari Zev, Skyship Raider > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ragavan.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Ragavan = (absent)
+Bot1.Battlefield.Kari Zev, Skyship Raider.Tapped = true
