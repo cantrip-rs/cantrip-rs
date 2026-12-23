@@ -1,0 +1,69 @@
+# Hammerhead Tyrant triggers on spells its controller casts: Bot2's Memnite and Fugitive Wizard put no trigger on the stack.
+# When Bot1 casts Mox Pearl (mana value 0), Bot2's Fugitive Wizard (mana value 1) and Bot2's Island (mana value 0, but a
+# land) are refused. The Memnite is legal and returns to its owner's hand before the Mox resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mana Crypt
+Hammerhead Tyrant
+Island
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Island
+Memnite
+Fugitive Wizard
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Hammerhead Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Target(Bot2.Battlefield.Fugitive Wizard)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Mox Pearl
+? Bot2.Hand.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Fugitive Wizard; Island
+Bot1.Battlefield.Mox Pearl.Tapped = false

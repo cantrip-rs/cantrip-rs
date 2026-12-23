@@ -1,0 +1,56 @@
+# Hammerhead Tyrant's trigger is 'whenever you cast a spell': Bot1 casts Mox Pearl (mana value 0) on turn 3 with Bot2's Memnite (mana value 0) on the battlefield, so the Tyrant
+# returns the Memnite to its owner's hand. The Tyrant is cast for {4}{U}{U} with Mox Sapphire, Island, Mox Jet, Mox Ruby and Mana Crypt on turn 1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mana Crypt
+Hammerhead Tyrant
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Hammerhead Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Battlefield.Hammerhead Tyrant.Power = 6
+Bot2.Hand.Memnite.Power = 1
