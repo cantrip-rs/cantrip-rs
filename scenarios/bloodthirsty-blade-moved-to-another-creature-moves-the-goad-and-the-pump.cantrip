@@ -1,0 +1,79 @@
+# Bloodthirsty Blade is an Equipment: its {1} attach ability is sorcery speed, so on Bot2's turn 5 the activation is refused. On
+# Bot1's turn 7 it moves from Bot2's Ornithopter to Bot2's Memnite: the Ornithopter stops being goaded and pumped (back to 0/2), and
+# the Memnite becomes goaded by Bot1 and pumped to 3/1. The goad follows the attachment, not the creature that was goaded before.
+
+[Bot1 Deck]
+Black Lotus
+Bloodthirsty Blade
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Plains
+Plains x18
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodthirsty Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Bloodthirsty Blade.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+! Bot1.Battlefield.Bloodthirsty Blade.Activate(Bot2.Battlefield.Memnite)
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Bloodthirsty Blade.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
