@@ -1,0 +1,50 @@
+# Words of War, "{1}: The next time you would draw a card this turn, this enchantment deals 2 damage to any target
+# instead": the target is chosen as the ability is activated (CR 602.2b, 601.2c). On turn 3 Bot1 targets Bot2's Yoked Ox
+# (0/4) and then draws three with Ancestral Recall: the first draw is replaced by 2 damage to the Ox (CR 614.1a), which
+# uses the effect up, and the other two are drawn.
+
+[Bot1 Deck]
+Black Lotus
+Words of War
+Mox Sapphire
+Mox Jet
+Ancestral Recall
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Words of War.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Words of War.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Yoked Ox.Damage = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot1.Library.Count = 17
+Bot1.Life = 20
+Bot2.Life = 20
