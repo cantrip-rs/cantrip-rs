@@ -127,8 +127,22 @@ static UNLIMITED: CardDef = CardDef { name: "Hand-size unlimited fixture", play_
 static TOWER: CardDef = CardDef { name: "Hand-size tower fixture", play_rules: &[PlayRule::MaximumHandSize(None)], ..RACK };
 /// Trusted Advisor's kind: "Your maximum hand size is increased by two."
 static ADVISOR: CardDef = CardDef { name: "Hand-size advisor fixture", play_rules: &[PlayRule::MaximumHandSizeIncreased(2)], ..RACK };
+fn you(_: &dyn Query, a: &Asker, p: PlayerId) -> bool {
+    p == a.controller
+}
+/// Thought Devourer's kind: "Your maximum hand size is reduced by four."
+static DEVOURER: CardDef = CardDef { name: "Hand-size devourer fixture", play_rules: &[PlayRule::MaximumHandSizeReducedOf(you, 4)], ..RACK };
+/// Gnat Miser's kind: "Each opponent's maximum hand size is reduced by one."
+static MISER: CardDef = CardDef { name: "Hand-size miser fixture", play_rules: &[PlayRule::MaximumHandSizeReducedOf(opponent, 1)], ..RACK };
+/// Lists Thought Devourer's rule to give itself.
+static BORROWER: CardDef = CardDef {
+    name: "Hand-size borrower fixture",
+    play_rules: &[],
+    delayed: &[granted_play_rule(PlayRule::MaximumHandSizeReducedOf(you, 4), "Your maximum hand size is reduced by four.")],
+    ..RACK
+};
 fn hand_game() -> Game {
-    let cards = Box::leak(Box::new(CardTable::new([&RACK, &UNLIMITED, &TOWER, &ADVISOR, &BEAR])));
+    let cards = Box::leak(Box::new(CardTable::new([&RACK, &UNLIMITED, &TOWER, &ADVISOR, &DEVOURER, &MISER, &BORROWER, &BEAR])));
     Game::new(cards, &Setup { decks: vec![vec![]; 3], ..Default::default() })
 }
 #[test]
@@ -208,6 +222,70 @@ fn an_increase_gives_no_maximum_to_a_player_without_one() {
     assert_eq!(maximum_hand_size(&cx(&mut g), YOU), None);
     enter(&mut g, &ADVISOR);
     assert_eq!(maximum_hand_size(&cx(&mut g), YOU), None);
+}
+/// A reduction is taken from what the effects before it left (CR 613.11, 613.7), as the rulings of Thought Devourer and Gnat
+/// Miser say with Cursed Rack.
+#[test]
+fn a_reduced_hand_size_applies_in_timestamp_order() {
+    let mut g = hand_game();
+    let devourer = enter(&mut g, &DEVOURER);
+    g.state.update_obj(devourer, |o| o.controller = THEM);
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(3));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(7), "an opponent's \"your\" is not you");
+    enter(&mut g, &RACK);
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(4), "the newer rack sets it");
+    enter(&mut g, &MISER);
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(3), "the miser takes one from the four");
+    g.state.give_new_timestamp(devourer);
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(0), "one from the four, then four from the three: never less than none");
+}
+/// "Each opponent's" is each player but the controller, and reductions of one player add up.
+#[test]
+fn each_opponents_hand_size_is_reduced_by_every_miser() {
+    let mut g = hand_game();
+    enter(&mut g, &MISER);
+    let second = enter(&mut g, &MISER);
+    let sizes = |g: &mut Game| [YOU, THEM, PlayerId(2)].map(|p| maximum_hand_size(&cx(g), p));
+    assert_eq!(sizes(&mut g), [Some(7), Some(5), Some(5)]);
+    g.state.update_obj(second, |o| o.controller = THEM);
+    assert_eq!(sizes(&mut g), [Some(6), Some(6), Some(5)]);
+}
+/// No maximum stays none, whichever came first.
+#[test]
+fn a_reduction_gives_no_maximum_to_a_player_without_one() {
+    let mut g = hand_game();
+    enter(&mut g, &DEVOURER);
+    enter(&mut g, &TOWER);
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), None);
+    enter(&mut g, &DEVOURER);
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), None);
+}
+/// Only what they all come to is never below zero (CR 107.1b): three devourers take five more than the seven, and two
+/// advisors after them make up four of those, so the maximum is still zero until a third.
+#[test]
+fn an_increase_first_makes_up_what_reductions_took_beyond_zero() {
+    let mut g = hand_game();
+    for _ in 0..3 {
+        enter(&mut g, &DEVOURER);
+    }
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(0));
+    for expected in [0, 0, 1] {
+        enter(&mut g, &ADVISOR);
+        assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(expected));
+    }
+}
+/// A reduction an effect gives a permanent applies at the timestamp of that effect (CR 613.7a), later than the rack the
+/// permanent came before.
+#[test]
+fn a_given_reduction_has_the_timestamp_of_the_effect_that_gave_it() {
+    let mut g = hand_game();
+    let table = g.cards;
+    let borrower = enter(&mut g, &BORROWER);
+    let rack = enter(&mut g, &RACK);
+    g.state.update_obj(rack, |o| o.controller = THEM);
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(4));
+    effect(&mut g, borrower, borrower, EffectKind::AddAbility(AbilityRef::delayed(table.id_of(&BORROWER), 0)));
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(0));
 }
 /// Seven minus the permanents the rule's controller controls: a maximum that varies (Winter, Misanthropic Guide's kind).
 fn seven_minus_your_permanents(q: &dyn Query, a: &Asker) -> Option<u32> {

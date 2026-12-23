@@ -1239,6 +1239,7 @@ static RULES: CardDef = CardDef {
         PlayRule::LibraryTop,
         PlayRule::LibraryTopSpells(|q, me, _| hear(q, me.source, "library top", false), None),
         PlayRule::MaximumHandSizeOf(|q, me, _| hear(q, me.source, "hand size", false), |_, _| None),
+        PlayRule::MaximumHandSizeReducedOf(|q, me, _| hear(q, me.source, "hand size reduced", false), 1),
     ],
     block_rules: &[|q, source, _, _| hear(q, source, "block", true)],
     landwalk_exceptions: &[|q, me, _, _| hear(q, me.source, "landwalk", Keywords::NONE)],
