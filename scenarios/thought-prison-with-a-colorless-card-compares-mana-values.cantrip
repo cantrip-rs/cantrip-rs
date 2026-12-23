@@ -1,0 +1,46 @@
+# Thought Prison exiles Memnite: colorless, mana value 0. Bot2's Sol Ring is colorless too, but being colorless is sharing no
+# color (CR 105.2c), and its mana value is 1: no damage. Its Mox Ruby has mana value 0: 2 damage, as has its Mox Emerald. Once
+# Nature's Claim destroys the Prison, the Memnite stays exiled, not having been exiled "until" anything (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Thought Prison
+Island x25
+
+[Bot2 Deck]
+Memnite
+Sol Ring
+Mox Ruby
+Mox Emerald
+Nature's Claim
+Island
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Prison.Cast
+Bot1.Target(Bot2)
+Bot1.Accept
+Bot1.Choose(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T2 Bot2.Main2]
+? Bot2.Life = 20
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Nature's Claim.Cast(Thought Prison)
+
+[Expect]
+Exile = Memnite
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield =

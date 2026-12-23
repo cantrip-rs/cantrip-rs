@@ -1,0 +1,56 @@
+# Thought Prison (CR 607.2a, 603.2): Bot2 reveals its hand and Bot1 exiles its Shock - red, mana value 1 - not the Island. Bot2's Lightning
+# Bolt shares both and costs Bot2 2 damage once, not twice. Its Giant Growth shares only the mana value: 2 more. Its Mox shares
+# neither. Bot1's own Dragon Fodder is red: 2 damage to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Thought Prison
+Mox Ruby
+Dragon Fodder
+Mountain
+Island x25
+
+[Bot2 Deck]
+Shock
+Lightning Bolt
+Giant Growth
+Mox Ruby
+Mox Emerald
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Prison.Cast
+Bot1.Target(Bot2)
+Bot1.Accept
+! Bot1.Choose(Island)
+Bot1.Choose(Shock)
+? Bot2.Revealed.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+? Bot2.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+? Bot2.Life = 18
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Memnite)
+[T3 Bot1.Main1]
+? Bot2.Life = 16
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+
+[Expect]
+Exile = Shock
+Bot1.Life = 15
+Bot2.Life = 16
