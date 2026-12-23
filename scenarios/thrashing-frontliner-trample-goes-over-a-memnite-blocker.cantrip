@@ -1,0 +1,33 @@
+# Thrashing Frontliner (2/2 trample, {1}{R}): attacking a player, not a battle, so no bonus. Bot2's Memnite (1/1) blocks: trample assigns 1 lethal
+# damage to the Memnite and the other 1 to Bot2 (20 to 19). Without trample nothing gets through. Black Lotus's RRR pays {1}{R} on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Thrashing Frontliner
+Mountain x22
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thrashing Frontliner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Thrashing Frontliner > Bot2)
+Bot2.Block(Memnite > Thrashing Frontliner)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Thrashing Frontliner.Power = 2
+Bot1.Battlefield.Thrashing Frontliner.Toughness = 2

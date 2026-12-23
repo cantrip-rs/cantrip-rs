@@ -1,0 +1,29 @@
+# Thrashing Frontliner (2/2 trample): attacking a player (not a battle) gives no bonus. Bot2 has no creature, so it takes 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Thrashing Frontliner
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thrashing Frontliner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Thrashing Frontliner > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Thrashing Frontliner.Power = 2
+Bot1.Battlefield.Thrashing Frontliner.Toughness = 2

@@ -1,0 +1,47 @@
+# "Whenever this creature attacks a battle": Bot1 casts Invasion of Gobakhan (a Siege with defense 3, protected by Bot2) on turn 1 and
+# Thrashing Frontliner on turn 3. On turn 5 the Frontliner (2/2 trample) attacks the battle as a 3/3, which removes its last defense
+# counter and exiles it (CR 310.12b). On turn 6 it is 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Invasion of Gobakhan
+Thrashing Frontliner
+Mountain
+Plains x19
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Invasion of Gobakhan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thrashing Frontliner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Thrashing Frontliner > Bot1.Battlefield.Invasion of Gobakhan)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Thrashing Frontliner.Power = 3
+? Bot1.Battlefield.Thrashing Frontliner.Toughness = 3
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Thrashing Frontliner.Power = 2
+Bot1.Battlefield.Thrashing Frontliner.Toughness = 2
+Exile = Invasion of Gobakhan
+Bot2.Life = 20
