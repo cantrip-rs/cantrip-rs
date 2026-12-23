@@ -1,0 +1,55 @@
+# Graf Reaver's upkeep trigger: "At the beginning of your upkeep, this creature deals 1 damage to you." Bot1 casts Graf Reaver
+# on turn 3 and exploits nothing. Bot2's turn 4 leaves Bot1 at 20 life (the trigger is for Graf Reaver's controller's upkeep only).
+# Bot1's turn 5 upkeep deals 1 damage to Bot1 (19 life). Bot2 keeps 20 life throughout.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ornithopter
+Graf Reaver
+Island
+Island x15
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Graf Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Island; Island; Ornithopter; Graf Reaver
