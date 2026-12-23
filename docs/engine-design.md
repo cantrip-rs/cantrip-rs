@@ -1654,6 +1654,7 @@ A permanent conniving (CR 701.50) is an event of its own, `Proposal::Connive` (`
 before it draws; connive 0 is no event, CR 701.50e): "instead you draw a card, then that creature connives" (Leader, Super-Genius)
 leaves the event as it was and draws in its `then`, the card meeting the draw replacements, so the connive that follows draws and
 discards after it. The creature is read as it was if it has left the battlefield (CR 701.50b).
+Once it is carried out `Event::Connived` is recorded, for "whenever a creature you control connives" (CR 701.50f).
 
 A permanent exploring (CR 701.44) is the same: `Proposal::Explore` (`cantrip_mechanics::explore` asks `Game::would_explore` before it
 reveals), "if a creature you control would explore, instead you scry 1, then that creature explores" (Twists and Turns) leaves the

@@ -753,7 +753,9 @@ pub fn connive(g: &mut dyn Game, creature: ObjectId, source: ObjectId) -> Result
 
 /// Connive N (CR 701.50): draw N cards, then discard N (as many as the hand holds), together, and a +1/+1 counter
 /// goes on the creature for each nonland card discarded, read where it went by its discard (`hand::discarded_nonland_card`:
-/// one put into a hidden zone unrevealed is undefined, no nonland card, CR 701.9c). Raffine, Scheming Seer connives X; Ledger Shredder, 1.
+/// one put into a hidden zone unrevealed is undefined, no nonland card, CR 701.9c). `Event::Connived` is recorded once all of
+/// that is done, even if some or all of it was impossible (CR 701.50f), naming the controller the creature had.
+/// Raffine, Scheming Seer connives X; Ledger Shredder, 1.
 pub fn connive_n(g: &mut dyn Game, creature: ObjectId, source: ObjectId, count: u32) -> Result<(), Suspend> {
     // A permanent that would connive 0 does not connive (CR 701.50e): no event, so nothing replaces it.
     if count == 0 {
@@ -768,6 +770,7 @@ pub fn connive_n(g: &mut dyn Game, creature: ObjectId, source: ObjectId, count: 
     if nonland > 0 && g.is_on_battlefield(creature) && g.obj(creature).became.is_none() {
         g.add_counters(creature, CounterKind::PlusOne, nonland);
     }
+    g.connived(creature, player);
     Ok(())
 }
 

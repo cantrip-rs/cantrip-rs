@@ -639,6 +639,10 @@ pub enum Event {
     /// is what the reveal showed, judged as the card was revealed whatever became of it after (Nicanzil, Current
     /// Conductor's ruling): a land card, a nonland card, or nothing for an empty library.
     Explored { permanent: ObjectId, player: PlayerId, revealed: ExploreReveal },
+    /// `permanent` connived (CR 701.50a), recorded once the process is complete, even if some or all of it was impossible (CR
+    /// 701.50f), by `player`, who controlled it (CR 701.50b: as it last was, if it has left the battlefield). One event for
+    /// each connive, whatever its number; never for connive 0 (CR 701.50e).
+    Connived { permanent: ObjectId, player: PlayerId },
     /// `player` discovered `n` (CR 701.57a), recorded once the process is complete (CR 701.57a-b): the card cast or put into the hand,
     /// or none when the library ran out first (CR 701.57b: it has still been discovered). `n` is the discover value (Curator of Sun's
     /// Creation's "for the same value").
@@ -912,6 +916,7 @@ impl Event {
             | Event::Surveilled { player, .. }
             | Event::ManifestedDread { player, .. }
             | Event::Explored { player, .. }
+            | Event::Connived { player, .. }
             | Event::Discovered { player, .. }
             | Event::Proliferated { player }
             | Event::Bent { player, .. }
@@ -975,7 +980,7 @@ impl Event {
             Event::CrimeCommitted { by, .. } => by == object,
             Event::Chose { source, choice, .. } => source == object || choice == ChoiceMade::Object(object),
             Event::ManifestedDread { graveyard, .. } => graveyard.contains(&Some(object)),
-            Event::Explored { permanent, .. } => permanent == object,
+            Event::Explored { permanent, .. } | Event::Connived { permanent, .. } => permanent == object,
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
             | Event::Unblocked { attacker, .. } | Event::BecameBlocked { attacker } => attacker == object,
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
@@ -1126,6 +1131,8 @@ impl EventMask {
     pub const MANIFESTED_DREAD: EventMask = EventMask(1 << 67);
     /// A permanent explored (CR 701.44b).
     pub const EXPLORED: EventMask = EventMask(1 << 74);
+    /// A permanent connived (CR 701.50f).
+    pub const CONNIVED: EventMask = EventMask(1 << 86);
     /// A player discovered (CR 701.57a).
     pub const DISCOVERED: EventMask = EventMask(1 << 75);
     /// A player waterbent, earthbent, firebent or airbent (CR 701.65b, 701.66b, 701.67c, 702.189b).
@@ -1279,6 +1286,7 @@ impl EventMask {
             Event::Surveilled { .. } => EventMask::SURVEILLED,
             Event::ManifestedDread { .. } => EventMask::MANIFESTED_DREAD,
             Event::Explored { .. } => EventMask::EXPLORED,
+            Event::Connived { .. } => EventMask::CONNIVED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
             Event::Bent { .. } => EventMask::BENT,

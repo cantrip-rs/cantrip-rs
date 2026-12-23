@@ -2134,6 +2134,10 @@ pub trait Game: Query {
     /// complete, even if some or all of it was impossible, naming the player who controlled the permanent (CR 701.44c: as it
     /// last did, if it has left the battlefield) and what the reveal showed.
     fn explored(&mut self, permanent: ObjectId, player: PlayerId, revealed: ExploreReveal);
+    /// Records that `permanent` connived (CR 701.50a, 701.50f): `cantrip_mechanics::connive_n` calls it once the process is
+    /// complete, even if some or all of it was impossible, naming the player who controlled the permanent (CR 701.50b: as it
+    /// last did, if it has left the battlefield), and never for connive 0 (CR 701.50e).
+    fn connived(&mut self, permanent: ObjectId, player: PlayerId);
     /// Records that `player` discovered `n` (CR 701.57a): `cantrip_mechanics::discover` calls it once the process is complete, even
     /// when the library ran out first (CR 701.57b).
     fn discovered(&mut self, player: PlayerId, n: u32);
