@@ -416,6 +416,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts Auras attached to it, and the synthetic boards hold no attachments; its scenarios show two controllers' Auras, removal of an Aura, an Equipment on it and an Aura on another creature",
     ),
     (
+        "Mirror Golem",
+        "its effect gives protection from the card types of the card exiled with it, a link no synthetic state makes; its scenarios show both types of an exiled artifact creature, an exiled instant, and none with nothing exiled",
+    ),
+    (
         "Academy Instructor",
         "its effect counts Officer tokens its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+0 for itself as an Officer token",
     ),
@@ -440,8 +444,16 @@ const INERT: &[(&str, &str)] = &[
         "the ability it grants is a rule of the declaration of attackers (`CardDef::attack_limits`, CR 508.1c) that the core asks of Tomik; the granted ability's effect changes no characteristic",
     ),
     (
+        "Death-Mask Duplicant",
+        "its effect gives the abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show flying, first strike, double strike, haste, trample, fear, landwalk and protection of exiled cards",
+    ),
+    (
         "Wretched Bonemass",
         "its effect gives the keywords of the cards used to craft it, read through the view (`LayerQuery::chars`), a link no synthetic state makes",
+    ),
+    (
+        "Strata Scythe",
+        "its effect counts the lands with the name of the card exiled with it, a link no synthetic state makes; its scenarios show +1/+1 for each such land of every player",
     ),
     (
         "Knight of the Reliquary",
@@ -450,6 +462,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Samut, the Driving Force",
         "its effect adds its controller's speed to the power, and the synthetic players have none (speed starts when a player's engine starts); its scenarios show the +X/+0 at speed 1 and 2 for its controller and for the opponent when Samut is theirs",
+    ),
+    (
+        "Myr Welder",
+        "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
     ),
     (
         "Outcaster Greenblade",
@@ -462,6 +478,10 @@ const INERT: &[(&str, &str)] = &[
     (
         "Marvin, Murderous Mimic",
         "its effect copies the activated abilities of the other creatures its controller controls, and the synthetic boards hold no creature with an activated ability; its scenarios show the abilities of its controller's creatures (a granted one too), none of an opponent's, and none from a creature with its own name",
+    ),
+    (
+        "Phyrexian Ingester",
+        "its effect adds the power and toughness of the creature card exiled with it, a link no synthetic state makes; its scenarios show a Tarmogoyf's changing with the graveyards, and nothing for a card that is no creature card",
     ),
     (
         "Drana and Linvala",
