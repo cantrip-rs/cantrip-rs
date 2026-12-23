@@ -1,0 +1,49 @@
+# Trace Aether - "that spell's mana value": Fireball cast with X = 1 has mana value 2 on the stack (CR 202.3e), so Llanowar Elves (1) is no
+# target and Grizzly Bears and Walking Corpse (2) are.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Mox Pearl
+Mox Sapphire
+Krile Baldesion
+Mox Ruby
+Fireball
+Mountain x16
+Llanowar Elves
+Walking Corpse
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Llanowar Elves; Walking Corpse; Grizzly Bears)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krile Baldesion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Hand = Walking Corpse
+Bot1.Graveyard.Count = 5

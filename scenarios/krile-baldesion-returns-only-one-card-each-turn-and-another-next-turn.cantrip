@@ -1,0 +1,57 @@
+# Trace Aether - "Do this only once each turn" (CR 603.2h). Each Mox is a noncreature spell with mana value 0. The first returns Memnite;
+# the second on the same turn triggers nothing, though Ornithopter is a legal target; on Bot1's next turn a Mox triggers again and returns
+# Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Mox Pearl
+Mox Sapphire
+Krile Baldesion
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Llanowar Elves
+Mox Emerald x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Memnite; Ornithopter; Llanowar Elves)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krile Baldesion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Memnite; Mox Jet
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Hand = Memnite; Ornithopter
+Bot1.Graveyard = Buried Alive; Llanowar Elves; Black Lotus

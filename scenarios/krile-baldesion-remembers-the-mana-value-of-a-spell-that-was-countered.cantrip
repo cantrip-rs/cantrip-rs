@@ -1,0 +1,62 @@
+# Bot2 counters the Fireball (X = 1) with the trigger on the stack. The target is checked again as the trigger resolves (CR 608.2b), and the
+# mana value of the spell that has left is the one it had on the stack, 2 and not the 1 of a Fireball card (CR 608.2h), so Walking Corpse
+# still returns.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Mox Pearl
+Mox Sapphire
+Krile Baldesion
+Mox Ruby
+Fireball
+Mountain x16
+Llanowar Elves
+Walking Corpse
+Grizzly Bears
+
+[Bot2 Deck]
+Island
+Counterspell
+Mox Sapphire
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Llanowar Elves; Walking Corpse; Grizzly Bears)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krile Baldesion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Target(Walking Corpse)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Fireball)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Counterspell
+Bot1.Hand = Walking Corpse

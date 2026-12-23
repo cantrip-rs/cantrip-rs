@@ -1,0 +1,59 @@
+# Two noncreature spells cast before either trigger resolves: Shock in response to Lightning Bolt, so both triggers are on the stack.
+# Shock's resolves first and returns Elvish Mystic. The Bolt's then does nothing and asks nothing, as Bot1 has done it this turn (CR
+# 603.2h), and Llanowar Elves stays.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Mox Pearl
+Mox Sapphire
+Krile Baldesion
+Lightning Bolt
+Shock
+Mountain x17
+Llanowar Elves
+Elvish Mystic
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Llanowar Elves; Elvish Mystic; Grizzly Bears)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krile Baldesion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Llanowar Elves)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Elvish Mystic)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Hand = Elvish Mystic
+Bot1.Graveyard.Count = 6
