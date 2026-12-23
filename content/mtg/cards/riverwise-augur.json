@@ -1,0 +1,8 @@
+{
+  "name": "Riverwise Augur",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw three cards, then put two cards from your hand on top of your library in any order."
+}

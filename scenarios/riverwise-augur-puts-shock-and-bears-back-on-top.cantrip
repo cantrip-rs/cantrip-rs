@@ -1,0 +1,36 @@
+# Riverwise Augur: "draw three cards, then put two cards from your hand on top of your library in any order." Bot1 draws Lightning
+# Bolt, Forest and Forest, then puts Shock and Grizzly Bears back, Grizzly Bears last chosen so it ends on top (CR 401.4).
+
+[Bot1 Deck]
+Riverwise Augur
+Black Lotus
+Mox Sapphire
+Island
+Shock
+Grizzly Bears
+Hill Giant
+Lightning Bolt
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Riverwise Augur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library = Grizzly Bears; Shock; Forest; Forest; Forest; Forest
