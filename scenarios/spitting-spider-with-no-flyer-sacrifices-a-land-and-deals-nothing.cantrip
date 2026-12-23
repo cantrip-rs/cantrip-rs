@@ -1,0 +1,77 @@
+# Bot1's Spitting Spider is cast on turn three and sacrifices a freshly played Island on turn five, but Bot2 has no flyer, so the ability
+# deals no damage: the Savannah Lions is not dealt damage and the Spider itself is not either. The land is still sacrificed as the cost.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Forest
+Spitting Spider
+Island
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Spitting Spider.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Spitting Spider.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Spitting Spider.Damage = 0
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Savannah Lions; Island
+Bot2.Battlefield.Savannah Lions.Damage = 0
+Bot2.Life = 20
