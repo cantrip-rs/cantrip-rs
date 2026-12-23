@@ -2283,6 +2283,13 @@ pub fn take_the_initiative(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "If you have the initiative" (CR 727.1) as the condition of a triggered ability (CR 603.4): whether the ability's controller has
+/// it, asked as the ability would trigger and again as it resolves. Passageway Seer, Feywild Caretaker, Imoen, Mystic Trickster,
+/// Safana, Calimport Cutthroat and Rasaad yn Bashir print it.
+pub fn you_have_the_initiative(q: &dyn Query, asker: &Asker) -> bool {
+    q.state().player(asker.controller).initiative
+}
+
 /// "Put a loyalty counter on [this planeswalker]" (CR 122.1, 306.5b): the ability's source, if it is still the permanent that
 /// triggered. Ajani Resolute, Tezzeret, Cruel Captain and Ral, Crackling Wit print it.
 pub fn put_loyalty_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
