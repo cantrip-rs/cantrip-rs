@@ -1,0 +1,46 @@
+# Kitesail Skirmisher, gone before its trigger resolves, is judged as it last was on the battlefield (CR 608.2h):
+# Memnite, attacking the player it was attacking, still gains flying. Bot2 exiles the Skirmisher with Swords to
+# Plowshares in response.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Kitesail Skirmisher
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kitesail Skirmisher.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kitesail Skirmisher > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Kitesail Skirmisher)
+Bot2.Pass
+Bot1.Pass
+? Exile = Kitesail Skirmisher
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
