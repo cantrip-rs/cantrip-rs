@@ -1,0 +1,11 @@
+{
+  "name": "Lava Runner",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Lizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhenever this creature becomes the target of a spell or ability, that spell or ability's controller sacrifices a land of their choice.",
+  "keywords": [
+    "Haste"
+  ]
+}

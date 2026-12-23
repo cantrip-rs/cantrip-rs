@@ -1,0 +1,41 @@
+# Bot2's Lightning Bolt targets Bot1's Lava Runner, so Bot2 sacrifices a land of its choice: its only land, the tapped Mountain. Its Black Lotus is not a land and stays.
+[Bot1 Deck]
+Black Lotus
+Lava Runner
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lava Runner.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lava Runner)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Lava Runner; Black Lotus
+Bot2.Battlefield = Black Lotus
+Bot2.Graveyard = Lightning Bolt; Mountain
