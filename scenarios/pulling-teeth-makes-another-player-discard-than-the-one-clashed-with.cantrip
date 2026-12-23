@@ -1,0 +1,37 @@
+# The target of Pulling Teeth and the opponent clashed with need not be the same player. In a game of three Bot1 targets Bot2 and clashes with Bot3:
+# Grizzly Bears (mana value 2) against Island (0). Bot1 wins, so Bot2 discards two cards and Bot3 none.
+
+[Bot1 Deck]
+Mox Jet
+Pulling Teeth
+Island x6
+Grizzly Bears
+
+[Bot2 Deck]
+Swamp
+Mountain
+Plains x6
+
+[Bot3 Deck]
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pulling Teeth.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Decline
+Bot3.Decline
+Bot2.Choose(Swamp; Mountain)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Mountain; Swamp
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 7
+Bot1.Hand.Count = 5

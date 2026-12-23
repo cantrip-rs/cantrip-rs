@@ -1,0 +1,47 @@
+# Bot1 reveals Plains (mana value 0) against Bot2's Shock (1) and loses, so Bot2 discards one card of its choice: the Swamp.
+
+[Bot1 Deck]
+Mox Jet
+Pulling Teeth
+Island
+Island
+Island
+Plains
+Swamp
+Plains
+Grizzly Bears
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Swamp
+Plains
+Plains
+Shock
+Plains
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pulling Teeth.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+Bot2.Choose(Swamp)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Hand = Island; Island; Island; Island; Plains; Plains
+Bot2.Graveyard = Swamp
+Bot2.Life = 20
+Bot1.Library = Plains; Grizzly Bears
+Bot2.Library = Plains; Shock
