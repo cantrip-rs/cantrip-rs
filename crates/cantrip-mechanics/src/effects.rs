@@ -1688,6 +1688,24 @@ pub fn discard_hand_then_draw_that_many<const PLUS: u32>(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "[Player] discards all the cards in their hand, then draws that many cards" (CR 701.9a, 121.1) for a player other than the
+/// ability's controller: the whole hand goes at once with no choice, and the same player draws as many as left it (an empty hand
+/// draws none). Robber Fly (the defending player) prints it, and Barbed Shocker and Shocker through
+/// `that_player_discards_hand_then_draws_that_many`.
+pub fn player_discards_hand_then_draws_that_many(g: &mut dyn Game, player: PlayerId) {
+    let discarded = g.discard_hand(player).len() as u32;
+    g.draw(player, discarded);
+}
+
+/// "That player discards all the cards in their hand, then draws that many cards" (CR 701.9a, 121.1): the player the trigger is
+/// about (`Fired::about`). Barbed Shocker and Shocker (the player dealt damage) print it.
+pub fn that_player_discards_hand_then_draws_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = item.subject.player() {
+        player_discards_hand_then_draws_that_many(g, player);
+    }
+    Ok(())
+}
+
 /// "You may discard your hand" (CR 608.2c-d, 701.9): its controller is asked as the ability resolves, and their whole hand
 /// goes at once if they accept. An empty hand may be discarded too, and that counts as having done it.
 ///
@@ -1712,6 +1730,16 @@ pub fn may_discard_hand_then_draw_that_many(g: &mut dyn Game, item: &StackItem) 
     if let Some(discarded) = may_discard_hand(g, item, &MAY_DISCARD_HAND_TO_DRAW_THAT_MANY)? {
         g.draw(item.controller, discarded);
     }
+    Ok(())
+}
+
+/// "Each player discards their hand" (CR 701.9a, 101.4): every player, in turn order from the active player, has their whole hand
+/// discarded together; nobody is asked, a whole hand leaving nothing to choose, and an empty hand discards nothing. Mindslicer
+/// and Sire of Insanity print it.
+pub fn each_player_discards_their_hand(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let hands: Vec<ObjectId> = players.iter().flat_map(|&p| g.state().zone(Zone::hand(p)).to_vec()).collect();
+    g.discard_together(&hands);
     Ok(())
 }
 
@@ -2332,6 +2360,33 @@ pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "That player discards N cards" (CR 701.9a-b): the player the trigger is about (`Fired::about`) chooses them, their whole hand if
+/// it holds fewer, and they are discarded together. Okiba-Gang Shinobi and Lightning Skelemental print it of two.
+pub fn that_player_discards_cards<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = item.subject.player() {
+        crate::discard_chosen(g, player, item.object, N)?;
+    }
+    Ok(())
+}
+
+/// "That player discards a card at random" (CR 701.9b): the subject player (`Fired::about`) discards one card chosen at random,
+/// none if their hand is empty. Hypnotic Specter and Rakdos Ringleader print it.
+pub fn that_player_discards_a_card_at_random(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    crate::discard_at_random(g, player, 1);
+    Ok(())
+}
+
+/// "Defending player discards a card" (CR 508.5, 701.9): the defending player of the ability's source, the creature that
+/// attacked (`Query::defending_player`), chooses and discards one card; nothing is asked of an empty hand. Slate Street
+/// Ruffian and Alley Grifters (when it becomes blocked), Abyssal Nightstalker (when it attacks and isn't blocked) and
+/// Shrieking Specter (when it attacks) print it.
+pub fn defending_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = g.defending_player(item.object) else { return Ok(()) };
+    crate::discard_chosen(g, player, item.object, 1)?;
+    Ok(())
+}
+
 /// "Each opponent discards a card and loses N life" (CR 701.9, 119.3, 608.2c): the discard is the first sentence of the
 /// instruction, the life loss follows whether or not anyone could discard (ruling 2023-09-01), every opponent losing it
 /// together. Hopeless Nightmare and Arbiter of Woe print it of 2.
@@ -2586,6 +2641,12 @@ pub fn each_player_loses_life<const N: i32>(g: &mut dyn Game, _item: &StackItem)
 pub fn sacrifice_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.sacrifice(item.controller, &[item.object]);
     Ok(())
+}
+
+/// "Sacrifice a creature" as an instruction (CR 701.21a, 608.2d): the ability's controller chooses one they control, the source
+/// itself included, and is not asked when there is only one. Spined Fluke, Kjeldoran Dead and Daemogoth Woe-Eater print it.
+pub fn sacrifice_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::sacrifice_chosen(g, item.controller, item.object, 1, |chars| chars.is(CardType::Creature)).map(drop)
 }
 
 /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a): an effect about the ability's

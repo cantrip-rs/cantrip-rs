@@ -2291,6 +2291,24 @@ pub fn create_an_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
+const MAY_CREATE_AN_ELF_WARRIOR: Question = Question::new(
+    "CreateToken",
+    "create a 1/1 green Elf Warrior token?",
+    "A 1/1 green Elf Warrior creature token",
+    "Create an Elf Warrior",
+    "Don't",
+);
+
+/// "You may create a 1/1 green Elf Warrior creature token" (CR 603.5, 608.2d, 111.1, 701.7a): the ability's controller chooses as it
+/// resolves. The token's colour and types come from the source's words (CR 612.4). Lys Alana Huntmaster, Flourishing Defenses and
+/// Nath of the Gilt-Leaf print it.
+pub fn may_create_an_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_CREATE_AN_ELF_WARRIOR))? {
+        create_an_elf_warrior(g, item)?;
+    }
+    Ok(())
+}
+
 /// The 2/2 black and green Elf creature token (CR 111.1, 111.4). Morcant's Eyes and Unforgiving Aim make it.
 pub static ELF_BLACK_GREEN: CardDef = CardDef {
     colors: Some(ColorSet(0b10100)),

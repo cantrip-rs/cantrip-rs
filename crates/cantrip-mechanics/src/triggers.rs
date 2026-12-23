@@ -39,6 +39,15 @@ pub fn this_becomes_tapped(_: &dyn Query, source: ObjectId, event: &Event) -> Op
     }
 }
 
+/// "Whenever this creature becomes untapped" (CR 701.26b, 603.2): the untap of this permanent itself, by any path that untaps
+/// it. Ghostly Pilferer and Hollowsage print it.
+pub fn this_becomes_untapped(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Untapped { permanent } if *permanent == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever a [subtype] an opponent controls becomes tapped" (CR 701.26a, 603.2), by any means; the permanent is the
 /// subject. `SUBTYPE` is a `Subtype` as `u16` (`lands::sub`), read through the words of the source's text (CR 612.2).
 /// Lifetap (Forest) and Lifeblood (Mountain) print it.
@@ -3548,6 +3557,29 @@ pub fn you_discard_a_creature_card(q: &dyn Query, me: &Asker, event: &Event) -> 
 /// "Whenever you discard a creature card" as a trigger condition: `triggered(YOU_DISCARD_A_CREATURE_CARD, ..)`.
 pub const YOU_DISCARD_A_CREATURE_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_creature_card);
 
+/// "Whenever an opponent discards a card" (CR 701.9a, 603.2): each card of a discard is its own event, so the ability triggers
+/// once for each card an opponent of its controller discards, and the card is what it is about. Sangromancer, Abyssal
+/// Nocturnus and Nath of the Gilt-Leaf print it.
+pub fn an_opponent_discards(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Discarded { player, card, .. } if *player != me.controller => Fired::about(Target::Object(*card)),
+        _ => None,
+    }
+}
+
+/// "Whenever an opponent discards a card" as a trigger condition: `triggered(AN_OPPONENT_DISCARDS, ..)`.
+pub const AN_OPPONENT_DISCARDS: Trigger = when_asked(EventMask::DISCARDED, an_opponent_discards);
+
+/// "Whenever a player discards a card" (CR 701.9a, 603.2): each card of a discard is its own event, whoever discards it, and
+/// the ability is not about any one of them. Confessor prints it, and Hostile Investigator with `once_per_batch` ("whenever one
+/// or more players discard one or more cards").
+pub fn a_player_discards(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    if matches!(event, Event::Discarded { .. }) { Fired::PLAIN } else { None }
+}
+
+/// "Whenever a player discards a card" as a trigger condition: `triggered(A_PLAYER_DISCARDS, ..)`.
+pub const A_PLAYER_DISCARDS: Trigger = when_asked(EventMask::DISCARDED, a_player_discards);
+
 /// "Whenever this creature saddles a Mount or crews a Vehicle during your main phase" (CR 702.171, 702.122, 603.2): the
 /// source itself is the creature that tapped to saddle or crew (`Event::Saddled`, `Event::Crewed`), in a main phase of a turn of
 /// its controller's; the trigger is about the Mount or Vehicle (`StackItem::subject`). Reckless Velocitaur prints it.
@@ -3802,6 +3834,7 @@ pub const THIS_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, this_enters);
 pub const THIS_ENTERS_FROM_A_GRAVEYARD: Trigger = when(EventMask::ZONE_CHANGE, this_enters_from_a_graveyard);
 pub const THIS_ENTERS_UNTAPPED: Trigger = when(EventMask::ZONE_CHANGE, this_enters_untapped);
 pub const THIS_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, this_becomes_tapped);
+pub const THIS_BECOMES_UNTAPPED: Trigger = when(EventMask::UNTAPPED, this_becomes_untapped);
 pub const ATTACHED_PERMANENT_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, attached_permanent_becomes_tapped);
 pub const YOU_TAP_AN_UNTAPPED_CREATURE_AN_OPPONENT_CONTROLS: Trigger =
     when_asked(EventMask::TAPPED, you_tap_an_untapped_creature_an_opponent_controls);
