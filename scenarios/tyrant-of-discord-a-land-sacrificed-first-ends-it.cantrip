@@ -1,0 +1,41 @@
+# Tyrant of Discord: the die picks Bot2's Island (1 of 3) first. No nonland permanent was sacrificed, so nothing is repeated and the
+# Memnite and the Gleemox stay (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Tyrant of Discord
+Island x15
+
+[Bot2 Deck]
+Island
+Memnite
+Gleemox
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Tyrant of Discord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite; Gleemox
+Bot2.Graveyard = Island

@@ -1,0 +1,44 @@
+# Tyrant of Discord: Bot2 controls Island, Memnite, Gleemox and Mox Jet. The die picks the Memnite (2 of 4), then the Gleemox (2 of
+# the 3 left), then the Island (1 of 2): a land, so the process ends and the Mox Jet stays (CR 608.2c, 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Tyrant of Discord
+Island x15
+
+[Bot2 Deck]
+Island
+Memnite
+Gleemox
+Mox Jet
+Island x20
+
+[Dice]
+2; 2; 1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Tyrant of Discord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Jet
+Bot2.Graveyard = Island; Gleemox; Memnite
+Bot1.Battlefield = Gleemox; Tyrant of Discord
