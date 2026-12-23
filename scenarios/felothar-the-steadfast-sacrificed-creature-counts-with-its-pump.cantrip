@@ -1,0 +1,65 @@
+# Felothar: the sacrificed creature's toughness and power are those it last had (CR 608.2h). Grizzly Bears under Giant Growth is 5/5,
+# so Bot1 draws five and discards five of the six cards it then holds. Neither Felothar itself nor Bot2's Memnite can be sacrificed.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Emerald
+Felothar the Steadfast
+Grizzly Bears
+Forest
+Giant Growth
+Plains
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Felothar the Steadfast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Felothar the Steadfast.Activate
+! Bot1.Choose(Felothar the Steadfast)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp; Swamp; Swamp; Swamp)
+Bot1.Choose(Swamp; Swamp; Swamp; Swamp; Swamp)
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Graveyard.Count = 7
+Bot1.Library.Count = 20

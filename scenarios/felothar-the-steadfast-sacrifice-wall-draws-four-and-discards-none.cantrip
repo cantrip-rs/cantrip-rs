@@ -1,0 +1,65 @@
+# Felothar: Alabaster Wall is 0/4, so sacrificing it on turn 5 draws four cards (its toughness) and discards none (its power, 0).
+# Bot1 holds two Islands after turn 3's Mountain and Wall, draws one on turn 5, then draws four: 2 + 1 + 4 = 6 cards in hand.
+# The Wall is the only card in the graveyard. A swapped draw and discard would draw none and discard the two in hand.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Felothar the Steadfast
+Island
+Alabaster Wall
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Felothar the Steadfast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alabaster Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Felothar the Steadfast.Activate
+Bot1.Choose(Alabaster Wall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Alabaster Wall
+Bot1.Battlefield.Felothar the Steadfast.Tapped = true
