@@ -1,0 +1,8 @@
+{
+  "name": "Scion of Vitu-Ghazi",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, if you cast it from your hand, create a 1/1 white Bird creature token with flying, then populate. (Create a token that's a copy of a creature token you control.)"
+}

@@ -1,0 +1,53 @@
+# Scion of Vitu-Ghazi cast from Bot1's hand: its "when this creature enters, if you cast it from your hand" trigger makes a 1/1 white
+# Bird with flying, then populate. The Bird is the only creature token Bot1 controls, so populate copies it with no question
+# (CR 701.36a). Bot1 pays five on turn 1 with five Gleemox: the 4/4 Scion, a Bird and its copy beside six Gleemox: nine permanents.
+
+[Bot1 Deck]
+Scion of Vitu-Ghazi
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Scion of Vitu-Ghazi.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Scion of Vitu-Ghazi.Power = 4
+Bot1.Battlefield.Scion of Vitu-Ghazi.Toughness = 4
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#2.Power = 1
+Bot1.Battlefield.Bird Token#2.Keywords = Flying
+Bot1.Battlefield.Bird Token#3 = (absent)
