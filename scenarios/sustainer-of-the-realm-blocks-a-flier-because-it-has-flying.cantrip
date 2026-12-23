@@ -1,0 +1,42 @@
+# Sustainer of the Realm (2/3 flying, {2}{W}{W}): only a creature with flying or reach can block a flier. Bot2's Wind Drake (2/2 flying) attacks on
+# turn 4 and Sustainer blocks it: 2/5 in combat, the Drake dies and Sustainer survives with 2 damage. Back to 2/3 on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Sustainer of the Realm
+Plains x21
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x22
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sustainer of the Realm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake > Bot1)
+Bot1.Block(Sustainer of the Realm > Wind Drake)
+[T4 Bot2.Main2]
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Sustainer of the Realm.Toughness = 5
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Sustainer of the Realm.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Sustainer of the Realm.Power = 2
+Bot1.Battlefield.Sustainer of the Realm.Toughness = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Sustainer of the Realm",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature blocks, it gets +0/+2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
