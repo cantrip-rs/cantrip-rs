@@ -1,0 +1,53 @@
+# Geth targets Bot2's Evershrike for X = 5. Bot2 answers with Evershrike's own ability (X = 0), which exiles it, so Geth's ability has no
+# legal target and does nothing: no card enters and nobody mills (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus x4
+Geth, Lord of the Vault
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Entomb
+Mox Jet
+Swamp
+Island x4
+Evershrike
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Geth, Lord of the Vault.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Evershrike)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Geth, Lord of the Vault.Activate(X: 5)
+Bot1.Target(Bot2.Graveyard.Evershrike)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Graveyard.Evershrike.Activate(X: 0)
+Bot2.Pass
+Bot1.Pass
+? Exile = Evershrike
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Library.Count = 20
+Bot2.Graveyard = Entomb; Black Lotus
+Bot1.Battlefield.Evershrike = (absent)
