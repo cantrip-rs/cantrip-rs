@@ -1,18 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{cost_reduction, effects, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever you cast an instant or sorcery spell, put a page counter on this artifact" (CR 603.2, 122.1).
 fn page(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::Page, 1);
     Ok(())
-}
-
-/// "This ability costs {1} less to activate for each page counter on this artifact" (CR 601.2f, 602.2b): generic mana only,
-/// never below zero of it ({5} has five generic to give).
-fn cheaper_per_page_counter(q: &dyn Query, asker: &Asker, _: Costed, _: &[Target]) -> CostDelta {
-    let source = asker.source;
-    CostDelta::less(q.state().obj(source).counters(CounterKind::Page).max(0) as u32)
 }
 
 pub static CARD: CardDef = CardDef {
@@ -27,7 +20,7 @@ pub static CARD: CardDef = CardDef {
             |g, item| effects::draw(g, item, 1),
             "{5}, {T}: Draw a card. This ability costs {1} less to activate for each page counter on this artifact.",
         )
-        .cost_change(cheaper_per_page_counter),
+        .cost_change(cost_reduction::ability_cheaper_per_counter_on_this::<{ CounterKind::Page as usize }>),
     ],
     ..oracle::DIARY_OF_DREAMS
 };
