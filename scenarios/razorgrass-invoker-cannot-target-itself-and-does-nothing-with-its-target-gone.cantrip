@@ -1,0 +1,71 @@
+# Razorgrass Invoker: "{8}: This creature and up to one other target creature each get +3/+3 until end of turn." The Invoker
+# itself is not another creature, so it is refused as the target. Memnite is chosen and Bot2 exiles it with Swords to Plowshares
+# in response: the only target is illegal, so the ability does not resolve and the Invoker gets nothing either (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Mox Ruby
+Razorgrass Invoker
+Mana Vault
+Memnite
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Razorgrass Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Razorgrass Invoker.Activate(Bot1.Battlefield.Razorgrass Invoker)
+Bot1.Battlefield.Razorgrass Invoker.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Stack.Count = 0
+Bot1.Battlefield.Razorgrass Invoker.Power = 4
+Bot1.Battlefield.Razorgrass Invoker.Toughness = 3
+Bot1.Battlefield.Razorgrass Invoker.Keywords = Vigilance
