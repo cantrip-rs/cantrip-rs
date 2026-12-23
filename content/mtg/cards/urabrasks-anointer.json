@@ -1,0 +1,8 @@
+{
+  "name": "Urabrask's Anointer",
+  "manaCost": "{3}{R}",
+  "type": "Artifact Creature — Phyrexian Wizard",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals X damage to any target, where X is the number of permanents you control with oil counters on them."
+}
