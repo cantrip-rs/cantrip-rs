@@ -41,6 +41,24 @@ pub fn at_end_of_combat(g: &mut dyn Game, item: &StackItem, ability: u8, subject
     );
 }
 
+/// `at_end_of_combat` about each of `created`, the tokens the resolving ability has just made: "Exile that token at end of combat",
+/// "Sacrifice that token at end of combat" (CR 603.7, 603.7c), with `exile_subject` or `sacrifice_created` as the card's delayed
+/// ability number `ability`. Nothing is set up when no token was made. Geist of Saint Traft, Kari Zev, Skyship Raider, Gemini
+/// Engine, Kavaron Harrier, Mirror-Style Master and U.S.S. Stargazer print it.
+pub fn at_end_of_combat_about(g: &mut dyn Game, item: &StackItem, ability: u8, created: &[ObjectId]) {
+    if created.is_empty() {
+        return;
+    }
+    let this = ability_card(g, item);
+    g.delayed_trigger_about(
+        DelayedWhen::Step { step: Step::EndOfCombat, on_turn_of: None },
+        item.object,
+        item.controller,
+        AbilityRef::delayed(this, ability),
+        created,
+    );
+}
+
 /// "At end of combat, ..." about this object (CR 603.7, 603.7c): the trigger's effect, setting up the card's delayed ability number 0
 /// about the permanent whose ability triggered, so the delayed ability can tell it is still the same object. Time Elemental and
 /// Fortune, Loyal Steed use it.

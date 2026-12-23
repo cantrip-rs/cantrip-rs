@@ -29,15 +29,7 @@ fn copy_the_modified_attackers(g: &mut dyn Game, item: &StackItem) -> Result<(),
         return Ok(());
     }
     let tokens = g.create_token_copies_attacking_each(&copies, you, true)?;
-    if !tokens.is_empty() {
-        g.delayed_trigger_about(
-            DelayedWhen::Step { step: Step::EndOfCombat, on_turn_of: None },
-            item.object,
-            you,
-            AbilityRef::delayed(item.ability.card, 1),
-            &tokens,
-        );
-    }
+    delayed::at_end_of_combat_about(g, item, 1, &tokens);
     Ok(())
 }
 
