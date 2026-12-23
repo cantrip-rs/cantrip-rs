@@ -1,0 +1,11 @@
+{
+  "name": "Storm Fleet Negotiator",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Siren Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nParley — Whenever this creature attacks, each player reveals the top card of their library. For each nonland card revealed this way, you create a Map token. Then each player draws a card. (A Map token is an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+  "keywords": [
+    "Flying"
+  ]
+}

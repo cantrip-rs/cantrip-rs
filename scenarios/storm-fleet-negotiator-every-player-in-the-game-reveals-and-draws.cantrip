@@ -1,0 +1,46 @@
+# Storm Fleet Negotiator with three players: "each player reveals the top card of their library". Bot1 reveals an Island, Bot2 a Shock and Bot3 a
+# Lightning Bolt, so Bot1 makes two Map tokens for its own and nobody else's battlefield, and each player draws the card they revealed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Storm Fleet Negotiator
+Island x16
+
+[Bot2 Deck]
+Island x8
+Shock
+Island x11
+
+[Bot3 Deck]
+Island x8
+Lightning Bolt
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Storm Fleet Negotiator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Storm Fleet Negotiator > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Pearl; Storm Fleet Negotiator; Map Token; Map Token
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield.Count = 0
+Bot2.Revealed = Shock
+Bot3.Revealed = Lightning Bolt
+Bot2.Library.Count = 11
+Bot3.Library.Count = 11
