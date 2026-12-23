@@ -1,0 +1,8 @@
+{
+  "name": "Bloodrite Invoker",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Shaman",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{8}: Target player loses 3 life and you gain 3 life."
+}
