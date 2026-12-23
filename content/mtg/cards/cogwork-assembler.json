@@ -1,0 +1,8 @@
+{
+  "name": "Cogwork Assembler",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Assembly-Worker",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{7}: Create a token that's a copy of target artifact. That token gains haste. Exile it at the beginning of the next end step."
+}

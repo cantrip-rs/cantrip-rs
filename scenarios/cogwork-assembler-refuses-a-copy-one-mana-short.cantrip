@@ -1,0 +1,48 @@
+# Cogwork Assembler's {7} ability is refused on turn 3 with six mana in the pool: three from Black Lotus and one each from
+# Mox Pearl, Mox Ruby and Mox Sapphire. The Mountain is played only after the refusal. Nothing is copied: the battlefield is
+# the Assembler, the Mountain and three Moxen, and the Lotus is in the graveyard.
+[Bot1 Deck]
+Cogwork Assembler
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Mountain
+Mountain
+Mountain x10
+[Bot2 Deck]
+Forest x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cogwork Assembler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Cogwork Assembler.Activate(Ability: {7}; Bot1.Battlefield.Mox Sapphire; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.End]
+[Expect]
+Bot1.Battlefield = Cogwork Assembler; Mountain; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Black Lotus
