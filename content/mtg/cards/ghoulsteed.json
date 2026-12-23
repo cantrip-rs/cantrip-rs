@@ -1,0 +1,8 @@
+{
+  "name": "Ghoulsteed",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie Horse",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{2}{B}, Discard two cards: Return this card from your graveyard to the battlefield tapped."
+}

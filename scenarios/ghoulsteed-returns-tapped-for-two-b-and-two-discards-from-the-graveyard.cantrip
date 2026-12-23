@@ -1,0 +1,83 @@
+# Ghoulsteed is cast on turn 3 with {4}{B} and killed by two Lightning Bolts on turn 4 (CR 120.3, 704.5g): 3 + 3 damage
+# to a 4/4. Its ability is "{2}{B}, Discard two cards: Return this card from your graveyard to the battlefield tapped."
+# (CR 113.6m, 602.2). On turn 5 Bot1 discards the two Islands it holds after drawing, pays {2}{B} with Mox Jet for the
+# black, Mox Sapphire and Island, and leaves Mox Pearl untapped; the pool is empty afterwards (CR 106.4). From the
+# battlefield the ability is not offered.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Ghoulsteed
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ghoulsteed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ghoulsteed)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ghoulsteed)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T5 Bot1.Main1]
+Bot1.Graveyard.Ghoulsteed.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Ghoulsteed.Tapped = True
+? Bot1.Battlefield.Mox Pearl.Tapped = False
+! Bot1.Battlefield.Ghoulsteed.Activate
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Mox Pearl; Island; Island; Ghoulsteed
+Bot1.Mana =
