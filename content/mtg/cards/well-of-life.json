@@ -1,0 +1,6 @@
+{
+  "name": "Well of Life",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your end step, if you control no untapped lands, you gain 2 life."
+}
