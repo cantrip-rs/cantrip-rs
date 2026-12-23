@@ -1,0 +1,29 @@
+# Two copies revealed add {G} twice in Bot1's first main phase. Mana not spent is gone when the phase ends (CR 500.5), and the
+# second main phase of the turn brings no more.
+
+[Bot1 Deck]
+Chancellor of the Tangle
+Chancellor of the Tangle
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Accept
+[T1 Bot1.Main1]
+Bot1.Triggers(Chancellor of the Tangle; Chancellor of the Tangle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}
+[T1 Bot1.BeginCombat]
+? Bot1.Mana =
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Mana =
+Bot1.Hand.Count = 7

@@ -1,0 +1,34 @@
+# Bot2 reveals Chancellor of the Tangle. Nothing happens in Bot1's first main phase; in Bot2's own, on turn 2, a triggered ability
+# that uses the stack adds {G}, which casts Llanowar Elves with no land. Bot2's main phase of turn 4 gets nothing.
+
+[Bot1 Deck]
+Plains x20
+
+[Bot2 Deck]
+Chancellor of the Tangle
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot2.Accept
+[T1 Bot1.Main1]
+? Bot2.Revealed = Chancellor of the Tangle
+? Stack.Count = 0
+[T2 Bot2.Main1]
+? Stack = Chancellor of the Tangle
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {G}
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Stack.Count = 0
+? Bot2.Mana =
+
+[Expect]
+Bot2.Battlefield = Llanowar Elves
+Delayed.Count = 0
