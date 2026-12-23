@@ -1,0 +1,33 @@
+# Serrated Scorpion: "When this creature dies, it deals 2 damage to each opponent and you gain 2 life" (CR 603.10a, 120.2, 119.3).
+# Bot1 Bolts its own Scorpion on turn 3; the death trigger takes Bot2 from 20 to 18 and Bot1 from 20 to 22.
+
+[Bot1 Deck]
+Mox Jet
+Serrated Scorpion
+Lightning Bolt
+Mountain
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Serrated Scorpion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Serrated Scorpion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Graveyard = Serrated Scorpion; Lightning Bolt

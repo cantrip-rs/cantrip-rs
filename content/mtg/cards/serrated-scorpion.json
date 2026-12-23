@@ -1,0 +1,8 @@
+{
+  "name": "Serrated Scorpion",
+  "manaCost": "{B}",
+  "type": "Creature — Scorpion",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature dies, it deals 2 damage to each opponent and you gain 2 life."
+}
