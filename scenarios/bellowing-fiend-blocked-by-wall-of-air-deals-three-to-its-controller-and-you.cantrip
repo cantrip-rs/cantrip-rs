@@ -1,0 +1,71 @@
+# Bellowing Fiend (3/3 flying): "Whenever this creature deals damage to a creature, it deals 3 to that creature's controller and 3 to you" (CR 120.3).
+# Bot1 casts it on turn 1 with five moxen. Bot2 plays Islands on turns 2, 4 and 6 and casts Wall of Air (1/5 flying defender, not an artifact) on turn 6.
+# On turn 7 the Fiend attacks: Bot2's Memnite cannot block a flyer (refused), and the Wall of Air blocks. The Wall is a creature that is not
+# an artifact, so the trigger fires: 3 to Bot2 and 3 to Bot1, both at 17. The Wall takes 3 and survives.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Bellowing Fiend
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Memnite
+Wall of Air
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bellowing Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Wall of Air.Cast
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Bellowing Fiend > Bot2)
+! Bot2.Block(Memnite > Bellowing Fiend)
+Bot2.Block(Wall of Air > Bellowing Fiend)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot2.Battlefield.Wall of Air.Damage = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Bellowing Fiend",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature deals damage to a creature, this creature deals 3 damage to that creature's controller and 3 damage to you.",
+  "keywords": [
+    "Flying"
+  ]
+}
