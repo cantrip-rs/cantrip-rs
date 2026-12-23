@@ -1,0 +1,58 @@
+# Ethereal Valkyrie: Poison the Cup has foretell {1}{B} of its own. The Valkyrie foretells it for {1}{B}{B} less {2}, which
+# is {B}{B}; either foretell cost may be paid (the 2021-02-05 ruling). {W}{B} can't pay {B}{B}, so it is cast on turn 3 for
+# {1}{B}, and as it was foretold Bot1 scries 2.
+
+[Bot1 Deck]
+Ethereal Valkyrie
+Black Lotus
+Black Lotus
+Poison the Cup
+Mox Pearl
+Mox Jet
+Shock
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Poison the Cup)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Exile.Poison the Cup.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Poison the Cup.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(|Forest; Forest)
+
+[Expect]
+Bot2.Graveyard = Memnite
+Exile.Count = 0

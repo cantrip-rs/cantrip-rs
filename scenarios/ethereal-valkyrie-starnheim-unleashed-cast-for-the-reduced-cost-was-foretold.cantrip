@@ -1,0 +1,51 @@
+# Ethereal Valkyrie: Starnheim Unleashed is cast for its mana cost less {2}, {W}{W}, not for its own {X}{X}{W}. It was
+# foretold all the same (CR 702.143c), so it makes X tokens, and X is 0 as no {X} was in the cost paid (CR 107.3b): no Angel
+# Warrior.
+
+[Bot1 Deck]
+Ethereal Valkyrie
+Black Lotus
+Black Lotus
+Starnheim Unleashed
+Mox Pearl
+Mox Pearl
+Shock
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Starnheim Unleashed)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Exile.Starnheim Unleashed.Cast(Ability: {W}{W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard.Starnheim Unleashed.Colors = White
+Bot1.Battlefield = Ethereal Valkyrie; Mox Pearl; Mox Pearl

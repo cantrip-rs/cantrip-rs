@@ -1,0 +1,79 @@
+# Ethereal Valkyrie: "On a later turn, you may cast it for its foretell cost, even if this creature has left the
+# battlefield." Unsummon returns the Valkyrie on turn 1 after Hill Giant was foretold; the Valkyrie comes back on turn 3 and
+# a Forest is foretold. The Giant is cast for {1}{R} on turn 5. The Forest stays in exile: a land isn't cast (CR 305.1),
+# while a Forest in hand is played.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Ethereal Valkyrie
+Black Lotus
+Black Lotus
+Hill Giant
+Mox Sapphire
+Unsummon
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Ethereal Valkyrie)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ethereal Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+[T5 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+
+[Expect]
+Exile = (face down)
+Bot1.Battlefield = Ethereal Valkyrie; Forest; Hill Giant; Mox Emerald; Mox Ruby; Mox Sapphire
