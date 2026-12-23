@@ -1,0 +1,37 @@
+# Treefolk Umbra on Bot2's Memnite (1/3): blocking Bot1's Craw Wurm (6/4), it deals the Wurm 3 by its toughness, not 1. The Wurm's 6 damage
+# is lethal to it, so umbra armor (CR 702.89a) removes that damage and destroys the Aura instead: Memnite stays, a 1/1.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Craw Wurm
+Treefolk Umbra
+Forest x15
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Craw Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Treefolk Umbra.Cast(Bot2.Battlefield.Memnite)
+Bot1.Attack(Craw Wurm > Bot2)
+Bot2.Block(Memnite > Craw Wurm)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Craw Wurm.Damage = 3
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20
+Bot1.Graveyard = Treefolk Umbra; Black Lotus; Black Lotus
