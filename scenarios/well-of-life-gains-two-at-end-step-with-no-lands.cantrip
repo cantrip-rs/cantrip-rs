@@ -1,0 +1,38 @@
+# Well of Life ({4}): "At the beginning of your end step, if you control no untapped lands, you gain 2 life." Bot1 has no land and gains 2 at its
+# turn 1 end step (20 -> 22). Bot2's end step on turn 2 gains nothing. At Bot1's turn 3 end step its untapped moxes are no lands and Bot2's untapped
+# Island is not Bot1's, so Bot1 gains 2 more (-> 24).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Well of Life
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Well of Life.Cast
+[T2 Bot2.Main1]
+? Bot1.Life = 22
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Life = 22
+? Bot2.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Mox Jet.Tapped = false
+[T4 Bot2.Main1]
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
