@@ -1,0 +1,69 @@
+# Tidal Barracuda: "Any player may cast spells as though they had flash" (CR 702.8a) and "Your opponents can't cast spells during your
+# turn" (CR 101.2, 601.3). Bot2 controls it. On Bot1's turn 3 Bot2 flashes in a zero-cost Ornithopter (a creature) and
+# Bot1's own Bolt is castable on Bot1's turn. On Bot2's turn 4 Bot1's Bolt is refused: it is an instant, so only the cast rule stops it.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x4
+Mountain x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Tidal Barracuda
+Ornithopter
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Tidal Barracuda.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Tidal Barracuda.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+? Turn = 3
+? Step = Main1
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter

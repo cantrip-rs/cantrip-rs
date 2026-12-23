@@ -1,0 +1,8 @@
+{
+  "name": "Tidal Barracuda",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Fish",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Any player may cast spells as though they had flash.\nYour opponents can't cast spells during your turn."
+}
