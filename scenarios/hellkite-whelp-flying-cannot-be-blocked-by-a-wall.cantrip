@@ -1,0 +1,39 @@
+# Flying: Wall of Stone has no reach, so Bot2 cannot declare it as a blocker for Hellkite Whelp; the refusal is checked. The Whelp's attack
+# trigger takes the Wall, its only creature (CR 115.1), and 3 combat damage gets through: Bot2 goes from 20 to 17 (CR 702.9b, 509.1b).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Hellkite Whelp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Hellkite Whelp.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Hellkite Whelp > Bot2)
+! Bot2.Block(Wall of Stone > Hellkite Whelp)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

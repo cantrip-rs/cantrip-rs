@@ -1,0 +1,11 @@
+{
+  "name": "Hellkite Whelp",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, it deals 1 damage to target creature defending player controls.",
+  "keywords": [
+    "Flying"
+  ]
+}
