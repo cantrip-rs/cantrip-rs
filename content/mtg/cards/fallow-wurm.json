@@ -1,0 +1,8 @@
+{
+  "name": "Fallow Wurm",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Wurm",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, sacrifice it unless you discard a land card."
+}
