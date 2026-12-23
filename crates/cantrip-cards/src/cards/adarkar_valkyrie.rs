@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{delayed, targets, triggers};
+use cantrip_mechanics::{delayed, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "When target creature other than this creature dies this turn" (CR 603.7a-c): a delayed ability about that creature for the rest of
@@ -15,11 +15,7 @@ fn watch_for_its_death(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 /// 603.7d-e). A token has ceased to exist (the 2006-07-15 ruling).
 fn return_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = item.subject.object() else { return Ok(()) };
-    let cards: Vec<(ObjectId, PlayerId, bool)> = g.found_all_after_move(creature).into_iter().map(|card| (card, item.controller, false)).collect();
-    if !cards.is_empty() {
-        g.put_all_onto_battlefield_as(&cards)?;
-    }
-    Ok(())
+    effects::return_what_it_became_under(g, creature, item.controller, &[])
 }
 
 pub static CARD: CardDef = CardDef {

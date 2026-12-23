@@ -3000,6 +3000,15 @@ pub fn dying_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event, of_ki
     }
 }
 
+/// "Whenever a [permanent] an opponent controls [dies / is put into a graveyard]" (CR 700.4, 603.10a) for an ability that speaks of
+/// both that card and that opponent: the ability is about the permanent, whose card "that card" finds (CR 400.7e), and `data[0]` is
+/// the player who last controlled it, in whoever's graveyard it is (CR 608.2h). Prince of Thralls (any permanent) and Meathook
+/// Massacre II (a creature) print it.
+pub fn dying_under_an_opponent(q: &dyn Query, me: &Asker, event: &Event, of_kind: impl FnOnce(&dyn Query, ObjectId) -> bool) -> Option<Fired> {
+    let old = dying(q, me.source, Which::A, event, |q, id| q.controller(id) != me.controller && of_kind(q, id))?;
+    Some(Fired { subject: Target::Object(old), data: [u32::from(q.controller(old).0), 0] })
+}
+
 /// Whether `id` has one of the card types in `TYPES` (`types`), as it is or as it last existed.
 fn has_types<const TYPES: u16>(q: &dyn Query, id: ObjectId) -> bool {
     q.chars(id).types.0 & TYPES != 0

@@ -20,11 +20,6 @@ fn plus_one_per_color_among_other_legendaries(q: &dyn LayerQuery, source: Object
     chars.toughness = chars.toughness.map(|toughness| toughness + n);
 }
 
-/// "A legendary ... card" (CR 205.4a): a card with the legendary supertype, as it is in the library.
-fn legendary(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |card| q.chars(card).supertypes.legendary)
-}
-
 /// "With mana value less than `n`" (CR 202.3): each card's mana value read in the library, an {X} in its cost counting as 0
 /// (CR 202.3e, and the card's ruling).
 fn mana_value_less_than(q: &dyn Query, choice: &Choice, n: u32) -> Verdict {
@@ -41,7 +36,7 @@ fn search_for_a_smaller_legend(g: &mut dyn Game, item: &StackItem) -> Result<(),
     let below = power.max(0) as u32;
     let rule = select::cards(select::up_to(1))
         .with(select::PERMANENT_CARD)
-        .with(select::part(&(legendary as SelectFn), 0, ""))
+        .with(select::LEGENDARY)
         .with(select::part(&(mana_value_less_than as SelectFn), below, "with mana value less than {n}"))
         .called("legendary permanent");
     library::find_to_battlefield(g, item.controller, item.object, rule, false)?;

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::each_player_sacrifices;
+use cantrip_mechanics::{each_player_sacrifices, effects};
 use cantrip_mechanics::triggers::{self, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
@@ -23,9 +23,7 @@ fn your_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
 /// "Whenever a creature an opponent controls dies" (CR 700.4, 603.10a), about that creature as above; `data[0]` is the player who
 /// controlled the creature as it died, the "they" who may pay (CR 608.2h).
 fn opponents_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let Event::ZoneChange { old, .. } = event else { return None };
-    triggers::creature_an_opponent_controls_dies(q, me, event)?;
-    Some(Fired { subject: Target::Object(*old), data: [u32::from(q.controller(*old).0), 0] })
+    triggers::dying_under_an_opponent(q, me, event, |q, id| q.chars(id).is(CardType::Creature))
 }
 
 const PAY_LIFE: Question = Question::new("Pay", "pay 3 life?", "", "Pay 3 life", "Don't pay");
@@ -35,9 +33,7 @@ const PAY_LIFE: Question = Question::new("Pay", "pay 3 life?", "", "Pay 3 life",
 /// since, or a token that has ceased to exist (CR 111.7), is not found.
 fn return_that_card_with_finality(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(creature) = item.subject else { return Ok(()) };
-    let cards: Vec<(ObjectId, PlayerId, bool)> = g.found_all_after_move(creature).into_iter().map(|card| (card, item.controller, false)).collect();
-    g.put_all_onto_battlefield_with_counters(&cards, &[(CounterKind::Finality, 1)])?;
-    Ok(())
+    effects::return_what_it_became_under(g, creature, item.controller, &[(CounterKind::Finality, 1)])
 }
 
 /// "You may pay 3 life. If you do, return that card under your control with a finality counter on it" (CR 118.12, 119.4): the

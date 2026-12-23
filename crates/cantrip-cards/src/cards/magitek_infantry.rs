@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::{artifacts_you_control, plus_pt};
-use cantrip_mechanics::{library, select};
+use cantrip_mechanics::library;
 use cantrip_oracle as oracle;
 
 /// "This creature gets +1/+0 as long as you control another artifact" (CR 613.4c): itself, while its controller has an artifact
@@ -12,9 +12,7 @@ fn itself_with_another_artifact(view: &dyn LayerQuery, source: ObjectId, affecte
 /// "Search your library for a card named Magitek Infantry, put it onto the battlefield tapped, then shuffle" (CR 701.23): the
 /// card may go unfound (CR 701.23b); the library is shuffled either way.
 fn fetch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let rule = select::cards(select::up_to(1)).with(select::named(g.card_id(&CARD)));
-    library::find_to_battlefield(g, item.controller, item.object, rule, true)?;
-    Ok(())
+    library::search_for_a_card_named_to_battlefield(g, item, &CARD, true)
 }
 
 pub static CARD: CardDef = CardDef {

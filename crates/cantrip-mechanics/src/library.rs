@@ -127,6 +127,27 @@ pub fn search_for_two_basic_lands_onto_the_battlefield_tapped(g: &mut dyn Game, 
     Ok(())
 }
 
+/// "Search your library for a card named [`card`], put it onto the battlefield [tapped], then shuffle." (CR 701.23, 701.24) as an
+/// ability's whole effect: a card with that name (CR 201.2a), which may be left unfound (CR 701.23b); the library is shuffled either
+/// way. Angel's Herald, Behemoth's Herald, Demon's Herald and Dragon's Herald print it, and Magitek Infantry with "tapped".
+pub fn search_for_a_card_named_to_battlefield(g: &mut dyn Game, item: &StackItem, card: &'static CardDef, tapped: bool) -> Result<(), Suspend> {
+    let rule = crate::select::cards(crate::select::up_to(1)).with(crate::select::named(g.card_id(card)));
+    find_to_battlefield(g, item.controller, item.object, rule, tapped)?;
+    Ok(())
+}
+
+/// "Search your library for [`kind`] with mana value equal to 1 plus the sacrificed [permanent]'s mana value, put it onto the
+/// battlefield, then shuffle." (CR 701.23, 202.3) as the effect of an ability whose cost sacrificed one permanent: that permanent is
+/// read as it last was on the battlefield (CR 608.2h), so a token that copies nothing counts as 0 and a copy as what it copied. The
+/// search may find nothing (CR 701.23b); the library is shuffled either way. Birthing Pod and Prime Speaker Vannifar (a creature
+/// card), Repurposing Bay and Oswald Fiddlebender (an artifact card) print it.
+pub fn search_for_one_more_than_the_sacrificed_to_battlefield(g: &mut dyn Game, item: &StackItem, kind: Selection) -> Result<(), Suspend> {
+    let Some(&sacrificed) = g.cost_objects(item).first() else { return Ok(()) };
+    let wanted = g.mana_value(sacrificed) + 1;
+    find_to_battlefield(g, item.controller, item.object, kind.with(crate::select::mana_value_exactly(wanted)), false)?;
+    Ok(())
+}
+
 /// "Search your library for a [subtype] permanent card with mana value N or less, put it onto the battlefield, then shuffle."
 /// (CR 701.23, 701.24) as an ability's whole effect. `SUBTYPE` is the subtype's `lands::sub` number, read through the words of the
 /// asking text (CR 612.2); the card may be any permanent card (CR 110.4a), untapped as it enters. The search of a hidden zone may

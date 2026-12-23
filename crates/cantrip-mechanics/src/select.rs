@@ -146,6 +146,68 @@ pub fn one_of_each(choice: &Choice, is_a: impl Fn(ObjectId) -> bool, is_b: impl 
     Verdict { complete, addable }
 }
 
+/// Three colors packed into a part's number, a byte each (`three_colors`).
+const fn pack_three(a: Color, b: Color, c: Color) -> u32 {
+    a as u32 | (b as u32) << 8 | (c as u32) << 16
+}
+
+fn unpack_three(n: u32) -> [Color; 3] {
+    [0, 8, 16].map(|shift| Color::ALL[((n >> shift) & 0xff) as usize % Color::ALL.len()])
+}
+
+/// The three colors of a `three_colors` part as the asking text's words read them (CR 612.2): a text-changing effect that
+/// replaces a color word changes the color the slot asks for.
+fn three_slots(q: &dyn Query, source: ObjectId, n: u32) -> [Color; 3] {
+    let words = q.words(source);
+    unpack_three(n).map(|color| words.color(color))
+}
+
+/// "A [color A] creature, a [color B] creature, and a [color C] creature" (CR 118.3, 701.21a: the three are sacrificed, or
+/// chosen, as one set): one card of each of the three colors, so a card of two of them fills only one slot. Each color is read
+/// through the words of the asking text (CR 612.2). Dragon's Herald, Behemoth's Herald, Angel's Herald and Demon's Herald take
+/// three creatures of three colors this way (`sacrifice_together`).
+pub const fn three_colors(a: Color, b: Color, c: Color, words: &'static str) -> Part {
+    set_part(&(three_colors_rule as SelectFn), &(largest_three_colors as LargestFn), pack_three(a, b, c), words)
+}
+
+fn three_colors_rule(q: &dyn Query, choice: &Choice, n: u32) -> Verdict {
+    let slots = three_slots(q, choice.source, n);
+    let fits = |cards: &[ObjectId]| cards.len() <= 3 && fills_colors(q, cards, slots, [false; 3]);
+    let complete = choice.selected.len() == 3 && fits(choice.selected);
+    let addable = Bits::of(choice.candidates.len(), |i| {
+        let card = choice.candidates[i];
+        !choice.selected.contains(&card) && {
+            let with: Vec<ObjectId> = choice.selected.iter().copied().chain([card]).collect();
+            fits(&with)
+        }
+    });
+    Verdict { complete, addable }
+}
+
+/// A largest set of cards that fill the three slots, one card to a slot: the cards that can be matched to the slots form a
+/// matroid, so taking each candidate in turn while the cards so far still fill slots is exact (CR 118.3).
+fn largest_three_colors(q: &dyn Query, choice: &Choice, n: u32) -> Vec<ObjectId> {
+    let slots = three_slots(q, choice.source, n);
+    let mut chosen: Vec<ObjectId> = Vec::new();
+    for &card in choice.candidates {
+        chosen.push(card);
+        if !fills_colors(q, &chosen, slots, [false; 3]) {
+            chosen.pop();
+        }
+    }
+    chosen
+}
+
+/// Whether `cards` can each take a slot not yet `used`, one card to one slot (CR 118.3: each card is sacrificed once).
+fn fills_colors(q: &dyn Query, cards: &[ObjectId], slots: [Color; 3], used: [bool; 3]) -> bool {
+    let Some((&card, rest)) = cards.split_first() else { return true };
+    (0..3).any(|slot| !used[slot] && q.chars(card).colors.has(slots[slot]) && fills_colors(q, rest, slots, {
+        let mut taken = used;
+        taken[slot] = true;
+        taken
+    }))
+}
+
 fn basic_land_of_type_rule(q: &dyn Query, choice: &Choice, word: u32) -> Verdict {
     let wanted = crate::lands::word(q, choice.source, u16::try_from(word).unwrap_or(u16::MAX));
     Verdict::each(choice, |card| is_basic_of_type(q, card, wanted))
@@ -303,6 +365,14 @@ fn legendary_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
 
 /// "A legendary creature card" (CR 205.4). The Arkenstone's Seek the Heart and The Seriema search for it.
 pub const LEGENDARY_CREATURE: Part = part(&(legendary_creature as SelectFn), 0, "");
+
+fn legendary(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |card| q.chars(card).supertypes.legendary)
+}
+
+/// "A legendary card" (CR 205.4a), of any card type. Captain Sisay searches for it; with a type or a rule beside it, Sisay,
+/// Weatherlight Captain, Templar Knight and Turtles Forever do.
+pub const LEGENDARY: Part = part(&(legendary as SelectFn), 0, "");
 
 fn instant_or_flash(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |card| q.chars(card).is(CardType::Instant) || q.chars(card).has(Keyword::Flash))

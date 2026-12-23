@@ -2787,6 +2787,17 @@ pub fn return_what_it_became(g: &mut dyn Game, left: ObjectId, tapped: bool, cou
     Ok(g.put_all_onto_battlefield_with_counters(&cards, counters)?.into_iter().filter(|&c| g.is_on_battlefield(c)).collect())
 }
 
+/// "Return that card to the battlefield under your control" about a permanent that left the battlefield: as `return_what_it_became`,
+/// but every card enters under `controller`, whoever owns it (CR 110.2a). Adarkar Valkyrie, Kaya's Ghostform, Prince of Thralls and,
+/// with a finality counter, Meathook Massacre II print it.
+pub fn return_what_it_became_under(g: &mut dyn Game, left: ObjectId, controller: PlayerId, counters: &[(CounterKind, i32)]) -> Result<(), Suspend> {
+    let cards: Vec<(ObjectId, PlayerId, bool)> = g.found_all_after_move(left).into_iter().map(|card| (card, controller, false)).collect();
+    if !cards.is_empty() {
+        g.put_all_onto_battlefield_with_counters(&cards, counters)?;
+    }
+    Ok(())
+}
+
 /// "Return it to the battlefield tapped under its owner's control" as a "when this dies" ability's effect (CR 110.2a, 400.7,
 /// 603.10a): the card the permanent became in the graveyard, each card of a merged permanent together (CR 731.3c); a token has
 /// ceased to exist, so there is nothing to return. Pain 101, Perigee Beckoner, Vincent's Limit Break and Fake Your Own Death

@@ -535,6 +535,12 @@ fn damage_to_you_and_your_other_permanents(q: &dyn Query, asker: &Asker, proposa
         }
 }
 
+/// "All damage that would be dealt to you" (CR 614.1a, 120.3): damage above zero to the ability's controller, from any source, combat or
+/// not. Empyrial Archangel and With Great Power redirect it.
+pub fn damage_to_you(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if d.amount > 0 && d.target == Target::Player(asker.controller))
+}
+
 /// "... is dealt to this creature instead."
 pub fn dealt_to_this_creature_instead(_: &dyn Query, asker: &Asker, proposal: &mut Proposal) {
     if let Proposal::Damage(d) = proposal {
