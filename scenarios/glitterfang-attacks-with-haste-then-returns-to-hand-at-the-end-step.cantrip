@@ -1,0 +1,33 @@
+# Glitterfang's haste lets it attack the turn it is cast for 1 (Bot2 has no creature to block it); at the beginning of the end step
+# (Bot1's own, CR 513.1) its end-step trigger returns it to Bot1's hand, the Mountain and Mox Ruby stay, and Bot2 is at 19.
+
+[Bot1 Deck]
+Mox Ruby
+Glitterfang
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glitterfang.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glitterfang.Power = 1
+[T1 Bot1.BeginCombat]
+Bot1.Attack(Glitterfang > Bot2)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mountain
+? Bot1.Hand.Glitterfang.Power = 1
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Mox Ruby; Mountain
+Bot1.Hand.Glitterfang.Power = 1

@@ -1,0 +1,42 @@
+# The end-step return is not a one-time effect: Glitterfang that was returned at Bot1's first end step is cast again on T3 and
+# goes back to hand at T3's end step too, having never attacked (no haste is needed for the return, only for the attack).
+
+[Bot1 Deck]
+Mox Ruby
+Glitterfang
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glitterfang.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mountain
+? Bot1.Hand.Glitterfang.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glitterfang.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glitterfang.Power = 1
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mountain; Mountain
+? Bot1.Hand.Glitterfang.Power = 1
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mountain; Mountain
+Bot1.Hand.Glitterfang.Power = 1
+Bot2.Life = 20
