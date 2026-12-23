@@ -1,0 +1,8 @@
+{
+  "name": "Hammer Mage",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{R}, {T}, Discard a card: Destroy all artifacts with mana value X or less."
+}
