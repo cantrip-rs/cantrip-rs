@@ -1,0 +1,8 @@
+{
+  "name": "Ruin Ghost",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Exile target land you control, then return it to the battlefield under your control."
+}

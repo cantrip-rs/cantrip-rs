@@ -1,0 +1,41 @@
+# Ruin Ghost returns the land "under your control", whoever owns it (CR 110.2a). Bot1's Annex takes Bot2's Mountain; the blinked Mountain
+# is a new object that Annex is not attached to, so Annex goes to the graveyard (CR 704.5m) and Bot1 keeps the Mountain.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Island
+Ruin Ghost
+Annex
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ruin Ghost.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Annex.Cast(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ruin Ghost.Activate(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mountain.Tapped = false
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Annex; Black Lotus; Black Lotus
