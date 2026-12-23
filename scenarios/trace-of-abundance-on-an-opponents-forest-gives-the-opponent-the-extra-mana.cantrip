@@ -1,0 +1,33 @@
+# Trace of Abundance on Bot2's Forest: its controller, Bot2, taps the Forest on its turn 4 and gets G plus one mana of any colour
+# (the trigger's "its controller adds"). Bot1, who cast the Aura, gets no mana from it.
+
+[Bot1 Deck]
+Forest
+Mountain
+Trace of Abundance
+Island x30
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Trace of Abundance.Cast(Target: Bot2.Battlefield.Forest)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trace of Abundance.AttachedTo = Forest
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Colors(Red)
+? Bot2.Mana = {R}{G}
+? Bot1.Mana =
