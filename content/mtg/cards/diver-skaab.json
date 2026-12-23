@@ -1,0 +1,8 @@
+{
+  "name": "Diver Skaab",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, target creature's owner puts it on their choice of the top or bottom of their library."
+}
