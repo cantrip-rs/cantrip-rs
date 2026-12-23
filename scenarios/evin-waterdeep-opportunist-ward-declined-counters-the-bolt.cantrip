@@ -1,0 +1,43 @@
+# Evin's ward, Sacrifice a creature: Bot2 has an Ornithopter it could sacrifice, but declines to pay, so its Lightning Bolt is countered (CR 702.21a) and Bot2 keeps the Ornithopter.
+[Bot1 Deck]
+Black Lotus
+Evin, Waterdeep Opportunist
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Evin, Waterdeep Opportunist.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Evin, Waterdeep Opportunist)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Bot2.Battlefield = Mountain; Ornithopter
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Evin, Waterdeep Opportunist.Damage = 0
+Bot1.Battlefield = Evin, Waterdeep Opportunist; Swamp
