@@ -1,0 +1,64 @@
+# Disciple of Bolas: "sacrifice another creature. You gain X life and draw X cards, where X is that creature's power." Grizzly Bears
+# (power 2) and Ornithopter are cast on turn 1; on turn 3 Bot1 sacrifices the Bears, so you gain 2 life and draw two cards (CR 701.21a, 119.3, 121.1).
+# The turn-3 draw step puts Lightning Bolt in hand first, then the two draws are Shock and Hill Giant.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Ornithopter
+Disciple of Bolas
+Grizzly Bears
+Mox Jet
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Disciple of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = Grizzly Bears
+Bot1.Hand = Lightning Bolt; Shock; Hill Giant
+Bot1.Library = Forest; Forest; Forest; Forest; Forest; Forest

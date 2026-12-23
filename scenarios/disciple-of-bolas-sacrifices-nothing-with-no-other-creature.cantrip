@@ -1,0 +1,44 @@
+# Disciple of Bolas: "sacrifice another creature. You gain X life and draw X cards, where X is that creature's power." Bot1 controls no
+# other creature (only lands and moxes), so nothing is sacrificed: no life gained, no card drawn, nothing to put in the graveyard
+# (CR 701.21a, 119.3, 121.1). Mox Emerald and Lightning Bolt stay in hand.
+
+[Bot1 Deck]
+Disciple of Bolas
+Mox Jet
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Disciple of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Mox Emerald; Lightning Bolt

@@ -1,0 +1,8 @@
+{
+  "name": "Disciple of Bolas",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, sacrifice another creature. You gain X life and draw X cards, where X is that creature's power."
+}
