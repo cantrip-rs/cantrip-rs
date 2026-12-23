@@ -1,0 +1,47 @@
+# Flameskull, Rejuvenation: "Until the end of your next turn, you may play one of those cards." Bot2 Lightning Bolts Flameskull on turn 2
+# and a Forest is exiled with it. Bot1 plays neither on turn 3, its next turn. On turn 5 both are refused, though Bot1 has played no land
+# and has five untapped mana sources ({1}{R}{R} for the Flameskull).
+
+[Bot1 Deck]
+Black Lotus
+Flameskull
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Forest
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flameskull.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Flameskull)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+! Bot1.Exile.Forest.Play
+! Bot1.Exile.Flameskull.Cast
+
+[Expect]
+Exile = Flameskull; Forest
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Pearl; Mox Emerald; Mox Jet
