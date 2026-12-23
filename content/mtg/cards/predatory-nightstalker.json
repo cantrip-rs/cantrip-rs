@@ -1,0 +1,8 @@
+{
+  "name": "Predatory Nightstalker",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Nightstalker",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may have target opponent sacrifice a creature of their choice."
+}

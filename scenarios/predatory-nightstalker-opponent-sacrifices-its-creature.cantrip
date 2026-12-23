@@ -1,0 +1,48 @@
+# Predatory Nightstalker {3}{B}{B} 3/2: "When this creature enters, you may have target opponent sacrifice a creature of their choice."
+# Bot1 accepts, and Bot2, which has two Ornithopters, sacrifices the one it chooses (CR 608.2c, 701.21a).
+
+[Bot1 Deck]
+Swamp x5
+Predatory Nightstalker
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Predatory Nightstalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Choose(Ornithopter#1)
+
+[Expect]
+Bot1.Battlefield.Predatory Nightstalker.Power = 3
+Bot2.Battlefield.Count = 4
