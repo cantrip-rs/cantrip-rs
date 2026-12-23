@@ -1,0 +1,44 @@
+# War Elemental: no opponent was dealt damage, but Bot2 takes the Elemental with Ray of Command while the ability is on the stack,
+# and Bot1 can't sacrifice a creature Bot2 controls (CR 701.21a). It comes back to Bot1 when the turn ends.
+
+[Bot1 Deck]
+Black Lotus
+War Elemental
+Island x15
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ray of Command
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.War Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.War Elemental)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.War Elemental.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.War Elemental.Power = 1
