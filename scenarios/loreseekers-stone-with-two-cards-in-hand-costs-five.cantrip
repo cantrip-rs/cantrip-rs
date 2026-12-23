@@ -1,0 +1,55 @@
+# Loreseeker's Stone: "This ability costs {1} more to activate for each card in your hand." (CR 118.7, 601.2f) With two cards in
+# hand it costs {5}. Four mana is refused while three cards are in hand; the Swamp played leaves two and gives the fifth mana, which
+# pays exactly.
+
+[Bot1 Deck]
+Loreseeker's Stone
+Black Lotus
+Sol Ring
+Mox Pearl
+Forest
+Storm Crow
+Plains
+Swamp
+Grizzly Bears
+Watchwolf
+Eager Cadet
+Savannah Lions
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Loreseeker's Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Loreseeker's Stone.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Hand = Plains; Storm Crow
+Bot1.Battlefield.Loreseeker's Stone.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Eager Cadet; Grizzly Bears; Plains; Storm Crow; Watchwolf
