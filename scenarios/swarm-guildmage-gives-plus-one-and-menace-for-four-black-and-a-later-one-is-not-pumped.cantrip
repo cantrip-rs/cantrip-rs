@@ -1,0 +1,74 @@
+# Swarm Guildmage (2/2, {B}{G}): "{4}{B}, {T}: Creatures you control get +1/+0 and gain menace until end of turn." Refused on turn 7 with four
+# lands. On turn 9 five lands pay: Guildmage is 3/2 with menace, Ornithopter#1 is 1/2 flying and menace, Bot2's Ornithopter stays 0/2 flying.
+# Ornithopter#2, drawn on turn 5 and cast after the pump resolves, is 0/2 without menace. Turn 11: all back to base.
+[Bot1 Deck]
+Swamp
+Forest
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Swarm Guildmage
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Swarm Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Swarm Guildmage.Activate(Ability: #1; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Swarm Guildmage.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swarm Guildmage.Power = 3
+? Bot1.Battlefield.Swarm Guildmage.Keywords = Menace
+? Bot1.Battlefield.Swarm Guildmage.Toughness = 2
+? Bot1.Battlefield.Swarm Guildmage.Tapped = true
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Menace
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T11 Bot1.Main1]
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Swarm Guildmage.Power = 2
+Bot1.Battlefield.Swarm Guildmage.Keywords = (absent)
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
