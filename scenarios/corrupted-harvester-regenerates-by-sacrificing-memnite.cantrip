@@ -1,0 +1,58 @@
+# Corrupted Harvester: "{B}, Sacrifice a creature: Regenerate this creature." (CR 701.19a). Six Mox Jets cast the Harvester on turn 1; Memnite is drawn on turn 3.
+# On turn 4 Bot2's Lightning Bolt is lethal (3 damage on a 3-toughness creature); Bot1 taps one Jet for {B} and sacrifices Memnite. The shield saves the Harvester: it stays, tapped, with its damage removed.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Corrupted Harvester
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Hand.Corrupted Harvester.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Corrupted Harvester)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Corrupted Harvester.Activate
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Corrupted Harvester.Tapped = true
+Bot1.Battlefield.Corrupted Harvester.Damage = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite
