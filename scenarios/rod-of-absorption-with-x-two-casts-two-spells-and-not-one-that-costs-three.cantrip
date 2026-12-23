@@ -1,0 +1,82 @@
+# Rod of Absorption: "Whenever A PLAYER casts an instant or sorcery spell" (CR 603.3). On turn 2 Bot2's Divination, a sorcery, resolves and is
+# exiled; its Memnite, a creature spell, does not trigger the Rod. On turn 3 the Rod also exiles Bot1's Lightning Bolt and Shock. With X = 2 the
+# Divination (mana value 3) is refused, and the Bolt and the Shock (1 + 1) are both cast for free. Bot2: 20 - 3 - 2 - 3 - 2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Rod of Absorption
+Lightning Bolt
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rod of Absorption.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack = Memnite
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+? Stack = Rod of Absorption; Divination
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Divination
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack = Rod of Absorption; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rod of Absorption.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Choose(Divination)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+? Stack = Shock; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 10
+Exile = Divination
+Bot1.Graveyard = Lightning Bolt; Shock; Rod of Absorption
