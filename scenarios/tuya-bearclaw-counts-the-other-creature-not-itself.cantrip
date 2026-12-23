@@ -1,0 +1,51 @@
+# Tuya Bearclaw {1}{R}{G}, 2/2: "Whenever Tuya Bearclaw attacks, it gets +X/+X until end of turn, where X is the greatest power among other
+# creatures you control." On turn 3 Bot1 casts a Llanowar Elves (1 power) before attacking. X = 1, not 2: Tuya's own power is not counted.
+# Tuya is 3/3 and deals 3 (20 -> 17). The Elves, which stays home, is unaffected.
+
+[Bot1 Deck]
+Tuya Bearclaw
+Forest
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tuya Bearclaw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tuya Bearclaw > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tuya Bearclaw.Power = 3
+? Bot1.Battlefield.Tuya Bearclaw.Toughness = 3
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Tuya Bearclaw.Power = 3
+Bot1.Battlefield.Tuya Bearclaw.Toughness = 3
+Bot2.Life = 17
