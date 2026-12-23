@@ -1,0 +1,11 @@
+{
+  "name": "Merfolk Falconer",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast a kicked spell, scry 2.",
+  "keywords": [
+    "Flying"
+  ]
+}

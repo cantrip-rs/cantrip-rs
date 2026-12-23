@@ -1,0 +1,63 @@
+# Merfolk Falconer {3}{U}{U}, 4/4 flying: "Whenever you cast a kicked spell, scry 2." Falconer resolves on turn 3 from five
+# sources. On turn 5 Bot1 draws the Plains, then casts Blink of an Eye kicked (four mana, {2}{U}{U}). The kicked cast puts the
+# scry 2 trigger above the spell, so Bot1 sees the Forest and the Swamp: the Forest stays on top, the Swamp goes to the bottom
+# (CR 701.22a). Blink then returns Bot2's Ornithopter and draws the Forest (kicked, CR 702.33d). Library 24 - 9 - 1 = 14.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Merfolk Falconer
+Island
+Blink of an Eye
+Mountain
+Plains
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Falconer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blink of an Eye.Cast(Bot2.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Arrange(Forest | Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk Falconer.Power = 4
+Bot1.Graveyard = Blink of an Eye
+Bot2.Hand.Count = 8
+Bot1.Hand = Mountain; Plains; Forest
+Bot1.Library.Top = Island
+Bot1.Library.Count = 14
