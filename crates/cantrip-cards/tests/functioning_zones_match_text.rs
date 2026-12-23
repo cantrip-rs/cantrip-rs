@@ -45,7 +45,8 @@ fn starts_with_recover(text: &str) -> bool {
 ///   and the like for a hand and exile, a suspended card being an exiled one (CR 113.6b, 113.6m, 702.62b) - unless the condition itself puts the
 ///   card into that zone
 ///   ("when this creature dies, return this card from your graveyard": CR 113.6m's exception, a leaves-the-battlefield
-///   ability that functions on the battlefield);
+///   ability that functions on the battlefield; the same for an Aura and the object it enchants leaving, "when enchanted
+///   Forest is put into a graveyard, you may return this card from your graveyard to your hand");
 /// - otherwise on the battlefield (CR 113.6).
 fn said_zones(text: &str, name: &str) -> ZoneKinds {
     let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
@@ -82,6 +83,15 @@ const WHERE_A_DISCARD_ENDS: ZoneKinds =
 fn itself(condition: &str, at: usize, name: &str) -> bool {
     let subject = condition[..at].trim_start_matches("whenever ").trim_start_matches("when ").trim();
     subject.starts_with("this ") || (!subject.is_empty() && name.starts_with(subject))
+}
+
+/// Whether `condition` says that the object an Aura enchants leaves the battlefield ("when enchanted Forest is put into a
+/// graveyard", "when enchanted creature dies"): CR 113.6m's other exception, as the Aura follows it into the graveyard only as
+/// a state-based action (CR 704.5m) and the ability has triggered from the battlefield by then (CR 603.6c, 400.7f).
+fn enchanted_object_leaves(condition: &str) -> bool {
+    let subject = condition.trim_start_matches("whenever ").trim_start_matches("when ");
+    subject.starts_with("enchanted ")
+        && [" dies", " is put into a graveyard", " leaves the battlefield"].iter().any(|leaves| subject.ends_with(leaves))
 }
 
 /// The zones one trigger condition functions in (`said_zones`); `text` is the whole ability's.
@@ -136,6 +146,9 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
             put_into = put_into.with(zone);
         }
     }
+    if enchanted_object_leaves(condition) {
+        put_into = put_into.with(ZoneKind::Graveyard);
+    }
     let mut zones = ZoneKinds::NONE;
     for (words, zone) in [("your graveyard", ZoneKind::Graveyard), ("your hand", ZoneKind::Hand), ("exile", ZoneKind::Exile)] {
         if !put_into.contains(zone)
@@ -170,6 +183,11 @@ fn the_reader_reads_the_printed_forms() {
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
         // CR 113.6m's exception: the condition puts the card into the graveyard, so it functions where it triggers from.
         ("When this creature dies, return this card from your graveyard to the battlefield.", "Test", ON_THE_BATTLEFIELD),
+        // CR 113.6m's exception for an Aura: the object it enchants leaves the battlefield. Another object's leaving is none.
+        ("When enchanted Forest is put into a graveyard, you may return this card from your graveyard to your hand.", "Genju of the Cedars", ON_THE_BATTLEFIELD),
+        ("When enchanted creature dies, return this card from your graveyard to your hand.", "Test", ON_THE_BATTLEFIELD),
+        ("Whenever enchanted creature attacks, return this card from your graveyard to your hand.", "Test", IN_A_GRAVEYARD),
+        ("When a Forest is put into a graveyard, you may return this card from your graveyard to your hand.", "Test", IN_A_GRAVEYARD),
         ("When Test dies, return this card from your graveyard to your hand.", "Test", ON_THE_BATTLEFIELD),
         ("Whenever another creature dies, return this card from your graveyard to the battlefield.", "Test", IN_A_GRAVEYARD),
         // CR 702.29c: from whatever zone the card winds up in.
