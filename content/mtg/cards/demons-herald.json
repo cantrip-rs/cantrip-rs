@@ -1,0 +1,8 @@
+{
+  "name": "Demon's Herald",
+  "manaCost": "{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{B}, {T}, Sacrifice a blue creature, a black creature, and a red creature: Search your library for a card named Prince of Thralls, put it onto the battlefield, then shuffle."
+}
