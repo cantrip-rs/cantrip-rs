@@ -1,0 +1,46 @@
+# Light of Sanction: "Prevent all damage that would be dealt to creatures you control by sources you control" (CR 615.1, 109.2c).
+# Bot1's own Lightning Bolt at its own Cathar Commando is prevented, so the Commando takes no damage and survives. The Bolt
+# goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Plains
+Light of Sanction
+Cathar Commando
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Light of Sanction.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cathar Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Cathar Commando)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cathar Commando.Damage = 0
+Bot1.Graveyard = Lightning Bolt

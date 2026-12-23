@@ -1,0 +1,6 @@
+{
+  "name": "Light of Sanction",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Prevent all damage that would be dealt to creatures you control by sources you control."
+}
