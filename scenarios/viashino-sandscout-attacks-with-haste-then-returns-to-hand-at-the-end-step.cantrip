@@ -1,0 +1,34 @@
+# Viashino Sandscout's haste lets it attack the turn it is cast for 2 (Bot2 has no creature); at the beginning of Bot1's end step
+# its trigger returns it to Bot1's hand. Mana for {1}{R} is Mountain and Mox Ruby, both gone from the pool after the cast.
+
+[Bot1 Deck]
+Mox Ruby
+Viashino Sandscout
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Viashino Sandscout.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Sandscout.Power = 2
+[T1 Bot1.BeginCombat]
+Bot1.Attack(Viashino Sandscout > Bot2)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mountain
+? Bot1.Hand.Viashino Sandscout.Power = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Ruby; Mountain
+Bot1.Hand.Viashino Sandscout.Power = 2
