@@ -1,0 +1,36 @@
+# Pitchstone Wall cast with one Black Lotus (R gives three red, enough for {2}{R}). Bot2's Duress makes Bot1 discard Brush with Death,
+# the only noncreature nonland card in hand. The Wall's trigger asks Bot1 whether to sacrifice it; Bot1 accepts, so the Wall goes to
+# the graveyard and Brush with Death returns to Bot1's hand (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Pitchstone Wall
+Brush with Death
+Island x20
+
+[Bot2 Deck]
+Duress
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Pitchstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 5
+Bot2.Graveyard = Duress
