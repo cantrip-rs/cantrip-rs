@@ -1,0 +1,35 @@
+# Invasion of Belenon makes a 2/2 white and blue Knight creature token with vigilance (CR 111.4). Three mana without white
+# do not pay {2}{W}.
+
+[Bot1 Deck]
+Invasion of Belenon
+Mox Jet
+Mox Ruby
+Mountain
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Invasion of Belenon.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Belenon.Cast
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Knight Token.Power = 2
+Bot1.Battlefield.Knight Token.Toughness = 2
+Bot1.Battlefield.Knight Token.Colors = Blue; White
+Bot1.Battlefield.Knight Token.Subtypes = Knight
+Bot1.Battlefield.Knight Token.Keywords = Vigilance
+Bot1.Battlefield.Knight Token#2 = (absent)
+Bot1.Battlefield.Invasion of Belenon.Counters.Defense = 5

@@ -1,0 +1,15 @@
+{
+  "name": "Invasion of Belenon",
+  "manaCost": "{2}{W}",
+  "type": "Battle — Siege",
+  "defense": 5,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, create a 2/2 white and blue Knight creature token with vigilance.",
+  "backFace": {
+    "name": "Belenon War Anthem",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment",
+    "oracleText": "Creatures you control get +1/+1."
+  }
+}
