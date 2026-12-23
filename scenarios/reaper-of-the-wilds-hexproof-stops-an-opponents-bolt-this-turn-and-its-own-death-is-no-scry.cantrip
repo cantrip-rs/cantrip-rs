@@ -1,0 +1,69 @@
+# Reaper of the Wilds, 4/5: "{1}{G}: This creature gains hexproof until end of turn." The red and black mana of Mox Ruby and Mox
+# Jet don't pay for it, Mox Emerald having been tapped in the upkeep; with a Forest played it is paid. Bot2 can then aim
+# Lightning Bolt at Bot1's Ornithopter but not at the Reaper (CR 702.11b). On turn 4 the hexproof is gone: two Bolts kill the
+# Reaper, and "another creature" isn't the Reaper itself, so nothing triggers.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Reaper of the Wilds
+Ornithopter
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Reaper of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {1}{G}; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {1}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reaper of the Wilds)
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reaper of the Wilds)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reaper of the Wilds)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+! Bot1.Arrange
+[Expect]
+Bot1.Graveyard = Reaper of the Wilds; Black Lotus
+Bot1.Library.Top = Mountain
+Bot1.Library.Count = 16

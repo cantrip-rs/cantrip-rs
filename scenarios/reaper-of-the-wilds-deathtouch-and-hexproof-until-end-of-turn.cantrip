@@ -1,0 +1,58 @@
+# Reaper of the Wilds: "{B}: This creature gains deathtouch until end of turn" and "{1}{G}: This creature gains hexproof until end
+# of turn" (CR 611.2a). On turn 5 Bot1 pays {B} from the Swamp and {1}{G} from the Forest and Mox Pearl; both keywords are on the Reaper
+# during the turn, and the scenario checks them mid-turn. The turn-3 board is the same as the scry scenarios. Library 24 - 7 - 2 = 15.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Forest
+Reaper of the Wilds
+Mountain
+Lightning Bolt
+Ornithopter
+Plains
+Forest
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reaper of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {B})
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {1}{G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reaper of the Wilds.Keywords = Deathtouch; Hexproof
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reaper of the Wilds.Power = 4

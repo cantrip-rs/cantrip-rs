@@ -1,0 +1,67 @@
+# Reaper of the Wilds, 4/5: "{B}: This creature gains deathtouch until end of turn." Red mana doesn't pay for it; Mox Jet's
+# black does. On turn 3 it attacks and Wall of Tanglecord, 0/6, blocks: 4 damage with deathtouch destroys the Wall (CR 702.2b),
+# and Bot2's creature is "another creature" as much as Bot1's own, so Bot1 scries and bottoms the Mountain. On turn 5 the second
+# Wall blocks and survives the same 4 damage: the deathtouch ended with turn 3 (CR 514.2).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Reaper of the Wilds
+Plains
+Forest
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Wall of Tanglecord
+Wall of Tanglecord
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Reaper of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Tanglecord.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {B}; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Reaper of the Wilds.Activate(Ability: {B})
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Reaper of the Wilds > Bot2)
+Bot2.Block(Wall of Tanglecord > Reaper of the Wilds)
+Bot1.Arrange( | Mountain)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Wall of Tanglecord; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Tanglecord.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Reaper of the Wilds > Bot2)
+Bot2.Block(Wall of Tanglecord > Reaper of the Wilds)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Battlefield.Wall of Tanglecord.Toughness = 6
+Bot2.Life = 20
+Bot1.Library.Count = 15
