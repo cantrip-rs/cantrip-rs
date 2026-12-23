@@ -1,0 +1,35 @@
+# Soratami Cloudskater, "{2}, Return a land you control to its owner's hand: Draw a card, then discard a card." Turn 1 Bot1 casts the
+# Cloudskater with Mox Sapphire and the Island, tapping both. The {2} cost cannot be paid, so the activation is refused (CR 602.2b, 601.2h).
+# Nothing returns to hand and nothing is drawn.
+
+[Bot1 Deck]
+Soratami Cloudskater
+Island
+Mox Sapphire
+Island
+Forest
+Mountain
+Shock
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soratami Cloudskater.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Soratami Cloudskater.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Soratami Cloudskater
+Bot1.Hand.Count = 4
+Bot1.Life = 20
