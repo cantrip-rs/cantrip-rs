@@ -1006,8 +1006,14 @@ pub fn may_put_a_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &Sta
 /// still the permanent that triggered (CR 400.7), the life is gained whatever became of it. Syr Vondam, Sunstar Exemplar and
 /// Shabraz, the Skyshark print it.
 pub fn plus_one_counter_on_this_and_gain_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    plus_one_counter_on_this_and_gain_life::<1>(g, item)
+}
+
+/// "Put a +1/+1 counter on [this creature] and you gain `LIFE` life" (CR 122.1, 119.3): `plus_one_counter_on_this_and_gain_a_life`
+/// for any amount of life. Wildgrowth Walker (3) prints it.
+pub fn plus_one_counter_on_this_and_gain_life<const LIFE: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     plus_one_counter_on_this(g, item)?;
-    gain_life(g, item, 1)
+    gain_life(g, item, LIFE)
 }
 
 /// "Put a +1/+1 counter on [this creature] and it deals 1 damage to each opponent" (CR 122.1, 120.3): the counter goes on only while
