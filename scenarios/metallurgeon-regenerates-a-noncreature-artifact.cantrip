@@ -1,0 +1,39 @@
+# Metallurgeon: "{W}, {T}: Regenerate target artifact." (CR 701.19a): any artifact, a creature or not. Bot2's Shatter on turn 4 would destroy Mox Jet; the shield keeps it on the battlefield, tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Metallurgeon
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Metallurgeon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Metallurgeon.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Shatter
