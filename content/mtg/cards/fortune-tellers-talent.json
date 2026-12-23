@@ -1,0 +1,6 @@
+{
+  "name": "Fortune Teller's Talent",
+  "manaCost": "{U}",
+  "type": "Enchantment — Class",
+  "oracleText": "(Gain the next level as a sorcery to add its ability.)\nYou may look at the top card of your library any time.\n{3}{U}: Level 2\nAs long as you've cast a spell this turn, you may play cards from the top of your library.\n{2}{U}: Level 3\nSpells you cast from anywhere other than your hand cost {2} less to cast."
+}
