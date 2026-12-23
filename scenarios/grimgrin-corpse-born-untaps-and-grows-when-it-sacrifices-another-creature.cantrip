@@ -1,0 +1,48 @@
+# Grimgrin: "Sacrifice another creature: Untap Grimgrin and put a +1/+1 counter on it" (CR 602.2, 701.21, 502.3). Bot1 sacrifices its
+# Ornithopter on turn 3: Grimgrin untaps and gets one counter, so it is a 6/6 and the Ornithopter is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Grimgrin, Corpse-Born
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grimgrin, Corpse-Born.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grimgrin, Corpse-Born.Tapped = true
+Bot1.Battlefield.Grimgrin, Corpse-Born.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grimgrin, Corpse-Born.Tapped = false
+? Bot1.Battlefield.Grimgrin, Corpse-Born.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grimgrin, Corpse-Born.Power = 6
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Grimgrin, Corpse-Born.Power = 6
+Bot1.Battlefield.Grimgrin, Corpse-Born.Toughness = 6

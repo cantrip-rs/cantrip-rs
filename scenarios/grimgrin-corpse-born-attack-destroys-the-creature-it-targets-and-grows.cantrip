@@ -1,0 +1,60 @@
+# Grimgrin attacks on turn 3 after untapping (sacrificing its Ornithopter). Its attack trigger targets Bot2's Aegis Turtle, not Grimgrin
+# itself (refused: it is not a creature defending player controls). The Turtle is destroyed, then Grimgrin gets a counter, so it deals
+# 7 unblocked damage: the sacrifice counter makes it 6/6, the attack trigger adds a second (CR 508.1, 701.8).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Grimgrin, Corpse-Born
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grimgrin, Corpse-Born.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Grimgrin, Corpse-Born.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grimgrin, Corpse-Born > Bot2)
+! Bot1.Target(Bot1.Battlefield.Grimgrin, Corpse-Born)
+Bot1.Target(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grimgrin, Corpse-Born.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Grimgrin, Corpse-Born.Power = 7
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Aegis Turtle
+Bot2.Life = 13
