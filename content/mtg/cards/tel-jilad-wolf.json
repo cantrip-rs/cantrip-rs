@@ -1,0 +1,8 @@
+{
+  "name": "Tel-Jilad Wolf",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Wolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes blocked by an artifact creature, this creature gets +3/+3 until end of turn."
+}

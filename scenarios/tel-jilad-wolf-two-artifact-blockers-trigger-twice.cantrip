@@ -1,0 +1,42 @@
+# Two Ornithopters block Tel-Jilad Wolf: "becomes blocked by an artifact creature" triggers once for each (CR 509.3d). It is 5/5
+# after the first and 8/8 after the second, and 2/2 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Tel-Jilad Wolf
+Forest x24
+
+[Bot2 Deck]
+Ornithopter x2
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tel-Jilad Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tel-Jilad Wolf > Bot2)
+Bot2.Block(Ornithopter#1 > Tel-Jilad Wolf; Ornithopter#2 > Tel-Jilad Wolf)
+Bot1.Triggers(Tel-Jilad Wolf; Tel-Jilad Wolf)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tel-Jilad Wolf.Power = 5
+? Bot1.Battlefield.Tel-Jilad Wolf.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tel-Jilad Wolf.Power = 8
+? Bot1.Battlefield.Tel-Jilad Wolf.Toughness = 8
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Tel-Jilad Wolf.Power = 2
+? Bot1.Battlefield.Tel-Jilad Wolf.Toughness = 2
