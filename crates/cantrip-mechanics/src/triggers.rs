@@ -198,6 +198,32 @@ pub fn valiant(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 /// Valiant as a trigger condition: `triggered(VALIANT, ..)`.
 pub const VALIANT: Trigger = when_asked(EventMask::BECAME_TARGET, valiant).for_the_first_time();
 
+/// "Whenever this creature becomes the target of a spell or ability for the first time each turn" (CR 115.1, 603.2): the creature
+/// became the target of a spell or an ability, whoever controls it, and no earlier event this turn made it the target of one. The
+/// history is as it was just before this event (the same test `valiant` makes for its controller). Glyph Keeper, Jetting
+/// Glasskite, Kira, Great Glass-Spinner (which grants it) and Shimmering Glasskite print it; use it as
+/// `when(EventMask::BECAME_TARGET, first_targeting_each_turn).for_the_first_time()`.
+pub fn first_targeting_each_turn(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let Event::BecameTarget { target: Target::Object(t), by, ability, serial, .. } = event else { return None };
+    if *t != source {
+        return None;
+    }
+    let before = q.history().this_turn().iter().any(|r| {
+        matches!(r.event, Event::BecameTarget { target: Target::Object(o), .. } if o == source)
+    });
+    if before {
+        return None;
+    }
+    Fired::about(if *ability { Target::Ability(*serial) } else { Target::Object(*by) })
+}
+
+/// "counter that spell or ability" (CR 701.6a): the spell or ability the trigger names is countered, as ward counters the one
+/// it names (`ward_counter`); one that has left the stack is not countered. The effect of `first_targeting_each_turn`'s triggers.
+pub fn counter_that_spell_or_ability(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    cantrip_api::intrinsic::ward_counter(g, item);
+    Ok(())
+}
+
 /// An intervening "if this [permanent] is tapped" (CR 603.4), checked as the ability triggers and again as it resolves; a
 /// permanent that has left the battlefield is judged by the status it last had there (CR 608.2h). Mana Vault and Kona, Rescue
 /// Beastie print it.
