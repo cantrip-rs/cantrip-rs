@@ -1,0 +1,47 @@
+# Jasmine Seer: "{2}{W}, {T}: Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way."
+# On turn 7 it is refused with {U}{U}{U}; with {U}{U}{U}{W} it is activated and {U} is left over. The green Grizzly Bears can't
+# be revealed. Of three white cards Bot1 reveals two and gains 4 (20 to 24), and all four cards stay in its hand.
+
+[Bot1 Deck]
+Black Lotus
+Jasmine Seer
+Island
+Mox Sapphire
+Mox Sapphire
+Savannah Lions
+Plains
+White Knight
+Grizzly Bears
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jasmine Seer.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Jasmine Seer.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Jasmine Seer.Activate
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Savannah Lions; White Knight)
+? Bot1.Revealed = Savannah Lions; White Knight
+
+[Expect]
+Bot1.Life = 24
+Bot1.Hand = Grizzly Bears; Healing Salve; Savannah Lions; White Knight
+Bot1.Battlefield.Jasmine Seer.Tapped = true

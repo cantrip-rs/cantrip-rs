@@ -1,0 +1,45 @@
+# Jasmine Seer: Sleight of Mind changes "white" to "green" in its text (CR 612.1, 612.2). The white Savannah Lions can't be
+# revealed any more and the green Grizzly Bears can: Bot1 gains 2 (20 to 22).
+
+[Bot1 Deck]
+Black Lotus
+Jasmine Seer
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Sleight of Mind
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jasmine Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Jasmine Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Green)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Jasmine Seer.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Savannah Lions)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Revealed = Grizzly Bears
+
+[Expect]
+Bot1.Life = 22
