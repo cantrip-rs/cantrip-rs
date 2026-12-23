@@ -1,0 +1,11 @@
+{
+  "name": "Jurin, Leading the Charge",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Creature — Human Barbarian",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Haste\nJurin must be blocked if able.\nWhenever Jurin attacks, each creature you control attacking a player gets +1/+0 until end of turn for each creature that player controls.",
+  "keywords": [
+    "Haste"
+  ]
+}
