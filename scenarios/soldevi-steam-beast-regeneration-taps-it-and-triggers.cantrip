@@ -1,0 +1,70 @@
+# Soldevi Steam Beast: its regeneration taps it (CR 701.19a), so "becomes tapped" triggers and Bot1 chooses the target.
+# Bot2 Bolts the Beast on turn 5 and Bot1 taps its two Moxen for {2} to regenerate it (the pool is empty after): the Beast survives, is tapped
+# with no damage, and the trigger gains Bot2 2 life (22), refused for Bot1 itself. Bot3 is untouched (20). Bot1 is at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Soldevi Steam Beast
+Island
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soldevi Steam Beast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soldevi Steam Beast)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Soldevi Steam Beast.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 22
+? Bot3.Life = 20
+
+[Expect]
+Bot1.Battlefield.Soldevi Steam Beast.Tapped = true
+Bot1.Battlefield.Soldevi Steam Beast.Damage = 0
+Bot2.Life = 22
+Bot3.Life = 20
+Bot1.Life = 20
