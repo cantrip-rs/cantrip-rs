@@ -1,0 +1,54 @@
+# Soulsworn Jury: "{1}{U}, Sacrifice this creature: Counter target creature spell." refuses a noncreature spell. On turn 4 Bot2 casts
+# Lightning Bolt at Bot1's face, while Bot1 holds Island and Mox Sapphire untapped (enough for {1}{U}). The Jury's ability is not
+# offered for the Bolt; the Bolt resolves (Bot1 at 17) and the Jury stays on the battlefield untapped.
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Soulsworn Jury
+Island
+Island x14
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Soulsworn Jury.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+! Bot1.Battlefield.Soulsworn Jury.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Soulsworn Jury.Tapped = false
+Bot1.Battlefield.Soulsworn Jury.Power = 1
+Bot2.Graveyard = Lightning Bolt
