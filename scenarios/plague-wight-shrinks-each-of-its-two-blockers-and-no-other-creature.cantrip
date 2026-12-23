@@ -1,0 +1,58 @@
+# Plague Wight and an Ornithopter of Bot1 attack. An Air Elemental and a Wind Drake of Bot2 block the Wight and an Ornithopter of
+# Bot2 blocks the other one: one ability (CR 509.3c) gives -1/-1 to each creature blocking the Wight, to the Ornithopter that
+# blocks something else nothing, and to the Wight itself nothing. The Elemental is 4/4 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Plague Wight
+Ornithopter
+Swamp x23
+
+[Bot2 Deck]
+Black Lotus x3
+Air Elemental
+Wind Drake
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plague Wight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#3.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Air Elemental.Cast
+Bot2.Pass
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Plague Wight > Bot2; Ornithopter > Bot2)
+Bot2.Block(Air Elemental > Plague Wight; Wind Drake > Plague Wight; Ornithopter > Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Air Elemental.Power = 3
+? Bot2.Battlefield.Air Elemental.Toughness = 3
+? Bot2.Battlefield.Wind Drake.Power = 1
+? Bot2.Battlefield.Wind Drake.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Plague Wight.Power = 2
+? Bot1.Battlefield.Plague Wight.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Air Elemental.Power = 4
+? Bot2.Battlefield.Air Elemental.Toughness = 4

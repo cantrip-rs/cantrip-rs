@@ -1,0 +1,33 @@
+# Plague Wight blocked by Grizzly Bears: the blocking Bears get -1/-1 until end of turn, so their power is 1 while blocking (CR 509.3c, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Plague Wight
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Wight.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Plague Wight > Bot2)
+Bot2.Block(Grizzly Bears > Plague Wight)
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
