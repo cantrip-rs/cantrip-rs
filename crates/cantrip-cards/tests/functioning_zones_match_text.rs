@@ -140,6 +140,7 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
     for (words, zone) in [("your graveyard", ZoneKind::Graveyard), ("your hand", ZoneKind::Hand), ("exile", ZoneKind::Exile)] {
         if !put_into.contains(zone)
             && (text.contains(&format!("this card from {words}")) || text.contains(&format!("this card is in {words}"))
+                || text.contains(&format!("this creature is in {words}"))
                 || zone == ZoneKind::Exile
                     && ["if this card is exiled", "if this card is suspended", "from this card while it's exiled"].iter().any(|w| text.contains(w)))
         {
@@ -165,6 +166,7 @@ fn the_reader_reads_the_printed_forms() {
         ("When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.", "Emrakul, the Aeons Torn", IN_A_GRAVEYARD),
         ("When this card is put into your graveyard from your library, create a 2/2 black Zombie creature token.", "Test", IN_A_GRAVEYARD),
         ("When this creature is put into a graveyard from the battlefield, you gain 2 life.", "Test", ON_THE_BATTLEFIELD),
+        ("At the beginning of your upkeep, if this creature is in your graveyard, you may pay {2}{G}. If you do, return target creature card from your graveyard to your hand.", "Genesis", IN_A_GRAVEYARD),
         ("Whenever another card is put into a graveyard from anywhere, exile it.", "Planar Void", ON_THE_BATTLEFIELD),
         ("Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.", "Vengevine", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
