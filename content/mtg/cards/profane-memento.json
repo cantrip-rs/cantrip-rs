@@ -1,0 +1,6 @@
+{
+  "name": "Profane Memento",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "Whenever a creature card is put into an opponent's graveyard from anywhere, you gain 1 life."
+}

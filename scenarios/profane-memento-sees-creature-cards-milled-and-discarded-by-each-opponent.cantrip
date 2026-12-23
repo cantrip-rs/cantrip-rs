@@ -1,0 +1,56 @@
+# Profane Memento: "from anywhere" is a library or a hand too, and each opponent counts. Thought Scour mills Bot3 a creature card and Sol Ring: one
+# trigger (20 -> 21). Wheel of Fortune then discards two creature cards of Bot2's and one of Bot1's own: two triggers (-> 23).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Profane Memento
+Thought Scour
+Wheel of Fortune
+Memnite
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Savannah Lions
+Island x20
+
+[Bot3 Deck]
+Island x7
+Savannah Lions
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Profane Memento.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Thought Scour.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Graveyard = Sol Ring; Savannah Lions
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
