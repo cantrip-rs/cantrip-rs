@@ -1,0 +1,62 @@
+# Path of Discovery triggers along with the Emissary of Sunrise's own "when this creature enters, it explores" (the ruling): two abilities on the stack,
+# each one explore. Bot2 kills the Emissary in response to both, and it explores all the same (CR 701.44c): the Swamp and the Plains
+# go to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Path of Discovery
+Emissary of Sunrise
+Island
+Island
+Swamp
+Plains
+Forest
+Island x9
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Path of Discovery.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Emissary of Sunrise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Path of Discovery; Emissary of Sunrise)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Emissary of Sunrise)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Emissary of Sunrise; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Swamp
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Revealed = Swamp; Plains
+Bot1.Hand = Island; Island; Swamp; Plains
+Bot1.Library.Top = Forest
+Stack.Count = 0
