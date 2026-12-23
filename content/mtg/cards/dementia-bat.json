@@ -1,0 +1,11 @@
+{
+  "name": "Dementia Bat",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Phyrexian Bat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{4}{B}, Sacrifice this creature: Target player discards two cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

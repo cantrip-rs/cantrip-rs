@@ -1,0 +1,48 @@
+# Dementia Bat: "{4}{B}, Sacrifice this creature: Target player discards two cards." There is no timing limit: on Bot2's turn 4
+# five moxen, one of them black, pay it exactly, and Bot2 chooses the two cards it discards (CR 701.9a).
+[Bot1 Deck]
+Dementia Bat
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Plains x12
+
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dementia Bat.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Dementia Bat.Activate(Bot2)
+? Turn = 4
+? Step = Main1
+? Bot1.Mana =
+? Bot1.Graveyard = Dementia Bat
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Unsummon)
+? Bot2.Graveyard = Unsummon; Shock
