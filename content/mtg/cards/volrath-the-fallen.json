@@ -1,0 +1,8 @@
+{
+  "name": "Volrath the Fallen",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Legendary Creature — Phyrexian Shapeshifter",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "{1}{B}, Discard a creature card: Volrath gets +X/+X until end of turn, where X is the discarded card's mana value."
+}

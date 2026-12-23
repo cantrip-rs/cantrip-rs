@@ -1,0 +1,41 @@
+# Volrath the Fallen's X is the discarded card's mana value, and an {X} in that card's mana cost is 0 (CR 202.3e): Goldvein
+# Hydra ({X}{G}) gives +1/+1, so Volrath (6/4) is 7/5 until the turn ends.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Volrath the Fallen
+Goldvein Hydra
+Mox Jet
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Volrath the Fallen.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Volrath the Fallen.Activate
+Bot1.Choose(Goldvein Hydra)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Volrath the Fallen.Power = 7
+? Bot1.Battlefield.Volrath the Fallen.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Volrath the Fallen.Power = 6
+? Bot1.Battlefield.Volrath the Fallen.Toughness = 4
