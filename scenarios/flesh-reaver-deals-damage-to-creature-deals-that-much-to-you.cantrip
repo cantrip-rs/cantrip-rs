@@ -1,0 +1,41 @@
+# Flesh Reaver: "Whenever this creature deals damage to a creature or opponent, this creature deals that much damage to you."
+# Bot1 casts the 4/4 on turn 1 with a Mox Jet and a Mox Ruby. On turn 2 Bot2 casts a 0/2 flying Ornithopter, and on turn 3 Bot1 attacks
+# Bot2 and Bot2 blocks with the Ornithopter. Flesh Reaver deals all 4 damage to the 0/2 (the damage dealt is 4, not its toughness 2), so
+# the trigger deals 4 to Bot1 (20 to 16). Bot2 takes nothing and stays at 20; the Ornithopter dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Flesh Reaver
+Mountain x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flesh Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flesh Reaver > Bot2)
+Bot2.Block(Ornithopter > Flesh Reaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
