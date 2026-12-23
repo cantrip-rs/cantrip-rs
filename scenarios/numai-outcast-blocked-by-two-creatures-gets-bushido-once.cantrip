@@ -1,0 +1,37 @@
+# Numai Outcast: bushido 2 triggers once as it becomes blocked (CR 702.45a), however many creatures block it (CR 509.3c).
+# Bot1's Numai Outcast (1/1) attacks on turn 3 and Bot2's two Ornithopters (0/2) both block it: one trigger, a 3/3 that
+# turn, back to 1/1 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Numai Outcast
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Numai Outcast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Numai Outcast > Bot2)
+Bot2.Block(Ornithopter#1 > Numai Outcast; Ornithopter#2 > Numai Outcast)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Numai Outcast.Power = 3
+? Bot1.Battlefield.Numai Outcast.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Numai Outcast.Power = 1
+Bot1.Battlefield.Numai Outcast.Toughness = 1

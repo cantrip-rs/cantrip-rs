@@ -1,0 +1,43 @@
+# Numai Outcast: "{B}, Pay 5 life: Regenerate this creature." (CR 701.19a) Two Lotus pay for Numai ({3}{B}); a third is
+# held. On turn 2 Lightning Bolt is lethal damage to the 1/1, so the shield replaces its destruction: Numai is tapped, Bot1
+# is at 15 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Numai Outcast
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Numai Outcast.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Numai Outcast)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Numai Outcast.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Numai Outcast.Tapped = true
+? Bot1.Life = 15
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Graveyard = Lightning Bolt
