@@ -1,0 +1,40 @@
+# Disciple of Griselbrand gives life equal to the toughness the sacrificed creature last had on the battlefield (CR 608.2h):
+# Memnite (1/1) is 4/4 after Giant Growth, so Bot1 goes from 20 to 24.
+
+[Bot1 Deck]
+Disciple of Griselbrand
+Black Lotus
+Black Lotus
+Memnite
+Giant Growth
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Disciple of Griselbrand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Disciple of Griselbrand.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield = Disciple of Griselbrand
