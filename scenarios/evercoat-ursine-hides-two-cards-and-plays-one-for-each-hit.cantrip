@@ -1,0 +1,55 @@
+# Evercoat Ursine (CR 702.75a, 607.2a): hideaway 3 twice hides Serra Angel and then a Taiga. Its first hit lets Bot1 play one of them, the
+# Angel for free; its second hit the Taiga, as Bot1's land for the turn (CR 305.2). With no card left the third hit triggers
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Evercoat Ursine
+Memnite x4
+Serra Angel
+Island
+Island
+Taiga
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Variant]
+Bot2: life 40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Evercoat Ursine.Cast
+Bot1.Arrange(Serra Angel | Island; Island)
+Bot1.Arrange(Taiga | Island; Island)
+? Exile.FaceDown = Serra Angel; Taiga
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Evercoat Ursine > Bot2)
+Bot1.Choose(Serra Angel)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Exile.Count = 1
+? Bot1.Battlefield = Evercoat Ursine; Serra Angel
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Evercoat Ursine > Bot2)
+Bot1.Accept
+[T5 Bot1.Main2]
+? Exile.Count = 0
+? Bot1.Battlefield = Evercoat Ursine; Serra Angel; Taiga
+! Bot1.Hand.Island.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Evercoat Ursine > Bot2)
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 22
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 22

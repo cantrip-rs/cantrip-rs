@@ -1,0 +1,47 @@
+# Evercoat Ursine tramples over a blocking Grizzly Bears for 4 (CR 702.19b), which is combat damage to a player: Bot1 picks a hidden card
+# and declines to play it, so both stay exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Evercoat Ursine
+Island x4
+Serra Angel
+Island
+Island
+Memnite
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Evercoat Ursine.Cast
+Bot1.Arrange(Serra Angel | Island; Island)
+Bot1.Arrange(Memnite | Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Evercoat Ursine > Bot2)
+Bot2.Block(Grizzly Bears > Evercoat Ursine)
+Bot1.Choose(Memnite)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Exile.Count = 2
+Bot1.Battlefield = Evercoat Ursine
