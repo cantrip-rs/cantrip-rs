@@ -1,0 +1,11 @@
+{
+  "name": "Skeletal Kathari",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Bird Skeleton",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\n{B}, Sacrifice a creature: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,53 @@
+# Skeletal Kathari: "{B}, Sacrifice a creature: Regenerate this creature." (CR 701.19a). Bot2's Shock is lethal on turn 4; Bot1 pays {B} from a Mox Jet and
+# sacrifices Memnite in response. The shield replaces the destruction: the Kathari stays, tapped, with its damage removed, and the Memnite is in the graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Skeletal Kathari
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Hand.Skeletal Kathari.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skeletal Kathari)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Skeletal Kathari.Activate
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Skeletal Kathari.Tapped = true
+Bot1.Battlefield.Skeletal Kathari.Damage = 0
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite
