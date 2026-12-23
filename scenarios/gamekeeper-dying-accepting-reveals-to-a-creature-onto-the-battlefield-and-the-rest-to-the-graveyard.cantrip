@@ -1,0 +1,43 @@
+# Gamekeeper: "you may exile it. If you do, reveal cards from the top of your library until you reveal a creature card. Put that card
+# onto the battlefield and put all other cards revealed this way into your graveyard." Bot1 casts Black Lotus and Gamekeeper on turn 1.
+# On turn 2 Bot2 Lightning Bolts Gamekeeper. Bot1 accepts: the top card, an Island, is revealed and goes to the graveyard, and the next,
+# Grizzly Bears, goes onto the battlefield. Gamekeeper is exiled; the library goes from 25 to 23 cards.
+
+[Bot1 Deck]
+Black Lotus
+Gamekeeper
+Forest
+Island x5
+Grizzly Bears
+Swamp x3
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gamekeeper.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gamekeeper)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Exile = Gamekeeper
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Library.Count = 23
