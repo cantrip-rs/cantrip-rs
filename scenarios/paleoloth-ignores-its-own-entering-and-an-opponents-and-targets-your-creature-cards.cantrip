@@ -1,0 +1,75 @@
+# "Another creature you control with power 5 or greater": Paleoloth's own entering and Bot2's Juggernaut (5/3) on turn 2 trigger nothing,
+# though Bot1 has Grizzly Bears in the graveyard. Bot1's Steel Leaf Champion (5/4) on turn 3 does: Black Lotus and Bot2's Memnite are
+# refused, and Llanowar Elves returns.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Entomb
+Black Lotus
+Black Lotus
+Paleoloth
+Steel Leaf Champion
+Black Lotus x18
+Grizzly Bears
+Llanowar Elves
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Juggernaut
+Swamp
+Entomb
+Island x20
+Memnite
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Paleoloth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Paleoloth
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Memnite)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Jet; Swamp; Juggernaut
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Steel Leaf Champion.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Hand = Llanowar Elves
+Bot1.Battlefield = Mox Jet; Paleoloth; Steel Leaf Champion
