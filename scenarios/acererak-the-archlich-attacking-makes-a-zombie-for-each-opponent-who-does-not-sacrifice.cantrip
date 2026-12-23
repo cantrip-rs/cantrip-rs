@@ -1,0 +1,63 @@
+# Acererak the Archlich attacks in a three-player game: for each opponent Bot1 creates a Zombie unless that player
+# sacrifices a creature of their choice. Bot2 chooses between two and sacrifices Memnite; Bot3 has an artifact but
+# no creature, so there is one Zombie. Bot2's Mox Ruby is no creature either and can't be the choice.
+
+[Bot1 Deck]
+Black Lotus
+Radiant Solar x3
+Island
+Black Lotus
+Acererak the Archlich
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Island x30
+
+[Bot3 Deck]
+Mox Pearl
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.DungeonsCompleted = 1
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Acererak the Archlich.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Acererak the Archlich > Bot3)
+Bot2.Accept
+! Bot2.Choose(Mox Ruby)
+Bot2.Choose(Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter; Mox Ruby
+Bot3.Battlefield = Mox Pearl
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield = The Atropal; Acererak the Archlich; Zombie Token
+Bot3.Life = 14
