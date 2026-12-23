@@ -1,0 +1,51 @@
+# Perrie, the Pulverizer: X is "the number of different kinds of counters among permanents you control". Perrie has a shield
+# counter, and Walking Ballista and Marketback Walker have a +1/+1 counter each: two kinds, however many permanents have them.
+# Perrie attacks on turn 3 and the trigger targets the Ballista, which is 3/3 with trample until end of turn.
+
+[Bot1 Deck]
+Perrie, the Pulverizer
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Walking Ballista
+Marketback Walker
+Forest x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Perrie, the Pulverizer.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Perrie, the Pulverizer.Counters.Shield = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Marketback Walker.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Perrie, the Pulverizer > Bot2)
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Walking Ballista.Power = 3
+? Bot1.Battlefield.Walking Ballista.Toughness = 3
+? Bot1.Battlefield.Walking Ballista.Keywords = Trample
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Power = 1
+Bot1.Battlefield.Walking Ballista.Keywords = (absent)
