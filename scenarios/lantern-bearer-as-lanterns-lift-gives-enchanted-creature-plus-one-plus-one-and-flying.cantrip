@@ -1,0 +1,49 @@
+# Lantern Bearer cast with disturb is Lanterns' Lift on Memnite: +1/+1 and flying (Memnite 1/1 becomes a 2/2 flyer).
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Memnite
+Entomb
+Disenchant
+Island
+Lantern Bearer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lantern Bearer)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Graveyard.Lantern Bearer.Cast(Memnite; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Flying

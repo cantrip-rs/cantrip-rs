@@ -1,0 +1,53 @@
+# Lanterns' Lift is Disenchanted: it would go to a graveyard, so it is exiled instead (Disturb's replacement), and Memnite is 1/1 again.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Memnite
+Entomb
+Disenchant
+Island
+Lantern Bearer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lantern Bearer)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Graveyard.Lantern Bearer.Cast(Memnite; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Lanterns' Lift)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lantern Bearer
+Bot1.Battlefield.Memnite.Power = 1
