@@ -1,0 +1,11 @@
+{
+  "name": "Stitchwing Skaab",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\n{1}{U}, Discard two cards: Return this card from your graveyard to the battlefield tapped.",
+  "keywords": [
+    "Flying"
+  ]
+}

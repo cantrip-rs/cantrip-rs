@@ -1,0 +1,58 @@
+# Stitchwing Skaab is killed by Bot2's Lightning Bolt on turn 2. On turn 3 Bot1 holds three cards (Island, Swamp, Island) and
+# pays {1}{U} with Mox Sapphire and the Island, leaving Mox Jet untapped. Its ability discards two of the three cards, so one
+# stays in hand. The Skaab returns from the graveyard tapped (CR 113.6m) and the pool is empty afterwards. From the battlefield
+# the ability is not offered (CR 113.6m).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Stitchwing Skaab
+Island
+Island
+Swamp
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stitchwing Skaab.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Stitchwing Skaab)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Graveyard.Stitchwing Skaab.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stitchwing Skaab.Tapped = True
+? Bot1.Battlefield.Stitchwing Skaab.Keywords = Flying
+? Bot1.Battlefield.Mox Jet.Tapped = False
+? Bot1.Hand.Count = 1
+! Bot1.Battlefield.Stitchwing Skaab.Activate
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Pearl; Island; Stitchwing Skaab
+Bot1.Mana =
