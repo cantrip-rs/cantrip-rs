@@ -1,0 +1,50 @@
+# Heretic's Punishment, "{3}{R}: Choose any target, then mill three cards. This enchantment deals damage to that permanent
+# or player equal to the greatest mana value among the milled cards" (CR 701.17a, 202.3). On turn 1 three untapped sources
+# can't pay for it. On turn 3 Bot1 targets Bot2 and mills Shock (1), Hill Giant (4) and Memnite (0): 4 damage, once.
+
+[Bot1 Deck]
+Black Lotus
+Heretic's Punishment
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mountain
+Island
+Shock
+Hill Giant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Heretic's Punishment.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Heretic's Punishment.Activate(Bot2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Heretic's Punishment.Activate(Bot2)
+? Bot1.Graveyard = Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 20
