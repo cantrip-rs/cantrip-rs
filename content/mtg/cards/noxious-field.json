@@ -1,0 +1,6 @@
+{
+  "name": "Noxious Field",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nEnchanted land has \"{T}: This land deals 1 damage to each creature and each player.\""
+}
