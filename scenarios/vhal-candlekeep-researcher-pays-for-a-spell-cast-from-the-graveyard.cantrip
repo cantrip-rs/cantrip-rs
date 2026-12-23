@@ -1,0 +1,37 @@
+# Vhal, Candlekeep Researcher: "this mana can't be spent to cast spells from your hand" leaves spells cast from any other zone. Think Twice is
+# cast from hand on turn 3; on turn 5 its flashback {2}{U} is paid with an Island and two of Vhal's three {C}.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Vhal, Candlekeep Researcher
+Think Twice
+Island
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vhal, Candlekeep Researcher.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Think Twice.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vhal, Candlekeep Researcher.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot1.Mana = {C} (NotSpellsFromHand)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Exile = Think Twice
