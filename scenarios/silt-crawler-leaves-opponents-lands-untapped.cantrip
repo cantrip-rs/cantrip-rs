@@ -1,0 +1,33 @@
+# Silt Crawler: "all lands you control" only. Bot2's Forest, played on turn 2 and untapped, stays untapped; Bot1's Island#2 is tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Forest
+Island
+Silt Crawler
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Silt Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = true
