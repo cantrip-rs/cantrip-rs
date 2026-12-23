@@ -1,0 +1,33 @@
+# Wandering Troubadour: "if you had a land enter" looks back over the turn (CR 603.4). A Strip Mine played before the
+# Troubadour was cast and sacrificed since still counts.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wandering Troubadour
+Strip Mine
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Island; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wandering Troubadour.Cast
+Bot1.Modes(Tomb of Annihilation)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Wandering Troubadour
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry

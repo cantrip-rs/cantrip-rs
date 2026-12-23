@@ -1,0 +1,33 @@
+# Wandering Troubadour: Bot1 plays a land on turn 1 and ventures at its end step; Bot2's land on turn 2 is not under
+# Bot1's control, and on turn 3 Bot1 plays none, so nothing more triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wandering Troubadour
+Island
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wandering Troubadour.Cast
+Bot1.Hand.Island#1.Play
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Modes(Tomb of Annihilation)
+[T2 Bot2.Main1]
+Bot2.Hand.Island#1.Play
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Dungeon = Tomb of Annihilation: Trapped Entry
+Bot1.Life = 19
