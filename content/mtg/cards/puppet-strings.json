@@ -1,0 +1,6 @@
+{
+  "name": "Puppet Strings",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: You may tap or untap target creature."
+}
