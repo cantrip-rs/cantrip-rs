@@ -1,0 +1,50 @@
+# Conductor of Cacophony's ability costs {B}, which {U}{U}{U} doesn't pay. Paid by Mox Jet, it deals 1 damage to each other
+# creature and each player: Bot1's own Memnite dies, its Phyrexian Walker is dealt 1 and the Conductor none.
+
+[Bot1 Deck]
+Conductor of Cacophony
+Black Lotus x2
+Swamp
+Mox Jet
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Conductor of Cacophony.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Conductor of Cacophony.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Conductor of Cacophony.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Conductor of Cacophony; Phyrexian Walker
+Bot1.Battlefield.Conductor of Cacophony.Damage = 0
+Bot1.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Life = 19
+Bot2.Life = 19
