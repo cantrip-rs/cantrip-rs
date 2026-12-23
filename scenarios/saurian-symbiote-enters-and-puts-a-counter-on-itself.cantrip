@@ -1,0 +1,33 @@
+# Saurian Symbiote, ETB "choose one" mode 1: a +1/+1 counter on itself, so the 2/3 reach becomes 3/4. Black Lotus (green) and Forest pay {3}{G}.
+# No Saproling is made: Bot1 has Forest and Symbiote only.
+[Bot1 Deck]
+Black Lotus
+Saurian Symbiote
+Forest
+Plains x4
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Saurian Symbiote.Cast
+Bot1.Pass
+
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Saurian Symbiote.Power = 3
+Bot1.Battlefield.Saurian Symbiote.Toughness = 4
+Bot1.Battlefield.Saproling Token = (absent)
+Bot1.Life = 20

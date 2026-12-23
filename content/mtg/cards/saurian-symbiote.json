@@ -1,0 +1,11 @@
+{
+  "name": "Saurian Symbiote",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Fungus Dinosaur",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nWhen this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• Create a 1/1 green Saproling creature token.",
+  "keywords": [
+    "Reach"
+  ]
+}
