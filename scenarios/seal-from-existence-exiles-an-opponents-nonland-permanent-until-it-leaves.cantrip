@@ -1,0 +1,61 @@
+# "Exile target nonland permanent an opponent controls until this enchantment leaves the battlefield" (CR 115.1, 610.3): Bot2's Mox
+# Pearl is a nonland permanent an opponent controls, so it is a legal target and is exiled. Bot2's Plains (a land) and Bot1's own
+# Ornithopter and Mox Ruby (permanents Bot1 controls) are refused. Bot1 then destroys the enchantment with Disenchant on turn 5 and the Mox returns.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Ruby
+Ornithopter
+Seal from Existence
+Disenchant
+Plains x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seal from Existence.Cast
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot1.Pass
+? Exile = Mox Pearl
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Disenchant.Cast(Seal from Existence)
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Stack.Count = 0
+Bot2.Battlefield = Plains; Mox Pearl; Ornithopter
+Bot1.Graveyard = Disenchant; Seal from Existence
+Bot1.Battlefield = Plains; Plains; Plains; Mox Pearl; Mox Ruby; Ornithopter
