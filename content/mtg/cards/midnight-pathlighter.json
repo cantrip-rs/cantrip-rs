@@ -1,0 +1,8 @@
+{
+  "name": "Midnight Pathlighter",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Creatures you control can't be blocked except by legendary creatures.\nWhenever one or more creatures you control deal combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)"
+}
