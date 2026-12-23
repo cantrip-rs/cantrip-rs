@@ -1,0 +1,11 @@
+{
+  "name": "Plaxmanta",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, creatures you control gain shroud until end of turn. (They can't be the targets of spells or abilities.)\nWhen this creature enters, sacrifice it unless {G} was spent to cast it.",
+  "keywords": [
+    "Flash"
+  ]
+}
