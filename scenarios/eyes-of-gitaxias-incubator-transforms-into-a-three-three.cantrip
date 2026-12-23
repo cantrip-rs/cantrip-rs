@@ -1,0 +1,34 @@
+# The Incubator Token made by Eyes of Gitaxias transforms for {2} into a 3/3 Phyrexian Token (CR 701.53b, 111.10i), with the
+# three counters kept. Mox Sapphire and an Island pay the {2} on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Eyes of Gitaxias
+Mox Sapphire
+Island x4
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Eyes of Gitaxias.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Token.Power = 3
+Bot1.Battlefield.Phyrexian Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Token.Counters.PlusOnePlusOne = 3
