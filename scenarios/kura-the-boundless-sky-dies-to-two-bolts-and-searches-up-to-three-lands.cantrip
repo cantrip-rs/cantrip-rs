@@ -1,0 +1,63 @@
+# Kura, the Boundless Sky (4/4) is cast on turn 3 with Black Lotus (green) and two Forests, then Bot2 kills it on turn 4 with two
+# Lightning Bolts (3 + 3 damage). Its death trigger, mode 1, searches for up to three land cards: the library holds Tropical Island
+# (not basic), Swamp, a Lightning Bolt (not a land) and Forests; the search refuses the Bolt and a fourth land, and takes three lands (the most is three). The three found go to the hand, which
+# holds four cards before the search and seven after. Kura is in the graveyard; Bot1 keeps its two Forests.
+[Bot1 Deck]
+Forest
+Black Lotus
+Forest
+Kura, the Boundless Sky
+Forest
+Forest
+Forest
+Plains
+Tropical Island
+Swamp
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kura, the Boundless Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kura, the Boundless Sky)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kura, the Boundless Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(1)
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Tropical Island; Swamp; Forest; Forest)
+Bot1.Search(Tropical Island; Swamp; Forest)
+
+[Expect]
+Bot1.Battlefield.Kura, the Boundless Sky = (absent)
+Bot1.Graveyard = Kura, the Boundless Sky; Black Lotus
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 20
+Bot1.Revealed = Forest; Swamp; Tropical Island
+Bot2.Life = 20
