@@ -1,0 +1,36 @@
+# Dream Strix learns when it dies for any reason (CR 700.4, 701.48a). It attacks on turn 3 and Bot2's Wind Drake blocks it: both die. Bot1
+# discards nothing and reveals Firebending Lesson from outside the game instead.
+
+[Bot1 Deck]
+Black Lotus
+Dream Strix
+Island x25
+
+[Bot1 Sideboard]
+Firebending Lesson
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream Strix.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dream Strix > Bot2)
+Bot2.Block(Wind Drake > Dream Strix)
+Bot1.Choose()
+Bot1.Choose(Firebending Lesson)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Dream Strix; Black Lotus
+Bot2.Graveyard = Wind Drake; Black Lotus
+Bot1.Hand = Firebending Lesson; Island; Island; Island; Island; Island; Island
+Bot1.Sideboard =

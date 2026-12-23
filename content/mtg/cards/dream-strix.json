@@ -1,0 +1,11 @@
+{
+  "name": "Dream Strix",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Illusion",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature becomes the target of a spell, sacrifice it.\nWhen this creature dies, learn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)",
+  "keywords": [
+    "Flying"
+  ]
+}

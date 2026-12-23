@@ -1,0 +1,35 @@
+# Dream Strix (CR 603.2, 701.21a, 701.48a): Bot2's Giant Growth on it would not kill it, but becoming its target does: Bot1 sacrifices it
+# before the spell resolves. It dies, so Bot1 learns: it discards the Mountain and draws a Forest.
+
+[Bot1 Deck]
+Black Lotus
+Dream Strix
+Mountain
+Island x4
+Forest
+Island x25
+
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream Strix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dream Strix.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Dream Strix)
+Bot1.Choose(Mountain)
+? Stack = Giant Growth
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Mountain; Dream Strix; Black Lotus
+Bot1.Hand = Forest; Island; Island; Island; Island
+Bot2.Graveyard = Giant Growth

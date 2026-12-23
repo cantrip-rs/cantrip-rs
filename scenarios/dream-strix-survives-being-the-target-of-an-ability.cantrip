@@ -1,0 +1,32 @@
+# Dream Strix is sacrificed only when a spell targets it (CR 115.10, 602.2a): Bot2's Icy Manipulator targets it with an ability, which taps it and
+# no more.
+
+[Bot1 Deck]
+Black Lotus
+Dream Strix
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Icy Manipulator
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dream Strix.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Icy Manipulator.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Icy Manipulator.Activate(Dream Strix)
+
+[Expect]
+Bot1.Battlefield.Dream Strix.Tapped = true
+Bot1.Graveyard = Black Lotus
