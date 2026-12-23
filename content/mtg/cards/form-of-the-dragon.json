@@ -1,0 +1,6 @@
+{
+  "name": "Form of the Dragon",
+  "manaCost": "{4}{R}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, this enchantment deals 5 damage to any target.\nAt the beginning of each end step, your life total becomes 5.\nCreatures without flying can't attack you."
+}
