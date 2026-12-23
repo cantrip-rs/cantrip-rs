@@ -1,0 +1,66 @@
+# Sefris of the Hidden Ways, Create Undead: discarding a Radiant Solar triggers Sefris too, so that Solar's cost and
+# Sefris each venture. With the Trapped Entry, the Oubliette (Bot1 discards Craw Wurm, and keeps Sefris by sacrificing
+# Memnite) and the Cradle passed, the dungeon is completed and the Craw Wurm returns to the battlefield. An Ornithopter
+# in Bot2's graveyard isn't a target.
+
+[Bot1 Deck]
+Black Lotus
+Sefris of the Hidden Ways
+Mox Sapphire
+Mox Pearl
+Memnite
+Radiant Solar
+Craw Wurm
+Mountain
+Radiant Solar
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sefris of the Hidden Ways.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Modes(Tomb of Annihilation)
+Bot1.Modes(Oubliette)
+Bot1.Choose(Craw Wurm)
+Bot1.Choose(Memnite)
+Bot1.Choose(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Dungeon = Tomb of Annihilation: Oubliette
+? Bot1.Battlefield = Sefris of the Hidden Ways; Mox Pearl
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.DungeonsCompleted = 1
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.DungeonsCompleted = 1
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot2.Graveyard = Ornithopter; Shock
