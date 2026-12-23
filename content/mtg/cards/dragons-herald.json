@@ -1,0 +1,8 @@
+{
+  "name": "Dragon's Herald",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{R}, {T}, Sacrifice a black creature, a red creature, and a green creature: Search your library for a card named Hellkite Overlord, put it onto the battlefield, then shuffle."
+}
