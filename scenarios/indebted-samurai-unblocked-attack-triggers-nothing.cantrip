@@ -1,0 +1,30 @@
+# Indebted Samurai: bushido 1 is a triggered ability that needs a block (CR 702.45a). Bot1's Indebted Samurai (2/3) attacks
+# on turn 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Indebted Samurai stays 2/3, and Bot2 loses
+# 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Indebted Samurai
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Indebted Samurai.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Indebted Samurai > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Indebted Samurai.Power = 2
+? Bot1.Battlefield.Indebted Samurai.Toughness = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Indebted Samurai.Power = 2
+Bot1.Battlefield.Indebted Samurai.Toughness = 3
