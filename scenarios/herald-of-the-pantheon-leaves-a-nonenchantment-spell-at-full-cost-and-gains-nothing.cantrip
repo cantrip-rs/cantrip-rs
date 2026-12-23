@@ -1,0 +1,30 @@
+# Bot1's Herald of the Pantheon makes only enchantment spells cheaper: with no mana left, Steel Wall ({1}) can't be paid
+# for. Memnite is no enchantment spell, so casting it triggers nothing.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Herald of the Pantheon
+Steel Wall
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Herald of the Pantheon.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Steel Wall.Cast(Mana: short)
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
