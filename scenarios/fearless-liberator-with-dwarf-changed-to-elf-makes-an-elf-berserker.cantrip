@@ -1,0 +1,43 @@
+# Artificial Evolution changes "Dwarf" to "Elf" in Fearless Liberator's text (CR 612.2), so its boast makes an Elf Berserker: 2/1 and red,
+# as printed.
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Sapphire
+Fearless Liberator
+Artificial Evolution
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Liberator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Fearless Liberator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Attack(Fearless Liberator > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fearless Liberator.Activate
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elf Berserker Token.Subtypes = Berserker; Elf
+Bot1.Battlefield.Elf Berserker Token.Colors = Red
+Bot1.Battlefield.Elf Berserker Token.Power = 2
+Bot1.Battlefield.Elf Berserker Token.Toughness = 1
