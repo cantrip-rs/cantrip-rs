@@ -50,6 +50,7 @@ fn starts_with_recover(text: &str) -> bool {
 fn said_zones(text: &str, name: &str) -> ZoneKinds {
     let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
     let name = name.to_ascii_lowercase();
+    let text = text.split(&format!(". {ABOUT_THE_CHOSEN_CREATURE}")).next().unwrap_or_default().to_string();
     if starts_with_cast_keyword(&text) {
         return ON_THE_STACK;
     }
@@ -172,6 +173,8 @@ fn the_reader_reads_the_printed_forms() {
         ("When this creature dies, return this card from your graveyard to the battlefield.", "Test", ON_THE_BATTLEFIELD),
         ("When Test dies, return this card from your graveyard to your hand.", "Test", ON_THE_BATTLEFIELD),
         ("Whenever another creature dies, return this card from your graveyard to the battlefield.", "Test", IN_A_GRAVEYARD),
+        // A delayed trigger's return from exile is not the ability's own (CR 603.7).
+        ("Armour of Shrieking Souls \u{2014} When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.", "Lucius the Eternal", ON_THE_BATTLEFIELD),
         // CR 702.29c: from whatever zone the card winds up in.
         ("When you cycle this card, draw a card.", "Test", WHERE_A_DISCARD_ENDS),
         ("When you cycle or discard this card, you gain 1 life.", "Test", WHERE_A_DISCARD_ENDS),
@@ -286,10 +289,15 @@ fn a_card_name_is_not_a_cast_keyword() {
     }
 }
 
+/// How a delayed trigger begins that watches the creature the sentence before it chose (CR 603.7; Lucius the Eternal). What it does
+/// ("return this card from exile") says nothing about where the ability that creates it functions.
+const ABOUT_THE_CHOSEN_CREATURE: &str = "when that creature leaves the battlefield, ";
+
 /// The triggered abilities of an Oracle text: each line and quoted ability, its reminder text left out, cut into sentences, a
 /// sentence that starts with "when", "whenever" or "at" (after an ability word's dash) beginning one and the sentences after
 /// it in the same part continuing it ("If you do, return this card from your graveyard ..."). A delayed trigger an ability
-/// creates ("at the beginning of the next end step") is no ability of its card and functions from no zone (CR 603.7).
+/// creates ("at the beginning of the next end step", "when that creature leaves the battlefield") is no ability of its card and
+/// functions from no zone (CR 603.7).
 fn oracle_abilities(text: &str) -> Vec<String> {
     // Reminder text is not an ability (CR 207.2): a Role's "(... When this token is put into a graveyard, ...)" describes the
     // token's own ability, not one of the card that makes it.
@@ -300,12 +308,15 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         for sentence in part.split(". ") {
             let s = sentence.trim();
             let s = match s.find(" - ") {
-                Some(at) if s[..at].split(' ').count() <= 3 => s[at + 3..].trim(),
+                Some(at) if s[..at].split(' ').count() <= 4 => s[at + 3..].trim(),
                 _ => s,
             };
             if s.starts_with("when ") || s.starts_with("whenever ") || s.starts_with("at ") {
+                let about_what_was_chosen = current.is_some() && s.starts_with(ABOUT_THE_CHOSEN_CREATURE);
                 abilities.extend(current.take());
-                let delayed = s.starts_with("at the beginning of the next") || s.starts_with("at the beginning of your next");
+                let delayed = about_what_was_chosen
+                    || s.starts_with("at the beginning of the next")
+                    || s.starts_with("at the beginning of your next");
                 current = (!delayed).then(|| s.to_string());
             } else if let Some(ability) = current.as_mut() {
                 ability.push_str(". ");
@@ -315,6 +326,15 @@ fn oracle_abilities(text: &str) -> Vec<String> {
         abilities.extend(current);
     }
     abilities
+}
+
+#[test]
+fn a_delayed_trigger_an_ability_creates_is_no_ability_of_the_card() {
+    let text = "Armour of Shrieking Souls \u{2014} When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.";
+    assert_eq!(oracle_abilities(text), vec!["when lucius the eternal dies, exile it and choose target creature an opponent controls".to_string()]);
+    // On its own it is no delayed trigger of the line.
+    let text = "When that creature leaves the battlefield, return this card from exile to the battlefield.";
+    assert_eq!(oracle_abilities(text).len(), 1);
 }
 
 #[test]
