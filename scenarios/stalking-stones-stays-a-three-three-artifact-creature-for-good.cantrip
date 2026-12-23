@@ -1,0 +1,64 @@
+# Stalking Stones becomes a colorless 3/3 Elemental artifact creature on turn 1 for exactly six mana, and the effect has no
+# duration (CR 611.2a): on turn 3 it still is one. Disturbed Slumber then makes it a 4/4 Dinosaur until end of turn; activating
+# the Stones again sets 3/3 at the later timestamp (CR 613.7), keeping the Dinosaur type (CR 205.1b). It attacks for 3. On turn
+# 4 only the Stones' own effects are left.
+
+[Bot1 Deck]
+Stalking Stones
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Disturbed Slumber
+Mox Pearl
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Stalking Stones.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Stalking Stones.Activate(Ability: {6})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Stalking Stones.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Stalking Stones.Subtypes = Elemental
+? Bot1.Battlefield.Stalking Stones.Colors = (absent)
+? Bot1.Battlefield.Stalking Stones.Power = 3
+? Bot1.Battlefield.Stalking Stones.Toughness = 3
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Stalking Stones)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stalking Stones.Power = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Stalking Stones.Activate(Ability: {6})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stalking Stones.Power = 3
+? Bot1.Battlefield.Stalking Stones.Toughness = 3
+? Bot1.Battlefield.Stalking Stones.Subtypes = Dinosaur; Elemental
+Bot1.Attack(Stalking Stones > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Stalking Stones.Types = Land; Artifact; Creature
+Bot1.Battlefield.Stalking Stones.Subtypes = Elemental
+Bot1.Battlefield.Stalking Stones.Power = 3
+Bot1.Battlefield.Stalking Stones.Toughness = 3
+Bot2.Life = 17

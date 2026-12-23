@@ -1,0 +1,35 @@
+# Artificial Evolution replaces Elemental with Elf in Stalking Stones's text, so its ability makes it a 3/3 Elf artifact
+# creature (CR 612.2).
+
+[Bot1 Deck]
+Stalking Stones
+Artificial Evolution
+Black Lotus
+Black Lotus
+Mox Sapphire
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Stalking Stones.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stalking Stones)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Elf)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Stalking Stones.Activate(Ability: {6})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stalking Stones.Types = Land; Artifact; Creature
+Bot1.Battlefield.Stalking Stones.Subtypes = Elf
+Bot1.Battlefield.Stalking Stones.Power = 3

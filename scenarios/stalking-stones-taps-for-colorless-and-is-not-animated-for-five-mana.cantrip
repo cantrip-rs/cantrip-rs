@@ -1,0 +1,25 @@
+# Stalking Stones enters untapped and taps for {C}. With that and four more, five mana in all, its {6} ability is refused and it
+# stays a land.
+
+[Bot1 Deck]
+Stalking Stones
+Black Lotus
+Mox Pearl
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Stalking Stones.Play
+Bot1.Battlefield.Stalking Stones.Activate(Ability: {T})
+? Bot1.Mana = {C}
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Stalking Stones.Activate(Ability: {6}; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Stalking Stones.Types = Land
