@@ -579,6 +579,23 @@ pub static GOLEM: CardDef = CardDef {
     ..token!(Golem)
 };
 
+/// The 3/3 colorless Phyrexian Golem artifact creature token. Phyrexian Triniform and Splicer's Skill make it.
+pub static PHYREXIAN_GOLEM: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Phyrexian Golem)
+};
+
+/// The 4/3 blue Salamander Warrior creature token. Amphin Mutineer makes it.
+pub static SALAMANDER_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(3),
+    ..token!(Salamander Warrior)
+};
+
 /// The 1/1 colorless Gnome artifact creature token. Cosmium Kiln and The Golden-Gear Colossus make it.
 pub static GNOME: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
