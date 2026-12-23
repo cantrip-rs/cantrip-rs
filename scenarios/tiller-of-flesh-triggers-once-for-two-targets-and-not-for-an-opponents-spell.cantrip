@@ -1,0 +1,53 @@
+# Tiller of Flesh: "Whenever you cast a spell that targets one or more permanents". Bot2's Giant Growth on turn 2 is not Bot1's spell, so
+# nothing triggers. On turn 3 Bot1's Fire Covenant targets two of Bot2's creatures, and the ability triggers once: one Incubator.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Tiller of Flesh
+Fire Covenant
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest
+Giant Growth
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tiller of Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fire Covenant.Cast(X: 2)
+Bot1.Divide(Bot2.Battlefield.Memnite: 1; Bot2.Battlefield.Ornithopter: 1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Forest; Ornithopter
+Bot1.Battlefield = Plains; Tiller of Flesh; Mox Jet; Mox Ruby; Incubator Token
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
