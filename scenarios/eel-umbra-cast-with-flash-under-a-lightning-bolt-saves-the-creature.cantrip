@@ -1,0 +1,42 @@
+# Eel Umbra has flash: Bot1 casts it on Grizzly Bears on Bot2's turn, with Lightning Bolt on the stack. The Bears get +1/+1, and the
+# Bolt's 3 damage is still lethal to a 3/3, so umbra armor (CR 702.89a) removes the damage and destroys the Aura instead.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Grizzly Bears
+Eel Umbra
+Forest x15
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x18
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eel Umbra.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Stack.Count = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Graveyard = Eel Umbra
+Bot2.Graveyard = Lightning Bolt
