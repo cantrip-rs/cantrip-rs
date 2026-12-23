@@ -1,0 +1,67 @@
+# Goblin Racketeer: Bot1 casts it on turn 4 with Black Lotus (RRR) and the turn-1 Mountain (R) for {3}{R}. On turn 7 it attacks Bot2 and
+# its attack trigger targets Bot2's Memnite, the creature defending player controls; Bot1 accepts the "you may". Memnite is goaded by
+# Bot1. Bot3's Ornithopter is not a legal target, so it is not goaded.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Racketeer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Racketeer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Goblin Racketeer > Bot2)
+Bot1.Accept
+Bot2.Block(Count: 0)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 16
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot3.Battlefield.Ornithopter.GoadedBy = (absent)
