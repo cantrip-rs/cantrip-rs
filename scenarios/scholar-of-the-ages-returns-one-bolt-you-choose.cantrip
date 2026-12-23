@@ -1,0 +1,72 @@
+# Scholar of the Ages {5}{U}{U} 3/3: "When this creature enters, return up to two target instant and/or sorcery cards from your graveyard to your hand." Bot1 graveyard holds two Lightning Bolts (its own Bolt on its Memnite on turn 1, and a Bolt at the opponent on turn 3) and the Memnite, a creature decoy; Bot2 graveyard holds its own Bolt, an opponent instant decoy. Seven mana on turn 9 from Ruby, Pearl, Jet, Emerald, Sapphire and two Islands.
+# Here Bot1 targets only one Bolt ("up to two") and the other stays.
+
+[Bot1 Deck]
+Scholar of the Ages
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Memnite
+Lightning Bolt
+Lightning Bolt
+Island
+Mox Sapphire
+Island
+Island x6
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate(Ability: {U})
+Bot1.Battlefield.Island#2.Activate(Ability: {U})
+Bot1.Hand.Scholar of the Ages.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Lightning Bolt#1)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Scholar of the Ages.Power = 3
+? Stack.Count = 0
+? Bot1.Mana =
