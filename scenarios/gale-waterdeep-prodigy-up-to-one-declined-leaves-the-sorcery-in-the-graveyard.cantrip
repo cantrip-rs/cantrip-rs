@@ -1,0 +1,51 @@
+# Gale, Waterdeep Prodigy's "you may cast up to one target card of the other type from your graveyard": the same board as the cast
+# scenario, but on turn 7 the trigger's target is declined (`Bot1.Target()`). The Bolt still resolves, and Duress stays in the
+# graveyard, not exiled: nothing is cast and nothing is asked afterwards.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Swamp
+Duress
+Gale, Waterdeep Prodigy
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gale, Waterdeep Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt; Duress; Lightning Bolt
+Bot1.Hand = Plains; Plains; Plains
