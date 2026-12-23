@@ -1,0 +1,46 @@
+# Deity of Scars: "{B/G}, Remove a -1/-1 counter from this creature" (CR 118.3, 107.4e). On turn 3 one activation is paid with {B} and one with {G}; both counters are gone and it is 7/7. A third has mana but no
+# counter to remove, and is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Jet
+Mox Emerald
+Mox Jet
+Deity of Scars
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Deity of Scars.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Deity of Scars.Power = 5
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Deity of Scars.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Deity of Scars.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Deity of Scars.Activate(Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Deity of Scars.Power = 7
+Bot1.Battlefield.Deity of Scars.Toughness = 7
