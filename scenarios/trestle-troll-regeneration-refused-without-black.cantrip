@@ -1,0 +1,46 @@
+# Trestle Troll: "{1}{B}{G}: Regenerate this creature." (CR 701.19a). On turn 3 the Mox Jet is tapped for nothing; on turn 4 only the green Emerald and white Pearl are open,
+# which cannot pay the {B}. The refused activation is shown, and Shock with Lightning Bolt (5 damage) puts the Troll into the graveyard.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Trestle Troll
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trestle Troll.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Trestle Troll)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Trestle Troll)
+! Bot1.Battlefield.Trestle Troll.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 4
+Bot1.Battlefield.Trestle Troll = (absent)
+Bot1.Graveyard = Trestle Troll
