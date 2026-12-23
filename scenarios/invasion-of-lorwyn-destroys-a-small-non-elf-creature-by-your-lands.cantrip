@@ -1,0 +1,81 @@
+# With two lands, Invasion of Lorwyn destroys a non-Elf creature an opponent controls with power 2 or less (CR 115.1,
+# 701.8a). Bot2's Llanowar Elves (an Elf), Watchwolf (power 3) and Bot1's own Memnite and Bot2 are refused, and Grizzly
+# Bears (power 2), chosen over Ornithopter, is destroyed. Six mana with no green do not pay {4}{B}{G}.
+
+[Bot1 Deck]
+Invasion of Lorwyn
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Swamp
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Grizzly Bears
+Watchwolf
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Lorwyn.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Lorwyn.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot2.Battlefield.Watchwolf)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot2.Battlefield.Watchwolf.Power = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Invasion of Lorwyn.Counters.Defense = 5

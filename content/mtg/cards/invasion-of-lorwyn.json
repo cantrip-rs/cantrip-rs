@@ -1,0 +1,18 @@
+{
+  "name": "Invasion of Lorwyn",
+  "manaCost": "{4}{B}{G}",
+  "type": "Battle — Siege",
+  "defense": 5,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, destroy target non-Elf creature an opponent controls with power X or less, where X is the number of lands you control.",
+  "backFace": {
+    "name": "Winnowing Forces",
+    "colorIndicator": [
+      "Black",
+      "Green"
+    ],
+    "type": "Creature — Elf Warrior",
+    "power": "*",
+    "toughness": "*",
+    "oracleText": "Winnowing Forces's power and toughness are each equal to the number of lands you control."
+  }
+}
