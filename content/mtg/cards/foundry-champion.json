@@ -1,0 +1,8 @@
+{
+  "name": "Foundry Champion",
+  "manaCost": "{4}{R}{W}",
+  "type": "Creature — Elemental Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, it deals damage to any target equal to the number of creatures you control.\n{R}: This creature gets +1/+0 until end of turn.\n{W}: This creature gets +0/+1 until end of turn."
+}
