@@ -1,0 +1,40 @@
+# Bot2's Hill Giant (mana value 4) beats Bot1's Grizzly Bears (2): Memnite is countered, and nobody mills.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Broken Ambitions
+Island x4
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Memnite
+Island x7
+Hill Giant
+Swamp
+Plains
+Forest
+Mountain
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Broken Ambitions.Cast(Stack.Memnite; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot2.Accept
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Library = Swamp; Plains; Forest; Mountain; Hill Giant
+Bot1.Library = Plains; Grizzly Bears
+Bot1.Graveyard = Broken Ambitions
