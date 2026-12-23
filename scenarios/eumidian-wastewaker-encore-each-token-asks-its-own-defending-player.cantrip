@@ -1,0 +1,93 @@
+# Encore {6}{B}{B}: with {R} seven times and {B} once it can't be paid; a second Mox Jet makes it payable, leaving
+# {R}. Two tokens attack Bot2 and Bot3; each trigger asks Bot1 and the player that token attacks. Both tokens are
+# sacrificed at the end step.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Jet
+Swamp
+Island x20
+Eumidian Wastewaker
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Bot3 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Eumidian Wastewaker)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Eumidian Wastewaker.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Graveyard.Eumidian Wastewaker.Activate(Ability: Encore)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Eumidian Wastewaker > Bot2; Eumidian Wastewaker#2 > Bot3)
+Bot1.Triggers(Eumidian Wastewaker; Eumidian Wastewaker)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Discard a card)
+Bot1.Choose(Swamp)
+Bot3.Modes(Discard a card)
+Bot3.Choose(Forest)
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Sacrifice a permanent)
+Bot1.Choose(Mox Ruby)
+Bot2.Modes(Discard a card)
+Bot2.Choose(Mountain)
+? Bot1.Hand.Count = 4
+[T4 Bot1.Main2]
+[T4 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Eumidian Wastewaker#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Eumidian Wastewaker = (absent)
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 16
+Bot2.Graveyard = Mountain
+Bot3.Graveyard = Forest
