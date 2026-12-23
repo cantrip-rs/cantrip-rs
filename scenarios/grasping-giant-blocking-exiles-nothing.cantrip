@@ -1,0 +1,31 @@
+# The ability is for becoming blocked only: Grasping Giant blocks Memnite and nothing triggers; Memnite dies to its 5
+# damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grasping Giant
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grasping Giant.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Grasping Giant > Memnite)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Memnite

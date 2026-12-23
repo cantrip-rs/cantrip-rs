@@ -1,0 +1,11 @@
+{
+  "name": "Grasping Giant",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Giant",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Vigilance\nWhenever this creature becomes blocked by a creature, exile that creature until this creature leaves the battlefield.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

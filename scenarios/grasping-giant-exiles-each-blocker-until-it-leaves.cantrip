@@ -1,0 +1,57 @@
+# Grasping Giant attacks without tapping (vigilance). Aegis Turtle and Memnite block it: the ability triggers for each
+# (CR 509.3d) and both are exiled before damage. On turn 4 Bot2 returns the Giant to its owner's hand, and both come
+# back at once under Bot2's control (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grasping Giant
+Plains x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grasping Giant.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grasping Giant > Bot2)
+? Bot1.Battlefield.Grasping Giant.Tapped = false
+Bot2.Block(Aegis Turtle > Grasping Giant; Memnite > Grasping Giant)
+Bot1.Triggers(Grasping Giant; Grasping Giant)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+? Bot2.Battlefield.Aegis Turtle = (absent)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grasping Giant.Damage = 0
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Grasping Giant)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Grasping Giant.Power = 5

@@ -1,0 +1,47 @@
+# Bot2 returns Grasping Giant to its owner's hand with its triggers on the stack. The duration "until this creature
+# leaves the battlefield" has ended before it began, so neither blocker is exiled (CR 610.3b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grasping Giant
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Grasping Giant.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grasping Giant > Bot2)
+? Bot1.Battlefield.Grasping Giant.Tapped = false
+Bot2.Block(Aegis Turtle > Grasping Giant; Memnite > Grasping Giant)
+Bot1.Triggers(Grasping Giant; Grasping Giant)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Grasping Giant)
+? Bot2.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot2.Battlefield.Memnite.Power = 1
