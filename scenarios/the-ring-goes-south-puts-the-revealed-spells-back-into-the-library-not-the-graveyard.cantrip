@@ -1,0 +1,43 @@
+# Same line as the legendary Ring-bearer scenario, but the library's top nine cards are Lightning Bolts before the first Island. The reveal
+# passes all nine (they are not lands) and takes the Island; the nine go to the bottom of Bot1's library in a random order, so they
+# stay in the library and none goes to the graveyard. The opening hand is the first seven listed cards, one Lightning Bolt among them.
+# Bot1's graveyard holds only The Ring Goes South itself once it has resolved: no Bolt is there.
+
+[Bot1 Deck]
+The Ring Goes South
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Memnite
+Lightning Bolt x10
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Ring Goes South.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Graveyard = The Ring Goes South
+Bot1.Library.Count = 18
+Bot1.Library.Top = Island

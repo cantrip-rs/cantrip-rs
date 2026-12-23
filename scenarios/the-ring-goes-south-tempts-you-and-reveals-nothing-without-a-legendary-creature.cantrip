@@ -1,0 +1,33 @@
+# Bot1 casts four Moxes and The Ring Goes South ({3}{G}) on turn 1. Bot1 has no creature, so the Ring tempts Bot1 with nothing to choose
+# and asks nothing. X is the number of legendary creatures Bot1 controls, which is 0, so no card is revealed and no land enters.
+# The opening hand is the first seven listed cards, so Bot1 holds The Ring Goes South, the four Moxes and two Islands (library 18).
+
+[Bot1 Deck]
+The Ring Goes South
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Ring Goes South.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Island = (absent)
+Bot1.Library.Count = 18

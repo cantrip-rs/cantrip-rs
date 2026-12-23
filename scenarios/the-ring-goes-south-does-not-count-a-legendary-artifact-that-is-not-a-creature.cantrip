@@ -1,0 +1,48 @@
+# Agatha's Soul Cauldron ({2}, a legendary artifact, not a creature) is on Bot1's battlefield from turn 1, cast with Mox Jet and
+# Mox Sapphire. The Ring Goes South on turn 3 (Island, Forest, Mox Emerald, Mox Ruby: {3}{G}). The Ring tempts Bot1, but Bot1
+# controls no creature, so no Ring-bearer is chosen and no legendary creature exists. X counts only legendary creatures, so X is 0:
+# nothing is revealed and the library keeps its 18 cards with the Island still on top. Agatha's Soul Cauldron is legendary but not a
+# creature, so it does not add to X. Its {T} ability is never activated here. The opening hand is the first seven listed cards;
+# the eighth card (Forest) is drawn on turn 3.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Agatha's Soul Cauldron
+The Ring Goes South
+Forest
+Island x18
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Agatha's Soul Cauldron.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Ring Goes South.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Library.Count = 18
+Bot1.Library.Top = Island

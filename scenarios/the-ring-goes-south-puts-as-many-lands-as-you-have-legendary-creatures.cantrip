@@ -1,0 +1,54 @@
+# The Ring Goes South with two legendary creatures: Isamaru, Hound of Konda and the Ring-bearer Memnite. X is 2, so Bot1 reveals Forest, Lightning
+# Bolt and Swamp. Both lands enter tapped, the Bolt goes to the bottom, and Plains, the next card, was never revealed.
+
+[Bot1 Deck]
+The Ring Goes South
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Isamaru, Hound of Konda
+Memnite
+Island
+Mountain
+Forest
+Lightning Bolt
+Swamp
+Plains
+Island x8
+
+[Bot2 Deck]
+Isamaru, Hound of Konda
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Ring Goes South.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Battlefield.Plains = (absent)
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 10
+Bot1.Graveyard = The Ring Goes South
