@@ -1,0 +1,52 @@
+# Shield Mare: "becomes the target of a spell or ability an opponent controls". It enters (20 -> 23). Bot1's own Giant Growth
+# targets it and nothing triggers. It "can't be blocked by red creatures": of Bot2's creatures the red Raging Goblin can't
+# block it and the green Grizzly Bears can.
+
+[Bot1 Deck]
+Shield Mare
+Giant Growth
+Black Lotus
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Raging Goblin
+Grizzly Bears
+Mox Ruby
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shield Mare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Shield Mare)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shield Mare > Bot2)
+! Bot2.Block(Raging Goblin > Shield Mare)
+Bot2.Block(Grizzly Bears > Shield Mare)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
