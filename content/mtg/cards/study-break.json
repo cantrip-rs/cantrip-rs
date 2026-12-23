@@ -1,0 +1,6 @@
+{
+  "name": "Study Break",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Tap up to two target creatures.\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)"
+}

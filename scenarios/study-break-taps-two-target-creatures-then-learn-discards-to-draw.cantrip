@@ -1,0 +1,42 @@
+# Study Break (CR 701.26a, 701.48a): "up to two target creatures" - Bot2's Memnite and Ornithopter are both tapped on turn 3
+# (they are tapped until Bot2's next untap step). Learn: Bot1 discards an Island and draws.
+# Paid {1}{W} with Mox Pearl (W) and Mox Sapphire (generic).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Study Break
+Island x4
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Study Break.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Graveyard = Study Break; Island
