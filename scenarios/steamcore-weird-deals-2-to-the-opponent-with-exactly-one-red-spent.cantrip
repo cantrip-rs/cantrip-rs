@@ -1,0 +1,43 @@
+# Steamcore Weird is paid with exactly one red mana: Mox Ruby (R), Mox Pearl (W), Mox Sapphire (U) and an Island (U) make {3}{U}. One red spent
+# is enough for the enter trigger (if {R} was spent), so it targets Bot2 and deals 2 damage: 20 life becomes 18.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Steamcore Weird
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Steamcore Weird.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

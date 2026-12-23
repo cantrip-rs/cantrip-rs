@@ -1,0 +1,41 @@
+# Steamcore Weird without red spent: Bot1 pays {3}{U} with Mox Sapphire, Mox Pearl and two Islands, so the enter trigger's
+# "if {R} was spent" is false and no trigger is put on the stack; Bot2 stays at 20.
+
+[Bot1 Deck]
+Island
+Island
+Mox Pearl
+Mox Sapphire
+Steamcore Weird
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Steamcore Weird.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
