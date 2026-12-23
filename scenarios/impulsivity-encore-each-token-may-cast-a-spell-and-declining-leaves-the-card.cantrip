@@ -1,0 +1,90 @@
+# Encore {7}{R}{R}, three players: with {U} nine times it can't be paid, with one {R} neither; a second Mox Ruby makes
+# it payable, leaving {U} twice. Each of the two tokens entering targets an instant or sorcery card: Bot1 casts Entomb
+# with one, which exiles it, and declines with the other, leaving Shock in the graveyard. Both tokens are sacrificed
+# at the end step.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Shock
+Mox Ruby
+Island x20
+Impulsivity
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Impulsivity)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Impulsivity.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Graveyard.Impulsivity.Activate(Ability: Encore)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Entomb)
+Bot1.Target(Shock)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Island)
+? Stack.Count = 0
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Impulsivity > Bot2; Impulsivity#2 > Bot3)
+[T4 Bot1.Main2]
+[T4 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Impulsivity#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Impulsivity = (absent)
+
+[Expect]
+Bot2.Life = 11
+Bot3.Life = 13
+Exile = Entomb; Impulsivity

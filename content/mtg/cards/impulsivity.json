@@ -1,0 +1,8 @@
+{
+  "name": "Impulsivity",
+  "manaCost": "{6}{R}",
+  "type": "Creature — Elemental Incarnation",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you may cast target instant or sorcery card from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.\nEncore {7}{R}{R} ({7}{R}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)"
+}
