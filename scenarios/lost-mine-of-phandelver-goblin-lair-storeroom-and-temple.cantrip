@@ -1,0 +1,46 @@
+# Lost Mine of Phandelver, four ventures by Radiant Solar: Cave Entrance (scry 1, an Island to the bottom), Goblin Lair
+# (a Goblin), Storeroom (a +1/+1 counter on Memnite) and Temple of Dumathoin (draw the Mountain the scry left on top).
+# It is completed as the last ability leaves the stack (CR 704.5t).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Radiant Solar x4
+Island
+Mountain
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Lost Mine of Phandelver)
+Bot1.Arrange( | Island)
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Goblin Lair)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Radiant Solar#1.Activate
+Bot1.Modes(Storeroom)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Hand.Radiant Solar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mountain
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Pearl; Goblin Token
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.DungeonsCompleted = 1
+Bot1.Life = 32
+Bot2.Life = 20
