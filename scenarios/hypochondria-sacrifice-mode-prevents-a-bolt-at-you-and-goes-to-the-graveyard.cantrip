@@ -1,0 +1,47 @@
+# Hypochondria, the sacrifice mode ({W}, sacrifice this enchantment: prevent the next 3 damage to any target this turn): on Bot2's turn 6 Bot2's
+# Lightning Bolt at Bot1 is prevented by the shield made in response, and the enchantment is sacrificed as the cost (Bot1 stays at 20).
+
+[Bot1 Deck]
+Plains
+Plains
+Hypochondria
+Plains
+Island
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hypochondria.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Hypochondria.Activate(Bot1; Ability: Sacrifice)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Hypochondria
