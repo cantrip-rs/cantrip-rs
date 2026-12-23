@@ -1,0 +1,11 @@
+{
+  "name": "Abstruse Archaic",
+  "manaCost": "{4}",
+  "type": "Creature — Avatar",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\n{1}, {T}: Copy target activated or triggered ability you control from a colorless source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
