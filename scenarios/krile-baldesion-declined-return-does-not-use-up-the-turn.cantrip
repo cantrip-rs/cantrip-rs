@@ -1,0 +1,50 @@
+# Trace Aether - "you may return ... Do this only once each turn": it is the returning that can be done once, not the asking (CR 603.2h).
+# Bot1 declines for the first Mox, so Memnite stays, and the second Mox on the same turn triggers again and returns it.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Mox Pearl
+Mox Sapphire
+Krile Baldesion
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Llanowar Elves
+Mox Emerald x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Memnite; Ornithopter; Llanowar Elves)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krile Baldesion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand = Mox Jet
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Target(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Hand = Memnite
+Bot1.Graveyard.Count = 4

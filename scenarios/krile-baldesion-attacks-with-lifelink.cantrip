@@ -1,0 +1,24 @@
+# Lifelink (CR 702.15b): Krile Baldesion is 2/1 and attacks unblocked on turn 3, so Bot2 loses 2 life and Bot1 gains 2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Krile Baldesion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krile Baldesion.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Krile Baldesion > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
