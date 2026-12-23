@@ -1,0 +1,60 @@
+# The boast's limits belong to the object. Arni Brokenbrow has haste and attacks on the turn it is cast (Bot2 17). Turn 3: it attacks and
+# boasts, and Bot1 declines, so it deals its printed 3 (14). Ephemerate then exiles and returns it: a new object (CR 400.7) that has not
+# attacked, so its boast is refused with mana to pay it. Overpowering Attack adds a combat phase; the new Arni attacks and may boast, though
+# the old one boasted this turn. Bot1 accepts, and with no other creature its base power is 1 (Bot2 13).
+
+[Bot1 Deck]
+Gleemox x3
+Arni Brokenbrow
+Overpowering Attack
+Ephemerate
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Arni Brokenbrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Arni Brokenbrow > Bot2)
+[T3 Bot1.Main1]
+? Bot2.Life = 17
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Attack(Arni Brokenbrow > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arni Brokenbrow.Activate
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Arni Brokenbrow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Arni Brokenbrow.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Overpowering Attack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Attack(Arni Brokenbrow > Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arni Brokenbrow.Activate
+Bot1.Accept
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Arni Brokenbrow.Power = 1
