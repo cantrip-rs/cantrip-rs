@@ -1,0 +1,28 @@
+# Tectonic Giant attacks and chooses mode two: no damage from the mode, only 3 combat damage, so Bot2 goes to 17 (CR 508.1, 700.2).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Tectonic Giant
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tectonic Giant.Cast
+Bot1.Battlefield.Mountain.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tectonic Giant > Bot2)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 17

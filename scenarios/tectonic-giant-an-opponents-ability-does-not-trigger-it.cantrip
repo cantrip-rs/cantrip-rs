@@ -1,0 +1,37 @@
+# Bot2's Prodigal Sorcerer deals 1 damage to Tectonic Giant. The Giant became the target of an ability, not of a spell, so it
+# does not trigger.
+
+[Bot1 Deck]
+Black Lotus x2
+Mountain
+Tectonic Giant
+Mountain x23
+
+[Bot2 Deck]
+Black Lotus
+Prodigal Sorcerer
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tectonic Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Tectonic Giant)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tectonic Giant.Damage = 1
+? Stack.Count = 0
