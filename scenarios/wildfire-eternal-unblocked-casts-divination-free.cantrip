@@ -1,0 +1,45 @@
+# "Whenever this creature attacks and isn't blocked, you may cast an instant or sorcery spell from your hand without paying its
+# mana cost" (CR 118.9): unblocked, Bot1 takes the free sorcery Divination (no target), which goes to the graveyard next to
+# Black Lotus. Divination draws two, so the hand gains one card net. Wildfire Eternal (1 power) deals 1 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Wildfire Eternal
+Island
+Divination
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wildfire Eternal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wildfire Eternal > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Divination)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Divination; Black Lotus
+Bot1.Hand.Count = 6
