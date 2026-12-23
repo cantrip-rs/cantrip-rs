@@ -1,0 +1,52 @@
+# Maestros Ascendancy: "If a spell cast this way would be put into your graveyard, exile it instead" is about that spell alone (CR 614.1a). Bot1 casts
+# Lightning Bolt from its graveyard and answers it with another one from hand. The one from hand resolves first and goes to the graveyard, above
+# the Ornithopter that was sacrificed; the one cast this way is exiled.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Maestros Ascendancy
+Black Lotus
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Maestros Ascendancy.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Choose(Ornithopter)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt; Ornithopter; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 11
+Bot1.Graveyard = Lightning Bolt; Ornithopter; Black Lotus
+Exile = Lightning Bolt

@@ -1,0 +1,58 @@
+# Maestros Ascendancy: "Once during each of your turns" (CR 601.3, 604.1). On turn 5 Bot1 casts one Lightning Bolt from its graveyard, sacrificing
+# Ornithopter. A second one is refused that turn, though a Mountain's mana is in the pool and Memnite is there to sacrifice. On turn 7 the same
+# cast is legal again.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Maestros Ascendancy
+Black Lotus
+Lightning Bolt
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Maestros Ascendancy.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+? Bot2.Life = 11
+! Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Lightning Bolt; Lightning Bolt
+Bot2.Life = 8
+Bot1.Battlefield = Maestros Ascendancy; Mountain; Mox Jet; Mox Sapphire

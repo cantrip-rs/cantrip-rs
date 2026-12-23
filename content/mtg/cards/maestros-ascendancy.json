@@ -1,0 +1,6 @@
+{
+  "name": "Maestros Ascendancy",
+  "manaCost": "{U}{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "Once during each of your turns, you may cast an instant or sorcery spell from your graveyard by sacrificing a creature in addition to paying its other costs. If a spell cast this way would be put into your graveyard, exile it instead."
+}
