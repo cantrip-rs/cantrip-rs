@@ -1,0 +1,56 @@
+# Form of the Dinosaur ({4}{R}{R}): "When this enchantment enters, your life total becomes 15." Upkeep: 15 damage to target creature
+# an opponent controls, and that creature deals damage equal to its power to you. Bot1 pays six red with Black Lotus and three
+# Gleemox: life 20 -> 15. Bot2's Grizzly Bears (power 2) is the target on turn 3: it dies, and it deals 2 to Bot1 (15 -> 13).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Form of the Dinosaur
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Form of the Dinosaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 15
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 13
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
