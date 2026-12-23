@@ -1,0 +1,63 @@
+# Goblin Racketeer, negative: "Whenever this creature attacks, you may goad target creature defending player controls." On turn seven
+# Bot1 attacks Bot2, which has no creature. Bot3's Ornithopter is an opponent's creature but not the defending player's, so it is
+# not a legal target: no "you may" is asked and nothing is goaded.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Racketeer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Racketeer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Goblin Racketeer > Bot2)
+! Bot1.Accept
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 16
+Bot3.Battlefield.Ornithopter.GoadedBy = (absent)

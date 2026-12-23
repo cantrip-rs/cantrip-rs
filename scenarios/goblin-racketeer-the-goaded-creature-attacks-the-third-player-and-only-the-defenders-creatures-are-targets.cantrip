@@ -1,0 +1,48 @@
+# Goblin Racketeer: "target creature defending player controls". On turn 7 it attacks Bot2, who controls Memnite and Phyrexian Walker:
+# Bot3's Ornithopter is refused as the target and Memnite is chosen. On turn 8 the goaded Memnite can neither stay home nor attack
+# Bot1, so it attacks Bot3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Racketeer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Racketeer.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Goblin Racketeer > Bot2)
+! Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+[T7 Bot1.Main2]
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+? Bot2.Battlefield.Phyrexian Walker.GoadedBy = (absent)
+[T8 Bot2.Main1]
+! Bot2.Attack()
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Memnite > Bot3)
+[T8 Bot2.Main2]
+? Bot3.Life = 19
