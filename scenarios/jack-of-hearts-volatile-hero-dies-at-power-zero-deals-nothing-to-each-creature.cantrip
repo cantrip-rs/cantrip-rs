@@ -1,0 +1,60 @@
+# Jack of Hearts: "When Jack of Hearts dies, he deals damage equal to his power to each creature" (CR 603.10a, 120.3, 120.8). Bot1 casts Jack
+# on turn 1 with a Mountain and two moxen. On turn 3 Weakness (-2/-1, so Jack is 0/1) goes on him, and Lightning Bolt kills him. His last
+# known power is 0, so he deals 0 to each creature: Bot2's Memnite (cast on turn 2) survives. Bot1 and Bot2 stay at 20. A mutant that
+# clamps the power to at least 1 deals 1 and kills the Memnite.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Jack of Hearts, Volatile Hero
+Weakness
+Lightning Bolt
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jack of Hearts, Volatile Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Jack of Hearts, Volatile Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jack of Hearts, Volatile Hero.Power = 0
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jack of Hearts, Volatile Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Memnite

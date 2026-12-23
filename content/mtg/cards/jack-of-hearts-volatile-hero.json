@@ -1,0 +1,12 @@
+{
+  "name": "Jack of Hearts, Volatile Hero",
+  "manaCost": "{1}{R}{R}",
+  "type": "Legendary Creature — Alien Human Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, haste\nWhen Jack of Hearts dies, he deals damage equal to his power to each creature.\nPower-up — {4}{R}{R}: Discard your hand, then draw three cards. Put two +1/+1 counters on Jack of Hearts. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}

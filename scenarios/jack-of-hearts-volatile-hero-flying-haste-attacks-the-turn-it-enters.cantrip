@@ -1,0 +1,46 @@
+# Jack of Hearts, Volatile Hero is a 2/2 with flying and haste (CR 702.9, 702.10). Bot1 plays a Mountain and two moxen on turn 1,
+# then on turn 3 casts Jack with those three sources and attacks with it the turn it comes in (CR 702.10b). Bot2's Memnite cannot
+# block a flyer (CR 702.9b), so the block is refused and Jack's 2 damage reaches Bot2 (20 to 18).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Jack of Hearts, Volatile Hero
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jack of Hearts, Volatile Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Jack of Hearts, Volatile Hero.SummoningSick = false
+Bot1.Attack(Jack of Hearts, Volatile Hero > Bot2)
+! Bot2.Block(Memnite > Jack of Hearts, Volatile Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 18
