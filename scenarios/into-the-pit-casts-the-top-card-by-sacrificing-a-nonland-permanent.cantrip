@@ -1,0 +1,55 @@
+# Into the Pit {2}{B}: "You may cast spells from the top of your library by sacrificing a nonland permanent in addition to
+# paying their other costs." On Bot2's turn 2 the Ornithopter on top can't be cast (its own timing still holds). On turn 3
+# Bot1 casts the Lightning Bolt on top for {R}: the Swamp isn't a nonland permanent, so the Mox Jet is sacrificed (Bot2
+# 17). The Island that is then on top can't be played. Only Bot1 may look at the top card.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Into the Pit
+Swamp
+Island x2
+Ornithopter
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x8
+Memnite
+Island x11
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Into the Pit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Ornithopter
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+! Bot1.Library.Ornithopter.Cast
+! Bot2.Library.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Lightning Bolt.Cast(Bot2)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Mox Jet)
+? Bot1.Mana =
+? Bot1.Graveyard = Mox Jet
+Bot1.Pass
+Bot2.Pass
+! Bot1.Library.Island.Play
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Mox Jet
+Bot1.Battlefield = Into the Pit; Mox Pearl; Mox Ruby; Swamp
+Bot1.Library.Top = Island
