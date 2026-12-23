@@ -1,0 +1,63 @@
+# Spear of Heliod: "{1}{W}{W}, {T}: Destroy target creature that dealt damage to you this turn." Bot2's Memnite#1 hits Bot1 on turn 4 and
+# again on turn 8, while Memnite#2 stays home. The Spear is cast on turn 5 with all three Plains; they untap on turn 7, so in Bot2's end
+# step on turn 8 exactly three Plains pay {1}{W}{W} for the Spear, which destroys Memnite#1 (it dealt damage to Bot1 that turn).
+
+[Bot1 Deck]
+Spear of Heliod
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spear of Heliod.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1)
+[T8 Bot2.End]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Spear of Heliod.Activate(Bot2.Battlefield.Memnite#1)
+? Bot1.Mana =
+? Bot1.Battlefield.Spear of Heliod.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 5
+Bot1.Battlefield.Count = 4
