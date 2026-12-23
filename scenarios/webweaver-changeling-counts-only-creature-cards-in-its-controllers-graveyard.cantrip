@@ -1,0 +1,64 @@
+# Webweaver Changeling needs three creature cards in "your graveyard". Bot1's holds two Memnites and other cards that are no
+# creatures, and the third Memnite is in Bot2's graveyard: the ability doesn't trigger.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Webweaver Changeling
+Entomb
+Entomb
+Entomb
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Forest x5
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Entomb
+Mox Jet
+Island x7
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Webweaver Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Webweaver Changeling.Power = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
