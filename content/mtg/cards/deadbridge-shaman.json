@@ -1,0 +1,8 @@
+{
+  "name": "Deadbridge Shaman",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Elf Shaman",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature dies, target opponent discards a card."
+}

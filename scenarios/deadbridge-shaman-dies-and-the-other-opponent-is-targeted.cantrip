@@ -1,0 +1,43 @@
+# Deadbridge Shaman dies to Lightning Bolt; its trigger targets Bot2, which chooses an Island to discard. Bot3 keeps its seven.
+
+[Bot1 Deck]
+Black Lotus
+Deadbridge Shaman
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deadbridge Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deadbridge Shaman)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 7
