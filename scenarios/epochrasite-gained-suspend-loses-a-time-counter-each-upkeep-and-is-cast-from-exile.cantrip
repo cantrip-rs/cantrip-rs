@@ -1,0 +1,51 @@
+# Epochrasite ({2}, 1/1): "When this creature dies, exile it with three time counters on it and it gains suspend." Epochrasite has no
+# suspend of its own, so only the gained suspend (CR 702.62a) takes a time counter off it in its owner's upkeep. Bot1 casts Epochrasite
+# from its hand with Black Lotus; Bot2 Lightning Bolts it on turn 2. It is exiled with three time counters and gains suspend. Bot1's
+# upkeeps on turns 3 and 5 each remove one counter (2, then 1). On turn 7 the last counter is removed and Bot1 casts it from exile
+# without paying its mana cost. It was cast from exile, not from hand, so it enters with three +1/+1 counters (a 4/4). Bot2 has two cards
+# in its graveyard: its hand holds eight cards at the end of turn 6 (the draws on turns 2, 4 and 6), so it discards an Island.
+
+[Bot1 Deck]
+Black Lotus
+Epochrasite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Epochrasite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Epochrasite)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Exile.Epochrasite.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Epochrasite.Counters.Time = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Epochrasite.Power = 4
+Bot2.Graveyard = Island; Lightning Bolt
+Exile.Count = 0

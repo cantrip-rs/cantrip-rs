@@ -1,0 +1,36 @@
+# Epochrasite ({2}, 1/1): "When this creature dies, exile it with three time counters on it and it gains suspend." Bot1 casts
+# Epochrasite from its hand with Black Lotus, so it enters with no counters. On turn 2 Bot2 plays a Mountain and Lightning Bolts it.
+# It is exiled with three time counters; cast from the hand, it had no +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Epochrasite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Epochrasite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Epochrasite)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Exile.Epochrasite.Counters.Time = 3
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mountain
+Exile.Count = 1
