@@ -1,0 +1,57 @@
+# Warlock Class (CR 603.4): Bolt kills Bot2's Memnite on turn 3, so at Bot1's end step (intervening if) Bot2 loses 1, 20 to 19.
+# Level 2 is paid by the two Swamps after Mox Ruby paid for the Bolt, so a generic {2}{B} or a green {1}{G} would be refused.
+# The level 2 trigger takes Ancestral Recall into hand; Lightning Bolt and Island go to the graveyard with the cast Bolt (3 cards).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Warlock Class
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Ancestral Recall
+Lightning Bolt
+Island
+Swamp x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Warlock Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Warlock Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ancestral Recall | Lightning Bolt; Island)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Warlock Class.ClassLevel = 2
+Bot1.Graveyard.Count = 3
