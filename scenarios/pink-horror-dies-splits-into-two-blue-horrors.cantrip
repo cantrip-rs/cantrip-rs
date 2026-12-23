@@ -1,0 +1,56 @@
+# Pink Horror: "Split — When this creature dies, create two 2/2 blue and red Demon Horror creature tokens named Blue Horror." Bot1 casts
+# Pink Horror on turn 5 with five mana (Mox Sapphire, Mox Ruby, Mox Jet, Island, Mountain). On turn 7 Bot1 casts Lightning Bolt at Pink
+# Horror (3 damage). Coruscating Flames triggers for that instant and deals 2 to Pink Horror (5 total, 4 toughness): it dies and makes two Blue Horrors.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Mountain
+Pink Horror
+Lightning Bolt
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pink Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pink Horror)
+Bot1.Target(Pink Horror)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blue Horror#1.Power = 2
+? Bot1.Battlefield.Blue Horror#1.Toughness = 2
+? Bot1.Battlefield.Blue Horror#1.Colors = Blue; Red
+? Bot1.Battlefield.Blue Horror#1.Subtypes = Demon; Horror
+? Bot1.Battlefield.Blue Horror#2.Subtypes = Demon; Horror
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Jet; Island; Mountain; Blue Horror; Blue Horror
+Bot1.Graveyard = Pink Horror; Lightning Bolt
