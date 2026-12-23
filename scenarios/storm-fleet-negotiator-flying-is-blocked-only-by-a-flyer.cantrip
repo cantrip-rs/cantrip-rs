@@ -1,0 +1,50 @@
+# Storm Fleet Negotiator (2/2 flier, {2}{U}): "Flying" (CR 702.9b). Turn 1 Bot1 casts it with three moxen. Turn 3 it attacks Bot2, whose
+# Memnite (no flying) cannot block it (refused) while its Ornithopter (flying) can: the 2 power kills the Ornithopter and Bot2 takes none.
+# The attack's Parley trigger resolves first (its reveals are Islands and draws, which the blocks do not depend on).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Storm Fleet Negotiator
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Storm Fleet Negotiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Storm Fleet Negotiator > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Storm Fleet Negotiator)
+Bot2.Block(Ornithopter > Storm Fleet Negotiator)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Storm Fleet Negotiator.Power = 2
+Stack.Count = 0
