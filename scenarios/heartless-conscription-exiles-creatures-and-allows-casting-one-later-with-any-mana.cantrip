@@ -1,0 +1,83 @@
+# Heartless Conscription: "Exile all creatures. For each card exiled this way, you may play that card for as long as it remains exiled, and
+# mana of any type can be spent to cast that spell. Exile Heartless Conscription." Bot1 casts Grizzly Bears on turn 3, then on turn 5
+# casts Heartless Conscription for exactly eight mana (Black Lotus 3, Sol Ring 2, Mox Jet, Mox Ruby, a Swamp). It exiles the Bears and
+# itself. On turn 7 the exiled Bears is cast with a red and a white source for its {1}{G}: the permission lasts while the Bears stays
+# in exile, and mana of any type pays the green. Heartless Conscription itself is not granted a permission.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Sol Ring
+Black Lotus
+Heartless Conscription
+Grizzly Bears
+Swamp
+Mountain x30
+
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Heartless Conscription.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Exile.Heartless Conscription.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Pearl; Mox Emerald; Sol Ring; Swamp; Grizzly Bears
+Bot1.Graveyard = Black Lotus
+Exile.Count = 1
