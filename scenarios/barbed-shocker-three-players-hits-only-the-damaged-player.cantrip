@@ -1,0 +1,36 @@
+# Three players: Bot1's hasty Barbed Shocker attacks Bot2 on turn 1. "That player" is Bot2, the player it damaged; Bot3 is
+# not damaged and keeps its 7 cards, and Bot1's hand is untouched (CR 603.2, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Barbed Shocker
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Shocker.Cast
+Bot1.Attack(Barbed Shocker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 7
+Bot3.Graveyard.Count = 0
+Bot2.Life = 18
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7
+Bot3.Life = 20
