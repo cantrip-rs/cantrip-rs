@@ -1,0 +1,29 @@
+# Thunderscape Apprentice: "{G}, {T}: Target creature gets +1/+1 until end of turn." Turn 1 Bot1 casts the Apprentice with a Mountain. On turn 3
+# Bot1 plays a Forest, pays {G} and targets the Apprentice itself: it is 2/2 until end of turn, then 1/1 again on turn 4.
+
+[Bot1 Deck]
+Mountain
+Thunderscape Apprentice
+Forest
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thunderscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Thunderscape Apprentice.Activate(Bot1.Battlefield.Thunderscape Apprentice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunderscape Apprentice.Power = 2
+? Bot1.Battlefield.Thunderscape Apprentice.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Thunderscape Apprentice.Power = 1
+? Bot1.Battlefield.Thunderscape Apprentice.Toughness = 1
