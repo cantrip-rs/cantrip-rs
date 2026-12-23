@@ -1,0 +1,63 @@
+# Hissing Quagmire enters tapped on turn 1. On turn 9 Swamp, Forest and Swamp pay {1}{B}{G} and it attacks as a 2/2 black-and-green
+# Elemental with deathtouch. Bot2's Hill Giant (cast on turn 8 for four Mountains) blocks; the 2 deathtouch damage kills the Giant,
+# and the Giant's 3 damage kills the 2/2 Quagmire, so both die.
+
+[Bot1 Deck]
+Hissing Quagmire
+Swamp
+Forest
+Swamp x19
+
+[Bot2 Deck]
+Hill Giant
+Mountain
+Mountain
+Mountain x18
+
+[Actions]
+Bot1.Hand.Hissing Quagmire.Play
+? Bot1.Battlefield.Hissing Quagmire.Tapped = True
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Hissing Quagmire.Activate(Ability: {1}{B}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Hissing Quagmire.Types = Land; Creature
+? Bot1.Battlefield.Hissing Quagmire.Subtypes = Elemental
+? Bot1.Battlefield.Hissing Quagmire.Toughness = 2
+? Bot1.Battlefield.Hissing Quagmire.Colors = Black; Green
+? Bot1.Battlefield.Hissing Quagmire.Power = 2
+? Bot1.Battlefield.Hissing Quagmire.Keywords = Deathtouch
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Hissing Quagmire > Bot2)
+Bot2.Block(Hill Giant > Hissing Quagmire)
+[T9 Bot1.Main2]
+? Bot1.Graveyard = Hissing Quagmire
+? Bot2.Graveyard = Hill Giant
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Hissing Quagmire
+Bot2.Graveyard = Hill Giant
