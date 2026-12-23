@@ -1,0 +1,63 @@
+# Farid, Enterprising Salvager: "Whenever a nontoken artifact you control is put into a graveyard from the battlefield, create a colorless
+# artifact token named Scrap." and "{1}{R}, Sacrifice an artifact: Choose one" (CR 603.10a, 111.4, 602.2, 700.2). Bot1 sacrifices its own
+# Black Lotus to Farid on turn 7: the Lotus is a nontoken artifact put into a graveyard, so Bot1 gets a Scrap, and mode 1 puts a +1/+1
+# counter on Farid and gives it menace until end of turn (CR 122.1, 611.2a). Menace is gone on turn 9.
+[Bot1 Deck]
+Black Lotus
+Farid, Enterprising Salvager
+Mountain
+Island
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Farid, Enterprising Salvager.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Scrap = (absent)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Farid, Enterprising Salvager.Activate(Sacrifice: Black Lotus)
+Bot1.Modes(1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Scrap.Keywords = (absent)
+? Bot1.Battlefield.Black Lotus = (absent)
+? Bot1.Battlefield.Farid, Enterprising Salvager.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Farid, Enterprising Salvager.Power = 4
+? Bot1.Battlefield.Farid, Enterprising Salvager.Keywords = Menace
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Farid, Enterprising Salvager.Keywords = (absent)
+? Bot1.Battlefield.Farid, Enterprising Salvager.Power = 4
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

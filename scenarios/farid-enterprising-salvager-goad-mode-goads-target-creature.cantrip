@@ -1,0 +1,67 @@
+# Farid, Enterprising Salvager: "Goad target creature." (CR 701.15a, 115.1) as its second mode. Turn 7: Bot1 sacrifices Black Lotus to
+# Farid and chooses mode 2, targeting Bot2's Grizzly Bears (Farid is the other creature offered). The goad lasts until Bot1's next turn
+# (turn 9), shown by the GoadedBy checks. A goaded creature attacks each combat if able (CR 701.15b), so the Bears must attack Bot1 on
+# turn 8 (Bot1 is its only opponent), and Bot1 goes to 18. The Lotus's Scrap still comes.
+[Bot1 Deck]
+Black Lotus
+Farid, Enterprising Salvager
+Mountain
+Island
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Farid, Enterprising Salvager.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Farid, Enterprising Salvager.Activate(Sacrifice: Black Lotus)
+Bot1.Modes(2)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot1.Battlefield.Scrap.Keywords = (absent)
+[T8 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Grizzly Bears > Bot1)
+[T8 Bot2.CombatDamage]
+? Bot1.Life = 18
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
