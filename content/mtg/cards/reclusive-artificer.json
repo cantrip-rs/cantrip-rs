@@ -1,0 +1,11 @@
+{
+  "name": "Reclusive Artificer",
+  "manaCost": "{2}{U}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, you may have it deal damage to target creature equal to the number of artifacts you control.",
+  "keywords": [
+    "Haste"
+  ]
+}
