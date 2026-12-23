@@ -1,0 +1,21 @@
+{
+  "name": "Malevolent Hermit",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{U}, Sacrifice this creature: Counter target noncreature spell unless its controller pays {3}.\nDisturb {2}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Benevolent Geist",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Spirit Wizard",
+    "power": 2,
+    "toughness": 2,
+    "oracleText": "Flying\nNoncreature spells you control can't be countered.\nIf Benevolent Geist would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+# Malevolent Hermit can't be cast with disturb for {W}{W}{W}; for {U}{W}{W} it is Benevolent Geist, with the front
+# face's mana value 2. Bot1's Sol Ring resolves although Counterspell targeted it; Memnite, a creature spell, is
+# countered. The Geist, killed, is exiled instead of being put into the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Gleemox x3
+Entomb
+Sol Ring
+Memnite
+Island
+Malevolent Hermit
+Island x20
+
+[Bot2 Deck]
+Gleemox x5
+Counterspell
+Counterspell
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Malevolent Hermit)
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+! Bot1.Graveyard.Malevolent Hermit.Cast(Ability: Disturb; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Graveyard.Malevolent Hermit.Cast(Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Benevolent Geist.ManaValue = 2
+? Bot1.Battlefield.Benevolent Geist.Keywords = Flying
+? Bot1.Battlefield.Benevolent Geist.Subtypes = Spirit; Wizard
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Sol Ring)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.ManaValue = 1
+? Bot2.Graveyard = Counterspell
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Benevolent Geist)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.ManaValue = 1
+Bot1.Graveyard.Memnite.Power = 1
+Exile = Malevolent Hermit

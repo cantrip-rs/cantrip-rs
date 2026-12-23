@@ -2504,6 +2504,17 @@ mod tests {
         assert!(row(&game, giant, 0).contains("costs {3}{R}"), "{}", row(&game, giant, 0));
     }
 
+    /// Cast for its disturb cost, a card is its back face (CR 702.146a, 712.8a): the row names that spell and the disturb cost,
+    /// not the front face and its mana cost.
+    #[test]
+    fn a_disturb_row_names_the_back_face_and_its_cost() {
+        let (mut game, _) = game_with(&[]);
+        let hermit = game.state.push_obj(Obj::new(game.cards.find("Malevolent Hermit").expect("the card"), PlayerId(0), Zone::graveyard(PlayerId(0))));
+        game.state.zone_push(Zone::graveyard(PlayerId(0)), hermit);
+        let row = option_message(&Advice::new(&game), &mut HandleSpace::new(), &ActionOption::on(ActionKind::CastSpell, hermit, 1));
+        assert_eq!((row.spell_name.as_str(), row.cost_text.as_str(), row.description.as_str()), ("Benevolent Geist", "{2}{U}", "Disturb {2}{U}"));
+    }
+
     /// #3859: an activation's `LifeCost` is the life its activation pays (`option_costs`), the life its own cost change adds
     /// included (CR 118.8, 601.2f by way of 602.2b): War Room's draw under a five-color commander costs {3} and 5 life, and its
     /// row says 5, as its description does; its mana ability costs none.
