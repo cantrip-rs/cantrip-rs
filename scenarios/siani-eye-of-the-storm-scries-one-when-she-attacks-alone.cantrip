@@ -1,0 +1,52 @@
+# Siani, Eye of the Storm {3}{U}, 3/2 flying: "Whenever Siani attacks, scry X, where X is the number of attacking creatures with flying."
+# Siani attacks alone on turn 5 and is her own only flyer, so X = 1. The scry prompt takes exactly one card: Forest, kept on top.
+# Mana on turn 3: Island (turn 1), Island (turn 3), Mox Sapphire, Mox Jet = four.
+
+[Bot1 Deck]
+Siani, Eye of the Storm
+Island
+Mox Sapphire
+Mox Jet
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Siani, Eye of the Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Siani, Eye of the Storm > Bot2)
+Bot1.Arrange(Forest |)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Siani, Eye of the Storm.Power = 3
