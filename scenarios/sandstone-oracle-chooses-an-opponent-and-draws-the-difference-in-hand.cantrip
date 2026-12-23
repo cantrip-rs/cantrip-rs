@@ -1,0 +1,31 @@
+# Sandstone Oracle: "When this creature enters, choose an opponent. If that player has more cards in hand than you, draw cards equal to the
+# difference." Seven mana from two Black Lotus and Mox Sapphire. Bot1 has three Islands in hand once the Oracle is cast; Bot2 has seven, so
+# Bot1 draws the difference of four and ends with seven. The opponent is chosen on resolution, and that choice is asked even with one opponent.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Sandstone Oracle
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sandstone Oracle.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.ChoosePlayer(Bot2)
+
+[Expect]
+Bot1.Hand.Count = 7

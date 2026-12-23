@@ -1,0 +1,11 @@
+{
+  "name": "Sandstone Oracle",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Sphinx",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.",
+  "keywords": [
+    "Flying"
+  ]
+}
