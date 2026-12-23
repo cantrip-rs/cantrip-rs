@@ -1,0 +1,51 @@
+# Gemini Engine (3/4): the attack trigger makes a token named Twin that is attacking (it is not said to be tapped, so it is untapped),
+# with the Engine's power and toughness read as the trigger resolves. Giant Growth in response makes the Engine 6/7, so Twin is 6/7 and
+# Bot2 takes 6 + 6. At end of combat Twin is sacrificed.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Gemini Engine
+Forest
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemini Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Gemini Engine > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Gemini Engine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Twin = (absent)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Gemini Engine > Bot2; Twin > Bot2
+? Bot1.Battlefield.Twin.Tapped = false
+? Bot1.Battlefield.Gemini Engine.Tapped = true
+? Bot1.Battlefield.Twin.Types = Artifact; Creature
+? Bot1.Battlefield.Twin.Subtypes = Construct
+? Bot1.Battlefield.Twin.Colors = (absent)
+? Bot1.Battlefield.Twin.Power = 6
+? Bot1.Battlefield.Twin.Toughness = 7
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Forest; Gemini Engine
