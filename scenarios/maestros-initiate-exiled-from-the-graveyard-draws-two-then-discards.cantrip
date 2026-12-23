@@ -1,0 +1,72 @@
+# Maestros Initiate, "{4}{U/R}, Exile this card from your graveyard: Draw two cards, then discard a card." Turn 1 Bot1 casts three Moxen and plays a
+# Swamp. Turn 3 two Swamps and Mox Jet pay {2}{B} for the 3/1. Turn 5 Mox Ruby pays {R} for Shock, which kills it (CR 704.5g). From the graveyard the
+# ability is paid with two Swamps, an Island, Mox Jet and Mox Sapphire (five mana) and the card is exiled as cost (CR 602.2, 118.8). Bot1 draws
+# Giant Growth and Forest, then discards Forest (CR 121.1, 701.9a).
+
+[Bot1 Deck]
+Maestros Initiate
+Shock
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp
+Swamp
+Island
+Lightning Bolt
+Giant Growth
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maestros Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Maestros Initiate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Maestros Initiate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Island; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Forest; Shock
+Bot1.Hand = Giant Growth; Lightning Bolt
+Bot1.Life = 20
