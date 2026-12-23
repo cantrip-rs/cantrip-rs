@@ -1,0 +1,63 @@
+# Glistener Seer {U}, enters with three oil counters, "{T}, Remove an oil counter: Scry 1." Turns 3, 5 and 7 each remove one
+# counter and scry 1; on turn 3 the Plains goes to the bottom, on turns 5 and 7 the Island stays on top. With no counter left,
+# the fourth activation on turn 9 is refused. So it entered with exactly three and each activation cost exactly one. Library 24
+# - 7 - 4 draws = 13, top Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Glistener Seer
+Forest
+Mountain
+Island
+Plains
+Swamp
+Forest
+Plains
+Mountain
+Island
+Island x13
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistener Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange( | Plains)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange(Island | )
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Glistener Seer.Activate
+Bot1.Arrange(Island | )
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Glistener Seer.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Library.Count = 13

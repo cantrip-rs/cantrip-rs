@@ -1,0 +1,8 @@
+{
+  "name": "Glistener Seer",
+  "manaCost": "{U}",
+  "type": "Creature — Phyrexian Advisor",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "This creature enters with three oil counters on it.\n{T}, Remove an oil counter from this creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}
