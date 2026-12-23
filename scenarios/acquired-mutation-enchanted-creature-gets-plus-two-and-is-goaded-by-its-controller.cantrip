@@ -1,0 +1,38 @@
+# Acquired Mutation: "Enchanted creature gets +2/+2 and is goaded" (CR 303.4, 613.1f, 701.15a). Bot1 controls the Aura and enchants
+# Bot2's Grizzly Bears on turn 3 (Black Lotus for {2}{R}). The Bears is a 4/4 and goaded by Bot1, the Aura's controller (CR 701.15b),
+# with no time limit while the Aura stays attached.
+[Bot1 Deck]
+Black Lotus
+Acquired Mutation
+Ornithopter
+Swamp
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Acquired Mutation.Cast(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Toughness = 4
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
