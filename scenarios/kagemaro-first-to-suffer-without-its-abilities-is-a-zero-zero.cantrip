@@ -1,0 +1,47 @@
+# Under Dress Down Kagemaro, First to Suffer has no ability that defines its power and toughness, so both are 0, whatever is in
+# Bot1's hand (CR 208.5): with Glorious Anthem it is 1/1, though there is a card in the hand.
+
+[Bot1 Deck]
+Glorious Anthem
+Dress Down
+Kagemaro, First to Suffer
+Black Lotus x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kagemaro, First to Suffer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Kagemaro, First to Suffer.Power = 1
+Bot1.Battlefield.Kagemaro, First to Suffer.Toughness = 1

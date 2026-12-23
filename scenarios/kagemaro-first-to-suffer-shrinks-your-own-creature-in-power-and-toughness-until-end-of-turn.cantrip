@@ -1,0 +1,47 @@
+# Kagemaro, First to Suffer is sacrificed with one card in Bot1's hand: all creatures get -1/-1, Bot1's own Phyrexian Walker
+# (0/3) included, which is -1/2 for the turn and 0/3 again on the next.
+
+[Bot1 Deck]
+Kagemaro, First to Suffer
+Black Lotus x2
+Swamp
+Mox Jet
+Phyrexian Walker
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kagemaro, First to Suffer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Kagemaro, First to Suffer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = -1
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 2
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Phyrexian Walker
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
