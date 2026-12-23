@@ -1,0 +1,57 @@
+# Davros, Dalek Creator: Bot2 has cast all eight Memnites it drew when Lightning Bolt takes 3 life from it. It may
+# choose the discard although it has no card (CR 701.55b), so nothing is discarded and Bot1 doesn't draw.
+
+[Bot1 Deck]
+Black Lotus
+Davros, Dalek Creator
+Lightning Bolt
+Mox Jet
+Island
+Swamp x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Bot1.Hand.Count = 2
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Swamp; Island; Mox Jet; Davros, Dalek Creator; Dalek Token
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 0

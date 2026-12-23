@@ -1,0 +1,45 @@
+# Davros, Dalek Creator, "each opponent who lost 3 or more life this turn": Lightning Bolts take 3 life from Bot1, its
+# controller, and from Bot2. Only Bot2 faces the villainous choice, and it discards; Bot1 keeps the card in its hand.
+
+[Bot1 Deck]
+Black Lotus
+Davros, Dalek Creator
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.End]
+Bot2.Decline
+Bot2.Choose(Island)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Hand.Count = 1
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island
+Bot1.Battlefield = Swamp; Island; Mox Ruby; Davros, Dalek Creator; Dalek Token

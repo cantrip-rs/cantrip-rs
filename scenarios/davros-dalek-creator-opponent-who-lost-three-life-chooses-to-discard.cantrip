@@ -1,0 +1,48 @@
+# Davros, Dalek Creator (villainous choice, CR 701.55a): Bot1's Lightning Bolt deals Bot2 three on turn 3, so at Bot1's end step Bot2 faces the villainous
+# choice. Bot2 declines (That player discards a card) and discards an Island; the 3/3 menace Dalek token is made once.
+# Bot1 pays {1}{U}{B}{R} with Black Lotus (RRR), Island and Swamp, and Bolt with the last red. Bot2 draws to eight on turn 2 and discards
+# to seven in cleanup (CR 514.1), so one Island is already in its graveyard; the villainous discard makes two.
+
+[Bot1 Deck]
+Black Lotus
+Davros, Dalek Creator
+Lightning Bolt
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Davros, Dalek Creator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.End]
+Bot2.Decline
+Bot2.Choose(Island)
+? Bot1.Battlefield.Count = 4
+? Bot2.Hand.Count = 6
+? Bot2.Graveyard.Count = 2
+? Bot1.Hand.Count = 3
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 2
