@@ -1,0 +1,51 @@
+# Kithkin Zealot: "gain 1 life for each black and/or red permanent target opponent controls" (CR 119.3, 608.2c). Bot2 controls Asphodel
+# Wanderer (black) and Agent of Stromgald (red) when the trigger resolves, plus a colourless Memnite and lands (not counted): 2 life
+# (20 -> 22). Bot1 controls nothing of its own that is counted.
+
+[Bot1 Deck]
+Kithkin Zealot
+Plains x20
+
+[Bot2 Deck]
+Asphodel Wanderer
+Agent of Stromgald
+Memnite
+Swamp
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Asphodel Wanderer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Agent of Stromgald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kithkin Zealot.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
