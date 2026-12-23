@@ -1,0 +1,8 @@
+{
+  "name": "Clay Revenant",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Golem",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "This creature enters tapped.\n{2}{B}: Return this card from your graveyard to your hand."
+}

@@ -1,0 +1,51 @@
+# Clay Revenant: "This creature enters tapped" (CR 614.1d) and "{2}{B}: Return this card from your graveyard to your hand" (CR 113.6m).
+# Turn 1 Bot1 pays {1} with a Swamp and Mox Jet, Clay enters tapped and {B} is left in the pool. Bot2 Bolts Clay on turn 2 (CR 400.7: it is a
+# new object in the graveyard). Turn 3 Bot1 taps the Swamp and Mox Jet (two mana, short of {2}{B}: refused), then plays a second Swamp,
+# pays {2}{B} and Clay is back in hand.
+
+[Bot1 Deck]
+Mox Jet
+Clay Revenant
+Swamp x5
+Swamp x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Mountain x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clay Revenant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clay Revenant.Tapped = true
+? Bot1.Mana = {B}
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clay Revenant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Clay Revenant
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Clay Revenant.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Graveyard.Clay Revenant.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Swamp; Swamp; Mox Jet
+Bot1.Hand = Clay Revenant; Swamp; Swamp; Swamp; Swamp
+Bot2.Graveyard = Lightning Bolt
