@@ -1,0 +1,66 @@
+# "At the beginning of each of your postcombat main phases": Neheb deals 4, and its first trigger adds {R}{R}{R}{R}, which with
+# a Mountain pays for Aggravated Assault's {3}{R}{R}. After the additional combat, in which it deals 4 more, it triggers again,
+# for all 8 life lost this turn (CR 505.1a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Island
+Neheb, the Eternal
+Aggravated Assault
+Mox Jet
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Neheb, the Eternal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Aggravated Assault.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neheb, the Eternal > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Neheb, the Eternal > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 12
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}{R}
+
+[Expect]
+Turn = 3
+Step = Main2
+Stack.Count = 0

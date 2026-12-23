@@ -1,0 +1,51 @@
+# Blocked by Memnite, afflict 3 makes Bot2 lose 3 life (CR 702.130a) from 20 to 17; the life lost counts toward Neheb's
+# postcombat mana, so three red mana is added, and Memnite dies to Neheb's 4 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Island
+Neheb, the Eternal
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Neheb, the Eternal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neheb, the Eternal > Bot2)
+Bot2.Block(Memnite > Neheb, the Eternal)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield =

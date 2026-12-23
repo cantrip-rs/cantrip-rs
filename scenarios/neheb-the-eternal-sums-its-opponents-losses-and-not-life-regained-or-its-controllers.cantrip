@@ -1,0 +1,78 @@
+# Neheb counts life lost, by every opponent, whatever was gained since (CR 119.3). On turn 4 Bot1's Lightning Bolt costs Bot3 3
+# life, which Healing Salve gives back; Bot2's Lightning Bolt costs Bot1 3, which does not count; Neheb deals 4 to Bot2. Seven
+# red mana, on Bot1's turn and in its postcombat main phase.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Island
+Neheb, the Eternal
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island x20
+
+[Bot3 Deck]
+Plains
+Healing Salve
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Neheb, the Eternal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 17
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot3.Hand.Healing Salve.Cast
+Bot3.Modes(Target player gains 3 life.)
+Bot3.Target(Bot3)
+Bot3.Battlefield.Plains.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 20
+? Bot1.Life = 17
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Neheb, the Eternal > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 16
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}
+
+[Expect]
+Turn = 4
+Step = Main2
+Stack.Count = 0

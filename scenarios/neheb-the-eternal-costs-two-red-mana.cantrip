@@ -1,0 +1,42 @@
+# Neheb, the Eternal costs {3}{R}{R}: five mana with only one red (Mox Ruby) cannot pay. With a Mountain it is cast for Mox
+# Ruby, Mountain and three others.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Neheb, the Eternal
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Neheb, the Eternal.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Neheb, the Eternal.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Neheb, the Eternal.Power = 4
+Bot1.Battlefield.Neheb, the Eternal.Toughness = 6
+Bot1.Battlefield.Island.Tapped = false

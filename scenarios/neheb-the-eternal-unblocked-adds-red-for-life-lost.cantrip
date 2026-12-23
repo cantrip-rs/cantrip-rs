@@ -1,0 +1,44 @@
+# Add {R} for each 1 life your opponents have lost this turn: Neheb (4 power) is unblocked, Bot2 loses 4 and goes to 16, and at
+# postcombat main phase four red mana is added (CR 119.3, 106.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Island
+Neheb, the Eternal
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Neheb, the Eternal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neheb, the Eternal > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}
+
+[Expect]
+Bot2.Life = 16
