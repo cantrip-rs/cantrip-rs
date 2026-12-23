@@ -1,0 +1,46 @@
+# Lost Monarch of Ifnir costs {3}{B}: four Moxen without a black one cannot pay for it. With Mox Jet in place of Mox
+# Pearl it is cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Lost Monarch of Ifnir
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Lost Monarch of Ifnir.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lost Monarch of Ifnir.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lost Monarch of Ifnir.Power = 4
+Bot1.Battlefield.Lost Monarch of Ifnir.Toughness = 4
+Bot1.Battlefield.Mox Pearl.Tapped = false

@@ -1,0 +1,45 @@
+# Lost Monarch of Ifnir itself deals the combat damage. Bot1 mills three cards and returns none: "you may".
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lost Monarch of Ifnir
+Shock
+Shock
+Shock
+Shock
+Memnite
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Lost Monarch of Ifnir.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lost Monarch of Ifnir > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Ornithopter; Lightning Bolt; Memnite; Show and Tell; Black Lotus
+Bot1.Hand.Count = 4

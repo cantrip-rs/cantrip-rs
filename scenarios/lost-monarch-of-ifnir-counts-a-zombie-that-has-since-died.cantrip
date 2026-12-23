@@ -1,0 +1,55 @@
+# Scathe Zombies dealt combat damage to Bot2 and died before Bot1's second main phase: the player "was dealt combat
+# damage by a Zombie this turn" all the same, so three cards are milled. The creature card returned may be one that was
+# in the graveyard before.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lost Monarch of Ifnir
+Scathe Zombies
+Lightning Bolt
+Shock
+Shock
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Lost Monarch of Ifnir.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scathe Zombies.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Scathe Zombies > Bot2)
+[T3 Bot1.EndCombat]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Scathe Zombies; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Scathe Zombies)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Lost Monarch of Ifnir; Omniscience
+Bot1.Graveyard = Island; Island; Island; Lightning Bolt; Show and Tell; Black Lotus
