@@ -1,0 +1,27 @@
+# Uncontrolled Infestation: "Enchant nonbasic land" (CR 303.4a). A basic Mountain is an illegal host, so the cast is refused.
+# Bot1 pays {1}{R} from Mutavault and Mountain, and the Aura is cast on the Mutavault instead.
+
+[Bot1 Deck]
+Uncontrolled Infestation
+Mountain
+Mutavault
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mutavault.Activate(Ability: Add {C})
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Uncontrolled Infestation.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Uncontrolled Infestation.Cast(Bot1.Battlefield.Mutavault)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Uncontrolled Infestation.AttachedTo = Mutavault

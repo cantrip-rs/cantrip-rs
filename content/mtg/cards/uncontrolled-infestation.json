@@ -1,0 +1,6 @@
+{
+  "name": "Uncontrolled Infestation",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant nonbasic land\nWhen enchanted land becomes tapped, destroy it."
+}
