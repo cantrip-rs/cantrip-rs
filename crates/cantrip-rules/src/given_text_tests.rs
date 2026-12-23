@@ -1239,6 +1239,7 @@ static RULES: CardDef = CardDef {
         PlayRule::LibraryTop,
         PlayRule::LibraryTopSpells(|q, me, _| hear(q, me.source, "library top", false), None),
         PlayRule::MaximumHandSizeOf(|q, me, _| hear(q, me.source, "hand size", false), |_, _| None),
+        PlayRule::MaximumHandSizeReducedOf(|q, me, _| hear(q, me.source, "hand size reduced", false), 1),
     ],
     block_rules: &[|q, source, _, _| hear(q, source, "block", true)],
     landwalk_exceptions: &[|q, me, _, _| hear(q, me.source, "landwalk", Keywords::NONE)],
@@ -1401,7 +1402,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 60, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 61, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

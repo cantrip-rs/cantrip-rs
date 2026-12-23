@@ -4124,6 +4124,12 @@ pub enum PlayRule {
     /// with an earlier timestamp left, seven if there are none (CR 613.11, 613.7): a later one that sets the maximum replaces
     /// the increased one, and no maximum stays none.
     MaximumHandSizeIncreased(u32),
+    /// "Your maximum hand size is reduced by N" and "Each opponent's maximum hand size is reduced by N" (CR 402.2): Thought
+    /// Devourer, Gnat Miser. Taken, for each player `applies` accepts, from what the maximum-hand-size effects with an earlier
+    /// timestamp left (CR 613.11, 613.7), as `MaximumHandSizeIncreased` adds to it: a later one that sets the maximum replaces
+    /// the reduced one, and no maximum stays none. A player whose reductions come to more than their maximum has a maximum
+    /// of zero (CR 107.1b).
+    MaximumHandSizeReducedOf(fn(&dyn Query, &Asker, PlayerId) -> bool, u32),
 }
 
 /// What else may pay a spell's total cost besides mana (CR 601.2f-h): convoke (CR 702.51a), delve (CR 702.66a) and
