@@ -1,0 +1,56 @@
+# Detention Sphere (old wording): Bot1 casts it on turn 3 and targets Bot2's Ornithopter. In response to the enters trigger, Bot1 Disenchants the
+# Sphere, so it has left before the trigger resolves. The leaves ability finds nothing to return, and the trigger still resolves: both of Bot2's
+# Ornithopters are exiled and stay exiled (the ruling for the old wording, unlike a return-when-it-leaves until effect).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Detention Sphere
+Disenchant
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Detention Sphere.Cast
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disenchant.Cast(Detention Sphere)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile.Count = 2
+
+[Expect]
+Exile.Count = 2
+Stack.Count = 0
+Bot1.Graveyard = Disenchant; Detention Sphere
+Bot2.Battlefield.Count = 0
