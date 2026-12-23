@@ -1,13 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::delayed;
+use cantrip_mechanics::{delayed, targets};
 use cantrip_oracle as oracle;
-
-/// "Another nontoken creature" (CR 109.1, 111.1, 701.21a): a creature the paying player controls other than this artifact
-/// creature itself, and not a token - it is what the ability's cost sacrifices, and a token would cease to exist rather than
-/// be a card to return.
-fn another_nontoken_creature(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
-    id != asker.source && q.chars(id).is(CardType::Creature) && !q.state().obj(id).token
-}
 
 /// "{4}, Sacrifice another nontoken creature: Return that card to the battlefield under its owner's control at the beginning
 /// of the next end step." (CR 118.3, 608.2h, 603.7c, 400.7): the sacrifice is part of the cost, paid as the ability is
@@ -25,7 +18,7 @@ fn return_sacrificed_at_next_end_step(g: &mut dyn Game, item: &StackItem) -> Res
 
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
-        cost("{4}").and(sacrifice(1, another_nontoken_creature)),
+        cost("{4}").and(sacrifice(1, targets::filters::another_nontoken_creature)),
         return_sacrificed_at_next_end_step,
         "{4}, Sacrifice another nontoken creature: Return that card to the battlefield under its owner's control at the beginning of the next end step.",
     )],

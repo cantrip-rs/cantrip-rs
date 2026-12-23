@@ -2170,6 +2170,11 @@ pub mod filters {
     pub fn another_creature(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
         id != asker.source && creature(q, asker, id)
     }
+    /// "Another nontoken creature" (CR 109.1, 111.1, 701.21a): a creature other than the source of the cost and not a token.
+    /// The Guardian of Forever and Knight of the Last Breath sacrifice one.
+    pub fn another_nontoken_creature(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        another_creature(q, asker, id) && !q.state().obj(id).token
+    }
     /// An object of a land type (a permanent, or for craft a card in the graveyard too), `TYPE` being `lands::sub(Subtype::Mountain)` and so on. The type is a word of the asking
     /// object's rules text, read through its words (CR 612.2), and a permanent has it when the layers made it that type (CR 305.6).
     /// Fireblast, Mine Collapse and Lava Dart's flashback sacrifice Mountains; Daze, Gush and Waterlogged Hulk's craft return or
