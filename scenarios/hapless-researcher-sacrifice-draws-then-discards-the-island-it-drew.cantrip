@@ -1,0 +1,33 @@
+# Hapless Researcher, "Sacrifice this creature: Draw a card, then discard a card." Turn 1 Bot1 casts it for {U} and at once sacrifices
+# it (a cost with no tap, so the Researcher needs no turn of its own, CR 602.2b). The drawn card is an Island (8th card); Bot1 discards
+# that Island (CR 121.1, 701.9a). The Researcher is in the graveyard and the battlefield holds only the Island.
+
+[Bot1 Deck]
+Hapless Researcher
+Island
+Shock
+Forest
+Mountain
+Giant Growth
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hapless Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hapless Researcher.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Graveyard = Island; Hapless Researcher
+Bot1.Hand = Forest; Giant Growth; Lightning Bolt; Mountain; Shock
+Bot1.Life = 20
