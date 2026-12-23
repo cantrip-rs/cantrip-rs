@@ -1102,6 +1102,13 @@ pub fn this_gets_and_gains_first_strike<const P: i32, const T: i32>(g: &mut dyn 
     this_gets_and_gains(g, item, P, T, Keyword::FirstStrike)
 }
 
+/// "[This creature] gets +`P`/+`T` and gains trample until end of turn" (CR 611.2a, 613.4c, 702.19): one instruction of two
+/// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
+/// Dwarven Berserker (+3/+0), Giant Shark (+2/+0) and Wrecking Gecko (+4/+4) print it.
+pub fn this_gets_and_gains_trample<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gets_and_gains(g, item, P, T, Keyword::Trample)
+}
+
 /// "[This creature] gets +`P`/+`T` and gains lifelink until end of turn" (CR 611.2a, 613.4c, 702.15): one instruction of two
 /// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
 /// Dashing Bloodsucker (+2/+0), Inkshape Demonstrator and Yellowjacket, Heartless Marauder (+1/+0) print it.

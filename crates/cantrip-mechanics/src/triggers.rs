@@ -754,6 +754,33 @@ pub fn this_attacks(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fi
     }
 }
 
+/// "Whenever a creature you control with flying attacks" (CR 508.1m, 603.2): each creature declared as an attacker that the
+/// source's controller controls and that has flying as the attack is declared, about that creature. With `once_per_batch` it is
+/// "whenever one or more creatures you control with flying attack" (CR 603.2c). Shadow Puppeteers prints the first, Teo, Spirited
+/// Glider the second.
+pub fn creature_you_control_with_flying_attacks(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } if q.controller(*attacker) == q.controller(source) && q.chars(*attacker).keywords.has(Keyword::Flying) => {
+            Fired::about(Target::Object(*attacker))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever this permanent becomes the target of a spell an opponent controls" (CR 115.1, 603.2c): a spell only, not an ability
+/// (`Event::BecameTarget` with `ability` clear), and only one an opponent of this permanent's controller controls. Opaline
+/// Sliver grants it, and Tectonic Giant prints it beside its attack.
+pub fn this_targeted_by_an_opponents_spell(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameTarget { target: Target::Object(t), controller, ability: false, .. }
+            if *t == source && q.state().opponents(q.controller(source)).any(|p| p == *controller) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever this creature attacks" with the attacking creature as the trigger's subject, for an ability that refers to the
 /// attacker - a target it names "creature defending player controls" (CR 508.5), which a target filter reads through
 /// `Query::event_subject`, or text that says "it". The plain `this_attacks` carries no subject, and an ability whose every
@@ -1037,6 +1064,18 @@ pub fn blocks_or_becomes_blocked_by_non_wall(q: &dyn Query, asker: &Asker, event
         return None;
     }
     Fired::about(Target::Object(other))
+}
+
+/// "Whenever this creature becomes blocked by a creature" (CR 509.3d, 603.2): each creature blocking this one is its own event, so
+/// two blockers trigger it twice, and the other creature is the subject (`blocks_or_becomes_blocked`, read with the attacker
+/// being this creature). Viashino Weaponsmith, Rabid Wolverines, Cave Tiger, Pygmy Troll and Vicious Battlerager print it,
+/// Retaliation grants it, and Tel-Jilad Wolf asks it of artifact creatures.
+pub fn becomes_blocked_by_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Blocks { attacker, .. } = event else { return None };
+    if *attacker != asker.source {
+        return None;
+    }
+    blocks_or_becomes_blocked(q, asker, event)
 }
 
 /// "Whenever this permanent enters or attacks" (CR 603.2, 603.6a): one triggered ability with two conditions, either its own entering the

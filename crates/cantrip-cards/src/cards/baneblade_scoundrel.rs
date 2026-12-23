@@ -1,23 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, pump, triggers};
+use cantrip_mechanics::{effects, rampage, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn" (CR 509.3c, 611.2c): the
-/// creatures blocking it as this resolves, or as it last was if it has left the battlefield (CR 608.2h), all in one instruction.
 /// Both faces print it.
-fn each_blocker_gets_minus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let blockers = g.creatures_blocking(item.object);
-    instruction(g, |g| {
-        for blocker in blockers {
-            pump(g, item.object, blocker, -1, -1);
-        }
-    });
-    Ok(())
-}
-
 const BECOMES_BLOCKED: AbilityDef = triggered(
     when_asked(EventMask::BECAME_BLOCKED, triggers::this_blocks_or_becomes_blocked),
-    each_blocker_gets_minus_one,
+    rampage::each_creature_blocking_this_gets::<-1, -1>,
     "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.",
 );
 

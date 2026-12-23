@@ -2002,8 +2002,8 @@ pub static FAERIE_BLUE_BLACK: CardDef = CardDef {
     ..token!(Faerie)
 };
 
-/// The 1/1 black Faerie Rogue creature token with flying (CR 111.1, 111.4). Bitterblossom, Alela, Cunning Conqueror and
-/// Violet Pall make it.
+/// The 1/1 black Faerie Rogue creature token with flying (CR 111.1, 111.4). Bitterblossom, Alela, Cunning Conqueror,
+/// Notorious Throng and Shadow Puppeteers make it.
 pub static FAERIE_ROGUE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -2013,6 +2013,13 @@ pub static FAERIE_ROGUE: CardDef = CardDef {
     text: "Flying",
     ..token!(Faerie Rogue)
 };
+
+/// "Create [COUNT] 1/1 black Faerie Rogue creature token[s] with flying" (CR 701.7a, 111.2): all of them at once, as one event,
+/// under the ability's controller. Alela, Cunning Conqueror makes one, Shadow Puppeteers two.
+pub fn create_faerie_rogues<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &FAERIE_ROGUE, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 blue Merfolk creature token. Namora, the Sea Queen, Namor, the Sub-Mariner, A Killer Among Us, Daughter of the Deep,
 /// Emperor Mihail II, Grandmother Goby and Lullmage Mentor make it.

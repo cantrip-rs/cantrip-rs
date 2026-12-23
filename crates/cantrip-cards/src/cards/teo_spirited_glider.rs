@@ -1,17 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever one or more creatures you control with flying attack" (CR 603.2c): asked of each creature declared as an attacker,
-/// those that its controller controls and that have flying as the attack is declared, and one trigger for the batch.
-fn fliers_you_control_attack(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Attacks { attacker, .. } if q.controller(*attacker) == q.controller(source) && q.chars(*attacker).keywords.has(Keyword::Flying) => {
-            Fired::about(Target::Object(*attacker))
-        }
-        _ => None,
-    }
-}
 
 /// "Draw a card, then discard a card. When you discard a nonland card this way, put a +1/+1 counter on target creature you
 /// control." The card is drawn first, so it may be the one discarded (CR 701.9); the reflexive ability (CR 603.12) triggers
@@ -23,7 +12,7 @@ fn loot_then_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when(EventMask::ATTACKS, fliers_you_control_attack),
+        when(EventMask::ATTACKS, triggers::creature_you_control_with_flying_attacks),
         loot_then_counter,
         "Whenever one or more creatures you control with flying attack, draw a card, then discard a card. When you discard a nonland card this way, put a +1/+1 counter on target creature you control.",
     )
