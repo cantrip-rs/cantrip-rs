@@ -1,0 +1,66 @@
+# Agitator Ant: "At the beginning of your end step, each player may put two +1/+1 counters on a creature they control. Goad each creature
+# that had counters put on it this way." (CR 101.4, 701.15a). At Bot1's end step Bot1 puts two counters on Agitator Ant (2/2 to 4/4) and
+# Bot2 puts two on Llanowar Elves#2 (1/1 to 3/3). Both creatures that had counters put on them are goaded by Bot1, the Ant included.
+# Grizzly Bears and Llanowar Elves#1 are left alone: they are legal choices with no counters and no goad.
+[Bot1 Deck]
+Mountain
+Forest
+Forest
+Agitator Ant
+Grizzly Bears
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Agitator Ant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Agitator Ant)
+Bot2.Choose(Llanowar Elves#2)
+? Stack.Count = 0
+? Bot1.Battlefield.Agitator Ant.Power = 4
+? Bot1.Battlefield.Agitator Ant.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Agitator Ant.GoadedBy = Bot1
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Grizzly Bears.GoadedBy = (absent)
+? Bot2.Battlefield.Llanowar Elves#2.Power = 3
+? Bot2.Battlefield.Llanowar Elves#2.Counters.PlusOnePlusOne = 2
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = Bot1
+? Bot2.Battlefield.Llanowar Elves#1.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = (absent)

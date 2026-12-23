@@ -1,0 +1,65 @@
+# Agitator Ant: "a creature they control" (CR 101.4, 608.2c). Bot1 may not choose Bot2's Llanowar Elves#1, and Bot2 may not choose Bot1's
+# Melira, Sylvok Outcast; each then chooses a creature they do control. Melira, on whom only -1/-1 counters can't be put, and Elves#1 get two
+# +1/+1 counters each and are goaded by Bot1; Elves#2 is left alone.
+[Bot1 Deck]
+Mountain
+Forest
+Forest
+Agitator Ant
+Melira, Sylvok Outcast
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Melira, Sylvok Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Agitator Ant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Llanowar Elves#1)
+! Bot1.Choose(Agitator Ant; Melira, Sylvok Outcast)
+Bot1.Choose(Melira, Sylvok Outcast)
+! Bot2.Choose(Bot1.Battlefield.Melira, Sylvok Outcast)
+Bot2.Choose(Llanowar Elves#1)
+? Stack.Count = 0
+? Bot1.Battlefield.Melira, Sylvok Outcast.Power = 4
+? Bot1.Battlefield.Melira, Sylvok Outcast.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Melira, Sylvok Outcast.GoadedBy = Bot1
+? Bot1.Battlefield.Agitator Ant.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Llanowar Elves#1.Power = 3
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = Bot1
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)
