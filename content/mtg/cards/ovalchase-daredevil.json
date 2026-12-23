@@ -1,0 +1,8 @@
+{
+  "name": "Ovalchase Daredevil",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Pilot",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever an artifact you control enters, you may return this card from your graveyard to your hand."
+}
