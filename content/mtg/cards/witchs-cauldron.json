@@ -1,0 +1,6 @@
+{
+  "name": "Witch's Cauldron",
+  "manaCost": "{B}",
+  "type": "Artifact",
+  "oracleText": "{1}{B}, {T}, Sacrifice a creature: You gain 1 life and draw a card."
+}
