@@ -1,0 +1,32 @@
+# Spiteflame Witch: "{B}{R}: Each player loses 1 life." Turn 1 Bot1 casts it ({1}{B/R}) with a Swamp and Mox Jet. On turn 3 Bot1 plays a
+# Mountain and pays {B}{R} with Mox Jet (B) and the Mountain (R): Bot1 and Bot2 both go from 20 to 19.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Spiteflame Witch
+Mountain
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Spiteflame Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Spiteflame Witch.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot2.Life = 19

@@ -1,0 +1,39 @@
+# Spiteflame Witch in a game of three: "Each player loses 1 life." Every player, Bot1 and both opponents, loses 1 (20 to 19 each).
+# The same Mox Jet, Mountain and Swamp payment as the two-player game.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Spiteflame Witch
+Mountain
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Spiteflame Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Spiteflame Witch.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 19
+? Bot2.Life = 19
+? Bot3.Life = 19
