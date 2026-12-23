@@ -2,15 +2,15 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, monarch, triggers::{THIS_ENTERS, YOUR_UPKEEP}};
 use cantrip_oracle as oracle;
 
-/// "Creatures you control can't be blocked this turn" (CR 509.1b, 611.2c): an effect on each creature you control as this resolves, none
-/// that enters later. The same set of creatures `effects::creatures_you_control_gain` takes, with the CantBeBlocked effect in place of a keyword.
+/// "Creatures you control" of the rule: whatever is a creature you control as it is read, one that entered or became a creature after
+/// this resolved included (CR 611.2c, the ruling).
+fn creatures_you_control(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller
+}
+
+/// "Creatures you control can't be blocked this turn" (CR 509.1b).
 fn creatures_you_control_cant_be_blocked(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    instruction(g, |g| {
-        for id in creatures {
-            g.add_effect(item.object, id, EffectKind::CantBeBlocked, Duration::EndOfTurn);
-        }
-    });
+    g.add_lasting_rule(item, 0, Target::None, Duration::EndOfTurn);
     Ok(())
 }
 
@@ -24,5 +24,10 @@ pub static CARD: CardDef = CardDef {
         )
         .condition(monarch::you_are_the_monarch),
     ],
+    lasting_rules: &[LastingRule {
+        text: "creatures you control can't be blocked this turn.",
+        rule: LastingRuleKind::CantBeBlocked,
+        applies: creatures_you_control,
+    }],
     ..oracle::KEEPER_OF_KEYS
 };
