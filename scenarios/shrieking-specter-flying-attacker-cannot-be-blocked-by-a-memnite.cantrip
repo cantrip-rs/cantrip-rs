@@ -1,0 +1,36 @@
+# Shrieking Specter (2/2 flying) attacks Bot2 on turn 3. Bot2's Memnite (no flying) cannot block it, so the block is refused
+# (CR 702.9b). The attack trigger still makes Bot2 discard a card of its choice, and the 2 flying damage reaches Bot2 (18 life).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shrieking Specter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shrieking Specter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Shrieking Specter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+! Bot2.Block(Memnite > Shrieking Specter)
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island

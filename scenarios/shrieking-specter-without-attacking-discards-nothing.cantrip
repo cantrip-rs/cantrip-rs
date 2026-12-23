@@ -1,0 +1,26 @@
+# Shrieking Specter stays home on turn 3: its attack trigger does not fire, so Bot2 keeps its 7 cards and takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shrieking Specter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shrieking Specter.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 7
