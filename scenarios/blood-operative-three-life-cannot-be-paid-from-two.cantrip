@@ -1,0 +1,39 @@
+# Bot1 has 4 life and pays 2 of it for Doom Whisperer's surveil 2, which puts Blood Operative into the graveyard. Its ability
+# triggers, but a player with 2 life can't pay 3 (CR 119.4): Bot1 is not asked and the card stays in the graveyard.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Doom Whisperer
+Plains
+Plains
+Plains
+Blood Operative
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x24
+[Life]
+Bot1: 4
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doom Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Doom Whisperer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Blood Operative)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[Expect]
+Bot1.Life = 2
+Bot1.Graveyard = Blood Operative; Black Lotus

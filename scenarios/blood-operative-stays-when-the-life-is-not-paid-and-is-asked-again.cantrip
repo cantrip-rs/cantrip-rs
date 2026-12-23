@@ -1,0 +1,46 @@
+# Blood Operative goes to the graveyard with Doom Whisperer's surveil 2 and Bot1 declines to pay 3 life: it stays there and no
+# life is lost (CR 118.12). The next surveil asks again, and this time Bot1 pays. 20 - 2 - 2 - 3 = 13.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Doom Whisperer
+Plains
+Plains
+Plains
+Blood Operative
+Mountain
+Swamp
+Island x14
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doom Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Doom Whisperer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Blood Operative)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 18
+? Bot1.Graveyard = Blood Operative; Black Lotus
+Bot1.Battlefield.Doom Whisperer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Swamp | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Expect]
+Bot1.Life = 13
+Bot1.Hand = Blood Operative; Plains; Plains; Plains
+Bot1.Library.Count = 16

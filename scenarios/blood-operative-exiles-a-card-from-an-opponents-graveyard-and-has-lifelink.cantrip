@@ -1,0 +1,46 @@
+# Blood Operative {1}{B}{B}, 3/1 lifelink: "When this creature enters, you may exile target card from a graveyard." Each
+# graveyard holds a Black Lotus; Bot1 targets Bot2's and exiles it, and its own stays (CR 115.1). On turn 5 the Operative deals
+# 3 combat damage and Bot1 gains 3 (CR 702.15b).
+[Bot1 Deck]
+Black Lotus
+Blood Operative
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Island x18
+[Bot2 Deck]
+Black Lotus
+Island x23
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Operative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Blood Operative > Bot2)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Graveyard.Count = 0
+Exile = Black Lotus
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Graveyard = Black Lotus

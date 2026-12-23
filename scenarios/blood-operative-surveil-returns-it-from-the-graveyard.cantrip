@@ -1,0 +1,73 @@
+# Blood Operative is cast on T3 (Mox Jet, two Swamps; its ETB has no target, so nothing is asked) and Bot2's Lightning Bolt kills it
+# on T4. On T5 Bot1 pays {3}{B}{B} for Doom Whisperer and activates it (pay 2 life, surveil 2). The surveil trigger works from the
+# graveyard: Bot1 pays 3 life and Blood Operative returns to hand. Life 20 - 2 - 3 = 15. Surveil 2 keeps Plains (10) and Island
+# (11) on top, so nothing goes to the graveyard. Library 24 - 7 - 2 = 15.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Mountain
+Blood Operative
+Doom Whisperer
+Mountain
+Forest
+Plains
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Operative.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Blood Operative)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Doom Whisperer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Doom Whisperer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains; Island | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Blood Operative.Power = 3
+Bot1.Library.Top = Plains
+Bot1.Library.Count = 15
