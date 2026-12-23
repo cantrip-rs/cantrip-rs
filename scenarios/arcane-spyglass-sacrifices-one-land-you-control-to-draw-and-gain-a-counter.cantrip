@@ -1,0 +1,66 @@
+# Arcane Spyglass (CR 602.2b, 701.21a): "{2}, {T}, Sacrifice a land: Draw a card and put a charge counter on this artifact." With
+# {W}{R} ready and no land the cost can't be paid. On turn 3 neither Memnite, no land, nor Bot2's Swamp may be sacrificed; the
+# Forest is. One counter is too few for the second ability.
+
+[Bot1 Deck]
+Arcane Spyglass
+Black Lotus
+Sol Ring
+Mox Pearl
+Mox Ruby
+Memnite
+Forest
+Mountain
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Arcane Spyglass.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{R}
+! Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Sacrifice a land; Cost: short)
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Sacrifice a land)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Forest)
+? Bot1.Mana =
+? Bot1.Battlefield.Arcane Spyglass.Tapped = True
+? Bot1.Battlefield.Arcane Spyglass.Counters.Charge = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Storm Crow
+! Bot1.Battlefield.Arcane Spyglass.Activate(Ability: Remove three; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Arcane Spyglass.Counters.Charge = 1
+Bot1.Graveyard = Forest; Black Lotus
+Bot1.Hand = Storm Crow
