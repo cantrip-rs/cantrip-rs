@@ -1,0 +1,52 @@
+# Vizkopa Confessor's extort (CR 702.101a): turn 1 Bot1 casts Vizkopa Confessor from Black Lotus, Mox Pearl and Mox Jet and pays 0 life for its
+# enters trigger. Turn 3 Bot1 plays Plains, taps it for {W} and casts Mox Emerald, paying extort: Bot2 loses 1 (20 to 19), Bot1 gains 1 (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Vizkopa Confessor
+Mox Emerald
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vizkopa Confessor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+? Bot1.Life = 21
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Stack.Count = 0

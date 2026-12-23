@@ -1,0 +1,48 @@
+# Vizkopa Confessor: "When this creature enters, pay any amount of life. Target opponent reveals that many cards from their hand. You
+# choose one of them and exile it." Turn 1 Bot1 casts Black Lotus, Mox Pearl and Mox Jet, then Vizkopa Confessor with Lotus's three white
+# mana, Pearl's white and Jet's black ({3}{W}{B}). The enters trigger targets Bot2; Bot1 pays 2 life (20 to 18). Bot2 reveals two cards
+# from its hand (its Memnite and its Lightning Bolt, the only cards it could be asked to reveal), and Bot1 chooses the Bolt to exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Vizkopa Confessor
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vizkopa Confessor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot2.Choose(Lightning Bolt; Memnite)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+? Bot2.Life = 20
+? Bot2.Revealed = Lightning Bolt; Memnite
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Exile = Lightning Bolt
+Stack.Count = 0
