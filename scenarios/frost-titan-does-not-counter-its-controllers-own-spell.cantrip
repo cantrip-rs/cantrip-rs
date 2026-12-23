@@ -1,0 +1,39 @@
+# Frost Titan: only "a spell or ability an opponent controls" triggers it (CR 603.2). Bot1 aims its own Unsummon at the Titan: no
+# ability triggers, and the Titan returns to hand.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Show and Tell
+Frost Titan
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frost Titan)
+Bot2.Choose(Island)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Frost Titan)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Frost Titan.Power = 6
+Bot1.Graveyard = Unsummon; Show and Tell; Black Lotus
