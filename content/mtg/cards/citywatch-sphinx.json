@@ -1,0 +1,11 @@
+{
+  "name": "Citywatch Sphinx",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Sphinx",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature dies, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "keywords": [
+    "Flying"
+  ]
+}
