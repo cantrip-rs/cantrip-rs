@@ -1,0 +1,51 @@
+# Flesh Reaver: "Whenever this creature deals damage to a creature or opponent" (CR 120.3), in combat or not. Enchanted with
+# Quicksilver Dagger it deals 1 to Bot1 on turn 3 (20 to 19): its own controller is no opponent, so nothing triggers. On turn 5 it deals 1
+# to Bot2 (20 to 19) and that much to Bot1 (18).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Flesh Reaver
+Quicksilver Dagger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flesh Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quicksilver Dagger.Cast(Flesh Reaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flesh Reaver.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Flesh Reaver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 19
