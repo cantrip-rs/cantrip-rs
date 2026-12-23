@@ -1,0 +1,8 @@
+{
+  "name": "Shortcut Seeker",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Whenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)"
+}
