@@ -1,0 +1,42 @@
+# Devouring Strossus: "At the beginning of your upkeep, sacrifice a creature." (CR 701.21a: a sacrifice does not destroy, so regeneration cannot replace it). On turn 3, with the trigger on the
+# stack, Bot1 sacrifices Memnite to give the Strossus a shield. As the trigger resolves the Strossus is the only creature Bot1 controls, and it goes to the graveyard all the same.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Black Lotus
+Black Lotus
+Devouring Strossus
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Devouring Strossus.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Devouring Strossus.Activate
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devouring Strossus.Power = 9
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Devouring Strossus = (absent)
