@@ -1,0 +1,51 @@
+# Gatherer of Graces: "Sacrifice an Aura: Regenerate this creature." (CR 118.3): with no Aura attached there is nothing to sacrifice, so the regeneration is refused. Bot2's
+# turn-4 Shock (2 damage) destroys the 1/2 Gatherer. Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Gatherer of Graces
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gatherer of Graces.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gatherer of Graces)
+! Bot1.Battlefield.Gatherer of Graces.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Gatherer of Graces = (absent)
+Bot1.Graveyard = Gatherer of Graces

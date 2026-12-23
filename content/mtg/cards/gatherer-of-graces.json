@@ -1,0 +1,8 @@
+{
+  "name": "Gatherer of Graces",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "This creature gets +1/+1 for each Aura attached to it.\nSacrifice an Aura: Regenerate this creature."
+}
