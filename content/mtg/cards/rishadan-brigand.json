@@ -1,0 +1,11 @@
+{
+  "name": "Rishadan Brigand",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, each opponent sacrifices a permanent of their choice unless they pay {3}.\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
