@@ -1,0 +1,66 @@
+# Dimir Doppelganger's target is a creature card in any graveyard, here Bot1's own, which holds Memnite, Ornithopter and One
+# with Nothing. On turn 3 the ability is refused with only blue mana, as it costs {B} too. On turn 5 the instant card One with
+# Nothing is refused, and the Doppelganger becomes the Ornithopter it exiles. On turn 7 it still has the ability as that
+# Ornithopter (CR 707.9a) and becomes Memnite.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Island
+Dimir Doppelganger
+One with Nothing
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dimir Doppelganger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Dimir Doppelganger.Activate(Bot1.Graveyard.Ornithopter; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Dimir Doppelganger.Activate(Bot1.Graveyard.One with Nothing)
+Bot1.Battlefield.Dimir Doppelganger.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Exile.Ornithopter.Power = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ornithopter.Activate(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = One with Nothing
