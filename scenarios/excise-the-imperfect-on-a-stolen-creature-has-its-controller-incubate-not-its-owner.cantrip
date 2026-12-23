@@ -1,0 +1,47 @@
+# Excise the Imperfect: "Its controller incubates X". Bot2 took Bot1's Grizzly Bears with Control Magic, so when Bot1 exiles the Bears it is
+# Bot2, their controller as they left (CR 608.2h), who incubates 2, though Bot1 owns them.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Mox Pearl
+Plains
+Excise the Imperfect
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Control Magic
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Excise the Imperfect.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Grizzly Bears
+Bot2.Battlefield = Island; Incubator Token
+Bot2.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Count = 3

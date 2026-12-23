@@ -1,0 +1,38 @@
+# Excise the Imperfect exiles Bot2's Black Lotus (mana value 0) and Bot2 incubates 0: its Incubator Token has no +1/+1 counters.
+# Bot1 pays {1}{W}{W} with Mox Pearl and two Plains on turn 4, Bot2's Black Lotus never having been activated.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Excise the Imperfect
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Excise the Imperfect.Cast(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Black Lotus
+Bot2.Battlefield = Incubator Token
+Bot2.Battlefield.Incubator Token.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Count = 3
