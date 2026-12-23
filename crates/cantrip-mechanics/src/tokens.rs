@@ -729,6 +729,36 @@ pub fn incubate(g: &mut dyn Game, controller: PlayerId, n: i32) -> Result<(), Su
     Ok(())
 }
 
+/// "Incubate N" for a card whose effect names its number once (CR 701.53a): `incubate` with the N a constant, so the card's
+/// file reads `incubate_n::<3>`. The number is the one the ability prints; the controller is the ability's (CR 608.2c).
+/// Compleated Huntmaster, Merciless Repurposing and Eyes of Gitaxias print three; Converter Beast five.
+pub fn incubate_n<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    incubate(g, item.controller, N)
+}
+
+/// "An Incubator token" (CR 111.10i, 111.1): a token with the Incubator subtype, as it is now. A card that became a copy of an
+/// Incubator is no token, and a transformed Incubator shows its back face, a Phyrexian artifact creature that is no Incubator (CR
+/// 701.53b). Elvish Vatkeeper, Progenitor Exarch and Sunder the Gateway print it.
+pub fn is_incubator_token(q: &dyn Query, id: ObjectId) -> bool {
+    q.obj(id).token && q.chars(id).has_subtype(Subtype::Incubator)
+}
+
+/// "Target Incubator token you control" (CR 115.1): `is_incubator_token` on the battlefield, under the ability's controller.
+/// Elvish Vatkeeper and Progenitor Exarch print it.
+fn incubator_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if crate::targets::permanent(q, id) && q.controller(id) == asker.controller && is_incubator_token(q, id))
+}
+
+pub const INCUBATOR_YOU_CONTROL: TargetSpec = target(incubator_you_control_filter);
+
+/// "Transform target Incubator token you control" (CR 701.27a): the target, if it is still a legal target as this resolves
+/// (CR 608.2b), transforms. Nothing when it has left or has already transformed; the Incubator that is not there is no
+/// Phyrexian to make.
+pub fn transform_target_incubator(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(incubator) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.transform_by(incubator, item)
+}
+
 /// "When this token dies, you gain 1 life."
 fn gain_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.gain_life(item.controller, 1);
