@@ -1,0 +1,86 @@
+# Bot1 casts Hammerfist Giant on turn five with Black Lotus's three red and three Mountains. On turn seven its {T} ability deals 4 damage to each
+# creature without flying and to each player: Bot2's Savannah Lions dies, the Giant (5/4, no flying) dies to its own damage, the flying Ornithopter
+# is not dealt damage, and both players go to 16.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mountain
+Mountain
+Hammerfist Giant
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Hammerfist Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Hammerfist Giant.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Hammerfist Giant; Black Lotus
+Bot1.Life = 16
+Bot2.Battlefield = Plains; Ornithopter; Island; Island
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Graveyard = Savannah Lions
+Bot2.Life = 16
