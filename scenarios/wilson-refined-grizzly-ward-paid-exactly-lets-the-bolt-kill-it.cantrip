@@ -1,0 +1,43 @@
+# Wilson, Refined Grizzly, "ward {2}": Bot2's Black Lotus makes three red. The Bolt costs one, the ward trigger's {2} is paid from
+# the two left, and the Bolt then deals 3 to the 2/2 Wilson, which dies. The pool is empty after paying.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Wilson, Refined Grizzly
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wilson, Refined Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Wilson, Refined Grizzly)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Wilson, Refined Grizzly = (absent)
+Bot1.Graveyard = Wilson, Refined Grizzly; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Black Lotus

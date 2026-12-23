@@ -1,0 +1,42 @@
+# Wilson, Refined Grizzly, "This spell can't be countered": Bot1 casts Wilson on turn 3, and Bot2 answers it with Counterspell
+# paid for by its Black Lotus (blue). Counterspell is put into Bot2's graveyard, and Wilson resolves onto the battlefield.
+
+[Bot1 Deck]
+Forest
+Forest
+Wilson, Refined Grizzly
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wilson, Refined Grizzly.Cast
+Bot1.Pass
+? Stack = Wilson, Refined Grizzly
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Wilson, Refined Grizzly)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Wilson, Refined Grizzly.Power = 2
+Bot2.Graveyard = Counterspell; Black Lotus
