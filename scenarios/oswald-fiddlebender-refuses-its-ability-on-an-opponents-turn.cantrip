@@ -1,0 +1,44 @@
+# Oswald Fiddlebender: "Activate only as a sorcery" - on Bot2's turn the ability is refused, Oswald stays untapped and the artifact stays in play.
+
+[Bot1 Deck]
+Plains
+Plains
+Ornithopter
+Oswald Fiddlebender
+Forest
+Forest
+Forest
+Forest x12
+Memnite
+Sol Ring
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Oswald Fiddlebender.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+! Bot1.Battlefield.Oswald Fiddlebender.Activate(Ability: Magical Tinkering; Sacrifice: Ornithopter)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Oswald Fiddlebender.Tapped = false
+Bot1.Battlefield.Count = 5

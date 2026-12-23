@@ -1,0 +1,53 @@
+# Oswald Fiddlebender: "mana value equal to 1 plus the sacrificed artifact's mana value." Sol Ring (1) is sacrificed though Ornithopter
+# (0) could be, so exactly mana value 2 is looked for: another Sol Ring, Mana Vault (both 1), Coalition Relic (3) and Grizzly Bears (2,
+# but no artifact) are refused, and Mind Stone enters untapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Sol Ring
+Ornithopter
+Oswald Fiddlebender
+Plains
+Forest x12
+Sol Ring
+Mana Vault
+Coalition Relic
+Grizzly Bears
+Mind Stone
+Forest x10
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Oswald Fiddlebender.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Oswald Fiddlebender.Activate(Ability: Magical Tinkering; Sacrifice: Sol Ring)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Mana Vault)
+! Bot1.Search(Coalition Relic)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Mind Stone)
+
+[Expect]
+Bot1.Graveyard = Sol Ring
+Bot1.Battlefield = Mind Stone; Ornithopter; Oswald Fiddlebender; Plains; Plains
+Bot1.Battlefield.Mind Stone.Tapped = false

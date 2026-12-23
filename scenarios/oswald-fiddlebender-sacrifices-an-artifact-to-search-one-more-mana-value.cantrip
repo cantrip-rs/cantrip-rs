@@ -1,0 +1,44 @@
+# Oswald Fiddlebender: {W}, {T}, sacrifice an artifact - the sacrificed Ornithopter has mana value 0, so an artifact with mana value 1 (Sol Ring) is searched and put onto the battlefield.
+# Oswald is cast on turn 3 and activated on turn 5, as a sorcery.
+
+[Bot1 Deck]
+Plains
+Plains
+Ornithopter
+Oswald Fiddlebender
+Forest
+Forest
+Forest
+Forest x12
+Memnite
+Sol Ring
+Lightning Bolt
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Oswald Fiddlebender.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Oswald Fiddlebender.Activate(Ability: Magical Tinkering; Sacrifice: Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Search(Sol Ring)
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Oswald Fiddlebender.Tapped = true
+Bot1.Battlefield.Sol Ring.Tapped = false
