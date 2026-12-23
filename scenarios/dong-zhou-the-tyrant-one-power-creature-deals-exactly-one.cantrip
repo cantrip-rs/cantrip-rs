@@ -1,0 +1,52 @@
+# Dong Zhou's enters trigger targets Bot2's Memnite (power 1; the Dwarven Mauler with power 2 is the other legal candidate, so the
+# target is asked). Memnite is the source of exactly 1 damage to Bot2, its controller: Bot2 goes from 20 to 19. Bot1 stays at 20.
+
+[Bot1 Deck]
+Dong Zhou, the Tyrant
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain x20
+[Bot2 Deck]
+Mountain
+Dwarven Mauler
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dwarven Mauler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dong Zhou, the Tyrant.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Stack.Count = 0
