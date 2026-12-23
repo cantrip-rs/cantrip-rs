@@ -1,0 +1,32 @@
+# Arboreal Alliance cast with X = 0 (two Gleemox, two green): its enters trigger makes a 0/0 Treefolk, which is put into the graveyard
+# as a state-based action (CR 704.5f), so no Treefolk stays on the battlefield. Only the two Gleemox and the enchantment remain.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Arboreal Alliance
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Arboreal Alliance.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Treefolk Token = (absent)
