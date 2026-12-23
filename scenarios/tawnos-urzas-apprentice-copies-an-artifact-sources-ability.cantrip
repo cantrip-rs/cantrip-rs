@@ -1,0 +1,62 @@
+# Tawnos, Urza's Apprentice copies the activated ability of Bot1's Myr Propagator, an artifact creature, on turn 5 for
+# {U}{R}. The copy resolves first, then the Myr's own ability. Each makes a token that is a copy of the Myr, so Bot1 has the
+# Myr and two tokens.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Myr Propagator
+Tawnos, Urza's Apprentice
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Myr Propagator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tawnos, Urza's Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Myr Propagator.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Tawnos, Urza's Apprentice.Activate(Stack.Myr Propagator)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Tawnos, Urza's Apprentice.Tapped = true
+Bot1.Battlefield.Tawnos, Urza's Apprentice.Power = 1
+Bot1.Battlefield.Tawnos, Urza's Apprentice.Toughness = 3
+Bot1.Battlefield.Myr Propagator#2.Token = true
+Bot1.Battlefield.Myr Propagator#3.Token = true
