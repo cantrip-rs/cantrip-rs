@@ -1,0 +1,52 @@
+# Behemoth's Herald needs a white creature among the three sacrificed. Fanatical Firebrand (red), Llanowar Elves (green) and
+# Behemoth's Herald (green) are each choosable, but together they leave the white slot empty, so that choice is refused;
+# Savannah Lions for white is then accepted.
+
+[Bot1 Deck]
+Forest
+Behemoth's Herald
+Plains
+Mountain
+Fanatical Firebrand
+Llanowar Elves
+Savannah Lions
+Memnite
+Island x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Behemoth's Herald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Behemoth's Herald.Activate(Ability: Search your library)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Choose(Fanatical Firebrand; Llanowar Elves; Behemoth's Herald)
+Bot1.Choose(Fanatical Firebrand; Llanowar Elves; Savannah Lions)
+! Bot1.Search(Island)
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Memnite.Power = 1
