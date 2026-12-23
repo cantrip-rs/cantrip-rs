@@ -386,6 +386,18 @@ pub fn discarded_chars(q: &dyn Query, card: ObjectId) -> Option<Chars> {
     discard_of(q, card).and_then(|e| discarded_card(q, e)).and_then(|(_, chars)| chars)
 }
 
+/// "The discarded card" of an activated ability whose cost discards one (CR 602.2b, 608.2h): the cards discarded for `part` of what this
+/// activation cost, each the object its discard put where it went, with what it is there (`discarded_chars`). A card whose
+/// characteristics are undefined is left out, as it is no card of any type or mana value (CR 701.9c). Lands' Edge (a land card), Moria
+/// Scavenger (a creature card) and Hisoka, Minamo Sensei (its mana value) print it.
+pub fn cards_discarded_to_pay(q: &dyn Query, item: &StackItem, part: CostPart) -> Vec<(ObjectId, Chars)> {
+    q.history()
+        .ability_cost_objects(item.serial, part)
+        .filter_map(|paid| q.obj(paid).became)
+        .filter_map(|card| discarded_chars(q, card).map(|chars| (card, chars)))
+        .collect()
+}
+
 /// "[You may] exile a [kind of] card from your hand" as an ability resolves, the card exiled with the ability's source so the
 /// abilities linked to this one find it (CR 607.2a, `exiled_with`): `rule` says the kind and how many - up to one for "you may",
 /// exactly one for "exile a card". The choice is over the whole hand, asked whenever it holds a card, so being asked tells the

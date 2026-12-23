@@ -4,10 +4,7 @@ use cantrip_oracle as oracle;
 
 /// The card discarded to this activation is a land where it went, unless its characteristics are undefined (CR 701.9c).
 fn if_discarded_card_was_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let land = g.history()
-        .ability_cost_objects(item.serial, CostPart(0))
-        .filter_map(|card| g.obj(card).became)
-        .any(|card| hand::discarded_chars(g, card).is_some_and(|chars| chars.is(CardType::Land)));
+    let land = hand::cards_discarded_to_pay(g, item, CostPart(0)).iter().any(|(_, chars)| chars.is(CardType::Land));
     if land {
         damage_target(g, item, 0, 2);
     }
