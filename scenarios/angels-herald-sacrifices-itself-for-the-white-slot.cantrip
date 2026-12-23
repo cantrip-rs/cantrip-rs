@@ -1,0 +1,50 @@
+# Angel's Herald is itself a white creature, so it can fill the white slot of its own cost: Llanowar Elves (green), Angel's
+# Herald (white) and Spectral Sailor (blue) are sacrificed, and Savannah Lions stays on the battlefield with two power.
+
+[Bot1 Deck]
+Plains
+Angel's Herald
+Forest
+Island
+Llanowar Elves
+Savannah Lions
+Spectral Sailor
+Memnite
+Island x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Angel's Herald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Angel's Herald.Activate(Ability: Search your library)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Choose(Llanowar Elves; Angel's Herald; Spectral Sailor)
+! Bot1.Search(Island)
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Savannah Lions.Power = 2
