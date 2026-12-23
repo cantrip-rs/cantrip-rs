@@ -1,0 +1,44 @@
+# Angel of Grace's effect is about damage dealt to its controller. With it in force on Bot1 (3 life), Bot1's Lightning Bolt takes
+# Bot2 from 3 to 0, not to 1: Bot2 loses the game.
+
+[Life]
+Bot1: 3
+Bot2: 3
+
+[Bot1 Deck]
+Angel of Grace
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Grace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 3
+Bot2.Life = 0
+Bot2.Status = Lost

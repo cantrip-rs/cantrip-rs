@@ -1,0 +1,33 @@
+# Angel of Grace (5/4, flying) attacks on turn 3. Bot2's Memnite has no flying or reach and can't block it (CR 702.9b), so Bot2
+# goes from 20 to 15.
+
+[Bot1 Deck]
+Angel of Grace
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Grace.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Grace > Bot2)
+! Bot2.Block(Memnite > Angel of Grace)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Memnite

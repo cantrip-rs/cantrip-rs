@@ -1,0 +1,12 @@
+{
+  "name": "Angel of Grace",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, until end of turn, damage that would reduce your life total to less than 1 reduces it to 1 instead.\n{4}{W}{W}, Exile this card from your graveyard: Your life total becomes 10.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
