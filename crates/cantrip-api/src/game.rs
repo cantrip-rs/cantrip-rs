@@ -1289,6 +1289,18 @@ pub trait Query {
         self.state().last_known(id).is_some_and(|row| row.suspected)
     }
 
+    /// Whether a creature that has left the battlefield was goaded by any player as it last was there (CR 701.15a, 603.10a), from
+    /// its last-known information: a goad effect ends with the object, so `goaders` no longer says.
+    fn was_goaded(&self, id: ObjectId) -> bool {
+        self.state().last_known(id).is_some_and(|row| row.goaded)
+    }
+
+    /// Whether a creature that has left the battlefield was blocking as it last was there (CR 509.1g, 603.10a), from its
+    /// last-known information, even if nothing it blocked was still in combat: `is_blocking` no longer says.
+    fn was_blocking(&self, id: ObjectId) -> bool {
+        self.state().last_known(id).is_some_and(|row| row.blocking)
+    }
+
     /// Whether an attacking creature has been blocked (CR 509.1h): it stays blocked when its blockers leave.
     fn is_blocked(&self, id: ObjectId) -> bool {
         self.state().attackers.iter().any(|a| a.id == id && a.blocked)
