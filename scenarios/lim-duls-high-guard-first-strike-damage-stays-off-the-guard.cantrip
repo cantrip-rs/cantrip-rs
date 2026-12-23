@@ -1,0 +1,38 @@
+# Lim-Dûl's High Guard: "First strike" (CR 702.7b): blocked by Bot2's Llanowar Elves (1/1) on turn 3, the 2/1 Guard deals its damage first and the Elves die before they deal any. Without first
+# strike the Elves' 1 damage would kill the Guard at the same time.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Lim-Dûl's High Guard
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lim-Dûl's High Guard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Lim-Dûl's High Guard > Bot2)
+Bot2.Block(Llanowar Elves > Lim-Dûl's High Guard)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Lim-Dûl's High Guard.Damage = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 20

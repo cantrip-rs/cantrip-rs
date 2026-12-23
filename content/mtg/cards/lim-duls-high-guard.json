@@ -1,0 +1,11 @@
+{
+  "name": "Lim-Dûl's High Guard",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Skeleton",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "First strike\n{1}{B}: Regenerate this creature.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
