@@ -1,0 +1,69 @@
+# Captivating Glance on Bot2's Raging Goblin: at Bot1's end step Bot1 wins the clash (Grizzly Bears against a land) and gains control of
+# the Goblin. The control has no end (CR 611.2a): Disenchant destroys the Aura on Bot2's turn and Bot1 keeps the Goblin.
+# {W}{R}{B} can't pay {2}{U}; {W}{R}{U} pays it exactly. A Mox is no creature to enchant.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Memnite
+Mox Sapphire
+Captivating Glance
+Island x2
+Grizzly Bears
+Plains x4
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Mox Pearl
+Disenchant
+Island x4
+Swamp x5
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Captivating Glance.Cast(Memnite; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Captivating Glance.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Captivating Glance.Cast(Raging Goblin)
+? Bot1.Mana =
+[T3 Bot1.End]
+? Bot2.Battlefield.Raging Goblin.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Decline
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Captivating Glance)
+[T5 Bot1.Main1]
+Bot1.Attack(Raging Goblin > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Captivating Glance
+Bot1.Battlefield.Raging Goblin.Tapped = true
+Bot2.Life = 19

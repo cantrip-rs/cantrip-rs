@@ -1,0 +1,41 @@
+# "Otherwise" is any clash Bot1 doesn't win: both reveal a land, nobody wins (CR 701.30d), and Bot2 gains control of Bot1's Memnite. The
+# Aura triggers only at its controller's end step: at Bot2's, on turn 2, nothing is on the stack.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Memnite
+Captivating Glance
+Island x2
+Plains x4
+
+[Bot2 Deck]
+Island x7
+Swamp x4
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captivating Glance.Cast(Memnite)
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+[T2 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Memnite.AttachedTo = (absent)
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Captivating Glance.AttachedTo = Memnite
