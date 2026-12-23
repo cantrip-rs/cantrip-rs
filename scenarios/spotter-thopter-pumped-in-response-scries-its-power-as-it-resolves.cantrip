@@ -1,0 +1,63 @@
+# Spotter Thopter prototyped (2/3), and Bot1 responds to its enters trigger with Giant Growth (+3/+3, {G}, Mox Emerald): when the trigger
+# resolves the Spotter is 5/6, so X = 5 (CR 608.2h). Five cards are looked at, Forest, Mountain, Plains, Swamp, Island; the Arrange keeps
+# Forest and Swamp on top and bottoms the rest. The Growth wears off at the end of turn, so on turn 3 the Spotter is 2/3 again (CR 514.2).
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Giant Growth
+Spotter Thopter
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spotter Thopter.Cast(Ability: Prototype)
+? Stack.Spotter Thopter.ManaValue = 4
+? Stack.Spotter Thopter.Prototyped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Spotter Thopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Spotter Thopter.Power = 5
+? Bot1.Battlefield.Spotter Thopter.Toughness = 6
+Bot1.Pass
+Bot1.Arrange(Forest; Swamp | Mountain; Plains; Island)
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Spotter Thopter.Power = 2
+? Bot1.Battlefield.Spotter Thopter.Toughness = 3
+? Bot1.Hand = Island; Forest
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Sapphire; Mox Jet; Mox Emerald; Spotter Thopter
+Bot1.Battlefield.Spotter Thopter.Power = 2
+Bot1.Battlefield.Spotter Thopter.Toughness = 3
+Bot1.Battlefield.Spotter Thopter.Prototyped = true
+Bot1.Hand = Island; Forest
+Bot1.Library.Count = 23
