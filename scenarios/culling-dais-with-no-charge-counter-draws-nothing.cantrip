@@ -1,0 +1,34 @@
+# Culling Dais: "Draw a card for each charge counter on this artifact." (CR 608.2h) With none, it is sacrificed for {1} and no card
+# is drawn.
+
+[Bot1 Deck]
+Culling Dais
+Black Lotus
+Memnite
+Forest
+Swamp
+Plains
+Mountain
+Storm Crow
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Culling Dais.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+Bot1.Battlefield.Culling Dais.Activate(Ability: #2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Memnite; Mountain; Plains; Swamp
+Bot1.Graveyard = Culling Dais; Black Lotus

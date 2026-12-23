@@ -1,0 +1,71 @@
+# Culling Dais: "{T}, Sacrifice a creature: Put a charge counter on this artifact." With no creature its cost can't be paid (CR
+# 118.3); Bot2's creature and Bot1's Mox may not be sacrificed. "{1}, Sacrifice this artifact: Draw a card for each charge counter
+# on this artifact." With no {T} it is activated with the Dais tapped, and the two counters it had as it last existed draw two (CR
+# 608.2h).
+
+[Bot1 Deck]
+Culling Dais
+Black Lotus
+Mox Pearl
+Memnite
+Ornithopter
+Forest
+Swamp
+Plains
+Mountain
+Storm Crow
+Grizzly Bears
+Watchwolf
+Island x9
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Culling Dais.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Culling Dais.Activate(Ability: Sacrifice a creature; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Culling Dais.Activate(Ability: Sacrifice a creature)
+! Bot1.Choose(Phyrexian Walker)
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Culling Dais.Counters.Charge = 1
+? Bot1.Battlefield.Culling Dais.Tapped = True
+! Bot1.Battlefield.Culling Dais.Activate(Ability: Sacrifice a creature; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Culling Dais.Activate(Ability: Sacrifice a creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Culling Dais.Counters.Charge = 2
+? Bot1.Hand = Forest; Mountain; Plains; Swamp
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Culling Dais.Activate(Ability: #2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Grizzly Bears; Mountain; Plains; Storm Crow; Swamp
+Bot1.Graveyard = Culling Dais; Ornithopter; Memnite; Black Lotus
