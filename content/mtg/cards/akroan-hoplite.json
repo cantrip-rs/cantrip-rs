@@ -1,0 +1,8 @@
+{
+  "name": "Akroan Hoplite",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of attacking creatures you control."
+}

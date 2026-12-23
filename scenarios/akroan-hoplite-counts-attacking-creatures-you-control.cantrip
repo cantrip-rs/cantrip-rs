@@ -1,0 +1,50 @@
+# Akroan Hoplite {R}{W}, 1/2: "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of attacking creatures
+# you control." Bot1 attacks with the Hoplite and its Llanowar Elves, so X = 2 (the Hoplite counts itself) and the Hoplite is 3/2 until the
+# end of the turn. The Elves gets no bonus. Bot2 has no creatures, so nothing blocks: 3 + 1 = 4 damage, Bot2 goes 20 -> 16.
+
+[Bot1 Deck]
+Akroan Hoplite
+Llanowar Elves
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Akroan Hoplite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Akroan Hoplite > Bot2; Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akroan Hoplite.Power = 3
+? Bot1.Battlefield.Akroan Hoplite.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Akroan Hoplite.Power = 1
+Bot1.Battlefield.Akroan Hoplite.Toughness = 2
+Bot2.Life = 16
