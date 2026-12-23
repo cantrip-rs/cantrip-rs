@@ -1,0 +1,11 @@
+{
+  "name": "Orzhov Enforcer",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nAfterlife 1 (When this creature dies, create a 1/1 white and black Spirit creature token with flying.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
