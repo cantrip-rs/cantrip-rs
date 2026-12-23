@@ -7,13 +7,15 @@ use cantrip_oracle as oracle;
 /// declines, knowing what those before them did. The spell is countered as soon as one does, and the players after that one
 /// are still asked (the ruling, 2007-02-01), with nothing left for them to counter.
 fn any_player_may_sacrifice_to_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    for player in g.state().apnap().collect::<Vec<_>>() {
-        let sacrificed = effects::may_sacrifice(g, player, item.object, select::creature_permanents(select::up_to(1)))?;
-        if !sacrificed.is_empty() {
+    effects::any_player_may(
+        g,
+        item,
+        |g, player| Ok(!effects::may_sacrifice(g, player, item.object, select::creature_permanents(select::up_to(1)))?.is_empty()),
+        |g, item| {
             g.counter(item.object);
-        }
-    }
-    Ok(())
+            Ok(())
+        },
+    )
 }
 
 pub static CARD: CardDef = CardDef {

@@ -3113,6 +3113,21 @@ pub fn ask_may(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Pu
     Ok(g.ask(player, RequestKind::May { source, purpose })? == Answer::Yes)
 }
 
+/// "Each player sacrifices a nontoken creature of their choice" (CR 701.21a, 101.4, 111.1): every player, the controller included,
+/// chooses in turn order among the creatures they control that are not tokens, and the creatures chosen are sacrificed together.
+/// A creature that is the ability's own source is one of them. Accursed Marauder, Chain Devil and Gaius van Baelsar print it.
+pub fn each_player_sacrifices_a_nontoken_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::each_player_sacrifices(g, item.object, 1, |q, id| q.chars(id).is(CardType::Creature) && !q.obj(id).token)?;
+    Ok(())
+}
+
+/// "Each opponent sacrifices `N` creature[s] of their choice" (CR 701.21a, 101.4): as `each_player_sacrifices_creatures`, for the
+/// opponents of the ability's controller alone (`each_opponent_sacrifices`). Dictate of Erebos, Tithing Blade, Chittering Harvester
+/// and Goremand print it of one.
+pub fn each_opponent_sacrifices_creatures<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::each_opponent_sacrifices(g, item.controller, item.object, u32::from(N), |q, id| q.chars(id).is(CardType::Creature))
+}
+
 /// One player's part of "[player] loses `life` life unless they discard a card" (CR 608.2d, 701.9, 119.3): a player with a card in
 /// hand chooses whether to discard one (`question`, a `May` a scenario answers with `Accept` or `Decline`) and then which; nothing
 /// is asked of an empty hand, which cannot, nor of a player the spell or ability of `causer` may not cause to discard (CR 101.2: Tamiyo,
@@ -3440,6 +3455,38 @@ pub fn return_spell_or_permanent_to_hand(g: &mut dyn Game, object: ObjectId) {
     } else {
         g.return_to_hand(&[object]);
     }
+}
+
+/// "Any player may [do something]. If a player does, [something happens]" (CR 101.4, 608.2c-d) as the ability resolves: each player, in
+/// turn order from the active player, is asked by `offer`, which says whether they did it. `then` happens as soon as one does,
+/// so the players after them choose knowing it, and they are asked all the same (the 2007-02-01 rulings on Argothian Wurm and Brain
+/// Gorgers). `then` runs again for each later player who does, and finds nothing left to do. Brain Gorgers (a creature, or it is
+/// countered), Prowling Pangolin (two creatures, or it is sacrificed) and Argothian Wurm (a land) print it.
+pub fn any_player_may(
+    g: &mut dyn Game,
+    item: &StackItem,
+    mut offer: impl FnMut(&mut dyn Game, PlayerId) -> Result<bool, Suspend>,
+    then: fn(&mut dyn Game, &StackItem) -> Result<(), Suspend>,
+) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    for player in players {
+        if crate::players::reached(g, player) && offer(g, player)? {
+            then(g, item)?;
+        }
+    }
+    Ok(())
+}
+
+/// "Any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library" (CR 701.21a,
+/// 608.2d, 400.3): `any_player_may`, the ability's own source going to its owner's library if it is still the object the ability came
+/// from (CR 400.7). Argothian Wurm and Shivan Wumpus print it.
+pub fn any_player_may_sacrifice_a_land_to_put_this_on_top_of_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    any_player_may(
+        g,
+        item,
+        |g, player| Ok(!may_sacrifice(g, player, item.object, crate::select::land_cards(crate::select::up_to(1)))?.is_empty()),
+        put_this_into_library_below::<0>,
+    )
 }
 
 const MAY_RETURN_TARGET_TO_HAND: Question = Question::new("ReturnToHand", "return the target to its owner's hand?", "", "Return it", "Leave it");

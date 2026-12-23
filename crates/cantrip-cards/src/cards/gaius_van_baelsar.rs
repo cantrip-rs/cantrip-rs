@@ -1,14 +1,10 @@
 use cantrip_api::*;
-use cantrip_mechanics::each_player_sacrifices;
+use cantrip_mechanics::{each_player_sacrifices, effects};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
 fn creature_token(q: &dyn Query, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.obj(id).token
-}
-
-fn nontoken_creature(q: &dyn Query, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature) && !q.obj(id).token
 }
 
 fn enchantment(q: &dyn Query, id: ObjectId) -> bool {
@@ -22,12 +18,6 @@ fn each_player_sacrifices_a_creature_token(g: &mut dyn Game, item: &StackItem) -
     Ok(())
 }
 
-/// "Each player sacrifices a nontoken creature of their choice."
-fn each_player_sacrifices_a_nontoken_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    each_player_sacrifices(g, item.object, 1, nontoken_creature)?;
-    Ok(())
-}
-
 /// "Each player sacrifices an enchantment of their choice."
 fn each_player_sacrifices_an_enchantment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     each_player_sacrifices(g, item.object, 1, enchantment)?;
@@ -37,7 +27,7 @@ fn each_player_sacrifices_an_enchantment(g: &mut dyn Game, item: &StackItem) -> 
 /// "When Gaius van Baelsar enters, choose one —" (CR 700.2, 603.3c): the mode is chosen as the ability goes on the stack.
 static MODAL: ModalDef = modes(&[
     mode(each_player_sacrifices_a_creature_token, "Each player sacrifices a creature token of their choice."),
-    mode(each_player_sacrifices_a_nontoken_creature, "Each player sacrifices a nontoken creature of their choice."),
+    mode(effects::each_player_sacrifices_a_nontoken_creature, "Each player sacrifices a nontoken creature of their choice."),
     mode(each_player_sacrifices_an_enchantment, "Each player sacrifices an enchantment of their choice."),
 ]);
 
