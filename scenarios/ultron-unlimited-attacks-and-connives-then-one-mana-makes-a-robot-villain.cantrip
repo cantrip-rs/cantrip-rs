@@ -1,0 +1,66 @@
+# Ultron, Unlimited: flying keeps Bot2's Memnite from blocking it. As it attacks it connives, discarding Lightning Bolt for a
+# +1/+1 counter, and once that is complete (CR 701.50f) its last ability triggers: Bot1 pays {1} with the one mana in its pool
+# and gets a 2/2 colorless Robot Villain artifact creature token (CR 111.4). Making the token is no connive, so nothing more
+# triggers.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ultron, Unlimited
+Hypnotic Grifter
+Black Lotus
+Mox Emerald
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ultron, Unlimited.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ultron, Unlimited > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Bot1.Battlefield.Ultron, Unlimited.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+! Bot2.Block(Memnite > Ultron, Unlimited)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Robot Villain Token.Token = true
+Bot1.Battlefield.Robot Villain Token.Power = 2
+Bot1.Battlefield.Robot Villain Token.Toughness = 2
+Bot1.Battlefield.Robot Villain Token.Colors = (absent)
+Bot1.Battlefield.Robot Villain Token.Types = Artifact; Creature
+Bot1.Battlefield.Robot Villain Token.Subtypes = Robot; Villain
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Ruby; Ultron, Unlimited; Robot Villain Token
