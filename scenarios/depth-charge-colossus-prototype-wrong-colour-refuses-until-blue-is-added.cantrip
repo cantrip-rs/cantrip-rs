@@ -1,0 +1,50 @@
+# Depth Charge Colossus prototype {4}{U}{U}: turn 1 has Mountain, Mox Jet, Mox Ruby, Mox Emerald (no blue), so it is refused.
+# Mox Sapphire adds one blue (still refused). Turn 3 an Island adds the second blue; the prototype cast is then paid from six sources.
+# No Black Lotus here: Lotus would make any colour and make the refusal look payable.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island
+Depth Charge Colossus
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Depth Charge Colossus.Cast(Ability: Prototype; Cost: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Depth Charge Colossus.Cast(Ability: Prototype; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Depth Charge Colossus.Cast(Ability: Prototype)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Depth Charge Colossus.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Depth Charge Colossus.Power = 6
+Bot1.Battlefield.Depth Charge Colossus.Toughness = 6

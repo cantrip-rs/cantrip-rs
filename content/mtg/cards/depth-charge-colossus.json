@@ -1,0 +1,13 @@
+{
+  "name": "Depth Charge Colossus",
+  "manaCost": "{9}",
+  "type": "Artifact Creature — Dreadnought",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "Prototype {4}{U}{U} — 6/6 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nThis creature doesn't untap during your untap step.\n{3}: Untap this creature.",
+  "prototype": {
+    "manaCost": "{4}{U}{U}",
+    "power": 6,
+    "toughness": 6
+  }
+}

@@ -1,0 +1,54 @@
+# Depth Charge Colossus prototyped for {4}{U}{U} is a blue 6/6. Black Lotus UUU, Mox Jet B, Mox Sapphire U, Mox Emerald G pay exactly six.
+# It attacks on turn 3 and stays tapped through turn 5 (it does not untap in the untap step).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Depth Charge Colossus
+Island
+Island
+Island x23
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Depth Charge Colossus.Cast(Ability: Prototype)
+? Stack.Depth Charge Colossus.ManaValue = 6
+? Stack.Depth Charge Colossus.Prototyped = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Depth Charge Colossus.Power = 6
+[T3 Bot1.Main1]
+Bot1.Attack(Depth Charge Colossus > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 14
+? Bot1.Battlefield.Depth Charge Colossus.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Depth Charge Colossus.Tapped = true
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Depth Charge Colossus.Tapped = true
+Bot1.Battlefield.Depth Charge Colossus.Toughness = 6
+Bot1.Battlefield.Depth Charge Colossus.Colors = Blue
+Bot1.Battlefield.Depth Charge Colossus.ManaValue = 6
