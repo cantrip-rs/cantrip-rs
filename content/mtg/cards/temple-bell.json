@@ -1,0 +1,6 @@
+{
+  "name": "Temple Bell",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Each player draws a card."
+}
