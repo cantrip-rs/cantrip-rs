@@ -1,0 +1,6 @@
+{
+  "name": "Apex of Power",
+  "manaCost": "{7}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top seven cards of your library. Until end of turn, you may cast spells from among them.\nIf this spell was cast from your hand, add ten mana of any one color."
+}
