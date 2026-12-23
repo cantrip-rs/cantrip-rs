@@ -1,0 +1,8 @@
+{
+  "name": "Goldmaw Champion",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Dwarf Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Boast — {1}{W}: Tap target creature. (Activate only if this creature attacked this turn and only once each turn.)"
+}
