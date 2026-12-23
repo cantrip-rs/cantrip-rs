@@ -1,0 +1,66 @@
+# Planeswalker's Mischief: "At the beginning of the next end step, if you haven't cast it, return it to its owner's hand" (CR 603.7a). In a
+# three-player game Bot1 can't target itself; it targets Bot3, whose hand is two Lightning Bolts and which reveals only one. That Bolt is
+# exiled through Bot1's second main phase and goes back to Bot3's hand at the end step.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Planeswalker's Mischief
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Planeswalker's Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot1)
+Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Revealed = Lightning Bolt
+[T4 Bot1.Main2]
+? Exile = Lightning Bolt
+? Bot3.Hand = Lightning Bolt
+[T5 Bot2.Upkeep]
+
+[Expect]
+Exile.Count = 0
+Bot3.Hand = Lightning Bolt; Lightning Bolt
+Bot3.Graveyard =

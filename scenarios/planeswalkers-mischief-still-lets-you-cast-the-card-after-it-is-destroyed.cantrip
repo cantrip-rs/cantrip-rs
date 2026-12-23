@@ -1,0 +1,66 @@
+# Planeswalker's Mischief: the permission and the return at the end step don't need the enchantment (CR 113.7a, 611.2a, the ruling). Bot1 destroys
+# its own Mischief with Seal of Cleansing after Bot2's Lightning Bolt is exiled, and still casts the Bolt from exile for nothing.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Planeswalker's Mischief
+Seal of Cleansing
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Planeswalker's Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seal of Cleansing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seal of Cleansing.Activate(Bot1.Battlefield.Planeswalker's Mischief)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Planeswalker's Mischief = (absent)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Planeswalker's Mischief; Seal of Cleansing; Black Lotus

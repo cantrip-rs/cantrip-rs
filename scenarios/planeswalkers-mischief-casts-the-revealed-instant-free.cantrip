@@ -1,0 +1,64 @@
+# Planeswalker's Mischief: "Target opponent reveals a card at random from their hand. If it's an instant or sorcery card, exile it. You may cast it
+# without paying its mana cost for as long as it remains exiled" (CR 118.9, 701.20a). Lightning Bolt is the only card in Bot2's hand; Bot1 casts
+# it with no mana left, and it goes to its owner's graveyard. At the end step nothing is returned, as it was cast.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Planeswalker's Mischief
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Planeswalker's Mischief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+? Bot2.Hand = Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Planeswalker's Mischief.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 0
+Exile.Count = 0
