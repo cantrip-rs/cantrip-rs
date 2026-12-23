@@ -1868,6 +1868,16 @@ pub fn target_creature_gets_while_source_tapped<const P: i32, const T: i32>(g: &
     Ok(())
 }
 
+/// "You gain 1 life for each attacking creature" and "you gain life equal to the number of attacking creatures" (CR 119.3, 508.1k,
+/// 608.2h): every creature attacking as the ability resolves (`attacking_creatures`), so one that has left combat since the trigger
+/// is not counted, and one that came in attacking is, though no attack was declared for it (the 2017-11-17 Path of Bravery ruling).
+/// Orim's Prayer and Path of Bravery print it.
+pub fn gain_life_for_each_attacking_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let attackers = crate::attacking_creatures(g) as i32;
+    g.gain_life(item.controller, attackers);
+    Ok(())
+}
+
 /// Gain the bounded quantity frozen by `.damage_amount()` from the matched
 /// damage events. This has no legacy `data[0]` fallback.
 pub fn gain_matched_damage_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

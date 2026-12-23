@@ -1973,6 +1973,15 @@ pub fn an_opponent_casts_a_noncreature_spell(q: &dyn Query, me: &Asker, event: &
     }
 }
 
+/// "Whenever an opponent casts a [color] spell" (CR 603.2, 601.2i, 105.2): `an_opponent_casts_a_spell` of a spell that has the
+/// color as it stands on the stack once cast, among others or alone. `COLOR` is a `Color` as `u8`, a word of this permanent's own
+/// text (CR 612.2). The trigger is about the player who cast it ("that player", `StackItem::subject`). Warmth (red) and
+/// Leshrac's Sigil (green) print it.
+pub fn an_opponent_casts_a_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    a_player_casts_a_spell_of_color::<COLOR>(q, me, event)?;
+    an_opponent_casts_a_spell(q, me, event)
+}
+
 /// "Whenever a player casts a spell, if it's not their turn" (CR 601.2i, 603.2, 603.4): any player's spell cast (not a copy,
 /// CR 707.10), the ability's controller included, judged by whose turn it is as it is cast. The condition is the intervening
 /// "if" (CR 603.4); a turn cannot change while the ability waits on the stack, so the check as it resolves (CR 603.4) holds
@@ -2796,6 +2805,16 @@ pub fn creature_you_control_attacks(q: &dyn Query, me: &Asker, event: &Event) ->
     }
 }
 
+/// "Whenever a creature attacks" (CR 508.3a, 603.2c): any player's, once for each creature declared as an attacker, whatever it
+/// attacks, and about that creature (`StackItem::subject`). A creature put onto the battlefield attacking was never declared
+/// (CR 508.4) and triggers nothing. Impulsive Maneuvers and Righteous Cause print it.
+pub fn a_creature_attacks(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } => Fired::about(Target::Object(*attacker)),
+        _ => None,
+    }
+}
+
 /// "Whenever a creature attacks you or a planeswalker you control" (CR 508.1, 603.2): each creature, separately, the ability
 /// being about it (`Fired::about`). "You" is the ability's controller (for a delayed ability, whoever created it, CR 603.7d);
 /// a planeswalker counts when that player controls it as the attack is declared. Tamiyo, Seasoned Scholar and Jace, Reality
@@ -2895,6 +2914,17 @@ pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fire
     match event {
         Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => {
             Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a land enters" (CR 603.6a): a land under any player's control, played or put onto the battlefield, once for each.
+/// The land is the trigger's subject ("that land's controller"). Ankh of Mishra and Lifegift print it.
+pub fn a_land_enters(q: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Land) => {
+            Fired::about(Target::Object(*new))
         }
         _ => None,
     }
