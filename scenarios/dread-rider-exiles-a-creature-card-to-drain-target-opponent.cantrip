@@ -1,0 +1,45 @@
+# Dread Rider: "{1}{B}, {T}, Exile a creature card from your graveyard: Target opponent loses 3 life." Turn 1 Bot1 casts Moriok Replica with Black
+# Lotus mana, sacrifices it for {1}{B} (its creature card goes to the graveyard), then casts Dread Rider ({5}{B}) with the rest of the Lotus mana.
+# On turn 3 Bot1 pays {1}{B} with two Swamps, taps Dread Rider, exiles the Replica (a Black Lotus, no creature card, can't be the card exiled) and Bot2 loses 3 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Moriok Replica
+Dread Rider
+Swamp
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Moriok Replica.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Moriok Replica.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dread Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Dread Rider.Activate(Bot2)
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Moriok Replica)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Exile.Count = 1
