@@ -1,0 +1,41 @@
+# Whirlpool Rider: "shuffle the cards from your hand into your library, then draw that many cards." Lightning Bolt and Shock are in
+# hand when the Rider enters, so two cards go back and two come back: the hand size stays two (CR 121.1, 608.2h). The
+# shuffle is set to reverse the library, so two other cards are drawn: Bolt and Shock went back.
+
+[Bot1 Deck]
+Whirlpool Rider
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whirlpool Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Hand != Lightning Bolt; Shock
+Bot1.Battlefield.Whirlpool Rider.Power = 1

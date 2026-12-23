@@ -1,0 +1,41 @@
+# Whirlpool Rider: with no cards in hand when it enters, nothing is shuffled and nothing is drawn (CR 121.1). Five moxen and an Island
+# are played first, so the hand is empty when the Rider's trigger resolves.
+
+[Bot1 Deck]
+Whirlpool Rider
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Shock
+Grizzly Bears
+Hill Giant
+Forest x6
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whirlpool Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
