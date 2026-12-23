@@ -1,0 +1,40 @@
+# Elderscale Wurm: the intervening "if" is false at 9 life (9 is not less than 7), so no ETB trigger goes on the stack (CR 603.4) and
+# Bot1's life stays 9. A Wurm that set life to 7 unconditionally would leave Bot1 at 7.
+
+[Life]
+Bot1: 9
+
+[Bot1 Deck]
+Elderscale Wurm
+Black Lotus
+Forest x5
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elderscale Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 9
+Bot2.Life = 20

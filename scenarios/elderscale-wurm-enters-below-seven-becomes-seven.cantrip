@@ -1,0 +1,44 @@
+# Elderscale Wurm: "When this creature enters, if your life total is less than 7, your life total becomes 7" (CR 603.4, 119.5).
+# Bot1 starts at 4 life. The Wurm is cast on turn 7 with Black Lotus (GGG) and four Forests (4 generic): 7 mana. The intervening
+# "if" is true, so Bot1's life becomes 7 (it gains 3). Bot2 is untouched.
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+Elderscale Wurm
+Black Lotus
+Forest x5
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Life = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elderscale Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 7
+Bot2.Life = 20
