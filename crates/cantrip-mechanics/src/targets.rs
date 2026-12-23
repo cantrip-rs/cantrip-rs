@@ -676,6 +676,15 @@ pub fn card_in_graveyard(q: &dyn Query, t: Target, types: &[CardType]) -> bool {
     }
 }
 
+/// "Instant or sorcery card from a graveyard" (CR 115.1, 404.1): one in any player's graveyard. A slot of up to one is
+/// `up_to_one(instant_or_sorcery_in_a_graveyard_filter)` (Rise of Extus).
+pub fn instant_or_sorcery_in_a_graveyard_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery])
+}
+
+/// "Target instant or sorcery card from a graveyard" (CR 115.1, 404.1). Deathrite Shaman, Impulsivity and Quistis Trepe print it.
+pub const INSTANT_OR_SORCERY_IN_A_GRAVEYARD: TargetSpec = target(instant_or_sorcery_in_a_graveyard_filter);
+
 fn instant_or_sorcery_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery])
         && matches!(t, Target::Object(id) if q.obj(id).zone == Zone::graveyard(asker.controller))

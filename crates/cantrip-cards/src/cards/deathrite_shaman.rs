@@ -1,13 +1,9 @@
 use cantrip_api::*;
 use cantrip_oracle as oracle;
-use cantrip_mechanics::{choose_color_for, exile_target, targets::card_in_graveyard};
+use cantrip_mechanics::{choose_color_for, exile_target, targets::{INSTANT_OR_SORCERY_IN_A_GRAVEYARD, card_in_graveyard}};
 
 fn land_card(q: &dyn Query, _: &Asker, t: Target) -> bool {
     card_in_graveyard(q, t, &[CardType::Land])
-}
-
-fn instant_or_sorcery_card(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery])
 }
 
 fn creature_card(q: &dyn Query, _: &Asker, t: Target) -> bool {
@@ -43,7 +39,7 @@ pub static CARD: CardDef = CardDef {
         ability(TAP, exile_land, "{T}: Exile target land card from a graveyard. Add one mana of any color.")
             .targets(&[target(land_card)]).produces_mana(),
         ability(cost("{B}, {T}"), exile_spell, "{B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.")
-            .targets(&[target(instant_or_sorcery_card)]),
+            .targets(&[INSTANT_OR_SORCERY_IN_A_GRAVEYARD]),
         ability(cost("{G}, {T}"), exile_creature, "{G}, {T}: Exile target creature card from a graveyard. You gain 2 life.")
             .targets(&[target(creature_card)]),
     ],

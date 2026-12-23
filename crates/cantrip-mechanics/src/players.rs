@@ -128,6 +128,19 @@ pub fn target_player_loses_life_unless_sacrifices_or_discards<const LIFE: i32>(g
 /// labels, a permanent or card already in `chosen` not offered again, and neither the one choice left (asked nothing) to a player with
 /// nothing to give. The permanent or card chosen goes into `chosen`; false when they gave neither.
 fn sacrifices_or_discards(g: &mut dyn Game, item: &StackItem, card: CardId, player: PlayerId, sacrifice: ObjectFilter, chosen: &mut Vec<Together>) -> Result<bool, Suspend> {
+    sacrifices_or_discards_if(g, item, card, player, sacrifice, true, chosen)
+}
+
+/// "[A player] discards a card or sacrifices a permanent" (CR 608.2d, 701.9a, 701.21a), an instruction with no third choice: `player`
+/// chooses which, asked with the first two labels of the resolving ability's card ("Sacrifice a permanent", "Discard a card"), and then the
+/// card or the permanent, which go into `chosen` for the caller to do with every other player's (`Game::together`). One who has
+/// only the one to give is not asked which, and one with neither gives nothing. Eumidian Wastewaker prints it.
+pub fn must_sacrifice_or_discard(g: &mut dyn Game, item: &StackItem, player: PlayerId, sacrifice: ObjectFilter, chosen: &mut Vec<Together>) -> Result<(), Suspend> {
+    sacrifices_or_discards_if(g, item, item.ability.card, player, sacrifice, false, chosen).map(|_| ())
+}
+
+/// The question of both: `may_refuse` offers `NEITHER` too.
+fn sacrifices_or_discards_if(g: &mut dyn Game, item: &StackItem, card: CardId, player: PlayerId, sacrifice: ObjectFilter, may_refuse: bool, chosen: &mut Vec<Together>) -> Result<bool, Suspend> {
     let asker = g.item_asker(item, player);
     let permanents: Vec<ObjectId> = g
         .permanents_of(player)
@@ -143,12 +156,16 @@ fn sacrifices_or_discards(g: &mut dyn Game, item: &StackItem, card: CardId, play
     if !cards.is_empty() {
         options.push(DISCARD);
     }
-    options.push(NEITHER);
-    let choice = if options.len() == 1 {
-        NEITHER
-    } else {
-        let labels = options.iter().map(|&i| Label::Card(card, i)).collect();
-        options[crate::choose::one_of(g, player, item.object, labels)? as usize]
+    if may_refuse {
+        options.push(NEITHER);
+    }
+    let choice = match options[..] {
+        [] => NEITHER,
+        [only] => only,
+        _ => {
+            let labels = options.iter().map(|&i| Label::Card(card, i)).collect();
+            options[crate::choose::one_of(g, player, item.object, labels)? as usize]
+        }
     };
     match choice {
         SACRIFICE => chosen.extend(crate::choose::cards(g, player, item.object, Purpose::Sacrifice, permanents, 1, false)?.into_iter().map(|permanent| Together::Sacrifice { player, permanent })),

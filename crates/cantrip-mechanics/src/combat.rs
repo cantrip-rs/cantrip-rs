@@ -189,6 +189,24 @@ pub fn player_or_their_planeswalkers(g: &dyn Game, player: PlayerId) -> Vec<Targ
     out
 }
 
+/// What `creature` is attacking (CR 508.1b): a player, a planeswalker or a battle, and `Target::None` once it or what it attacked was
+/// removed from combat (CR 506.4, 506.4c). One that has left the battlefield is judged as it last was there (CR 608.2h). Scriv, the
+/// Obligator's Contract asks it, and `player_or_planeswalker_attacked`.
+pub fn attacked_by(q: &dyn Query, creature: ObjectId) -> Target {
+    let attacker = q.state().attackers.iter().find(|a| a.id == creature);
+    attacker.map_or_else(|| q.attacked_as_it_left(creature), |a| a.target)
+}
+
+/// "The player or planeswalker it's attacking" (CR 508.1b): what `attacked_by` answers, if it is a player or a permanent that still is
+/// a planeswalker. A battle is neither (CR 310.5). Fathom Fleet Swordjack and Kitesail Skirmisher print it.
+pub fn player_or_planeswalker_attacked(q: &dyn Query, creature: ObjectId) -> Option<Target> {
+    match attacked_by(q, creature) {
+        Target::Object(id) if !crate::targets::permanent(q, id) || !q.chars(id).is(CardType::Planeswalker) => None,
+        Target::None | Target::Ability(_) => None,
+        attacked => Some(attacked),
+    }
+}
+
 /// One `token` of `you`'s for each of `attacking`, attacking (tapped when `tapped`) what that entry names (CR 508.4): all of
 /// them created together as one instruction (CR 101.4, 603.2c), whatever each attacks (`Game::create_tokens_attacking_each`).
 /// The effect names no defender ("tapped and attacking"): each target was chosen with `choose_attack_target` before any

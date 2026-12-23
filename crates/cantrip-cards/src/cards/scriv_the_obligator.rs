@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::combat::attacked_by;
 use cantrip_mechanics::triggers::{ATTACHED_CREATURE_ATTACKS_SUBJECT, THIS_ENTERS_OR_ATTACKS};
 use cantrip_mechanics::{pump, targets};
 use cantrip_oracle as oracle;
@@ -17,8 +18,7 @@ fn create_a_contract(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
 /// (CR 506.4c); one that has left the battlefield is judged as it last was there (CR 608.2h), and so is who controls it.
 fn pump_if_attacking_an_opponent_else_lose_2(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(creature) = item.subject else { return Ok(()) };
-    let attacker = g.state().attackers.iter().find(|a| a.id == creature);
-    let attacked = attacker.map_or_else(|| g.attacked_as_it_left(creature), |a| a.target);
+    let attacked = attacked_by(g, creature);
     if g.state().opponents(item.controller).any(|opponent| attacked == Target::Player(opponent)) {
         pump(g, item.object, creature, 2, 0);
     } else {
