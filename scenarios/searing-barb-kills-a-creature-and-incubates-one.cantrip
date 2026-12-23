@@ -1,0 +1,40 @@
+# Searing Barb's 2 damage kills Bot2's 1/1 Memnite (CR 704.5g), so the creature is gone and cannot be made unable to block;
+# Incubate 1 still makes an Incubator with one +1/+1 counter. Bot1's Lotus pays for the Barb on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Searing Barb
+Island x3
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Searing Barb.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 1
