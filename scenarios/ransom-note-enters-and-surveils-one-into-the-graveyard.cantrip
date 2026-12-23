@@ -1,0 +1,33 @@
+# Ransom Note: "When this artifact enters, surveil 1." (CR 701.46a). Bot1 plays Plains and casts Ransom Note with it. The
+# enters trigger surveils 1: the top card is Forest, and Bot1 puts it into the graveyard (the Arrange line after the pass pairs).
+# Forest is the card the surveil sees, so it is the only card in the graveyard afterwards.
+
+[Bot1 Deck]
+Plains
+Ransom Note
+Island
+Mountain
+Mountain
+Mountain
+Mountain
+Forest
+Plains x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ransom Note.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Forest
