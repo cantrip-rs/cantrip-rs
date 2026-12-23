@@ -1,0 +1,40 @@
+# Root Spider (2/2, {3}{G}): "Whenever this creature blocks, it gets +1/+0 and gains first strike until end of turn." Black Lotus's GGG and a Forest
+# pay {3}{G} on turn 1. Bot2's Memnite attacks on turn 4 and the Spider blocks it: 3/2 first strike, so the Memnite dies before it deals damage.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Root Spider
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Root Spider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Root Spider > Memnite)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Root Spider.Power = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Root Spider.Power = 2
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Root Spider.Power = 2
+Bot1.Battlefield.Root Spider.Toughness = 2
