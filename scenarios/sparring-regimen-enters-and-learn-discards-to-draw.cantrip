@@ -1,0 +1,34 @@
+# Sparring Regimen, an enchantment: "When this enchantment enters, learn." Turn 3 Bot1 casts it for {2}{W} with Plains, Plains and Mox Ruby.
+# Learn discards the Island and draws the next card, Island (CR 701.48a); no Lesson comes in from outside, since a card was discarded.
+# Turn 3's draw is Forest, so the hand afterwards is Forest, Island, Mountain.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Ruby
+Sparring Regimen
+Mountain
+Island
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Sparring Regimen.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Island
+Bot1.Hand = Forest; Island; Island; Mountain
