@@ -1,0 +1,44 @@
+# Flummoxed Cyclops {3}{R} (CR 702.17): reach lets it block a creature with flying. Cast on turn 1 with Black Lotus and Mox Ruby. On turn 4 Bot2
+# attacks alone with Ornithopter (flying, 0/2): no trigger (one attacker), and the Cyclops, with reach, blocks it and kills it.
+
+[Bot1 Deck]
+Flummoxed Cyclops
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flummoxed Cyclops.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Flummoxed Cyclops > Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot2.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
