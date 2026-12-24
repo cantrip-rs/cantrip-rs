@@ -1,0 +1,45 @@
+# A creature with double strike deals combat damage twice (CR 702.4b), so cipher's ability triggers twice (CR 702.99a): Fencing Ace's first
+# strike and Bot1's first copy of Shadow Slice, then its second strike and the second copy. The card itself stays exiled for both.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Plains
+Fencing Ace
+Shadow Slice
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fencing Ace.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shadow Slice.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fencing Ace)
+? Bot2.Life = 17
+Bot1.Attack(Fencing Ace > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+? Exile = Shadow Slice
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 9
+Exile = Shadow Slice
