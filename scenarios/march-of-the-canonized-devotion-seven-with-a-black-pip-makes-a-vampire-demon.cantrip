@@ -1,0 +1,61 @@
+# March of the Canonized: devotion to white and black counts the black pips too (CR 700.5). Viscera Seer ({B}) is cast with Mox Jet on
+# turn 1, so black devotion is 1 and white devotion is 6 from three Marches ({X}{W}{W}, X = 1), a total of seven. At Bot1's turn-7 upkeep
+# the intervening "if" is true (CR 603.4), so a 4/3 Vampire Demon is created. Without the black pip the total would be six.
+
+[Bot1 Deck]
+Mox Pearl x4
+Mox Jet
+Viscera Seer
+March of the Canonized x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Hand.March of the Canonized.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.March of the Canonized.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.March of the Canonized.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 12
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 13
+? Bot1.Battlefield.Vampire Demon Token.Power = 4
+? Bot1.Battlefield.Vampire Demon Token.Toughness = 3
+? Bot1.Battlefield.Vampire Demon Token.Keywords = Flying
