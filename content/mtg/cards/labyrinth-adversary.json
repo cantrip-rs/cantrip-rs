@@ -1,0 +1,11 @@
+{
+  "name": "Labyrinth Adversary",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Minotaur",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player it's attacking.)\nWhenever you attack, you may pay {1}{R}. When you do, target creature can't block this turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
