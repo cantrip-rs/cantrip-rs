@@ -1,0 +1,39 @@
+# Over the Top {5}{R}{R}: the permanent cards of all the players enter first, and then the rest are put into the graveyards. Bot2 reveals
+# Dryad Militant ("If an instant or sorcery card would be put into a graveyard from anywhere, exile it instead"), which is on the
+# battlefield when Bot1's Lightning Bolt would go to Bot1's graveyard: the Bolt is exiled, and so is Over the Top as it leaves the stack.
+
+[Bot1 Deck]
+Over the Top
+Black Lotus x2
+Mountain x2
+Memnite
+Island x2
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x7
+Dryad Militant
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Over the Top.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite; Dryad Militant
+Bot1.Battlefield = Mountain; Mountain; Memnite
+Exile = Over the Top; Lightning Bolt
+Bot1.Graveyard = Black Lotus; Black Lotus
