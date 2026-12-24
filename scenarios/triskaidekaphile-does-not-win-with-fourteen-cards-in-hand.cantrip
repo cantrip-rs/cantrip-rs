@@ -1,0 +1,47 @@
+# Triskaidekaphile wins only with exactly thirteen cards in hand (CR 603.4), so fourteen does not win. Same opening as the
+# thirteen-card scenario, but Bot1 casts its second Ancestral Recall on turn 15 (twelve cards, minus the spell, plus three drawn),
+# leaving fourteen at turn 17's upkeep. No maximum hand size applies, so nothing is discarded, and fifteen at turn 19 still does not win.
+
+[Bot1 Deck]
+Island
+Island
+Ancestral Recall
+Triskaidekaphile
+Ancestral Recall
+Island
+Island
+Island x18
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Discard(Island)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triskaidekaphile.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T15 Bot1.Main1]
+? Bot1.Hand.Count = 12
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 14
+[T17 Bot1.Upkeep]
+? Bot1.Hand.Count = 14
+? Stack.Count = 0
+[T19 Bot1.Upkeep]
+? Bot1.Hand.Count = 15
+? Stack.Count = 0
+
+[Expect]
+Result = InProgress
