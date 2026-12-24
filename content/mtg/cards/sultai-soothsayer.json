@@ -1,0 +1,8 @@
+{
+  "name": "Sultai Soothsayer",
+  "manaCost": "{2}{B}{G}{U}",
+  "type": "Creature — Snake Shaman",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "When this creature enters, look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard."
+}
