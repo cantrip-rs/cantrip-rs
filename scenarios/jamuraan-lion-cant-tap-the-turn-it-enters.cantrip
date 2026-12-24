@@ -1,0 +1,28 @@
+# Jamuraan Lion has no haste, so its {W}, {T} ability is refused on the turn it enters: the Lion is still untapped and the Pearl's {W}
+# is left in the pool.
+
+[Bot1 Deck]
+Mox Pearl x4
+Jamuraan Lion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Jamuraan Lion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Jamuraan Lion.Activate(Ability: {W}, {T}; Bot1.Battlefield.Jamuraan Lion; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Jamuraan Lion.Tapped = false
