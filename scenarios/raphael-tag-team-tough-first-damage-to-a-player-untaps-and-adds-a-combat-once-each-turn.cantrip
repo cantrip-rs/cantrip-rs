@@ -1,0 +1,97 @@
+# Raphael, Tag Team Tough: menace, and "whenever Raphael deals combat damage to a player for the first time each turn, untap all
+# attacking creatures. After this combat phase, there is an additional combat phase." Raphael is cast on turn 11 with six Mountains
+# ({4}{R}{R}; the mana is paid from the pool, so every Mountain is tapped into it first). On turn 13 Bot2's lone Savannah Lions cannot
+# block a creature with menace (refused, CR 509.1b), so Raphael deals 5 combat damage (20 to 15). That is its first such damage this
+# turn, so the trigger untaps the attacking Raphael and adds a combat phase after this combat (CR 500.8, 603.2). The additional combat
+# attacks again and deals 5 more (15 to 10). That is not the first time this turn, so the trigger does not fire: Raphael stays tapped
+# and there is no third combat.
+
+[Bot1 Deck]
+Raphael, Tag Team Tough
+Mountain x26
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Hand.Raphael, Tag Team Tough.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raphael, Tag Team Tough.Power = 5
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Attack(Raphael, Tag Team Tough > Bot2)
+! Bot2.Block(Savannah Lions > Raphael, Tag Team Tough)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot1.Battlefield.Raphael, Tag Team Tough.Tapped = false
+Bot1.Attack(Raphael, Tag Team Tough > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Turn = 13
+Bot1.Battlefield.Raphael, Tag Team Tough.Tapped = true
