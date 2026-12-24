@@ -1,0 +1,57 @@
+# The Cruelty of Gix read ahead choosing chapter I when the only creature-or-planeswalker card in Bot2's hand is Comet, Stellar Pup, a
+# planeswalker (not a creature): the planeswalker branch of the choice is the one exercised, and Bot2 discards it (CR 701.9a). Bot2's
+# other cards are lands.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+The Cruelty of Gix
+Island x10
+
+[Bot2 Deck]
+Mountain
+Comet, Stellar Pup
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Cruelty of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Comet, Stellar Pup)
+
+[Expect]
+Bot2.Graveyard = Comet, Stellar Pup
+Bot2.Hand.Count = 6
+Bot1.Life = 20
