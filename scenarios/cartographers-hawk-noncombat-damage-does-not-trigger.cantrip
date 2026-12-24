@@ -1,0 +1,41 @@
+# "Combat damage": Gravitic Punch makes the Hawk deal 2 damage to Bot2, who controls more lands, outside combat, and nothing
+# goes on the stack.
+
+[Bot1 Deck]
+Gleemox x6
+Cartographer's Hawk
+Gravitic Punch
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Cartographer's Hawk.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Cartographer's Hawk.Power = 2
+Bot1.Searches = 0
