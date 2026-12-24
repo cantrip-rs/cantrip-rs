@@ -1,0 +1,48 @@
+# Baba Lysaga, Night Witch: Mishra's Factory, animated until end of turn, is sacrificed alone. As it last was on the battlefield it was a
+# land, an artifact and a creature (CR 608.2h), three card types on one permanent, though in the graveyard it is only a land.
+
+[Bot1 Deck]
+Baba Lysaga, Night Witch
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mishra's Factory
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Baba Lysaga, Night Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Baba Lysaga, Night Witch.Activate
+Bot1.Choose(Mishra's Factory)
+? Bot1.Graveyard = Mishra's Factory
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Hand.Count = 6
