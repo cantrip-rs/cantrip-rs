@@ -1602,6 +1602,10 @@ impl<'a> Projector<'a> {
                 let name = self.game.cards.get(self.game.chars(object).card).name;
                 text.push_str(&format!(", during any turn {who} put a {} counter on {name}", kind.name()))
             }
+            Some(PlayCondition::AttackedWithThis(object)) => {
+                let name = self.game.cards.get(self.game.chars(object).card).name;
+                text.push_str(&format!(", during any turn {who} attacked with {name}"))
+            }
             Some(PlayCondition::DuringYourTurn) => text.push_str(&format!(", during {whose} turn")),
             Some(PlayCondition::CastASpellThisTurn) => text.push_str(&format!(", if {who} cast another spell this turn")),
             None => {}

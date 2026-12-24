@@ -56,6 +56,7 @@ fn play_condition_holds(cx: &Cx, player: PlayerId, when: PlayCondition) -> bool 
             .history()
             .select(EventQuery::kind(EventMask::COUNTERS).object(object).this_turn())
             .any(|r| matches!(r.event, Event::CountersPut { object: o, kind: k, by, .. } if o == object && k == kind && by == player)),
+        PlayCondition::AttackedWithThis(object) => cx.history().attacked_with(player).any(|a| a.attacker == object),
         // "During your turn" (CR 500.1): the player is the turn's active player, asked as the card would be cast.
         PlayCondition::DuringYourTurn => cx.s().turn.active == player,
         // Asked before the card itself is cast (CR 601.2i), so a spell cast is another spell.
@@ -1058,4 +1059,30 @@ pub(crate) fn flash_permissions(cx: &Cx, q: &dyn Query, granters: &[crate::stati
     let mut by: Vec<ObjectId> = static_rules::flash_type_grants(cx, player).filter(|&(_, t)| types.0 & t.0 != 0).map(|(source, _)| source).collect();
     by.extend(granters.iter().filter(|&&granter| static_rules::grants_flash(q, &[granter], player, spell)).map(|t| t.id));
     by
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::given_words_tests::{cx, game_with, put, BEAR, YOU};
+
+    /// CR 508.1a, 611.2: "during any turn you attacked with this creature" is asked of the turn's attack declarations: by
+    /// the permitted player, with that very object. Another creature's attack, or this one's under another player, opens
+    /// nothing.
+    #[test]
+    fn a_permission_for_a_turn_you_attacked_with_a_creature_looks_for_that_attack() {
+        for (declared, own, holds) in [(None, true, false), (Some(YOU), true, true), (Some(YOU), false, false), (Some(PlayerId(1)), true, false)] {
+            let mut game = game_with(&[]);
+            let this = put(&mut game, &BEAR);
+            let other = put(&mut game, &BEAR);
+            if let Some(active) = declared {
+                let attacker = if own { this } else { other };
+                let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
+                let event = Event::Attacks { attacker, defender: Target::Player(PlayerId(1)), known: 0, defending: PlayerId(1) };
+                game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
+            }
+            let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithThis(this));
+            assert_eq!(held, holds, "declared by {declared:?}, with this creature: {own}");
+        }
+    }
 }
