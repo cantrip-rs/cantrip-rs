@@ -1,0 +1,47 @@
+# Purgatory, "Whenever a nontoken creature is put into your graveyard from the battlefield, exile that card." Black Lotus is a nontoken
+# artifact, and not a creature, so when it is sacrificed for mana on turn 3, after Purgatory is on the battlefield, it goes to Bot1's
+# graveyard and nothing is exiled. Bot1 casts Purgatory on turn 3 with Mox Pearl, Mox Jet, Plains and Swamp, then sacrifices the Lotus.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Black Lotus
+Purgatory
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Purgatory.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+? Exile.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 20
