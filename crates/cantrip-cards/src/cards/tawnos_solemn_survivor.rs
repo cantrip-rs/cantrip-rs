@@ -21,14 +21,12 @@ fn copy_up_to_one_artifact_token_and_mill_two(g: &mut dyn Game, item: &StackItem
 }
 
 /// "Create a token that's a copy of the exiled card, except it's an artifact in addition to its other types." (CR 707.2, 111.1,
-/// 607.2a): the card exiled to pay the cost, found where it went (CR 400.7), as its copiable values with the artifact type added.
+/// 607.2a): the card exiled to pay the cost, as it is in exile, or last was there if it has left (CR
+/// 400.7, 608.2h): its copiable values with the artifact type added.
 fn copy_the_card_exiled_as_cost(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let paid: Vec<ObjectId> = g.history().ability_cost_objects(item.serial, EXILED).collect();
-    let cards: Vec<ObjectId> =
-        paid.into_iter().flat_map(|o| g.found_all_after_move(o)).filter(|&id| g.obj(id).zone.is(ZoneKind::Exile)).collect();
-    let copies: Vec<(Copiable, PlayerId)> = cards.into_iter().map(|c| (g.copiable_values(c).with_type(CardType::Artifact), you)).collect();
-    g.create_token_copies_together(&copies)?;
+    let exiled = g.history().ability_cost_objects(item.serial, EXILED).find_map(|card| g.obj(card).became);
+    let Some(card) = exiled else { return Ok(()) };
+    g.create_token_copies_of(g.copiable_values(card).with_type(CardType::Artifact), item.controller, 1)?;
     Ok(())
 }
 
