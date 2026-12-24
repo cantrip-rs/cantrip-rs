@@ -268,6 +268,15 @@ pub fn enters_as_spell(state: &GameState, id: ObjectId) -> bool {
     item.is_some_and(|item| state.agenda.iter().any(|frame| matches!(frame.kind, FrameKind::Resolve { serial } if serial == item.serial)))
 }
 
+/// The stack item whose resolution is under way (CR 608), its instructions being carried out now; none between resolutions and
+/// while a player takes an action. What it casts as it resolves goes on the stack above it, and it is still the one resolving
+/// once that is done. For a trigger that asks what is causing the event it looks at (`cantrip_mechanics::champion`): the
+/// history it sees ends before that event.
+pub fn resolving_item(state: &GameState) -> Option<&StackItem> {
+    let FrameKind::Resolve { serial } = state.agenda.last()?.kind else { return None };
+    state.stack.iter().find(|item| item.serial == serial)
+}
+
 /// The words of the permanent as it would enter: its prospective copy values, then the text changes it carries as a
 /// permanent spell (CR 400.7a, `enters_as_spell`), as every effect that changes its characteristics carries
 /// (`ops::carry_effects`), never its old copy's words twice, in the order they apply to the text it enters with

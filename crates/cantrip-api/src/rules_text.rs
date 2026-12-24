@@ -167,7 +167,8 @@ pub const LABEL_DASH: &str = " \u{2014} ";
 /// text, a mode's cost too ("• Fire — {0} — ..."). A keyword whose cost is written after a dash has no space around it
 /// ("Cycling—Pay 2 life", "Morph—Discard a Zombie card"): that cost is rules text and no label. Where a keyword ability is
 /// written before a spaced dash ("Companion — Each creature card in your starting deck is a Cat ..."), the keyword is the
-/// label and what follows the dash is rules text.
+/// label and what follows the dash is rules text. Champion is the exception: the quality it names ("Champion a Faerie — When
+/// this permanent enters, ...") is a word of the ability (CR 702.72a), so with its quality it is rules text.
 ///
 /// Of every card the engine has, each place its text or an ability's has such a dash where an ability or a mode starts, what
 /// this decides there is listed in `every_label_that_names_a_changeable_word` (the engine's `text`) where it names a word a
@@ -194,7 +195,7 @@ pub fn labels(text: &str) -> Vec<std::ops::Range<usize>> {
         let (mut at, mut before) = (start, Before::Start);
         while let Some(end) = text[at..].find(LABEL_DASH) {
             let segment = &text[at..at + end];
-            if segment.is_empty() || segment.contains(['\n', '"']) {
+            if segment.is_empty() || segment.contains(['\n', '"']) || segment.starts_with("Champion a") {
                 break;
             }
             if segment.split(|c: char| !c.is_alphabetic()).any(|w| w.eq_ignore_ascii_case("choose")) {

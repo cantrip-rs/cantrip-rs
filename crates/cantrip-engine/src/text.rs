@@ -318,6 +318,11 @@ mod tests {
             changed_text("Companion \u{2014} Each creature card in your starting deck is a Cat.", "Kaheera", cat),
             "Companion \u{2014} Each creature card in your starting deck is an Elf."
         );
+        // Champion's quality is a word of the ability (CR 702.72a), before the dash and after it.
+        assert_eq!(
+            changed_text("Champion a Cat \u{2014} When this permanent enters, sacrifice it unless you exile another Cat you control.", "Clique", cat),
+            "Champion an Elf \u{2014} When this permanent enters, sacrifice it unless you exile another Elf you control."
+        );
         assert!(labels("Flying\nWhenever a Cat attacks, draw a card.").is_empty());
         // A card's own ability text running its modes together: an ability word, its modal instruction, then each mode's name
         // after the instruction, a semicolon (and "or") or a bullet; a mode's cost after its name is rules text.
