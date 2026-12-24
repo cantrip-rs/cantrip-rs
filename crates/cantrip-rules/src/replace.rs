@@ -44,7 +44,8 @@ pub(crate) enum Origin {
     /// Rebound's exile as the spell resolves (CR 702.88a; `ZoneChange::rebound`).
     Rebound,
     /// "If it would leave the battlefield, exile it instead of putting it anywhere else": unearth's (CR 702.84a) and the
-    /// effects worded as it is (From the Catacombs), of a permanent marked so (`Obj::exile_on_leave`).
+    /// effects worded as it is (From the Catacombs), of a permanent marked so (`Obj::exile_on_leave`), and the ability an effect
+    /// gave one (`AbilityDef::ExileOnLeave`).
     Unearth,
     /// Finality counters' "if this permanent would be put into a graveyard from the battlefield, exile it instead" (CR 122.1h).
     Finality,
@@ -294,10 +295,14 @@ fn resolving_applies(z: &ZoneChange) -> bool {
     (z.adventure || z.omen || z.rebound) && resolving_to_graveyard(z)
 }
 
-/// "Exile it instead of putting it anywhere else" (CR 702.84a): a permanent marked so leaving the battlefield for any zone
-/// but exile.
+/// "Exile it instead of putting it anywhere else" (CR 702.84a): a permanent marked so, or that has the ability now
+/// (CR 613.1f), leaving the battlefield for any zone but exile.
 fn unearth_applies(cx: &Cx, z: &ZoneChange) -> bool {
-    z.from.is(ZoneKind::Battlefield) && !z.to.is(ZoneKind::Exile) && cx.s().obj(z.object).exile_on_leave
+    let has_ability = || {
+        crate::layers::exile_on_leave_given_possible(cx.cards(), cx.s())
+            && cx.chars(z.object).abilities().any(|a| matches!(cx.cards().ability(a), AbilityDef::ExileOnLeave(_)))
+    };
+    z.from.is(ZoneKind::Battlefield) && !z.to.is(ZoneKind::Exile) && (cx.s().obj(z.object).exile_on_leave || has_ability())
 }
 
 /// CR 122.1h: a permanent with a finality counter that would be put into a graveyard from the battlefield.

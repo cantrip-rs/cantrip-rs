@@ -3706,6 +3706,12 @@ pub(crate) fn absorb_given_possible(cards: &CardTable, state: &GameState) -> boo
     given_possible(cards, state, &cards.grants_absorb, |a| matches!(a, AbilityDef::Absorb(_)))
 }
 
+/// Whether an object could now have an exile replacement it was given (`AbilityDef::ExileOnLeave`, CR 613.1f). The guard of
+/// `replace::unearth_applies`' look at what a permanent leaving the battlefield has.
+pub(crate) fn exile_on_leave_given_possible(cards: &CardTable, state: &GameState) -> bool {
+    given_possible(cards, state, &cards.grants_exile_on_leave, |a| matches!(a, AbilityDef::ExileOnLeave(_)))
+}
+
 /// Whether an ability in the game could now trigger on an event of the kind `of` is about (CR 603.2): the guard of an event few
 /// cards listen for, so a game with none (nearly every one) doesn't look for what it triggers - a triggered ability being put
 /// on the stack (`Event::TriggerOnStack`, CR 603.3b), which is recorded too only while one could, and a spell or ability
@@ -3769,7 +3775,7 @@ fn listener_given_possible(cards: &CardTable, state: &GameState, of: &Listeners,
 }
 
 /// Whether an object could now have one of the abilities of kind `kind` that only a card's list to give has (`CardDef::delayed`,
-/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, none of which a card prints among its
+/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, an exile replacement, none of which a card prints among its
 /// `abilities`: a resolved effect gave one, or a static ability whose card (`grants`) lists one to give functions, or a granted
 /// static ability could give one. A static ability that lends another object's abilities lends activated and triggered ones
 /// (Koh, the Face Stealer, Marvin, Murderous Mimic), never one of these; a triggered one is `listened`'s.

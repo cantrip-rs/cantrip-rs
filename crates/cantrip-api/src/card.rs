@@ -2077,6 +2077,11 @@ pub enum AbilityDef {
     /// prevention effect of its own (CR 702.64c), whatever gave it and wherever that is now, which the core orders with the
     /// other effects that would change the damage (CR 616.1). One of a card's `delayed` list, the ones it gives.
     Absorb(AbsorbDef),
+    /// "If this [permanent] would leave the battlefield, exile it instead of putting it anywhere else" as an ability an effect
+    /// gives a permanent (CR 613.1f, 614.1a), held in the ordinary ability slots and one of a card's `delayed` list, so a later
+    /// "loses all abilities" takes it (CR 613.7): what an effect says "gains" in quotation marks (Geth, Thane of Contracts). An
+    /// effect that says so itself and gives no ability (unearth's, CR 702.84a) marks the permanent (`Game::exile_on_leave`).
+    ExileOnLeave(ExileOnLeaveDef),
     /// A static ability an effect or another static ability gives an object that makes triggered abilities trigger an additional
     /// time (CR 603.2d, 613.1f): "Equipped creature has 'If a creature dying causes a triggered ability of this creature or an
     /// emblem you own to trigger, that ability triggers an additional time.'" It is one of a card's `delayed` list
@@ -2110,6 +2115,12 @@ pub struct BandsWithOthersDef {
 #[derive(Clone, Copy)]
 pub struct AbsorbDef {
     pub n: u32,
+    pub text: &'static str,
+}
+
+/// `AbilityDef::ExileOnLeave`: a replacement effect with nothing to it but its text.
+#[derive(Clone, Copy)]
+pub struct ExileOnLeaveDef {
     pub text: &'static str,
 }
 
@@ -2163,6 +2174,7 @@ impl AbilityDef {
             AbilityDef::BlockAllowance(allowance) => allowance.text,
             AbilityDef::BandsWithOthers(bands) => bands.text,
             AbilityDef::Absorb(absorb) => absorb.text,
+            AbilityDef::ExileOnLeave(leave) => leave.text,
             AbilityDef::TriggersAgain(again) => again.text,
             AbilityDef::GrantedWay(way) => way.text,
         }
@@ -3438,6 +3450,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::BlockAllowance(allowance) => allowance.text,
         AbilityDef::BandsWithOthers(bands) => bands.text,
         AbilityDef::Absorb(absorb) => absorb.text,
+        AbilityDef::ExileOnLeave(leave) => leave.text,
         AbilityDef::TriggersAgain(again) => again.text,
         AbilityDef::GrantedWay(way) => way.text,
     }
@@ -5709,6 +5722,8 @@ pub struct CardTable {
     /// Which cards list absorb to give (`AbilityDef::Absorb` in `delayed`): what a creature was given is looked for only when one
     /// might have been.
     pub grants_absorb: Vec<bool>,
+    /// Which cards list `AbilityDef::ExileOnLeave` to give, as `grants_absorb` does.
+    pub grants_exile_on_leave: Vec<bool>,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
@@ -6411,6 +6426,7 @@ impl CardTable {
                 "{}: absorb is given from the battlefield",
                 card.name
             );
+            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_))), "{}: a printed replacement effect is in its replacements", card.name);
             // Nor the other two that are only ever given, which a card prints in `additional_triggers` and `granted_ways`
             // (`layers::given_possible` looks for them among what cards list to give).
             assert!(
@@ -6582,6 +6598,7 @@ impl CardTable {
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
         let grants_absorb: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_)))).collect();
+        let grants_exile_on_leave: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_)))).collect();
         let replaces: Vec<bool> =
             cards.iter().zip(&grants_absorb).map(|(c, &absorb)| !c.replacements.is_empty() || !c.preventions.is_empty() || absorb).collect();
         let any_replaces = replaces.iter().any(|&r| r);
@@ -6782,6 +6799,7 @@ impl CardTable {
             grants_ways,
             any_granted_ways,
             grants_absorb,
+            grants_exile_on_leave,
             trigger_on_stack,
             resolved,
             replaces,
@@ -7320,7 +7338,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
         }
     }
 
@@ -7339,7 +7357,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
         }
     }
 
