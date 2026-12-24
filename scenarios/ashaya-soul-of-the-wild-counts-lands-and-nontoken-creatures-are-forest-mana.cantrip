@@ -1,0 +1,79 @@
+# Ashaya, Soul of the Wild: its power and toughness equal the lands Bot1 controls, and nontoken creatures are Forest lands (CR 205.1b,
+# 305.6). Five Forests on turn 9 pay for Ashaya, which then counts as a land: 5 + 1 = 6. On turn 11 a sixth Forest pays for Grizzly
+# Bears with two Forests; Bears becomes a Forest land too: 6 Forests + Ashaya + Bears = 8. On turn 13 Bears taps for {G} as a Forest.
+
+[Bot1 Deck]
+Ashaya, Soul of the Wild
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 6
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 8
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Grizzly Bears.Activate(Ability: Add {G}.)
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Ashaya, Soul of the Wild.Power = 8
+Bot1.Battlefield.Ashaya, Soul of the Wild.Toughness = 8
+Bot1.Battlefield.Grizzly Bears.Tapped = true
