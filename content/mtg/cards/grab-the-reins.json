@@ -1,0 +1,6 @@
+{
+  "name": "Grab the Reins",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Until end of turn, you gain control of target creature and it gains haste.\n• Sacrifice a creature. Grab the Reins deals damage equal to that creature's power to any target.\nEntwine {2}{R} (Choose both if you pay the entwine cost.)"
+}

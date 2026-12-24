@@ -1,0 +1,51 @@
+# The first mode alone, for {3}{R}: Bot1 gains control of Bot2's Hill Giant, which has haste and attacks Bot2 for 3, and
+# Bot2 has it back when the turn ends (CR 611.2a, 514.2).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Grab the Reins
+Island x4
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Hill Giant
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grab the Reins.Cast
+Bot1.Modes(Cast without)
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Target(Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Forest; Hill Giant
+Bot2.Battlefield.Hill Giant.Keywords = (absent)
+Bot1.Battlefield = Mox Ruby

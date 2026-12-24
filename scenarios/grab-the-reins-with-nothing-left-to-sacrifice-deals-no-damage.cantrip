@@ -1,0 +1,56 @@
+# Bot2 exiles its own Hill Giant in response to the entwined spell, which still resolves for its other target (CR
+# 608.2b). Bot1 controls no creature to sacrifice, so no damage is dealt to Bot2 (20 + 3 from Swords to Plowshares).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Black Lotus
+Grab the Reins
+Island x3
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Hill Giant
+Mox Pearl
+Swords to Plowshares
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grab the Reins.Cast
+Bot1.Modes(Entwine {2}{R})
+Bot1.Modes(1; 2)
+Bot1.Target(Hill Giant)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Hill Giant
+Bot2.Life = 23
+Bot1.Graveyard = Grab the Reins; Black Lotus; Black Lotus

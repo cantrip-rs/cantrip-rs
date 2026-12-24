@@ -1,0 +1,53 @@
+# Entwine {2}{R}: {3}{R} and {2}{R} are the seven mana Bot1 has. Bot1 gains control of Bot2's Hill Giant first (CR
+# 702.42b), so it may be the creature sacrificed instead of Bot1's Memnite, and 3 damage, the Giant's power, is dealt to
+# Bot2. The card goes to its owner's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Black Lotus
+Memnite
+Grab the Reins
+Island x2
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Hill Giant
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grab the Reins.Cast
+Bot1.Modes(Entwine {2}{R})
+Bot1.Modes(1; 2)
+Bot1.Target(Hill Giant)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield = Mox Ruby; Memnite
