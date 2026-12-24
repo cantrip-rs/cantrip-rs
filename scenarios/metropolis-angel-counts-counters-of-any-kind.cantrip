@@ -1,0 +1,38 @@
+# Metropolis Angel: "Whenever you attack with one or more creatures with counters on them, draw a card." Rigo,
+# Streetwise Mentor attacks alone with its shield counter: any kind of counter will do, and Metropolis Angel need not
+# attack. Library 13 -> 12 (turn 3) -> 11.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Metropolis Angel
+Rigo, Streetwise Mentor
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Metropolis Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rigo, Streetwise Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rigo, Streetwise Mentor > Bot2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Battlefield.Rigo, Streetwise Mentor.Counters.Shield = 1
+Bot2.Life = 18
