@@ -1,0 +1,67 @@
+# Thief of Sanity: "Whenever this creature deals combat damage to a player, look at the top three cards of that player's library,
+# exile one of them face down, then put the rest into their graveyard. You may cast that card for as long as it remains exiled"
+# (CR 510.2, 406.3, 701.20e). Bot1 casts Thief of Sanity on turn 3 with three Gleemox. Bot2's top three cards at turn 5 are Jace,
+# the Mind Sculptor and two Forests. Thief hits Bot2 for 2; Bot1 exiles Jace, and the two Forests go to Bot2's graveyard, with the two
+# cards Bot2 discards at its cleanup steps (hand of eight). Bot1
+# casts Jace for {2}{U}{U} from exile using Blue, Blue, Black and Black mana (any type can be spent).
+
+[Bot1 Deck]
+Gleemox x7
+Thief of Sanity
+Swamp x20
+
+[Bot2 Deck]
+Forest x9
+Jace, the Mind Sculptor
+Forest x22
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Thief of Sanity.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Thief of Sanity > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Bot2.Life = 18
+[T5 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Exile.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Exile.Count = 0
+Bot2.Graveyard.Count = 4
+Bot2.Library.Count = 20

@@ -1,0 +1,76 @@
+# Thief of Sanity: "You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that
+# spell" (CR 609.4b, 611.2b). Thief hits Bot2 on turn 5 and Bot1 exiles Jace, the Mind Sculptor face down: Bot1 may look at it,
+# Bot2, its owner, may not (CR 406.3). On turn 6 Bot2 can't cast it, and exiles Thief of Sanity with Swords to Plowshares, which
+# ends nothing. On turn 7 Bot1 casts Jace ({2}{U}{U}) with four black mana.
+
+[Bot1 Deck]
+Gleemox x7
+Thief of Sanity
+Swamp x20
+
+[Bot2 Deck]
+Swords to Plowshares
+Plains
+Forest x7
+Jace, the Mind Sculptor
+Forest x22
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Thief of Sanity.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Thief of Sanity > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Bot2.Life = 18
+? Bot1.Sees.Bot2.FaceDownExile = Jace, the Mind Sculptor
+? Bot2.Sees.Bot2.FaceDownExile =
+[T6 Bot2.Main1]
+! Bot2.Exile.Jace, the Mind Sculptor.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Thief of Sanity)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Exile.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Thief of Sanity
+
+[Expect]
+Bot2.Life = 18
+Exile = Thief of Sanity
