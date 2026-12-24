@@ -409,6 +409,21 @@ fn artifact_creature_or_planeswalker_filter(q: &dyn Query, _: &Asker, t: Target)
     })
 }
 
+fn another_creature_or_artifact_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if permanent(q, id) && filters::another_creature_or_artifact(q, asker, id))
+}
+
+/// "Another target creature or artifact" (CR 115.1): one on the battlefield other than the ability's source. Hostage Taker prints it.
+pub const ANOTHER_CREATURE_OR_ARTIFACT: TargetSpec = target(another_creature_or_artifact_filter);
+
+fn another_creature_or_planeswalker_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if permanent(q, id) && filters::another_creature_or_planeswalker(q, asker, id))
+}
+
+/// "Another target creature or planeswalker" (CR 115.1): one on the battlefield other than the ability's source. Ertai Resurrected
+/// prints it.
+pub const ANOTHER_CREATURE_OR_PLANESWALKER: TargetSpec = target(another_creature_or_planeswalker_filter);
+
 /// "Target artifact, creature, or planeswalker" (CR 115.1, 205.2a): a permanent that is any of the three types. Bedevil and
 /// Underdark Rift print it.
 pub const ARTIFACT_CREATURE_OR_PLANESWALKER: TargetSpec = target(artifact_creature_or_planeswalker_filter);

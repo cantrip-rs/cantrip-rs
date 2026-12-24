@@ -1,15 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever you attack with one or more creatures" (CR 508.1m, 603.2c): one trigger for the declaration of attackers, which carries
-/// how many were declared, for "that many".
-fn you_attack_counting_attackers(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::AttackersDeclared { player, count } if *player == me.controller => Some(Fired { subject: Target::None, data: [*count, 0] }),
-        _ => None,
-    }
-}
 
 /// "Target player mills that many cards" (CR 701.17a, 608.2b): as many as the creatures declared.
 fn target_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -21,7 +12,7 @@ fn target_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::ATTACKERS_DECLARED, you_attack_counting_attackers),
+            when_asked(EventMask::ATTACKERS_DECLARED, triggers::you_attack_counting_attackers),
             target_player_mills_that_many,
             "Whenever you attack with one or more creatures, target player mills that many cards.",
         )

@@ -1476,6 +1476,15 @@ pub fn you_attack(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     }
 }
 
+/// "Whenever you attack" with the number of attackers as the trigger's data (`data[0]`, CR 508.1m): the controller's declaration
+/// fires once, carrying how many creatures it declared. Grand Warlord Radha and Screaming Swarm print it.
+pub fn you_attack_counting_attackers(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::AttackersDeclared { player, count } if *player == me.controller => Some(Fired { subject: Target::None, data: [*count, 0] }),
+        _ => None,
+    }
+}
+
 /// "Whenever one or more creatures attack" (CR 508.1m, 603.2c): one declaration, whatever the number of attackers and whichever
 /// player declares them, is one trigger; a declaration of no attackers is none. Duelist's Heritage and Roar of Resistance print it.
 pub fn one_or_more_creatures_attack(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
@@ -3051,6 +3060,12 @@ pub fn an_opponent_draws_their_second_card(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever a player draws their second card each turn" (CR 121.2, 603.2): any player's, the source's controller included, in any
+/// step; the trigger is about that player (`StackItem::subject`, "that player"). Ian Malcolm, Chaotician and King T'Challa print it.
+pub fn a_player_draws_their_second_card(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    Fired::about(Target::Player(crate::history::second_card_drawn_this_turn(q, event)?))
+}
+
 /// "At the beginning of your upkeep" (CR 503.1a). Dark Confidant and Court of Garenbrig print it.
 pub fn your_upkeep(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     your_step(q, me, event, Step::Upkeep)
@@ -3109,6 +3124,12 @@ pub fn your_second_main_phase(q: &dyn Query, me: &Asker, event: &Event) -> Optio
 /// controller's, one an effect added included. Neheb, the Eternal prints it.
 pub fn each_of_your_postcombat_main_phases(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     your_step(q, me, event, Step::PostcombatMain)
+}
+
+/// "At the beginning of your next main phase" (CR 505.1, 603.7b), the event of a delayed ability that triggers once: any main phase
+/// of a turn of the controller's, precombat or postcombat, one an effect added included. Pygmy Hippo prints it.
+pub fn each_of_your_main_phases(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    your_step(q, me, event, Step::PrecombatMain).or_else(|| your_step(q, me, event, Step::PostcombatMain))
 }
 
 /// "At the beginning of combat on your turn" (CR 507.1). Luminarch Aspirant and Ouroboroid print it.
@@ -4765,6 +4786,7 @@ pub const THIS_LEAVES: Trigger = when(EventMask::ZONE_CHANGE, this_leaves);
 pub const YOU_LOSE_CONTROL_OF_THIS: Trigger =
     when_asked(EventMask(EventMask::CONTROL_CHANGED.0 | EventMask::ZONE_CHANGE.0), you_lose_control_of_this);
 pub const AN_OPPONENT_DRAWS_THEIR_SECOND_CARD: Trigger = when_asked(EventMask::DREW, an_opponent_draws_their_second_card);
+pub const A_PLAYER_DRAWS_THEIR_SECOND_CARD: Trigger = when(EventMask::DREW, a_player_draws_their_second_card);
 pub const YOU_DRAW_YOUR_SECOND_CARD: Trigger = when_asked(EventMask::DREW, you_draw_your_second_card);
 pub const YOU_DRAW_YOUR_THIRD_CARD: Trigger = when_asked(EventMask::DREW, you_draw_your_third_card);
 pub const CHOSEN_PLAYERS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, chosen_players_upkeep);
@@ -4774,6 +4796,7 @@ pub const YOUR_DRAW_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_draw_
 pub const YOUR_FIRST_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_first_main_phase);
 pub const YOUR_SECOND_MAIN_PHASE: Trigger = when_asked(EventMask::STEP_BEGAN, your_second_main_phase);
 pub const EACH_OF_YOUR_POSTCOMBAT_MAIN_PHASES: Trigger = when_asked(EventMask::STEP_BEGAN, each_of_your_postcombat_main_phases);
+pub const EACH_OF_YOUR_MAIN_PHASES: Trigger = when_asked(EventMask::STEP_BEGAN, each_of_your_main_phases);
 pub const EACH_OPPONENTS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, each_opponents_upkeep);
 pub const BEGINNING_OF_YOUR_COMBAT: Trigger = when_asked(EventMask::STEP_BEGAN, beginning_of_your_combat);
 pub const YOUR_END_STEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_end_step);

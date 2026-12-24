@@ -1428,6 +1428,17 @@ pub fn has_activated_abilities_of_cards_exiled_with_it(view: &dyn LayerQuery, so
 /// then asked of the characteristics. Drana and Linvala (creatures a player other than its controller controls) and Marvin,
 /// Murderous Mimic (other-named creatures its controller controls) grant them.
 pub fn grant_activated_abilities_of_permanents(view: &dyn LayerQuery, chars: &mut Chars, from: impl Fn(ObjectId) -> bool, donates: impl Fn(&Chars) -> bool) {
+    grant_abilities_of_permanents(view, chars, from, donates, |ability| !ability.special_action);
+}
+
+/// `grant_activated_abilities_of_permanents` "except mana abilities" (CR 605.1a): each of those permanents' other activated
+/// abilities. Sharkey, Tyrant of the Shire grants them (lands a player other than its controller controls).
+pub fn grant_nonmana_activated_abilities_of_permanents(view: &dyn LayerQuery, chars: &mut Chars, from: impl Fn(ObjectId) -> bool, donates: impl Fn(&Chars) -> bool) {
+    grant_abilities_of_permanents(view, chars, from, donates, |ability| !ability.special_action && !ability.is_mana_ability());
+}
+
+/// The activated abilities `lends` accepts of each battlefield permanent `from` and `donates` accept: the two grants above.
+fn grant_abilities_of_permanents(view: &dyn LayerQuery, chars: &mut Chars, from: impl Fn(ObjectId) -> bool, donates: impl Fn(&Chars) -> bool, lends: impl Fn(&ActivatedDef) -> bool) {
     for &id in view.state().battlefield() {
         if !from(id) {
             continue;
@@ -1437,7 +1448,7 @@ pub fn grant_activated_abilities_of_permanents(view: &dyn LayerQuery, chars: &mu
             continue;
         }
         for ability in donor.abilities() {
-            if matches!(view.cards().ability(ability), AbilityDef::Activated(a) if !a.special_action) {
+            if matches!(view.cards().ability(ability), AbilityDef::Activated(a) if lends(a)) {
                 chars.grant_ability_from(ability, id);
             }
         }

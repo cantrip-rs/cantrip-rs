@@ -19,6 +19,34 @@ pub fn is_basic_land_card(q: &dyn Query, card: ObjectId) -> bool {
     chars.is(CardType::Land) && chars.supertypes.basic
 }
 
+/// "[Player] activates a mana ability of each land they control" (CR 117.2e, 605.3a). The lands are those they control
+/// as the instruction begins (CR 608.2h): one that arrives meanwhile is not among them, and one that has left is a new
+/// object (CR 400.7), no longer on the battlefield to be activated. A mana ability of each is activated once, the player
+/// choosing which land next, which of its mana abilities and its color, mode or amount (the rulings of 2004-10-04). A land
+/// whose mana ability was activated meanwhile, paying another land's mana cost with it (CR 605.3a), has had one activated,
+/// as the history says; the instruction ends once no land still owed has a mana ability that can be activated - tapped,
+/// none, a cost that can't be paid (CR 609.3). `source` is the object whose effect says so. Drain Power and Pygmy Hippo print it.
+pub fn activate_a_mana_ability_of_each_land(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(), Suspend> {
+    let lands: Vec<ObjectId> = {
+        let q: &dyn Query = g;
+        q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Land)).collect()
+    };
+    let before = g.history().all().len();
+    loop {
+        let owed: Vec<ObjectId> = {
+            let since = &g.history().all()[before..];
+            lands
+                .iter()
+                .copied()
+                .filter(|&land| !since.iter().any(|r| matches!(r.event, Event::AbilityActivated { source, .. } if source == land)))
+                .collect()
+        };
+        if g.activate_a_mana_ability_of(player, source, &owed)?.is_none() {
+            return Ok(());
+        }
+    }
+}
+
 /// The basic land types (CR 305.6), in the order they are printed: "each basic land type", "a basic land type" (Sundering Titan, Mind Bend,
 /// Boseiju, Who Endures). The words name no one type, so a text change does not touch them (CR 612.2).
 pub const BASIC_LAND_TYPES: [Subtype; 5] = [Subtype::Plains, Subtype::Island, Subtype::Swamp, Subtype::Mountain, Subtype::Forest];
