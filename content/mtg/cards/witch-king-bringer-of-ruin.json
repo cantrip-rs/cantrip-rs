@@ -1,0 +1,11 @@
+{
+  "name": "Witch-king, Bringer of Ruin",
+  "manaCost": "{4}{B}{B}",
+  "type": "Legendary Creature — Wraith Noble",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever Witch-king attacks, defending player sacrifices a creature with the least power among creatures they control.",
+  "keywords": [
+    "Flying"
+  ]
+}
