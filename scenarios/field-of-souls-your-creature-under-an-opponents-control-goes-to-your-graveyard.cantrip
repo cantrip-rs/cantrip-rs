@@ -1,0 +1,54 @@
+# Field of Souls ({2}{W}{W}): "Whenever a nontoken creature is put into your graveyard from the battlefield": the owner counts, not the
+# controller (the 2016-06-08 ruling). Bot2 has Bot1's Ornithopter by Control Magic, and Bot1 bolts it: Bot1 gets the Spirit.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Field of Souls
+Ornithopter
+Lightning Bolt
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Field of Souls.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Control Magic.Cast(Ornithopter)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Ornithopter; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Spirit Token.Token = true
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot2.Battlefield.Spirit Token = (absent)
