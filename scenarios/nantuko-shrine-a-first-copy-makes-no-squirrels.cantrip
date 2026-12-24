@@ -1,0 +1,49 @@
+# Nantuko Shrine: the Recall Bot2 casts is the first card with its name, so no graveyard holds a card with that name and X is 0.
+# While the trigger resolves the Recall is still on the stack, which is not a graveyard, so it is not counted. Bot2 makes no
+# Squirrels and no token of any kind.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Nantuko Shrine
+Island x10
+
+[Bot2 Deck]
+Island x2
+Ancestral Recall
+Ancestral Recall
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Nantuko Shrine.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 1
+? Bot1.Battlefield.Count = 7
