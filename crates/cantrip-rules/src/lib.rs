@@ -4065,6 +4065,7 @@ impl cantrip_api::Game for Cx<'_> {
             ChosenValue::Color(color) => cantrip_state::Kept::Color(color),
             ChosenValue::Number(number) => cantrip_state::Kept::Number(number),
             ChosenValue::Name(name) => cantrip_state::Kept::Name(name),
+            ChosenValue::Subtype(subtype) => cantrip_state::Kept::Subtype(subtype),
         };
         ops::remember_chosen(self, by, value);
     }
@@ -4477,6 +4478,12 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn draw_game(&mut self) {
         ops::draw_game(self);
+    }
+
+    fn give_contract(&mut self, player: PlayerId, amount: u32) {
+        // As experience (CR 122.6, 608.2).
+        let by = self.doer();
+        counters::put_on_player(self, player, counters::PlayerCounts { contract: amount, ..Default::default() }, by);
     }
 
     fn give_experience(&mut self, player: PlayerId, amount: u32) {

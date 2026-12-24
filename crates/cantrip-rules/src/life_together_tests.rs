@@ -1161,7 +1161,7 @@ fn proliferate_mixed_counter_kinds_are_prepared_together_and_replay_once() {
         initial[CounterKind::Shield as usize] = 2;
         crate::counters::put_all(&mut cx(&mut g), creature, initial, FIRST, crate::counters::How::Effect);
         crate::counters::put_on_player(&mut cx(&mut g), ACTIVE,
-            crate::counters::PlayerCounts { poison: 1, energy: 2, experience: 3, rad: 4 }, FIRST);
+            crate::counters::PlayerCounts { poison: 1, energy: 2, experience: 3, rad: 4, contract: 0 }, FIRST);
         put(&mut g, &REVIEW_TALENT, ACTIVE);
         put(&mut g, &REVIEW_TALENT, ACTIVE);
         let source = put(&mut g, &REVIEW_CLASP, ACTIVE);

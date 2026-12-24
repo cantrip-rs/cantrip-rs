@@ -744,8 +744,8 @@ impl<'a> Projector<'a> {
             energy: crate::prompt::wire(player.energy()),
             // The player's other counters, by name (CR 122.1): experience counters, which cards like Meren of Clan Nel Toth
             // count, and rad counters (CR 122.1i), which mill the player at the beginning of their precombat main phase (CR
-            // 729.1). Poison and energy are sent apart above.
-            counters: [("experience", player.experience()), ("rad", player.rad())]
+            // 729.1), and contract counters, which Miss Highwater's ability asks about. Poison and energy are sent apart above.
+            counters: [("experience", player.experience()), ("rad", player.rad()), ("contract", player.contract())]
                 .into_iter()
                 .filter(|&(_, n)| n > 0)
                 .map(|(name, n)| CounterView { name: name.to_string(), count: crate::prompt::wire(n) })

@@ -2007,6 +2007,8 @@ pub trait Game: Query {
     fn give_poison(&mut self, player: PlayerId, amount: u32);
     /// `player` gets experience counters (CR 122.1).
     fn give_experience(&mut self, player: PlayerId, amount: u32);
+    /// `player` gets contract counters (CR 122.1): nothing of the rules' own reads them.
+    fn give_contract(&mut self, player: PlayerId, amount: u32);
     /// `player` gets rad counters (CR 122.1i): at the beginning of their precombat main phase the rules' own triggered
     /// ability mills them (CR 729.1).
     fn give_rad(&mut self, player: PlayerId, amount: u32) {

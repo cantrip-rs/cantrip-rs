@@ -3704,6 +3704,8 @@ pub enum PlayerCounter {
     Experience,
     /// Rad counters (CR 122.1i, 729).
     Rad,
+    /// Contract counters (CR 122.1): Miss Highwater's.
+    Contract,
 }
 
 /// A static ability that says a player can't get counters of a kind (CR 122.1, 101.2): true for `player` and `kind`.

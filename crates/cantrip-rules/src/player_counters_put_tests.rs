@@ -104,6 +104,7 @@ fn twice(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
         c.energy *= 2;
         c.experience *= 2;
         c.rad *= 2;
+        c.contract *= 2;
     }
 }
 
@@ -387,4 +388,30 @@ fn rad_counters_are_given_together_replaced_proliferated_and_removed() {
     put(&mut g, &NO_COUNTERS, THEM);
     cantrip_api::Game::give_rad_together(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, &[(YOU, 1), (THEM, 1)]);
     assert_eq!((g.state.player(YOU).rad(), g.state.player(THEM).rad()), (1, 0), "Solemnity's ban holds for rad counters");
+}
+
+/// Contract counters go the way the other kinds do (CR 122.1): given with who gave them, doubled by a replacement of counters
+/// put on a player (CR 614.1a), proliferated (CR 701.34a), stopped by "can't get counters" (CR 101.2) and removed, and no
+/// other kind of counter changes with them.
+#[test]
+fn contract_counters_are_given_replaced_proliferated_and_removed() {
+    let mut g = game();
+    cantrip_api::Game::give_contract(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, THEM, 1);
+    assert_eq!(announced(&g), vec![(THEM, PlayerCounter::Contract, 1, 1, YOU)]);
+    let p = g.state.player(THEM);
+    assert_eq!((p.contract(), p.rad(), p.poison(), p.energy(), p.experience()), (1, 0, 0, 0, 0));
+
+    put(&mut g, &DOUBLER, YOU);
+    cantrip_api::Game::give_contract(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, THEM, 1);
+    assert_eq!(g.state.player(THEM).contract(), 3, "one doubled to two");
+    let bear = put(&mut g, &BEAR, YOU);
+    g.state.update_frame(0, |f| f.answers.push((Some(YOU), Answer::Targets(vec![Target::Player(THEM)]))));
+    assert!(ops::proliferate(&mut cx(&mut g), YOU, bear).is_ok());
+    assert_eq!(g.state.player(THEM).contract(), 5, "proliferate's one, doubled to two");
+
+    assert_eq!(cantrip_api::Game::remove_player_counters(&mut cx(&mut g), THEM, PlayerCounter::Contract, 4), 4);
+    assert_eq!((g.state.player(THEM).contract(), g.state.player(THEM).rad()), (1, 0));
+    put(&mut g, &NO_COUNTERS, THEM);
+    cantrip_api::Game::give_contract(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, THEM, 1);
+    assert_eq!(g.state.player(THEM).contract(), 1, "Solemnity's ban holds for contract counters");
 }
