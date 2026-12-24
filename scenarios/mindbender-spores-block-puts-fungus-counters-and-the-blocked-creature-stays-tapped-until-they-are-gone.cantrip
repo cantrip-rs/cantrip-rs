@@ -1,0 +1,61 @@
+# Mindbender Spores blocks Bot2's Ornithopter: four fungus counters go on the Ornithopter, which gains the untap ban and the upkeep
+# removal (CR 122.1, 613.1f). It stays tapped through Bot2's untap steps while it has a counter; each of Bot2's upkeeps takes one
+# away (CR 502.3), and the untap step after the last one untaps it.
+[Bot1 Deck]
+Black Lotus
+Mindbender Spores
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mindbender Spores.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Mindbender Spores > Bot2)
+Bot1.Attack()
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Mindbender Spores > Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter.Counters.Fungus = 4
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Counters.Fungus = 3
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T8 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T10 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T12 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Counters.Fungus = (absent)
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T14 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Counters.Fungus = (absent)
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Mindbender Spores.Power = 0
+Bot2.Life = 20
