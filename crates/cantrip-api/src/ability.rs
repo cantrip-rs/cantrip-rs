@@ -1217,6 +1217,11 @@ impl AbilityDef {
     pub const fn bushido(self, points: fn(&GameState, ObjectId) -> u32) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { bushido: Some(points), ..triggered_def(self, "only a triggered ability is a bushido ability") })
     }
+
+    /// The triggered ability of modular (CR 702.43a).
+    pub const fn modular(self) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { modular: true, ..triggered_def(self, "only a triggered ability is a modular one") })
+    }
 }
 
 // --- Spells, targets, modes ---------------------------------------------------------------------------------------

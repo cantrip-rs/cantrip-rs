@@ -1794,6 +1794,7 @@ impl TriggeredDef {
         ward: false,
         flanking: false,
         bushido: None,
+        modular: false,
         attack_option: None,
         attack_condition: None,
         cast_option: None,
@@ -2034,6 +2035,9 @@ pub struct TriggeredDef {
     /// counts "each point of bushido it has" (Takeno, Samurai General, in layer 7c) read this one number, so it is asked of
     /// the state, which both see, and of the object that has the ability.
     pub bushido: Option<fn(&GameState, ObjectId) -> u32>,
+    /// A modular ability's triggered half (CR 702.43a): "each creature you control with modular" asks whether a creature has one
+    /// (`Query::triggered_ability`), and "if a modular triggered ability would put ..." whether the ability resolving is one.
+    pub modular: bool,
     /// The optional cost to attack (CR 508.1g) this ability is linked to (CR 607.2h): enlist's (CR 702.154a-b), or "you may
     /// exert this creature as it attacks" (CR 701.43d). The static ability that offers the cost and this "when you do"
     /// ability are kept as one, so each instance of the pair offers its own cost and triggers only on its own payment (CR
