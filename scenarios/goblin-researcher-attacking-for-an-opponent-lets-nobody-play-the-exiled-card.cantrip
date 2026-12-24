@@ -1,0 +1,57 @@
+# Goblin Researcher taken by Bot2 with Act of Treason attacks Bot1 on turn 2. "You" is Bot1, whose trigger exiled the
+# Lightning Bolt, and Bot1 did not attack with it: with a red source untapped, neither player may cast the Bolt.
+
+[Bot1 Deck]
+Goblin Researcher
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Lightning Bolt
+Island x8
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Goblin Researcher)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Researcher > Bot1)
+[T2 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Exile.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Exile = Lightning Bolt
