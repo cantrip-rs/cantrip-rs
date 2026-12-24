@@ -1,0 +1,61 @@
+# Maarika, Brutal Gladiator: only excess damage dealt earlier counts. Bot1 makes Bot2's Glacial Wall 3/10 with Giant Growth and deals it 2
+# with Shock; with the 7 damage of Maarika that is 9, still no excess (CR 120.10). Nothing triggers, and Bot2 keeps its Sol Ring.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Maarika, Brutal Gladiator
+Shock
+Giant Growth
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Glacial Wall
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Maarika, Brutal Gladiator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Glacial Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Glacial Wall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Glacial Wall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Maarika, Brutal Gladiator > Bot2)
+Bot2.Block(Glacial Wall > Maarika, Brutal Gladiator)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Glacial Wall.Damage = 9
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Glacial Wall; Sol Ring; Island
+Bot2.Graveyard = Black Lotus

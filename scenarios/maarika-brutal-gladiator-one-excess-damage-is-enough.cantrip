@@ -1,0 +1,47 @@
+# Maarika, Brutal Gladiator deals 7 damage to Bot2's blocking Hover Barrier,
+# toughness 6: exactly 1 is excess (CR 120.10), and Bot2 sacrifices its Sol Ring.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Maarika, Brutal Gladiator
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Hover Barrier
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Maarika, Brutal Gladiator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Hover Barrier.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Maarika, Brutal Gladiator > Bot2)
+Bot2.Block(Hover Barrier > Maarika, Brutal Gladiator)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Island
+Bot2.Graveyard = Sol Ring; Hover Barrier; Black Lotus
