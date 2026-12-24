@@ -1,0 +1,34 @@
+# Archivist of Oghma ({1}{W}, 2/2 flash): "Whenever an opponent searches their library, you gain 1 life and draw a card." Bot1
+# casts it on turn 1 with two Gleemox (white and blue). On turn 2 Bot2 plays Evolving Wilds, sacrifices it and searches its own
+# library for a Forest. The search is an opponent's, so Bot1 gains 1 (21) and draws a card: the hand goes from four Forests to five.
+
+[Bot1 Deck]
+Gleemox x2
+Archivist of Oghma
+Forest x4
+Island x6
+
+[Bot2 Deck]
+Evolving Wilds
+Forest x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Archivist of Oghma.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Evolving Wilds.Play
+Bot2.Battlefield.Evolving Wilds.Activate
+Bot2.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Hand.Count = 5
+Bot2.Life = 20
