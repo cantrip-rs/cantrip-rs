@@ -1,0 +1,53 @@
+# Ashling's trigger targets a creature the damaged player controls, and no other player's (CR 115.1, 603.3d). Turn 7: Ashling attacks
+# Bot2, which has an Ornithopter and a Phyrexian Walker; Bot3 has a Phyrexian Walker too, which may not be chosen. Bot1 chooses the
+# Ornithopter, Bot2 sacrifices it and keeps its Walker, and Bot3 keeps its Walker. Bot2 takes 4 (20 down to 16).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Ashling, the Extinguisher
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Forest x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ashling, the Extinguisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Ashling, the Extinguisher > Bot2)
+! Bot1.Target(Bot3.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Phyrexian Walker
+Bot3.Battlefield = Phyrexian Walker

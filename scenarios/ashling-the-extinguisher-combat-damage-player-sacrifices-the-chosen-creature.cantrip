@@ -1,0 +1,43 @@
+# Ashling, the Extinguisher (4/4): "choose target creature that player controls. The player sacrifices that creature." Cast on turn 3
+# with Black Lotus, Mox Jet and a Swamp (BBB and B paid, 4 mana), attacking on turn 5 into Bot2's Phyrexian Walker and Ornithopter.
+# Bot2 takes 4 (20 down to 16), and the trigger's target is the Walker Bot1 chooses; Bot2 sacrifices it and keeps the Ornithopter.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Ashling, the Extinguisher
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ashling, the Extinguisher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Ashling, the Extinguisher > Bot2)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Phyrexian Walker
