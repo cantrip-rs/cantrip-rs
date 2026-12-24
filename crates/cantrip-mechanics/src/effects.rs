@@ -2608,6 +2608,13 @@ pub fn become_monarch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     Ok(())
 }
 
+/// "You get an experience counter" (CR 122.1) for the ability's controller: a counter on the player, so it stays when the permanent
+/// that gave it leaves. Meren of Clan Nel Toth and Katara, Waterbending Master print it.
+pub fn get_an_experience_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.give_experience(item.controller, 1);
+    Ok(())
+}
+
 /// "You take the initiative" (CR 727.2). Passageway Seer and Seasoned Dungeoneer print it.
 pub fn take_the_initiative(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.take_initiative(item.controller);
