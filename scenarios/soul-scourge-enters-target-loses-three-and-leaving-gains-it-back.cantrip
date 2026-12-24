@@ -1,0 +1,72 @@
+# Soul Scourge ({4}{B}) is refused with four mana and no black (Mana: short), then cast for exactly {4}{B} (Sol Ring, Swamp, Mox Jet, Forest). Its enters trigger makes Bot2 lose 3 (20 -> 17), and when Bolt kills the Scourge on turn 6, "that player" (the targeted Bot2) gains 3 back (17 -> 20) (CR 607.1, 119.3).
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Jet
+Soul Scourge
+Swamp
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Mountain x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Soul Scourge.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Soul Scourge.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soul Scourge)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard.Soul Scourge.Power = 3

@@ -1,0 +1,63 @@
+# Soul Scourge (3/2 flyer) blocks Bot2's Ornithopter (flyer, 0 power). Only flying lets it block a flyer. Soul Scourge's enter trigger makes Bot2 lose 3 (20 -> 17); Bot1 stays at 20 and the Scourge survives.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Jet
+Soul Scourge
+Swamp
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Soul Scourge.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Soul Scourge.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Soul Scourge > Ornithopter)
+[T6 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Soul Scourge.Power = 3
