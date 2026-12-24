@@ -1155,7 +1155,8 @@ pub struct Copiable {
     /// (CR 707.9d).
     pub colors: Option<ColorSet>,
     /// "Except it's 4/4" (CR 707.9b, 707.9d): its power and toughness, whatever the copied card has or defines, when
-    /// `stated` has `STATED_PT` (`pt`), and 0/0 otherwise.
+    /// `stated` has `STATED_PT` (`pt`), and 0/0 otherwise. With `STATED_SOURCE`, no exception but the object its text names
+    /// (`source_named`), which values with a stated power and toughness never need: the ability that reads it is left behind.
     pub stated_pt: (i32, i32),
     /// "Except its name is X" (CR 707.9b): its name, whatever the copied card is called.
     pub name: Option<&'static str>,
@@ -1290,6 +1291,8 @@ impl Copiable {
     /// (`over_both_faces`). Said of them, never worked out from the card they name: an object may be a copy of one of its own
     /// faces (a Delver of Secrets Mirrorweave made a copy of another), and both its faces are then that face (CR 707.8a).
     pub const STATED_COPY_EFFECT: u16 = 1 << 12;
+    /// `stated_pt` holds the object the text names (`naming_source`), and no power and toughness.
+    pub const STATED_SOURCE: u16 = 1 << 13;
     /// The bits that are no exception.
     const STATED_FACES: u16 = Copiable::STATED_BACK_UP | Copiable::STATED_OWN_FACES | Copiable::STATED_FACES_OF | Copiable::STATED_COPY_EFFECT;
 
@@ -1381,6 +1384,23 @@ impl Copiable {
     pub fn named(mut self, name: &'static str) -> Copiable {
         self.name = Some(name);
         self
+    }
+
+    /// These values, of a token whose text gives it its power and toughness by the source of the ability that makes it, named
+    /// there by its card's name: "the number of slime counters on Gutter Grime" is on `object`, the Gutter Grime that made the
+    /// Ooze, and on no other (`source_named`). Copiable, as the text is, so a copy of that Ooze reads the same Gutter Grime
+    /// (CR 201.5a). With a power and toughness already stated the ability is not there to read it (CR 707.9d): no change.
+    pub fn naming_source(mut self, object: ObjectId) -> Copiable {
+        if self.pt().is_none() {
+            self.stated |= Copiable::STATED_SOURCE;
+            self.stated_pt = (object.0 as i32, 0);
+        }
+        self
+    }
+
+    /// The object whose name these values' power- and toughness-defining text says (`naming_source`), if it says one.
+    pub fn source_named(&self) -> Option<ObjectId> {
+        (self.stated & Copiable::STATED_SOURCE != 0).then_some(ObjectId(self.stated_pt.0 as u32))
     }
 
     /// Whether any exception is stated: a copy with none is the card itself.
@@ -1571,7 +1591,7 @@ impl Copiable {
 
     /// "Except it's [power]/[toughness]."
     pub fn sized(mut self, power: i32, toughness: i32) -> Copiable {
-        self.stated |= Copiable::STATED_PT;
+        self.stated = self.stated & !Copiable::STATED_SOURCE | Copiable::STATED_PT;
         self.stated_pt = (power, toughness);
         self.exclude_cdas(CdaExclusions::PT)
     }
@@ -5391,6 +5411,12 @@ mod copiable_tests {
         assert_eq!(again.nonlegendary().legendary_stated(), Some(false));
         // A stated power and toughness, and the faces of a double-faced object (no exception, CR 707.8a), read back.
         assert_eq!((plain.pt(), plain.sized(4, -1).pt()), (None, Some((4, -1))));
+        // The object a text names has their place: a stated power and toughness leaves the ability that reads it behind.
+        let ooze = plain.naming_source(ObjectId(u32::MAX - 1));
+        assert!(ooze.has_exceptions() && ooze.pt().is_none() && plain.source_named().is_none());
+        assert_eq!(ooze.source_named(), Some(ObjectId(u32::MAX - 1)));
+        assert_eq!((ooze.sized(4, -1).pt(), ooze.sized(4, -1).source_named()), (Some((4, -1)), None));
+        assert_eq!(plain.sized(4, -1).naming_source(ObjectId(3)), plain.sized(4, -1));
         let faces = plain.from_faces(Some(CardId(7)), true);
         assert!(!faces.has_exceptions() && faces.back_up() && !faces.is_own_faces());
         assert_eq!((faces.faces(), faces.from_faces(None, true).faces()), (Some(CardId(7)), None));
