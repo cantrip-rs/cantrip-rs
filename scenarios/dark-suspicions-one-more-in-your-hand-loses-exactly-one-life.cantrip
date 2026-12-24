@@ -1,0 +1,36 @@
+# Dark Suspicions: "that player loses X life, where X is the number of cards in that player's hand minus the number of cards in your hand."
+# X = 1 exactly (CR 119.3). Turn 2: Bot2's upkeep sees 7 against Bot1's 5, so 2 (20 to 18); Bot2 then plays its Island. Bot3's turn-3
+# upkeep also sees 7 against 5, so 2 (20 to 18). Bot1 draws on turn 4 to 6 cards. Bot2's turn-5 upkeep sees 7 (its draw of turn 2 less its
+# Island), so X = 7 - 6 = 1: Bot2 loses exactly 1, 18 to 17.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Dark Suspicions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Suspicions.Cast
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+? Bot3.Life = 18
+[T5 Bot2.Main1]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 18
+Stack.Count = 0

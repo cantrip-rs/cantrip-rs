@@ -1,0 +1,33 @@
+# Dark Suspicions: "At the beginning of each opponent's upkeep, that player loses X life, where X is the number of cards in that
+# player's hand minus the number of cards in your hand." Bot1 draws on turn one and casts Dark Suspicions from Black Lotus (BBB)
+# and a Swamp, leaving 5 cards in hand. Bot2's upkeep on turn two sees 7 cards (before its draw), so it loses 7 - 5 = 2 (20 to 18).
+# Bot3's upkeep on turn three also sees 7 cards and loses 2 (20 to 18). Bot1's own upkeep never triggers it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Dark Suspicions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Suspicions.Cast
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+[T3 Bot3.Main1]
+? Bot3.Life = 18
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Stack.Count = 0
