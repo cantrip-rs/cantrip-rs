@@ -1212,6 +1212,17 @@ pub static WALL_0_4_DEFENDER: CardDef = CardDef {
     ..token!(Wall)
 };
 
+/// The 0/2 colorless Wall artifact creature token with defender (CR 111.4). Basalt Golem makes it when its blocker is sacrificed.
+pub static WALL_0_2_ARTIFACT_DEFENDER: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(0),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Defender]),
+    text: "Defender",
+    ..token!(Wall)
+};
+
 /// The 1/1 white Soldier creature token. Hero of Bladehold, Elspeth, Storm Slayer and Torsten, Founder of Benalia make
 /// it. (Third Path Iconoclast's is an artifact Soldier of the same name.)
 pub static SOLDIER: CardDef = CardDef {
