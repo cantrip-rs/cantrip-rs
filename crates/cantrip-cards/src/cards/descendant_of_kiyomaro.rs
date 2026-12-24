@@ -17,7 +17,9 @@ fn itself_while_more_cards_in_hand_than_each_opponent(q: &dyn LayerQuery, source
 }
 
 pub static CARD: CardDef = CardDef {
-    delayed: &[triggered(THIS_DEALS_COMBAT_DAMAGE, effects::gain_life_amount::<3>, "Whenever this creature deals combat damage, you gain 3 life.")],
+    // Once for the damage it deals at one time, however many creatures it is dealt to (CR 510.2, 603.2c).
+    delayed: &[triggered(THIS_DEALS_COMBAT_DAMAGE, effects::gain_life_amount::<3>, "Whenever this creature deals combat damage, you gain 3 life.")
+        .once_per_batch()],
     statics: &[
         static_ability(
             Layer::Ability,
