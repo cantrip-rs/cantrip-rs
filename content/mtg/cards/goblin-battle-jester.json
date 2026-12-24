@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Battle Jester",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a red spell, target creature can't block this turn."
+}
