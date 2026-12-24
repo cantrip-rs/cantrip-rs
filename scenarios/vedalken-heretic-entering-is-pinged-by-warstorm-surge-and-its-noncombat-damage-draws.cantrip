@@ -1,0 +1,55 @@
+# Vedalken Heretic ({G}{U} 1/1): "Whenever this creature deals damage to an opponent, you may draw a card" (CR 120.2, 603.2, 121.1).
+# Its damage here is noncombat: Warstorm Surge (cast on turn 1 for {5}{R} from Black Lotus red plus three moxen, the pool empty after)
+# makes the entering Heretic deal its power, 1, to any target (CR 120.2b, 603.2); the Heretic is the source (ruling 2011-09-22), so
+# Bot2 takes 1 (19) with no combat, and Bot1 accepts the draw (CR 603.5). Turn 3: Forest (turn 1) and Island (turn 3) pay {G}{U}.
+# Hand: 7 - Forest - Lotus - Ruby - Pearl - Jet - Warstorm = 1 (Heretic); turn-3 draw Island = 2; Island played = 1; Heretic cast = 0;
+# accepted draw = 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Warstorm Surge
+Forest
+Vedalken Heretic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Warstorm Surge.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vedalken Heretic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Life = 19
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Vedalken Heretic.Damage = 0

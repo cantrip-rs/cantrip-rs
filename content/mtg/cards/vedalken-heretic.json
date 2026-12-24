@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Heretic",
+  "manaCost": "{G}{U}",
+  "type": "Creature — Vedalken Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals damage to an opponent, you may draw a card."
+}
