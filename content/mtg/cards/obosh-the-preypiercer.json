@@ -1,0 +1,8 @@
+{
+  "name": "Obosh, the Preypiercer",
+  "manaCost": "{3}{B/R}{B/R}",
+  "type": "Legendary Creature — Hellion Horror",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Companion — Your starting deck contains only cards with odd mana values and land cards. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\nIf a source you control with an odd mana value would deal damage to a permanent or player, it deals double that damage to that permanent or player instead."
+}

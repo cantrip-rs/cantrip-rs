@@ -1,0 +1,85 @@
+# Obosh, the Preypiercer doubles only damage from a source its controller controls. Bot2's Vodalian Illusionist (mana value 3, odd;
+# 2/2) is cast on turn 6 and attacks Bot1 on turn 10, after Obosh is out on turn 9. Bot1 takes 2, not 4: 20 to 18. A doubling that
+# ignored who controls the source would deal 4 (20 to 16).
+
+[Bot1 Deck]
+Plains
+Plains
+Blink Dog
+Obosh, the Preypiercer
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Vodalian Illusionist
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Vodalian Illusionist.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Obosh, the Preypiercer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Attack(Vodalian Illusionist > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+
+[Expect]
+Turn = 10
+Bot1.Life = 18

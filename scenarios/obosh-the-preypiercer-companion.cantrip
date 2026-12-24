@@ -1,0 +1,17 @@
+# Obosh, the Preypiercer can be chosen as companion when every card of the starting deck has an odd mana value or is a land: Savannah
+# Lions (one) and lands, whose mana value is zero, so only the land type lets them in (CR 702.139a, 202.3).
+
+[Bot1 Deck]
+Savannah Lions
+Plains x20
+
+[Bot1 Companion]
+Obosh, the Preypiercer
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+
+[Expect]
+Bot1.Companion = Obosh, the Preypiercer

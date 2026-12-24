@@ -1,0 +1,18 @@
+# One card with an even mana value that is not a land in the starting deck (Grizzly Bears, two) breaks Obosh's condition, so Obosh is
+# not Bot1's companion (CR 702.139a).
+
+[Bot1 Deck]
+Savannah Lions
+Grizzly Bears
+Plains x20
+
+[Bot1 Companion]
+Obosh, the Preypiercer
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+
+[Expect]
+Bot1.Companion =
