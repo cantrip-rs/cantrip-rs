@@ -4606,6 +4606,18 @@ pub fn may_cast_first_target_exiling_it_paying_costs(g: &mut dyn Game, item: &St
     may_cast_first_target(g, item, None, false, ExileInstead::Spell)
 }
 
+/// "You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile
+/// it instead": a permission to cast the first target (CR 601.3), for its costs - its mana cost or an alternative cost, which this is
+/// not (the rulings on Jace: it does not give the card flashback) - with the replacement of its move to the graveyard alone: returned
+/// to a hand or put into a library, it goes there (CR 614.1a, `ExileInstead`). Jace, Telepath Unbound and Vohar, Vodalian Desecrator
+/// print it.
+pub fn may_cast_first_target_this_turn_then_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(card) = crate::targets::object(g, item, 0) {
+        g.allow_play(card, item.controller, PlayGrant { expiry: Expiry::EndOfTurn, exile_instead: ExileInstead::Spell, ..PlayGrant::CAST });
+    }
+    Ok(())
+}
+
 /// "You may cast [the target card]" as the ability resolves, whatever the timing restrictions of its types (CR 608.2g): the
 /// first target is cast if its controller says yes, asked about that card by name, and it can be cast; the way is chosen for a card that has several (CR 716.3,
 /// 721.3), and a cast that cannot be paid for is given up (CR 734.1). `instead` is the cost paid in place of its own (`None`:
