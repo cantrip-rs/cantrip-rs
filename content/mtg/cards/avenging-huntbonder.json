@@ -1,0 +1,11 @@
+{
+  "name": "Avenging Huntbonder",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Double strike\nWhenever this creature attacks, put a double strike counter on another target attacking creature.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
