@@ -2428,6 +2428,18 @@ pub fn scry(g: &mut dyn Game, item: &StackItem, n: usize) -> Result<(), Suspend>
     crate::scry(g, item.controller, item.object, n)
 }
 
+/// "Scry N, then reveal the top card of your library" (CR 701.22, 701.20a) for the ability's controller: the scry is done in full
+/// (CR 608.2c), then the card on top is revealed and returned for the ability to act on. An empty library reveals nothing, so
+/// the result is `None`. Putrid Cyclops (scry one), Llanowar Empath (scry two) and Sifter Wurm
+/// (scry three) print it.
+pub fn scry_then_reveal_top<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<Option<ObjectId>, Suspend> {
+    scry(g, item, N)?;
+    g.end_sentence();
+    let Some(&top) = crate::top_of_library(g, item.controller, 1).first() else { return Ok(None) };
+    g.reveal(item.controller, &[top]);
+    Ok(Some(top))
+}
+
 /// "Scry N, then draw a card" (CR 701.22, 121.1): the scry is done in full, then the card is drawn. Opt, Preordain, Omen of the Sea,
 /// The Legend of Kuruk's chapters and the Shard token print it.
 pub fn scry_then_draw<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
