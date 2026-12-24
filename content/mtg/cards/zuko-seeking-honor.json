@@ -1,0 +1,8 @@
+{
+  "name": "Zuko, Seeking Honor",
+  "manaCost": "{2}{B/R}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\nWhenever you cast a noncreature spell, Zuko gains first strike until end of turn.\nWhenever Zuko deals combat damage to a player, put a +1/+1 counter on him."
+}
