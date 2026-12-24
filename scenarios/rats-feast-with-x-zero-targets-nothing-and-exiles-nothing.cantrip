@@ -1,0 +1,35 @@
+# Rats' Feast with X=0: no target is announced, so nothing is exiled. Tome Scour's five milled Islands stay in Bot2's graveyard, and
+# Rats' Feast itself goes to your graveyard along with Tome Scour.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island
+Tome Scour
+Rats' Feast
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rats' Feast.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 5
+Bot1.Graveyard.Count = 2

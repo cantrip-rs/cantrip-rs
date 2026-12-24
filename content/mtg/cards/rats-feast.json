@@ -1,0 +1,6 @@
+{
+  "name": "Rats' Feast",
+  "manaCost": "{X}{B}",
+  "type": "Sorcery",
+  "oracleText": "Exile X target cards from a single graveyard."
+}
