@@ -10,12 +10,6 @@ fn legendary_creature_with_mana_value_four_or_more_enters(q: &dyn Query, me: &As
     q.chars(creature).supertypes.legendary.then_some(fired)
 }
 
-/// "Create two 1/1 white Human Soldier creature tokens" (CR 111.1): both made together under the trigger's controller.
-fn create_two_human_soldiers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::HUMAN_SOLDIER, 2)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -25,7 +19,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             YOUR_END_STEP,
-            create_two_human_soldiers,
+            tokens::create_human_soldiers::<2>,
             "At the beginning of your end step, if you're the monarch, create two 1/1 white Human Soldier creature tokens.",
         )
         .condition(monarch::you_are_the_monarch),

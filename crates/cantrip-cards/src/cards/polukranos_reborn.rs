@@ -31,10 +31,7 @@ fn hydra_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 /// "Create a 3/3 green and white Phyrexian Hydra creature token with reach and a 3/3 green and white Phyrexian Hydra
 /// creature token with lifelink": one instruction, so the two enter together (CR 101.4).
 fn create_hydras(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let reach = g.card_id(&HYDRA_REACH);
-    let lifelink = g.card_id(&HYDRA_LIFELINK);
-    g.create_tokens_together(&[(reach, item.controller), (lifelink, item.controller)])?;
-    Ok(())
+    cantrip_mechanics::tokens::create_one_of_each(g, item, &[&HYDRA_REACH, &HYDRA_LIFELINK])
 }
 
 pub static BACK: CardDef = CardDef {

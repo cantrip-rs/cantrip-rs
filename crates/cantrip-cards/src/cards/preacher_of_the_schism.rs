@@ -10,17 +10,11 @@ fn attacks_while_you_have_most_life(q: &dyn Query, me: &Asker, event: &Event) ->
     }
 }
 
-/// "Create a 1/1 white Vampire creature token with lifelink."
-fn create_vampire(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::VAMPIRE_LIFELINK, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::ATTACKS, triggers::this_attacks_the_player_with_the_most_life),
-            create_vampire,
+            tokens::create_a_vampire_lifelink,
             "Whenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.",
         ),
         triggered(

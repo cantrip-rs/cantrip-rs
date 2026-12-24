@@ -4,16 +4,6 @@ use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::{choose, tokens};
 use cantrip_oracle as oracle;
 
-/// The 1/1 black and green Worm creature token.
-pub static WORM: CardDef = CardDef {
-    // Black (bit 2) and green (bit 4).
-    colors: Some(ColorSet(0b10100)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Worm)
-};
-
 /// "Mill four cards, then you may put a creature or land card from among the milled cards on top of your library" (CR 701.17,
 /// 401.3): the cards are found where they went (a graveyard, or exile by a replacement effect), each judged by the types it has
 /// there; choosing none declines.
@@ -35,7 +25,7 @@ fn land_card(q: &dyn Query, _: &Asker, card: ObjectId) -> bool {
 fn worms_for_lands_in_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
     let lands = g.state().zone(Zone::graveyard(player)).iter().filter(|&&c| g.chars(c).is(CardType::Land)).count() as u32;
-    tokens::create(g, player, &WORM, lands)?;
+    tokens::create(g, player, &tokens::BLACK_AND_GREEN_WORM, lands)?;
     Ok(())
 }
 
@@ -55,4 +45,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::LLUWEN_IMPERFECT_NATURALIST
 };
 
-pub static EXTRA: &[&CardDef] = &[&WORM];
+pub static EXTRA: &[&CardDef] = &[&tokens::BLACK_AND_GREEN_WORM];
