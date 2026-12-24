@@ -1,0 +1,43 @@
+# Evolutionary Escalation's first target must be a creature Bot1 controls. Bot1 is refused Bot2's Memnite for that slot, then
+# picks its own Memnite; the opponent's slot has one legal choice. The counters go to the two chosen creatures only.
+[Bot1 Deck]
+Forest
+Mox Pearl
+Memnite
+Memnite
+Evolutionary Escalation
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Evolutionary Escalation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
