@@ -1,0 +1,61 @@
+# Changeling Hero costs {4}{W}: five mana without white do not cast it. It champions a creature (CR 702.72a): a Mox is no creature,
+# and the Hero is not "another" creature; Bot1 chooses Memnite over Ornithopter. Its four combat damage gains Bot1 four life
+# (CR 702.15b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Ornithopter
+Changeling Hero
+Mox Pearl
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Changeling Hero.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Changeling Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Changeling Hero)
+Bot1.Choose(Memnite)
+? Exile = Memnite
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Changeling Hero > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 24
+Bot2.Life = 16
+Exile = Memnite
+Bot1.Battlefield.Ornithopter.Toughness = 2

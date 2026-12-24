@@ -1,0 +1,92 @@
+# Champion's two abilities are separate (CR 702.72a). Bot2 returns Changeling Hero to its owner's hand with the enters ability on
+# the stack: the leaves ability resolves first and finds nothing exiled. The enters ability still lets Bot1 exile Memnite, and
+# nothing gives it back. Cast again, the Hero is a new object (CR 400.7) that exiles Ornithopter: when it leaves, only
+# Ornithopter returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Memnite
+Ornithopter
+Changeling Hero
+Island
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Unsummon
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Hero.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Changeling Hero)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile =
+? Bot1.Hand.Changeling Hero.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Memnite)
+? Exile = Memnite
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Ornithopter)
+? Exile = Memnite; Ornithopter
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Changeling Hero)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Turn = 5
+Exile = Memnite
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite = (absent)

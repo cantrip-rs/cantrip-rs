@@ -1,0 +1,61 @@
+# Bot2 takes Changeling Hero with Control Magic and then exiles it. The leaves ability is Bot2's now, but Memnite returns under the
+# control of its owner, Bot1 (CR 702.72a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Changeling Hero
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Control Magic
+Mox Pearl
+Swords to Plowshares
+Mox Sapphire
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Changeling Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Memnite)
+? Exile = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Changeling Hero)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Changeling Hero.Power = 4
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Changeling Hero)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+
+[Expect]
+Turn = 2
+Exile = Changeling Hero
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)

@@ -1,0 +1,58 @@
+# A token exiled to champion ceases to exist (CR 111.7), so nothing returns when Changeling Hero leaves. One of the two Goblin
+# tokens is exiled; the other is all Bot1 has once Bot2 exiles the Hero.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dragon Fodder
+Changeling Hero
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Changeling Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Goblin Token)
+? Exile =
+? Bot1.Battlefield.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Changeling Hero)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+
+[Expect]
+Turn = 2
+Exile = Changeling Hero
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Goblin Token.Power = 1
