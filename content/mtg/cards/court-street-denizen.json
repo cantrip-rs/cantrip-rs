@@ -1,0 +1,8 @@
+{
+  "name": "Court Street Denizen",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another white creature you control enters, tap target creature an opponent controls."
+}
