@@ -1,0 +1,48 @@
+# Arcane Heist can target a sorcery in an opponent's graveyard: Bot1 casts Bot2's Divination for nothing, as a sorcery though the stack isn't
+# empty (CR 608.2g, 118.9), and draws the two cards. The Divination is exiled instead of being put into Bot2's graveyard (CR 614.1a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Arcane Heist
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Divination
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Heist.Cast(Bot2.Graveyard.Divination)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Arcane Heist; Divination
+# Seven, four of them played on turn 1; one drawn, the Island and Arcane Heist played; two from the Divination.
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
+# The Island is Bot2's own discard at the end of turn 2.
+Bot2.Graveyard = Island; Black Lotus

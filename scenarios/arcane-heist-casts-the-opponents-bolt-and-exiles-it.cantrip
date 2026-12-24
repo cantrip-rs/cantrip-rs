@@ -1,0 +1,44 @@
+# Arcane Heist: the caster may cast target instant from an opponent's graveyard without paying its mana cost; if it would go to the graveyard it is exiled instead (CR 608.2g, 118.9, 614.1a).
+# Bot2's Lightning Bolt goes to Bot2's graveyard on turn 2. On turn 3 Bot1 casts Arcane Heist, then casts the Bolt at Bot2.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Arcane Heist
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Heist.Cast(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Exile = Arcane Heist; Lightning Bolt
+Bot2.Graveyard.Count = 0
+Bot2.Life = 17

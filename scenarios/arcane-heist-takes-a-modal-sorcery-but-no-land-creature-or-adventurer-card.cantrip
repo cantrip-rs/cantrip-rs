@@ -1,0 +1,54 @@
+# Arcane Heist's target is an instant or sorcery card in an opponent's graveyard (CR 115.1). In a graveyard a card has only the characteristics
+# of its front face or its normal ones: Bala Ged Recovery, a sorcery with a land on its back, is a sorcery card (CR 712.6a), and Brazen Borrower,
+# whose Adventure is an instant, is only a creature card (CR 716.4). Neither they nor a land, nor the sorcery in Bot1's own graveyard, can be
+# targeted. Cast for nothing, Bala Ged Recovery reads "your graveyard" as Bot1's, who casts it, and is exiled as it leaves the stack.
+# Maddening Cacophony mills Bot2's eight cards on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Memnite
+Maddening Cacophony
+Arcane Heist
+Island
+Island x20
+
+[Bot2 Deck]
+Island x7
+Bala Ged Recovery
+Brazen Borrower
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maddening Cacophony.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Arcane Heist.Cast(Bot2.Graveyard.Island)
+! Bot1.Hand.Arcane Heist.Cast(Bot2.Graveyard.Memnite)
+! Bot1.Hand.Arcane Heist.Cast(Bot2.Graveyard.Brazen Borrower)
+! Bot1.Hand.Arcane Heist.Cast(Bot1.Graveyard.Maddening Cacophony)
+Bot1.Hand.Arcane Heist.Cast(Bot2.Graveyard.Bala Ged Recovery)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Arcane Heist; Bala Ged Recovery
+Bot1.Graveyard = Maddening Cacophony
+Bot1.Hand = Black Lotus; Island; Island
