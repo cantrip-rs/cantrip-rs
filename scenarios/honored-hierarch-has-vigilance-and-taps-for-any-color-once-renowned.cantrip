@@ -1,0 +1,51 @@
+# Honored Hierarch: "As long as this creature is renowned, it has vigilance and '{T}: Add one mana of any color.'" On turn 3
+# it has neither: it has no ability to activate, and its attack taps it. It becomes renowned; on turn 5 it attacks without
+# tapping and then makes {U}, and with one Island casts a Turn to Frog on itself: it loses both (CR 613.1f), and is renowned
+# all the same. On turn 7 it has them again.
+
+[Bot1 Deck]
+Forest
+Honored Hierarch
+Turn to Frog
+Island
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Honored Hierarch.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Honored Hierarch.SummoningSick = false
+? Bot1.Battlefield.Honored Hierarch.Keywords = (absent)
+! Bot1.Battlefield.Honored Hierarch.Activate
+Bot1.Attack(Honored Hierarch > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Honored Hierarch.Renowned = true
+? Bot1.Battlefield.Honored Hierarch.Tapped = true
+? Bot1.Battlefield.Honored Hierarch.Keywords = Vigilance
+[T5 Bot1.Main1]
+Bot1.Attack(Honored Hierarch > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Honored Hierarch.Tapped = false
+Bot1.Battlefield.Honored Hierarch.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Honored Hierarch.Tapped = true
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Turn to Frog.Cast(Honored Hierarch)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Honored Hierarch.Keywords = (absent)
+? Bot1.Battlefield.Honored Hierarch.Renowned = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Honored Hierarch.Keywords = Vigilance
+Bot1.Battlefield.Honored Hierarch.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Honored Hierarch.Counters.PlusOnePlusOne = 1
