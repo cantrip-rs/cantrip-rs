@@ -1,0 +1,11 @@
+{
+  "name": "Boreas Charger",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Pegasus",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature leaves the battlefield, choose an opponent who controls more lands than you. Search your library for a number of Plains cards equal to the difference, reveal those cards, put one of them onto the battlefield tapped and the rest into your hand, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
