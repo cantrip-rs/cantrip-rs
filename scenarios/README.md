@@ -889,6 +889,7 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.ProtectionFromMulticolored`, `true` for protection from multicolored (Soldier of the Pantheon) and
   absent otherwise
 - `BotN.Battlefield.<Name>.Solved`, `true` for a solved permanent (a Case, CR 720.3b) and absent otherwise
+- `BotN.Battlefield.<Name>.Renowned`, `true` for a renowned permanent (CR 702.112b) and absent otherwise
 - `BotN.Battlefield.<Name>.Suspected`, `true` for a suspected permanent (CR 701.60b) and absent otherwise
 - `BotN.Battlefield.<Name>.RingBearer`, `true` for its controller's Ring-bearer (CR 701.54b) and absent otherwise
 - `BotN.Battlefield.<Name>.PairedWith` (`Grizzly Bears`), the creature a creature is paired with by soulbond (CR 702.95b),

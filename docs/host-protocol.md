@@ -716,3 +716,7 @@ are unchanged.
 
 Protocol 268 adds the mana spend filter `ArtifactOrCreatureSpells` (47; CR 106.6), for Geosurge. Prior filter values are
 unchanged.
+
+**Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
+kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
+been removed, or never put on it. The card says RENOWNED.

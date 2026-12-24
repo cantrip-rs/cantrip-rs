@@ -424,6 +424,8 @@ pub enum Event {
     Monstrous { permanent: ObjectId },
     /// A Case became solved (CR 720.3a-b): it was not solved before.
     Solved { permanent: ObjectId },
+    /// A permanent became renowned (CR 702.112a): it was not renowned before (CR 702.112c).
+    Renowned { permanent: ObjectId },
     /// A permanent became suspected (CR 701.60a): it was not suspected before (CR 701.60d).
     Suspected { permanent: ObjectId },
     /// A player chose a creature as their Ring-bearer (CR 701.54a) as the Ring tempted them: "whenever you choose a creature
@@ -1022,6 +1024,7 @@ impl Event {
             | Event::TappedForMana { permanent, .. }
             | Event::Monstrous { permanent }
             | Event::Solved { permanent }
+            | Event::Renowned { permanent }
             | Event::Suspected { permanent }
             | Event::EnteredFaceDown { permanent, .. }
             | Event::Entered { permanent, .. }
@@ -1194,6 +1197,8 @@ impl EventMask {
     pub const DAY_NIGHT_CHANGED: EventMask = EventMask(1 << 84);
     /// A player clashed (CR 701.30).
     pub const CLASHED: EventMask = EventMask(1 << 85);
+    /// A permanent became renowned (CR 702.112a).
+    pub const RENOWNED: EventMask = EventMask(1 << 90);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
     /// A permanent phased in (CR 702.26c): what "when [it] phases in" triggers on.
@@ -1276,6 +1281,7 @@ impl EventMask {
             Event::BecameBlocked { .. } => EventMask::BECAME_BLOCKED,
             Event::Monstrous { .. } => EventMask::MONSTROUS,
             Event::Solved { .. } => EventMask::SOLVED,
+            Event::Renowned { .. } => EventMask::RENOWNED,
             Event::Suspected { .. } => EventMask::SUSPECTED,
             Event::RingTempted { .. } => EventMask::RING_TEMPTED,
             Event::RingBearerChosen { .. } => EventMask::RING_BEARER_CHOSEN,

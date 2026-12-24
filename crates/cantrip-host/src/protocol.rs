@@ -671,6 +671,9 @@ pub struct ObjectView {
     pub prototyped: bool,
     /// A permanent with the solved designation (CR 720.3b): a Case whose "To solve" ability has made it solved.
     pub solved: bool,
+    /// A renowned permanent (CR 702.112b): its renown ability has made it so, and it stays so until it leaves the battlefield.
+    #[serde(default)]
+    pub renowned: bool,
     /// A suspected permanent (CR 701.60b): it has menace and "This creature can't block" while it is.
     pub suspected: bool,
     /// A Ring-bearer (CR 701.54b): its controller's, the creature the Ring last tempted them to choose. Their Ring's

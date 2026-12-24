@@ -703,6 +703,11 @@ public static class GameText
             parts.Add("solved");
         }
 
+        if (card.Renowned)
+        {
+            parts.Add("renowned");
+        }
+
         if (card.Suspected)
         {
             parts.Add("suspected");

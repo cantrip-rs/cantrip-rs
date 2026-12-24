@@ -22,7 +22,7 @@ namespace Cantrip.Protocol;
 public sealed class PlayerView
 {
     /// <summary>Protocol version, checked at the handshake so mismatched builds fail loudly.</summary>
-    public const int ProtocolVersion = 268;
+    public const int ProtocolVersion = 269;
 
     [Key(0)]
     public int Version { get; set; } = ProtocolVersion;
@@ -651,6 +651,13 @@ public sealed class ObjectView
     /// </summary>
     [Key(55)]
     public bool Solved { get; set; }
+
+    /// <summary>
+    /// Whether this permanent is renowned (CR 702.112b): a designation its renown ability gives it, kept until it leaves the
+    /// battlefield. It says that its renown can do nothing more, and turns on what it has "as long as it's renowned".
+    /// </summary>
+    [Key(71)]
+    public bool Renowned { get; set; }
 
     /// <summary>
     /// Whether this permanent is suspected (CR 701.60b): a designation it keeps until it leaves the battlefield, giving it

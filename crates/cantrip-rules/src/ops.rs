@@ -7148,6 +7148,20 @@ pub fn solve(cx: &mut Cx, id: ObjectId) {
     cx.emit(Event::Solved { permanent: id });
 }
 
+/// Renown N's instruction (CR 702.112a): "put N +1/+1 counters on it and it becomes renowned", for a permanent on the
+/// battlefield that is not renowned. It is given the designation (CR 702.112b), which it keeps until it leaves the
+/// battlefield, even if no counter could be put on it, and what watches for a creature becoming renowned triggers. One already
+/// renowned stays as it is and gets nothing (CR 702.112c), and nothing triggers. `by` puts the counters: the controller of the
+/// ability that does it.
+pub fn renown(cx: &mut Cx, id: ObjectId, n: i32, by: PlayerId) {
+    if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || cx.s().obj(id).marks.renowned {
+        return;
+    }
+    counters::put(cx, id, CounterKind::PlusOne, n, by, counters::How::Effect);
+    cx.st().update_obj(id, |o| o.marks.renowned = true);
+    cx.emit(Event::Renowned { permanent: id });
+}
+
 /// Suspect a creature (CR 701.60a): a permanent on the battlefield becomes suspected until it leaves the battlefield, an
 /// effect whose layer-6 grant is menace and "This creature can't block" (CR 701.60c). A suspected permanent can't become
 /// suspected again (CR 701.60d), and nothing triggers then; nor does one a static ability says can't become suspected (CR

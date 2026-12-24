@@ -230,9 +230,9 @@ pub struct MergedPart {
     pub melded: bool,
 }
 
-/// What a permanent is marked with: exerted (CR 701.43), monstrous (CR 701.37), solved (CR 720.3b), saddled (CR 702.171), a player chosen
-/// as it entered (CR 614.12a), and whose it was before an effect changed its controller (CR 613.1b). All of it ends
-/// when the object does: a permanent that changes zones is a new object (CR 400.7) with none.
+/// What a permanent is marked with: exerted (CR 701.43), monstrous (CR 701.37), solved (CR 720.3b), renowned (CR 702.112b),
+/// saddled (CR 702.171), a player chosen as it entered (CR 614.12a), and whose it was before an effect changed its controller
+/// (CR 613.1b). All of it ends when the object does: a permanent that changes zones is a new object (CR 400.7) with none.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
 pub struct Marks {
     /// The unlocked designations of a permanent with a shared type line (CR 709.5c): `DOOR_LEFT` is "left half unlocked",
@@ -248,6 +248,10 @@ pub struct Marks {
     /// battlefield. A permanent that becomes a copy of a solved Case is not solved; a solved Case that becomes a copy of
     /// another Case stays solved.
     pub solved: bool,
+    /// It has become renowned (CR 702.112b): a designation, neither an ability nor a copiable value, kept until it leaves the
+    /// battlefield. A creature that becomes a copy of a renowned one is not renowned; a renowned one that loses its abilities,
+    /// or becomes a copy of something else, stays renowned.
+    pub renowned: bool,
     /// It is its controller's Ring-bearer (CR 701.54a-b): a designation, neither an ability nor a copiable value, given as
     /// the Ring tempts its controller and they choose it, and ended when another creature becomes that player's Ring-bearer,
     /// when another player gains control of it (`cantrip_rules::designations::ring_tempts`, the layer-2 write of its
@@ -884,6 +888,7 @@ impl Obj {
             exerted_by: _,
             monstrous: _,
             solved: _,
+            renowned: _,
             ring_bearer: _,
             protector: _,
             untimely_by_own_flash: _,

@@ -1353,6 +1353,13 @@ pub trait Query {
         self.obj(id).marks.solved
     }
 
+    /// Whether a permanent is renowned (CR 702.112b): the designation it was given when it became renowned, kept until it leaves
+    /// the battlefield, whatever its abilities. One that has left is as it last was there (CR 608.2h); the new object it became
+    /// is not renowned.
+    fn is_renowned(&self, id: ObjectId) -> bool {
+        self.obj(id).marks.renowned
+    }
+
     /// Whether `id` is a Ring-bearer (CR 701.54b) - its controller's, the only player whose it can be: a permanent on the
     /// battlefield with the designation. One that has left is not (CR 701.54e, 400.7), nor one phased out (CR 702.26b).
     /// "Protection from Ring-bearers" (Lord of the Nazgûl) asks this.
@@ -2340,6 +2347,10 @@ pub trait Game: Query {
     /// A permanent becomes solved (CR 720.3a-b): one on the battlefield that is not solved is given the designation, and
     /// what watches for it sees `Event::Solved`. One that has left the battlefield, or is solved already, is unchanged.
     fn solve(&mut self, permanent: ObjectId);
+    /// Renown N's instruction (CR 702.112a): a permanent on the battlefield that is not renowned gets N +1/+1 counters and
+    /// becomes renowned, whether or not any counter could be put on it, and what watches for it sees `Event::Renowned`. One
+    /// that has left the battlefield, or is renowned already (CR 702.112c), is unchanged.
+    fn renown(&mut self, permanent: ObjectId, counters: i32);
     /// Suspect a creature (CR 701.60a): a permanent on the battlefield that is not suspected becomes suspected (CR
     /// 701.60d) until it leaves the battlefield, having menace and "This creature can't block" (CR 701.60c).
     fn suspect(&mut self, permanent: ObjectId);
