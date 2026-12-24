@@ -1,0 +1,55 @@
+# Rain of Gore: Bot1's Swords to Plowshares makes Bot2 gain life, and Bot2 is not that spell's controller, so Bot2 gains Grizzly Bears'
+# 2 (20 to 22) with Bot1's own Rain of Gore on the battlefield. Bot1's second Swords, on its own Hill Giant, makes its controller gain
+# life, so Bot1 loses 3 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Rain of Gore
+Swords to Plowshares
+Swords to Plowshares
+Hill Giant
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rain of Gore.Cast
+[T1 Bot1.Main2]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main2]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Grizzly Bears)
+[T4 Bot1.Main1]
+? Bot2.Life = 22
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T4 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Hill Giant)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 22
+Bot3.Life = 20
+Stack.Count = 0

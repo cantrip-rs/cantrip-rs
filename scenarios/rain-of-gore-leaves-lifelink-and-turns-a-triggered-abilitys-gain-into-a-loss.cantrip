@@ -1,0 +1,54 @@
+# Rain of Gore: "a spell or ability" is a triggered ability too, and lifelink is neither: its gain is a result of the damage (CR 120.3f,
+# 702.15b, the ruling of 2013-04-15). Bot2's Soul Warden triggers for Vampire Nighthawk, so Bot2 loses 1 (20 to 19). The 2 life
+# Bot1's own Night's Whisper costs it are a loss as ever (20 to 18). On turn 5 the Nighthawk (2/3 flying, deathtouch, lifelink) deals 2
+# combat damage to Bot1 (18 to 16) and Bot2 gains 2 (19 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Rain of Gore
+Night's Whisper
+Island x20
+
+[Bot2 Deck]
+Soul Warden
+Vampire Nighthawk
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rain of Gore.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Soul Warden.Cast
+[T2 Bot2.Main2]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+[T3 Bot3.Main1]
+? Bot2.Life = 19
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Night's Whisper.Cast
+[T5 Bot2.Main1]
+? Bot1.Life = 18
+Bot2.Attack(Vampire Nighthawk > Bot1)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 21
+Bot3.Life = 20
+Stack.Count = 0
