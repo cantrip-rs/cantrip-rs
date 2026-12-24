@@ -1,0 +1,31 @@
+# Grand Warlord Radha's trigger is "whenever creatures you control attack", so with no attack on turn 1 it never happens and
+# no mana is added (CR 508.1m, 603.2a). Radha is cast with four Gleemox and Bot2 stays at 20.
+
+[Bot1 Deck]
+Gleemox x4
+Grand Warlord Radha
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Grand Warlord Radha.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Grand Warlord Radha.Tapped = false
