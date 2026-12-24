@@ -1,0 +1,46 @@
+# Two Grisly Sigils on turn 3, both aimed at Bot1's Gray Ogre (2/2). The first deals 1 noncombat damage (Otherwise half: gain 1, 20 to 21).
+# The second sees noncombat damage already dealt to the Ogre this turn, so it deals 3 (kills the Ogre) and gains 3: 21 to 24.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Grisly Sigil
+Grisly Sigil
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grisly Sigil#1.Cast(Bot1.Battlefield.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grisly Sigil.Cast(Bot1.Battlefield.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Graveyard = Gray Ogre; Grisly Sigil; Grisly Sigil
+Bot1.Life = 24
