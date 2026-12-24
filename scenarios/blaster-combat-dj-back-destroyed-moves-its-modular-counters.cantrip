@@ -1,0 +1,57 @@
+# Shatter destroys Blaster, Morale Booster, no creature but an artifact, on turn 2. Modular triggers as it is put into a
+# graveyard from the battlefield (CR 702.43a), and Bot1 puts its three +1/+1 counters on Memnite: Grizzly Bears, no
+# artifact, are refused.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Blaster, Combat DJ
+Memnite
+Ornithopter
+Mox Emerald
+Grizzly Bears
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blaster, Combat DJ.Cast(Ability: More Than Meets)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Blaster, Morale Booster)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Memnite)
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Blaster, Combat DJ
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Memnite.Power = 4

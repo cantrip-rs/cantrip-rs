@@ -1,0 +1,71 @@
+# Slagstorm deals 3 damage to Blaster and to Memnite, a 2/2 with modular 1 from Blaster, and they die together. Memnite had
+# modular as it last was on the battlefield (CR 603.10a), so its ability triggers though Blaster is gone, and Bot1 puts its
+# counter on Bot2's Living Wall, a 0/6 artifact creature. Bot2's Wall got none from Blaster.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Blaster, Combat DJ
+Memnite
+Slagstorm
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Living Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blaster, Combat DJ.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Living Wall.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Living Wall.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slagstorm.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Stack = Memnite
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Living Wall.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Memnite; Blaster, Combat DJ; Slagstorm; Black Lotus
+Stack.Count = 0

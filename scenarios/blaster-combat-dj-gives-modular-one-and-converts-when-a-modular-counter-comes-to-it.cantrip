@@ -1,0 +1,71 @@
+# With Blaster, Combat DJ Bot1's Memnite and Smuggler's Copter, a Vehicle, enter with one +1/+1 counter; a Mox, no
+# creature or Vehicle, Grizzly Bears, no artifact, and Bot2's Memnite with none. Bot1's Memnite dies to Shock and
+# modular puts its counter on Blaster, which is converted by it (CR 702.43a) and has that one counter only.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Mox Emerald
+Mox Emerald
+Blaster, Combat DJ
+Memnite
+Smuggler's Copter
+Grizzly Bears
+Shock
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blaster, Combat DJ.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Smuggler's Copter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Mox Ruby#1.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mox Ruby#2.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Target(Grizzly Bears)
+! Bot1.Target(Smuggler's Copter)
+Bot1.Target(Blaster, Combat DJ)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Blaster, Morale Booster.Transformed = true
+Bot1.Battlefield.Blaster, Morale Booster.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite = (absent)
