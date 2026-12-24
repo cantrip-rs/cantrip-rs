@@ -1,0 +1,61 @@
+# Psychic Spiral {4}{U}, instant: "Shuffle all cards from your graveyard into your library. Target player mills that many
+# cards." Bot1 targets itself. Its graveyard holds two Black Lotus when the spell resolves (Bot1 cast and sacrificed one
+# on turn 1, and sacrificed the other for mana on turn 4), so the shuffle moves two cards and Bot1 mills two more from the
+# shuffled library, which is random: only the count is checked. The mill reaches no other player: Bot2 and Bot3 keep their
+# graveyards empty.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Forest
+Psychic Spiral
+Mountain x20
+
+[Bot2 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Mountain x20
+
+[Bot3 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Spiral.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 0
+Bot3.Graveyard.Count = 0

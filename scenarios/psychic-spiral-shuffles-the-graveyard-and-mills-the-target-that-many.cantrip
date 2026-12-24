@@ -1,0 +1,62 @@
+# Psychic Spiral {4}{U}, instant: "Shuffle all cards from your graveyard into your library. Target player mills that many
+# cards." Bot1 puts two Black Lotus in its graveyard on turn 1 (one cast and sacrificed for mana, one cast and never used
+# until turn 4). On turn 4 Bot1 pays five mana from Island, Forest and the second Lotus (three blue), shuffles both Lotus into
+# its library, and Bot2 mills two: Grizzly Bears and Island, leaving Forest on top. Bot3 is not the target and mills nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Island
+Forest
+Psychic Spiral
+Mountain x20
+
+[Bot2 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Mountain x20
+
+[Bot3 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Spiral.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Psychic Spiral
+Bot2.Graveyard.Count = 2
+Bot2.Library.Top = Forest
+Bot3.Graveyard.Count = 0
