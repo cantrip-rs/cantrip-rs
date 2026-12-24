@@ -1,0 +1,133 @@
+# Titania, Voice of Gaea: "Whenever one or more land cards are put into your graveyard from anywhere, you gain 2 life": three
+# milled at once (Stitcher's Supplier) are one trigger, two discarded at once (Faithless Looting) another (CR 603.2c). Argoth,
+# Sanctum of Nature enters untapped, for Bot1 controls a legendary green creature. With three land cards in the graveyard
+# nothing triggers in turn 5's upkeep; with five, turn 7's upkeep melds the two (CR 701.42a, 713.1a) into Titania, Gaea
+# Incarnate, mana value 3 (CR 202.3c). She returns the five lands tapped, and is 7/7 with seven lands, 8/8 once Mountain is
+# played. "{3}{G}: Put four +1/+1 counters on target land you control. It becomes a 0/0 Elemental creature with haste. It's
+# still a land.": not Bot2's Island, nor a Mox. Mountain attacks at once beside her for 12, and is still a 4/4 land creature on
+# turn 9; she has vigilance. Dryad Arbor is still a Dryad and a Forest (CR 205.1b).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Titania, Voice of Gaea
+Mox Ruby
+Stitcher's Supplier
+Faithless Looting
+Argoth, Sanctum of Nature
+Forest
+Forest
+Island
+Swamp
+Plains
+Plains
+Mountain
+Dryad Arbor
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Titania, Voice of Gaea.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Titania, Voice of Gaea.Keywords = Reach
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Argoth, Sanctum of Nature.Play
+? Bot1.Battlefield.Argoth, Sanctum of Nature.Tapped = false
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Island; Forest; Forest
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Plains)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile =
+? Bot1.Battlefield.Titania, Gaea Incarnate.ManaValue = 3
+? Bot1.Battlefield.Titania, Gaea Incarnate.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Faithless Looting
+? Bot1.Battlefield.Plains#1.Tapped = true
+? Bot1.Battlefield.Plains#2.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Battlefield.Titania, Gaea Incarnate.Power = 7
+? Bot1.Battlefield.Titania, Gaea Incarnate.Toughness = 7
+? Bot1.Battlefield.Titania, Gaea Incarnate.Keywords = Haste; Reach; Trample; Vigilance
+? Bot1.Battlefield.Titania, Gaea Incarnate.Types = Creature
+? Bot1.Battlefield.Titania, Gaea Incarnate.Subtypes = Avatar; Elemental
+? Bot1.Battlefield.Titania, Gaea Incarnate.Supertypes = Legendary
+? Bot1.Battlefield.Titania, Gaea Incarnate.Colors = Green
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Titania, Gaea Incarnate.Power = 8
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Titania, Gaea Incarnate.Activate(Bot2.Battlefield.Island)
+! Bot1.Battlefield.Titania, Gaea Incarnate.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Titania, Gaea Incarnate.Activate(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mountain.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Mountain.Keywords = Haste
+Bot1.Attack(Titania, Gaea Incarnate > Bot2; Mountain > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 8
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Titania, Gaea Incarnate.Activate(Bot1.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 8
+Bot1.Battlefield.Mountain.Power = 4
+Bot1.Battlefield.Mountain.Toughness = 4
+Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+Bot1.Battlefield.Dryad Arbor.Power = 4
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Elemental; Forest
+Bot1.Battlefield.Titania, Gaea Incarnate.Tapped = false
+Bot1.Battlefield.Argoth, Sanctum of Nature = (absent)

@@ -1,0 +1,24 @@
+{
+  "name": "Argoth, Sanctum of Nature",
+  "type": "Land",
+  "oracleText": "This land enters tapped unless you control a legendary green creature.\n{T}: Add {G}.\n{2}{G}{G}, {T}: Create a 2/2 green Bear creature token, then mill three cards. Activate only as a sorcery.\n(Melds with Titania, Voice of Gaea.)",
+  "meld": {
+    "with": "Titania, Voice of Gaea",
+    "into": {
+      "name": "Titania, Gaea Incarnate",
+      "colorIndicator": [
+        "Green"
+      ],
+      "type": "Legendary Creature — Elemental Avatar",
+      "power": "*",
+      "toughness": "*",
+      "oracleText": "Reach, vigilance, trample, haste\nTitania's power and toughness are each equal to the number of lands you control.\nWhen Titania enters, return all land cards from your graveyard to the battlefield tapped.\n{3}{G}: Put four +1/+1 counters on target land you control. It becomes a 0/0 Elemental creature with haste. It's still a land.",
+      "keywords": [
+        "Reach",
+        "Vigilance",
+        "Trample",
+        "Haste"
+      ]
+    }
+  }
+}

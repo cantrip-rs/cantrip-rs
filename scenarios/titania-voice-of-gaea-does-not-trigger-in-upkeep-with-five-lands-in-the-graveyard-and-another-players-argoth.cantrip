@@ -1,0 +1,53 @@
+# Titania, Voice of Gaea: "if there are four or more land cards in your graveyard and you both own and control Titania, Voice of
+# Gaea and a land named Argoth, Sanctum of Nature": five land cards are there in turn 3's upkeep, but the only Argoth is Bot2's,
+# so nothing triggers (CR 603.4).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Titania, Voice of Gaea
+Mox Jet
+Stitcher's Supplier
+Mox Ruby
+Faithless Looting
+Forest x20
+
+[Bot2 Deck]
+Argoth, Sanctum of Nature
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Titania, Voice of Gaea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest#1; Forest#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Faithless Looting; Forest; Forest; Forest; Forest; Forest; Black Lotus
+[T2 Bot2.Main1]
+Bot2.Hand.Argoth, Sanctum of Nature.Play
+? Bot2.Battlefield.Argoth, Sanctum of Nature.Tapped = true
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Titania, Voice of Gaea.Power = 3
+Exile =
