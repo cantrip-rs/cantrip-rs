@@ -1,0 +1,48 @@
+# Shoreline Salvager (3/3, {3}{B}): "Whenever this creature deals combat damage to a player, if you control an Island, you may draw
+# a card" (CR 603.4, 510.2, 603.2, 121.1). Turn 1: Mox Jet (B), Mox Ruby, Mox Pearl and Mox Sapphire pay the four mana, and an Island
+# is played so Bot1 controls an Island. On turn 3 the Salvager deals 3 to Bot2 (17); the intervening "if" holds at the trigger and on
+# resolution, and the draw is accepted. Hand: 7 - 4 moxen - Island - Salvager = 1 (Plains); turn-3 draw Island = 2; draw = 3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Shoreline Salvager
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Hand.Shoreline Salvager.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Shoreline Salvager > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 3
