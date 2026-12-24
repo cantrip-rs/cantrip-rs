@@ -1,0 +1,36 @@
+# Entwining chooses all modes, and a mode with no legal target can't be chosen (CR 700.2a), so with no creature on the
+# battlefield entwine is not offered, though Bot1 has the mana. Cast without it, the spell deals 3 damage to Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Black Lotus
+Barbed Lightning
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Lightning.Cast
+! Bot1.Modes(Entwine {2})
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 17

@@ -1,0 +1,54 @@
+# Entwine {2} (CR 702.42a): Bot1 pays {2}{R} and {2}, all of a Sol Ring and a Black Lotus (the Mox Ruby stays untapped),
+# and must choose both modes, so one alone is refused. The creature is dealt 3 damage and so is the player.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Black Lotus
+Barbed Lightning
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Lightning.Cast
+Bot1.Modes(Entwine {2})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 17
+Bot1.Graveyard = Barbed Lightning; Black Lotus
