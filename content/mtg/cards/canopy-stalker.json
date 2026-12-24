@@ -1,0 +1,8 @@
+{
+  "name": "Canopy Stalker",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Cat",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "This creature must be blocked if able.\nWhen this creature dies, you gain 1 life for each creature that died this turn."
+}

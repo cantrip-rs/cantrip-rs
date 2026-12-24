@@ -1,0 +1,43 @@
+# Canopy Stalker (4/2, {3}{G}) must be blocked if able (CR 509.1c): Bot2's Goblin Piker can block, so declaring no block is refused and the
+# Piker blocks. Both die, so "each creature that died this turn" counts two, the Stalker among them (CR 700.4, 603.10a). Bot1 goes 20 -> 22.
+# The mana: a short payment (only Mox Emerald's G) is refused; then Black Lotus adds GGG for an exact {3}{G} and the pool empties.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Canopy Stalker
+Forest x17
+
+[Bot2 Deck]
+Mox Ruby
+Goblin Piker
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Canopy Stalker.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Canopy Stalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Canopy Stalker > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Goblin Piker > Canopy Stalker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Goblin Piker

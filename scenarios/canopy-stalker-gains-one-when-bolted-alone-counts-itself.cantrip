@@ -1,0 +1,34 @@
+# Canopy Stalker dies alone to Lightning Bolt on turn 2, so the only creature that died this turn is the Stalker itself (CR 603.10a,
+# 700.4). Its death trigger gains 1 life: Bot1 goes 20 -> 21.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Canopy Stalker
+Forest x17
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Canopy Stalker.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Canopy Stalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Canopy Stalker)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard.Count = 2
