@@ -1,0 +1,64 @@
+# Pull from Eternity {W} on a card its caster does not own: Mudhole at turn 4, cast by Bot1 at Bot2, exiles Bot2's Fabled
+# Passage face up; on turn 7 Bot1's Pull from Eternity (with Plains paid) is refused at Bot2's Black Lotus in its graveyard, which is
+# not an exiled card, then puts Fabled Passage into Bot2's graveyard, its owner's (CR 400.3), not Bot1's.
+
+[Bot1 Deck]
+Mudhole
+Pull from Eternity
+Black Lotus
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Fabled Passage
+Black Lotus
+Mountain x20
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Fabled Passage.Play
+Bot2.Battlefield.Fabled Passage.Activate
+Bot2.Search(Mountain)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mudhole.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Pull from Eternity.Cast(Bot2.Graveyard.Black Lotus)
+Bot1.Hand.Pull from Eternity.Cast(Bot2.Exile.Fabled Passage)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Fabled Passage; Black Lotus
+Bot1.Graveyard = Pull from Eternity; Mudhole; Black Lotus
