@@ -1,0 +1,28 @@
+# Cunning Wish is an instant: Black Lotus pays {2}{U}. Duress, a sorcery, is refused; Counterspell, an instant, is taken. Cunning Wish
+# is exiled as it resolves.
+
+[Bot1 Deck]
+Cunning Wish
+Black Lotus
+Island x20
+
+[Bot1 Sideboard]
+Duress
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Cunning Wish.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Choose(Duress)
+Bot1.Choose(Counterspell)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Sideboard = Duress
+Exile = Cunning Wish
+Stack.Count = 0
