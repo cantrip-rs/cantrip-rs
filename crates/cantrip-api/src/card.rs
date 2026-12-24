@@ -5103,6 +5103,11 @@ impl CardDef {
         self.back.is_some()
     }
 
+    /// Whether it is a modal double-faced card (CR 712.3): its back face has a mana cost, or is a land it may be played as.
+    pub fn modal_double_faced(&self) -> bool {
+        self.back.is_some_and(|back| self.back_land || back.has_cost)
+    }
+
     /// A Room (CR 709.5): a split card whose halves share a type line, each half a door.
     pub fn is_room(&self) -> bool {
         self.split.is_some() && self.subtypes.has(Subtype::Room)
@@ -6759,8 +6764,7 @@ impl CardTable {
                 table.fronts[back.0 as usize] = Some(CardId(front as u16));
                 // A nonmodal double-faced card's abilities are printed on it whichever face is up (CR 607.1b); a modal one's
                 // back face (one with a mana cost, or a land) is a face of its own.
-                let modal = table.cards[front].back_land || table.cards[back.0 as usize].has_cost;
-                if !modal {
+                if !table.cards[front].modal_double_faced() {
                     table.wholes[back.0 as usize] = Some(CardId(front as u16));
                 }
             }
