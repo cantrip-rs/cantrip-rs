@@ -1,0 +1,44 @@
+# With three counters the Oathsworn hits Bot2 and triggers. Bot1 answers with Biosynthic Burst, which puts the fourth counter on
+# it. The condition is asked again as the ability resolves (CR 603.4): four is not fewer than four, so there is no fifth counter
+# and no search, though it has exactly four.
+
+[Bot1 Deck]
+Gleemox x4
+Ayara's Oathsworn
+Biosynthic Burst
+Island x20
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ayara's Oathsworn.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T5 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T7 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Ayara's Oathsworn.Counters.PlusOnePlusOne = 3
+[T9 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T9 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Hand.Biosynthic Burst.Cast(Bot1.Battlefield.Ayara's Oathsworn)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ayara's Oathsworn.Counters.PlusOnePlusOne = 4
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot2.Life = 6

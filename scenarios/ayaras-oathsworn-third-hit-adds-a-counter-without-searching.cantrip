@@ -1,0 +1,65 @@
+# Ayara's Oathsworn hits three times (turns 3, 5 and 7) for 2, 3 and 4. The first two hits add a counter each; the third leaves
+# three counters, not exactly four, so nothing is searched and Bot1's hand stays at the four Islands it started with (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Ayara's Oathsworn
+Swamp
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ayara's Oathsworn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Ayara's Oathsworn; Island; Island; Island; Swamp
+Bot1.Hand = Island; Island; Island; Island
+Bot2.Battlefield = Mountain; Mountain; Mountain
+Bot2.Life = 11
+Exile.Count = 0
