@@ -1,0 +1,53 @@
+# Guild Thief's {3}{U} ability is refused with four black mana and no blue source: Black Lotus (black) and Mox Jet make 4 black. No blue source is on the battlefield,
+# so the cost {3}{U} can't be paid (a cost {3}{B} or {4} would be paid). The Ornithopter blocks, Bot2 stays on 20, and the Thief stays a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Guild Thief
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Guild Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Guild Thief.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Guild Thief > Bot2)
+Bot2.Block(Ornithopter > Guild Thief)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Guild Thief.Power = 1
