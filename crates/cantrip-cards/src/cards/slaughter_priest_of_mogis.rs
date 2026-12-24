@@ -2,6 +2,12 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
+/// "Another creature or an enchantment": "another" is said of the creature alone, so this creature, where it is an enchantment too
+/// (Enchanted Evening), may be sacrificed as one (CR 118.3, 701.21a).
+fn another_creature_or_an_enchantment(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    targets::filters::enchantment(q, asker, id) || (id != asker.source && targets::filters::creature(q, asker, id))
+}
+
 /// "Whenever you sacrifice a permanent, this creature gets +2/+0 until end of turn." (CR 603.2c, 701.21a, 611.2a): each permanent
 /// sacrificed together with others triggers it again.
 ///
@@ -15,7 +21,7 @@ pub static CARD: CardDef = CardDef {
             "Whenever you sacrifice a permanent, this creature gets +2/+0 until end of turn.",
         ),
         ability(
-            cost("{2}").and(sacrifice(1, targets::filters::another_creature_or_enchantment)),
+            cost("{2}").and(sacrifice(1, another_creature_or_an_enchantment)),
             effects::this_gains_first_strike,
             "{2}, Sacrifice another creature or an enchantment: This creature gains first strike until end of turn.",
         ),
