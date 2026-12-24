@@ -1,0 +1,77 @@
+# Bot2 has one Llanowar Elves, so X is 1 as Nacatl's trigger resolves on turn 5: one token copy of Nacatl, tapped and attacking
+# Bot2 (CR 508.4). Nacatl "must be blocked by exactly one creature if able" and "can't be blocked by more than one creature":
+# the Elves is able to block, so it must block one attacker, and it blocks Nacatl. The token was never declared an attacker, and
+# it is unblocked: Bot2 takes three, and Nacatl's three damage kills the Elves. The token is exiled at the end step.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Nacatl War-Pride
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Island x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nacatl War-Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nacatl War-Pride > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 2
+? Bot1.Battlefield.Nacatl War-Pride#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Llanowar Elves > Nacatl War-Pride)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile =
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Nacatl War-Pride#2 = (absent)

@@ -1,0 +1,60 @@
+# Nacatl War-Pride attacks on turn 5 with Bot2 controlling no creatures. X is the number of creatures the defending player
+# controls as the trigger resolves: zero, so no token is made (CR 508.4, 608.2h). Nacatl is unblocked and deals three.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Nacatl War-Pride
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nacatl War-Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nacatl War-Pride > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile =
