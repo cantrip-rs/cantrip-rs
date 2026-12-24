@@ -1,0 +1,44 @@
+# Sentinel of the Eternal Watch: its beginning of combat trigger is on each opponent's turn, so on Bot1's own turn 5 it does nothing.
+# Bot1 has a Memnite of its own (cast on turn 1), which would be the only legal target if the trigger fired on its controller's turn;
+# both Memnites stay untapped through Bot1's beginning of combat (CR 507.1, 603.2).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Sentinel of the Eternal Watch
+Plains x6
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Sentinel of the Eternal Watch.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
