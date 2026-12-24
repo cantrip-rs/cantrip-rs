@@ -1,0 +1,42 @@
+# Myr Moonvessel's {C} from its dies trigger (CR 500.5): the mana empties when the step ends. Bot1's Myr dies to Lightning Bolt in
+# Bot2's main phase, the {C} is in the pool, and after both players pass the step ends and the pool is empty.
+
+[Bot1 Deck]
+Gleemox x6
+Myr Moonvessel
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Myr Moonvessel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Moonvessel)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {C}
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard = Myr Moonvessel
+Bot1.Mana =

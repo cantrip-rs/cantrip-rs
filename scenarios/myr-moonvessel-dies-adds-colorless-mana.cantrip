@@ -1,0 +1,41 @@
+# Myr Moonvessel: "When this creature dies, add {C}." (CR 700.4, 106.4). Bot1 casts Myr Moonvessel on turn 1 with one Gleemox. Bot2
+# Lightning Bolts it on turn 2: the Myr dies, its trigger goes on the stack and resolves, and {C} is in Bot1's pool during Bot2's
+# main phase. Nothing is added while the Myr is alive: the pool is empty before the Bolt.
+
+[Bot1 Deck]
+Gleemox x6
+Myr Moonvessel
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Myr Moonvessel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Mana =
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Moonvessel)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard = Myr Moonvessel
+Bot1.Mana = {C}
