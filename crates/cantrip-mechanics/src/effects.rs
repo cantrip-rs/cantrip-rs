@@ -2426,6 +2426,15 @@ pub fn this_deals_damage_equal_to_its_power_to_first_target(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "Put a +1/+1 counter on [this creature], then it deals damage equal to its power to [target]" (CR 608.2c): the counter goes on first,
+/// so it counts for the damage. A creature that has left the battlefield gets no counter and deals the power it last had there (CR 113.7a,
+/// 608.2h; the Caldera Pyremaw ruling of 2025-11-17). Caldera Pyremaw and Captain Ripley Vance print it.
+pub fn plus_one_counter_on_this_then_it_deals_its_power_to_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    plus_one_counter_on_this(g, item)?;
+    g.end_sentence();
+    this_deals_damage_equal_to_its_power_to_first_target(g, item)
+}
+
 /// "[When ...], that creature deals damage equal to its power to [any target / up to one target creature]" (CR 120.3, 608.2h):
 /// that creature - the ability's subject, not its source - is the source of the damage, so its lifelink, deathtouch
 /// and infect apply and a protection from creatures prevents it (ruling 2011-09-22, Warstorm Surge); its power is read as the
