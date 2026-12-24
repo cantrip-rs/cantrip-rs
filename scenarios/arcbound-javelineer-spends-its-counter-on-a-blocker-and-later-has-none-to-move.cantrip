@@ -1,0 +1,57 @@
+# Arcbound Javelineer's ability takes an attacking or blocking creature: with Phyrexian Walker blocked by Bot2's Memnite, the Balduvian Bears, which stayed home, are refused. X is 1, its
+# one +1/+1 counter, and 1 damage kills Memnite. Left a 0/1 with no counter, it dies to Lightning Bolt on turn 4: its modular ability has nothing to put, and
+# Bot1 isn't asked.
+
+[Bot1 Deck]
+Mox Pearl
+Arcbound Javelineer
+Phyrexian Walker
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Memnite
+Balduvian Bears
+Lightning Bolt
+Mountain x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Javelineer.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Arcbound Javelineer.Counters.PlusOnePlusOne = 1
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Balduvian Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Memnite > Phyrexian Walker)
+[T3 Bot1.DeclareBlockers]
+! Bot1.Battlefield.Arcbound Javelineer.Activate(Bot2.Battlefield.Balduvian Bears; X: 1)
+Bot1.Battlefield.Arcbound Javelineer.Activate(Bot2.Battlefield.Memnite; X: 1)
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Arcbound Javelineer.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Arcbound Javelineer.Toughness = 1
+? Bot1.Battlefield.Arcbound Javelineer.Tapped = true
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcbound Javelineer)
+Bot2.Pass
+Bot1.Pass
+? Stack = Arcbound Javelineer
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Arcbound Javelineer
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
