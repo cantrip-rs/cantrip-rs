@@ -1,0 +1,12 @@
+{
+  "name": "Garza Zol, Plague Queen",
+  "manaCost": "{4}{U}{B}{R}",
+  "type": "Legendary Creature — Vampire Noble",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, haste\nWhenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.\nWhenever Garza Zol deals combat damage to a player, you may draw a card.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
