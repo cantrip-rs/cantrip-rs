@@ -1,0 +1,8 @@
+{
+  "name": "Myr Moonvessel",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, add {C}."
+}
