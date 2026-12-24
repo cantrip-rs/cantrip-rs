@@ -1,0 +1,96 @@
+# Swampbenders' power and toughness come from a characteristic-defining ability: the Swamps on the battlefield (CR 613.4a). Bot2 has
+# only Islands, so the count is Bot1's six lands (all Swamps now): 6. On turn 13 Bot1 casts Giant Growth on Swampbenders (9/9), then
+# Bot2 flashes in The Wondrous Wasp, whose enters ability makes Swampbenders lose all abilities. With no ability the base is 0/0, so
+# Swampbenders is 0/0 + 3/3 = 3/3. A base of 1 in either characteristic would show as 4/3 or 3/4.
+
+[Bot1 Deck]
+Forest x2
+Swampbenders
+Giant Growth
+Swamp x20
+
+[Bot2 Deck]
+The Wondrous Wasp
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Swampbenders.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swampbenders.Power = 6
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: Add {G}.)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Swampbenders)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swampbenders.Power = 9
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.The Wondrous Wasp.Cast
+Bot2.Target(Bot1.Battlefield.Swampbenders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Swampbenders.Power = 3
+Bot1.Battlefield.Swampbenders.Toughness = 3

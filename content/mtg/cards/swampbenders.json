@@ -1,0 +1,8 @@
+{
+  "name": "Swampbenders",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Human Druid Ally",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Swampbenders's power and toughness are each equal to the number of Swamps on the battlefield.\nLands you control are Swamps in addition to their other types."
+}
