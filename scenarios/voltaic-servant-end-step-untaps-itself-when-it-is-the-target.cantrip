@@ -1,0 +1,36 @@
+# Voltaic Servant: Bot1 attacks with it on turn 5 (it is tapped), and at Bot1's turn-5 end step its trigger targets the Servant
+# itself and untaps it. Bot1's Sol Ring, tapped for mana on that turn and not targeted, stays tapped.
+[Bot1 Deck]
+Voltaic Servant
+Sol Ring
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Voltaic Servant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Voltaic Servant > Bot2)
+Bot1.Battlefield.Sol Ring.Activate
+[T5 Bot1.End]
+Bot1.Target(Voltaic Servant)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Voltaic Servant.Tapped = false
+Bot1.Battlefield.Sol Ring.Tapped = true

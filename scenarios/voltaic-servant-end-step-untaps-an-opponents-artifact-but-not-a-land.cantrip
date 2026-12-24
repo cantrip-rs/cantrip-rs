@@ -1,0 +1,44 @@
+# Voltaic Servant: at Bot1's turn-5 end step the trigger's target is Bot2's Sol Ring, which Bot2 tapped on turn 4 and which stays
+# tapped until Bot2's untap step on turn 6. Bot1 may not target a land (refused). Targeting the opponent's artifact untaps it,
+# and the Servant, which attacked and is tapped, stays tapped because it was not the target.
+[Bot1 Deck]
+Voltaic Servant
+Sol Ring
+Island
+Island
+Island x20
+[Bot2 Deck]
+Sol Ring
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Voltaic Servant.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Sol Ring.Activate
+[T5 Bot1.Main1]
+Bot1.Attack(Voltaic Servant > Bot2)
+[T5 Bot1.End]
+! Bot1.Target(Bot1.Battlefield.Island#1)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Voltaic Servant.Tapped = true
