@@ -1,0 +1,57 @@
+# Lochmere Serpent, "Exile five target cards from an opponent's graveyard", in a three-player game: all five come from
+# one graveyard. Bot2's holds five Black Lotuses and Bot3's one. In turn 4 four of Bot2's with Bot3's are refused, and
+# Bot2's five are exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Careful Study
+Lochmere Serpent
+Island x20
+
+[Bot2 Deck]
+Black Lotus x5
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Lochmere Serpent; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Lochmere Serpent.Activate(Ability: Exile five)
+! Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2; Bot2.Graveyard.Black Lotus#3; Bot2.Graveyard.Black Lotus#4; Bot3.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2; Bot2.Graveyard.Black Lotus#3; Bot2.Graveyard.Black Lotus#4; Bot2.Graveyard.Black Lotus#5)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot2.Graveyard.Count = 0
+Bot3.Graveyard = Black Lotus
+Bot1.Graveyard.Lochmere Serpent = (absent)

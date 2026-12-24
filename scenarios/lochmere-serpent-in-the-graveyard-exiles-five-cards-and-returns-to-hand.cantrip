@@ -1,0 +1,70 @@
+# Lochmere Serpent in Bot1's graveyard (discarded to Careful Study): "{U}{B}: Exile five target cards from an
+# opponent's graveyard. Return this card from your graveyard to your hand. Activate only as a sorcery." Bot2's
+# graveyard has five Black Lotuses and a Lightning Bolt. In turn 3 it is refused in the upkeep with {U}{B} in the
+# pool. In the main phase it is refused with {U}{R}, and once a Mox Jet makes the black mana with four targets and
+# with six. With five targets it leaves the Bolt, and the Serpent goes to Bot1's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Mox Jet
+Careful Study
+Lochmere Serpent
+Island x20
+
+[Bot2 Deck]
+Black Lotus x5
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lochmere Serpent; Island)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Graveyard.Lochmere Serpent.Activate(Ability: Exile five)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Lochmere Serpent.Activate(Ability: Exile five; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Lochmere Serpent.Activate(Ability: Exile five)
+! Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2; Bot2.Graveyard.Black Lotus#3; Bot2.Graveyard.Black Lotus#4)
+! Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2; Bot2.Graveyard.Black Lotus#3; Bot2.Graveyard.Black Lotus#4; Bot2.Graveyard.Black Lotus#5; Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2; Bot2.Graveyard.Black Lotus#3; Bot2.Graveyard.Black Lotus#4; Bot2.Graveyard.Black Lotus#5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot2.Graveyard.Count = 1
+? Bot1.Graveyard.Lochmere Serpent = (absent)
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Lightning Bolt
+Exile = Black Lotus; Black Lotus; Black Lotus; Black Lotus; Black Lotus
+Bot1.Graveyard.Lochmere Serpent = (absent)
+Bot1.Hand = Lochmere Serpent; Island; Island; Island

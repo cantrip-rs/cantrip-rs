@@ -1,0 +1,47 @@
+# Lochmere Serpent, "{B}, Sacrifice a Swamp: You gain 1 life and draw a card." In turn 3 the Swamp has been tapped in
+# the upkeep, and a Mox Sapphire's blue mana can't pay {B}. With a Mox Jet it is paid: the Swamp goes and the Island
+# stays, Bot1 goes 20 to 21 and draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Lochmere Serpent
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lochmere Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Lochmere Serpent.Activate(Ability: Sacrifice a Swamp; Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lochmere Serpent.Activate(Ability: Sacrifice a Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Swamp = (absent)
+Bot1.Battlefield.Island.Tapped = false
