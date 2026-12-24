@@ -7,7 +7,7 @@ pub static CARD: CardDef = CardDef {
         triggered(
             triggers::THIS_ENTERS,
             effects::plus_one_counter_on_each_creature_you_control,
-            "When this enters, put a +1/+1 counter on each creature you control.",
+            "When this enchantment enters, put a +1/+1 counter on each creature you control.",
         ),
         triggered(
             triggers::NONTOKEN_CREATURE_YOU_CONTROL_DIES,
