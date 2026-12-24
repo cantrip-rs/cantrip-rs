@@ -1,0 +1,11 @@
+{
+  "name": "Taranika, Akroan Veteran",
+  "manaCost": "{1}{W}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\nWhenever Taranika attacks, untap another target creature you control. Until end of turn, that creature has base power and toughness 4/4 and gains indestructible.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
