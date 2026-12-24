@@ -1,0 +1,6 @@
+{
+  "name": "Mystic Decree",
+  "manaCost": "{2}{U}{U}",
+  "type": "World Enchantment",
+  "oracleText": "All creatures lose flying and islandwalk."
+}

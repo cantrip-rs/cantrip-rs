@@ -1,0 +1,45 @@
+# Mystic Decree: "All creatures lose flying and islandwalk." (CR 613.1f, layer 6). Bot1 casts an Ornithopter before the Decree
+# and sees it fly; after the Decree resolves, its Ornithopter and Bot2's Ornithopter have no flying, and Bot2's Grayscaled
+# Gharial, which has islandwalk printed, has no keywords at all. Bot1 pays {2}{U}{U} with a Black Lotus's blue and an Island's blue.
+
+[Bot1 Deck]
+Black Lotus
+Mystic Decree
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Grayscaled Gharial
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Hand.Mystic Decree.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grayscaled Gharial.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mystic Decree; Ornithopter
+Bot2.Battlefield = Island; Ornithopter; Grayscaled Gharial
+Bot1.Battlefield.Ornithopter.Keywords = (absent)
+Bot2.Battlefield.Ornithopter.Keywords = (absent)
+Bot2.Battlefield.Grayscaled Gharial.Keywords = (absent)
