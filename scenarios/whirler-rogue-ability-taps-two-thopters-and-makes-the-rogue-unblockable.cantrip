@@ -1,0 +1,64 @@
+# Whirler Rogue (ETB: two 1/1 flying Thopters; tap two untapped artifacts you control: target creature can't be
+# blocked this turn). Cast on turn 1 with two Black Lotus; the Thopters come in. On turn 3 the Rogue (2/2) is
+# targeted by tapping both Thopters, and the flying Ornithopter is refused as a blocker. The Rogue hits for 2 (20 to
+# 18). In turn 5 the effect is over and the Ornithopter blocks Whirler Rogue. Using the ability again after that
+# doesn't undo the block, so Bot2 stays at 18.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Whirler Rogue
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Whirler Rogue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token#1.Power = 1
+? Bot1.Battlefield.Thopter Token#3 = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Whirler Rogue.Activate(Bot1.Battlefield.Whirler Rogue)
+Bot1.Choose(Thopter Token#1; Thopter Token#2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Whirler Rogue > Bot2)
+! Bot2.Block(Ornithopter > Whirler Rogue)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Whirler Rogue > Bot2)
+Bot2.Block(Ornithopter > Whirler Rogue)
+Bot1.Battlefield.Whirler Rogue.Activate(Bot1.Battlefield.Whirler Rogue)
+Bot1.Choose(Thopter Token#1; Thopter Token#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
