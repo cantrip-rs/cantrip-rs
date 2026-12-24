@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx of Uthuun",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nWhen this creature enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}
