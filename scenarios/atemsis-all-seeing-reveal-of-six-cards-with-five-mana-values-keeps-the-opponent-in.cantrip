@@ -1,0 +1,46 @@
+# Atemsis, All-Seeing counts different mana values, not cards (CR 202.3): on turn 5 Bot1 reveals six cards, two of them with mana
+# value 0 (Island and Ornithopter) and the others with 1, 2, 3 and 4. That is five values, so Bot2 stays in the game, though the
+# whole hand was revealed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Atemsis, All-Seeing
+Island
+Lightning Bolt
+Wormfang Newt
+Wormfang Turtle
+Eater of Days
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Atemsis, All-Seeing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Atemsis, All-Seeing > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Atemsis, All-Seeing)
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Revealed = Eater of Days; Island; Lightning Bolt; Ornithopter; Wormfang Newt; Wormfang Turtle
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Hand.Count = 6
+Result = InProgress
