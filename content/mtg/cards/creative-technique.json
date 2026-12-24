@@ -1,0 +1,6 @@
+{
+  "name": "Creative Technique",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Demonstrate (When you cast this spell, you may copy it. If you do, choose an opponent to also copy it.)\nShuffle your library, then reveal cards from the top of it until you reveal a nonland card. Exile that card and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost."
+}
