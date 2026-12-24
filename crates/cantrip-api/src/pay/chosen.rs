@@ -241,6 +241,27 @@ pub static DISCARD_HAND: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
+/// "Reveal your hand" (CR 118.3, 701.20a): every card of it, with nothing asked; paid with an empty hand (CR 118.5: there is
+/// nothing to reveal). Nothing moves: the cards are shown only as the action is committed (the core's, from `does`), and stay
+/// revealed while the spell or ability is on the stack. `ability::REVEAL_HAND` gives it.
+pub static REVEAL_HAND: PayRule = PayRule {
+    does: Does { what: What::All, ..Does::new(Act::Nothing, Zones::HAND, Zones::NONE) },
+    takes: |q, p| {
+        let from = p.hand(q);
+        let rule = Selection::new(Count::Exactly(from.len() as u32));
+        Take { from, rule, slots: Vec::new() }
+    },
+    pay: |g, p, hand| {
+        if !hand.is_empty() {
+            g.reveal(p.payer(), hand);
+        }
+        Ok(Some(hand.to_vec()))
+    },
+    words: |_, _| "Reveal your hand".into(),
+    told: Some((crate::CostPaymentKind::Reveal, crate::Purpose::Choose)),
+    ..PayRule::NOTHING
+};
+
 /// Exiles `chosen` together (CR 406.2): an ability's cost with the object whose ability it is (CR 607.2a), where a linked ability
 /// that says "exiled with it" finds them (`Payment::linked`).
 fn exile_them(g: &mut dyn crate::Game, p: &Payment, chosen: &[ObjectId]) -> Result<Option<Vec<ObjectId>>, crate::Suspend> {
