@@ -1,0 +1,51 @@
+# Celestial Convergence under Solemnity ("Counters can't be put on artifacts, creatures, enchantments, or lands") enters with no omen
+# counters. At its controller's next upkeep there is none to remove, and the rest still happens (CR 101.3, 609.3): there are no omen
+# counters on it, so the player with the highest life total wins the game (CR 104.2b).
+
+[Bot1 Deck]
+Black Lotus
+Solemnity
+Mox Pearl
+Sol Ring
+Mox Ruby
+Celestial Convergence
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Celestial Convergence.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = (absent)
+? Result = InProgress
+[T5 Bot1.Upkeep]
+
+[Expect]
+Result = Bot1 won
+Turn = 5
+Step = Upkeep
+Bot1.Life = 20
+Bot2.Life = 17
