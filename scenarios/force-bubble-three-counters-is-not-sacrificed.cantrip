@@ -1,0 +1,42 @@
+# Lightning Bolt alone puts three depletion counters on Force Bubble (CR 614.1a). Three is below the four that the state trigger needs
+# (CR 603.8), so the enchantment stays on the battlefield with three counters, and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Mox Pearl x4
+Force Bubble
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x3
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Force Bubble.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Force Bubble.Counters.Depletion = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Force Bubble.Counters.Depletion = 3
