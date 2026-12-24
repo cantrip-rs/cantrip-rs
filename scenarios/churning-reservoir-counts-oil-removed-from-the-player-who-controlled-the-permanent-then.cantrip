@@ -1,0 +1,86 @@
+# Churning Reservoir: "a permanent you controlled" is asked as the counter was removed, not now (CR 608.2h). Both
+# players have a Reservoir. On turn 4 Bot2's puts oil on its Ornithopter. On turn 5 Bot1's Vampire Hexmage removes that
+# counter while Bot2 controls the Ornithopter, and then Bot1 takes it with Act of Treason: Bot1's Reservoir is refused
+# still, and Bot2's, with its two Moxen, makes a Goblin.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Churning Reservoir
+Vampire Hexmage
+Act of Treason
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Churning Reservoir
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Churning Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Churning Reservoir.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot2.Battlefield.Ornithopter.Counters.Oil = 1
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Churning Reservoir.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.Oil = (absent)
+! Bot1.Battlefield.Churning Reservoir.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Churning Reservoir.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Phyrexian Goblin Token.Power = 1
+Bot1.Battlefield.Churning Reservoir.Tapped = false

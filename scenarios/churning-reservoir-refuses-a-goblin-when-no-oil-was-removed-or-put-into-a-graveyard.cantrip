@@ -1,0 +1,47 @@
+# Churning Reservoir: the same turn-3 upkeep puts an oil counter on Cogworker's Puzzleknot, but Bot1 does not sacrifice it. No oil counter
+# was removed from a permanent Bot1 controlled this turn, and no permanent with an oil counter was put into a graveyard, so the Reservoir's
+# {2}, {T} ability is refused and no Goblin is made.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Churning Reservoir
+Cogworker's Puzzleknot
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Churning Reservoir.Cast
+Bot1.Hand.Cogworker's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Cogworker's Puzzleknot)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Churning Reservoir.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Churning Reservoir.Tapped = false
