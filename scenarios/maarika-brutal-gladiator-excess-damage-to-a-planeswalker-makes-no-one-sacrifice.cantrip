@@ -1,0 +1,51 @@
+# Maarika, Brutal Gladiator deals 7 damage to Jace, the Mind Sculptor (loyalty 3): 4 of it is excess (CR 120.10), but Jace is not a
+# creature, so nothing triggers and Bot2 keeps its Sol Ring.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Maarika, Brutal Gladiator
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Jace, the Mind Sculptor
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Maarika, Brutal Gladiator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Maarika, Brutal Gladiator > Jace, the Mind Sculptor)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Jace, the Mind Sculptor; Black Lotus
+Bot2.Battlefield = Mox Pearl; Mox Sapphire; Sol Ring

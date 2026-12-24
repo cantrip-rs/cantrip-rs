@@ -1,0 +1,70 @@
+# Maarika, Brutal Gladiator: "if that creature was dealt excess damage this turn" does not say by whom. Shock deals 2 to Bot2's Darksteel
+# Myr (toughness 1, indestructible), 1 of it excess (CR 120.10). The Myr must block Maarika; Serve makes Maarika 1/4 and Giant Growth the
+# Myr 3/4, so Maarika's 1 damage is not excess itself (1 + 2 marked is less than 4). The ability still triggers, and Bot2 sacrifices its
+# Sol Ring.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Maarika, Brutal Gladiator
+Shock
+Protect // Serve
+Island
+Giant Growth
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Maarika, Brutal Gladiator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Damage = 2
+Bot1.Attack(Maarika, Brutal Gladiator > Bot2)
+Bot2.Block(Darksteel Myr > Maarika, Brutal Gladiator)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Protect // Serve.Cast(Bot1.Battlefield.Maarika, Brutal Gladiator; Ability: Serve)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sol Ring.Tapped = false
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 3
+Bot2.Battlefield = Darksteel Myr; Island
+Bot2.Graveyard = Sol Ring; Black Lotus

@@ -1,0 +1,73 @@
+# Maarika, Brutal Gladiator blocks Bot2's Grizzly Bears (2/2, not an artifact) and deals it 7 damage: 5 is excess, so Bot2 sacrifices
+# its only noncreature, nonland permanent, Sol Ring. Bot2 keeps its five Forests. Bears are not an artifact, so this checks the creature test.
+
+[Bot1 Deck]
+Maarika, Brutal Gladiator
+Swamp
+Mountain
+Forest
+Island x23
+
+[Bot2 Deck]
+Grizzly Bears
+Sol Ring
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Maarika, Brutal Gladiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Maarika, Brutal Gladiator > Bot2.Battlefield.Grizzly Bears)
+[T10 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Maarika, Brutal Gladiator.Power = 7
+Bot2.Battlefield = Forest; Forest; Forest; Forest; Forest
