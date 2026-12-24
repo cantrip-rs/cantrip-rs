@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::library::{look_at_top, Rest};
-use cantrip_mechanics::triggers;
+use cantrip_mechanics::{targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in a
@@ -9,8 +9,7 @@ use cantrip_oracle as oracle;
 /// looked at; a library with fewer cards shows what it has (CR 609.3).
 fn look(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(spell) = item.subject else { return Ok(()) };
-    let state = g.state();
-    let x = state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == spell).or_else(|| state.left_stack(spell)).map_or(0, |i| i.x);
+    let x = targets::spell_or_last_known(g, spell).map_or(0, |i| i.x);
     look_at_top(g, item.controller, item.object, x as usize, (1, 1), false, |_| true, Rest::BottomRandom)?;
     Ok(())
 }
