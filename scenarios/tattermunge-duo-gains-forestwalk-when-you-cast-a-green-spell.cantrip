@@ -1,0 +1,46 @@
+# Tattermunge Duo (2/3, {2}{R/G}): "Whenever you cast a green spell, this creature gains forestwalk until end of turn." Turn 5: the Duo is
+# cast with Mountain, Forest and Swamp. Turn 7: Llanowar Elves ({G}, green) is cast with Forest and the Duo has forestwalk until end of
+# turn; its power stays 2.
+
+[Bot1 Deck]
+Mountain
+Forest
+Swamp
+Tattermunge Duo
+Llanowar Elves
+Forest
+Mountain
+Mountain x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tattermunge Duo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tattermunge Duo.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tattermunge Duo.Power = 2
+? Bot1.Battlefield.Tattermunge Duo.Keywords = Forestwalk
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Tattermunge Duo.Power = 2
