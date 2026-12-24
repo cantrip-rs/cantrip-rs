@@ -1,0 +1,32 @@
+# Slicer, High-Speed Antagonist attacks with haste on the turn it is cast converted: 3 damage to Bot2. It is still the
+# back face right after damage and is converted at end of combat (CR 603.7a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Slicer, Hired Muscle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slicer, Hired Muscle.Cast(Ability: More Than Meets)
+Bot1.Attack(Slicer, High-Speed Antagonist)
+[T1 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slicer, High-Speed Antagonist.Power = 3
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Slicer, Hired Muscle.Transformed = (absent)
+Bot1.Battlefield.Slicer, Hired Muscle.Keywords = DoubleStrike; Haste

@@ -1,0 +1,37 @@
+# Three players: Bot1 lends Slicer to Bot2 at Bot2's upkeep. It is goaded by Bot1, so it can't attack Bot1 while it can
+# attack Bot3 (CR 701.15b), and deals its 6 there. At Bot3's upkeep Bot1 may lend it again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Slicer, Hired Muscle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slicer, Hired Muscle.Cast
+[T2 Bot2.Upkeep]
+Bot1.Accept
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack(Slicer, Hired Muscle > Bot1)
+Bot2.Attack(Slicer, Hired Muscle > Bot3)
+[T3 Bot3.Upkeep]
+Bot1.Accept
+[T3 Bot3.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot3.Life = 14
+Bot3.Battlefield.Slicer, Hired Muscle.Tapped = false
