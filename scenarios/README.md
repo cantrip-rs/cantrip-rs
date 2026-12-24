@@ -798,11 +798,13 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   until they have
 - `BotN.ManaFrom` (with `.Count`), the pool's mana by the source that produced it (CR 106.3), restricted mana too and without
   its restriction: `{W} Barracks of the Thousand; {W}{W} Plains` (`none` for a player's own mana ability; Channel's {C}, made by its special action, is Channel's); absent while the pool is empty
-- `BotN.Experience`, `BotN.Rad` — counters on the player by name (CR 122.1): experience counters, and rad counters (CR
-  122.1i, 729), one key per kind and only for a kind they have any of. Poison and energy keep their own keys above.
+- `BotN.Experience`, `BotN.Rad`, `BotN.Contract` — counters on the player by name (CR 122.1): experience counters, rad counters (CR
+  122.1i, 729) and contract counters, one key per kind and only for a kind they have any of. Poison and energy keep their own keys above.
 - `BotN.CitysBlessing` and `BotN.EnduringStory` (`true`), once the player has the designation (CR 702.131c, 702.195b) and
   absent until then
-- `BotN.TurnsToSkip` (`3`), the turns an effect still makes the player skip (CR 500.11, 614.10), absent when none
+- `BotN.TurnsToSkip` (`3`), the turns an effect still makes the player skip (CR 500.11, 614.10), absent when none; likewise
+  `BotN.UntapStepsToSkip` and `BotN.CombatPhasesToSkip`, for "skips their next untap step / combat phase", and
+  `BotN.SkipsCombat` (`next turn`, `this turn`), for "skips all combat phases of their next turn"
 - `BotN.ControlledBy` (`Bot1`), the player controlling them now (CR 724), through a whole turn or only through one combat phase (it is absent again once that combat phase ends), absent while they make their own decisions; and
   `BotN.NextTurnControlledBy` (`Bot1, Bot3+extra, Bot1+combat, Bot1+resolving`), the effects waiting to control them during their next turn or combat phase, or while a spell on the stack resolves (Word of Command), oldest
   first, the last made the one that works wherever their windows overlap (CR 724.1a), `+extra` on one that gives an extra turn after it, `+combat` on one for only their next combat phase; absent when none
@@ -911,6 +913,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.CantBeBlocked`, `true` while a resolved spell or ability's "it can't be blocked this turn" is on
   a creature (CR 509.1b, 611.2c: an effect, not an ability, so it is not in `Keywords` and losing its abilities leaves it),
   absent otherwise; a printed or granted "can't be blocked" is the `CantBeBlocked` of `Keywords`
+- `BotN.Battlefield.<Name>.CantBlockAttacker` (`Grizzly Bears`), the creatures a resolved "it can't block [this creature]" says
+  a creature can't block while it lasts (CR 509.1b), joined with `; `, and absent otherwise; an effect, not in `Keywords`
 - `BotN.Battlefield.<Name>.BlockRestriction` (`Can't be blocked except by creatures with haste`), each restriction on
   blocking a resolved spell or ability put on a permanent (CR 509.1b, 611.2c: Gingerbrute's), in its card's words, sorted
   and joined with `; `, while it lasts, and absent otherwise; like `CantBeBlocked`, an effect and not in `Keywords`
