@@ -1,0 +1,48 @@
+# Journey of Discovery entwined (CR 702.42a): {2}{G} plus entwine {2}{G} is six mana, paid on turn 3 by Black Lotus (three green, cast on turn 1
+# and sacrificed, so it is in the graveyard with the spell), the Forest (G) and Sol Ring (two colorless). Both modes happen in order (CR 702.42b):
+# the search finds the Forest and the Plains, then two Islands are played. Refusing one mode is not allowed (CR 702.42a): "! Bot1.Modes(1)"
+# is refused. Hand 4 at the end; library 20 -> 12 -> 10.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Journey of Discovery
+Black Lotus
+Island x4
+Forest
+Plains
+Grizzly Bears x10
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Journey of Discovery.Cast
+Bot1.Modes(Entwine {2}{G})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Plains)
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 2

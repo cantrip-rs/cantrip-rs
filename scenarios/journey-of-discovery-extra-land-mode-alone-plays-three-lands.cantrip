@@ -1,0 +1,46 @@
+# Journey of Discovery, second mode alone (CR 700.2): {2}{G} on turn 3 paid by the Forest and Sol Ring. The mode lets Bot1 play up to two
+# additional lands this turn (CR 305.2), on top of the land drop it has not used yet: three Islands are played from hand and a
+# fourth is refused. The library
+# is not searched: it stays at 12 (20 cards, opening hand and turn 3 draw).
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Journey of Discovery
+Island x5
+Forest
+Plains
+Grizzly Bears x10
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Journey of Discovery.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 5
