@@ -1,0 +1,101 @@
+# Lavinia of the Tenth in a game of three. Bot1 can't cast her without white mana. Her ability detains each nonland
+# permanent of both opponents with mana value 4 or less (CR 701.35a): Bot2's Icy Manipulator (mana value 4) and Bot3's
+# Mox Pearl can't be activated on turn 4, though Bot2's Gilded Lotus (5) and Bot1's own Mox Jet can. On turn 5 Bot2's
+# Forest and the Mox Ruby it casts that turn give mana; its Llanowar Elves and the Icy Manipulator are still detained.
+# On Bot1's next turn, turn 7, the Icy Manipulator and Bot3's Mox work.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Lavinia of the Tenth
+Memnite
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Black Lotus
+Black Lotus
+Icy Manipulator
+Gilded Lotus
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Island
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Icy Manipulator.Cast
+Bot2.Pass
+Bot2.Hand.Gilded Lotus.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Lavinia of the Tenth.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lavinia of the Tenth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+Bot1.Pass
+! Bot2.Battlefield.Icy Manipulator.Activate
+Bot2.Battlefield.Gilded Lotus.Activate(Color: Red)
+? Bot2.Mana = {R}{R}{R}
+Bot2.Pass
+! Bot3.Battlefield.Mox Pearl.Activate
+? Turn = 4
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {R}{G}
+! Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Battlefield.Icy Manipulator.Activate
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Icy Manipulator.Activate(Bot1.Battlefield.Memnite)
+? Turn = 7
+? Step = Upkeep
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+? Bot3.Mana = {W}
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Turn = 7

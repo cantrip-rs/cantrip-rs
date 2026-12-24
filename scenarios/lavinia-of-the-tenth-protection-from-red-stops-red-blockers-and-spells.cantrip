@@ -1,0 +1,49 @@
+# Protection from red (CR 702.16): Bot2's Raging Goblin can't block Lavinia of the Tenth, and Lightning Bolt can't
+# target her, only something else. Bot2's Memnite, which is colorless and came after her ability resolved, blocks her.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Lavinia of the Tenth
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lavinia of the Tenth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lavinia of the Tenth)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Attack(Lavinia of the Tenth > Bot2)
+! Bot2.Block(Raging Goblin > Lavinia of the Tenth)
+Bot2.Block(Memnite > Lavinia of the Tenth)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Lightning Bolt
