@@ -1,0 +1,48 @@
+# Legolas, Counter of Kills: "if Legolas is tapped" is checked again as the trigger resolves (CR 603.4). On turn 3 Legolas attacks and
+# Opt's scry triggers it. In response Bot1 untaps Legolas with Twiddle, so the trigger does nothing and Bot1 is not asked.
+
+[Bot1 Deck]
+Black Lotus
+Legolas, Counter of Kills
+Twiddle
+Opt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legolas, Counter of Kills.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Legolas, Counter of Kills > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+? Stack.Count = 1
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Legolas, Counter of Kills)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Legolas, Counter of Kills.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Legolas, Counter of Kills.Tapped = false
+Bot2.Life = 18

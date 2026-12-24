@@ -1,0 +1,43 @@
+# Legolas, Counter of Kills (2/3 reach; "Whenever a creature an opponent controls dies, put a +1/+1 counter on Legolas."): Bot1 casts
+# Legolas on turn 1 from Black Lotus (green) and an Island. On turn 3 Lightning Bolt kills Bot2's Memnite, so Legolas gets a counter
+# and is 3/3 (CR 603.2, 704.5g). Bot2's creature dying is what triggers it; the Bolt's own resolution is not a creature of Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Legolas, Counter of Kills
+Island
+Mountain
+Lightning Bolt
+Island
+Forest
+Mountain x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legolas, Counter of Kills.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Legolas, Counter of Kills.Power = 3
+Bot1.Battlefield.Legolas, Counter of Kills.Toughness = 4

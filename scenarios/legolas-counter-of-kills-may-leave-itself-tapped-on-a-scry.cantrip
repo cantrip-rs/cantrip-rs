@@ -1,0 +1,39 @@
+# Legolas, Counter of Kills: the same turn-3 attack and Opt scry as its sibling, but Bot1 declines the untap. Legolas stays tapped,
+# and the ability is not used up: it is still free to trigger later this turn (CR 603.4; the ruling on "Do this only once each turn").
+
+[Bot1 Deck]
+Black Lotus
+Legolas, Counter of Kills
+Island
+Mountain
+Opt
+Island
+Forest
+Mountain x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legolas, Counter of Kills.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Legolas, Counter of Kills > Bot2)
+[Bot1.Main2]
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Legolas, Counter of Kills.Tapped = true
+Bot2.Life = 18

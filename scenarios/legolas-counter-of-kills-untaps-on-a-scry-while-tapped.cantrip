@@ -1,0 +1,39 @@
+# Legolas, Counter of Kills: "Whenever you scry, if Legolas is tapped, you may untap it. Do this only once each turn." On turn 3 Legolas
+# attacks unopposed, so it is tapped; Opt's scry 1 then triggers it, and Bot1 accepts the untap (CR 603.4, 701.22, 701.26b).
+
+[Bot1 Deck]
+Black Lotus
+Legolas, Counter of Kills
+Island
+Mountain
+Opt
+Island
+Forest
+Mountain x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legolas, Counter of Kills.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Legolas, Counter of Kills > Bot2)
+[Bot1.Main2]
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Legolas, Counter of Kills.Tapped = false
+Bot2.Life = 18
