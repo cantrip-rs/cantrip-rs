@@ -1,0 +1,52 @@
+# Vessel of Malignity, "Target opponent exiles two cards from their hand" in a game of three (CR 608.2d): Bot1 targets Bot2 on turn 4, and
+# Bot2 alone chooses two Islands to exile. Bot3, the other opponent, keeps its full hand of seven Mountains.
+
+[Bot1 Deck]
+Black Lotus
+Vessel of Malignity
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vessel of Malignity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot1.BeginCombat]
+! Bot1.Battlefield.Vessel of Malignity.Activate
+[T4 Bot1.Main2]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Vessel of Malignity.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 7
+Bot2.Choose(Island; Island)
+? Bot2.Hand.Count = 5
+? Bot3.Hand.Count = 7
+? Exile = Island; Island
+? Bot1.Graveyard = Vessel of Malignity; Black Lotus
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 7
+Bot3.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain

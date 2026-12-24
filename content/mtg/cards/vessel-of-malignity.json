@@ -1,0 +1,6 @@
+{
+  "name": "Vessel of Malignity",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "{1}{B}, Sacrifice this enchantment: Target opponent exiles two cards from their hand. Activate only as a sorcery."
+}
