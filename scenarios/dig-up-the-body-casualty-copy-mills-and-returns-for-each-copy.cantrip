@@ -1,0 +1,54 @@
+# Dig Up the Body with casualty 1 (CR 702.153a): Bot1 sacrifices Llanowar Elves (power 1) as the spell is cast. The copy (CR 707.10)
+# resolves first: it mills Ornithopter and Island, and Bot1 returns the Ornithopter. The original then mills Mountain and Grizzly
+# Bears and returns the Bears. The copy is no card: the graveyard holds the spell, the Elves, the Island and the Mountain.
+
+[Bot1 Deck]
+Llanowar Elves
+Forest
+Mox Jet
+Mox Sapphire
+Dig Up the Body
+Swamp
+Swamp
+Island
+Ornithopter
+Island
+Mountain
+Grizzly Bears
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dig Up the Body.Cast
+Bot1.Modes(Casualty 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Graveyard = Dig Up the Body; Mountain; Island; Llanowar Elves
+Bot1.Hand = Grizzly Bears; Island; Ornithopter; Swamp
+Bot1.Library = Island; Island
+Stack.Count = 0

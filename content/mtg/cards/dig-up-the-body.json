@@ -1,0 +1,6 @@
+{
+  "name": "Dig Up the Body",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell.)\nMill two cards, then you may return a creature card from your graveyard to your hand. (To mill a card, put the top card of your library into your graveyard.)"
+}
