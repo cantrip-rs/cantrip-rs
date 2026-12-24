@@ -1,0 +1,53 @@
+# Invisible Woman: "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a 0/3 colorless Wall
+# creature token with defender and reach." On turn 3 Bot1 casts only Invisible Woman (a creature spell): no Wall at that combat. On
+# turn 5 Bot1 casts Opt, a noncreature spell, before combat: a 0/3 Wall Token comes in at the beginning of combat.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Invisible Woman
+Opt
+Island
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Invisible Woman.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Wall Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Arrange(Island | )
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Wall Token.Power = 0
+? Bot1.Battlefield.Wall Token.Toughness = 3
+? Bot1.Battlefield.Wall Token.Keywords = Defender; Reach
+
+[Expect]
+Bot1.Battlefield.Wall Token.Power = 0
+Bot1.Battlefield.Wall Token.Toughness = 3
