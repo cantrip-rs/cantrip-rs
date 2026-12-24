@@ -1,0 +1,32 @@
+# Two Memnites block Pious Warrior and deal it 1 each at the same time: one trigger for 2 life (20 -> 22), not two for 1 (CR 510.2, 603.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Pious Warrior
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pious Warrior.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pious Warrior > Bot2)
+Bot2.Block(Memnite#1 > Pious Warrior; Memnite#2 > Pious Warrior)
+Bot1.AssignDamage(Pious Warrior > Memnite#1: 1; Pious Warrior > Memnite#2: 1)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
