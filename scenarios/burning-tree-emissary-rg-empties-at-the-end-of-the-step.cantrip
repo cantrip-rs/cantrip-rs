@@ -1,0 +1,32 @@
+# Burning-Tree Emissary's {R}{G} (CR 500.5): both mana from the enters trigger empty when the main phase ends.
+# The cast pays its hybrid symbols from the pool with Spend: R, G (see burning-tree-emissary-enters-adds-rg).
+
+[Bot1 Deck]
+Gleemox x6
+Burning-Tree Emissary
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Burning-Tree Emissary.Cast(Spend: R, G)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Mana =

@@ -1,0 +1,30 @@
+# Burning-Tree Emissary: "When this creature enters, add {R}{G}." (CR 603.6a, 106.4). Bot1 casts it on turn 1 for {R/G}{R/G},
+# paying each hybrid symbol from the pool's {R} and {G} (Spend: R, G: the pool can pay it two ways, so the payment asks).
+# Two Gleemox tapped for red and green; the enters trigger leaves {R}{G} in the pool.
+
+[Bot1 Deck]
+Gleemox x6
+Burning-Tree Emissary
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Burning-Tree Emissary.Cast(Spend: R, G)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Mana = {R}{G}
