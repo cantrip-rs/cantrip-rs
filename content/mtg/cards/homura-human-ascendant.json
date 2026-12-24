@@ -1,0 +1,13 @@
+{
+  "name": "Homura, Human Ascendant",
+  "manaCost": "{4}{R}{R}",
+  "type": "Legendary Creature — Human Monk",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Homura can't block.\nWhen Homura dies, return it to the battlefield flipped.",
+  "flip": {
+    "name": "Homura's Essence",
+    "type": "Legendary Enchantment",
+    "oracleText": "Creatures you control get +2/+2 and have flying and \"{R}: This creature gets +1/+0 until end of turn.\""
+  }
+}
