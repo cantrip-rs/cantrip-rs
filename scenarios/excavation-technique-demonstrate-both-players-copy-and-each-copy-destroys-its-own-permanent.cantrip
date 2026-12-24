@@ -1,0 +1,67 @@
+# Excavation Technique with demonstrate (CR 702.144a), aimed at Bot2's Ornithopter: Bot1 copies it and Bot2 copies it too, and each copy
+# gets a new target or keeps the old one (CR 707.10c). Bot2's copy, made last, resolves first, destroys Bot2's Ornithopter and gives Bot2
+# two Treasures; then Bot1's copy destroys Bot1's own Mox Sapphire for two Treasures. The original finds its target gone (CR 608.2b):
+# no more Treasures.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Excavation Technique
+Forest
+Plains
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Excavation Technique.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot2.Battlefield = Island; Treasure Token; Treasure Token
+? Bot1.Battlefield = Forest; Mox Pearl; Mox Sapphire; Plains
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Forest; Mox Pearl; Plains; Treasure Token; Treasure Token
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Pearl; Plains; Treasure Token; Treasure Token
+Bot1.Graveyard = Excavation Technique; Mox Sapphire
+Bot1.Hand = Island; Plains; Plains
+Bot2.Battlefield = Island; Treasure Token; Treasure Token
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 20

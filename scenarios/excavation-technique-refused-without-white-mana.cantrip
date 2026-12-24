@@ -1,0 +1,47 @@
+# Excavation Technique {3}{W} with four mana on Bot1's battlefield but no white source: Mox Emerald (green), Mox Sapphire (blue), Forest
+# and Island. The cast is refused (! ...Cast), so the spell stays in hand and Bot2's Ornithopter is not destroyed. No Treasure is made.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Forest
+Excavation Technique
+Forest
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Excavation Technique.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Island; Mox Emerald; Mox Sapphire
+Bot1.Hand = Excavation Technique; Forest; Forest; Forest
+Bot1.Graveyard =
+Bot2.Battlefield = Island; Ornithopter
+Bot1.Mana =

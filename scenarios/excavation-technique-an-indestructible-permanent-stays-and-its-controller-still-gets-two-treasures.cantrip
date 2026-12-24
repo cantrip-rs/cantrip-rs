@@ -1,0 +1,49 @@
+# Excavation Technique at Bot2's indestructible Darksteel Ingot: it is not destroyed (CR 702.12b), but it was a legal target and the
+# second sentence asks nothing of the first (CR 608.2c), so its controller, Bot2, creates two Treasures all the same.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Excavation Technique
+Island x20
+
+[Bot2 Deck]
+Darksteel Ingot
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Darksteel Ingot.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Excavation Technique.Cast(Bot2.Battlefield.Darksteel Ingot)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Darksteel Ingot; Mox Ruby; Mox Jet; Mox Pearl; Treasure Token; Treasure Token
+Bot2.Graveyard =
+Stack.Count = 0

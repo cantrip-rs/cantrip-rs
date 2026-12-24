@@ -1,0 +1,6 @@
+{
+  "name": "Excavation Technique",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Demonstrate (When you cast this spell, you may copy it. If you do, choose an opponent to also copy it. Players may choose new targets for their copies.)\nDestroy target nonland permanent. Its controller creates two Treasure tokens."
+}
