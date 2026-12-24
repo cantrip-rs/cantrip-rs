@@ -1,0 +1,57 @@
+# Ms. Marvel, Elastic Ally (2/2 reach): "whenever a creature you control with power greater than its base power deals combat damage to a
+# player, draw a card. This ability triggers only once each turn" (CR 603.2). Turn 1: Ms. Marvel enters (pump on herself ends at end of turn 1),
+# Memnite (free) comes down after her. Turn 3: Giant Growth on Ms. Marvel (5/5) and on Memnite (4/4), both above base power, both unblocked:
+# 9 damage (20 -> 11) but only one draw. Hand: Giant Growth x2 after turn 1; turn-3 draw -> 3, two casts -> 1, one draw -> 2; library 13 -> 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ms. Marvel, Elastic Ally
+Memnite
+Giant Growth
+Giant Growth
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ms. Marvel, Elastic Ally.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Ms. Marvel, Elastic Ally)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ms. Marvel, Elastic Ally > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+
+[Expect]
+Bot2.Life = 11
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11

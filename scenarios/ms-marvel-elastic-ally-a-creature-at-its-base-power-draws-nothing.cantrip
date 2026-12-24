@@ -1,0 +1,25 @@
+# Ms. Marvel, Elastic Ally (2/2) gives herself +2/+0 as she enters on turn 1; that ends with the turn. On turn 3 she hits Bot2 for her
+# base power, 2 (20 -> 18). Her power is not greater than its base, so nothing is drawn: library 13, turn-3 draw 12.
+
+[Bot1 Deck]
+Black Lotus
+Ms. Marvel, Elastic Ally
+Forest
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ms. Marvel, Elastic Ally.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ms. Marvel, Elastic Ally > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 12
