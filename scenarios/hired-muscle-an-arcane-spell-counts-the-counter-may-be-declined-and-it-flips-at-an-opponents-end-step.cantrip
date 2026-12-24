@@ -1,0 +1,81 @@
+# Hired Muscle: Ornithopter, neither a Spirit nor an Arcane spell, does not trigger it (the stack holds only Ornithopter). Reach
+# Through Mists is Arcane: the first gives a ki counter, the second's counter is declined ("you may", CR 608.2d), so there is one counter and
+# no flip at Bot1's own end step. A third on turn 2 makes two, and it flips at the end step of Bot2's turn (CR 513.1, 710.4).
+# Scarmaker's fear is given to any creature, here Bot2's Memnite, until the end of turn 3 only (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Hired Muscle
+Ornithopter
+Reach Through Mists x3
+Island
+Mountain
+Lightning Bolt x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Hired Muscle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reach Through Mists.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hired Muscle.Counters.Ki = 1
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hired Muscle.Counters.Ki = 1
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Hired Muscle.Flipped = (absent)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hired Muscle.Counters.Ki = 2
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Turn = 2
+? Bot1.Battlefield.Scarmaker.Flipped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scarmaker.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scarmaker.Counters.Ki = 1
+? Bot2.Battlefield.Memnite.Keywords = Fear
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Scarmaker.Power = 4
+Bot2.Battlefield.Memnite.Keywords = (absent)
