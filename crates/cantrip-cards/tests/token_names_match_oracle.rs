@@ -36,14 +36,16 @@ const KEYWORD_TOKENS: [(&str, &str); 5] = [
     ("investigate", "a Clue token"),
 ];
 
-/// The Oracle text of a card and every face of it a token could be made by, with the text of what it brings that is no
-/// token (a prepare spell, a dungeon's rooms), and the tokens its keyword actions make in the rules' words.
+/// The Oracle text of a card and every face of it a token could be made by, its meld pair's combined back face among them
+/// (CR 713.1a), with the text of what it brings that is no token (a prepare spell, a dungeon's rooms), and the tokens its
+/// keyword actions make in the rules' words.
 fn texts(card: &'static CardDef, extras: &[&'static CardDef]) -> String {
     let mut all: Vec<&str> = vec![card.text];
     all.extend(card.back.map(|b| b.text));
     all.extend(card.adventure.map(|a| a.text));
     all.extend(card.omen.map(|o| o.text));
     all.extend(card.prepare.map(|p| p.text));
+    all.extend(card.meld.map(|m| m.into.text));
     if let Some((left, right)) = card.split {
         all.extend([left.text, right.text]);
     }
