@@ -1,0 +1,61 @@
+# Memory Sluice {U/B} with one blue creature, Coral Merfolk, and one colorless one, Memnite, on Bot1's battlefield: both creatures tapped
+# for conspire must share a color with the spell (CR 702.78a), so it cannot be paid (! Bot1.Modes(Conspire:)). Cast without it, the
+# spell mills Bot2 four.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Island
+Coral Merfolk
+Memnite
+Mox Pearl
+Forest
+Memory Sluice
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memory Sluice.Cast(Bot2)
+! Bot1.Modes(Conspire:)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Coral Merfolk.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Hand = Forest
+Bot1.Graveyard = Memory Sluice
+Bot2.Graveyard.Count = 4
+Bot1.Mana =
