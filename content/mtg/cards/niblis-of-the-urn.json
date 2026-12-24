@@ -1,0 +1,11 @@
+{
+  "name": "Niblis of the Urn",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, you may tap target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
