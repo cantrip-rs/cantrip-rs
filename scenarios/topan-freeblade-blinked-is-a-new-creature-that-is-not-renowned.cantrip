@@ -1,0 +1,55 @@
+# Renowned lasts until the permanent leaves the battlefield (CR 702.112b, 400.7). On turn 3 Bot1 casts Ephemerate on Topan
+# Freeblade with its renown trigger on the stack: the creature the trigger is about is gone (the 2015-06-22 ruling), so the
+# new Freeblade gets no counter and is not renowned. On turn 5 that one deals combat damage and becomes renowned; a second
+# Ephemerate returns it as a creature that is not renowned and has no counter. The first Ephemerate's rebound is declined.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Topan Freeblade
+Ephemerate
+Ephemerate
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topan Freeblade.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Topan Freeblade)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Topan Freeblade.Renowned = (absent)
+? Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Topan Freeblade.Renowned = true
+? Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Topan Freeblade)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Battlefield.Topan Freeblade.Renowned = (absent)
+Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Topan Freeblade.Power = 2

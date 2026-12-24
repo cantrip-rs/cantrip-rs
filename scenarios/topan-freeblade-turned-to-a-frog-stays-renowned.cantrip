@@ -1,0 +1,48 @@
+# Renowned is no ability (CR 702.112b), so a creature that loses all its abilities stays renowned. Topan Freeblade becomes
+# renowned on turn 3; on turn 4 Bot2's Turn to Frog makes it a 1/1 without abilities, a 2/2 with its counter, still renowned.
+# On turn 5, a Freeblade again, its combat damage triggers nothing.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Topan Freeblade
+Plains x17
+
+[Bot2 Deck]
+Mox Sapphire
+Turn to Frog
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Topan Freeblade.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Turn to Frog.Cast(Topan Freeblade)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Topan Freeblade.Subtypes = Frog
+? Bot1.Battlefield.Topan Freeblade.Keywords = (absent)
+? Bot1.Battlefield.Topan Freeblade.Power = 2
+? Bot1.Battlefield.Topan Freeblade.Renowned = true
+[T5 Bot1.Main1]
+Bot1.Attack(Topan Freeblade > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Topan Freeblade.Renowned = true
+Bot1.Battlefield.Topan Freeblade.Counters.PlusOnePlusOne = 1
