@@ -1,0 +1,31 @@
+# Putrid Cyclops: the reveal comes after the scry. Bot1 puts Serra Angel (mana value 5, which would kill the Cyclops) on the
+# bottom, so the Memnite below it is revealed: mana value 0 and the Cyclops stays 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Putrid Cyclops
+Island x5
+Serra Angel
+Memnite
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Putrid Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Serra Angel)
+
+[Expect]
+Bot1.Battlefield.Putrid Cyclops.Power = 3
+Bot1.Battlefield.Putrid Cyclops.Toughness = 3
+Bot1.Revealed = Memnite
+Bot1.Library = Memnite; Island; Island; Island; Island; Island; Serra Angel
