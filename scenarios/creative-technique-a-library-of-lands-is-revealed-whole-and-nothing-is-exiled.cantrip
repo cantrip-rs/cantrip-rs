@@ -1,0 +1,49 @@
+# Creative Technique with only lands in the library: no nonland card is revealed, so none is exiled or cast, and all fourteen go to
+# the bottom. Demonstrate is declined, so Bot2 does nothing with its own library, a Memnite on top.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Creative Technique
+Island
+Island x14
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Creative Technique.Cast(; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Creative Technique.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 14
+Bot2.Library.Count = 10
+Exile.Count = 0
+Bot1.Graveyard = Creative Technique
+Stack.Count = 0
