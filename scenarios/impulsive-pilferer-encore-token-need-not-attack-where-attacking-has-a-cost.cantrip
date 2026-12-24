@@ -1,0 +1,76 @@
+# If attacking the opponent has a cost, encore's token isn't forced to attack, for its controller isn't forced to pay
+# (the ruling; CR 508.1d). Bot2 has Propaganda ("Creatures can't attack you unless their controller pays {2} for each
+# creature"). Bot1, with {R} and {W} still in play, attacks with nothing, which is allowed, and the token is
+# sacrificed untapped at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Mox Ruby
+Mox Pearl
+Mountain
+Island x20
+Impulsive Pilferer
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Propaganda
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Impulsive Pilferer)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Propaganda.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Impulsive Pilferer.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impulsive Pilferer.MustAttack = Bot2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Impulsive Pilferer.Tapped = false
+? Bot2.Life = 20
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Impulsive Pilferer = (absent)
+Bot1.Battlefield.Treasure Token.Token = true

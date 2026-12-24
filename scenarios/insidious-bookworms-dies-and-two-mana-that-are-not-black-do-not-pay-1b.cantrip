@@ -1,0 +1,38 @@
+# Insidious Bookworms dies to Lightning Bolt while Bot1's untapped permanents are a Mox Sapphire and a Mox Pearl. {U}{W}
+# is two mana but has no black for {1}{B} (CR 118.3), so the payment is refused and the target, Bot2, discards nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Insidious Bookworms
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Insidious Bookworms.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Insidious Bookworms)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Insidious Bookworms
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Lightning Bolt

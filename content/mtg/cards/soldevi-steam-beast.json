@@ -1,0 +1,8 @@
+{
+  "name": "Soldevi Steam Beast",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Beast",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes tapped, target opponent gains 2 life.\n{2}: Regenerate this creature."
+}

@@ -113,8 +113,8 @@ fn none_eligible(
 /// "For each card type, you may [do something with] a card of that type from among" `shown` (CR 205.2a, 608.2d): one question per
 /// card type that some card not yet chosen has, up to one card each, in the order of `CardType::ALL`. A card is counted as only
 /// one of its types, so an artifact creature chosen for artifact is no longer there to be the creature. The cards chosen, in
-/// the order chosen; nothing is asked when no card has a type left. Atraxa, Grand Unifier and Portent of Calamity print it,
-/// both of the cards they reveal, so a type none of them has is seen by every player and asks nothing.
+/// the order chosen; nothing is asked when no card has a type left. Atraxa, Grand Unifier and Portent of Calamity print it
+/// of the cards they reveal and Grime Gorger of a graveyard, so a type none of them has is seen by every player and asks nothing.
 pub fn one_of_each_card_type(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose, shown: &[ObjectId]) -> Result<Vec<ObjectId>, Suspend> {
     let mut chosen: Vec<ObjectId> = Vec::new();
     for t in CardType::ALL {

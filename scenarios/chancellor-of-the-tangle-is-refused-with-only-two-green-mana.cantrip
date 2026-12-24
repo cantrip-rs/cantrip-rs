@@ -1,0 +1,46 @@
+# Chancellor of the Tangle needs three green mana: with two Moxen's two and six of another color it can't be cast,
+# and with three more from a third Black Lotus it can.
+
+[Bot1 Deck]
+Chancellor of the Tangle
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+! Bot1.Hand.Chancellor of the Tangle.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chancellor of the Tangle.Cast
+? Stack = Chancellor of the Tangle
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Chancellor of the Tangle.Power = 6

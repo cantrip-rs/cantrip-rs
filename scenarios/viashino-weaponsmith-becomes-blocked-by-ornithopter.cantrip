@@ -1,0 +1,33 @@
+# Viashino Weaponsmith blocked by one Ornithopter: it gets +2/+2 until end of turn, so it is 4/4 while blocked and back to 2/2 at cleanup (CR 509.3d, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Viashino Weaponsmith
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Viashino Weaponsmith.Cast
+Bot1.Battlefield.Mountain.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Viashino Weaponsmith > Bot2)
+Bot2.Block(Ornithopter > Viashino Weaponsmith)
+? Bot1.Battlefield.Viashino Weaponsmith.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Weaponsmith.Power = 4
+? Bot1.Battlefield.Viashino Weaponsmith.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Viashino Weaponsmith.Power = 2
+? Bot1.Battlefield.Viashino Weaponsmith.Toughness = 2

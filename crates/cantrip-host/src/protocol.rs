@@ -425,6 +425,11 @@ pub enum ManaSpendFilterView {
     /// Only to cast spells, any spell (CR 106.6, 601.2g-h): "spend this mana only to cast spells" (Klauth, Unrivaled
     /// Ancient, Leyline Immersion, Piracy) - never an ability, a special action or a cost paid as something resolves.
     Spells,
+    /// Only to gain a Class level (CR 717.2c): to activate a class level ability, "{cost}: Level N", of any Class.
+    GainingClassLevels,
+    /// Instant or sorcery spells, or gaining a Class level: "an instant or sorcery spell or to gain a Class level"
+    /// (`ManaRestriction::AnyOf`; Sorcerer Class).
+    InstantOrSorcerySpellsOrGainingClassLevels,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

@@ -1,0 +1,40 @@
+# Mirri's Guile: "At the beginning of your upkeep, you may look at the top three cards of your library, then put them back in any
+# order." Bot1 looks, and puts the top three back as Giant Growth; Shock; Lightning Bolt (from Shock; Lightning Bolt; Giant Growth).
+# The draw step of turn 3 draws the Giant Growth that is now on top.
+
+[Bot1 Deck]
+Mirri's Guile
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Shock
+Lightning Bolt
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mirri's Guile.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Arrange(Giant Growth; Shock; Lightning Bolt)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Looked = Shock; Lightning Bolt; Giant Growth
+Bot1.Battlefield = Mirri's Guile; Mox Emerald
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Giant Growth
+Bot1.Library.Top = Shock

@@ -1,0 +1,44 @@
+# Nath of the Gilt-Leaf: Bot1's Hymn to Tourach makes Bot2 discard two cards, so "whenever an opponent discards a card"
+# triggers twice (CR 603.2c). Bot1 takes the first Elf Warrior and declines the second.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nath of the Gilt-Leaf
+Hymn to Tourach
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nath of the Gilt-Leaf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Hymn to Tourach.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot1.Battlefield = Swamp; Mox Emerald; Nath of the Gilt-Leaf; Swamp; Elf Warrior Token

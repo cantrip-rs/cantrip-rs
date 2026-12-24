@@ -1,0 +1,43 @@
+# Bloodboil Sorcerer: "When this creature enters, you take the initiative" (which ventures into Undercity: Secret Entrance
+# fetches a Forest). Cast on turn one off four Moxen, it is a 3/3 and Bot1 has the initiative.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Ornithopter
+Bloodboil Sorcerer
+Mountain
+Forest
+Mountain x8
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bloodboil Sorcerer.Cast
+Bot1.Pass
+Bot1.Search(Forest)
+? Initiative = Bot1
+? Bot1.Dungeon = Undercity: Secret Entrance
+[T2 Bot2.Upkeep]
+
+[Expect]
+Turn = 2
+Initiative = Bot1
+Bot1.Battlefield.Bloodboil Sorcerer.Power = 3
+Bot1.Battlefield.Bloodboil Sorcerer.Toughness = 3

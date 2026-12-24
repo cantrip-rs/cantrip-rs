@@ -1,0 +1,60 @@
+# Storm, Queen of Wakanda: "whenever a creature with flying attacks you, Storm deals damage equal to her power to that creature."
+# Bot2 attacks with Ornithopter and returns it to hand with Unsummon while the trigger is on the stack, so there is no creature to
+# damage (CR 608.2h): the trigger resolves and Ornithopter is in Bot2's hand, not the graveyard. Bot2 casts it again after combat,
+# undamaged.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Ruby
+Mox Pearl
+Mox Jet
+Storm, Queen of Wakanda
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Ornithopter
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Storm, Queen of Wakanda.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+? Stack.Count = 1
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Unsummon
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Unsummon

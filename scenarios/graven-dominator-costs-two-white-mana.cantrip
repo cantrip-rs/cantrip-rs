@@ -1,0 +1,51 @@
+# Graven Dominator costs {4}{W}{W}: six mana with one white among it cannot pay for it. Black Lotus gives the white
+# mana.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Black Lotus
+Graven Dominator
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Graven Dominator.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Graven Dominator.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Graven Dominator.Power = 4
+Bot1.Battlefield.Graven Dominator.Toughness = 4
+Bot1.Battlefield.Mox Pearl.Tapped = false

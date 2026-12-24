@@ -1,0 +1,62 @@
+# Fanatic of Mogis: the first Fanatic enters on turn 4 (devotion 1, Bot2 and Bot3 to 19). On turn 7 a second Fanatic enters while the
+# first is still on the battlefield. Devotion to red is now 2 (each Fanatic's {R}), so each opponent takes 2: Bot2 and Bot3 go to 17.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Fanatic of Mogis
+Fanatic of Mogis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fanatic of Mogis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fanatic of Mogis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire; Fanatic of Mogis; Fanatic of Mogis

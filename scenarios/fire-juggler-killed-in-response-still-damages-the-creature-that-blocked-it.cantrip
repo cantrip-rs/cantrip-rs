@@ -1,0 +1,56 @@
+# Bot2 kills the blocked Fire Juggler with Shock while its ability is on the stack. The ability still clashes, and Bot1 wins: Grizzly Bears
+# (mana value 2) against Island (0). "Each creature blocking it" is then what was blocking it as it left the battlefield (CR 608.2h), and
+# Fire Juggler is still the source of the damage: Wall of Mist (0/5) is dealt 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Fire Juggler
+Plains x4
+Grizzly Bears
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Island
+Wall of Mist
+Shock
+Plains x3
+Island
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fire Juggler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Mist.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fire Juggler > Bot2)
+Bot2.Block(Wall of Mist > Fire Juggler)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Fire Juggler)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Fire Juggler
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Fire Juggler
+Bot2.Battlefield.Wall of Mist.Damage = 4
+Bot2.Life = 20

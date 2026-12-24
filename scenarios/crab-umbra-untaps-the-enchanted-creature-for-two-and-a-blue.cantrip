@@ -1,0 +1,51 @@
+# Crab Umbra: "{2}{U}: Untap enchanted creature." Prodigal Sorcerer pings Bot2, and with only three red mana and no source left the
+# ability can't be paid. An Island adds the blue: it costs three of the four mana, and the untapped Sorcerer pings again.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Prodigal Sorcerer
+Crab Umbra
+Mountain
+Ornithopter
+Island x12
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Crab Umbra.Cast(Bot1.Battlefield.Prodigal Sorcerer)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Prodigal Sorcerer.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Crab Umbra.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crab Umbra.Activate
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prodigal Sorcerer.Tapped = false
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+[T5 Bot1.End]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Crab Umbra.AttachedTo = Prodigal Sorcerer

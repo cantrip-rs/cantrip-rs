@@ -1,0 +1,39 @@
+# Bot2 returns the blocked Aegis Turtle to its hand with the Sentry's trigger on the stack. The Turtle is no longer
+# there to be destroyed; the Sentry still is (CR 608.2k).
+
+[Bot1 Deck]
+Plains
+Loyal Sentry
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loyal Sentry.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Mox Sapphire.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aegis Turtle > Bot1)
+Bot1.Block(Loyal Sentry > Aegis Turtle)
+? Stack.Count = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Aegis Turtle)
+? Bot2.Mana =
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Loyal Sentry
+Bot2.Graveyard = Unsummon
+Bot1.Life = 20

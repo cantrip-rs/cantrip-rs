@@ -1,0 +1,8 @@
+{
+  "name": "Insufferable Balladeer",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dwarf Bard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Vicious Mockery — When this creature enters, target creature an opponent controls can't block this turn. Goad it. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)"
+}

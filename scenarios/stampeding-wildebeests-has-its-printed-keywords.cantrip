@@ -1,0 +1,32 @@
+# Stampeding Wildebeests: its printed keywords are on the battlefield after it is cast on turn 7 with 4 Forest (one land played each turn, all tapped for mana).
+
+[Bot1 Deck]
+Forest x3
+Stampeding Wildebeests
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.End]
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Stampeding Wildebeests.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stampeding Wildebeests.Keywords = Trample

@@ -1,0 +1,11 @@
+{
+  "name": "Kangee's Lieutenant",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, attacking creatures with flying get +1/+1 until end of turn.\nEncore {5}{W} ({5}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+  "keywords": [
+    "Flying"
+  ]
+}

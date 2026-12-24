@@ -1,0 +1,8 @@
+{
+  "name": "Cunning Lethemancer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your upkeep, each player discards a card."
+}

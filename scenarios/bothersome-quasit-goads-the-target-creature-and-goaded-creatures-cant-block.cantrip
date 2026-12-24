@@ -1,0 +1,85 @@
+# Bothersome Quasit: "Goaded creatures your opponents control can't block." and "Whenever you cast a noncreature spell, goad target
+# creature an opponent controls." On turn four Bot1 casts the Quasit with three Moxen, then casts Mox Emerald (a noncreature spell)
+# and targets Bot2's Llanowar Elves, which becomes goaded by Bot1. Bot1's Memnite attacks Bot2: the goaded Elves may not block, so only
+# Bot2's Phyrexian Walker, which the trigger does not reach, blocks it. Bot3's Memnite is not goaded.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Bothersome Quasit
+Mountain
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Phyrexian Walker
+Forest
+Island x18
+
+[Bot3 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bothersome Quasit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Bothersome Quasit.Power = 3
+? Bot1.Battlefield.Bothersome Quasit.Keywords = Menace
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+? Bot2.Battlefield.Phyrexian Walker.GoadedBy = (absent)
+? Bot3.Battlefield.Memnite.GoadedBy = (absent)
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+Bot2.Block(Phyrexian Walker > Memnite)
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+Bot2.Battlefield.Phyrexian Walker.GoadedBy = (absent)
+Bot3.Battlefield.Memnite.GoadedBy = (absent)
+Bot1.Battlefield.Bothersome Quasit.Power = 3

@@ -1,0 +1,68 @@
+# Jon Irenicus, Shattered One: "target opponent gains control of up to one target creature you control" (CR 115.1, 608.2b). Bot1 chooses
+# the opponent but no creature (the second target is "up to one"), so nothing changes hands: Grizzly Bears stays under Bot1 untapped with
+# no counters, no goad and no sacrifice ban. Two legal creatures of Bot1's (Grizzly Bears and Jon) are in play, so the choice is real.
+[Bot1 Deck]
+Forest
+Forest
+Island
+Swamp
+Grizzly Bears
+Jon Irenicus, Shattered One
+Plains x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jon Irenicus, Shattered One.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Grizzly Bears.GoadedBy = (absent)
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot2.Battlefield.Llanowar Elves.Power = 1

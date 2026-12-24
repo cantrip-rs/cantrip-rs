@@ -1343,6 +1343,12 @@ impl GameState {
         self.obj(by.object).marks.choices.card(by)
     }
 
+    /// Every card name chosen for `by`'s object by abilities that keep them all, to `by` (`chosen_color`): "a name chosen for this
+    /// enchantment" (Day of the Moon), in the order chosen (`Game::remember_another_chosen_name`).
+    pub fn chosen_cards(&self, by: Linked) -> Vec<CardId> {
+        self.obj(by.object).marks.choices.cards(by)
+    }
+
     /// The word chosen for `by`'s object (CR 607.2f), to `by` (`chosen_color`).
     pub fn chosen_option(&self, by: Linked) -> Option<ChosenOption> {
         self.obj(by.object).marks.choices.option(by)

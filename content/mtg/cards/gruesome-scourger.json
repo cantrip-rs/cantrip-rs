@@ -1,0 +1,8 @@
+{
+  "name": "Gruesome Scourger",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Orc Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, it deals damage to target opponent or planeswalker equal to the number of creatures you control."
+}

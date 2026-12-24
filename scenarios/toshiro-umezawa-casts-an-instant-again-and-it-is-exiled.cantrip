@@ -1,0 +1,58 @@
+# Toshiro Umezawa: "Whenever a creature an opponent controls dies, you may cast target instant card from your graveyard. If
+# that spell would be put into a graveyard, exile it instead." Bot1's Shock on its own Memnite triggers nothing. Its
+# Lightning Bolt on Bot2's Memnite does: Bot1 casts the Bolt from the graveyard at Bot2, paying {R} as the ability resolves
+# (CR 608.2g), and it is exiled.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Toshiro Umezawa
+Memnite
+Shock
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Toshiro Umezawa.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Shock
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+? Bot1.Mana =
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Bolt
+Bot1.Graveyard = Memnite; Shock

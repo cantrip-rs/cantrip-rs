@@ -1,0 +1,53 @@
+# Cogwork Assembler: its {7} ability targets an artifact (CR 115.1), so Bot1 cannot copy a Mountain. Turn 3: Bot1 has exactly {7} in the pool
+# (Black Lotus 3, three Moxen, a Mountain), so the refusal is for the target and not for the mana. Refused line: Mountain (a land, not an
+# artifact). Nothing is copied, and the mana empties at the end of the turn.
+
+[Bot1 Deck]
+Cogwork Assembler
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cogwork Assembler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Cogwork Assembler.Activate(Ability: {7}; Bot1.Battlefield.Mountain)
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Cogwork Assembler; Mountain; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Black Lotus

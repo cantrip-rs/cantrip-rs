@@ -691,6 +691,14 @@ public sealed class PromptPresentationTests
     }
 
     [Fact]
+    public void Class_level_mana_action_names_its_restriction()
+    {
+        GameClient client = Client("priority-sacrifice-for-mana");
+        var option = new ActionOptionMessage { Kind = ActionKindView.ActivateAbility, Produces = [ManaTypeView.Red], CostText = "{T}", Filter = ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels };
+        Assert.Contains("only for instant and sorcery spells and gaining Class levels", CardActions.Describe(client, option));
+    }
+
+    [Fact]
     public void Pool_chip_captions_say_exactly_what_restricted_mana_pays_for()
     {
         string Caption(ManaSpendFilterView filter, params string[] subtypes) => CardActions.PoolCaption(filter, ManaSpendEffectView.None, subtypes, 0);
@@ -704,6 +712,9 @@ public sealed class PromptPresentationTests
         Assert.Equal("colorless spells", Caption(ManaSpendFilterView.ColorlessSpells));
         // Klauth, Unrivaled Ancient's mana: any spell, and nothing else.
         Assert.Equal("spells", Caption(ManaSpendFilterView.Spells));
+        // Sorcerer Class's: an instant or sorcery spell, or gaining a Class level (CR 717.2c).
+        Assert.Equal("instants, sorceries & Class levels", Caption(ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels));
+        Assert.Equal("Class levels", Caption(ManaSpendFilterView.GainingClassLevels));
         Assert.Equal("costs with {X}", Caption(ManaSpendFilterView.XCosts));
         Assert.Equal("no type chosen", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents));
         Assert.Equal("dragon spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered, ["Dragon"], 0));

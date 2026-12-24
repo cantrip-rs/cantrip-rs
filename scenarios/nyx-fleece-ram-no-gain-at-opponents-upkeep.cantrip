@@ -1,0 +1,32 @@
+# Nyx-Fleece Ram is on Bot1's battlefield from turn 1. Bot2's upkeep on turn 2 is not "your upkeep" for Bot1: Bot1 stays at 20 through it.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Nyx-Fleece Ram
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nyx-Fleece Ram.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20

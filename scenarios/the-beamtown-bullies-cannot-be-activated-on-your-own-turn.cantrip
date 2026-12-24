@@ -1,0 +1,54 @@
+# The Beamtown Bullies: "{T}: Target opponent whose turn it is ...". On turn 5, Bot1's own turn, no opponent's turn is being taken, so
+# no opponent is a legal target: the ability is not offered for Bot2 (CR 115.1, 102.1), and the Bullies stays untapped with the
+# Elves still in Bot1's graveyard.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mountain
+Forest
+Black Lotus
+The Beamtown Bullies
+Island
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Beamtown Bullies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.The Beamtown Bullies.Activate(Bot2; Bot1.Graveyard.Llanowar Elves)
+? Bot1.Battlefield.The Beamtown Bullies.Tapped = false
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Black Lotus; Entomb; Llanowar Elves

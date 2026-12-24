@@ -1,0 +1,52 @@
+# Ghostly Castigator's ETB ("you may shuffle up to three target cards from your graveyard into your library") is optional: Bot1 declines the
+# one question, so Entomb and Black Lotus stay in the graveyard and the library keeps the 20 cards it had after Entomb's search, the only shuffle. The Castigator
+# still enters as a 3/4 flier.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Island
+Island
+Covetous Castaway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Covetous Castaway)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Covetous Castaway.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Entomb; Bot1.Graveyard.Black Lotus)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ghostly Castigator.Power = 3
+Bot1.Battlefield.Ghostly Castigator.Toughness = 4
+Bot1.Library.Count = 20
+Bot1.Shuffles = 1
+Bot1.Graveyard = Black Lotus; Entomb

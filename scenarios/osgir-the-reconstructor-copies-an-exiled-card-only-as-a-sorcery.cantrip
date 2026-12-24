@@ -1,0 +1,39 @@
+# Osgir, the Reconstructor's second ability: "Activate only as a sorcery" (CR 602.5d). The Black Lotus in Bot1's graveyard can
+# pay for X 0 all along, and Osgir is untapped: the ability is refused on Bot2's turn 2 and in Bot1's own turn 3 combat, and
+# works in the main phase after it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Osgir, the Reconstructor
+Plains x23
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Osgir, the Reconstructor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Osgir, the Reconstructor.Activate(Ability: #2; X: 0)
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Osgir, the Reconstructor.Activate(Ability: #2; X: 0)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Osgir, the Reconstructor.Activate(Ability: #2; X: 0)
+Bot1.Choose(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Black Lotus; Mox Pearl; Osgir, the Reconstructor
+Bot1.Exile.Black Lotus.Colors.Count = 0

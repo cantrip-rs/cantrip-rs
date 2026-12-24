@@ -1,0 +1,36 @@
+# Zhang Liao (3/3 legendary) is cast on turn 1 with two Black Lotuses (six black mana) and attacks Bot2 on turn 3. Its 3 combat damage
+# reaches Bot2, which chooses a card to discard (the one Island, CR 701.9a, 603.2); Bot2 keeps 6 cards and is at 17 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Zhang Liao, Hero of Hefei
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zhang Liao, Hero of Hefei.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Attack(Zhang Liao, Hero of Hefei > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island; Island

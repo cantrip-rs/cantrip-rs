@@ -1,0 +1,34 @@
+# Takeno's Cavalry: "{T}: This creature deals 1 damage to target attacking or blocking Spirit." Angelic Curator (1/1 flying
+# Spirit) attacks on turn 3; the Cavalry (on the battlefield since turn 1, so no summoning sickness) taps to deal 1 to it in
+# the declare attackers step: the Curator dies before damage, so Bot2 takes nothing (CR 602.1, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Takeno's Cavalry
+Angelic Curator
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Takeno's Cavalry.Cast
+Bot1.Hand.Angelic Curator.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Angelic Curator > Bot2)
+Bot1.Battlefield.Takeno's Cavalry.Activate(Bot1.Battlefield.Angelic Curator)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Takeno's Cavalry.Tapped = true
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Angelic Curator; Black Lotus; Black Lotus
+Bot2.Life = 20
+Bot1.Battlefield.Takeno's Cavalry.Tapped = true

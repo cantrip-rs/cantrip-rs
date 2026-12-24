@@ -1,18 +1,11 @@
-use cantrip_api::select::part;
 use cantrip_api::*;
 use cantrip_mechanics::library::find_to_top;
-use cantrip_mechanics::select::{self, Part, Selection};
+use cantrip_mechanics::select::{self, Selection};
 use cantrip_mechanics::statics;
 use cantrip_oracle as oracle;
 
-fn enchantment(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |card| q.chars(card).is(CardType::Enchantment))
-}
-
-const ENCHANTMENT: Part = part(&(enchantment as SelectFn), 0, "");
-
 /// "An enchantment card", which may be left unfound (CR 701.23b).
-const ENCHANTMENT_CARD: Selection = Selection::of(select::up_to(1), &[ENCHANTMENT]).called("enchantment");
+const ENCHANTMENT_CARD: Selection = Selection::of(select::up_to(1), &[select::ENCHANTMENT]).called("enchantment");
 
 /// "Search your library for an enchantment card, reveal it, then shuffle and put that card on top." (CR 701.23, 701.20,
 /// 701.24)

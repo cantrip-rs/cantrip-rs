@@ -1,0 +1,84 @@
+# Bhaal, Lord of Murder: "Whenever another nontoken creature you control dies, put a +1/+1 counter on target creature and goad it." Turn
+# 1: Bot1 casts Bhaal (Black Lotus, three Moxes), then Memnite and Ornithopter, each resolved before the next. Turn 2: Bot2 Lightning
+# Bolts Bot1's Memnite; Bhaal's trigger puts a counter on Bhaal and goads it. Bot2 then Bolts Bot1's Ornithopter; the second death makes a
+# second trigger, so Bhaal ends with two +1/+1 counters and goaded by Bot1 (own creatures can be goaded; Bhaal is not "another" to
+# itself).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bhaal, Lord of Murder
+Memnite
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bhaal, Lord of Murder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Bhaal, Lord of Murder)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Bhaal, Lord of Murder.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Bhaal, Lord of Murder.GoadedBy = Bot1
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ornithopter = (absent)

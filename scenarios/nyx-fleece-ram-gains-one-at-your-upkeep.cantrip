@@ -1,0 +1,35 @@
+# Nyx-Fleece Ram (0/5) is cast on turn 1 with Mox Pearl and Plains. At the beginning of Bot1's upkeep on turn 4 Bot1 gains 1 (20 to 21).
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Nyx-Fleece Ram
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nyx-Fleece Ram.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T4 Bot1.Main1]
+? Bot1.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20

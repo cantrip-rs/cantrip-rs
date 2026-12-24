@@ -1,0 +1,61 @@
+# Level 3 of Fighter Class: "up to one target creature blocks it this combat if able" (CR 509.1c). At level 2 (turn 3) an attack
+# triggers nothing. At level 3 (turn 5) Bot1 may not choose both of Bot2's creatures and chooses Ornithopter: Bot2 may not
+# block with Phyrexian Walker alone, and Ornithopter blocks. On turn 7 Bot1 chooses no target and Bot2 blocks with nothing.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Mox Ruby
+Mox Pearl
+Fighter Class
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fighter Class.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Fighter Class.Activate(Ability: Level 2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Block()
+[T5 Bot1.Main1]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Fighter Class.Activate(Ability: Level 3)
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot2.Block(Phyrexian Walker > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T7 Bot1.Main1]
+? Bot2.Life = 19
+Bot1.Attack(Memnite > Bot2)
+Bot1.Target()
+Bot2.Block()
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

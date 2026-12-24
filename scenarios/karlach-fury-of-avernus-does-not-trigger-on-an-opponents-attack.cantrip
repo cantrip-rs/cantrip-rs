@@ -1,0 +1,48 @@
+# Karlach, Fury of Avernus: "Whenever you attack" is for the attacks its controller makes, not an opponent's. On turn 4 Bot2 attacks Bot1
+# with its Memnite. Karlach's trigger does not fire, so nothing untaps the Memnite: it stays tapped as declared, and the stack is empty.
+# Bot2's 1/1 Memnite is unblocked and deals 1 to Bot1, so Bot1's life (20 to 19) shows the attack went through.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Karlach, Fury of Avernus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Karlach, Fury of Avernus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Life = 19

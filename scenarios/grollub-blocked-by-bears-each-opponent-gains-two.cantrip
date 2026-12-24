@@ -1,0 +1,47 @@
+# Grollub (3/3) blocks Bot2's Grizzly Bears (2/2) on turn 5: the Bears deal 2 combat damage to Grollub, which survives with 2
+# damage, and its trigger has each opponent of Bot1 gain 2: Bot2 to 22, Bot3 to 22. Bot1 is at 20. Bot2 casts its Bears on turn 2 with
+# Forest and Mox Emerald.
+
+[Bot1 Deck]
+Black Lotus
+Grollub
+Island x23
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grollub.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Grollub > Grizzly Bears)
+[T5 Bot2.Main2]
+? Bot2.Life = 22
+? Bot3.Life = 22
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 22
+Bot3.Life = 22
+Bot1.Battlefield.Grollub.Damage = 2

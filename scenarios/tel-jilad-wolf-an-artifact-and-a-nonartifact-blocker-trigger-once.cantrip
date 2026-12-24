@@ -1,0 +1,42 @@
+# Ornithopter and Grizzly Bears block Tel-Jilad Wolf: only the Ornithopter is an artifact creature, so there is one trigger and
+# the Wolf is 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Tel-Jilad Wolf
+Forest x24
+
+[Bot2 Deck]
+Mox Emerald x2
+Grizzly Bears
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tel-Jilad Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tel-Jilad Wolf > Bot2)
+Bot2.Block(Ornithopter > Tel-Jilad Wolf; Grizzly Bears > Tel-Jilad Wolf)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Tel-Jilad Wolf.Power = 5
+? Bot1.Battlefield.Tel-Jilad Wolf.Toughness = 5

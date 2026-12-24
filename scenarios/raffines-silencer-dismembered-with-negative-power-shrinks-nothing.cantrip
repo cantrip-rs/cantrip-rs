@@ -1,0 +1,68 @@
+# Raffine's Silencer: "X is this creature's power", and a power below 0 is 0 (the trigger gives -0/-0). Bot2 casts Dismember (-5/-5) on the
+# Silencer (a 2/2): it dies with power -3. Its death trigger's X is the last known power, clamped to 0, so Bot2's Ornithopter (0/2) is
+# unchanged.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Raffine's Silencer
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Swamp
+Mox Jet
+Mountain
+Island
+Island
+Island
+Dismember
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raffine's Silencer.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dismember.Cast(Bot1.Battlefield.Raffine's Silencer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Raffine's Silencer; Lightning Bolt
+Bot2.Graveyard = Dismember

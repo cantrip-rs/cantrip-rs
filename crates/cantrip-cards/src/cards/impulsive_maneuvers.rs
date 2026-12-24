@@ -1,14 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{prevention, replacements};
+use cantrip_mechanics::{prevention, replacements, triggers::a_creature_attacks};
 use cantrip_oracle as oracle;
-
-/// "Whenever a creature attacks": anyone's, one trigger for each creature declared as an attacker (CR 508.3a), about that creature.
-fn a_creature_attacks(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Attacks { attacker, .. } => Fired::about(Target::Object(*attacker)),
-        _ => None,
-    }
-}
 
 /// Either effect waits for the attacker's next combat damage this turn and is used up by all of it that is dealt at once
 /// (CR 614.1a, 615.8).
@@ -27,7 +19,7 @@ fn flip_for_its_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(when(EventMask::ATTACKS, a_creature_attacks), flip_for_its_damage,
+    abilities: &[triggered(when_asked(EventMask::ATTACKS, a_creature_attacks), flip_for_its_damage,
         "Whenever a creature attacks, flip a coin. If you win the flip, the next time that creature would deal combat damage this turn, it deals double that damage instead. If you lose the flip, the next time that creature would deal combat damage this turn, prevent that damage.")],
     granted_replacements: &[granted_replacement(ReplacementKind::Damage, replacements::combat_damage_dealt_by_it, replacements::it_deals_double_that_damage,
         "deals double that damage instead")

@@ -1,0 +1,24 @@
+{
+  "name": "Galedrifter",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Hippogriff",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nDisturb {4}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Waildrifter",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Hippogriff Spirit",
+    "power": 2,
+    "toughness": 2,
+    "oracleText": "Flying\nIf Waildrifter would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

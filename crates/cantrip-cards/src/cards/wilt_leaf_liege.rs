@@ -16,11 +16,6 @@ fn opponent_causes_discard(q: &dyn Query, asker: &Asker, proposal: &Proposal) ->
             && q.effect_controller().is_some_and(|by| q.state().opponents(q.obj(asker.source).owner).any(|opponent| opponent == by)))
 }
 
-/// "Other [color] creatures you control" (CR 613.1f): `C` is a `Color` as `u8`, read through the words of this card's text (CR 612.2).
-fn other_creatures_of_color<const C: u8>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    statics::other_creatures_you_control(q, source, affected, so_far) && statics::creatures_of_color::<C>(q, source, affected, so_far)
-}
-
 fn put_onto_the_battlefield(q: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::ZoneChange(z) = proposal {
         let owner = q.obj(z.object).owner;
@@ -33,13 +28,13 @@ pub static CARD: CardDef = CardDef {
     statics: &[
         static_ability(
             Layer::PtModify,
-            other_creatures_of_color::<{ Color::Green as u8 }>,
+            statics::other_creatures_of_color_you_control::<{ Color::Green as u8 }>,
             statics::plus_pt::<1, 1>,
             "Other green creatures you control get +1/+1.",
         ),
         static_ability(
             Layer::PtModify,
-            other_creatures_of_color::<{ Color::White as u8 }>,
+            statics::other_creatures_of_color_you_control::<{ Color::White as u8 }>,
             statics::plus_pt::<1, 1>,
             "Other white creatures you control get +1/+1.",
         ),

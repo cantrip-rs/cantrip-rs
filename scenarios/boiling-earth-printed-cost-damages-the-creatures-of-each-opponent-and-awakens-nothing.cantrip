@@ -1,0 +1,58 @@
+# Boiling Earth for its printed {1}{R}, refused without red and then paid exactly, deals 1 damage to each creature Bot2 and
+# Bot3 control: both Grizzly Bears are damaged and Bot1's Ornithopter is not. The awaken cost was not paid, so there is no
+# target and no land becomes a creature (CR 702.113b).
+
+[Bot1 Deck]
+Swamp
+Ornithopter
+Forest
+Boiling Earth
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Boiling Earth.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boiling Earth.Cast(Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot3.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Swamp.Types = Land
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Graveyard = Boiling Earth

@@ -1,0 +1,56 @@
+# Cream of the Crop: Grizzly Bears enter and Bot1 kills them with a Lightning Bolt in response to the trigger. X is the
+# power they last had, 2 (CR 113.7a, 608.2h): Bot1 looks at two cards, keeps the Giant Growth on top and puts the Island
+# on the bottom, so the next card down is the Shock.
+
+[Bot1 Deck]
+Cream of the Crop
+Mox Sapphire
+Mox Ruby
+Forest
+Grizzly Bears
+Forest
+Lightning Bolt
+Mox Pearl
+Island
+Giant Growth
+Shock
+Swamp x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cream of the Crop.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grizzly Bears; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Giant Growth)
+? Bot1.Library.Top = Giant Growth
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Looked = Island; Giant Growth
+Bot1.Hand = Giant Growth
+Bot1.Library.Top = Shock
+Bot1.Library.Count = 11

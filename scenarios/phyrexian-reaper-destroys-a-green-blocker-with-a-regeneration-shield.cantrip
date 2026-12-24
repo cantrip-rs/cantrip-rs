@@ -1,0 +1,49 @@
+# Acridian, a green creature, blocks Phyrexian Reaper, and Bot2 gives it a regeneration shield with Death Ward while
+# the trigger is on the stack. "It can't be regenerated": the Acridian is destroyed all the same (CR 701.19c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Phyrexian Reaper
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Mox Pearl
+Acridian
+Death Ward
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Reaper.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Acridian.Cast
+? Bot2.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Reaper > Bot2)
+Bot2.Block(Acridian > Phyrexian Reaper)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Death Ward.Cast(Acridian)
+? Bot2.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Acridian = (absent)
+Bot2.Graveyard = Acridian; Death Ward
+Bot1.Battlefield.Phyrexian Reaper.Damage = 0

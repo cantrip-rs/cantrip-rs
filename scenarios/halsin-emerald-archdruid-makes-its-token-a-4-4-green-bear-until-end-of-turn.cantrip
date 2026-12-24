@@ -1,0 +1,68 @@
+# Halsin, Emerald Archdruid: "{1}: Until end of turn, target token you control becomes a green Bear creature with base power and toughness
+# 4/4 in addition to its other colors and types." Bot1 casts Halsin on turn 1 from a Forest and a green Black Lotus, and Bitterblossom
+# on turn 3. On turn 5 the Faerie Rogue token (1/1, flying) is made at the upkeep; Bot1 pays {1} and targets it: it is a 4/4 and still
+# flies, and it is green as well as black (the Bear creature type is added).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Halsin, Emerald Archdruid
+Swamp
+Bitterblossom
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Halsin, Emerald Archdruid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Halsin, Emerald Archdruid.Activate(Bot1.Battlefield.Faerie Rogue Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Faerie Rogue Token.Power = 4
+? Bot1.Battlefield.Faerie Rogue Token.Toughness = 4
+? Bot1.Battlefield.Faerie Rogue Token.Keywords = Flying
+? Bot1.Battlefield.Faerie Rogue Token.Colors = Black; Green
+? Bot1.Battlefield.Faerie Rogue Token.Subtypes = Bear; Faerie; Rogue
+? Bot1.Battlefield.Faerie Rogue Token.Types = Creature
+
+[Expect]
+Bot1.Battlefield.Faerie Rogue Token.Power = 4
+Bot1.Battlefield.Faerie Rogue Token.Toughness = 4
+Bot1.Battlefield.Faerie Rogue Token.Keywords = Flying
+Bot1.Battlefield.Faerie Rogue Token.Colors = Black; Green
+Bot1.Battlefield.Faerie Rogue Token.Subtypes = Bear; Faerie; Rogue
+Bot1.Life = 19

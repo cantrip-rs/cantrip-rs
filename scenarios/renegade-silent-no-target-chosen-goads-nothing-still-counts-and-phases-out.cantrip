@@ -1,0 +1,66 @@
+# Renegade Silent: "goad up to one target creature you don't control and put a +1/+1 counter on this creature. This creature phases out."
+# (CR 701.15a, 702.26b, 115.1). Choosing none is allowed: with two legal Elves in play Bot1 chooses none, so neither is goaded, yet the
+# counter is put on Renegade Silent and it phases out all the same.
+[Bot1 Deck]
+Island
+Forest
+Mountain
+Island
+Renegade Silent
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Renegade Silent.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = (absent)
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)
+? Bot1.PhasedOut.Count = 1
+? Bot1.PhasedOut.Renegade Silent.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,45 @@
+# Nath of the Gilt-Leaf, three players: "target opponent" may be Bot2 or Bot3 but not Bot1 itself. Bot1 targets Bot3,
+# which discards; Bot2 keeps its seven cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nath of the Gilt-Leaf
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nath of the Gilt-Leaf.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Upkeep]
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
+Bot3.Hand.Count = 6
+Bot3.Graveyard = Island
+Bot1.Battlefield.Count = 4

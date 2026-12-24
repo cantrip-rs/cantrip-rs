@@ -1,0 +1,62 @@
+# Encore {3}{B}, three players, with Quina, Qu Gourmet: the two tokens are created "plus a 1/1 green Frog" (CR 614.1a). The Frog is one of
+# "the tokens" encore gives haste to and sacrifices at the next end step, but it was made for no opponent, so it need not attack, while a
+# token copy must attack its own opponent.
+[Bot1 Deck]
+Black Lotus
+Entomb
+Mox Jet
+Mox Ruby
+Black Lotus
+Quina, Qu Gourmet
+Island x16
+Briarblade Adept
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Quina, Qu Gourmet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Briarblade Adept)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Briarblade Adept.Activate(Ability: Encore)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Frog Token.Keywords = Haste
+? Bot1.Battlefield.Frog Token#2 = (absent)
+? Bot1.Battlefield.Briarblade Adept#2.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Frog Token > Bot2; Briarblade Adept#1 > Bot2)
+Bot1.Attack(Briarblade Adept#1 > Bot2; Briarblade Adept#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Quina, Qu Gourmet

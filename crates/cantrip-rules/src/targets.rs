@@ -77,14 +77,28 @@ pub(crate) fn candidates(
     out
 }
 
+/// What a triggered ability being put on the stack triggered on (CR 603.3d), for the filters of its targets: the subject and data
+/// of its event (`Query::event_subject`, `Query::event_data`) and the words of the text that made it (`PendingTrigger::words`).
+#[derive(Clone, Copy)]
+pub(crate) struct TriggeredOn {
+    pub subject: Target,
+    pub data: [u32; 2],
+    pub text: Option<(ObjectId, Words)>,
+}
+
+impl TriggeredOn {
+    /// A spell or an activated ability, which triggers on nothing.
+    const NOTHING: TriggeredOn = TriggeredOn { subject: Target::None, data: [u32::MAX; 2], text: None };
+}
+
 /// Whether `spec` has at least `n` legal targets now, before X is announced (`target_candidates`): the candidates are looked
 /// at only until the `n`th, as an offer asks only that a legal announcement exists (CR 601.2c).
-fn has_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, n: usize) -> bool {
+fn has_candidates(cx: &Cx, asker: &Asker, spec: &TargetSpec, n: usize, on: &TriggeredOn) -> bool {
     if n == 0 {
         return true;
     }
     let mut found = 0;
-    !each_candidate(cx, asker, spec, &[], Target::None, [u32::MAX; 2], None, None, false, None, &mut |_| {
+    !each_candidate(cx, asker, spec, &[], on.subject, on.data, None, None, false, on.text, &mut |_| {
         found += 1;
         found < n
     })
@@ -180,7 +194,15 @@ pub(crate) fn targets_with_activation(def: &ActivatedDef) -> bool {
 /// A slot whose targets together are judged (`TargetSpec::together`) needs that many the rule allows together, judged before X
 /// is announced with its rule's `COUNTED` unread, so as large as any X could make it.
 pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) -> bool {
-    if specs.len() > 1 && specs.iter().any(TargetSpec::required) {
+    slots_satisfiable_on(cx, asker, specs, &TriggeredOn::NOTHING)
+}
+
+/// `slots_satisfiable` for an ability that triggered `on` an event: a mode's one slot reads it, "target creature that player
+/// controls" (CR 603.3d). Several slots, where one could read an earlier choice, are searched without it.
+fn slots_satisfiable_on(cx: &Cx, asker: &Asker, specs: &[TargetSpec], on: &TriggeredOn) -> bool {
+    // A slot for each opponent is several slots, each judged for its own opponent (`expand_specs`).
+    let several = specs.len() > 1 || specs.iter().any(|spec| spec.max == TargetSpec::EACH_OPPONENT);
+    if several && specs.iter().any(TargetSpec::required) {
         // Glyph of Delusion and Goblin Welder: a later slot may read the earlier choices. Asking each filter with
         // no earlier targets can both hide legal announcements and offer impossible ones. Reuse the ordered search.
         // This is before X: a COUNTED minimum may be zero, and a COUNTED maximum/together bound is not yet limited.
@@ -199,9 +221,9 @@ pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) ->
             return true;
         }
         if spec.together.is_none() {
-            has_candidates(cx, asker, spec, spec.min as usize)
+            has_candidates(cx, asker, spec, spec.min as usize, on)
         } else {
-            let candidates = target_candidates(cx, asker, spec);
+            let candidates = candidates(cx, asker, spec, &[], on.subject, on.data, None, None, false, on.text);
             select::first_targets(cx, spec.together.as_ref(), asker.controller, asker.source, &candidates, spec.min as usize).is_some()
         }
     })
@@ -232,9 +254,15 @@ pub(crate) fn with_targets(cx: &Cx, asker: &Asker, specs: &[TargetSpec], option:
 /// The modes of `modal` that could be chosen now (CR 700.2a): those every one of whose target slots has a legal
 /// target, or is optional.
 pub(crate) fn eligible_modes(cx: &Cx, asker: &Asker, modal: &ModalDef) -> Vec<u8> {
+    eligible_modes_on(cx, asker, modal, &TriggeredOn::NOTHING)
+}
+
+/// `eligible_modes` of a modal ability that triggered `on` an event (CR 603.3c-d): "target creature that player controls" has a
+/// legal target only beside the player the event was about (Grenzo, Havoc Raiser).
+pub(crate) fn eligible_modes_on(cx: &Cx, asker: &Asker, modal: &ModalDef, on: &TriggeredOn) -> Vec<u8> {
     (0..modal.modes.len() as u8)
         .filter(|&i| {
-            slots_satisfiable(cx, asker, modal.modes[i as usize].targets)
+            slots_satisfiable_on(cx, asker, modal.modes[i as usize].targets, on)
                 && modal.allowed.is_none_or(|allowed| allowed(cx, asker, i))
         })
         .collect()
@@ -255,6 +283,12 @@ pub(crate) fn modes_possible(cx: &Cx, asker: &Asker, modal: &ModalDef) -> bool {
 pub(crate) fn targets_with_cast(cards: &CardTable, def: &'static CardDef) -> bool {
     let specs = cards.spell_targets_of(def);
     def.modal.is_none() && !def.late_targets && def.gift.is_none() && def.divide.is_none() && targets_with_action(specs) && specs[0].if_paid.is_none()
+}
+
+/// `targets_with_cast` of the card `card` cast as `def` by its way `way`: a spell cast for its awaken cost has its land too (CR
+/// 702.113b), so its targets are asked slot by slot, whatever its own are.
+pub(crate) fn targets_with_way(cards: &CardTable, card: CardId, def: &'static CardDef, way: u8) -> bool {
+    !cards.awakens(card, way) && targets_with_cast(cards, def)
 }
 
 /// Fills in a spell option's targets, or checks that its modes and targets could be announced: a modal spell needs

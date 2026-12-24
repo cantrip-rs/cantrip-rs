@@ -1,0 +1,30 @@
+# Words of War: "this turn" (CR 611.2, 514.2). Bot1 activates it on turn 1, targeting Bot2; with no mana left a second
+# activation can't be paid for (CR 118.3). Bot1 draws nothing that turn, and its draw on turn 3 is drawn as usual: no
+# damage.
+
+[Bot1 Deck]
+Black Lotus
+Words of War
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Words of War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Words of War.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Words of War.Activate(Bot2; Mana: short)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 15

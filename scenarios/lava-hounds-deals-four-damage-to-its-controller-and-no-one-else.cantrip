@@ -1,0 +1,49 @@
+# Lava Hounds: "When this creature enters, it deals 4 damage to you." Bot1 pays 4 with two Moxen and two Mountains (the
+# pool holds {B}{R}{R}{R} just before the cast) and takes 4 (20 -> 16). Bot2 and Bot3, the other players, are not dealt damage.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Lava Hounds
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Mana = {B}{R}{R}{R}
+Bot1.Hand.Lava Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 16
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mountain; Mountain; Lava Hounds

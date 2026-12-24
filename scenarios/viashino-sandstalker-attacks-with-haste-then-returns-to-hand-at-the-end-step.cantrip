@@ -1,0 +1,39 @@
+# Viashino Sandstalker's haste lets it attack the turn it is cast for 4 (Bot2 has no creature); {1}{R}{R} is paid from Mox Ruby and
+# the Mountain for the two red and Mox Jet for the generic. At the beginning of Bot1's end step it returns to hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Viashino Sandstalker
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viashino Sandstalker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Sandstalker.Power = 4
+[T1 Bot1.BeginCombat]
+Bot1.Attack(Viashino Sandstalker > Bot2)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby
+? Bot1.Hand.Viashino Sandstalker.Power = 4
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby
+Bot1.Hand.Viashino Sandstalker.Power = 4

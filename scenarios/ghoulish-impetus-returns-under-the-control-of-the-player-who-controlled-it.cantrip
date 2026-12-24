@@ -1,0 +1,55 @@
+# Ghoulish Impetus: "return this card to the battlefield" names no controller, so it enters under the control of the player whose ability
+# returns it (CR 110.2a, 603.3a). Bot2 takes Bot1's Aura with Confiscate on turn 4 and goads its own Memnite; on turn 5 Bot1's Lightning Bolt
+# kills the Memnite, and at the end step the Aura returns under Bot2's control, attached to Bot1's Ornithopter, which Bot2 then goads.
+
+[Bot1 Deck]
+Black Lotus
+Ghoulish Impetus
+Mountain
+Lightning Bolt
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Memnite
+Confiscate
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghoulish Impetus.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Ghoulish Impetus)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = Bot2
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ghoulish Impetus.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.GoadedBy = Bot2
+Bot1.Battlefield.Ornithopter.Power = 1

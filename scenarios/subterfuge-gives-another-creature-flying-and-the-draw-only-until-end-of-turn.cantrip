@@ -1,0 +1,58 @@
+# Encore {7}{U}{U}, two players: Subterfuge's token targets Bot1's Memnite. On turn 3 both attack Bot2: Memnite deals 1 and its controller
+# draws one card; the token's 3 damage draws nothing. On turn 5 Memnite has no flying, and its damage draws nothing.
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Island x15
+Subterfuge
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Subterfuge)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Subterfuge.Activate(Ability: Encore)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Subterfuge.Keywords = Haste
+? Bot1.Hand.Count = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Subterfuge > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Hand.Count = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 4

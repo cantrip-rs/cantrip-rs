@@ -1,0 +1,56 @@
+# Meglonoth: "Whenever this creature blocks a creature, this creature deals damage to that creature's controller equal to this
+# creature's power." Bot1 casts Meglonoth (6/6) on turn 5 with Black Lotus, Sol Ring, Forest and Plains. On turn 6 Bot2 attacks
+# Bot1 with Raging Goblin and Bot1 blocks it: the trigger is about the Goblin, so Bot2 (the Goblin's controller) takes 6 (20 to 14),
+# and Bot1 takes nothing. The Goblin dies to Meglonoth's combat damage.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Forest
+Plains
+Meglonoth
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meglonoth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Meglonoth.Power = 6
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+Bot1.Block(Meglonoth > Raging Goblin)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+[T6 Bot2.Main2]
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot2.Graveyard = Raging Goblin

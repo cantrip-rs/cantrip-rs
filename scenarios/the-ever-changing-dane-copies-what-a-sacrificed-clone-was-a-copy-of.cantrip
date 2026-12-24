@@ -1,0 +1,72 @@
+# The Ever-Changing 'Dane becomes a copy of the creature as it last was on the battlefield (CR 608.2h). On turn 3 Bot1 has mana
+# for {1} but controls no other creature, and Bot2's Alpha Myr (2/1) cannot be sacrificed. Clone enters as a copy of Alpha Myr.
+# On turn 5 Bot1 sacrifices it: 'Dane is a 2/1 Alpha Myr, and not a copy of the Clone card in the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Island
+The Ever-Changing 'Dane
+Clone
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Alpha Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Ever-Changing 'Dane.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.The Ever-Changing 'Dane.Activate(Cost: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Alpha Myr)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.The Ever-Changing 'Dane.Activate(Sacrifice: Alpha Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Alpha Myr; Island; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Alpha Myr.Power = 2
+Bot1.Battlefield.Alpha Myr.Toughness = 1
+Bot1.Graveyard = Clone
+Bot2.Battlefield = Alpha Myr; Mox Ruby; Mox Ruby

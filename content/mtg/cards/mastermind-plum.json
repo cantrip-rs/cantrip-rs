@@ -1,0 +1,8 @@
+{
+  "name": "Mastermind Plum",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Mastermind Plum attacks, exile up to one target card from a graveyard. If an artifact card was exiled this way, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhenever you cast a spell, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life."
+}

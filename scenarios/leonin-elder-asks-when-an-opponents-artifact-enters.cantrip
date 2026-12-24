@@ -1,0 +1,35 @@
+# Leonin Elder (1/1) is cast on turn 1 with Plains. Bot2 casts Mox Jet (an artifact) on turn 2: Bot1 is asked and Accept gains 1 (20 to 21).
+
+[Bot1 Deck]
+Plains
+Leonin Elder
+Plains x22
+
+[Bot2 Deck]
+Mox Jet
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Leonin Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20

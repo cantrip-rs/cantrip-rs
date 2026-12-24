@@ -464,6 +464,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the land cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; a scenario of the card shows the +1/+1 for each",
     ),
     (
+        "Takeno, Samurai General",
+        "its effect counts the bushido of the creature it applies to, and no creature the check tries has any; its scenarios show +2/+2 for a Samurai with bushido 2 and +1/+1 for one with bushido 1",
+    ),
+    (
         "Samut, the Driving Force",
         "its effect adds its controller's speed to the power, and the synthetic players have none (speed starts when a player's engine starts); its scenarios show the +X/+0 at speed 1 and 2 for its controller and for the opponent when Samut is theirs",
     ),

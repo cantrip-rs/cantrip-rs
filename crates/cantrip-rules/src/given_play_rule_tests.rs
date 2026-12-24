@@ -125,8 +125,10 @@ static RACK: CardDef = CardDef {
 static UNLIMITED: CardDef = CardDef { name: "Hand-size unlimited fixture", play_rules: &[PlayRule::MaximumHandSizeOf(anyone, |_, _| None)], ..RACK };
 /// Reliquary Tower's kind: "You have no maximum hand size."
 static TOWER: CardDef = CardDef { name: "Hand-size tower fixture", play_rules: &[PlayRule::MaximumHandSize(None)], ..RACK };
+/// Trusted Advisor's kind: "Your maximum hand size is increased by two."
+static ADVISOR: CardDef = CardDef { name: "Hand-size advisor fixture", play_rules: &[PlayRule::MaximumHandSizeIncreased(2)], ..RACK };
 fn hand_game() -> Game {
-    let cards = Box::leak(Box::new(CardTable::new([&RACK, &UNLIMITED, &TOWER, &BEAR])));
+    let cards = Box::leak(Box::new(CardTable::new([&RACK, &UNLIMITED, &TOWER, &ADVISOR, &BEAR])));
     Game::new(cards, &Setup { decks: vec![vec![]; 3], ..Default::default() })
 }
 #[test]
@@ -177,6 +179,35 @@ fn your_maximum_hand_size_is_of_its_controller_alone() {
     g.state.update_obj(tower, |o| o.controller = THEM);
     assert_eq!(maximum_hand_size(&cx(&mut g), THEM), None);
     assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(7), "an opponent's \"you\" is not you");
+}
+/// An increase adds to what the effects before it left, and one that sets the maximum later replaces the increased one
+/// (CR 613.11, 613.7).
+#[test]
+fn an_increased_hand_size_applies_in_timestamp_order() {
+    let mut g = hand_game();
+    let first = enter(&mut g, &ADVISOR);
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(9));
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(7), "an opponent's \"your\" is not you");
+    let second = enter(&mut g, &ADVISOR);
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), Some(11));
+    for advisor in [first, second] {
+        g.state.update_obj(advisor, |o| o.controller = THEM);
+    }
+    enter(&mut g, &RACK);
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(4), "the newer rack sets it");
+    let third = enter(&mut g, &ADVISOR);
+    g.state.update_obj(third, |o| o.controller = THEM);
+    assert_eq!(maximum_hand_size(&cx(&mut g), THEM), Some(6), "the newest advisor adds to the four");
+}
+/// "No maximum hand size" stays none, whichever came first: there is nothing to increase.
+#[test]
+fn an_increase_gives_no_maximum_to_a_player_without_one() {
+    let mut g = hand_game();
+    enter(&mut g, &ADVISOR);
+    enter(&mut g, &TOWER);
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), None);
+    enter(&mut g, &ADVISOR);
+    assert_eq!(maximum_hand_size(&cx(&mut g), YOU), None);
 }
 /// Seven minus the permanents the rule's controller controls: a maximum that varies (Winter, Misanthropic Guide's kind).
 fn seven_minus_your_permanents(q: &dyn Query, a: &Asker) -> Option<u32> {

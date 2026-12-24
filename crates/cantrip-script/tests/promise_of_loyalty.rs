@@ -203,5 +203,5 @@ fn the_casters_own_chosen_creature_keeps_the_vow_after_being_stolen() {
     let g = play(include_str!("../../../scenarios/promise-of-loyalty-stolen-casters-creature-remembers.cantrip"));
     let id = g.state.battlefield().iter().copied().find(|&id| g.name(id) == "Grizzly Bears" && g.state.obj(id).owner == P0).unwrap();
     assert_eq!(g.state.obj(id).controller, P1);
-    assert!(g.state.effects.iter().any(|e| e.affected == id && e.kind == EffectKind::CantAttackPlayer { player: P0, planeswalkers: true }));
+    assert!(g.state.effects.iter().any(|e| e.affected == id && e.kind == EffectKind::CantAttackPlayer { player: P0, planeswalkers: true, battles: false }));
 }

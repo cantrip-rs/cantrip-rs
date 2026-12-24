@@ -1,0 +1,50 @@
+# Meglonoth only triggers when it blocks. Bot2 attacks Bot1 with Raging Goblin on turn 6 and Bot1 declares no blockers: no
+# trigger goes on the stack, Bot2 takes nothing, and Bot1 takes the Goblin's 1 damage (20 to 19).
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Forest
+Plains
+Meglonoth
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Meglonoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+Bot1.Block()
+? Stack.Count = 0
+? Bot2.Life = 20
+[T6 Bot2.Main2]
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield.Raging Goblin.Power = 1

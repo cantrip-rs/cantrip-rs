@@ -1,0 +1,118 @@
+# Glorious Purpose: Hypnotic Grifter connives twice on each of Bot1's turns 1, 3 and 5, always discarding an Island, so each of
+# its counters and each plan counter comes from Glorious Purpose. At five plan counters nothing happens. The sixth makes Bot1
+# sacrifice it and exile the top four cards: Ornithopter and Lightning Bolt are cast for nothing as the ability resolves (CR
+# 608.2g, 118.9), Ancestral Recall is declined, and it goes to Bot1's hand with the Island. The fifth card down, a Mountain,
+# stays on top of the library.
+
+[Bot1 Deck]
+Tolarian Academy
+Sol Ring
+Mox Sapphire
+Mox Jet
+Black Lotus
+Hypnotic Grifter
+Glorious Purpose
+Island x8
+Lightning Bolt
+Island
+Ornithopter
+Ancestral Recall
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tolarian Academy.Play
+Bot1.Battlefield.Tolarian Academy.Activate
+Bot1.Hand.Hypnotic Grifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Glorious Purpose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Tolarian Academy.Activate
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Tolarian Academy.Activate
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 5
+? Stack.Count = 0
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Ornithopter)
+Bot1.Choose()
+? Bot1.Battlefield.Glorious Purpose = (absent)
+? Exile =
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Exile =
+Bot1.Battlefield.Hypnotic Grifter.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield = Tolarian Academy; Sol Ring; Mox Sapphire; Mox Jet; Hypnotic Grifter; Ornithopter
+Bot1.Hand = Ancestral Recall; Island; Island; Island
+Bot1.Library.Count = 11

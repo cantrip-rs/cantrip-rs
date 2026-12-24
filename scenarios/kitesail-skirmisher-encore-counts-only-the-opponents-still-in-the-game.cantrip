@@ -1,0 +1,74 @@
+# Encore {4}{U} in a four-player game that Bot3 leaves with the ability on the stack: opponents who have left aren't
+# counted (the ruling; CR 800.4a), so two tokens are made, for Bot2 and Bot4. With {R} five times the cost can't be
+# paid; Mox Sapphire makes it payable, leaving {R}. Each token's attack trigger finds no other creature attacking the
+# same player, so neither has a target, and both players take 3. Both tokens are sacrificed at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Island x20
+Kitesail Skirmisher
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Kitesail Skirmisher)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Graveyard.Kitesail Skirmisher.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Kitesail Skirmisher.Activate(Ability: Encore)
+? Bot1.Mana = {R}
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+Bot4.Pass
+? Bot1.Battlefield.Kitesail Skirmisher#1.MustAttack = Bot2
+? Bot1.Battlefield.Kitesail Skirmisher#2.MustAttack = Bot4
+? Bot1.Battlefield.Kitesail Skirmisher#3 = (absent)
+? Bot1.Battlefield.Kitesail Skirmisher#1.Keywords = Flying; Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Kitesail Skirmisher#1 > Bot2; Kitesail Skirmisher#2 > Bot4)
+? Stack.Count = 0
+[T1 Bot1.Main2]
+[T1 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Kitesail Skirmisher#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot4.Pass
+? Bot1.Battlefield.Kitesail Skirmisher = (absent)
+
+[Expect]
+Bot2.Life = 17
+Bot4.Life = 17
+Bot3.Status = Lost
+Stack.Count = 0

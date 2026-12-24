@@ -1,0 +1,58 @@
+# Skullknocker Ogre, "Whenever this creature deals damage to an opponent": Gravitic Punch has it deal its 4 damage
+# outside combat. On turn 3 the damage is to Bot1, its own controller, and nothing triggers; on turn 5 it is to Bot2,
+# who discards a card and draws a card.
+
+[Bot1 Deck]
+Skullknocker Ogre
+Black Lotus
+Mox Ruby
+Sol Ring
+Gravitic Punch
+Gravitic Punch
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skullknocker Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+? Stack.Count = 0
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gravitic Punch.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 16
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Island

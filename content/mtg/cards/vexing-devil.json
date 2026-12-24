@@ -1,0 +1,8 @@
+{
+  "name": "Vexing Devil",
+  "manaCost": "{R}",
+  "type": "Creature — Devil",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, any opponent may have it deal 4 damage to them. If a player does, sacrifice this creature."
+}

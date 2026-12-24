@@ -1,0 +1,28 @@
+# Bot1 reveals Chancellor of the Forge: at the beginning of the first upkeep it creates a 1/1 red Phyrexian Goblin with haste,
+# which attacks on turn 1. No later upkeep makes another.
+
+[Bot1 Deck]
+Chancellor of the Forge
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+[T1 Bot1.Upkeep]
+? Stack = Chancellor of the Forge
+? Bot1.Battlefield.Count = 0
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Goblin Token)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Phyrexian Goblin Token
+Bot1.Battlefield.Phyrexian Goblin Token.Colors = Red
+Bot1.Battlefield.Phyrexian Goblin Token.Subtypes = Goblin; Phyrexian
+Bot1.Battlefield.Phyrexian Goblin Token.Power = 1
+Bot1.Battlefield.Phyrexian Goblin Token.Toughness = 1
+Bot1.Battlefield.Phyrexian Goblin Token.Keywords = Haste
+Bot1.Hand.Count = 8

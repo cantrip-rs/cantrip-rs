@@ -1,0 +1,60 @@
+# Catlike Curiosity (the Catgeist's disturb back face, an Aura for {2}{U}): "Enchanted creature has 'Whenever this creature deals combat damage to
+# a player, draw a card.'" (CR 303.4, 613.1f, 510.3a). Entomb's search shuffles the library, which then holds only Islands. Turn 3: the enchanted
+# Memnite attacks, Bot2 takes 1 (Bot2.Life 19) and Bot1 draws from the granted trigger. The Catgeist itself is not on the battlefield.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Memnite
+Island
+Mischievous Catgeist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mischievous Catgeist)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Mischievous Catgeist.Cast(Memnite; Ability: Disturb)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Library.Count = 18
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Memnite.Power = 1

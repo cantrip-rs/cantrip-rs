@@ -1,0 +1,64 @@
+# Invasion of Tarkir: Bot1 reveals two Dragon cards from hand (Memnite is no Dragon and is refused), and the reflexive
+# ability deals 2 plus 2 damage to any other target (CR 603.12): the Siege itself is refused and Bot2 takes 4. A second
+# Tarkir with no card revealed still deals 2, here to Bot2's Grizzly Bears. Two mana without red do not pay {1}{R}.
+
+[Bot1 Deck]
+Invasion of Tarkir
+Invasion of Tarkir
+Shivan Dragon
+Dragon Whelp
+Memnite
+Mox Jet
+Mox Pearl
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Invasion of Tarkir.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Tarkir.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Shivan Dragon; Dragon Whelp)
+! Bot1.Target(Bot1.Battlefield.Invasion of Tarkir)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Revealed = Dragon Whelp; Shivan Dragon
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Tarkir.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Grizzly Bears
+Bot1.Hand = Dragon Whelp; Memnite; Plains; Shivan Dragon
+Bot1.Battlefield.Invasion of Tarkir#2.Counters.Defense = 5

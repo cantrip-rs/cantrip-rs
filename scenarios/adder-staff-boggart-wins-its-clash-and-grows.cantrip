@@ -1,0 +1,41 @@
+# Adder-Staff Boggart enters and clashes (CR 701.30): Bot1 reveals Grizzly Bears (mana value 2), Bot2 Shock (1). Bot1 wins, so the
+# Boggart gets a +1/+1 counter and is a 3/2. Bot1 keeps the Bears on top; Bot2 puts Shock on the bottom.
+
+[Bot1 Deck]
+Mountain x2
+Adder-Staff Boggart
+Island x4
+Grizzly Bears
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Island x7
+Swamp
+Shock
+Plains
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Adder-Staff Boggart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Adder-Staff Boggart.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Adder-Staff Boggart.Power = 3
+Bot1.Battlefield.Adder-Staff Boggart.Toughness = 2
+Bot1.Library = Grizzly Bears; Plains
+Bot2.Library = Plains; Shock
+Bot2.Life = 20

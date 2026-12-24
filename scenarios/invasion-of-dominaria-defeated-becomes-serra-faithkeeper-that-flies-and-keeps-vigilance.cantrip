@@ -1,0 +1,61 @@
+# Invasion of Dominaria cast on turn 3 for {2}{W}: Bot1's Knight of New Benalia (3/1, cast on turn 1) hits it for 3 on
+# turn 3 and again on turn 5, which takes the five defense counters past zero (CR 310.4b, 310.12b). Bot1 accepts the
+# cast: the Siege comes back as Serra Faithkeeper, 4/4 with flying and vigilance. On turn 7 the Faithkeeper and the
+# knight both attack Bot2 (who has no creatures): 4 + 3 = 7 damage, and the Faithkeeper is still untapped (vigilance).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Knight of New Benalia
+Invasion of Dominaria
+Mox Sapphire
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of New Benalia.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Dominaria.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Attack(Knight of New Benalia > Bot1.Battlefield.Invasion of Dominaria)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Invasion of Dominaria.Counters.Defense = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Knight of New Benalia > Bot1.Battlefield.Invasion of Dominaria)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Serra Faithkeeper.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Serra Faithkeeper.Power = 4
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Serra Faithkeeper.Tapped = false
+Bot1.Attack(Serra Faithkeeper > Bot2; Knight of New Benalia > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Battlefield.Serra Faithkeeper.Tapped = false
+
+[Expect]
+Turn = 7
+Bot2.Life = 13
+Bot1.Battlefield.Serra Faithkeeper.Keywords = Flying; Vigilance

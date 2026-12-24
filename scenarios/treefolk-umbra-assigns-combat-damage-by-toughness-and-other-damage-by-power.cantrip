@@ -1,0 +1,39 @@
+# Treefolk Umbra: Grizzly Bears is a 2/4 that assigns combat damage equal to its toughness (CR 510.1a), so its attack deals Bot2 4. Its
+# power is still 2: Rabid Bite, damage equal to its power, deals Phyrexian Walker 2 (the ruling).
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Grizzly Bears
+Treefolk Umbra
+Rabid Bite
+Forest x15
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Treefolk Umbra.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rabid Bite.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2

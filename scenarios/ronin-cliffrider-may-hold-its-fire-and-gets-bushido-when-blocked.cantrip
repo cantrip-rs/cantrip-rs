@@ -1,0 +1,47 @@
+# Ronin Cliffrider: "you may". Bot1 declines, and Bot2's Memnite takes no damage. Ornithopter then blocks the Cliffrider,
+# whose bushido 1 makes it a 3/3.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ronin Cliffrider
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ronin Cliffrider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ronin Cliffrider > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Block(Ornithopter > Ronin Cliffrider)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Ronin Cliffrider.Power = 3
+Bot1.Battlefield.Ronin Cliffrider.Toughness = 3

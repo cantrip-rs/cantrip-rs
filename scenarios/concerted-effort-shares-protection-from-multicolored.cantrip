@@ -1,0 +1,49 @@
+# Concerted Effort ({2}{W}{W}): creatures you control gain protection until end of turn if a creature you control has it.
+# Soldier of the Pantheon has protection from multicolored, so from the next upkeep on Savannah Lions has it each turn, and
+# in turn 5 Bot2's Watchwolf (green and white) can't block the Lions.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Gleemox
+Soldier of the Pantheon
+Concerted Effort
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Watchwolf
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Concerted Effort.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Soldier of the Pantheon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Watchwolf.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Watchwolf > Savannah Lions)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.ProtectionFromMulticolored = true
+Bot2.Life = 18

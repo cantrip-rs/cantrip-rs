@@ -1,0 +1,50 @@
+# Dromad Purebred (1/5) blocks Bot2's Grizzly Bears (2/2) on turn 5: the Bears deal 2 combat damage to it, which is damage dealt to
+# this creature, so its trigger has Bot1 gain 1 life: Bot1 goes from 20 to 21. The Bears take 1 and survive. Bot2 and Bot3 stay at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Dromad Purebred
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dromad Purebred.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Dromad Purebred > Grizzly Bears)
+[T5 Bot2.Main2]
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 20

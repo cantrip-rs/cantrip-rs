@@ -1,0 +1,6 @@
+{
+  "name": "Ghirapur Aether Grid",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Tap two untapped artifacts you control: This enchantment deals 1 damage to any target."
+}

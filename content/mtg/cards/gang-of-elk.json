@@ -1,0 +1,8 @@
+{
+  "name": "Gang of Elk",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Elk Beast",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever this creature becomes blocked, it gets +2/+2 until end of turn for each creature blocking it."
+}

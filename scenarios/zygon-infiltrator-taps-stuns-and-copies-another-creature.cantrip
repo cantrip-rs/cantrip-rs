@@ -1,0 +1,79 @@
+# CR 701.26a, 122.1d, 611.2b: on turn 9 Bot1's Zygon Infiltrator (3/2) taps Bot2's Ornithopter (0/2 flier) and puts a stun counter on it,
+# then becomes a copy of it, so Zygon is 0/2 with flying. On turn 10 Bot2's untap step removes the stun counter instead of untapping
+# the Ornithopter, so the copy lasts. On turn 12 the Ornithopter untaps and Zygon is a 3/2 again.
+
+[Bot1 Deck]
+Island x3
+Zygon Infiltrator
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Zygon Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Zygon Infiltrator.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Ornithopter.Counters.Stun = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Ornithopter.Counters.Stun = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = false
+? Bot1.Battlefield.Zygon Infiltrator.Power = 3
+? Bot1.Battlefield.Zygon Infiltrator.Toughness = 2
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

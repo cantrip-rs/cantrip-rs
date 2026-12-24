@@ -1,0 +1,77 @@
+# Volrath, the Shapestealer: "{1}: Until your next turn, Volrath becomes a copy of target creature with a counter on it, except it's 7/5 and has
+# this ability." Turn 5: Bot1's trigger puts a -1/-1 counter on Bot2's Grizzly Bears (1/1), then in the second main phase Volrath's {1} ability
+# is refused for Volrath itself (no counter on it) and accepted for the Bears. Volrath becomes a 7/5 Grizzly Bears copy with no counter (CR 707.2)
+# through Bot2's turn 6, and it is Volrath again (7/5, its name back) at the start of Bot1's turn 7.
+
+[Bot1 Deck]
+Volrath, the Shapestealer
+Mox Jet
+Mox Emerald
+Black Lotus
+Plains x23
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Volrath, the Shapestealer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Volrath, the Shapestealer.Activate(Ability: {1}; Bot1.Battlefield.Volrath, the Shapestealer)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Volrath, the Shapestealer.Activate(Ability: {1}; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Power = 7
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+[T6 Bot2.BeginCombat]
+? Bot1.Battlefield.Grizzly Bears.Power = 7
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Volrath, the Shapestealer.Power = 7
+? Bot1.Battlefield.Volrath, the Shapestealer.Toughness = 5
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Plains; Volrath, the Shapestealer
+Bot1.Battlefield.Volrath, the Shapestealer.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Volrath, the Shapestealer.Power = 7
+Bot1.Battlefield.Volrath, the Shapestealer.Toughness = 5
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield = Forest; Forest; Grizzly Bears
+Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 1

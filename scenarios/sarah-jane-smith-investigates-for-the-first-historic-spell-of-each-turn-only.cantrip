@@ -1,0 +1,56 @@
+# Sarah Jane Smith: Elite Vanguard is not historic and makes nothing. Memnite, an artifact, makes a Clue; Ornithopter later the same
+# turn makes none ("only once each turn"). Bot2's Memnite is not a spell Bot1 cast. On turn 3 a second Ornithopter investigates again.
+
+[Bot1 Deck]
+Black Lotus
+Sarah Jane Smith
+Elite Vanguard
+Memnite
+Ornithopter
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sarah Jane Smith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elite Vanguard.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Memnite
+? Bot1.Battlefield.Clue Token.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Clue Token; Elite Vanguard; Memnite; Ornithopter; Sarah Jane Smith
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Clue Token; Clue Token; Elite Vanguard; Memnite; Ornithopter; Ornithopter; Sarah Jane Smith

@@ -1,0 +1,131 @@
+# Hot Pursuit: one lost player (Bot3, T13) at Bot1's beginning of combat takes nothing; then with two lost (Bot4 at T14),
+# Bot2's beginning of combat (not Bot1's turn) takes nothing.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Hot Pursuit
+Ornithopter
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Grizzly Bears
+Plains
+Destroy Evil
+Forest
+Island x13
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T7 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot4.Pass
+[T11 Bot3.Main1]
+Bot3.Pass
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+[T12 Bot4.Main1]
+Bot4.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[T13 Bot1.Main1]
+Bot3.Concede
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Hot Pursuit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot4.Pass
+! Bot1.Target(Ornithopter)
+Bot1.Target(Llanowar Elves)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot4.Pass
+? Stack.Count = 0
+[T13 Bot1.BeginCombat]
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Keywords = CantBlock; Menace
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = Bot1
+[T14 Bot2.Main1]
+Bot4.Concede
+Bot2.Pass
+Bot1.Pass
+[T14 Bot2.BeginCombat]
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves.Keywords = CantBlock; Menace

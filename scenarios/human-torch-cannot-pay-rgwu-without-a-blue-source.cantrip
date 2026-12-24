@@ -1,0 +1,51 @@
+# Human Torch (3/2): paying {R}{G}{W}{U} needs a blue source as well. Bot1 has Mox Ruby (R), Mox Emerald (G), Mox Pearl (W) and Mox Jet (B,
+# not blue), so the payment is refused with the four mana sources all tapped. Bot1 declines: the Torch hits Bot2 for 3 (20 to 17) and
+# Bot3 takes nothing (20). Expect: Bot2 17, Bot3 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Human Torch
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Human Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Human Torch > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20

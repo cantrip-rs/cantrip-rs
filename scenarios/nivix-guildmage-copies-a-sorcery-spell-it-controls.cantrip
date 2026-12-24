@@ -1,0 +1,47 @@
+# Nivix Guildmage copies a sorcery spell too: Bot1's Boltwave on turn 3, for exactly {2}{U}{R}. Two Boltwaves deal 3 damage each
+# to Bot2, 20 to 14. (The ability has no {T}, so the Guildmage stays untapped.)
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Nivix Guildmage
+Boltwave
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nivix Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Nivix Guildmage.Activate(Ability: {2}{U}{R}; Stack.Boltwave)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14

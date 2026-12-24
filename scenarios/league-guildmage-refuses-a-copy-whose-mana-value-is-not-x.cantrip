@@ -1,0 +1,49 @@
+# League Guildmage copies an instant or sorcery spell with mana value X. On turn 5 Lightning Bolt (mana value 1) is on the
+# stack, and Bot1 activates the ability with X = 2 and {2}{R} in the pool. X is chosen before targets (CR 601.2b), so any X
+# can be announced; that is why the line isn't marked as refused. With X = 2 there is no legal target, and the whole
+# activation is taken back (CR 734.1): the stack still holds one spell, League Guildmage is untapped, and the Bolt resolves
+# once, 20 to 17.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mountain
+Mountain
+League Guildmage
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.League Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.League Guildmage.Activate(Ability: {X}{R}; X: 2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.League Guildmage.Tapped = false

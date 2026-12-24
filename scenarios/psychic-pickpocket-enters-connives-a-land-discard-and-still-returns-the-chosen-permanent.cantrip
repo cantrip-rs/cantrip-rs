@@ -1,0 +1,46 @@
+# Psychic Pickpocket: the connive draws an Island and discards it, a land, so no counter (the Pickpocket stays 3/2). The reflexive trigger
+# still happens: it returns Mox Sapphire to hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Psychic Pickpocket
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Psychic Pickpocket.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Island)
+Bot1.Target(Mox Sapphire)
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Psychic Pickpocket.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Psychic Pickpocket.Power = 3
+Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Graveyard = Island

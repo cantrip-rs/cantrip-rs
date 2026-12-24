@@ -1,0 +1,46 @@
+# Fighter Class entering searches for an Equipment card (CR 701.23): Sol Ring, an artifact that is no Equipment, is refused, and
+# Umezawa's Jitte is revealed and put into Bot1's hand. A second Fighter Class on turn 3 finds nothing, though Loxodon Warhammer
+# is there (CR 701.23b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Fighter Class
+Fighter Class
+Plains x4
+Umezawa's Jitte
+Sol Ring
+Loxodon Warhammer
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fighter Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+! Bot1.Search(Sol Ring)
+Bot1.Search(Umezawa's Jitte)
+[T1 Bot1.Main2]
+? Bot1.Hand = Fighter Class; Plains; Plains; Plains; Umezawa's Jitte
+? Bot1.Revealed = Umezawa's Jitte
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fighter Class.Cast
+Bot1.Search()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Fighter Class; Fighter Class; Mox Pearl; Mox Ruby
+Bot1.Hand = Plains; Plains; Plains; Plains; Umezawa's Jitte

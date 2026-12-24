@@ -1,0 +1,8 @@
+{
+  "name": "Sokenzan Renegade",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Ogre Samurai Mercenary",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nAt the beginning of your upkeep, if a player has more cards in hand than each other player, the player who has the most cards in hand gains control of this creature."
+}

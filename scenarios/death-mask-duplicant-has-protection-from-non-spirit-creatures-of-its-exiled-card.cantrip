@@ -1,0 +1,46 @@
+# Death-Mask Duplicant has every kind of protection its exiled cards have (the 2008-08-01 ruling, CR 702.16a): with Harbinger of
+# Spring exiled, protection from non-Spirit creatures, so Bot2's Memnite can't block it (CR 702.16f).
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Black Lotus
+Black Lotus
+Death-Mask Duplicant
+Memnite
+Harbinger of Spring
+Bog Raiders
+Island x25
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Murder
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Death-Mask Duplicant.Cast
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Harbinger of Spring)
+Bot1.Battlefield.Death-Mask Duplicant.Activate(Bog Raiders)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Death-Mask Duplicant > Bot2)
+! Bot2.Block(Memnite > Death-Mask Duplicant)
+? Bot1.Battlefield.Death-Mask Duplicant.ProtectionFromCreaturesWithout = Spirit
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

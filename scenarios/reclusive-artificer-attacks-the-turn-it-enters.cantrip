@@ -1,0 +1,49 @@
+# Reclusive Artificer has haste: cast on turn 3 with the Wall of Stone on Bot2's side, its controller declines the optional damage and
+# attacks the same turn. Bot2 blocks with the Wall, which takes the Artificer's 2 damage; the Wall is the only creature Bot2 has.
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Reclusive Artificer
+Mountain x13
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reclusive Artificer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Reclusive Artificer > Bot2)
+Bot2.Block(Wall of Stone > Reclusive Artificer)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Wall of Stone.Damage = 2
+[Expect]
+Bot2.Life = 20

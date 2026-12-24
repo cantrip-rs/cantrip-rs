@@ -1,0 +1,29 @@
+# Seal of Fire ({R}): "Sacrifice this enchantment: It deals 2 damage to any target." Bot1 casts Seal of Fire with Mox Ruby
+# on turn 1, then sacrifices it with no mana paid and targets Bot2. The damage is 2 (20 - 2 = 18) and Seal of Fire goes to
+# Bot1's graveyard (CR 602.2, 701.21a, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Seal of Fire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Seal of Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seal of Fire.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Seal of Fire = (absent)
+Bot1.Graveyard = Seal of Fire

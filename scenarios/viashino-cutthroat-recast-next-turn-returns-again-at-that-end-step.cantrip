@@ -1,0 +1,53 @@
+# Viashino Cutthroat returned at Bot1's first end step is cast again on T3 with the same four sources and goes back to hand at
+# T3's end step as well, the end-step trigger firing each time it is on the battlefield at an end step.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Viashino Cutthroat
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Viashino Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Viashino Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Cutthroat.Power = 5
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand.Viashino Cutthroat.Power = 5
+Bot2.Life = 20

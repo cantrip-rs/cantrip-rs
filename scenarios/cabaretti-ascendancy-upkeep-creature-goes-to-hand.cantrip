@@ -1,0 +1,40 @@
+# Cabaretti Ascendancy: "At the beginning of your upkeep, look at the top card of your library. If it's a creature or planeswalker
+# card, you may reveal it and put it into your hand." The top card is a Juggernaut, a creature, and Bot1 says yes: it goes to the
+# hand and is not asked about the bottom (that is only for a card left out of the hand). Cast on turn 1 off three moxen (R, G, W).
+
+[Bot1 Deck]
+Cabaretti Ascendancy
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Forest
+Juggernaut
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cabaretti Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Cabaretti Ascendancy; Mox Emerald; Mox Pearl; Mox Ruby
+Bot1.Hand = Forest; Forest; Forest; Forest; Juggernaut

@@ -1,0 +1,36 @@
+# Chaplain of Alms, "ward {1}": the positive control. Bot2's Black Lotus makes three red: one pays the Bolt and one pays the ward {1}, so the
+# ward trigger's counter is paid off and the Bolt deals 3 damage to the Chaplain (1/1), which dies.
+
+[Bot1 Deck]
+Mox Pearl
+Chaplain of Alms
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chaplain of Alms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Chaplain of Alms)
+Bot2.PayCost
+? Bot2.Mana = {R}
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Chaplain of Alms = (absent)
+Bot1.Graveyard = Chaplain of Alms
+Bot2.Graveyard = Lightning Bolt; Black Lotus

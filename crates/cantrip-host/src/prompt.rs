@@ -301,8 +301,14 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
             let granted_face = (o.granted_by.is_some() || o.paid_by.is_some())
                 .then(|| cast_face_of(game, src, o.index))
                 .filter(|&face| !std::ptr::eq(face, def));
-            if let Some(face) = granted_face.or(inset) {
+            // Cast transformed by its own disturb (CR 702.146a, 712.8a), it is its back face, for the cost the way names.
+            let disturb = o.index.checked_sub(1).and_then(|n| def.ways.get(n as usize)).filter(|w| w.kind == WayKind::Disturb);
+            let disturbed = disturb.map(|_| cast_face_of(game, src, o.index));
+            if let Some(face) = granted_face.or(inset).or(disturbed) {
                 m.spell_name = face.name.to_string();
+            }
+            if let Some(way) = disturb {
+                m.cost_text = way.cost.mana.to_string();
             }
             if let Some(face) = inset {
                 m.cost_text = face.cost.to_string();
@@ -369,7 +375,7 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
             m.tapped_after_mana = way.is_some_and(|c| c.parts.iter().any(|p| p.rule.does.chooses_permanents() && p.rule.does.tapped));
             // What it costs as data, for the client's own look: the least total, the parts of the cost it is cast for (an
             // alternative cost another object gives, a granted way, its own way) and of its additional cost (CR 601.2f).
-            let parts: Vec<Cost> = alternative.map(|(paid, _)| paid).or(way).into_iter().chain(def.additional_cost).collect();
+            let parts: Vec<Cost> = alternative.map(|(paid, _)| paid).or(way).into_iter().chain(disturbed.unwrap_or(def).additional_cost).collect();
             let least = if costs.for_life.is_some() { ManaCost::ZERO } else { least_total(&costs.each).unwrap_or(total) };
             m.cost = cost_view(&least, &parts);
             // Paid in life rather than its mana cost (CR 118.9, 119.4: Inside Information, Bolas's Citadel): the life is the
@@ -2496,6 +2502,17 @@ mod tests {
         game.state.see_statics();
         assert!(row(&game, think, 1).contains("costs {3}{U}"), "{}", row(&game, think, 1));
         assert!(row(&game, giant, 0).contains("costs {3}{R}"), "{}", row(&game, giant, 0));
+    }
+
+    /// Cast for its disturb cost, a card is its back face (CR 702.146a, 712.8a): the row names that spell and the disturb cost,
+    /// not the front face and its mana cost.
+    #[test]
+    fn a_disturb_row_names_the_back_face_and_its_cost() {
+        let (mut game, _) = game_with(&[]);
+        let hermit = game.state.push_obj(Obj::new(game.cards.find("Malevolent Hermit").expect("the card"), PlayerId(0), Zone::graveyard(PlayerId(0))));
+        game.state.zone_push(Zone::graveyard(PlayerId(0)), hermit);
+        let row = option_message(&Advice::new(&game), &mut HandleSpace::new(), &ActionOption::on(ActionKind::CastSpell, hermit, 1));
+        assert_eq!((row.spell_name.as_str(), row.cost_text.as_str(), row.description.as_str()), ("Benevolent Geist", "{2}{U}", "Disturb {2}{U}"));
     }
 
     /// #3859: an activation's `LifeCost` is the life its activation pays (`option_costs`), the life its own cost change adds

@@ -1,0 +1,38 @@
+# "Whenever this creature blocks, it deals 1 damage to target attacking creature": Hill Giant is the only attacker, so the trigger targets it
+# and deals 1. Elite Javelineer's 2 combat damage makes 3 in all, so the 3/3 Giant dies (CR 509.1h, 120.3, 704.5g). The Giant is the only
+# legal target, so none is chosen by Bot1.
+[Bot1 Deck]
+Black Lotus
+Elite Javelineer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Javelineer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T4 Bot2.Blockers]
+Bot1.Block(Elite Javelineer > Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Life = 20

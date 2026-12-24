@@ -3,21 +3,13 @@ use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
-/// "When this artifact enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end
-/// of turn." (CR 613.1b, 611.2a, 702.10): the shared Act of Treason steps for the trigger's target, nothing at all if it is no
-/// longer legal (CR 608.2b).
-fn gain_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::gain_control_untap_haste(g, item);
-    Ok(())
-}
-
 /// A Food artifact (CR 111.10b names the Food ability a Food token has; this card prints its own): two activated abilities that
 /// share the cost "{2}, {T}, Sacrifice this artifact", each its own ability, the second with a target opponent.
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             THIS_ENTERS,
-            gain_control,
+            effects::gain_control_untap_haste_until_end_of_turn,
             "When this artifact enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.",
         )
         .targets(&[targets::CREATURE]),

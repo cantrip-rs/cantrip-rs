@@ -1,0 +1,45 @@
+# Bot2 counters Titan's Revenge (CR 701.6a): it deals no damage, nobody clashes, and it goes to the graveyard. It would return to hand only as it
+# resolves, although Bot1's Grizzly Bears would have won against Bot2's Island.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Titan's Revenge
+Mountain
+Plains x4
+Grizzly Bears
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Plains x5
+Island
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Titan's Revenge.Cast(Bot2; X: 1)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Titan's Revenge)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Titan's Revenge
+Bot2.Graveyard = Counterspell
+Bot1.Revealed = (absent)
+Bot2.Revealed = (absent)

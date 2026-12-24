@@ -1,0 +1,60 @@
+# Nyssa attacks and Bot1 sacrifices two Moxen: up to two creatures are targeted, not three, both are tapped and two cards drawn, so
+# neither can block.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Nyssa of Traken
+Island x18
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nyssa of Traken.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nyssa of Traken > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Jet; Mox Pearl)
+! Bot1.Target(Memnite#1; Memnite#2; Ornithopter)
+Bot1.Target(Memnite#1; Ornithopter)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Memnite#1.Tapped = true
+? Bot2.Battlefield.Memnite#2.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Nyssa of Traken
+Bot2.Life = 17

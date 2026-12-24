@@ -831,6 +831,9 @@ public sealed partial class MainPage
                 "Spend this mana only to cast a face-down spell or turn a creature face up.",
             ManaSpendFilterView.ColorlessSpells => "Spend this mana only to cast colorless spells.",
             ManaSpendFilterView.Spells => "Spend this mana only to cast spells.",
+            ManaSpendFilterView.GainingClassLevels => "Spend this mana only to gain a Class level.",
+            ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels =>
+                "Spend this mana only to cast an instant or sorcery spell or to gain a Class level.",
             _ => "This mana may only be spent on certain things.",
         };
 

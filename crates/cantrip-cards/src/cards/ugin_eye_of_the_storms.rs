@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{exile_target, library, select};
+use cantrip_mechanics::{exile_target, library, select, targets::colored_permanent};
 use cantrip_oracle as oracle;
-
-/// "Permanent that's one or more colors": checked as it is chosen and again as the ability resolves (CR 115.1, 608.2b).
-fn colored_permanent(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id)
-        if is_live(q, id) && q.is_on_battlefield(id) && !q.chars(id).colors.is_empty())
-}
 
 /// "Exile up to one target permanent that's one or more colors."
 fn exile_colored(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

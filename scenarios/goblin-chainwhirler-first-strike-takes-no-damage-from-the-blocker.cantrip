@@ -1,0 +1,40 @@
+# Goblin Chainwhirler has first strike: its enter ping leaves Bot2's Grizzly Bears (2/2) with 1 damage, and on turn 7 the Chainwhirler
+# attacks; the Bears block and die to first-strike damage, so the Chainwhirler takes no damage. Bot2 goes 20 -> 19 on the ping.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Goblin Chainwhirler
+Mountain x16
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Goblin Chainwhirler.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Chainwhirler > Bot2)
+Bot2.Block(Grizzly Bears > Goblin Chainwhirler)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Goblin Chainwhirler.Damage = 0
+[Expect]
+Bot2.Life = 19

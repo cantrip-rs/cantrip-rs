@@ -1,0 +1,43 @@
+# Fungal Shambler (6/4 trample) is cast on turn 1 with three Black Lotuses (black, green and blue mana, {4}{B}{G}{U}) and attacks
+# Bot2 on turn 3 with no blocker. Its 6 combat damage reaches Bot2, so Bot1 draws a card and Bot2 chooses and discards one card
+# (CR 121.1, 701.9a). Bot2 keeps 6 cards at 14 life, and Bot1's hand grows by one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Fungal Shambler
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fungal Shambler.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Fungal Shambler > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island; Island
+Bot1.Hand.Count = 5

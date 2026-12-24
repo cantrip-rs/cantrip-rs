@@ -1,0 +1,53 @@
+# Preferred Selection: "You may sacrifice this enchantment and pay {2}{G}{G}." In the turn-3 upkeep Bot1 has the mana of a
+# Mox Emerald, a Mox Jet, a Mox Pearl and an Island in its pool: four, one of it green. The cost has two green, so paying is
+# refused, the enchantment stays, and one of the two cards looked at, Grizzly Bears, goes to the bottom; the draw step draws
+# Juggernaut.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Preferred Selection
+Island
+Forest
+Grizzly Bears
+Juggernaut
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Preferred Selection.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Looked = Grizzly Bears; Juggernaut
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Forest; Juggernaut
+Bot1.Library.Count = 12

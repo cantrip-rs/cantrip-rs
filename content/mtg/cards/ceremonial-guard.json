@@ -1,0 +1,8 @@
+{
+  "name": "Ceremonial Guard",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature attacks or blocks, destroy it at end of combat."
+}

@@ -1,0 +1,52 @@
+# Graven Abomination's attack trigger does not care whether the attacker is blocked: it fires on attacking and exiles the card from
+# defending player's graveyard (CR 508.1, 603.2). Bot2's Memnite blocks the 3/1 Abomination, which dies to the Memnite's 1 damage, and
+# the Memnite dies to the 3 damage. The only card in Bot2's graveyard when the trigger goes on the stack is its Lightning Bolt, so
+# that one is the target (no prompt), and Bot2 takes no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Graven Abomination
+Mountain
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Graven Abomination.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Attack(Graven Abomination > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Graven Abomination)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Exile.Count = 1
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Graven Abomination
+Bot1.Life = 17
+Bot2.Life = 20

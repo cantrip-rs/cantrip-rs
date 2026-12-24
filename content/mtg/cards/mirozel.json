@@ -1,0 +1,11 @@
+{
+  "name": "Mirozel",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Illusion",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature becomes the target of a spell or ability, return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

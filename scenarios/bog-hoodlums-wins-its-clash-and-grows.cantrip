@@ -1,0 +1,60 @@
+# Bog Hoodlums enters and clashes on turn 1 (CR 701.30): Bot1 reveals Grizzly Bears (mana value 2), Bot2 Shock (1). Bot1 wins, so the
+# Hoodlums are a 5/2. Paid for with {5}{B} from five Moxen and a Swamp on turn 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Bog Hoodlums
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Island x7
+Shock
+Plains
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Hoodlums.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bog Hoodlums.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Bog Hoodlums.Power = 5
+Bot1.Battlefield.Bog Hoodlums.Toughness = 2
+Bot1.Library = Grizzly Bears; Island
+Bot2.Library = Plains; Swamp; Shock

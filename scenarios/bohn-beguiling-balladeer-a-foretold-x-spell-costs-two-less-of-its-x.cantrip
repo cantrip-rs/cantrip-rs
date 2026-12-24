@@ -1,0 +1,42 @@
+# Bohn, Beguiling Balladeer: Fireball ({X}{R}) is foretold. Its {X} is generic mana the reduction by {2} takes from too (CR 118.7a,
+# 601.2f), and the red mana is not: with X = 2 it is cast for exactly {R} and deals 2 damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mountain
+Bohn, Beguiling Balladeer
+Fireball
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bohn, Beguiling Balladeer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fireball.Activate(Ability: Foretell)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Fireball.Cast(X: 2)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18

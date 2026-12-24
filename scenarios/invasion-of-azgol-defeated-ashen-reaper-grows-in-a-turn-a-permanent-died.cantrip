@@ -1,0 +1,77 @@
+# Defeated by Ball Lightning, Invasion of Azgol is cast as Ashen Reaper, 2/1 with menace. At Bot1's end step it gets a +1/+1
+# counter if a permanent was put into a graveyard from the battlefield this turn, asked only as the ability resolves (CR
+# 608.2c): on turn 3 it resolves before Ball Lightning's sacrifice. On turn 5 only Shock was put into a graveyard, from the
+# stack. On turn 6, Bot2's turn, Memnite dies, which on turn 7 is no longer this turn. On turn 9 Bot2's Ornithopter dies and
+# the Reaper grows.
+
+[Bot1 Deck]
+Invasion of Azgol
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Jet
+Shock
+Shock
+Mountain
+Shock
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Azgol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Azgol)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ashen Reaper.Power = 2
+? Bot1.Battlefield.Ashen Reaper.Toughness = 1
+? Bot1.Battlefield.Ashen Reaper.Keywords = Menace
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ashen Reaper.Counters.PlusOnePlusOne = (absent)
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Ashen Reaper.Counters.PlusOnePlusOne = (absent)
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+[T8 Bot2.Main1]
+? Bot2.Graveyard = Memnite; Island
+? Bot1.Battlefield.Ashen Reaper.Counters.PlusOnePlusOne = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ashen Reaper.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ashen Reaper.Power = 3

@@ -23,10 +23,26 @@ pub fn cant_be_blocked_except_by_walls(q: &dyn Query, source: ObjectId, blocker:
     source != attacker || q.chars(blocker).has_subtype(q.words(source).subtype(Subtype::Wall))
 }
 
+/// "This creature can't be blocked as long as it's attacking alone" (CR 509.1b, 506.5) as a `CardDef::block_rules` entry: nothing may
+/// block it while it is the only attacking creature (`targets::attacking_alone`). Blocks are judged as blockers are declared, so
+/// an attacker that leaves combat before then makes it the only one, and one that leaves afterwards undoes no block. Dream
+/// Prowler, Gutter Skulker and Yuan-Ti Malison print it.
+pub fn this_cant_be_blocked_while_attacking_alone(q: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
+    source != attacker || !crate::targets::attacking_alone(q, attacker)
+}
+
 /// "This creature can't be blocked by creatures with power 3 or greater" (CR 509.1b): check current power
 /// when blockers are declared. Amrou Kithkin and April O'Neil, Kunoichi Trainee print it.
 pub fn power_three_or_greater_cant_block(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
     source != attacker || q.chars(blocker).power.unwrap_or(0) < 3
+}
+
+/// "Non-Eye creatures you control can't attack" (CR 508.1c) as a `CardDef::attack_rules` entry: a creature of your own that is not an Eye,
+/// the Eye read through the source's own text (CR 612), may not attack. Evil Eye of Orms-by-Gore and Evil Eye of Urborg print it.
+pub fn non_eye_creatures_you_control_cant_attack(q: &dyn Query, asker: &Asker, attacker: ObjectId, _: Target) -> bool {
+    let source = asker.source;
+    let chars = q.chars(attacker);
+    chars.has_subtype(q.words(source).subtype(Subtype::Eye)) || !chars.is(CardType::Creature) || q.controller(source) != q.controller(attacker)
 }
 
 /// "This creature can't block creatures with power 2 or greater" (CR 509.1b): as the source, a blocker, would block an attacker
@@ -97,10 +113,24 @@ pub fn power_two_or_less_cant_block(q: &dyn Query, on: ObjectId, blocker: Object
 pub const NO_POWER_TWO_OR_LESS_BLOCKERS: LastingBlockRule =
     LastingBlockRule { text: "Can't be blocked by creatures with power 2 or less", allows: power_two_or_less_cant_block };
 
+/// "Attacking one of your opponents" (CR 508.1b, 508.4): `creature`, whoever controls it, is attacking a player who is an
+/// opponent of `you`. One attacking a planeswalker or a battle attacks no player, so it is not one; neither is one attacking you.
+/// Martial Impetus, Oviya, Automech Artisan and Seifer, Balamb Rival print it.
+pub fn attacking_one_of_your_opponents(state: &GameState, you: PlayerId, creature: ObjectId) -> bool {
+    state.attackers.iter().any(|a| a.id == creature && matches!(a.target, Target::Player(p) if state.opponents(you).any(|o| o == p)))
+}
+
 /// "This creature must be blocked if able" (CR 509.1c) as a `CardDef::must_be_blocked` entry: the requirement is on this creature as
 /// an attacker, and any creature that can block it obeys it. A creature that can't be blocked, or that nothing able to block can
 /// reach, is required nothing (the rulings). Vinebred Brawler, Raphael, Ninja Destroyer and Fear of Being Hunted print it.
 pub fn this_must_be_blocked_if_able(_: &dyn Query, source: ObjectId, attacker: ObjectId) -> bool {
+    attacker == source
+}
+
+/// "All creatures able to block this creature do so" (CR 509.1c) as a `CardDef::block_requirements` entry: a requirement on every
+/// creature able to block this one as it attacks, where `this_must_be_blocked_if_able` is content with one blocker. A creature that
+/// can't block it (CR 509.1b) is required nothing, which the core judges. Golgari Decoy and Nath's Elite print it.
+pub fn all_creatures_able_to_block_this_do_so(_: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
     attacker == source
 }
 
@@ -208,6 +238,24 @@ pub fn player_or_their_planeswalkers(g: &dyn Game, player: PlayerId) -> Vec<Targ
             .map(Target::Object),
     );
     out
+}
+
+/// What `creature` is attacking (CR 508.1b): a player, a planeswalker or a battle, and `Target::None` once it or what it attacked was
+/// removed from combat (CR 506.4, 506.4c). One that has left the battlefield is judged as it last was there (CR 608.2h). Scriv, the
+/// Obligator's Contract asks it, and `player_or_planeswalker_attacked`.
+pub fn attacked_by(q: &dyn Query, creature: ObjectId) -> Target {
+    let attacker = q.state().attackers.iter().find(|a| a.id == creature);
+    attacker.map_or_else(|| q.attacked_as_it_left(creature), |a| a.target)
+}
+
+/// "The player or planeswalker it's attacking" (CR 508.1b): what `attacked_by` answers, if it is a player or a permanent that still is
+/// a planeswalker. A battle is neither (CR 310.5). Fathom Fleet Swordjack and Kitesail Skirmisher print it.
+pub fn player_or_planeswalker_attacked(q: &dyn Query, creature: ObjectId) -> Option<Target> {
+    match attacked_by(q, creature) {
+        Target::Object(id) if !crate::targets::permanent(q, id) || !q.chars(id).is(CardType::Planeswalker) => None,
+        Target::None | Target::Ability(_) => None,
+        attacked => Some(attacked),
+    }
 }
 
 /// One `token` of `you`'s for each of `attacking`, attacking (tapped when `tapped`) what that entry names (CR 508.4): all of
@@ -534,6 +582,66 @@ pub fn must_attack_and_destroy_if_it_doesnt(g: &mut dyn Game, item: &StackItem, 
     crate::delayed::at_next_end_step(g, item, 0, Target::Object(creature));
 }
 
+/// The question of `may_deal_its_power_to_target_creature_then_assign_no_combat_damage`, asked as its ability resolves (CR 118.12).
+const DEAL_ITS_POWER_TO_TARGET_CREATURE: Question = Question::new(
+    "DealDamage",
+    "have this creature deal damage equal to its power to target creature?",
+    "If you do, it assigns no combat damage this turn",
+    "Deal damage",
+    "Don't",
+)
+.no_default();
+
+/// "You may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn."
+/// (CR 118.12, 120.3, 510.1a, 608.2h): the choice is asked as the ability resolves, and the damage is its power then, or the power it
+/// last had if it has left the battlefield (CR 113.7a); a power of zero or less deals none (CR 120.8). Choosing it, whatever the damage
+/// then does, stops the creature assigning combat damage this turn (CR 118.12: the choice counts). Dwarven Vigilantes and Laccolith
+/// Warrior, Whelp, Titan and Grunt print it; the trigger is the card's own (`this_attacks_and_isnt_blocked` or `this_becomes_blocked`).
+pub fn may_deal_its_power_to_target_creature_then_assign_no_combat_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&DEAL_ITS_POWER_TO_TARGET_CREATURE))? {
+        let power = crate::targets::power_or_last_known(g, item.object).max(0) as u32;
+        crate::damage_target(g, item, 0, power);
+        g.end_sentence();
+        instruction(g, |g| {
+            g.add_effect(item.object, item.object, EffectKind::NoCombatDamageAssignment, Duration::EndOfTurn);
+        });
+    }
+    Ok(())
+}
+
+/// "The player or planeswalker it's attacking" (CR 508.5): what `attacker` attacks now, or, once it is no longer attacking, what it was
+/// attacking before it was removed from combat (the last declaration or assignment of its target). `Target::None` if it was attacking
+/// nothing or never attacked. Read by the ability as it resolves (CR 608.2h).
+pub fn attacked_target(q: &dyn Query, attacker: ObjectId) -> Target {
+    if let Some(now) = q.state().attackers.iter().find(|a| a.id == attacker) {
+        return now.target;
+    }
+    q.history()
+        .all()
+        .iter()
+        .rev()
+        .find_map(|r| match r.event {
+            Event::Attacks { attacker: a, defender, .. } | Event::AttackAssigned { attacker: a, defender, .. } if a == attacker => Some(defender),
+            _ => None,
+        })
+        .unwrap_or(Target::None)
+}
+
+/// "[This creature] deals N damage to the player or planeswalker it's attacking" (CR 120.3, 508.5, 310.9b): `attacked` is what the
+/// creature attacks, as `attacked_target` gives it. A player is dealt the damage; a planeswalker is, as long as it still is one (see
+/// `Query::chars`), and a battle is not (CR 310.9b), so nothing is dealt to it. Myr Battlesphere, Scorch Spitter, Rakdos Roustabout and Hellrider
+/// print it: a trigger of the creature's own attack carries its defender (`THIS_ATTACKS_DEFENDER`), the others read `attacked_target`.
+pub fn damage_the_player_or_planeswalker_attacked(g: &mut dyn Game, source: ObjectId, attacked: Target, amount: u32) {
+    let hit = match attacked {
+        Target::Player(p) => Some(Target::Player(p)),
+        Target::Object(id) if crate::targets::permanent(g, id) && g.chars(id).is(CardType::Planeswalker) => Some(Target::Object(id)),
+        _ => None,
+    };
+    if let Some(target) = hit {
+        g.damage(source, target, amount);
+    }
+}
+
 /// "Choose target [compel target]. That creature attacks this turn if able. Destroy it at the beginning of the next end step if
 /// it didn't attack this turn." as an ability's effect, over `COMPEL_TARGET`. Nettling Imp and Norritt print it.
 pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -547,4 +655,28 @@ pub fn compel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// Champions of Minas Tirith and Unstable Glyphbridge's Sandswirl Wanderglyph print it.
 pub fn creature_of_the_active_player(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.controller(id) == q.state().turn.active
+}
+
+/// "Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield tapped and attacking
+/// and the rest on the bottom of your library in a random order" (CR 701.20, 508.4, 401.4): the creature enters attacking what its
+/// controller chooses (`choose_attack_target`), or is put onto the battlefield tapped if there is nothing to attack. Raph & Mikey,
+/// Troublemakers and Fireflux Squad print it.
+pub fn reveal_creature_onto_battlefield_attacking(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let (creature, revealed) = crate::library::reveal_until(g, you, &|q, card| q.chars(card).is(CardType::Creature));
+    if creature.is_none() && revealed.is_empty() {
+        return Ok(());
+    }
+    if let Some(card) = creature {
+        match choose_attack_target(g, you, item.object)? {
+            Some(defender) => {
+                g.put_onto_battlefield_attacking(card, you, defender, &[])?;
+            }
+            None => {
+                g.put_onto_battlefield(card, you, true)?;
+            }
+        }
+    }
+    g.bottom_in_random_order(you, &revealed);
+    Ok(())
 }

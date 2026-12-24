@@ -1,0 +1,76 @@
+# Day of the Moon in a game of three (CR 201.4, 607.2d, 715.2, 701.15a). Chapter I on turn 1 names Memnite, no such creature being there
+# yet; a card that is no creature can't be named. Chapter II on turn 4 names Grizzly Bears, and goads Bot3's Grizzly Bears and Bot2's
+# Memnite, whose name chapter I chose, but not Bot2's Ornithopter. On turn 5 the Memnite must attack, and attack Bot3. Chapter III on
+# turn 7 names Ornithopter and goads all three again, Bot1's own Ornithopter too.
+
+[Bot1 Deck]
+Black Lotus
+Day of the Moon
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Day of the Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Name(Lightning Bolt)
+Bot1.Name(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = (absent)
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Name(Grizzly Bears)
+? Bot1.Battlefield.Day of the Moon.ChosenNames = Memnite; Grizzly Bears
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+? Bot3.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot2.Battlefield.Ornithopter.GoadedBy = (absent)
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Memnite > Bot3)
+Bot3.Block(Count: 0)
+[T7 Bot1.Main1]
+? Bot3.Battlefield.Grizzly Bears.GoadedBy = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Name(Ornithopter)
+? Bot1.Graveyard = Day of the Moon; Black Lotus
+
+[Expect]
+Turn = 7
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot3.Battlefield.Grizzly Bears.GoadedBy = Bot1
+Bot2.Battlefield.Ornithopter.GoadedBy = Bot1
+Bot1.Battlefield.Ornithopter.GoadedBy = Bot1

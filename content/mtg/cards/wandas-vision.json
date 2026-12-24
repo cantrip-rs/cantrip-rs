@@ -1,0 +1,6 @@
+{
+  "name": "Wanda's Vision",
+  "manaCost": "{3}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast your second spell each turn, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost."
+}

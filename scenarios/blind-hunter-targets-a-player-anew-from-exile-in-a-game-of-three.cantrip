@@ -1,0 +1,72 @@
+# Three players: Blind Hunter drains Bot2 as it enters. It haunts Bot3's Memnite, and as that dies the ability takes its
+# target anew: Bot3 this time, and only that player loses life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Blind Hunter
+Murder
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot3.Choose(Memnite)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Blind Hunter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot3.Life = 20
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Blind Hunter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Blind Hunter
+Bot1.Hand.Lightning Bolt.Cast(Bot3.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 18
+Bot3.Life = 18

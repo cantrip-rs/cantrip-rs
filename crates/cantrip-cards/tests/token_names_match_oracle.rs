@@ -105,9 +105,9 @@ fn names(text: &str, name: &str) -> bool {
 }
 
 /// Whether `def` is a token's definition: a permanent's characteristics written in code, not a card's, an emblem's (which
-/// has no card type) or a copy effect's exception.
+/// has no card type), what a card is while face down (CR 708.2a) or a copy effect's exception.
 fn is_token(def: &CardDef) -> bool {
-    !def.oracle && def.dungeon.is_empty() && [CardType::Artifact, CardType::Creature, CardType::Enchantment, CardType::Land, CardType::Planeswalker, CardType::Battle].iter().any(|&t| def.types.has(t)) && !def.name.contains("(copy exception)")
+    !def.oracle && !def.face_down && def.dungeon.is_empty() && [CardType::Artifact, CardType::Creature, CardType::Enchantment, CardType::Land, CardType::Planeswalker, CardType::Battle].iter().any(|&t| def.types.has(t)) && !def.name.contains("(copy exception)")
 }
 
 #[test]

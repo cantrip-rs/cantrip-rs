@@ -38,7 +38,7 @@ static SPOILS: CardDef = CardDef { name: "X Paid Test Spoils", x_rule: Some(XRul
 
 /// Your precombat main phase with priority, nothing anywhere but the libraries.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BLAST, &VOID_BLAST, &KICKED_BLAST, &SPOILS, &CONVOKED, &BEAR, &DELVED, &ASSISTED, &BENT, &ASSISTED_SPOILS, &BREACH, &STAR, &CHEAPER, &HELM, &AIMED, &OVERLOADED, &CAPPED, &RED_LIFE, &LIFE_BAN, &SACRIFICED, &MODAL, &SNOW_LAND, &EITHER, &PEAKS, &WITCH, &BURN, &AIMED_BURN, &SEARING, &OWN_BURN, &HUSHED, &LEAST_ONE, &LEAST_ONE_AIMED, &LEAST_ONE_OVERLOADED, &GREAT_WITCH, &SMALL_BAN, &BESTOWER, &BESTOWED, &LESS_BESTOWER, &LESS_BESTOWED])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BLAST, &VOID_BLAST, &KICKED_BLAST, &SPOILS, &CONVOKED, &BEAR, &DELVED, &ASSISTED, &BENT, &ASSISTED_SPOILS, &BREACH, &STAR, &CHEAPER, &HELM, &AIMED, &OVERLOADED, &CAPPED, &RED_LIFE, &LIFE_BAN, &SACRIFICED, &MODAL, &SNOW_LAND, &EITHER, &PEAKS, &WITCH, &BURN, &AIMED_BURN, &SEARING, &OWN_BURN, &HUSHED, &LEAST_ONE, &LEAST_ONE_AIMED, &LEAST_ONE_OVERLOADED, &GREAT_WITCH, &SMALL_BAN, &BESTOWER, &BESTOWED, &LESS_BESTOWER, &LESS_BESTOWED, &CAT, &VOID_BEAR])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -548,4 +548,43 @@ fn a_ban_is_lifted_by_an_x_that_only_a_cost_change_at_that_x_makes_payable() {
     add(&mut g, YOU, Mana::R, 1, None);
     assert!(offered(&mut g, card));
     assert_eq!(most_x(&mut g, card, 0), Some(11));
+}
+
+/// "You may pay {X} rather than pay the mana cost for spells you cast, where X is that spell's mana value": Kentaro, the
+/// Smiling Cat's.
+static CAT: CardDef = CardDef {
+    name: "X Paid Test Cat",
+    types: TypeSet::of(&[CardType::Artifact]),
+    spell_alternatives: &[SpellAlternative { text: "Pay {X}", applies: |_, asker, _, player| player == asker.controller, cost: InsteadOfManaCost::XIsManaValue, flash: false, kind: WayKind::Other }],
+    ..CardDef::BLANK
+};
+/// {1}{C}{C}, which only colorless mana pays.
+static VOID_BEAR: CardDef = CardDef { name: "X Paid Test Void Bear", cost: mana("{1}{C}{C}"), ..BLAST };
+
+/// CR 118.9, 107.3c, 106.6: an alternative cost another object gives that is an {X} its text defines is that much generic mana
+/// - any mana, no less of it - and a cost that contains {X}, so mana for those alone pays it, as offered and as paid; the
+/// spell's own X is 0 (CR 107.3b), so nothing more is asked for one that has an {X}.
+#[test]
+fn an_alternative_cost_whose_x_is_the_mana_value_is_that_much_generic_mana_and_contains_x() {
+    let paid = |def: &'static CardDef, n: u32, restriction: Option<ManaRestriction>| {
+        let mut g = game();
+        put(&mut g, &CAT, YOU, Zone::BATTLEFIELD);
+        let card = put(&mut g, def, YOU, Zone::hand(YOU));
+        add(&mut g, YOU, Mana::W, n, restriction);
+        let r = next(&mut g);
+        let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+        let option = options.iter().find(|o| crate::actions::looks(&g, YOU, o) && o.source == Some(card) && o.paid_by.is_some())?.clone();
+        g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+        let mut r = next(&mut g);
+        while let RequestKind::PayCosts { options, .. } = &r.kind {
+            let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays").clone();
+            g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+            r = next(&mut g);
+        }
+        Some((g.state.stack.last().expect("it was cast").x, g.state.player(YOU).pool.total()))
+    };
+    assert_eq!(paid(&VOID_BEAR, 4, None), Some((0, 1)), "three of the four white");
+    assert_eq!(paid(&VOID_BEAR, 2, None), None, "one short");
+    assert_eq!(paid(&VOID_BEAR, 3, Some(ManaRestriction::XCosts)), Some((0, 0)));
+    assert_eq!(paid(&BLAST, 3, None), Some((0, 2)), "{{X}}{{R}} has mana value 1, and no X to announce");
 }

@@ -1,0 +1,49 @@
+# Theater of Horrors exiles a Shock in Bot1's turn-3 upkeep. Bot1 deals Bot2 3 with a Lightning Bolt and then destroys
+# the enchantment with Naturalize. The Shock stays in exile, and it can't be cast any more, though the Mountain could
+# pay for it and an opponent lost life this turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Theater of Horrors
+Lightning Bolt
+Naturalize
+Mountain
+Shock
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Theater of Horrors.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Theater of Horrors)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Shock.Cast(Bot2)
+
+[Expect]
+Exile = Shock
+Bot1.Library.Count = 11
+Bot2.Life = 17
+Turn = 3

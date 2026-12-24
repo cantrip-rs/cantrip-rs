@@ -1,0 +1,40 @@
+# Cabaretti Ascendancy: line 8 is Chandra, Acolyte of Flame, a planeswalker card. At the turn-3 upkeep Bot1 reveals it and puts it into
+# the hand; no bottom question is asked because the card is in the hand. The draw step then draws line 9, a Forest.
+
+[Bot1 Deck]
+Cabaretti Ascendancy
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Forest
+Chandra, Acolyte of Flame
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cabaretti Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Cabaretti Ascendancy; Mox Emerald; Mox Pearl; Mox Ruby
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11

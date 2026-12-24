@@ -1,0 +1,65 @@
+# Only the mana cost is free (CR 118.9d): Bot1 casts the Tear Asunder milled from Bot2 kicked. Of the floating {R}{W} one pays the
+# kicker's {1} and neither can pay its {B}, so Mox Jet does, and the {R} is left. Kicked, it exiles a permanent that is no
+# artifact, the Chancellor itself. (`X: 1` is the one kick.)
+
+[Bot1 Deck]
+Chancellor of the Spires
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x7
+Tear Asunder
+Divination
+Memnite
+Island x20
+
+[Actions]
+Bot1.Accept
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chancellor of the Spires.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Tear Asunder)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept(X: 1)
+Bot1.Target(Bot1.Battlefield.Chancellor of the Spires)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Chancellor of the Spires
+Bot1.Mana = {R}
+Bot2.Graveyard.Count = 7
+Stack.Count = 0

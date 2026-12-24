@@ -1,0 +1,75 @@
+# Bot2's Swords to Plowshares exiles its own Goblin token: Bot2 gains 1, and so does Bot1, with Captain Marvel on the
+# battlefield. She then attacks and exiles Bot2's Ornithopter, 0/2 with Weakness, so -2/1: neither player gains or loses
+# life for it.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Captain Marvel, Shooting Star
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Dragon Fodder
+Swords to Plowshares
+Weakness
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Captain Marvel, Shooting Star.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Goblin Token)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 21
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+[T4 Bot2.Main1]
+Bot2.Hand.Weakness.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Power = -2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Captain Marvel, Shooting Star > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 21
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Exile = Ornithopter

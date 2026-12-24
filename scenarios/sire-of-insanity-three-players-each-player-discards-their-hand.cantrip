@@ -1,0 +1,38 @@
+# Sire of Insanity, three players: Bot1 casts it on turn 7, and at that turn's end step all three players discard their
+# hands. Bot1 had five cards left; Bot2 and Bot3 seven each, besides two discarded in their own cleanup steps (CR
+# 514.1).
+
+[Bot1 Deck]
+Black Lotus
+Sire of Insanity
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sire of Insanity.Cast
+? Bot1.Hand.Count = 5
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 6
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 9
+Bot3.Hand.Count = 0
+Bot3.Graveyard.Count = 9

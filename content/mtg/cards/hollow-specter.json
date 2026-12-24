@@ -1,0 +1,11 @@
+{
+  "name": "Hollow Specter",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, you may pay {X}. If you do, that player reveals X cards from their hand and you choose one of them. That player discards that card.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,58 @@
+# Sleight of Mind changes Phyrexian Reaper's "green" to "blue" (CR 612.2). Blocked by the blue Aegis Turtle and the
+# green Acridian, it triggers once, for the Turtle.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Phyrexian Reaper
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Aegis Turtle
+Acridian
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Reaper.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Acridian.Cast
+? Bot2.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Phyrexian Reaper)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Reaper > Bot2)
+Bot2.Block(Aegis Turtle > Phyrexian Reaper; Acridian > Phyrexian Reaper)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Aegis Turtle
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Acridian.Power = 2

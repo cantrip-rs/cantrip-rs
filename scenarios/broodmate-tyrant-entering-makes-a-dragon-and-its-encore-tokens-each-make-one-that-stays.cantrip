@@ -1,0 +1,82 @@
+# Broodmate Tyrant's encore {5}{B}{R}{G}, three players: with {W} six times, {B} and {R} it can't be paid for want of
+# {G}; Mox Emerald makes it payable, leaving {W}. Each of the two hasty token copies enters and creates a 5/5 red
+# Dragon with flying. The Dragons have no haste and are none of encore's tokens: at the end step the two Tyrants are
+# sacrificed and the Dragons stay.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x20
+Broodmate Tyrant
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Broodmate Tyrant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Broodmate Tyrant.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Broodmate Tyrant.Activate(Ability: Encore)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Triggers(Broodmate Tyrant; Broodmate Tyrant)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Broodmate Tyrant#2.Token = true
+? Bot1.Battlefield.Dragon Token#1.Power = 5
+? Bot1.Battlefield.Dragon Token#1.Toughness = 5
+? Bot1.Battlefield.Dragon Token#1.Colors = Red
+? Bot1.Battlefield.Dragon Token#1.Keywords = Flying
+? Bot1.Battlefield.Broodmate Tyrant#1.Keywords = Flying; Haste
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Dragon Token#1 > Bot2)
+Bot1.Attack(Broodmate Tyrant#1 > Bot2; Broodmate Tyrant#2 > Bot3)
+[T1 Bot1.Main2]
+? Bot2.Life = 15
+? Bot3.Life = 15
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Broodmate Tyrant = (absent)
+Bot1.Battlefield.Dragon Token#2.Token = true
+Bot1.Battlefield.Dragon Token#3 = (absent)
+Exile = Broodmate Tyrant

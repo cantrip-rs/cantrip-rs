@@ -1,0 +1,45 @@
+# Vhal, Candlekeep Researcher: "This mana can't be spent to cast spells from your hand" (CR 106.6). On turn 3 Vhal's {C}{C}{C} with
+# one Island's {U} cannot pay Mind Stone ({2}) from hand, so it is refused. On turn 5 a second Island's {U} with the first pays for it.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Vhal, Candlekeep Researcher
+Mind Stone
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vhal, Candlekeep Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Vhal, Candlekeep Researcher.Activate
+! Bot1.Hand.Mind Stone.Cast(Mana: short)
+Bot1.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Island; Mind Stone; Vhal, Candlekeep Researcher
+Bot1.Hand.Count = 4

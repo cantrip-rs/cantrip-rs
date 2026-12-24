@@ -1,0 +1,48 @@
+# Sultai Flayer (3/4) is cast on turn 1 with Forest and Black Lotus (green). On turn 2 Bot2 casts one Lightning Bolt at the Flayer: 3 damage
+# on a 4-toughness creature does not kill it, so nothing dies and Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Sultai Flayer
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mountain x4
+Mountain x20
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sultai Flayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sultai Flayer)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sultai Flayer.Power = 3
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

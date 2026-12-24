@@ -1,0 +1,32 @@
+# "{T}: Put a +1/+1 counter on this creature": Hydra enters with four counters, and on turn 5 (no longer summoning sick) it taps to add a
+# fifth without attacking, so no attack trigger happens and Bot2 stays at 20 (CR 602.2, 122.1, 302.6).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Clockwork Hydra
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Hydra.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Clockwork Hydra.Activate
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Clockwork Hydra.Counters.PlusOnePlusOne = 5

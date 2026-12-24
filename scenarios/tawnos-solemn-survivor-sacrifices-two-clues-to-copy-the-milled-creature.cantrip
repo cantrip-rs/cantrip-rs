@@ -1,0 +1,83 @@
+# Tawnos, Solemn Survivor, second ability: "{1}{W}{U}{B}, {T}, Sacrifice two artifact tokens, Exile an artifact or creature card from
+# your graveyard: Create a token that's a copy of the exiled card, except it's an artifact in addition to its other types. Activate only
+# as a sorcery." (CR 707.2, 111.1, 607.2a). Turn 5: Tawnos's first ability, with no target chosen, mills the Thraben Inspector that is
+# fourth in the library and a Plains. Turn 7: the two Clue Tokens are sacrificed, the Thraben Inspector is exiled from the graveyard
+# (the Plains is not eligible), and the token copy is an artifact creature, whose enters trigger makes a third Clue.
+
+[Bot1 Deck]
+Tawnos, Solemn Survivor
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Thraben Inspector
+Thraben Inspector
+Plains
+Plains
+Thraben Inspector
+Plains
+Plains x8
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tawnos, Solemn Survivor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Tawnos, Solemn Survivor.Tapped = true
+? Bot1.Graveyard.Count = 2
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {1}{W}{U}{B})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Battlefield = Clue Token; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Tawnos, Solemn Survivor; Thraben Inspector; Thraben Inspector; Thraben Inspector
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Thraben Inspector#3.Types = Creature; Artifact

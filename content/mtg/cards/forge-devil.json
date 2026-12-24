@@ -1,0 +1,8 @@
+{
+  "name": "Forge Devil",
+  "manaCost": "{R}",
+  "type": "Creature — Devil",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, it deals 1 damage to target creature and 1 damage to you."
+}
