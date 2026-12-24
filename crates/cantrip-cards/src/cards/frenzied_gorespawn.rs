@@ -2,7 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, goad, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "For each opponent, ... target creature that player controls" (CR 601.2c): exactly one creature of each opponent who has one to target.
+/// "For each opponent, ... target creature that player controls" (CR 601.2c): exactly one creature of every opponent. Where one of them has none
+/// to target, the whole ability is removed from the stack (CR 603.3d).
 const A_CREATURE_OF_EACH_OPPONENT: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.between(1, TargetSpec::EACH_OPPONENT);
 
 /// "Those creatures gain menace until end of turn" (CR 611.2c): the creatures of the batch still on the battlefield as this resolves.
