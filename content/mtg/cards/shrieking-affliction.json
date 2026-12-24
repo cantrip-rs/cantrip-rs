@@ -1,0 +1,6 @@
+{
+  "name": "Shrieking Affliction",
+  "manaCost": "{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 3 life."
+}
