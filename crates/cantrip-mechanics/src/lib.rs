@@ -170,6 +170,7 @@ pub mod prepare;
 pub mod prototype;
 pub mod prevention;
 pub mod absorb;
+pub mod processors;
 pub mod protection;
 pub mod prowl;
 pub mod rad;

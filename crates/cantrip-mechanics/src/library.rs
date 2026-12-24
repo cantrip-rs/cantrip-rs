@@ -753,6 +753,21 @@ pub fn look_for_an_artifact<const N: usize>(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
+/// "Look at the top `N` cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the
+/// rest on the bottom of your library in any order." (CR 401.4, 701.20e) as an ability's whole effect (`look_at_top`):
+/// `look_for_an_artifact` with the order of the cards put on the bottom the player's choice. Faerie Mechanist (3) and
+/// Glint-Nest Crane (4) print it.
+pub fn look_for_an_artifact_rest_on_the_bottom_in_any_order<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_top(g, item.controller, item.object, N, (0, 1), true, |c| c.is(CardType::Artifact), Rest::BottomChosen)?;
+    Ok(())
+}
+
+/// Whether `player` may see what an exiled card is (CR 406.3): a face-up one, or a face-down one they were let look at.
+pub fn may_look_at_exiled(q: &dyn Query, player: PlayerId, card: ObjectId) -> bool {
+    let card = q.obj(card);
+    !card.face_down_card() || card.seen_by & (1 << player.0) != 0
+}
+
 /// "Look at the top `N` cards of your library. You may reveal a creature card from among them and put it into your hand. Put the
 /// rest on the bottom of your library in any order." (CR 401.4, 701.20a) as an ability's whole effect (`look_at_top`): the player
 /// chooses the order of the cards put on the bottom, and with no creature card among those looked at all of them go there. A library
