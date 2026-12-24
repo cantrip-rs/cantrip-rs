@@ -17,7 +17,7 @@ fn roll_for_each_player(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     instruction(g, |g| {
         for (p, r) in rolls {
             if p != me && r == highest {
-                g.add_effect(this, this, EffectKind::CantAttackPlayer { player: p, planeswalkers: true }, Duration::EndOfCombat);
+                g.add_effect(this, this, EffectKind::CantAttackPlayer { player: p, planeswalkers: true, battles: false }, Duration::EndOfCombat);
             }
         }
     });
