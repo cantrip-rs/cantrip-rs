@@ -1,0 +1,37 @@
+# Vedalken Heretic ({G}{U} 1/1): combat damage to an opponent is "damage to an opponent" (CR 120.2), so its "you may draw a card" trigger
+# is offered after combat damage (CR 510.2, 603.2). Bot1 declines (CR 603.5): Bot2 takes 1 (19) and no card is drawn. Cast on turn 3
+# with Forest (played turn 1) and Island (played turn 3), attacks on turn 5 into an empty board; the turn-5 draw is the only one after it.
+# Hand: 7 - Forest = 6 (Heretic, Island x5); turn-3 draw Island = 7; Island played = 6; Heretic cast = 5 (Islands); turn-5 draw = 6.
+
+[Bot1 Deck]
+Forest
+Vedalken Heretic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vedalken Heretic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Vedalken Heretic > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot2.Life = 19
