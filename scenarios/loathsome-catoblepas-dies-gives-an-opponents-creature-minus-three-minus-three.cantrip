@@ -1,0 +1,60 @@
+# Loathsome Catoblepas's "When this creature dies, target creature an opponent controls gets -3/-3 until end of turn." (CR 603.6c, 611.2a).
+# Turn 5 Bot1 casts Lightning Bolt at its own 3/3 Catoblepas, which dies. The trigger targets Bot2's Ornithopter (0/2), which dies. Bot2's
+# Phyrexian Walker is not targeted and stays 0/3.
+
+[Bot1 Deck]
+Mox Emerald x2
+Mox Jet x2
+Mountain
+Loathsome Catoblepas
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loathsome Catoblepas.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Loathsome Catoblepas)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loathsome Catoblepas = (absent)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot1.Graveyard = Loathsome Catoblepas; Lightning Bolt
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
