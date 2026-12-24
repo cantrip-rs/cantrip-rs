@@ -1,0 +1,48 @@
+# Grakmaw, Skyclave Ravager enters with three +1/+1 counters (3/3). Lightning Bolt kills it; its dies trigger makes an X/X black and green Hydra
+# with X the counters it had as it last was on the battlefield: 3 (CR 603.10a, 608.2h, 122.1). Paid by Mox Jet (B), Mox Emerald (G), Plains.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Grakmaw, Skyclave Ravager
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grakmaw, Skyclave Ravager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grakmaw, Skyclave Ravager.Power = 3
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grakmaw, Skyclave Ravager)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Grakmaw, Skyclave Ravager
+Bot1.Battlefield.Hydra Token.Token = true
+Bot1.Battlefield.Hydra Token.Power = 3
+Bot1.Battlefield.Hydra Token.Toughness = 3
+Bot1.Battlefield.Hydra Token#2 = (absent)
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Hydra Token.Colors = Black; Green
+Bot1.Battlefield.Hydra Token.Subtypes = Hydra
