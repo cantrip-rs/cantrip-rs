@@ -1,0 +1,48 @@
+# Territorial Hellkite, same setup as the attack scenario: it attacks Bot2 on turn 3. On turn 5 the only opponent is one it attacked during
+# Bot1's last turn (turn 3), so no opponent can be chosen: the trigger taps the Hellkite at the beginning of combat, and it can't attack.
+# Bot2 stays at 14 after turn 5 - the only damage was turn 3's.
+
+[Bot1 Deck]
+Territorial Hellkite
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Territorial Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Territorial Hellkite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Territorial Hellkite.Tapped = true
+? Bot2.Life = 14
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Territorial Hellkite.Tapped = true
