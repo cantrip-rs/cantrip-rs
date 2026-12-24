@@ -1,0 +1,29 @@
+# Decoy: Emissary of Hope counts the artifacts the DAMAGED player controls (Bot2), not Bot1's own. Bot1 has Mox Jet and Bot2 has no artifacts, so the 2 combat damage gains Bot1 nothing: Bot1 stays at 20 and Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Black Lotus
+Emissary of Hope
+Mox Jet
+Plains x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Emissary of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Emissary of Hope)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
