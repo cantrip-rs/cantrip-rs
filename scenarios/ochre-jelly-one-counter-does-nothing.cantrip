@@ -1,0 +1,44 @@
+# Ochre Jelly cast with X = 1 is a 1/1 with one counter. Shock kills it; with fewer than two counters the death trigger does
+# not even go on the stack ("if it had two or more", CR 603.4, read as the last known count). No token enters at the end step.
+
+[Bot1 Deck]
+Forest
+Ochre Jelly
+Shock
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ochre Jelly.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Ochre Jelly)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ochre Jelly = (absent)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ochre Jelly = (absent)
+Bot1.Graveyard = Ochre Jelly; Shock
+Bot2.Life = 20
