@@ -1,0 +1,47 @@
+# Battlegate Mimic (2/1, {1}{R/W}): "Whenever you cast a spell that's both red and white, this creature has base power and toughness 4/2
+# until end of turn and gains first strike until end of turn" (CR 105.2b, 603.2, 613.4b, 611.2a, 702.7a). Turn 3: Mountain and Plains pay
+# for the Mimic. Turn 5: Boros Swiftblade ({R}{W}, red and white) is cast: the Mimic is 4/2 with first strike. Turn 7 it is back to 2/1.
+
+[Bot1 Deck]
+Mountain
+Plains
+Battlegate Mimic
+Boros Swiftblade
+Mountain
+Plains
+Mountain
+Plains x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlegate Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlegate Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlegate Mimic.Power = 4
+? Bot1.Battlefield.Battlegate Mimic.Toughness = 2
+? Bot1.Battlefield.Battlegate Mimic.Keywords = FirstStrike
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Battlegate Mimic.Power = 2
+? Bot1.Battlefield.Battlegate Mimic.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Battlegate Mimic.Power = 2
