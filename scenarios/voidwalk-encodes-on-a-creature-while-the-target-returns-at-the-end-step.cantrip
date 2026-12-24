@@ -1,0 +1,42 @@
+# Voidwalk targets an opponent's creature, which returns to its owner's battlefield at the end step, while the caster encodes Voidwalk on its own creature (CR 603.7, 702.99a).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Voidwalk
+Island
+Island x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Voidwalk.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+? Exile = Llanowar Elves; Voidwalk
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Voidwalk
+Bot2.Battlefield.Llanowar Elves.Tapped = false
