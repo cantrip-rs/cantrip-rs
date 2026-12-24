@@ -4333,6 +4333,7 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
             for e in state.effects.iter().filter(|e| e.controller == p) {
                 match e.kind {
                     EffectKind::PlayerProtectionFromEverything => return false,
+                    EffectKind::PlayerProtectionFromPlayer(from) if from == asker.controller => return false,
                     EffectKind::PlayerHexproof if opponent => return false,
                     EffectKind::PlayerHexproofFrom(qualities) if opponent => hexproof_from = hexproof_from.and(qualities),
                     _ => {}
@@ -4689,8 +4690,9 @@ pub fn player_static_protection(cards: &CardTable, state: &GameState, log: &[Rec
 }
 
 /// What gives `player` protection from an object (CR 702.16), if anything: a resolved effect giving them protection from
-/// everything (CR 702.16j: Teferi's Protection, The One Ring), or a static ability giving them protection from what the
-/// object is (CR 702.16a) or from who controls it (CR 702.16k: Absolute Virtue). The one question damage (CR 702.16e) and
+/// everything (CR 702.16j: Teferi's Protection, The One Ring) or from who controls it (CR 702.16k: Eon Frolicker), or a static
+/// ability giving them protection from what the object is (CR 702.16a) or from who controls it (Absolute Virtue). The one
+/// question damage (CR 702.16e) and
 /// enchanting (CR 702.16c) ask, and targeting asks in its look at the battlefield (`player_statics_forbid_targeting`). The
 /// answer is the object whose protection it is, for ordering it with replacement effects (CR 616.1) and recording a
 /// prevention.
@@ -4700,7 +4702,9 @@ pub fn player_static_protection(cards: &CardTable, state: &GameState, log: &[Rec
 /// (`Object::controller`). `read` gives the object's characteristics, as a source of what it does, and its mana value: asked
 /// only where a protection reads them.
 pub fn player_protection(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId, controller: PlayerId, read: impl Fn() -> (Chars, u32)) -> Option<ObjectId> {
-    if let Some(e) = state.effects.iter().find(|e| e.kind == EffectKind::PlayerProtectionFromEverything && e.controller == player) {
+    if let Some(e) = state.effects.iter().find(|e| {
+        e.controller == player && (e.kind == EffectKind::PlayerProtectionFromEverything || e.kind == EffectKind::PlayerProtectionFromPlayer(controller))
+    }) {
         return Some(e.source);
     }
     let view = View::new(cards, state, log, Layer::Ability);

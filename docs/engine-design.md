@@ -701,7 +701,9 @@ searches only the values those players have. An activated ability's defined X is
   nothing else (`Chars::PLAYER`), as a static ability writes a permanent's, so one question, `Chars::protected_from_by`,
   decides what either covers. A source's characteristics are read only where a protection reads them
   (`Chars::protection_reads_source`), and such a player is one of `layers::targeting_readers`, so a spell not yet cast is
-  judged as the spell it would be on the stack. Boards with no such permanent pay a table lookup a permanent.
+  judged as the spell it would be on the stack. Boards with no such permanent pay a table lookup a permanent. A resolved
+  effect's protection of a player is an `EffectKind` about them: `PlayerProtectionFromEverything`, or
+  `PlayerProtectionFromPlayer`, from all that one player controls (702.16k, Eon Frolicker).
 - **The order of a permanent's entering replacements (CR 616.1c-e)**: a replacement that has it enter as a copy applies
   first, then one that has it enter back face up (daybound at night, judged on the copy, `ops::enters_by_daybound`), then
   the rest. A card's own copy replacement is its typed `CardDef::enters_as_copy` (built with

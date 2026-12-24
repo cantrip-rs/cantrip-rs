@@ -2013,6 +2013,11 @@ pub enum EffectKind {
     /// The effect's controller has protection from everything (CR 702.16j): nothing can target them, whoever controls it,
     /// and damage from any source is prevented. About the player, not its `affected` object, which is only the source.
     PlayerProtectionFromEverything,
+    /// The effect's controller has protection from this player (CR 702.16k): nothing that player controls can target or
+    /// enchant them, and damage from their sources is prevented. About the player, not its `affected` object, which is only
+    /// the source. A permanent's static ability gives it by `CardDef::player_protection`; a permanent's own protection is
+    /// `ProtectionFromPlayer`.
+    PlayerProtectionFromPlayer(PlayerId),
     /// "You don't lose unspent [type] mana as steps and phases end" (CR 106.4, 500.5) for as long as the effect lasts: the
     /// effect's controller's mana of that type, restricted or not, stays in their pool as `CardDef::mana_kept` keeps it for a
     /// permanent's static ability (`static_rules::mana_kept`). About the player, not its `affected` object, which is only the
@@ -2302,6 +2307,7 @@ impl EffectKind {
                 | EffectKind::PlayerHexproofFrom(_)
                 | EffectKind::CantActivatePowerUp
                 | EffectKind::PlayerProtectionFromEverything
+                | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::InstantLoyalty(_)

@@ -1090,6 +1090,7 @@ impl<'a> Projector<'a> {
             let you = if p == self.viewer { "You" } else { "They" };
             let text = match e.kind {
                 EffectKind::PlayerProtectionFromEverything if e.controller == p => format!("{you} have protection from everything"),
+                EffectKind::PlayerProtectionFromPlayer(from) if e.controller == p => format!("{you} have protection from {}", self.player_name(from)),
                 EffectKind::PlayerHexproof if e.controller == p => format!("{you} have hexproof"),
                 // "Hexproof from blue and from black" (CR 702.11d, 702.11f: Veil of Summer), as its words named the colors.
                 EffectKind::PlayerHexproofFrom(qualities) if e.controller == p => format!("{you} have {}", hexproof_from_text(qualities).replacen("Hexproof", "hexproof", 1)),
