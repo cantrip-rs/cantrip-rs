@@ -1,0 +1,41 @@
+# Magical Hack replaces "Plains" with "Island" in Karametra's text (CR 612.1): for Memnite, Bot1 may find an Island and no
+# longer a Plains.
+
+[Bot1 Deck]
+Gleemox x6
+Karametra, God of Harvests
+Magical Hack
+Memnite
+Plains
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Karametra, God of Harvests.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Karametra, God of Harvests)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Modes(Plains)
+Bot1.Modes(Island)
+Bot1.Hand.Memnite.Cast
+Bot1.Accept
+! Bot1.Search(Plains)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Shuffles = 1
