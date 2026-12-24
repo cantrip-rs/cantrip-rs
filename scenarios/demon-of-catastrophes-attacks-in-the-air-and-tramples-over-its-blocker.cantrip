@@ -1,0 +1,56 @@
+# Demon of Catastrophes: flying and trample (CR 702.9b, 702.19b). Bot2's Memnite has no flying or reach, so it cannot block the
+# Demon (! Block). Its Ornithopter blocks, has toughness 2, and 4 of the Demon's 6 damage tramples over to Bot2 (16 life).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Memnite
+Demon of Catastrophes
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Demon of Catastrophes.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Demon of Catastrophes > Bot2)
+! Bot2.Block(Memnite > Demon of Catastrophes)
+Bot2.Block(Ornithopter > Demon of Catastrophes)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Count = 5

@@ -1,0 +1,45 @@
+# Demon of Catastrophes: its additional cost is to sacrifice a creature (CR 118.8, 701.21a), chosen as the spell is cast. Bot1
+# controls two creatures and gives up its Memnite; its Ornithopter stays, and the Demon is on the battlefield with flying.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Memnite
+Ornithopter
+Demon of Catastrophes
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Demon of Catastrophes.Cast
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Demon of Catastrophes.Colors = Black
