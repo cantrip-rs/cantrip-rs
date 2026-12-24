@@ -1,0 +1,56 @@
+# Servant of Volrath: "leaves the battlefield" is any way of leaving it (CR 603.6c), not only dying. Bot2 returns it to its owner's hand
+# with Unsummon, and Bot1 sacrifices its Memnite, keeping its Ornithopter.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Servant of Volrath
+Memnite
+Ornithopter
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Servant of Volrath.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Servant of Volrath)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Count = 4
+Bot1.Hand = Servant of Volrath; Swamp; Swamp
+Bot2.Graveyard = Unsummon
+Bot2.Battlefield = Island
