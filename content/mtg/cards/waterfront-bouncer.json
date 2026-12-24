@@ -1,0 +1,8 @@
+{
+  "name": "Waterfront Bouncer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}, {T}, Discard a card: Return target creature to its owner's hand."
+}
