@@ -1,0 +1,81 @@
+# Elda, Conjurer of Spectacle ({2}{G}{W}): "The first nonlegendary creature spell you cast each turn has demonstrate." (CR
+# 702.144a). On turn 1 Memnite was the first, before Elda was on the battlefield, so Phyrexian Walker after her has none. Bot2's
+# Memnite on turn 2 is no spell of Bot1's. On turn 3 Rograkh (legendary) and Mox Jet (no creature) come first and do not count:
+# Ornithopter is the first, and is copied by both players, each copy becoming a token (CR 608.3f). Memnite after it has none.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Elda, Conjurer of Spectacle
+Phyrexian Walker
+Rograkh, Son of Rohgahh
+Mox Jet
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Elda, Conjurer of Spectacle.Cast(; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elda, Conjurer of Spectacle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Pearl; Elda, Conjurer of Spectacle; Phyrexian Walker; Rograkh, Son of Rohgahh; Mox Jet; Ornithopter; Ornithopter; Memnite
+Bot2.Battlefield = Memnite; Ornithopter
+Stack.Count = 0
