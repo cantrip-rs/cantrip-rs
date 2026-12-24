@@ -1,0 +1,72 @@
+# Daring Saboteur (2/1, {1}{U}): "{2}{U}: This creature can't be blocked this turn." and "Whenever this creature deals combat damage to
+# a player, you may draw a card. If you do, discard a card." (CR 611.2a, 510.2, 603.2, 118.12, 121.1, 701.9). Cast on turn 1 with
+# Mox Sapphire (U) and Mox Ruby (R); Mox Pearl is cast that turn too and kept untapped. On turn 3 Sapphire, Ruby and Pearl pay {2}{U}
+# (the pool is empty afterwards); Bot2's Ornithopter, cast on turn 2, is refused as a blocker, so the Saboteur deals 2 (Bot2 at 18).
+# Bot1 accepts the draw and discards the Plains. On turn 5 the "can't be blocked" effect has ended: the Ornithopter blocks, and
+# Bot2 stays at 18.
+# Hand: 7 - 3 cast (Sapphire, Ruby, Pearl) - Saboteur = 3 (Plains, Swamp, Mountain); turn-3 draw Island = 4; draw = 5; discard = 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Daring Saboteur
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Daring Saboteur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Daring Saboteur.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Daring Saboteur > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Daring Saboteur)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Plains)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Daring Saboteur > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Daring Saboteur)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Plains
