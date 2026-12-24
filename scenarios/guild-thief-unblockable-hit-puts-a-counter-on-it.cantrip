@@ -1,0 +1,64 @@
+# Guild Thief ({3}{U}: can't be blocked this turn; combat damage to a player puts a +1/+1 counter on it). Cast on
+# turn 1 with two moxes (Black Lotus stays in hand). On turn 3 the Lotus, Mox Sapphire and Mox Jet pay {3}{U}, so the
+# Thief can't be blocked and the Ornithopter's block is refused. It deals 1 (20 to 19), and the combat damage trigger
+# puts a +1/+1 counter on it, so it is a 2/2. In turn 5 the effect is over: Guild Thief attacks again and the
+# Ornithopter blocks it, so Bot2 stays at 19.
+
+[Bot1 Deck]
+Black Lotus
+Guild Thief
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guild Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Guild Thief.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Guild Thief > Bot2)
+! Bot2.Block(Ornithopter > Guild Thief)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Guild Thief.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Guild Thief > Bot2)
+Bot2.Block(Ornithopter > Guild Thief)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19

@@ -1,0 +1,8 @@
+{
+  "name": "Guild Thief",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Orc Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nCunning Action — {3}{U}: This creature can't be blocked this turn."
+}
