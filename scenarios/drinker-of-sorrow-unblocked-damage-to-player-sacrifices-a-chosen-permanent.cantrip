@@ -1,0 +1,46 @@
+# Drinker of Sorrow (5/3, can't block): unblocked, it deals combat damage to Bot2, then Bot1 sacrifices a permanent of their choice.
+# Bot1 chooses Sol Ring, a noncreature permanent, so the sacrifice is not limited to creatures.
+
+[Bot1 Deck]
+Drinker of Sorrow
+Sol Ring
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Drinker of Sorrow.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Drinker of Sorrow > Bot2)
+Bot1.Choose(Sol Ring)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Sol Ring
+Bot1.Battlefield.Drinker of Sorrow.Tapped = true
