@@ -1,0 +1,78 @@
+# Its ruling: the counter goes on only while it is still on the battlefield, and the Soldiers number the counters it had as it last
+# was there. Turn 3 gives one counter and one Soldier. On turn 5 Bot2 answers the upkeep trigger with Disenchant: the enchantment
+# leaves, gets no second counter, and the trigger still makes the one Soldier its one counter stood for (2 Soldiers in all).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Assemble the Legion
+Island x15
+
+[Bot2 Deck]
+Disenchant
+Plains
+Plains
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Assemble the Legion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 7
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Assemble the Legion)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Assemble the Legion = (absent)
+? Bot1.Battlefield.Count = 7
