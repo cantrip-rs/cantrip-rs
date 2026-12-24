@@ -1,0 +1,8 @@
+{
+  "name": "Nessian Boar",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Boar",
+  "power": 10,
+  "toughness": 6,
+  "oracleText": "All creatures able to block this creature do so.\nWhenever this creature becomes blocked by a creature, that creature's controller draws a card."
+}

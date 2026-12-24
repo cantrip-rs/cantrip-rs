@@ -1,0 +1,65 @@
+# Nessian Boar: "All creatures able to block this creature do so." (CR 509.1c) and one "that creature's controller draws a card" per
+# creature that blocks it (CR 509.3d). Bot2 has Savannah Lions and Ornithopter (a flyer with no mana cost), both able to block the Boar
+# on turn 5, so both must: blocking with Lions alone is refused, as is declining to block. The Boar's trigger fires once for each
+# blocker, so Bot2 draws two. Bot1 draws only on its own turns. Lions and Ornithopter both die to the Boar's 10 damage, the Boar takes 2.
+# Libraries: Bot2 16 after the opening hand, 15 on turn 2, 14 on turn 4, 12 after the two triggers; Bot1 13, 12 on turn 3, 11 on turn 5.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Nessian Boar
+Island x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nessian Boar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Attack(Nessian Boar > Bot2)
+! Bot2.Block(Count: 0)
+! Bot2.Block(Savannah Lions > Nessian Boar)
+Bot2.Block(Savannah Lions > Nessian Boar; Ornithopter > Nessian Boar)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Nessian Boar > Savannah Lions: 3; Nessian Boar > Ornithopter: 7)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Mox Jet; Nessian Boar
+Bot1.Battlefield.Nessian Boar.Damage = 2
+Bot2.Graveyard = Ornithopter; Savannah Lions
+Bot2.Life = 20
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12
