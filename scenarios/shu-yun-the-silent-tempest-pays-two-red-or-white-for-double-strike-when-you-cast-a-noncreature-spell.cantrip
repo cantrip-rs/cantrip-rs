@@ -1,0 +1,58 @@
+# Shu Yun, the Silent Tempest: "Whenever you cast a noncreature spell, you may pay {R/W}{R/W}. If you do, target creature gains double
+# strike until end of turn." Turn 3: Mox Ruby, Mox Pearl and Black Lotus are cast and resolved one at a time; Black Lotus (blue) pays for
+# Shu Yun. Turn 5: Sol Ring is cast, and Shu Yun's trigger has the one creature on the battlefield as its only target. Bot1 pays
+# {R/W}{R/W} from Mox Ruby and Mox Pearl: Shu Yun gains double strike, and Prowess makes it 4/3 for the turn. (Prowess is a trigger,
+# not a keyword in the dump, so Keywords shows only DoubleStrike.)
+
+[Bot1 Deck]
+Island
+Black Lotus
+Shu Yun, the Silent Tempest
+Sol Ring
+Mox Ruby
+Mox Pearl
+Island
+Island x13
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shu Yun, the Silent Tempest.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shu Yun, the Silent Tempest.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shu Yun, the Silent Tempest.Power = 4
+? Bot1.Battlefield.Shu Yun, the Silent Tempest.Keywords = DoubleStrike
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Shu Yun, the Silent Tempest.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Shu Yun, the Silent Tempest.Power = 3
+Bot1.Battlefield.Shu Yun, the Silent Tempest.Toughness = 2
+Stack.Count = 0
