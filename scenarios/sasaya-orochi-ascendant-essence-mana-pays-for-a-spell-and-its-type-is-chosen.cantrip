@@ -1,0 +1,45 @@
+# Sasaya's Essence and lands that make more than one type: with two Tundras, one tapped for {W} adds one mana of a type that land
+# produced, {W} and not {U} (CR 106.12a). The extra mana counts for what Bot1 can pay (CR 601.2g): Serra Angel, {3}{W}{W}, is offered off
+# three Tundras, which make three each, and paid with two of them.
+
+[Bot1 Deck]
+Black Lotus
+Sasaya, Orochi Ascendant
+Tundra x5
+Tundra x2
+Serra Angel
+Tundra x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sasaya, Orochi Ascendant.Cast
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Sasaya, Orochi Ascendant.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sasaya's Essence.Flipped = true
+Bot1.Hand.Tundra.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+? Bot1.Mana = {W}{W}
+! Bot1.Hand.Serra Angel.Cast(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Serra Angel.Cast
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Pass
+Bot2.Pass
+? Turn = 9
+? Bot1.Battlefield.Serra Angel.Power = 4
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
