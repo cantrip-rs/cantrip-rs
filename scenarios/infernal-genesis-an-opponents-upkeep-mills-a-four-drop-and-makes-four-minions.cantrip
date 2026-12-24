@@ -1,0 +1,49 @@
+# Infernal Genesis: at the beginning of each player's upkeep, that player mills a card and creates X 1/1 black Minions, X the milled
+# card's mana value. Bot1 casts Infernal Genesis on turn 1 from six Gleemox. On turn 2 Bot2's upkeep mills Skywise Teachings (mana
+# value 4), so Bot2, not Bot1, gets four Minions; Bot1's library is untouched. A second Skywise Teachings lies beneath the first, so
+# a two-card mill would make eight Minions; the Minions enter untapped.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Infernal Genesis
+Island x10
+
+[Bot2 Deck]
+Forest x7
+Skywise Teachings
+Skywise Teachings
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Infernal Genesis.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Count = 4
+? Bot2.Battlefield.Minion Token#1.Power = 1
+? Bot2.Battlefield.Minion Token#1.Toughness = 1
+? Bot2.Battlefield.Minion Token#1.Colors = Black
+? Bot2.Battlefield.Minion Token#1.Tapped = false
+? Bot1.Battlefield.Count = 7
