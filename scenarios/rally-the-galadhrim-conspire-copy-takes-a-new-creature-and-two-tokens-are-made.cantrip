@@ -1,0 +1,73 @@
+# Rally the Galadhrim {2}{G}{U} with conspire paid (CR 702.78a): Bot1 taps its two green bears, which share green with the spell, and
+# aims the spell at Grizzly Bears. The copy takes a new target, Balduvian Bears, and resolves first, so a token copy of Balduvian Bears
+# is made; the original then makes a token copy of Grizzly Bears. Bot1 ends with two of each bear, the originals tapped by the cost.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest
+Grizzly Bears
+Balduvian Bears
+Rally the Galadhrim
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rally the Galadhrim.Cast(Grizzly Bears)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Grizzly Bears; Balduvian Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Balduvian Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Balduvian Bears; Balduvian Bears; Forest; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Balduvian Bears; Balduvian Bears; Forest; Grizzly Bears; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Rally the Galadhrim
+Bot1.Mana =
