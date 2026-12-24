@@ -1,0 +1,54 @@
+# Warping Wurm's upkeep cost is {2}{G}{U}: on turn 5 Bot1 has five mana, none of it blue, so the cost can't be paid and the Wurm
+# phases out as the ability resolves, not before.
+
+[Bot1 Deck]
+Black Lotus
+Warping Wurm
+Sol Ring
+Forest
+Forest
+Mox Ruby
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Warping Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Triggers(unless you pay; put a +1/+1 counter)
+? Stack.Count = 2
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.PhasedOut.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Step = Upkeep
+Bot1.PhasedOut = Warping Wurm
