@@ -1,0 +1,49 @@
+# Bot2, at 10 life, keeps their hand on turn 4 and gets no counter. They are asked again on turn 7 only if still in the game; the
+# second hit makes them lose, and Bot1 gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Miss Highwater
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x30
+
+[Bot3 Deck]
+Forest x20
+
+[Life]
+Bot2: 10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Miss Highwater.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+? Bot2.Hand.Count = 7
+? Bot2.Contract = (absent)
+? Delayed.Count = 0
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T7 Bot1.CombatDamage]
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Status = Lost
+Bot1.Battlefield = Mox Jet; Miss Highwater
+Stack.Count = 0

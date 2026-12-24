@@ -88,7 +88,7 @@ fn single_counter(condition: &str) -> Option<bool> {
     let counter_event = ["counter is", "counters are", "counter put", "counters put", "put a", "put an", "put one", "put the", "remove a", "remove one", "remove the", "placed"]
         .iter()
         .any(|w| condition.contains(w));
-    let describes = [" counter on it", " counters on it", " counter on them", " counters on them", "there are ", " has no ", "number of "]
+    let describes = [" counter on it", " counters on it", " counter on them", " counters on them", " doesn't have a ", "there are ", " has no ", "number of "]
         .iter()
         .any(|w| condition.contains(w));
     (describes && !counter_event).then_some(false)
@@ -119,6 +119,7 @@ fn the_reader_reads_the_printed_forms() {
         // A counter that describes, with no counter event.
         ("Whenever a creature you control with a +1/+1 counter on it dies, draw a card.", Some(false)),
         ("Whenever another creature you control enters while this creature has a -1/-1 counter on it, put a +1/+1 counter on that creature.", Some(false)),
+        ("Whenever this creature deals combat damage to a player who doesn't have a contract counter, they may discard their hand.", Some(false)),
         ("When Dark Depths has no ice counters on it, sacrifice it.", Some(false)),
         ("Whenever a player casts a spell with mana value equal to the number of charge counters on this artifact, counter that spell.", Some(false)),
         ("When there are four or more page counters on this artifact, exile it.", Some(false)),
