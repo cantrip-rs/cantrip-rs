@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{banding, class, library};
+use cantrip_mechanics::{banding, class, library, replacements};
 use cantrip_oracle as oracle;
 
 /// "Legendary creatures you control enter with an additional +1/+1 counter on them." (CR 614.1c, 122.6): a legendary creature
@@ -9,13 +9,6 @@ fn legendary_creature_enters_with_a_counter(q: &dyn Query, asker: &Asker, propos
         if z.to.is(ZoneKind::Battlefield)
             && z.controller == asker.controller
             && banding::legendary_creature(q, z.object))
-}
-
-/// One +1/+1 counter on the creature as it enters (CR 614.1c, 122.6).
-fn add_a_counter(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
-    if let Proposal::ZoneChange(z) = proposal {
-        z.counters[CounterKind::PlusOne as usize] += 1;
-    }
 }
 
 /// "Legendary spells you cast cost {R}{G} less to cast. This effect reduces only the amount of colored mana you pay." at level 2
@@ -51,7 +44,7 @@ pub static CARD: CardDef = CardDef {
     replacements: &[replacement(
         ReplacementKind::ZoneChange,
         legendary_creature_enters_with_a_counter,
-        add_a_counter,
+        replacements::enters_with_an_additional_plus_one_counter,
         "enters with an additional +1/+1 counter",
     )],
     cost_changes: &[legendary_spells_cost_rg_less],

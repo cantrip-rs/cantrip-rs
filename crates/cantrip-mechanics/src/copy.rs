@@ -288,9 +288,15 @@ pub fn exile_first_target_creature_card_and_create_token_copy_except_its_a(
 /// wanted, stays in exile, where it ceases to exist (CR 707.10a, 704.5e). Paradigm's recurring copy and Shiko, Paragon of the Way
 /// print it.
 pub fn may_cast_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<(), Suspend> {
+    casts_a_copy_without_paying(g, player, of).map(|_| ())
+}
+
+/// `may_cast_a_copy_without_paying`, saying whether the copy was cast, for an "if you do" (CR 608.2c): false when it could not be
+/// cast, was declined or the player gave the cast up (CR 734.1). Soundwave, Sonic Spy prints it.
+pub fn casts_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<bool, Suspend> {
     match g.create_copy_in_exile(of, player) {
-        Some(copy) => may_cast_this_copy_without_paying(g, player, copy),
-        None => Ok(()),
+        Some(copy) => casts_this_copy_without_paying(g, player, copy),
+        None => Ok(false),
     }
 }
 
@@ -299,16 +305,16 @@ pub fn may_cast_a_copy_without_paying(g: &mut dyn Game, player: PlayerId, of: Ob
 /// Magic Strings prints it.
 pub fn may_cast_a_copy_of_card_without_paying(g: &mut dyn Game, player: PlayerId, card: CardId) -> Result<(), Suspend> {
     match g.create_copy_of_card_in_exile(card, player) {
-        Some(copy) => may_cast_this_copy_without_paying(g, player, copy),
+        Some(copy) => casts_this_copy_without_paying(g, player, copy).map(|_| ()),
         None => Ok(()),
     }
 }
 
-fn may_cast_this_copy_without_paying(g: &mut dyn Game, player: PlayerId, copy: ObjectId) -> Result<(), Suspend> {
+fn casts_this_copy_without_paying(g: &mut dyn Game, player: PlayerId, copy: ObjectId) -> Result<bool, Suspend> {
     if g.could_cast_during_resolution_by(copy, player) && g.ask(player, RequestKind::May { source: copy, purpose: Purpose::CastCopyFree })? == Answer::Yes {
-        g.cast_during_resolution_as(copy, CastTerms { instead: Some(ManaCost::ZERO), caster: Some(player), ..CastTerms::default() })?;
+        return g.cast_during_resolution_as(copy, CastTerms { instead: Some(ManaCost::ZERO), caster: Some(player), ..CastTerms::default() });
     }
-    Ok(())
+    Ok(false)
 }
 
 /// "Exile target [card]. Copy it. You may cast the copy without paying its mana cost" (CR 400.7, 707.12, 608.2g): the first target is

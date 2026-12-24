@@ -5008,6 +5008,17 @@ pub fn nontoken_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Eve
     }
 }
 
+/// "Whenever [a] nontoken artifact you control [is] put into a graveyard from the battlefield" (CR 603.6c, 603.10a, 111.7): an artifact
+/// you controlled as it left, one that was not a token, looked back on as it last was on the battlefield. This permanent too, if it is
+/// one. "One or more" adds `.once_per_batch()` (CR 603.2c). Farid, Enterprising
+/// Salvager and Ratchet, Rescue Racer print it.
+pub fn nontoken_artifact_you_control_put_into_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, Which::A, event, |q, old| !q.obj(old).token && q.chars(old).is(CardType::Artifact))?;
+    if q.controller(old) == me.controller { Fired::about(Target::Object(old)) } else { None }
+}
+pub const NONTOKEN_ARTIFACT_YOU_CONTROL_PUT_INTO_GRAVEYARD: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, nontoken_artifact_you_control_put_into_graveyard);
+
 /// "Whenever another nontoken creature you control dies" (CR 700.4, 603.10a, 111.7): as above, but never this permanent. Agent Venom
 /// prints it.
 pub fn another_nontoken_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -5084,10 +5095,11 @@ pub const YOU_ACTIVATE_AN_EXHAUST_ABILITY: Trigger = when_asked(EventMask::ABILI
 
 /// "Whenever this creature transforms into [this face]" (CR 701.27f): the ability is that face's, so it is there to see
 /// only once the permanent has turned over to it (CR 603.2, 603.6). A permanent that enters with this face up has not
-/// transformed (CR 712.11). Ashling, Rimebound, Revealing Eye and Sygg, Wanderbrine Shield print it.
+/// transformed (CR 712.11). It triggers if the permanent converts too (CR 701.27f). Ashling, Rimebound, Revealing Eye and Sygg,
+/// Wanderbrine Shield print it.
 pub fn this_transforms(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::Transformed { object } if *object == source => Fired::PLAIN,
+        Event::Transformed { object } | Event::Converted { object } if *object == source => Fired::PLAIN,
         _ => None,
     }
 }
