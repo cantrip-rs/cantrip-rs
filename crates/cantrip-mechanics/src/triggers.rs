@@ -2782,6 +2782,18 @@ pub fn you_cast_a_spell_from_exile(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
+/// "Whenever you play a card from exile" and "Whenever you play a land from exile or cast a spell from exile" (CR 305.1, 601.2a,
+/// 603.2, 701.18a): a spell its controller cast from exile (a copy cast from exile counts), or a land they played
+/// (`land_played_by`) from exile. Ghost-Spider (Gwen Stacy) and Klaw, Master of Sound print it.
+pub fn you_play_a_land_or_cast_a_spell_from_exile(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match land_played_by(me.controller, event) {
+        Some(land) if crate::history::land_played_from(q, land).is_some_and(|from| from.is(ZoneKind::Exile)) => Fired::PLAIN,
+        _ => you_cast_a_spell_from_exile(q, me, event),
+    }
+}
+pub const YOU_PLAY_A_LAND_OR_CAST_A_SPELL_FROM_EXILE: Trigger =
+    when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::LAND_PLAYED.0), you_play_a_land_or_cast_a_spell_from_exile);
+
 /// "Whenever you cast a spell from anywhere other than your hand" (CR 601.2, 603.2, 109.5): a spell its controller cast from
 /// anywhere but their own hand (`cast_from_outside_your_hand`), another player's hand among those places (CR 400.3). The trigger
 /// is about that spell. Spider-Verse and Kellan, the Kid print it.
