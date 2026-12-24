@@ -1,0 +1,82 @@
+# Edric, Spymaster of Trest is Bot1's (cast on turn 1 with three Moxen); Hill Giant is Bot2's (cast on turn 2 with Black Lotus and a
+# Mountain). On turn 5 Hill Giant attacks Bot3 and connects (Bot3 20 -> 17). Bot3 is an opponent of Edric's controller, so the trigger
+# fires, and the creature's controller, Bot2, is the one asked. Bot2 declines: Bot2 keeps 20 life and its library is not touched
+# (14 cards, from 23 minus opening 7, turn 2 draw and turn 5 draw). Bot1 is not asked and keeps its 20 life and its library of 8.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Edric, Spymaster of Trest
+Swamp x13
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Edric, Spymaster of Trest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+? Bot3.Life = 17
+? Bot2.Life = 20
+? Bot1.Life = 20
+? Bot2.Library.Count = 14
+? Bot1.Library.Count = 8
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 17
+Bot2.Library.Count = 14
+Bot1.Library.Count = 8
