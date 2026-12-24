@@ -1,0 +1,72 @@
+# Wanderwine Prophets costs {4}{U}{U}: six mana with one blue among them do not cast it. Blocked by Memnite it deals no combat
+# damage to a player, so its ability does not trigger and turn 6 is Bot2's.
+
+[Bot1 Deck]
+Island
+Merfolk of the Pearl Trident
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Wanderwine Prophets
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}{R}{R}{R}{R}
+! Bot1.Hand.Wanderwine Prophets.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Wanderwine Prophets.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Merfolk of the Pearl Trident)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wanderwine Prophets > Bot2)
+Bot2.Block(Memnite > Wanderwine Prophets)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T6 Bot2.Main1]
+? ActivePlayer = Bot2
+
+[Expect]
+Turn = 6
+Bot2.Life = 20
+Bot2.Graveyard.Memnite.Power = 1
+Exile = Merfolk of the Pearl Trident
+Bot1.Battlefield.Wanderwine Prophets.Damage = 0

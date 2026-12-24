@@ -445,6 +445,7 @@ mod tests {
             "Vincent's Limit Break | {3} | rules text",
             "Vincent's Limit Break | \u{2022} Galian Beast | label",
             "Vislor Turlough | Deal with the Black Guardian | label",
+            "Wanderwine Prophets | Champion a Merfolk | rules text",
             "White Widow, Free Agent | When White Widow enters, choose one | rules text",
             "You Find a Cursed Idol | • Steal Its Eyes | label",
         ];
