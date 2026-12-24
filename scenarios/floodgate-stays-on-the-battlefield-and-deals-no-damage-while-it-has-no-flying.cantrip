@@ -1,0 +1,51 @@
+# Floodgate: its sacrifice ability waits for flying (CR 603.8). Bot1 casts Floodgate on turn 7 with four lands and passes. On turn 9
+# nothing gives it flying, so it stays on the battlefield and Gravecrawler, a black 2/1 without flying, is not damaged.
+
+[Bot1 Deck]
+Plains
+Island x4
+Floodgate
+Fleeting Flight
+Island x20
+[Bot2 Deck]
+Swamp
+Gravecrawler
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Floodgate.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Floodgate.Power = 0
+? Bot1.Battlefield.Floodgate.Keywords = Defender
+? Bot2.Battlefield.Gravecrawler.Power = 2
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Floodgate.Power = 0
+Bot1.Battlefield.Floodgate.Keywords = Defender
+Bot2.Battlefield.Gravecrawler.Power = 2

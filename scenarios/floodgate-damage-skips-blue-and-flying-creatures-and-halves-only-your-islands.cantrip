@@ -1,0 +1,85 @@
+# Floodgate: its leave-the-battlefield damage goes to each nonblue creature without flying, and the amount is half the Islands you
+# control, rounded down (CR 603.6c, 608.2c). Bot1 has four Islands on turn 9; Bot2 has three. Cabal Evangel, a black 2/2, dies to
+# two damage; Bane Alley Blackguard, a black 1/3, survives it. Aven Envoy (blue, flying) and Merfolk of the Pearl Trident (blue,
+# no flying) are blue creatures on Bot1's side, and neither is damaged.
+
+[Bot1 Deck]
+Plains
+Island x4
+Floodgate
+Fleeting Flight
+Aven Envoy
+Merfolk of the Pearl Trident
+Island x20
+[Bot2 Deck]
+Swamp
+Island x4
+Cabal Evangel
+Bane Alley Blackguard
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cabal Evangel.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Bane Alley Blackguard.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Floodgate.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aven Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fleeting Flight.Cast(Bot1.Battlefield.Floodgate)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Cabal Evangel
+? Bot1.Battlefield.Aven Envoy.Power = 0
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 1
+? Bot2.Battlefield.Bane Alley Blackguard.Power = 1
+
+[Expect]
+Turn = 9
+Bot2.Graveyard = Cabal Evangel
+Bot1.Graveyard = Floodgate; Fleeting Flight
+Bot1.Battlefield.Aven Envoy.Power = 0
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 1
+Bot2.Battlefield.Bane Alley Blackguard.Power = 1
