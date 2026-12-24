@@ -1,0 +1,11 @@
+{
+  "name": "Petrified Wood-Kin",
+  "manaCost": "{6}{G}",
+  "type": "Creature — Elemental Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This spell can't be countered.\nBloodthirst X (This creature enters with X +1/+1 counters on it, where X is the damage dealt to your opponents this turn.)\nProtection from instants",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

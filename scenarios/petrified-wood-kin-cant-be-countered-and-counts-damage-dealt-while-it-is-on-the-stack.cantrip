@@ -1,0 +1,66 @@
+# Petrified Wood-Kin can't be countered: Bot2's Counterspell, an instant, may target the spell (protection works only on
+# the battlefield, CR 113.6) and resolves without effect. X is counted as the creature enters (CR 702.54b): Shock, cast
+# in response, makes it 2. On the battlefield the Wood-Kin has protection from instants (CR 702.16b): Bot2's Lightning
+# Bolt can't target it, though it can target Bot1.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Petrified Wood-Kin
+Shock
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire x2
+Mox Ruby
+Counterspell
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Petrified Wood-Kin.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Petrified Wood-Kin)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Counterspell
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Petrified Wood-Kin.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Petrified Wood-Kin)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Petrified Wood-Kin.Power = 5
+Bot1.Battlefield.Petrified Wood-Kin.Toughness = 5

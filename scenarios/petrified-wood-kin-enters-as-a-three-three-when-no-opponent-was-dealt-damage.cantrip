@@ -1,0 +1,49 @@
+# Bloodthirst X (CR 702.54b) with only its controller dealt damage: Bot1 Shocks itself, X is 0 and Petrified Wood-Kin is
+# a 3/3 with no counters. Damage dealt to Bot2 after it entered adds none.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Petrified Wood-Kin
+Shock
+Gleemox
+Shock
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Petrified Wood-Kin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Petrified Wood-Kin.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Petrified Wood-Kin.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Petrified Wood-Kin.Power = 3
+Bot1.Battlefield.Petrified Wood-Kin.Toughness = 3
