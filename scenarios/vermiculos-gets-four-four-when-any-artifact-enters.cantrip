@@ -1,0 +1,71 @@
+# Vermiculos (1/1, {4}{B}): +4/+4 until end of turn when an artifact enters, under any player's control. Five Moxes cast on turn 1 enter before
+# Vermiculos, so it is still 1/1 when cast. Bot2's Mox Emerald on turn 2 makes it 5/5, and Bot1's Darksteel Relic on turn 3 makes it 5/5
+# again (the turn-2 bonus has ended); it is 1/1 on turn 5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Vermiculos
+Darksteel Relic
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vermiculos.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Vermiculos.Power = 1
+? Bot1.Battlefield.Vermiculos.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Vermiculos.Power = 5
+? Bot1.Battlefield.Vermiculos.Toughness = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Vermiculos.Power = 5
+? Bot1.Battlefield.Vermiculos.Toughness = 5
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Vermiculos.Power = 1
+Bot1.Battlefield.Vermiculos.Toughness = 1
