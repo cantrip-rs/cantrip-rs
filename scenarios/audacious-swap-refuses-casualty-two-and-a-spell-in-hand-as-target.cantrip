@@ -1,0 +1,64 @@
+# Audacious Swap with Memnite (power 1) as Bot1's only creature: casualty 2 is refused (`!`), so Audacious is cast without casualty.
+# A Lightning Bolt in Bot1's hand is not a nonenchantment permanent, so it is not a legal target (`!`). The target is Bot2's Llanowar
+# Elves. Bot2 (the owner) shuffles the Elves into its library, then exiles its top card, an Island, which goes onto the battlefield
+# under Bot2's control, untapped (CR 400.3, 701.24a, 110.2a).
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Memnite
+Mox Ruby
+Mox Sapphire
+Audacious Swap
+Lightning Bolt
+Swamp
+Island
+Island x9
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Audacious Swap.Cast(Bot1.Hand.Lightning Bolt)
+Bot1.Hand.Audacious Swap.Cast(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Modes(Casualty 2)
+Bot1.Modes(Cast without casualty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Memnite; Mountain; Mox Jet; Mox Ruby; Mox Sapphire; Swamp
+Bot2.Battlefield = Forest; Island
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
