@@ -1,0 +1,66 @@
+# Rampant Rejuvenator: "search your library for up to X basic land cards, where X is this creature's power." Bot2's Auntie's Sentence,
+# second mode, gives it -2/-2 on turn 2, so it dies at 0 toughness with power 0 and X is 0. The search may find no land: a Forest
+# offered is refused, and the library is shuffled and nothing enters the battlefield. (CR 608.2h, 704.5f, 107.3)
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Rampant Rejuvenator
+Island
+Island
+Forest x2
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Auntie's Sentence
+Island
+Island
+Island
+Island
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rampant Rejuvenator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rampant Rejuvenator.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Auntie's Sentence.Cast
+Bot2.Modes(2)
+Bot2.Target(Rampant Rejuvenator)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Search(Forest)
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Rampant Rejuvenator
+Bot1.Shuffles = 1
+Bot2.Graveyard = Auntie's Sentence
+Bot1.Battlefield = Forest; Mox Pearl; Mox Sapphire; Mox Jet

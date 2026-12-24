@@ -1,0 +1,71 @@
+# Rampant Rejuvenator: "This creature enters with two +1/+1 counters on it" and "When this creature dies, search your library for up to X
+# basic land cards, where X is this creature's power." Bot1 casts the Rejuvenator on turn 1 (a Forest and three Moxen pay {3}{G}) as a
+# 2/2. On turn 3 it attacks and Bot2's Grizzly Bears blocks: both die. Its power as it last was is 2, so Bot1 may find up to two
+# Forests. Bot1's library holds four Forests and Bot1 draws one on turn 3, so three are left: taking three is refused, and taking
+# two puts them onto the battlefield untapped, then the library is shuffled.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Rampant Rejuvenator
+Island
+Island
+Forest x4
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rampant Rejuvenator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rampant Rejuvenator.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rampant Rejuvenator > Bot2)
+Bot2.Block(Grizzly Bears > Rampant Rejuvenator)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest; Forest; Forest)
+Bot1.Search(Forest; Forest)
+
+[Expect]
+Bot1.Graveyard = Rampant Rejuvenator
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield = Forest; Forest; Forest; Mox Pearl; Mox Sapphire; Mox Jet
+Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Battlefield.Forest#3.Tapped = false
+Bot1.Shuffles = 1
