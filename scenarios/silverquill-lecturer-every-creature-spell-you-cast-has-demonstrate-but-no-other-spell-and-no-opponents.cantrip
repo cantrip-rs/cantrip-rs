@@ -1,0 +1,70 @@
+# Silverquill Lecturer ({4}{W}): "Creature spells you cast have demonstrate." (CR 702.144a, 604.1). The Lecturer itself is not on
+# the battlefield as it is cast: nothing triggers. Memnite is copied by Bot1 and by Bot2, the copies becoming tokens (CR 608.3f);
+# Ornithopter, the second creature spell of the turn, has demonstrate too and is not copied. Mox Emerald is no creature spell, and
+# Bot2's Phyrexian Walker no spell of Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Silverquill Lecturer
+Memnite
+Ornithopter
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Silverquill Lecturer.Cast(; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silverquill Lecturer.Cast
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Silverquill Lecturer; Memnite; Memnite; Ornithopter; Mox Emerald
+Bot2.Battlefield = Memnite; Phyrexian Walker
+Bot2.Graveyard =
+Stack.Count = 0
