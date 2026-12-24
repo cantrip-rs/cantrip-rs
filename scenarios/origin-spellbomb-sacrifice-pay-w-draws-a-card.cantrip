@@ -1,0 +1,41 @@
+# Origin Spellbomb: "{1}, {T}, Sacrifice this artifact: Create a 1/1 colorless Myr artifact creature token." Sacrificing it puts it
+# into the graveyard from the battlefield (CR 701.21a), so its second ability triggers (CR 603.10a) and asks whether to pay {W}.
+# Bot1 taps the second Plains for {W} inside the question (CR 605.3a) and pays, then draws one card: library 21 - 7 (opening hand)
+# - 1 (turn 3 draw) - 1 (paid draw) = 12.
+
+[Bot1 Deck]
+Origin Spellbomb
+Plains x10
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Origin Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Origin Spellbomb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#2.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Myr Token.Tapped = false
+Bot1.Graveyard = Origin Spellbomb
+Bot1.Library.Count = 12
+Bot1.Battlefield.Myr Token.Power = 1
+Bot1.Battlefield.Myr Token.Toughness = 1
+Bot1.Battlefield.Myr Token.Colors = (absent)
+Bot1.Battlefield.Myr Token.Types = Artifact; Creature
+Bot1.Battlefield.Myr Token.Subtypes = Myr
+Bot1.Battlefield.Myr Token#2 = (absent)
