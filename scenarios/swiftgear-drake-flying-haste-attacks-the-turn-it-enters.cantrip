@@ -1,0 +1,54 @@
+# Swiftgear Drake (2/4 flying haste, {5}) is cast on turn 3 with Mox Ruby, Mox Jet and Black Lotus (3 blue). Haste lets it attack the same
+# turn. Its enters trigger is declined (Bot1.Target() picks no card, the Lotus stays in the graveyard). Bot2's Grizzly Bears cannot block a
+# flier, so Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Swiftgear Drake
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Swiftgear Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Swiftgear Drake > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Swiftgear Drake)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

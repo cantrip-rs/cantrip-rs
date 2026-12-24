@@ -1,0 +1,46 @@
+# Swiftgear Drake: up to one target, and Bot1 chooses none (Target()): Bot2 keeps its discarded Island in its graveyard, and
+# nothing moves (Bot2 library 16, graveyard 1).
+
+[Bot1 Deck]
+Mountain
+Island
+Black Lotus
+Swiftgear Drake
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Swiftgear Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Grizzly Bears; Ornithopter; Forest
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Swiftgear Drake.Power = 2
+Bot1.Battlefield.Swiftgear Drake.Toughness = 4
+Bot2.Graveyard.Count = 1
+Bot2.Library.Count = 16

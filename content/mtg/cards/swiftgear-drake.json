@@ -1,0 +1,12 @@
+{
+  "name": "Swiftgear Drake",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Drake",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nWhen this creature enters, put up to one target card from a graveyard on the bottom of its owner's library.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
