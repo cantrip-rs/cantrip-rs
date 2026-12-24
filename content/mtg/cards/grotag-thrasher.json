@@ -1,0 +1,8 @@
+{
+  "name": "Grotag Thrasher",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Lizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, target creature can't block this turn."
+}

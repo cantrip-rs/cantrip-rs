@@ -1,0 +1,60 @@
+# Grotag Thrasher's attack trigger (CR 603.1) targets Bot2's Ornithopter #1: "can't block this turn" (CR 509.1b), so its block is refused.
+# Bot2's other Ornithopter #2 may still block, and does; Grotag's 3 damage kills it, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Grotag Thrasher
+Mountain x3
+Mox Ruby
+Island x2
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Grotag Thrasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Grotag Thrasher > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > Grotag Thrasher)
+Bot2.Block(Ornithopter#2 > Grotag Thrasher)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield = Grotag Thrasher; Mountain; Mountain; Mox Ruby; Island; Island
