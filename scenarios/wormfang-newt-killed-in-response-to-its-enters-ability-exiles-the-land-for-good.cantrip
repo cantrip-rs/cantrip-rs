@@ -1,0 +1,48 @@
+# Wormfang Newt has two separate triggered abilities (CR 607.2a). Bot2 kills it with Lightning Bolt while its enters ability is on
+# the stack: the leaves ability resolves first and finds no exiled card, then the enters ability exiles a land, which never comes
+# back (CR 603.3b, 608.2c).
+
+[Bot1 Deck]
+Island
+Island
+Wormfang Newt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Wormfang Newt.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wormfang Newt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Wormfang Newt
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Stack.Count = 0
+? Exile = Island
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Exile = Island
+Bot1.Battlefield = Island
