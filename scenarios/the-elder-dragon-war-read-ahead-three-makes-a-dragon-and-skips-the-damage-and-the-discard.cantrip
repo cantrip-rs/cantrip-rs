@@ -1,0 +1,68 @@
+# The Elder Dragon War read ahead choosing chapter III (CR 702.155a-b): chapters I and II, skipped, do nothing: Bot2 keeps its Elves
+# and 20 life, and Bot1 keeps Plains and Island in hand. Chapter III creates a 4/4 red Dragon with flying (CR 111.1). With its last
+# chapter resolved and no chapter ability left, the Saga is sacrificed (CR 715.4).
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Border Guard
+Mountain
+The Elder Dragon War
+Island
+Plains
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Border Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Elder Dragon War.Cast
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Token.Token = true
+Bot1.Battlefield.Dragon Token.Power = 4
+Bot1.Battlefield.Dragon Token.Toughness = 4
+Bot1.Battlefield.Dragon Token.Keywords = Flying
+Bot1.Battlefield.Dragon Token.Colors = Red
+Bot2.Life = 20
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = The Elder Dragon War
+Bot1.Hand = Island; Plains
