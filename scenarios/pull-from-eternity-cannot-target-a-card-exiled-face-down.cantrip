@@ -1,0 +1,42 @@
+# Pull from Eternity {W}: "Put target face-up exiled card into its owner's graveyard." Gandalf's Flameshape exiles Bot1's Island and
+# Mountain face down: Pull from Eternity can't target either (CR 406.3a), with {W} there to pay for it.
+# Bot2's Tormod's Crypt exiles Bot1's graveyard face up, and the Lightning Bolt it held is a legal target.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Gandalf, Goblins' Bane
+Lightning Bolt
+Pull from Eternity
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gandalf, Goblins' Bane.Cast(Ability: Flameshape)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Pull from Eternity.Cast(Exile.Island)
+Bot1.Hand.Pull from Eternity.Cast(Exile.Lightning Bolt)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Pull from Eternity; Lightning Bolt

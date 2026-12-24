@@ -1,0 +1,6 @@
+{
+  "name": "Pull from Eternity",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Put target face-up exiled card into its owner's graveyard."
+}

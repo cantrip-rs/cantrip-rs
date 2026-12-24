@@ -1,0 +1,61 @@
+# Pull from Eternity {W}, instant: "Put target face-up exiled card into its owner's graveyard." On turn 1 Bot1 cracks its own
+# Fabled Passage (a land card in its graveyard); on turn 4 Mudhole, cast at Bot1 with Black Lotus for {R}{R}{R}, exiles it
+# face up (CR 406.3). On turn 7 Pull from Eternity targets the exiled Passage and it goes back to Bot1's graveyard, not to
+# exile and not to a battlefield (CR 400.7). Bot2 has nothing exiled.
+
+[Bot1 Deck]
+Black Lotus
+Fabled Passage
+Mudhole
+Pull from Eternity
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Island x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Fabled Passage.Play
+Bot1.Battlefield.Fabled Passage.Activate
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mudhole.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pull from Eternity.Cast(Bot1.Exile.Fabled Passage)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Pull from Eternity; Fabled Passage; Mudhole; Black Lotus
+Bot1.Graveyard.Count = 4
