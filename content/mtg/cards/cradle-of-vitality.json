@@ -1,0 +1,6 @@
+{
+  "name": "Cradle of Vitality",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you gain life, you may pay {1}{W}. If you do, put a +1/+1 counter on target creature for each 1 life you gained."
+}
