@@ -637,6 +637,15 @@ fn choose_trigger_targets_after(
     // The text it is put on the stack with judges its targets: a reflexive or delayed ability's is the text that made it
     // (`PendingTrigger::words`, CR 603.12, 113.7a).
     let text = trigger.words.map(|w| (trigger.source, w));
+    // An opponent with nothing to choose, where each opponent needs a target, removes the ability before anything is asked about it
+    // (CR 603.3d, `TargetSpec::EACH_OPPONENT`). These slots are judged with no earlier choices.
+    let lacks_one = slots.iter().filter(|(_, opponent, _)| opponent.is_some()).any(|(spec, opponent, _)| {
+        let spec = spec.when_paid(kicked);
+        spec.required() && crate::targets::target_candidates_with_text(cx, &asker, &spec, &[], trigger.subject, trigger.data, *opponent, text).is_empty()
+    });
+    if lacks_one {
+        return Ok(false);
+    }
     for (spec, slot_player, at) in &slots {
         let spec = &spec.when_paid(kicked);
         let before = targets.len();
@@ -654,10 +663,6 @@ fn choose_trigger_targets_after(
             let counted = u32::from(trigger_counted(cx, trigger));
             let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
-            // "For each opponent, target ...": an opponent with no legal target is passed over (`TargetSpec::EACH_OPPONENT`).
-            if candidates.is_empty() && slot_player.is_some() {
-                break 'slot;
-            }
             let (least, most) = spec.bounds(counted);
             if !crate::targets::enough_together(&own, &asker, &together, &candidates, least) {
                 // Fewer legal targets than the slot's minimum: it is removed from the stack (CR 603.3d, 601.2c).

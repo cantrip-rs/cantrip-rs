@@ -200,7 +200,9 @@ pub(crate) fn slots_satisfiable(cx: &Cx, asker: &Asker, specs: &[TargetSpec]) ->
 /// `slots_satisfiable` for an ability that triggered `on` an event: a mode's one slot reads it, "target creature that player
 /// controls" (CR 603.3d). Several slots, where one could read an earlier choice, are searched without it.
 fn slots_satisfiable_on(cx: &Cx, asker: &Asker, specs: &[TargetSpec], on: &TriggeredOn) -> bool {
-    if specs.len() > 1 && specs.iter().any(TargetSpec::required) {
+    // A slot for each opponent is several slots, each judged for its own opponent (`expand_specs`).
+    let several = specs.len() > 1 || specs.iter().any(|spec| spec.max == TargetSpec::EACH_OPPONENT);
+    if several && specs.iter().any(TargetSpec::required) {
         // Glyph of Delusion and Goblin Welder: a later slot may read the earlier choices. Asking each filter with
         // no earlier targets can both hide legal announcements and offer impossible ones. Reuse the ordered search.
         // This is before X: a COUNTED minimum may be zero, and a COUNTED maximum/together bound is not yet limited.
@@ -365,10 +367,6 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
             let slot_player = if spec.opponent_chooses { Some(opponent_choosing(cx, &asker, spec, &targets, counted, x)?) } else { *slot_player };
             let candidates = target_candidates_given(cx, &asker, spec, &targets, Target::None, slot_player, x);
             let (candidates, together) = within_together(cx, &asker, spec, counted, candidates);
-            // "For each opponent, target ...": an opponent with no legal target is passed over (`TargetSpec::EACH_OPPONENT`).
-            if candidates.is_empty() && slot_player.is_some() && !spec.opponent_chooses {
-                break 'slot;
-            }
             let (least, most) = spec.bounds(counted);
             // Fewer legal targets than the slot's minimum is not a legal announcement (CR 601.2c, 602.2b): given up whole.
             if !enough_together(cx, &asker, &together, &candidates, least) {
