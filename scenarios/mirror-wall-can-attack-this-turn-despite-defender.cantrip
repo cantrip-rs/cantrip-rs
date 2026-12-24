@@ -1,0 +1,79 @@
+# Mirror Wall (3/4 defender, {3}{U}): cast on turn 1 with Black Lotus's {U}{U}{U} and Mox Sapphire. Its {W} ability is paid on turn 5 with Mox Pearl and
+# the Wall attacks Bot2 for 3 (20 to 17). Without the ability a defender has no attack to declare on turns 1 to 3 (the combat step is skipped). On turn 7
+# the ability has ended, so the Wall's attack is refused while Ornithopter (0 power, so no damage) gives the turn a declare-attackers step.
+
+[Bot1 Deck]
+Black Lotus
+Mirror Wall
+Mox Sapphire
+Mox Pearl
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mirror Wall.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mirror Wall.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mirror Wall > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Mirror Wall > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
