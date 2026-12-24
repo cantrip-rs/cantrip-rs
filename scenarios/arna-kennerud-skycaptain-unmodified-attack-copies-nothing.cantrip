@@ -1,0 +1,55 @@
+# Arna, Kennerüd, Skycaptain with no counters and nothing attached is not modified, so its attack trigger does not fire (CR 700.9).
+# It attacks on turn 3 as a 4/4 flyer with lifelink: Bot2 20 -> 16, Bot1 20 -> 24. No counter is added and no token is copied.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Arna Kennerüd, Skycaptain
+Holy Strength
+Bond Beetle
+Bonesplitter
+Island x20
+
+[Bot2 Deck]
+Island x20
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arna Kennerüd, Skycaptain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arna Kennerüd, Skycaptain > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Power = 4
+Bot1.Battlefield.Arna Kennerüd, Skycaptain.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 16
+Bot1.Life = 24
