@@ -1,0 +1,56 @@
+# Fiend Binder attacks: its trigger refuses Bot1's own Ornithopter (not a creature the defending player controls) and taps the defending player's Elvish Mystic#1, not Mystic#2 (CR 115.1, 506.2).
+[Bot1 Deck]
+Fiend Binder
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Elvish Mystic
+Forest x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Fiend Binder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Fiend Binder > Bot2)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Elvish Mystic#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic#1.Tapped = true
+? Bot2.Battlefield.Elvish Mystic#2.Tapped = false
+[T6 Bot2.Main1]
+[Expect]
+Bot2.Life = 17
