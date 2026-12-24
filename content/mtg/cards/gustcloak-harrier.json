@@ -1,0 +1,11 @@
+{
+  "name": "Gustcloak Harrier",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature becomes blocked, you may untap it and remove it from combat.",
+  "keywords": [
+    "Flying"
+  ]
+}
