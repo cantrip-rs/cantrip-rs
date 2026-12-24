@@ -1,0 +1,57 @@
+# With two despair counters on turn 5 Bot1 exiles one card from their hand and one permanent, Descent into Madness itself. Bot2 has a
+# single card left, in hand, and exiles it.
+
+[Bot1 Deck]
+Black Lotus x2
+Descent into Madness
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus x5
+Shock x3
+Memnite
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Descent into Madness.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand = Black Lotus
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp#1)
+Bot2.Choose(Black Lotus)
+? Exile = Black Lotus; Swamp
+[T5 Bot1.Upkeep]
+? Bot2.Hand = Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Descent into Madness; Swamp#1)
+Bot2.Choose(Memnite)
+
+[Expect]
+Turn = 5
+Exile = Black Lotus; Descent into Madness; Memnite; Swamp; Swamp
+Bot2.Hand.Count = 0
