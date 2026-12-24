@@ -1,0 +1,42 @@
+# Trading Post: "{1}, {T}, Sacrifice a creature: Return target artifact card from your graveyard to your hand." Turn 1: Black Lotus
+# (sacrificed for BBB) and a Swamp cast Trading Post and Ornithopter (0 mana). Black Lotus goes to the graveyard. On turn 3 the
+# Ornithopter is still on the battlefield, so it is no target; with Black Lotus targeted in the graveyard, sacrificing the
+# Ornithopter returns Black Lotus to hand. Ornithopter, sacrificed, is then in the graveyard but was not a target.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Trading Post
+Swamp
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Trading Post.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Trading Post.Activate(Ability: Sacrifice a creature; Bot1.Graveyard.Black Lotus; Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Black Lotus.Types = Artifact
+Bot2.Life = 20
