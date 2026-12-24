@@ -104,6 +104,14 @@ pub fn search_for_a_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "Search your library for a card, put that card into your hand, then shuffle. You lose N life." (CR 701.23, 119.3): the life is
+/// lost after the search, as the second sentence, whatever was found. Grim Tutor and The Cruelty of Gix print it of 3.
+pub fn search_for_a_card_to_hand_then_lose_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    search_for_a_card_to_hand(g, item)?;
+    g.lose_life(item.controller, N);
+    Ok(())
+}
+
 /// "Search your library for an instant card or a card with flash, reveal it, put it into your hand, then shuffle" (CR 701.23): the
 /// spell effect itself, the search free to find nothing (CR 701.23b). Mystical Teachings and Waterlogged Teachings print it.
 pub fn search_for_an_instant_or_flash_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
