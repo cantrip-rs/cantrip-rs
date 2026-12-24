@@ -1,0 +1,11 @@
+{
+  "name": "Ochre Jelly",
+  "manaCost": "{X}{G}",
+  "type": "Creature — Ooze",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Trample\nThis creature enters with X +1/+1 counters on it.\nSplit — When this creature dies, if it had two or more +1/+1 counters on it, create a token that's a copy of it at the beginning of the next end step. The token enters with half that many +1/+1 counters on it, rounded down.",
+  "keywords": [
+    "Trample"
+  ]
+}
