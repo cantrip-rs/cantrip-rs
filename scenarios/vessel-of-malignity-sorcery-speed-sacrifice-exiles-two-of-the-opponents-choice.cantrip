@@ -1,0 +1,44 @@
+# Vessel of Malignity, "{1}{B}, Sacrifice this enchantment: Target opponent exiles two cards from their hand. Activate only as a
+# sorcery." Bot1 casts Vessel on turn 1 with Black Lotus's mana. On turn 3 the activation is refused in combat (sorcery speed),
+# though Bot1 has two untapped Swamps. In main phase 2 it is activated with the two Swamps, sacrificing the enchantment; Bot2
+# chooses two Islands from its hand of seven (it drew to eight on turn 2 and discarded to seven in cleanup, CR 514.1) to exile,
+# and the rest of the hand stays.
+
+[Bot1 Deck]
+Black Lotus
+Vessel of Malignity
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vessel of Malignity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Vessel of Malignity.Activate
+[T3 Bot1.Main2]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Vessel of Malignity.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+Bot2.Choose(Island; Island)
+? Bot2.Hand.Count = 5
+? Exile = Island; Island
+? Bot1.Graveyard = Vessel of Malignity; Black Lotus
+? Bot1.Battlefield = Swamp; Swamp
+
+[Expect]
+Bot2.Hand.Count = 5
