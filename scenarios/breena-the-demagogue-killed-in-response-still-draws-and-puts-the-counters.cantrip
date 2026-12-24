@@ -1,0 +1,61 @@
+# Breena, the Demagogue: the ability is on the stack without its source (CR 113.7a). Breena and Memnite attack Bot2 (20
+# life, more than Bot3's 17), and Bot2 kills Breena with Lightning Bolt in response. Bot1 still draws (library 15 -> 14)
+# and the counters go on the one creature left, Memnite, which deals 3: Bot2 20 -> 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Breena, the Demagogue
+Memnite
+Lightning Bolt
+Island
+Island x17
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breena, the Demagogue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Breena, the Demagogue > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Breena, the Demagogue)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Library.Count = 15
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 14
+Bot1.Battlefield.Memnite.Power = 3
