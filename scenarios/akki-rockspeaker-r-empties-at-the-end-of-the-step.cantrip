@@ -1,0 +1,31 @@
+# Akki Rockspeaker's {R} (CR 500.5): the single red mana from the enters trigger is gone once the main phase ends.
+
+[Bot1 Deck]
+Gleemox x6
+Akki Rockspeaker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Akki Rockspeaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Mana =
