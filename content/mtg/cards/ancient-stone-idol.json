@@ -1,0 +1,12 @@
+{
+  "name": "Ancient Stone Idol",
+  "manaCost": "{10}",
+  "type": "Artifact Creature — Golem",
+  "power": 12,
+  "toughness": 12,
+  "oracleText": "Flash\nThis spell costs {1} less to cast for each attacking creature.\nTrample\nWhen this creature dies, create a 6/12 colorless Construct artifact creature token with trample.",
+  "keywords": [
+    "Flash",
+    "Trample"
+  ]
+}
