@@ -2846,9 +2846,9 @@ pub fn you_cast_a_spell_from_exile(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
-/// "Whenever you play a card from exile" and "Whenever you play a land from exile or cast a spell from exile" (CR 305.1, 601.2a,
-/// 603.2, 701.18a): a spell its controller cast from exile (a copy cast from exile counts), or a land they played
-/// (`land_played_by`) from exile. Ghost-Spider (Gwen Stacy) and Klaw, Master of Sound print it.
+/// "Whenever you play a land from exile or cast a spell from exile" (CR 305.1, 601.2a, 603.2, 701.18a): a spell its controller
+/// cast from exile (a copy cast from exile counts), or a land they played (`land_played_by`) from exile. Ghost-Spider (Gwen
+/// Stacy) prints it; Klaw, Master of Sound's "play a card from exile" is this without the copies.
 pub fn you_play_a_land_or_cast_a_spell_from_exile(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match land_played_by(me.controller, event) {
         Some(land) if crate::history::land_played_from(q, land).is_some_and(|from| from.is(ZoneKind::Exile)) => Fired::PLAIN,
