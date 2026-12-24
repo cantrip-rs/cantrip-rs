@@ -1,0 +1,70 @@
+# Flawless Forgery cast without casualty on turn 5, with Hill Giant (power 3) on the battlefield, so casualty is offered and declined.
+# The original exiles Bot2's Lightning Bolt from its graveyard, and the copy of it is declined (CR 608.2g): nothing is copied for free,
+# the Bolt card stays exiled, and Hill Giant is not sacrificed. Bot2 keeps its 20 life (no damage to it); Bot1 took Bolt 3 and Shock 2.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Hill Giant
+Flawless Forgery
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Shock
+Forest
+Forest
+Forest
+Forest
+Forest
+Mountain
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flawless Forgery.Cast(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 20
+Bot1.Graveyard = Flawless Forgery
+Bot2.Graveyard = Shock
+Exile = Lightning Bolt
+Bot1.Battlefield.Hill Giant.Power = 3
+Stack.Count = 0
