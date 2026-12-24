@@ -1,0 +1,57 @@
+# Thresher Beast in a game of three: Bot1 attacks Bot3, so Bot3 is the defending player (CR 508.5). Bot3 blocks with Memnite and
+# chooses which of its two Mountains to sacrifice. Bot2, who is not defending, keeps its Island, and Bot1 keeps its Forest.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Thresher Beast
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Mountain.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Battlefield.Mox Emerald#5.Activate
+Bot1.Hand.Thresher Beast.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Attack(Thresher Beast > Bot3)
+Bot3.Block(Memnite > Thresher Beast)
+? Stack.Count = 1
+Bot3.Choose(Mountain#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot3.Graveyard = Memnite; Mountain
+Bot3.Battlefield = Mountain
+Bot2.Battlefield = Island; Island
+Bot1.Battlefield.Count = 7
