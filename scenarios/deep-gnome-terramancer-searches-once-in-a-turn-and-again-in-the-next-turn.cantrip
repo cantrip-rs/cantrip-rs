@@ -1,0 +1,58 @@
+# After Mold Earth has searched for Bot2's Rampant Growth, even finding nothing though Plains are there (CR 701.23b), Harrow's
+# lands later that turn put no ability on the stack (CR 603.2h). On Bot2's next turn a land that enters lets Bot1 search again.
+
+[Bot1 Deck]
+Gleemox x2
+Deep Gnome Terramancer
+Island x4
+Island x3
+Tundra
+Plains
+Plains
+Island x12
+
+[Bot2 Deck]
+Gleemox x4
+Rampant Growth x2
+Harrow
+Island
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Deep Gnome Terramancer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Search(Forest)
+Bot1.Accept
+Bot1.Search()
+? Bot1.Shuffles = 1
+Bot2.Hand.Harrow.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Island.Activate
+Bot2.Search(Forest; Forest)
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Search(Forest)
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Turn = 4
+Bot1.Searches = 2
+Bot1.Shuffles = 2
+Bot1.Battlefield.Count = 4

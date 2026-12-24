@@ -1,0 +1,44 @@
+# Magical Hack replaces "Plains" with "Island" in the Terramancer's text (CR 612.1): a Plains is refused, and an Island is found
+# and enters tapped.
+
+[Bot1 Deck]
+Gleemox x3
+Deep Gnome Terramancer
+Magical Hack
+Swamp x2
+Swamp x3
+Plains
+Island
+Swamp x12
+
+[Bot2 Deck]
+Gleemox x2
+Rampant Growth
+Swamp x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Deep Gnome Terramancer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Deep Gnome Terramancer)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Modes(Plains)
+Bot1.Modes(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Search(Forest)
+Bot1.Accept
+! Bot1.Search(Plains)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Shuffles = 1
