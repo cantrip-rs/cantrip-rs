@@ -1,0 +1,33 @@
+# Bot1's only creature is an artifact, so the second mode has no target
+# and entwine is not offered (CR 700.2a, 702.42a). For {2}{U} the one mode copies the Ornithopter.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Black Lotus
+Mirage Mockery
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirage Mockery.Cast
+! Bot1.Modes(Entwine {2}{U})
+Bot1.Modes(Cast without)
+Bot1.Modes(1)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Ornithopter; Ornithopter
