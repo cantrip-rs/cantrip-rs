@@ -3,7 +3,7 @@
 //! Influence print it.
 
 use cantrip_api::*;
-use crate::triggers;
+use crate::{effects, triggers};
 
 fn put_tide_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::Tide, 1);
@@ -15,15 +15,10 @@ fn four_or_more(q: &dyn Query, asker: &Asker) -> bool {
     q.obj(asker.source).counters(CounterKind::Tide) >= 4
 }
 
-fn remove_all(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.remove_counters(item.object, CounterKind::Tide, i32::MAX);
-    Ok(())
-}
-
 /// The two abilities, each with the card's own text.
 pub const fn cycle(upkeep_text: &'static str, state_text: &'static str) -> [AbilityDef; 2] {
     [
         triggered(triggers::YOUR_UPKEEP, put_tide_counter, upkeep_text),
-        state_triggered(four_or_more, remove_all, state_text),
+        state_triggered(four_or_more, effects::remove_all_counters_of_kind_from_this::<{ CounterKind::Tide as usize }>, state_text),
     ]
 }

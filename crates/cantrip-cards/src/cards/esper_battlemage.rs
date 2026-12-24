@@ -4,15 +4,9 @@ use cantrip_mechanics::prevention;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
-/// Prevent the next two damage to the ability's controller this turn (CR 615.7).
-fn prevent_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    prevention::this_turn(g, item, Target::Player(item.controller), 0, Shield::Next(2));
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(cost("{W}").and(TAP), prevent_damage, "{W}, {T}: Prevent the next 2 damage that would be dealt to you this turn."),
+        ability(cost("{W}").and(TAP), prevention::next_damage_to_you_this_turn::<2>, "{W}, {T}: Prevent the next 2 damage that would be dealt to you this turn."),
         ability(
         cost("{B}").and(TAP),
         effects::target_creature_gets::<-1, -1>,

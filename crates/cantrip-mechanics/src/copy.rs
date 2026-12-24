@@ -459,6 +459,15 @@ pub fn copy_the_cast_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "You may copy that spell. You may choose new targets for the copy": `copy_the_cast_spell` if the ability's controller says so as
+/// it resolves (CR 608.2d). Chancellor of Tales and Invocation of the Founders print it.
+pub fn may_copy_the_cast_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        copy_the_cast_spell(g, item)?;
+    }
+    Ok(())
+}
+
 /// `copy_the_cast_spell` made `times` times, "copy it twice" or "copy it for each [...]" (CR 707.10, 707.10c): every copy is its own
 /// copy of the spell, not cast, with its own choice of new targets, and none is made when `times` is zero. Summon: G.F. Cerberus's
 /// chapter III (twice) and Thousand-Year Storm (once for each other instant and sorcery cast before it) print it.

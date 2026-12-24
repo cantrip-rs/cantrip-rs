@@ -1018,7 +1018,8 @@ pub fn x_plus_one_counters_on_this(g: &mut dyn Game, item: &StackItem) -> Result
 }
 
 /// "Put a +1/+1 counter on it", "it" the permanent the trigger is about (its subject, not a target): nothing if it is no longer
-/// on the battlefield by now, a new object (CR 400.7, 608.2b). Curse of Predation, Securitron Squadron, Miriam, Herd Whisperer and Growing Dread print it.
+/// on the battlefield by now, a new object (CR 400.7, 608.2b). Curse of Predation, Securitron Squadron, Miriam, Herd Whisperer,
+/// Growing Dread and Rite of Passage print it.
 pub fn plus_one_counter_on_that_permanent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(permanent) = item.subject.object().filter(|&p| crate::targets::permanent(g, p)) {
         g.add_counters(permanent, CounterKind::PlusOne, 1);
@@ -3924,6 +3925,14 @@ pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) {
     }
 }
 
+/// "Remove all [kind] counters from this [permanent]" (CR 122.1), the kind `CounterKind::ALL[KIND]`: from the source as it is now; one
+/// that has left the battlefield is a new object (CR 400.7) and nothing comes off. Energy Vortex, Force Bubble, Homarid and Tidal
+/// Influence print it.
+pub fn remove_all_counters_of_kind_from_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.remove_counters(item.object, CounterKind::ALL[KIND], i32::MAX);
+    Ok(())
+}
+
 /// "Target creature can't be blocked this turn" (CR 509.1b, 611.2): the ability's first target, if it is still a legal target
 /// as the ability resolves (CR 608.2b). An effect on the creature, not an ability it gains (CR 113.1a). Elvenking's Harper,
 /// Manifold Key, Eardrum Rattler and Escape Tunnel print it.
@@ -4931,6 +4940,13 @@ pub fn untap_other_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> 
 /// The engine handles a source that has left, placement replacements and counter restrictions.
 pub fn counters_on_self<const KIND: usize, const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::ALL[KIND], N);
+    Ok(())
+}
+
+/// "Put that many [kind] counters on this permanent" (CR 122.1), as many as the trigger counted (`data[0]`), where KIND is
+/// CounterKind::X as usize. Simic Ascendancy and Font of Agonies print it.
+pub fn that_many_counters_on_self<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_counters(item.object, CounterKind::ALL[KIND], item.data[0] as i32);
     Ok(())
 }
 
