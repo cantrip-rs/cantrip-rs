@@ -1,0 +1,46 @@
+# Candlekeep Inspiration: Tome Scour (a sorcery you own) is in your graveyard on turn 3, so X is 1 and Brinebarrow Intruder becomes
+# base 1/1 until end of turn. Turn 1 casts Brinebarrow Intruder and Tome Scour (aimed at Bot2, so your library is not milled).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Brinebarrow Intruder
+Tome Scour
+Candlekeep Inspiration
+Forest
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brinebarrow Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Candlekeep Inspiration.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Brinebarrow Intruder.Power = 1
+Bot1.Battlefield.Brinebarrow Intruder.Toughness = 1
+Bot1.Graveyard.Count = 2
