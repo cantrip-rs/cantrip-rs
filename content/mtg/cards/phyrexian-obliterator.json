@@ -1,0 +1,11 @@
+{
+  "name": "Phyrexian Obliterator",
+  "manaCost": "{B}{B}{B}{B}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nWhenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice.",
+  "keywords": [
+    "Trample"
+  ]
+}
