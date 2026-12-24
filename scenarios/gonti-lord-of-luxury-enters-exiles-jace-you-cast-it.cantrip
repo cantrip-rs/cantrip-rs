@@ -1,0 +1,68 @@
+# Gonti, Lord of Luxury: "When Gonti enters, look at the top four cards of target opponent's library, exile one of them face down,
+# then put the rest on the bottom of that library in a random order. You may cast that card for as long as it remains exiled, and
+# mana of any type can be spent to cast that spell" (CR 401.4, 406.3, 609.4b). Bot1 may look at the exiled card; Bot2 may not, nor cast it. Bot2's library is Forest x9, Jace, the Mind Sculptor, Island, Mountain, Island, Forest x19; Bot2 draws on
+# turn 2, so the top four when Gonti enters on turn 3 (Bot2's turn-4 draw has not happened yet) are Forest, Jace, Island, Mountain.
+# Jace is exiled; the rest (Forest, Island, Mountain) go to the bottom, so the top card is then the second Island. Looking at three
+# cards would leave the Mountain on top; looking at five would leave the Forest on top. Bot1 casts Gonti with four Gleemox ({2}{B}{B}), chooses Jace, and on turn 5 casts Jace
+# from exile for {2}{U}{U} with Blue, Black, Black and Black mana: the second {U} is paid by black, which needs the any-type grant.
+# Bot2 ends with 22 cards in its library: 32, less 7 in hand, the turn-2 and turn-4 draws, and Jace.
+
+[Bot1 Deck]
+Gleemox x7
+Gonti, Lord of Luxury
+Swamp x20
+
+[Bot2 Deck]
+Forest x9
+Jace, the Mind Sculptor
+Island
+Mountain
+Island
+Forest x19
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gonti, Lord of Luxury.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+? Bot2.Library.Top = Island
+? Bot1.Sees.Bot2.FaceDownExile = Jace, the Mind Sculptor
+? Bot2.Sees.Bot2.FaceDownExile =
+[T4 Bot2.Main1]
+! Bot2.Exile.Jace, the Mind Sculptor.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Exile.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot2.Library.Count = 22
+Bot2.Life = 20
