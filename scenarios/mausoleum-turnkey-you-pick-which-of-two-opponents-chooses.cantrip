@@ -1,0 +1,41 @@
+# Mausoleum Turnkey with two opponents (CR 603.3d, 601.7a): Bot1, who controls the ability, picks the opponent who chooses its target, never
+# itself, and that opponent, Bot3, chooses the Llanowar Elves. The Memnite stays in Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Merfolk Secretkeeper
+Black Lotus
+Mausoleum Turnkey
+Island
+Island
+Island
+Island
+Memnite
+Llanowar Elves
+Lightning Bolt
+Pacifism
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk Secretkeeper.Cast(Bot1; Ability: Venture Deeper)
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mausoleum Turnkey.Cast
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Target(Bot1.Graveyard.Llanowar Elves)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Pacifism; Lightning Bolt; Memnite
+Bot1.Hand.Llanowar Elves.Power = 1
