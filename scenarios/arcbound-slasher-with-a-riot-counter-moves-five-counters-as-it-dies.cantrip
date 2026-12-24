@@ -1,0 +1,53 @@
+# Arcbound Slasher, modular 4 and riot: Bot1 takes the +1/+1 counter, so it enters with five (CR 702.136a). Bot2's Terminate destroys it, and its modular ability moves every +1/+1
+# counter it had, riot's too: Memnite gets five.
+
+[Bot1 Deck]
+Ancient Tomb
+Mox Jet
+Mox Ruby
+Sol Ring
+Arcbound Slasher
+Memnite
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Terminate
+Swamp x12
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcbound Slasher.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Arcbound Slasher.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Arcbound Slasher.Power = 5
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Arcbound Slasher)
+Bot1.Target(Memnite)
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Arcbound Slasher
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Memnite.Power = 6
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
