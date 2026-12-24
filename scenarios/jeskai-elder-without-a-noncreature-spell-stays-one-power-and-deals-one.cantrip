@@ -1,0 +1,41 @@
+# Jeskai Elder (1/2, prowess) attacks on turn 3 with no noncreature spell cast that turn: prowess does not trigger, so the Elder
+# is still 1/2 and deals 1 to Bot2 (19), not 2 (CR 702.108a). The Elder's loot is declined so the hand is unchanged.
+# Hand: 4 after the turn-1 casts (Pearl, Plains, Swamp, Mountain), turn-3 draw Island = 5; declined loot keeps 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Jeskai Elder
+Mox Pearl
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jeskai Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Jeskai Elder.Power = 1
+? Bot1.Hand.Count = 5
+Bot1.Attack(Jeskai Elder > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 0

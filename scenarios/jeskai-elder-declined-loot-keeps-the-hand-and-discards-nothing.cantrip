@@ -1,0 +1,47 @@
+# Jeskai Elder (1/2, prowess, {1}{U}) with the loot declined. Same turns as the accepting scenario: Mox Ruby and Mox Sapphire pay for
+# the Elder on turn 1; on turn 3 Mox Pearl (a noncreature spell) makes it 2/3, and it deals 2 to Bot2 (18). Bot1 declines the
+# "you may draw a card": no card is drawn and none is discarded, so the hand stays at 4 and the graveyard stays empty
+# (CR 510.2, 603.2, 118.12, 121.1). The "If you do" clause is not reached (CR 118.12).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Jeskai Elder
+Mox Pearl
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jeskai Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jeskai Elder.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jeskai Elder > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
