@@ -1,0 +1,11 @@
+{
+  "name": "Legolas, Master Archer",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Elf Archer",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever you cast a spell that targets Legolas, put a +1/+1 counter on Legolas.\nWhenever you cast a spell that targets a creature you don't control, Legolas deals damage equal to its power to up to one target creature.",
+  "keywords": [
+    "Reach"
+  ]
+}
