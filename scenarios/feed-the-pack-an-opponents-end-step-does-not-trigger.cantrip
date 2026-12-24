@@ -1,0 +1,60 @@
+# Feed the Pack in a three-player game: the trigger is only at your own end step. Bot1 casts Feed the Pack on turn 1 from six Gleemox.
+# Bot1 draws Ornithopter on turn 4 and casts it for {0}. Bot2's end step on turn 5 has a nontoken creature on Bot1's side, and no
+# trigger goes on the stack. Bot1's own end step on turn 4 asks, and Bot1 declines.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Feed the Pack
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Feed the Pack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot3.End]
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T5 Bot2.End]
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Count = 8

@@ -1,0 +1,6 @@
+{
+  "name": "Feed the Pack",
+  "manaCost": "{5}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, you may sacrifice a nontoken creature. If you do, create X 2/2 green Wolf creature tokens, where X is the sacrificed creature's toughness."
+}

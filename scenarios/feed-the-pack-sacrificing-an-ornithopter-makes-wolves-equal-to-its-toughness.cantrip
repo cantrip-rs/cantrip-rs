@@ -1,0 +1,52 @@
+# Feed the Pack: at your end step you may sacrifice a nontoken creature, and X is its toughness, not its power. Bot1 casts Feed the Pack
+# on turn 1 from six Gleemox. Bot1 draws Ornithopter (power 0, toughness 2) on turn 3 and casts it for {0}. At Bot1's end step on turn 3
+# Bot1 sacrifices it and gets two 2/2 green Wolves.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Feed the Pack
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Feed the Pack.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Ornithopter)
+? Stack.Count = 0
+? Bot1.Battlefield.Wolf Token#1.Power = 2
+? Bot1.Battlefield.Wolf Token#2.Power = 2
+? Bot1.Battlefield.Wolf Token#1.Toughness = 2
+? Bot1.Battlefield.Wolf Token#2.Toughness = 2
+? Bot1.Battlefield.Count = 9
