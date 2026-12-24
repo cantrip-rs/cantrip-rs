@@ -1,0 +1,41 @@
+# Oketra's Monument: "White creature spells you cast cost {1} less to cast" and "Whenever you cast a creature spell, create a 1/1
+# white Warrior creature token with vigilance" (CR 601.2f, 118.7a, 603.2). Bot1 casts the Monument (colorless, {3}) with three
+# Moxen. Thalia, Guardian of Thraben is white and {1}{W}, so the discount makes it {W}: Mox Pearl alone pays it, and the cast makes a
+# Warrior token as it is cast. The Monument does not trigger on itself (it is not a creature spell, and it was not on the battlefield).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Oketra's Monument
+Thalia, Guardian of Thraben
+Island x13
+
+[Bot2 Deck]
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oketra's Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Oketra's Monument; Thalia, Guardian of Thraben; Warrior Token
+Bot1.Battlefield.Warrior Token.Power = 1
+Bot1.Battlefield.Warrior Token.Toughness = 1
+Bot1.Battlefield.Warrior Token.Types = Creature
+Stack.Count = 0
