@@ -1,0 +1,11 @@
+{
+  "name": "Aven Augur",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nSacrifice this creature: Return up to two target creatures to their owners' hands. Activate only during your upkeep.",
+  "keywords": [
+    "Flying"
+  ]
+}
