@@ -1,0 +1,54 @@
+# Flamewar, Brash Veteran: "More Than Meets the Eye {B}{R}" (CR 702.162a). With 2 mana but no one of black, red (a turn
+# for each) it can't be cast that way; with exactly {B}{R} it can, and the pool is empty. The spell is Flamewar,
+# Streetwise Operative, with the front face's mana value of 3 (CR 202.3b), and it enters with that face up. On its
+# caster's turn living metal makes it a 2/1 artifact creature, on Bot2's turn it is an artifact and no creature (CR
+# 702.161a).
+
+[Variant]
+Bot1: hand 4
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Flamewar, Brash Veteran
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Flamewar, Brash Veteran.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Flamewar, Brash Veteran.Cast(Ability: More Than Meets; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamewar, Brash Veteran.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Flamewar, Streetwise Operative.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Transformed = true
+? Bot1.Battlefield.Flamewar, Streetwise Operative.ManaValue = 3
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Subtypes = Vehicle
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Types = Artifact; Creature
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Power = 2
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Toughness = 1
+? Bot1.Battlefield.Flamewar, Streetwise Operative.Keywords = Deathtouch; Menace
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Flamewar, Streetwise Operative.Types = Artifact
+Bot1.Battlefield.Flamewar, Streetwise Operative.Power = (absent)
+Bot1.Battlefield.Flamewar, Streetwise Operative.ManaValue = 3
+Bot1.Life = 20
+Bot2.Life = 20
