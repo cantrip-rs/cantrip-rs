@@ -1,0 +1,47 @@
+# Shakedown Heavy: Spirit of the Labyrinth lets Bot1 draw one card each turn, and on turn 1 Bot1 has drawn none, so Bot2
+# is asked and lets them draw (CR 121.3a). Lightning Greaves lets Shakedown Heavy attack at once. It is untapped and
+# removed from combat, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus x3
+Lightning Greaves
+Shakedown Heavy
+Spirit of the Labyrinth
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shakedown Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Bot1.Battlefield.Shakedown Heavy; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Shakedown Heavy > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.Shakedown Heavy.Tapped = false
+Bot2.Life = 20

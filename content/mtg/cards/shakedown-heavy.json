@@ -1,0 +1,11 @@
+{
+  "name": "Shakedown Heavy",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Ogre Warrior",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "Menace\nWhenever this creature attacks, defending player may have you draw a card. If they do, untap this creature and remove it from combat.",
+  "keywords": [
+    "Menace"
+  ]
+}

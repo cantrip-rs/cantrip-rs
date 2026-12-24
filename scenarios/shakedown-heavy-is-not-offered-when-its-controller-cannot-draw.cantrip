@@ -1,0 +1,45 @@
+# Shakedown Heavy: a player can't choose to have a player draw who can't draw (CR 121.3a). Bot1 has drawn for turn 3 and
+# controls Spirit of the Labyrinth, so Bot2 is not asked, and Shakedown Heavy stays in combat and deals 6: Bot2 20 ->
+# 14.
+
+[Bot1 Deck]
+Black Lotus
+Shakedown Heavy
+Mox Pearl
+Plains
+Spirit of the Labyrinth
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shakedown Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shakedown Heavy > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Life = 14
+Bot1.Battlefield.Shakedown Heavy.Tapped = true
