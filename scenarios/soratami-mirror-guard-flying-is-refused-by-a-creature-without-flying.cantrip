@@ -1,0 +1,51 @@
+# Soratami Mirror-Guard (3/1 flying) attacks on turn 3 and Bot2's Memnite (no flying) can't block it. The block is refused, so Bot2 takes 3 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Soratami Mirror-Guard
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Soratami Mirror-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soratami Mirror-Guard > Bot2)
+! Bot2.Block(Memnite > Soratami Mirror-Guard)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
