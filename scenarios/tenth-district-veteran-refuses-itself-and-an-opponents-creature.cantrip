@@ -1,0 +1,42 @@
+# Tenth District Veteran: "another target creature you control" refuses the Veteran and Bot2's Memnite; of Bot1's two attacking Ornithopters
+# the one chosen untaps and the other stays tapped (CR 115.1, 701.26b).
+
+[Bot1 Deck]
+Tenth District Veteran
+Mox Pearl
+Mox Pearl
+Plains
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tenth District Veteran.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tenth District Veteran > Bot2; Ornithopter#1 > Bot2; Ornithopter#2 > Bot2)
+! Bot1.Target(Tenth District Veteran)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Tapped = true
+? Bot1.Battlefield.Ornithopter#2.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18

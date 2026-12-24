@@ -1,0 +1,45 @@
+# Tenth District Veteran (vigilance) attacks on turn 7 alongside Ornithopter (0/2 flier, cast for free on turn 1), which is tapped by attacking. Its only other creature is the Ornithopter, so the attack trigger targets it and untaps it; it stays attacking and is still untapped on turn 8, since Bot1's next untap step is turn 9 (CR 508.1, 701.26b).
+[Bot1 Deck]
+Tenth District Veteran
+Ornithopter
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Tenth District Veteran.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Tenth District Veteran > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Tenth District Veteran.Tapped = false
