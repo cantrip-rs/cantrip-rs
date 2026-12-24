@@ -1,0 +1,72 @@
+# Two Memnites entered with Massimo out: the first exiled Lightning Bolt, the second Zuko's Offense, a sorcery. The second hits
+# on turn 7 and copies Zuko's Offense (2 damage); the first on turn 9 and copies Lightning Bolt.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Massimo, the Magician
+Memnite x2
+Zuko's Offense
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Massimo, the Magician.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zuko's Offense.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Zuko's Offense)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#2 > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2)
+[T9 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Exile = Lightning Bolt; Zuko's Offense
