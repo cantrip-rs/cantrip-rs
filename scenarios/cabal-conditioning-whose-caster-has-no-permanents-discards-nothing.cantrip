@@ -1,0 +1,27 @@
+# Cabal Conditioning (CR 107.2, 701.9): Bot1 pays for it with three Black Lotuses, which are sacrificed, and has no permanent as it resolves.
+# There is no greatest mana value, so the number is 0 and Bot2 keeps its seven cards.
+
+[Bot1 Deck]
+Black Lotus x3
+Cabal Conditioning
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Conditioning.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Hand.Count = 7

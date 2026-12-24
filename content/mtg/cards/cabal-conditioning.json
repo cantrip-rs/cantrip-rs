@@ -1,0 +1,6 @@
+{
+  "name": "Cabal Conditioning",
+  "manaCost": "{6}{B}",
+  "type": "Sorcery",
+  "oracleText": "Any number of target players each discard a number of cards equal to the greatest mana value among permanents you control."
+}
