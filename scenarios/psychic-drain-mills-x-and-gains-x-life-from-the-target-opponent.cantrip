@@ -1,0 +1,40 @@
+# Psychic Drain: "Target player mills X cards and you gain X life." X = 3 costs {3}{U}{B} exactly: Mox Sapphire (U), Black Lotus
+# (three blue) and Mox Jet (B). Bot2's library of 13 loses three to the graveyard and keeps 10; Bot1 gains 3 from 20 to 23.
+# Bot1's graveyard holds Black Lotus and Psychic Drain itself.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mox Jet
+Psychic Drain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychic Drain.Cast(Bot2; X: 3)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Library.Count = 10
+Bot2.Graveyard.Count = 3
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 2

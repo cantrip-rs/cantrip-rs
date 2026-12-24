@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Drain",
+  "manaCost": "{X}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player mills X cards and you gain X life."
+}
