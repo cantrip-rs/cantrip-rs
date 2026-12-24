@@ -1,0 +1,49 @@
+# Klaw, Master of Sound: "Whenever Klaw deals combat damage to a player, look at the top card of that player's library, then exile it
+# face down. You may play it for as long as it remains exiled. Mana of any type can be spent to cast a spell this way" (CR 406.3,
+# 609.4b). Bot2 plays an Island on turn 2 (drawing the eighth Island), so Lightning Helix is the top card when Klaw connects on turn
+# 3 (Bot2 20 -> 17). On turn 5 Bot1 casts the Helix from exile with two Swamps: its {R}{W} is paid with black mana. Casting a card
+# from exile makes Klaw indestructible (CR 611.2a), and the Helix takes Bot2 17 -> 14.
+
+[Bot1 Deck]
+Black Lotus
+Klaw, Master of Sound
+Swamp x20
+[Bot2 Deck]
+Island x8
+Lightning Helix
+Island x12
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klaw, Master of Sound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Klaw, Master of Sound > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 17
+? Exile.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Exile.Lightning Helix.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch; Indestructible
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Exile.Count = 0
+Bot1.Battlefield.Klaw, Master of Sound.Keywords = Deathtouch; Indestructible
