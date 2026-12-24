@@ -2622,6 +2622,33 @@ pub fn return_each_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "Return this creature and [another] target creature [you control] to their owners' hands" (CR 400.3): the ability's own
+/// source and the first target, together. A source that has left stays where it is and the target still returns; with its target
+/// illegal the ability doesn't resolve (CR 608.2b); a creature may target itself. Coastal Wizard, Lady Sun, Snow Hound and
+/// Wizard Mentor print it.
+pub fn return_this_and_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let mut returned = vec![item.object];
+    returned.extend(crate::targets::object(g, item, 0).filter(|&id| id != item.object));
+    g.return_to_hand(&returned);
+    Ok(())
+}
+
+/// "You may return a [permanent] you control to its owner's hand" (CR 608.2d): chosen as the ability resolves, not targeted, up to
+/// one of the controller's permanents that `eligible` accepts. Whether one was returned, for the "If you do". Ambrosia
+/// Whiteheart, Aviary Mechanic, Kefnet the Mindful and Temur Sabertooth print it.
+pub fn may_return_one_you_control_to_hand(
+    g: &mut dyn Game,
+    item: &StackItem,
+    eligible: impl Fn(&dyn Query, ObjectId) -> bool,
+) -> Result<bool, Suspend> {
+    let q: &dyn Query = g;
+    let candidates: Vec<ObjectId> = q.permanents_of(item.controller).into_iter().filter(|&id| eligible(q, id)).collect();
+    let rule = crate::select::cards(crate::select::up_to(1));
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::ReturnToHand, candidates, rule)?;
+    g.return_to_hand(&chosen);
+    Ok(!chosen.is_empty())
+}
+
 /// "Return two target cards from an opponent's graveyard to their hand. Destroy target [permanent]." (CR 608.2b, 608.2c): the
 /// cards of the first two slots go to their owner's hand together, then the permanent of the third is destroyed. Each target
 /// is judged for itself, so one that is gone stops neither of the others. Spurnmage Advocate (attacking creature) and Nullmage
