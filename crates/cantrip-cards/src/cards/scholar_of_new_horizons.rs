@@ -12,7 +12,7 @@ const PLAINS_CARD: Selection = Selection::of(select::up_to(1), &[select::subtype
 /// onto the battlefield tapped. If you don't put the card onto the battlefield, put it into your hand. Then shuffle.
 /// (CR 701.23, 701.20a, 701.23b): the card found is revealed, and where it goes is decided after it is found (the Found
 /// destination, as Transmute Artifact's search does). It goes to hand unless the controller may put it onto the battlefield
-/// tapped (an opponent has more lands, and the player says yes); the search may find nothing.
+/// tapped (an opponent has more lands, and the player says yes) and it can enter; the search may find nothing.
 fn search_plains(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
     let found = search(g, player, player, item.object, SearchDestination::Found, PLAINS_CARD)?;
@@ -22,9 +22,10 @@ fn search_plains(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         let enter = an_opponent_controls_more_lands(g, &asker) && effects::ask_may(g, player, item.object, Purpose::Optional)?;
         if enter {
             g.put_onto_battlefield(card, player, true)?;
-        } else {
-            g.return_to_hand_revealed(&[card]);
         }
+        // "If you don't put the card onto the battlefield": one that couldn't enter (Worms of the Earth) goes to the hand too. A
+        // card that left the library is a new object, which this doesn't name (CR 400.7).
+        g.return_to_hand_revealed(&[card]);
     }
     g.shuffle(player);
     Ok(())
