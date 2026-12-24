@@ -1,0 +1,11 @@
+{
+  "name": "Kuldotha Cackler",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Phyrexian Hyena",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of permanents you control with oil counters on them.",
+  "keywords": [
+    "Trample"
+  ]
+}
