@@ -1,0 +1,44 @@
+# Living Twister's {1}{R} is refused with green and black mana. With Mox Ruby, the discard refuses Memnite and takes a Swamp, and
+# the 2 damage kills Bot2's Ornithopter (0/2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Living Twister
+Memnite
+Swamp
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Living Twister.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Living Twister.Activate(Bot2.Battlefield.Ornithopter; Ability: #1; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Living Twister.Activate(Bot2.Battlefield.Ornithopter; Ability: #1)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Swamp)
+? Bot1.Mana =
+? Bot1.Graveyard = Swamp; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Island
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20
