@@ -1,0 +1,54 @@
+# Goblin Glory Chaser: "As long as this creature is renowned, it has menace" (CR 702.111b). On turn 3 it is unblocked, not
+# renowned and without menace, and becomes renowned. On turn 5 it has menace: one Ornithopter can't block it, two can. A
+# second Chaser that never dealt damage has no menace, and on turn 5 one Ornithopter blocks it alone.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Goblin Glory Chaser
+Goblin Glory Chaser
+Mountain x16
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Glory Chaser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Glory Chaser.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Goblin Glory Chaser#1.Keywords = (absent)
+Bot1.Attack(Goblin Glory Chaser#1 > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Goblin Glory Chaser#1.Renowned = true
+? Bot1.Battlefield.Goblin Glory Chaser#1.Keywords = Menace
+? Bot1.Battlefield.Goblin Glory Chaser#2.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Goblin Glory Chaser#1 > Bot2; Goblin Glory Chaser#2 > Bot2)
+! Bot2.Block(Ornithopter#1 > Goblin Glory Chaser#1; Ornithopter#2 > Goblin Glory Chaser#2)
+Bot2.Block(Ornithopter#1 > Goblin Glory Chaser#1; Ornithopter#2 > Goblin Glory Chaser#1; Ornithopter#3 > Goblin Glory Chaser#2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Goblin Glory Chaser#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Glory Chaser#2.Renowned = (absent)
