@@ -1,0 +1,49 @@
+# Urza read ahead choosing chapter II (CR 715.3b): Urza starts with two lore counters, so chapter I never triggers (no scry). Chapter II
+# triggers when Urza enters: Bot1 puts Comet, Stellar Pup, a planeswalker card of mana value 4 from hand, onto the battlefield with its
+# printed loyalty of 5. Urza is not sacrificed: it has two lore counters, and chapter III has not yet triggered.
+
+[Bot1 Deck]
+Plains
+Plains
+Sol Ring
+Mox Jet
+Urza Assembles the Titans
+Comet, Stellar Pup
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Comet, Stellar Pup)
+
+[Expect]
+Bot1.Battlefield.Comet, Stellar Pup.Counters.Loyalty = 5
+Bot1.Battlefield.Urza Assembles the Titans.Counters.Lore = 2
+Bot1.Hand = Island; Island

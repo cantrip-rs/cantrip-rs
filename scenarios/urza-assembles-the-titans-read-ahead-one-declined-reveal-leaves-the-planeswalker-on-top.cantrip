@@ -1,0 +1,53 @@
+# The same start as the chapter I scenario, but Bot1 declines to reveal the top card after the scry. Nothing is revealed or moved:
+# Comet, Stellar Pup stays on top of the library and is not put into hand.
+
+[Bot1 Deck]
+Plains
+Plains
+Sol Ring
+Mox Jet
+Urza Assembles the Titans
+Island
+Island
+Island
+Comet, Stellar Pup
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Comet, Stellar Pup | Island; Island; Island)
+Bot1.Decline
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Hand.Count = 3
+Bot1.Library.Top = Comet, Stellar Pup

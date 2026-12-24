@@ -1,0 +1,54 @@
+# Urza Assembles the Titans read ahead choosing chapter I (CR 715.3b). Urza costs five, paid by two Plains, Sol Ring and Mox Jet.
+# On turn 3 Bot1 draws an Island, so the top four cards are Comet, Stellar Pup and three Islands. Scry 4 keeps Comet on top and
+# puts the Islands on the bottom. Bot1 then reveals the top card: it is a planeswalker card, so it goes to hand (CR 701.20a).
+
+[Bot1 Deck]
+Plains
+Plains
+Sol Ring
+Mox Jet
+Urza Assembles the Titans
+Island
+Island
+Island
+Comet, Stellar Pup
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Comet, Stellar Pup | Island; Island; Island)
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Comet, Stellar Pup
+Bot1.Battlefield.Urza Assembles the Titans.Counters.Lore = 1
+Bot1.Graveyard.Count = 0
