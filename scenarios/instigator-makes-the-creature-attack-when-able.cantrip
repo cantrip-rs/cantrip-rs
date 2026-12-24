@@ -1,0 +1,45 @@
+# Instigator (1/1): "{1}{B}{B}, {T}, Discard a card: Creatures target player controls attack this turn if able." Turn 1: three Mox Jets pay
+# {1}{B} for the Instigator. Turn 4, in Bot2's upkeep, three Mox Jets pay {1}{B}{B} and the Instigator taps to bind Bot2's Memnite
+# (one card in the graveyard): Bot2 can't decline the attack, so Bot1 goes 20 to 19.
+
+[Bot1 Deck]
+Mox Jet x3
+Instigator
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Instigator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Instigator.Activate(Ability: {1}{B}{B}, {T}, Discard a card; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 1
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Instigator.Tapped = true
