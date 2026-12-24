@@ -28,14 +28,6 @@ fn discard_then_draw_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     effects::discard_then_draw(g, item, 1)
 }
 
-/// "Whenever a nontoken artifact you control is put into a graveyard from the battlefield" (CR 603.10a): as it was on the battlefield.
-fn nontoken_artifact_you_control_to_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if q.obj(*old).token => None,
-        _ => triggers::type_you_control_to_graveyard::<{ triggers::ARTIFACT_TYPE }>(q, me, event),
-    }
-}
-
 /// "Choose one" (CR 700.2): the mode is chosen as the ability is activated. Goad needs a creature target; the other two do not.
 static MODAL: ModalDef = modes(&[
     mode(counter_and_menace, "Put a +1/+1 counter on Farid. It gains menace until end of turn."),
@@ -46,7 +38,7 @@ static MODAL: ModalDef = modes(&[
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::ZONE_CHANGE, nontoken_artifact_you_control_to_graveyard),
+            triggers::NONTOKEN_ARTIFACT_YOU_CONTROL_PUT_INTO_GRAVEYARD,
             make_scrap,
             "Whenever a nontoken artifact you control is put into a graveyard from the battlefield, create a colorless artifact token named Scrap.",
         ),

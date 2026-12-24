@@ -150,6 +150,15 @@ pub fn plus_one_counters_apply_to_proposal(_: &dyn Query, _: &Asker, proposal: &
     plus_one_counters_apply(proposal, CounterKind::PlusOne);
 }
 
+/// "... enters with an additional +1/+1 counter on it" (CR 614.1c, 122.6): the apply of a `ReplacementKind::ZoneChange` replacement
+/// about another permanent entering. Bard Class, Blaster, Combat DJ (its modular 1), Deanna Troi, Psychic Counsel, Dragonstorm
+/// Globe and Metallic Mimic print it.
+pub fn enters_with_an_additional_plus_one_counter(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.counters[CounterKind::PlusOne as usize] += 1;
+    }
+}
+
 /// "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on
 /// it instead." Hardened Scales, Michelangelo, Weirdness to 11 and Yoshimaru, Beloved Companion print it. Each effect
 /// applies once (CR 614.5), so each adds one.

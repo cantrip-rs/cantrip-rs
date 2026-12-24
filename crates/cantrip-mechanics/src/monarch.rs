@@ -16,6 +16,17 @@ pub fn there_is_no_monarch(q: &dyn Query, _: &Asker) -> bool {
     q.state().seats().all(|p| !q.state().player(p).monarch)
 }
 
+/// "Whenever you become the monarch" (CR 726.1): only a player who wasn't the monarch becomes it. Custodi Lich and
+/// Starscream, Seeker Leader print it.
+pub const YOU_BECOME_THE_MONARCH: Trigger = when_asked(EventMask::BECAME_MONARCH, you_become_the_monarch);
+
+fn you_become_the_monarch(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameMonarch { player, .. } if *player == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever an opponent becomes the monarch" (CR 726.1), about that opponent: "that player" and "they" read `item.subject`. Garland,
 /// Royal Kidnapper and Knights of the Black Rose print it.
 pub const AN_OPPONENT_BECOMES_THE_MONARCH: Trigger = when_asked(EventMask::BECAME_MONARCH, an_opponent_becomes_the_monarch);
