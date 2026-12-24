@@ -1,0 +1,44 @@
+# Chaos Dragon {1}{R}{R} (4/4, flying, haste; attacks each combat if able): "At the beginning of combat on your turn, each player rolls a d20. If one
+# or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat." Turn 3,
+# Bot1 rolls 12 and Bot2 rolls 19. Bot2 alone had the highest, so the Dragon can't attack Bot2 this combat, even though it must attack if
+# able: the combat goes by with no attack, Bot2 stays at 20 and the Dragon stays untapped.
+
+[Bot1 Deck]
+Chaos Dragon
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+12; 19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Chaos Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.DiceRolled = d20: 12
+? Bot2.DiceRolled = d20: 19
+? Bot2.Life = 20
+? Bot1.Battlefield.Chaos Dragon.Tapped = false
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Chaos Dragon.Tapped = false

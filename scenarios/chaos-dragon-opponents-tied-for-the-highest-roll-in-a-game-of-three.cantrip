@@ -1,0 +1,42 @@
+# "If one or more opponents had the highest result, this creature can't attack those players", in a game of three; the rolls are Bot1's,
+# Bot2's, Bot3's. Turn 1: 5, 17, 17, so both opponents are barred and the Dragon stays home. Turn 4: 9, 20, 3, so Bot2 is barred, and the
+# Dragon must attack Bot3. Turn 7: 18, 18, 4, so Bot2, tied with Bot1, had the highest result too, and it is Bot3 again.
+
+[Bot1 Deck]
+Chaos Dragon
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+5; 17; 17; 9; 20; 3; 18; 18; 4
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaos Dragon.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Chaos Dragon.Tapped = false
+? Bot2.Life = 20
+? Bot3.Life = 20
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack()
+! Bot1.Attack(Chaos Dragon > Bot2)
+Bot1.Attack(Chaos Dragon > Bot3)
+[T4 Bot1.Main2]
+? Bot3.Life = 16
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Chaos Dragon > Bot2)
+Bot1.Attack(Chaos Dragon > Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot3.Life = 12
