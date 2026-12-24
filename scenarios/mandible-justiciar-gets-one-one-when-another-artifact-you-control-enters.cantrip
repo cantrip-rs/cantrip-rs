@@ -1,0 +1,58 @@
+# Mandible Justiciar (2/1 lifelink, {1}{W}): +1/+1 until end of turn when another artifact you control enters. Its own entry (it is an
+# artifact) does not pump it, Bot2's Mox Jet does not either, and Bot1's Darksteel Relic on turn 3 makes it 3/2 until end of turn.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mandible Justiciar
+Darksteel Relic
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mandible Justiciar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mandible Justiciar.Power = 2
+? Bot1.Battlefield.Mandible Justiciar.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mandible Justiciar.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mandible Justiciar.Power = 3
+? Bot1.Battlefield.Mandible Justiciar.Toughness = 2
+? Bot1.Battlefield.Mandible Justiciar.Keywords = Lifelink
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mandible Justiciar.Power = 2
+Bot1.Battlefield.Mandible Justiciar.Toughness = 1
+Bot1.Battlefield.Mandible Justiciar.Keywords = Lifelink
