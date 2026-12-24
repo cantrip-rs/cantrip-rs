@@ -1,0 +1,11 @@
+{
+  "name": "Penumbra Wurm",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Wurm",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhen this creature dies, create a 6/6 black Wurm creature token with trample.",
+  "keywords": [
+    "Trample"
+  ]
+}
