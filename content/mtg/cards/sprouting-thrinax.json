@@ -1,0 +1,8 @@
+{
+  "name": "Sprouting Thrinax",
+  "manaCost": "{B}{R}{G}",
+  "type": "Creature — Lizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, create three 1/1 green Saproling creature tokens."
+}
