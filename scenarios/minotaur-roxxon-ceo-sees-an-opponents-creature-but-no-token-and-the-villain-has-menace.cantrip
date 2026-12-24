@@ -1,0 +1,59 @@
+# "Another nontoken creature" has no "you control": Pyroclasm kills Bot2's own Memnite and Bot1's two Spirit tokens, and Bot1 gets
+# one Villain, for the Memnite only. The Villain has menace, so one creature can't block it alone (CR 702.111b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Minotaur, Roxxon CEO
+Black Lotus
+Lingering Souls
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Pyroclasm
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Minotaur, Roxxon CEO.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Minotaur, Roxxon CEO; Villain Token
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Villain Token > Bot2)
+! Bot2.Block(Memnite > Villain Token)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Villain Token.Colors = Black
+Bot1.Battlefield.Villain Token.Subtypes = Villain
+Bot1.Battlefield.Villain Token.Keywords = Menace
