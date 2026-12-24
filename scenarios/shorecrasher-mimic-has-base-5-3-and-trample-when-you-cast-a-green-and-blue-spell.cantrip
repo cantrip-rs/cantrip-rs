@@ -1,0 +1,52 @@
+# Shorecrasher Mimic (2/1, {1}{G/U}): "Whenever you cast a spell that's both green and blue, this creature has base power and
+# toughness 5/3 until end of turn and gains trample until end of turn" (CR 603.2, 611.2a, 613.4b, 702.19b). Turn 3: Forest and Island
+# pay for the Mimic. Turn 5: Black Lotus (colourless) is cast first and the Mimic stays 2/1; then Assault Zeppelid (green and blue,
+# {2}{G}{U}) is cast and the Mimic is 5/3 with trample. Turn 7 it is back to 2/1.
+
+[Bot1 Deck]
+Forest
+Island
+Shorecrasher Mimic
+Black Lotus
+Assault Zeppelid
+Forest
+Island
+Forest
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shorecrasher Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shorecrasher Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shorecrasher Mimic.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Assault Zeppelid.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shorecrasher Mimic.Power = 5
+? Bot1.Battlefield.Shorecrasher Mimic.Toughness = 3
+? Bot1.Battlefield.Shorecrasher Mimic.Keywords = Trample
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Shorecrasher Mimic.Power = 2
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Shorecrasher Mimic.Power = 2
