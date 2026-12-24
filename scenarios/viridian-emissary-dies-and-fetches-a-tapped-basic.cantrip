@@ -1,0 +1,46 @@
+# Viridian Emissary: "When this creature dies, you may search your library for a basic land card, put it onto the battlefield
+# tapped, then shuffle." Bot1 casts Viridian Emissary ({1}{G}: Mox Sapphire and a Forest) on turn 1. On turn 2 Bot2 Lightning
+# Bolts it (2/1), and it dies. Bot1 accepts and searches for a Mountain: any basic land card
+# works. The Mountain enters the battlefield tapped, the library goes from 4 cards to 3, and it is shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Viridian Emissary
+Forest
+Plains x4
+Mountain
+Forest
+Island x2
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viridian Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Viridian Emissary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Mountain)
+? Bot1.Shuffles = 1
+? Bot1.Battlefield.Mountain.Tapped = true
+
+[Expect]
+Bot1.Library.Count = 3
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Shuffles = 1
