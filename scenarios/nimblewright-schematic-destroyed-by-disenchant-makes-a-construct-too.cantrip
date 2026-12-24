@@ -1,0 +1,40 @@
+# Nimblewright Schematic: "...or is put into a graveyard from the battlefield, create a 1/1 colorless Construct artifact
+# creature token." (CR 603.10a): Bot2 destroys it with Disenchant on turn 4, paid with the white of its Black Lotus, so
+# it goes to Bot1's graveyard and its trigger looks back on it. Bot1 gets a second Construct token.
+
+[Bot1 Deck]
+Nimblewright Schematic
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nimblewright Schematic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Nimblewright Schematic)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Nimblewright Schematic
+Bot1.Battlefield.Construct Token#2.Tapped = false
+Bot1.Battlefield.Construct Token#3 = (absent)
