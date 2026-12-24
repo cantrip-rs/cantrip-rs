@@ -349,6 +349,25 @@ pub fn may_fetch_basic(g: &mut dyn Game, player: PlayerId, source: ObjectId, tap
     search_basic_land_to_battlefield(g, player, source, tapped)
 }
 
+const FETCH_PLAINS_TAPPED: Question = Question::new(
+    "SearchLibrary",
+    "search your library for a Plains card?",
+    "Put it onto the battlefield tapped, then shuffle",
+    "Search",
+    "Don't search",
+);
+
+/// "You may search your library for a Plains card, put it onto the battlefield tapped, then shuffle" (CR 701.23): asked first, and
+/// declining skips the search and the shuffle. Whether the player searched. Flagstones of Trokair, Cartographer's Hawk and Deep Gnome
+/// Terramancer print it.
+pub fn may_search_for_a_plains_tapped(g: &mut dyn Game, item: &StackItem) -> Result<bool, Suspend> {
+    let searches = ask_may_search(g, item.controller, item.object, &FETCH_PLAINS_TAPPED)?;
+    if searches {
+        find_to_battlefield(g, item.controller, item.object, select::PLAINS_CARD, true)?;
+    }
+    Ok(searches)
+}
+
 /// "Search your library for a basic land card, put it onto the battlefield [tapped], then shuffle" (CR 701.23): the search
 /// of a Ghost Quarter, a Prismatic Vista and a Lander token (Biotech Specialist), the player finding one or none.
 pub fn search_basic_land_to_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId, tapped: bool) -> Result<(), Suspend> {
@@ -438,6 +457,15 @@ pub fn may_search_basic_land_to_hand(g: &mut dyn Game, player: PlayerId, source:
         return Ok(());
     }
     search_basic_land_to_hand(g, player, source)
+}
+
+/// "You may search your library for up to [`count`] basic land cards, reveal them, put them into your hand, then shuffle" (CR 701.23):
+/// `ask` first, and declining skips the search and the shuffle. Land Tax and Yavimaya Elder print it.
+pub fn may_search_basic_lands_to_hand(g: &mut dyn Game, item: &StackItem, count: u32, ask: &'static Question) -> Result<(), Suspend> {
+    if ask_may_search(g, item.controller, item.object, ask)? {
+        find_to_hand(g, item.controller, item.object, select::basic_land_cards(select::up_to(count)), true)?;
+    }
+    Ok(())
 }
 
 /// "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then

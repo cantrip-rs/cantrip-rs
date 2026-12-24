@@ -324,6 +324,13 @@ pub const PERMANENT_CARD: Part = part(&(permanent_card as SelectFn), 0, "");
 /// "An artifact card". Tinker, Goblin Engineer, Inventors' Fair and Transmute Artifact search for it.
 pub const ARTIFACT: Part = part(&(artifact as SelectFn), 0, "");
 
+fn enchantment(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |card| q.chars(card).is(CardType::Enchantment))
+}
+
+/// "An enchantment" or "an enchantment card" (CR 303). Riptide Chimera returns one, Sterling Grove searches for one.
+pub const ENCHANTMENT: Part = part(&(enchantment as SelectFn), 0, "");
+
 /// "An artifact and/or creature card or permanent": one that is an artifact, a creature, or both (an artifact creature).
 /// Kayla's Reconstruction puts them onto the battlefield and Skyship Weatherlight searches for them.
 pub const ARTIFACT_OR_CREATURE: Part = part(&(artifact_or_creature as SelectFn), 0, "");
@@ -724,6 +731,18 @@ pub const fn forest_cards(count: Count) -> Selection {
 /// "A Forest card", which may be left unfound (CR 701.23b): Nature's Lore, Three Visits and Wood Elves search for it.
 pub const FOREST_CARD: Selection = forest_cards(up_to(1));
 
+const PLAINS: Part = subtype_card(Subtype::Plains);
+
+/// `count` Plains cards (CR 205.3i, 305.6): land cards with the subtype Plains, basic or not, the type read through the words of the
+/// text of the card that asks (CR 612.2). Boreas Charger searches for as many as a difference in lands.
+pub const fn plains_cards(count: Count) -> Selection {
+    Selection::of(count, &[PLAINS]).called("Plains")
+}
+
+/// "A Plains card", which may be left unfound (CR 701.23b): Flagstones of Trokair, Claim Jumper,
+/// Cartographer's Hawk and Deep Gnome Terramancer search for it.
+pub const PLAINS_CARD: Selection = plains_cards(up_to(1));
+
 /// "An Equipment card", which may be left unfound (CR 701.23b): Cloud, Midgar Mercenary and Honored Knight-Captain search for it.
 pub const EQUIPMENT_CARD: Selection = Selection::of(up_to(1), &[EQUIPMENT]).called("Equipment");
 
@@ -799,6 +818,10 @@ pub const fn instant_or_sorcery_cards(count: Count) -> Selection {
 pub const fn artifact_cards(count: Count) -> Selection {
     Selection::of(count, &[ARTIFACT]).called("artifact")
 }
+
+/// "An enchantment card", which may be left unfound (CR 701.23b): Zur the Enchanter (with mana value 3 or less) and Academy Rector
+/// search for it.
+pub const ENCHANTMENT_CARD: Selection = Selection::of(up_to(1), &[ENCHANTMENT]).called("enchantment");
 
 #[cfg(test)]
 mod name_set_tests {
