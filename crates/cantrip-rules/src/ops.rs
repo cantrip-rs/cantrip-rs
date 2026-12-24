@@ -5591,6 +5591,7 @@ impl DamageBatch {
         }
         // A concession may have changed a recipient or a prohibition. Judge all of them against the same state, before any of the
         // original life, counter or marked-damage results applies.
+        let mut changes = changes.into_iter().map(|(player, delta)| (player, delta, false)).collect(); // no result of damage is life paid
         retain_life_changes(cx, &mut changes);
         counters.retain_allowed(cx);
         DamageResults { changes, counters }
@@ -6170,11 +6171,11 @@ fn prepare_life_changes_of(cx: &mut Cx, player: PlayerId, changes: &[LifePart], 
 /// them causes (CR 120.3a): judged as `prepare_life_change` judges one change - a gain the player can't have, a loss they
 /// can't have or a life total that can't change is no result, before the effects and of what they leave (CR 119.7-8) - but
 /// replaced together, as results of one event (`replace::damage_life_results`, CR 616.1). What is left of each, in order,
-/// is added to `changes`; none of it is life paid.
-fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], changes: &mut Vec<(PlayerId, i32, bool)>) {
+/// is added to `changes`.
+fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], changes: &mut Vec<(PlayerId, i32)>) {
     let allowed = |cx: &Cx, amount: i32| amount != 0 && cx.s().in_game(player) && !blocked(cx, player, amount) && !life_total_cant_change(cx.s(), player);
     if !replace::possible(cx, None) {
-        changes.extend(results.iter().map(|&(amount, _)| amount as i32).filter(|&amount| allowed(cx, amount)).map(|amount| (player, amount, false)));
+        changes.extend(results.iter().map(|&(amount, _)| amount as i32).filter(|&amount| allowed(cx, amount)).map(|amount| (player, amount)));
         return;
     }
     let mut proposals: Vec<Proposal> = results.iter().filter_map(|&(amount, damage)| {
@@ -6183,7 +6184,7 @@ fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], c
     }).collect();
     replace::damage_life_results(cx, &mut proposals);
     changes.extend(proposals.into_iter().filter_map(|p| match p {
-        Proposal::LifeChange(l) if l.amount != 0 && cx.s().in_game(player) && !blocked(cx, player, l.amount) => Some((player, l.amount, false)),
+        Proposal::LifeChange(l) if l.amount != 0 && cx.s().in_game(player) && !blocked(cx, player, l.amount) => Some((player, l.amount)),
         _ => None,
     }));
 }
