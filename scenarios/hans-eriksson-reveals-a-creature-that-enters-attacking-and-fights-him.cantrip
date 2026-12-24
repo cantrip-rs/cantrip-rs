@@ -1,0 +1,67 @@
+# Hans Eriksson ({2}{R}{G}, 1/4) attacks on turn 3 and the top card is Hill Giant (3/3): it enters tapped and attacking
+# Bot2, the only thing to attack. When it has entered, a second ability makes it fight Hans (CR 603.12): Bot2 could respond
+# in between, when neither is damaged. Hans has 3 damage, the Giant 1, and Bot2 takes 1 + 3 in combat. On turn 5 the top
+# card, Island, goes to hand and nothing fights.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Hans Eriksson
+Mountain
+Mountain
+Mountain
+Mountain
+Forest
+Hill Giant
+Mountain
+Island
+Mountain
+Mountain
+Forest x12
+
+[Bot2 Deck]
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hans Eriksson.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hans Eriksson > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Hans Eriksson > Bot2; Hill Giant > Bot2
+? Bot1.Battlefield.Hill Giant.Tapped = true
+? Stack = Hans Eriksson
+? Bot1.Battlefield.Hans Eriksson.Damage = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hans Eriksson.Damage = 3
+? Bot1.Battlefield.Hill Giant.Damage = 1
+? Step = Attackers
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Hand.Count = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hans Eriksson > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Island.Colors =
+? Stack.Count = 0
+? Bot1.Battlefield.Hans Eriksson.Damage = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 7
