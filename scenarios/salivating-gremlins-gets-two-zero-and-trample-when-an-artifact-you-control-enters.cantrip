@@ -1,0 +1,67 @@
+# Salivating Gremlins (2/3, {2}{R}): +2/+0 and trample until end of turn when an artifact you control enters. Its three mana comes from three
+# Moxes cast first on turn 1. Bot2's Mox Emerald on turn 2 does not pump it; Bot1's Darksteel Relic on turn 3 makes it 4/3 with trample,
+# and on turn 5 it is 2/3 with no trample.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Salivating Gremlins
+Darksteel Relic
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Salivating Gremlins.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Salivating Gremlins.Power = 2
+? Bot1.Battlefield.Salivating Gremlins.Toughness = 3
+? Bot1.Battlefield.Salivating Gremlins.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Salivating Gremlins.Power = 2
+? Bot1.Battlefield.Salivating Gremlins.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Salivating Gremlins.Power = 4
+? Bot1.Battlefield.Salivating Gremlins.Toughness = 3
+? Bot1.Battlefield.Salivating Gremlins.Keywords = Trample
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Salivating Gremlins.Power = 2
+Bot1.Battlefield.Salivating Gremlins.Toughness = 3
+Bot1.Battlefield.Salivating Gremlins.Keywords = (absent)

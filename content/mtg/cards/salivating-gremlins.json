@@ -1,0 +1,8 @@
+{
+  "name": "Salivating Gremlins",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Gremlin",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever an artifact you control enters, this creature gets +2/+0 and gains trample until end of turn."
+}
