@@ -1,0 +1,44 @@
+# Alaborn Cavalier's trigger targets Bot2's Elvish Mystic, and Bot2 taps the Mystic for mana before it resolves. Tapping a tapped creature
+# does nothing (CR 701.26a), so Bot1 is not asked.
+
+[Bot1 Deck]
+Alaborn Cavalier
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alaborn Cavalier.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Alaborn Cavalier > Bot2)
+Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Elvish Mystic.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Elvish Mystic.Tapped = true
+Bot2.Life = 18
