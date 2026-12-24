@@ -1,0 +1,48 @@
+# Bottle Golems blocks Bot2's Memnite and survives it (3 toughness, 1 damage), so its death trigger never happens: Bot1 stays at 20, the Memnite dies, and nothing is on the stack.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Bottle Golems
+Forest x17
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bottle Golems.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Bottle Golems > Memnite)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Bottle Golems.Power = 3
