@@ -1,0 +1,39 @@
+# Mishra, Artificer Prodigy: "Whenever you cast an artifact spell, you may search your graveyard, hand, and/or library for a card with
+# the same name as that spell and put it onto the battlefield. If you search your library this way, shuffle." Bot1 casts Mishra with
+# three Black Lotus, then an Ornithopter; the library's Ornithopter is found when Bot1 chooses to search the library too, so it enters
+# the battlefield and the library is shuffled (Shuffles 1).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mishra, Artificer Prodigy
+Ornithopter
+Plains
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mishra, Artificer Prodigy.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 20
+Bot1.Shuffles = 1
+Bot2.Life = 20
