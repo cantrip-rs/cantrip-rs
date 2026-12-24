@@ -1973,6 +1973,15 @@ pub fn an_opponent_casts_a_noncreature_spell(q: &dyn Query, me: &Asker, event: &
     }
 }
 
+/// "Whenever an opponent casts a [color] spell" (CR 603.2, 601.2i, 105.2): `an_opponent_casts_a_spell` of a spell that has the
+/// color as it stands on the stack once cast, among others or alone. `COLOR` is a `Color` as `u8`, a word of this permanent's own
+/// text (CR 612.2). The trigger is about the player who cast it ("that player", `StackItem::subject`). Warmth (red) and
+/// Leshrac's Sigil (green) print it.
+pub fn an_opponent_casts_a_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    a_player_casts_a_spell_of_color::<COLOR>(q, me, event)?;
+    an_opponent_casts_a_spell(q, me, event)
+}
+
 /// "Whenever a player casts a spell, if it's not their turn" (CR 601.2i, 603.2, 603.4): any player's spell cast (not a copy,
 /// CR 707.10), the ability's controller included, judged by whose turn it is as it is cast. The condition is the intervening
 /// "if" (CR 603.4); a turn cannot change while the ability waits on the stack, so the check as it resolves (CR 603.4) holds
