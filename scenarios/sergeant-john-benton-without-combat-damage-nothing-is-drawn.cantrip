@@ -1,0 +1,32 @@
+# Sergeant John Benton: the draw is on combat damage dealt to a player, so a turn in which it does not attack draws nothing.
+# Bot1 casts it on turn 1 with Black Lotus and a Mox and passes through combat without attacking. Bot1 keeps its 4 Islands (library
+# 12) and Bot2 stays at 20. On turn 2 Bot2 draws its first card (8 in hand) and Bot1 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sergeant John Benton
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sergeant John Benton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
+Bot2.Hand.Count = 8

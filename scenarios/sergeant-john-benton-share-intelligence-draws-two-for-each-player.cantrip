@@ -1,0 +1,35 @@
+# Sergeant John Benton (2/4 trample haste, {1}{G}{W}): "whenever this creature deals combat damage to a player, you and that
+# player each draw that many cards" (CR 510.2, 121.1). Bot1 pays {1}{G}{W} on turn 1 with Black Lotus (green) and Mox Pearl. Haste lets
+# it attack at once: 2 damage to Bot2 (20 -> 18), so Bot1 and Bot2 each draw two. Bot1 starts with 4 Islands in hand -> 6; the
+# library 12 -> 10. Bot2 starts with 7 and draws 2 -> 9 (it does not discard: cleanup is on Bot1's turn).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sergeant John Benton
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sergeant John Benton.Cast
+Bot1.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Sergeant John Benton > Bot2)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 10
+Bot2.Hand.Count = 9
