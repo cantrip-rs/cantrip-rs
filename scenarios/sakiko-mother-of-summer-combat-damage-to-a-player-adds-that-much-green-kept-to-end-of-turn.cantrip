@@ -1,0 +1,49 @@
+# Sakiko, Mother of Summer: "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn,
+# you don't lose this mana as steps and phases end." (CR 510.2, 603.2, 106.1, 500.5). Sakiko is cast on turn 1 with six Gleemox
+# and attacks Bot2 on turn 3, unblocked: 3 combat damage, so three green mana, kept until the end of the turn and gone at Bot2's upkeep.
+
+[Bot1 Deck]
+Gleemox x6
+Sakiko, Mother of Summer
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sakiko, Mother of Summer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sakiko, Mother of Summer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Mana = {G}{G}{G} lasting {G}{G}{G}
+[T3 Bot1.End]
+? Bot1.Mana = {G}{G}{G} lasting {G}{G}{G}
+[T4 Bot2.Upkeep]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 17
+Bot1.Mana =

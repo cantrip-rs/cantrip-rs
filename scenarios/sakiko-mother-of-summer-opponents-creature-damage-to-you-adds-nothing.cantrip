@@ -1,0 +1,58 @@
+# Sakiko, Mother of Summer: "Whenever a creature you control deals combat damage to a player, add that much {G}." (CR 603.2.)
+# Bot1 attacks with Sakiko on turn 3 (unblocked, three green kept to the end of the turn, gone at cleanup). On turn 4 Bot2's Memnite
+# attacks Bot1: it is not a creature Bot1 controls, so no trigger and no green mana for Bot1; Bot1 takes 1 (life 19).
+
+[Bot1 Deck]
+Gleemox x6
+Sakiko, Mother of Summer
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sakiko, Mother of Summer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sakiko, Mother of Summer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+? Bot1.Mana = {G}{G}{G} lasting {G}{G}{G}
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 19
+Bot1.Mana =
+Bot2.Life = 17
