@@ -1,0 +1,104 @@
+# Quest for the Nihil Stone: "you may have that player lose 5 life" (CR 119.3, 118.12). The same board as the drain scenario: two
+# discards on turn 1 with both "may"s accepted (two counters), and Bot2's hand empty at its turn-5 upkeep. Bot1 declines the drain,
+# so Bot2 stays at 20 and the two counters stay.
+
+[Bot1 Deck]
+Quest for the Nihil Stone
+Mind Twist
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Quest for the Nihil Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mind Twist.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Quest for the Nihil Stone.Counters.Quest = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T5 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot2.Life = 20
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield.Quest for the Nihil Stone.Counters.Quest = 2
+Stack.Count = 0
