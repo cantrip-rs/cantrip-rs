@@ -1,0 +1,50 @@
+# Bot2 kills Bot1's Llanowar Elves in response to the entwined spell: that mode does nothing and the Ornithopter is
+# still copied (CR 608.2b).
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Black Lotus
+Black Lotus
+Mirage Mockery
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirage Mockery.Cast
+Bot1.Modes(Entwine {2}{U})
+Bot1.Modes(1; 2)
+Bot1.Target(Ornithopter)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Ornithopter; Ornithopter
+Bot1.Graveyard = Mirage Mockery; Llanowar Elves; Black Lotus; Black Lotus
