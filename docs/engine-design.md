@@ -1749,7 +1749,8 @@ life instead", "that player loses that much life instead") are `ReplacementKind:
 119.7) and ordered by the player whose life it is (CR 616.1, `RequestKind::ChooseReplacement`'s `life`, which the host words as
 "You would gain 3 life"). Each is judged again on the event as the one before left it (CR 616.1f), so a gain turned into a loss
 meets the effects on losing life; an amount left at zero is no event (CR 119.10). The `LifeChange` event records the life that
-actually changed, so the history's `life_gained`/`life_lost` count it. Damage is replaced as damage before its life
+actually changed, so the history's `life_gained`/`life_lost` count it. Its `paid` says the life was paid (CR 119.4), for "whenever
+you pay life" (Font of Agonies). Damage is replaced as damage before its life
 results are prepared; the life lost to it is a distinct result of the same simultaneous event (Bloodletter of Aclazotz
 doubles the loss, not the damage nor its lifelink). Lifelink is one gain
 per source of a simultaneous damage event, however many recipients (`ops::DamageBatch`, CR 120.3f and Angel of Vitality's

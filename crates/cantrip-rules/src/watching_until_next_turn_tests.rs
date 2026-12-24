@@ -213,7 +213,7 @@ fn one_creature_watched_twice_triggers_twice() {
     let watched = put(&mut g, &BODY, YOU);
     watch(&mut g, source, YOU, &[watched]);
     // The second resolution comes later in the game's history.
-    cx(&mut g).record(Event::LifeChange { player: YOU, delta: 0 });
+    cx(&mut g).record(Event::LifeChange { player: YOU, delta: 0, paid: false });
     watch(&mut g, source, YOU, &[watched]);
     assert_eq!(g.state.delayed.len(), 2);
     assert_ne!(g.state.delayed[0].since, g.state.delayed[1].since);

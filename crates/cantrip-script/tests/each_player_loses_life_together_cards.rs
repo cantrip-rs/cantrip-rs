@@ -277,7 +277,7 @@ fn bot2_loses_5_then_exchange_with_bot2(g: &mut dyn Rules, item: &StackItem) -> 
 /// Any loss of life, or a gain by anyone but Bot1 (whose own gains, the witness's, it does not watch).
 fn a_loss_or_anothers_gain(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta } if *delta < 0 || *player != PlayerId(0) => Fired::PLAIN,
+        Event::LifeChange { player, delta, .. } if *delta < 0 || *player != PlayerId(0) => Fired::PLAIN,
         _ => None,
     }
 }

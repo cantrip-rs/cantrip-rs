@@ -565,7 +565,7 @@ pub fn a_player_draws_a_card(_: &dyn Query, _: &Asker, event: &Event) -> Option<
 /// much"): the trigger's `data[0]` is the life gained.
 pub fn you_gain_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta } if *delta > 0 && *player == me.controller => {
+        Event::LifeChange { player, delta, .. } if *delta > 0 && *player == me.controller => {
             Some(Fired { subject: Target::None, data: [*delta as u32, 0] })
         }
         _ => None,
@@ -600,7 +600,7 @@ pub fn you_get_energy(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
 /// and read the amount ("that many", "for each 1 life you lost"): the trigger's `data[0]` is the life lost.
 pub fn you_lose_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta } if *delta < 0 && *player == me.controller => {
+        Event::LifeChange { player, delta, .. } if *delta < 0 && *player == me.controller => {
             Some(Fired { subject: Target::None, data: [delta.unsigned_abs(), 0] })
         }
         _ => None,
@@ -612,7 +612,7 @@ pub fn you_lose_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> 
 /// or loss "for each" thing is one event, so one trigger (the ruling). Wax-Wane Witness and Moonstone Harbinger print it.
 pub fn you_gain_or_lose_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta } if *delta != 0 && *player == me.controller => {
+        Event::LifeChange { player, delta, .. } if *delta != 0 && *player == me.controller => {
             Some(Fired { subject: Target::None, data: [delta.unsigned_abs(), 0] })
         }
         _ => None,
@@ -1372,7 +1372,7 @@ pub fn you_attack_with_total_power_at_least<const N: i32>(q: &dyn Query, me: &As
 /// (Cat Collector's "during each of your turns").
 pub fn you_gain_life_for_the_first_time_each_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta } if *delta > 0 && *player == me.controller && q.history().life_gained(me.controller) == 0 => Fired::PLAIN,
+        Event::LifeChange { player, delta, .. } if *delta > 0 && *player == me.controller && q.history().life_gained(me.controller) == 0 => Fired::PLAIN,
         _ => None,
     }
 }
@@ -3514,7 +3514,7 @@ pub fn you_attack_with_a_creature_of_subtype<const SUBTYPE: u16>(q: &dyn Query, 
 /// trigger carries how much was lost. Bloodthirsty Conqueror and Kefka, Ruler of Ruin (on its controller's turn) print it.
 pub fn opponent_loses_life(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta } if *delta < 0 && q.state().opponents(me.controller).any(|p| p == *player) => {
+        Event::LifeChange { player, delta, .. } if *delta < 0 && q.state().opponents(me.controller).any(|p| p == *player) => {
             Some(Fired { subject: Target::Player(*player), data: [delta.unsigned_abs(), 0] })
         }
         _ => None,

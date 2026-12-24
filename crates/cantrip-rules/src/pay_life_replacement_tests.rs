@@ -107,3 +107,35 @@ fn a_replacement_judges_whose_payment_it_is() {
     ops::pay_life(&mut cx(&mut g), THEM, 5);
     assert_eq!(g.state.player(THEM).life, 15, "another player's payment is not this replacement's");
 }
+
+/// Each life change announced so far: whose, how much, and whether the life was paid.
+fn announced(g: &RulesGame) -> Vec<(PlayerId, i32, bool)> {
+    g.log.iter().filter_map(|r| if let Event::LifeChange { player, delta, paid } = r.event { Some((player, delta, paid)) } else { None }).collect()
+}
+#[test]
+fn the_event_of_life_a_cost_or_an_instruction_pays_says_so() {
+    let mut g = board(); let source = put(&mut g, &PAYER, YOU, Zone::BATTLEFIELD);
+    let a = AbilityRef { card: g.cards.id_of(&PAYER), index: 0 };
+    activate(&mut cx(&mut g), YOU, source, a, 0, &[], None, None, None).unwrap();
+    ops::pay_life(&mut cx(&mut g), THEM, 5);
+    assert_eq!(announced(&g), [(YOU, -2, true), (THEM, -5, true)]);
+}
+#[test]
+fn the_event_of_life_paid_beside_a_destruction_says_so() {
+    let mut g = board(); let source = put(&mut g, &PAYER, THEM, Zone::BATTLEFIELD);
+    let spared = put(&mut g, &PAYER, YOU, Zone::BATTLEFIELD);
+    let lost = put(&mut g, &PAYER, YOU, Zone::BATTLEFIELD);
+    ops::pay_life_with_permanents(&mut cx(&mut g), source, &[spared, lost], &[(YOU, 1, spared)]);
+    assert_eq!(announced(&g), [(YOU, -1, true)], "with a permanent destroyed at the same time");
+    ops::pay_life_with_permanents(&mut cx(&mut g), source, &[spared], &[(YOU, 1, spared)]);
+    assert_eq!(announced(&g)[1..], [(YOU, -1, true)], "and with none");
+}
+#[test]
+fn the_event_of_life_lost_or_gained_otherwise_does_not() {
+    let mut g = board(); let source = put(&mut g, &PAYER, THEM, Zone::BATTLEFIELD);
+    ops::change_life(&mut cx(&mut g), YOU, 4);
+    cx(&mut g).lose_life(YOU, 3);
+    cx(&mut g).lose_life_together(&[(YOU, 1), (THEM, 1)]);
+    cx(&mut g).damage(source, Target::Player(YOU), 2);
+    assert_eq!(announced(&g), [(YOU, 4, false), (YOU, -3, false), (YOU, -1, false), (THEM, -1, false), (YOU, -2, false)]);
+}
