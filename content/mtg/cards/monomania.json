@@ -1,0 +1,6 @@
+{
+  "name": "Monomania",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player chooses a card in their hand and discards the rest."
+}
