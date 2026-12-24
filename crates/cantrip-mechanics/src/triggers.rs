@@ -1496,6 +1496,16 @@ pub const fn cycling(mana: ManaCost, text: &'static str) -> AbilityDef {
         .cycling()
 }
 
+/// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2): once for each creature of yours that becomes blocked, however
+/// many creatures block it, that creature the subject; with `once_per_batch`, "whenever one or more creatures you control become
+/// blocked" (CR 603.2c). Hezrou, Norin, Swift Survivalist and Neyith of the Dire Hunt print it.
+pub fn creature_you_control_becomes_blocked(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameBlocked { attacker } if q.controller(*attacker) == me.controller => Fired::about(Target::Object(*attacker)),
+        _ => None,
+    }
+}
+
 /// Whether the creature declared as an attacker is the only one (CR 506.5: "a creature attacks alone if it's the only creature
 /// declared as an attacker during the declare attackers step").
 fn attacks_alone(q: &dyn Query) -> bool {
