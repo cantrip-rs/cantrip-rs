@@ -992,15 +992,12 @@ fn announced_twobrids(cost: ManaCost, reach: &ManaCost, generic: bool) -> Vec<Ma
             .flat_map(|now| {
                 let taken = k.min(room_for(&now, reach, m));
                 let mut first = now;
-                first.twobrid[c] -= taken;
-                first.symbols[m as usize] += taken;
+                first.announce_twobrids(c, taken, 0);
                 let mut ways = vec![first];
                 if generic {
                     for as_color in (0..=k).rev() {
                         let mut way = now;
-                        way.twobrid[c] = 0;
-                        way.symbols[m as usize] += as_color;
-                        way.add_generic(2 * (k - as_color));
+                        way.announce_twobrids(c, as_color, k - as_color);
                         if way != first {
                             ways.push(way);
                         }
@@ -1617,6 +1614,23 @@ mod tests {
         // Avatar Aang's {W}{U}{B}{R}{G}, which takes generic mana where a color is missing: Spectral Procession's
         // {2/W}{2/W}{2/W} announced {4}{W} is free.
         assert!(totals("{2/W}{2/W}{2/W}", &mana("{W}{U}{B}{R}{G}"), &none).contains(&"{0}".to_string()));
+    }
+
+    /// CR 118.7a, 601.2f: "its mana cost reduced by {2}" takes {2} off what {2/R}{2/R}{2/R} is announced as, before a tax of {1} is
+    /// added, which it never reaches, and another effect's reduction off the whole total.
+    #[test]
+    fn what_a_reduced_cost_has_left_comes_off_its_monocolored_hybrid_symbols_only() {
+        let reduced_by_two = mana("{2/R}{2/R}{2/R}").reduced_by_generic(2).0;
+        let taxed = reduced_by_two.plus(&mana("{1}"));
+        let after = |cost: &ManaCost, less: &str| {
+            let less = mana(less);
+            let mut out: Vec<String> = announcements(cost, &less, &[0; 5]).into_iter().filter(|c| c.twobrid == [0; 5]).map(|c| reduced(c, &less, &[0; 5], 0).to_string()).collect();
+            out.sort();
+            out.dedup();
+            out
+        };
+        assert_eq!(after(&reduced_by_two, "{1}"), ["{1}{R}", "{3}", "{R}{R}", "{R}{R}{R}"]);
+        assert_eq!(after(&taxed, "{1}"), ["{2}{R}", "{4}", "{R}{R}", "{R}{R}{R}"]);
     }
 
     #[test]

@@ -1963,7 +1963,9 @@ too, asked of the permanent with its controller as "you", and not while the perm
 it has left (CR 113.7a), and a granted cost is read for the face being cast (a Room's door, CR 709.3a). A grant's
 `less` ("its mana cost reduced by {4}") is part of what the cost is (`reduced_by`): it takes the cost's generic mana, never
 colored, before anything increases it (CR 601.2f), and what is left of it comes off what an {X} adds once X is announced
-(`CastTerms::less`, CR 118.7a); the spell's mana value is unchanged. The battlefield is
+(`CastTerms::less`, CR 118.7a), or off its monocolored hybrid symbols announced as {2}, which the cost carries itself
+(`ManaCost::less`, and `less_on` for the symbols it reaches), so the offer, the advice and the payment, which all announce
+such a symbol by `ManaCost::announce_twobrids`, come to the same total; the spell's mana value is unchanged. The battlefield is
 searched on every draw a player makes after the first turn begins, before the history is asked whether it is the first.
 The question is the drawing player's alone (`Session::held` and `poses_as_stop` in the host): the other seats are shown them
 as if stopped in their draw step, or still answering the question before (docs/host-protocol.md, "A question nobody else may

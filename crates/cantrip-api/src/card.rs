@@ -2891,11 +2891,11 @@ impl Miracle {
 }
 
 /// A cost reduced by `less` generic mana (CR 118.7a): its generic mana comes off first, never below nothing, and colored mana
-/// never; what is left of the reduction is taken off what an {X} in the cost adds once X is announced, and is 0 for a cost
-/// with no {X}. The mana value of the spell is not changed (CR 202.3).
+/// never; what is left of the reduction is taken off what its monocolored hybrid symbols announced as {2} become, which the
+/// cost itself keeps (`ManaCost::less`), or off what an {X} in the cost adds once X is announced, which is given beside it and
+/// is 0 for a cost with no {X}. The mana value of the spell is not changed (CR 202.3).
 pub fn reduced_by(cost: ManaCost, less: u32) -> (ManaCost, u32) {
-    let off = less.min(cost.generic);
-    (ManaCost { generic: cost.generic - off, ..cost }, if cost.x > 0 { less - off } else { 0 })
+    cost.reduced_by_generic(less)
 }
 
 /// A named miracle ability's cost (CR 702.94a) for casting `face` of its card, reduced as its grant says, read from the card
