@@ -4739,7 +4739,7 @@ pub fn set_first_target_base_pt<const P: i32, const T: i32>(g: &mut dyn Game, it
 /// 613.1d, 613.4b, 611.2a): the first target, if still legal, gets the artifact and creature types added to what it is (a land stays
 /// a land) and a layer 7b setting effect, so counters and pumps count on top and a later setting effect overrides it by timestamp.
 /// The two parts are one instruction. Whether there was a target to do it to is returned, for a spell whose later sentences
-/// do nothing without one. Mind Transfer Protocol and Behind the Mask print it.
+/// do nothing without one. Mind Transfer Protocol, Behind the Mask and Yotia Declares War print it.
 pub fn first_target_becomes_artifact_creature_with_base_pt(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32) -> bool {
     let Some(permanent) = crate::targets::object(g, item, 0) else { return false };
     instruction(g, |g| {
