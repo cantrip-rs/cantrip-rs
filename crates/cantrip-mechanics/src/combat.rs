@@ -83,6 +83,13 @@ pub fn this_must_be_blocked_if_able(_: &dyn Query, source: ObjectId, attacker: O
     attacker == source
 }
 
+/// "All creatures able to block this creature do so" (CR 509.1c) as a `CardDef::block_requirements` entry: a requirement on every
+/// creature able to block this one as it attacks, where `this_must_be_blocked_if_able` is content with one blocker. A creature that
+/// can't block it (CR 509.1b) is required nothing, which the core judges. Golgari Decoy and Nath's Elite print it.
+pub fn all_creatures_able_to_block_this_do_so(_: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
+    attacker == source
+}
+
 /// "All creatures able to block target creature this turn do so" (CR 509.1c, 611.2c): a rule of the game about every creature there
 /// is as blockers are declared, not a characteristic of the ones there as the spell resolves, so one that enters, untaps or becomes
 /// a creature later in the turn is taken in; one not able to block the target (tapped, or without reach when it flies) is
