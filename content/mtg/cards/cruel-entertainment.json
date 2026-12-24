@@ -1,0 +1,6 @@
+{
+  "name": "Cruel Entertainment",
+  "manaCost": "{6}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose target player and another target player. The first player controls the second player during the second player's next turn, and the second player controls the first player during the first player's next turn."
+}
