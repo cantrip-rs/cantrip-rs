@@ -786,6 +786,10 @@ fn creature_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> 
     matches!(t, Target::Object(id) if controlled_by_slot_opponent(q, id) && q.chars(id).is(CardType::Creature))
 }
 
+/// "Target creature of an opponent's choice they control" (CR 115.1, 601.7a, 602.3a): the opponent who chooses the target chooses a
+/// creature they control, and the target is judged as theirs again as it resolves. Preacher, Evangelize and Magus of the Arena print it.
+pub const CREATURE_OF_AN_OPPONENTS_CHOICE_THEY_CONTROL: TargetSpec = target(creature_the_slots_opponent_controls).of_an_opponents_choice();
+
 /// "For each opponent, ... up to one target creature that player controls" (CR 601.2c, 115.1, 115.1d): a slot for each
 /// opponent, in seat order, of a creature that opponent controls, none chosen allowed. A card words its own prompt with
 /// `.labelled(..)`. Tri-Sentinel, Act of Vengeance, Hapatra, the Desert Frost and In the Darkness Bind Them print it.
@@ -1012,6 +1016,13 @@ pub const CREATURE_WITHOUT_FLYING_ATTACKING_YOU: TargetSpec = target(creature_wi
 /// "Target creature with flying" (CR 115.1, 702.9), read from its computed characteristics. Bow of Nylea, Pawpatch
 /// Formation, Glorious Decay, Warg Tactics, Konstrari Charm and Storm Elemental print it.
 pub const CREATURE_WITH_FLYING: TargetSpec = target(creature_with_flying_filter);
+
+fn creature_with_flying_an_opponent_controls_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_with_flying_filter(q, asker, t) && (CREATURE_AN_OPPONENT_CONTROLS.filter)(q, asker, t)
+}
+/// "Target creature with flying an opponent controls" (CR 115.1, 702.9): flying as the layers give it now. Chainweb Aracnir and
+/// Sharpshooter Elf print it.
+pub const CREATURE_WITH_FLYING_AN_OPPONENT_CONTROLS: TargetSpec = target(creature_with_flying_an_opponent_controls_filter);
 
 /// The filter of `ARTIFACT_ENCHANTMENT_OR_CREATURE_WITH_FLYING`, for a slot that is "up to one" of them.
 pub fn artifact_enchantment_or_creature_with_flying_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {

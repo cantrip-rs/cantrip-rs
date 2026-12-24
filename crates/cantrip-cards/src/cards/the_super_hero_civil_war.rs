@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::fight::targets_fight;
+use cantrip_mechanics::fight;
 use cantrip_mechanics::{effects, select, targets};
 use cantrip_oracle as oracle;
 
@@ -13,13 +13,6 @@ fn steal(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// III: "Target creature you control fights up to one other target creature" (CR 701.14a). If either is an illegal target as
-/// it resolves, neither fights (CR 701.14b, 608.2b).
-fn fight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    targets_fight(g, item, 0, 1);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, steal, "I \u{2014} Gain control of up to two target creatures with total mana value 6 or less for as long as this Saga remains on the battlefield.")
@@ -27,7 +20,7 @@ pub static CARD: CardDef = CardDef {
                 .together(select::total_mana_value_at_most(6))
                 .labelled("Creatures to gain control of")]),
         chapter(2, effects::creatures_you_control_get_and_gain::<1, 1, { Keywords::of(&[Keyword::Vigilance]).0 }>, "II \u{2014} Creatures you control get +1/+1 and gain vigilance until end of turn."),
-        chapter(3, fight, "III \u{2014} Target creature you control fights up to one other target creature.")
+        chapter(3, fight::first_target_fights_second, "III \u{2014} Target creature you control fights up to one other target creature.")
             .targets(&[targets::CREATURE_YOU_CONTROL, targets::CREATURE_OTHER_THAN_THOSE_CHOSEN.optional()]),
     ],
     ..oracle::THE_SUPER_HERO_CIVIL_WAR

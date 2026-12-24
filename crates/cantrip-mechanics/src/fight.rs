@@ -15,6 +15,23 @@ pub fn targets_fight(g: &mut dyn Game, item: &StackItem, first: usize, second: u
     }
 }
 
+/// "[Target creature] fights [target creature]" (CR 701.14a-b, 608.2b) as a whole effect: `targets_fight` of the first target and
+/// the second, which fight only if both are still legal targets. Ulvenwald Tracker, Bushwhack and Epic Fight print it.
+pub fn first_target_fights_second(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    targets_fight(g, item, 0, 1);
+    Ok(())
+}
+
+/// "That creature fights [up to one] target creature" (CR 701.14a-b, 608.2b) as a whole effect: the creature the trigger is about
+/// (`StackItem::subject`) fights the ability's first target, if one was chosen and is still legal; the fight does nothing unless
+/// both are still creatures on the battlefield. Gruul Ragebeast and Curse of the Werefox (its reflexive trigger) print it.
+pub fn that_creature_fights_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let (Target::Object(creature), Some(prey)) = (item.subject, targets::object(g, item, 0)) {
+        g.fight(creature, prey);
+    }
+    Ok(())
+}
+
 /// "[This creature] fights up to one [other] target creature" (CR 701.14a-b, 608.2b) as a whole effect: the ability's first target,
 /// if one was chosen and is still legal as it resolves, fights the source; the fight does nothing unless both are still creatures
 /// on the battlefield (a source that left and came back is a new object, CR 400.7). Mind Meanderer, Wolverine, Fierce Fighter,
@@ -157,7 +174,8 @@ pub fn first_target_bites_second(g: &mut dyn Game, item: &StackItem) -> Result<(
 /// "This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature"
 /// (CR 120.3, 608.2c, 608.2h): `bite` each way, one after the other, so the target's power is read after the first damage. A
 /// source that has left the battlefield still deals its damage, with the power it last had (CR 113.7a), and an illegal target neither
-/// deals nor is dealt any (CR 608.2b; the rulings of 2004-10-04). Karplusan Yeti, Gargantuan Gorilla and Stalking Yeti print it.
+/// deals nor is dealt any (CR 608.2b; the rulings of 2004-10-04). Karplusan Yeti, Gargantuan Gorilla, Stalking Yeti, Cyclops Gladiator (if its controller
+/// chooses to) and Durkwood Tracker (only while it is on the battlefield) print it.
 pub fn this_and_first_target_bite_each_other(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
     bite(g, item.object, target);
@@ -212,3 +230,13 @@ pub fn deals_damage_equal_to_its_power_to_each_other_creature(g: &mut dyn Game, 
         .collect();
     g.damage_together(&hits);
 }
+
+fn power_of_this(q: &dyn Query, asker: &Asker, _x: u32) -> u32 {
+    damage_equal_to_power(q, asker.source)
+}
+
+/// "[This creature] deals damage equal to its power divided as you choose among [targets]" (CR 601.2d, 603.3d): the total is the
+/// source's power as the ability is announced, or as it last was on the battlefield if it has left by then (CR 113.7a, 608.2h). It is
+/// locked in there, whatever the power is later; no power, or a negative one, divides nothing (CR 107.1b). Living Inferno and Orca,
+/// Siege Demon print it.
+pub const POWER_OF_THIS_DIVIDED: Divide = Divide { total: TargetSpec::COUNTED, reads: Some(power_of_this) };
