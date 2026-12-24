@@ -1,0 +1,12 @@
+{
+  "name": "Demon of Catastrophes",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nFlying, trample",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
