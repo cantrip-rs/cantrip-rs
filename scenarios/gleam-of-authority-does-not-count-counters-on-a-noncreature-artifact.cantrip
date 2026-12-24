@@ -1,0 +1,59 @@
+# Only counters on creatures count for Gleam of Authority. Ozolith, the Shattered Spire puts two +1/+1 counters on Sol
+# Ring, no creature: Ornithopter, which Gleam enchants, stays 0/2, with vigilance.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Sol Ring
+Ornithopter
+Ozolith, the Shattered Spire
+Gleam of Authority
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ozolith, the Shattered Spire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gleam of Authority.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ozolith, the Shattered Spire.Activate(Sol Ring; Ability: Put a +1/+1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = 2
+Turn = 3
