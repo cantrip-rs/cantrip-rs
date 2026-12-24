@@ -1,0 +1,34 @@
+# Love Song of Night and Day read ahead choosing chapter I with three players: "You and target opponent each draw two cards."
+# Bot1 may not target itself, and targets Bot3: Bot1 and Bot3 draw two, and Bot2 draws none. With three
+# players Bot1 also draws on turn 1 (CR 103.8c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Love Song of Night and Day
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Love Song of Night and Day.Cast
+Bot1.Number(1)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 9

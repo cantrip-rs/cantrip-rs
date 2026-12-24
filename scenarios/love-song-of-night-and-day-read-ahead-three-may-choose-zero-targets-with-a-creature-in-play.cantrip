@@ -1,0 +1,53 @@
+# Love Song of Night and Day read ahead choosing chapter III with a creature in play: "up to two target creatures" (CR 601.2c) lets Bot1
+# choose zero targets, so Bot1 chooses none and Border Guard gets no counter. The Saga is sacrificed after chapter III (CR 715.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Border Guard
+Love Song of Night and Day
+Forest
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Border Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Love Song of Night and Day.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Border Guard.Power = 1
+Bot1.Battlefield.Border Guard.Toughness = 4
+Bot1.Graveyard = Love Song of Night and Day
