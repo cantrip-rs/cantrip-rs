@@ -1,0 +1,47 @@
+# Gustcloak Sentinel attacks and Bot2's Delighted Halfling blocks it: Bot1 declines the "you may", so the Sentinel stays tapped and in combat, and the Halfling's one damage does not kill the 3/3 (CR 509.3c, 510.2).
+[Bot1 Deck]
+Gustcloak Sentinel
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Delighted Halfling
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Delighted Halfling.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gustcloak Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gustcloak Sentinel > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Delighted Halfling > Gustcloak Sentinel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Gustcloak Sentinel.Tapped = true
+[T6 Bot2.Main1]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Gustcloak Sentinel.Tapped = true
