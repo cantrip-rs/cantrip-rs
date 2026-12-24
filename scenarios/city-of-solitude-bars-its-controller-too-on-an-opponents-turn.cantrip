@@ -1,0 +1,39 @@
+# City of Solitude restricts its controller as well: "Players" includes Bot1 (CR 101.2). Mox Ruby, cast on turn 1 and never
+# tapped, makes {R} on Bot2's turn 2, where Bot1's own Shock is refused; on Bot1's turn 3 the same Shock is cast and resolves.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Emerald
+Black Lotus
+City of Solitude
+Shock
+Forest x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.City of Solitude.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Hand.Shock.Cast(Bot2)
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 18

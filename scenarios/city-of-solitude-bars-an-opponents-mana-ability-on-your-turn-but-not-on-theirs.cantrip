@@ -1,0 +1,42 @@
+# City of Solitude bars an opponent's activated abilities on your turn too, mana abilities included (CR 602.5, 605.1). Bot2 casts
+# Mox Pearl on turn 2; on Bot1's turn 3 its activation is refused, and on Bot2's turn 4 the same mox makes {W}, checked in the same
+# step before it empties.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+City of Solitude
+Forest x16
+
+[Bot2 Deck]
+Mox Pearl
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.City of Solitude.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot2.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+? Bot2.Mana = {W}
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
