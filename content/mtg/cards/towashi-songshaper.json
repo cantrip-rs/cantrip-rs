@@ -1,0 +1,8 @@
+{
+  "name": "Towashi Songshaper",
+  "manaCost": "{1}{R}",
+  "type": "Artifact Creature — Human Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another artifact you control enters, this creature gets +1/+0 until end of turn."
+}
