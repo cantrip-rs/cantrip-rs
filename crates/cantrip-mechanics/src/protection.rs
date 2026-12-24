@@ -20,6 +20,29 @@ fn from_each_opponent_apply(view: &dyn LayerQuery, source: ObjectId, chars: &mut
     }
 }
 
+/// "This has protection as long as [a card in exile] has protection": every protection `card` has, whatever it is from (CR 702.16a),
+/// added to `chars` in layer 6. Protection from anything but colors is printed as a static ability, which no layer applies to a card
+/// that is not on the battlefield, so the printed ones are applied here. A new kind of protection in `Chars` is added here, once.
+/// Death-Mask Duplicant and Wretched Bonemass (Altar of the Wretched) print it.
+pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &mut Chars) {
+    let mut theirs = view.chars(card);
+    for printed in view.cards().get(view.text_of(card)).statics.iter().filter(|s| s.text.starts_with("Protection from")) {
+        (printed.apply)(view, card, &mut theirs);
+    }
+    chars.protection = ColorSet(chars.protection.0 | theirs.protection_colors().0);
+    chars.protection_types = TypeSet(chars.protection_types.0 | theirs.protection_card_types().0);
+    chars.protection_subtypes = chars.protection_subtypes.union(theirs.protection_subtypes);
+    chars.protection_creatures_without = chars.protection_creatures_without.union(theirs.protection_creatures_without);
+    chars.protection_players |= theirs.protection_players;
+    chars.protection_colorless |= theirs.protection_colorless;
+    chars.protection_colored_spells |= theirs.protection_colored_spells;
+    chars.protection_multicolored |= theirs.protection_multicolored;
+    chars.protection_everything |= theirs.protection_everything;
+    if let Some(least) = theirs.protection_mana_value {
+        chars.protect_from_mana_value_at_least(least);
+    }
+}
+
 /// "You have protection from the chosen card type" (CR 702.16a, 607.2d) as a `CardDef::player_protection` entry: the
 /// permanent's controller, from sources of the type chosen as it entered, while it is on the battlefield with its abilities.
 /// Serra's Emissary prints it ("You and creatures you control have ..."), its creatures' half `from_chosen_card_type_apply`.
