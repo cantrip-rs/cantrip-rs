@@ -1,0 +1,61 @@
+# Wakestone Gargoyle's ability resolves on turn 3 before Bot1 takes Bot2's Wall of Wood with Act of Treason (untapped, haste). The set of
+# creatures it speaks of is open (CR 611.2c, and the ruling), so the Wall, which keeps defender, attacks too.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Mox Ruby
+Wakestone Gargoyle
+Act of Treason
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wakestone Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Wakestone Gargoyle.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Wall of Wood)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Wood.Keywords = Defender; Haste
+Bot1.Attack(Wall of Wood > Bot2)
+
+[Expect]
+Combat.Attackers = Wall of Wood > Bot2

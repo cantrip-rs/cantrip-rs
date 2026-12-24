@@ -4556,7 +4556,7 @@ the game, and reaches objects that weren't there as it began) is `EffectKind::La
 `index`th of the `CardDef::lasting_rules` of the card that made it, made by `Game::add_lasting_rule`: a `LastingRule { text,
 rule, applies }`, whose `rule` (`LastingRuleKind`) is one of the per-object rules above - can't block, attacks if able,
 attacks if able and attacks a player other than the rule's controller if able (goad's two requirements without the goaded
-designation: Maximum Carnage, Kardur, Doomscourge), doesn't untap; another joins it with the first printed card that says it of a set - and whose `applies` (`OpenSet`) is asked
+designation: Maximum Carnage, Kardur, Doomscourge), doesn't untap, can attack as though it didn't have defender; another joins it with the first printed card that says it of a set - and whose `applies` (`OpenSet`) is asked
 of a permanent each time that rule is read, so Falter's "creatures without flying can't block this turn" bars a creature that
 enters later and frees one that gains flying. It is the one system for such rules: Aragorn, King of Gondor's "creatures can't
 block this turn" and Headliner Scarlett's "creatures target player controls can't block this turn" are lasting rules too.
@@ -4871,7 +4871,8 @@ choose it), and nothing else that stops an attack is lifted - tapped, summoning 
 attack (CR 508.1c). `static_rules::may_attack_despite_defender` is the one place it is asked, of a creature and one thing it
 could attack (a player, planeswalker or battle, CR 508.1b), by the declaration of attackers (`turn::declare_attackers`, last
 among the checks, so only of a creature that could otherwise attack) and by the host (`Game::attackable_despite_defender`):
-a resolved effect about the creature (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), which permits
+a resolved effect about the creature (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability) or a resolved rule
+about an open set that takes it in (`LastingRuleKind::CanAttackDespiteDefender`, CR 611.2c: Wakestone Gargoyle), which permit
 every attack, or a static ability of a permanent on the battlefield with its abilities (`CardDef::attacks_despite_defender`,
 an `AttackDespiteDefenderRule` asked of the creature and the attack: Demon Wall's "as long as this creature has a counter on
 it", of every attack; Rolling Stones' "Wall creatures", High Alert's and Ghalta's "creatures you control", Animate Wall's
@@ -4882,7 +4883,7 @@ defender is offered as an attacker when some attack is permitted, and every atta
 it is able to make (CR 508.1d). It is judged as attackers are declared: a creature whose permission ends after it attacks
 stays attacking (CR 506.4). The host lists "Can attack as though it didn't have defender" with the creature's granted
 abilities while it applies to everything its controller could attack (with the effect's duration), and "Can attack Bot2 as
-though it didn't have defender" naming them where it applies to only some; the tactical bot reads the first where it
+though it didn't have defender" naming them where it applies to only some, a lasting rule being shown in its card's words instead; the tactical bot reads the first where it
 guesses who can attack. The benchmark is unchanged within the noise (2026-12-07, the permission asked per defender, on a
 loaded machine: 26.52 us before and 26.97 us after per decision).
 

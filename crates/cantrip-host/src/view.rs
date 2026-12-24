@@ -2199,7 +2199,12 @@ impl<'a> Projector<'a> {
                 const TEXT: &str = "as though it didn't have defender";
                 if let Some(e) = s.effects.iter().find(|e| e.affected == id && e.kind == EffectKind::CanAttackDespiteDefender) {
                     view.granted_abilities.push(AbilityTextView { text: format!("Can attack {TEXT}{}.", self.effect_until_text(e)), spent: false });
-                } else {
+                } else if !s.effects.iter().any(|e| {
+                    // A resolved rule about an open set that says so is shown in its own words above (`lasting_rules`).
+                    matches!(e.kind, EffectKind::LastingRule { card, index, .. }
+                        if game.cards.get(card).lasting_rules.get(index as usize).is_some_and(|r| r.rule == LastingRuleKind::CanAttackDespiteDefender))
+                        && game.lasting_rule_applies(e, id)
+                }) {
                     let (whom, every) = game.attackable_despite_defender(id);
                     if every && !whom.is_empty() {
                         view.granted_abilities.push(AbilityTextView { text: format!("Can attack {TEXT}."), spent: false });
@@ -2503,6 +2508,44 @@ mod tests {
         let handle = handles.handle(permanent);
         let on_permanent: Vec<String> = projector.describe(permanent, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
         assert_eq!(on_permanent, vec!["Creatures can't block this turn. (Uncounterable Projection Source)".to_string()]);
+    }
+
+    /// A resolved "creatures you control with defender can attack this turn as though they didn't have defender" (Wakestone Gargoyle) is
+    /// said once on each creature it takes in, in its card's words, and on no other.
+    #[test]
+    fn a_rule_that_lets_defenders_attack_is_said_once() {
+        fn yours(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+            q.controller(id) == asker.controller && q.chars(id).has(Keyword::Defender)
+        }
+        static WALL: CardDef = CardDef {
+            name: "Defender Projection Wall",
+            types: TypeSet::of(&[CardType::Creature]),
+            power: Some(0),
+            toughness: Some(4),
+            keywords: Keywords::of(&[Keyword::Defender]),
+            lasting_rules: &[LastingRule { text: "Your defenders can attack.", rule: LastingRuleKind::CanAttackDespiteDefender, applies: yours }],
+            ..CardDef::BLANK
+        };
+        let cards = Box::leak(Box::new(CardTable::new([&WALL])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let mut put = |player| {
+            let id = game.state.push_obj(Obj::new(cards.id_of(&WALL), player, Zone::BATTLEFIELD));
+            game.state.zone_push(Zone::BATTLEFIELD, id);
+            id
+        };
+        let (mine, theirs) = (put(PlayerId(0)), put(PlayerId(1)));
+        let timestamp = game.state.timestamp();
+        let kind = EffectKind::LastingRule { card: cards.id_of(&WALL), index: 0, about: Target::None, value: 0 };
+        game.state.effect_push(ContinuousEffect { source: mine, controller: PlayerId(0), timestamp, affected: mine, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
+        let mut handles = HandleSpace::new();
+        for (id, expected) in [(mine, vec!["Your defenders can attack. (Defender Projection Wall)".to_string()]), (theirs, vec![])] {
+            let handle = handles.handle(id);
+            let shown: Vec<String> = projector.describe(id, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
+            assert_eq!(shown, expected);
+        }
     }
 
     /// A resolved "all creatures able to block target creature this turn do so" (Dangerous) names the creature it was aimed at, on

@@ -3030,6 +3030,10 @@ pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
     /// "that player can't attack this turn" does for the creatures that player controls. Read as attackers are declared.
     CantAttack,
+    /// "Can attack as though it didn't have defender" (CR 702.3b, 609.4, 611.2c): a permission, not a restriction, for the creatures
+    /// the set takes in as attackers are declared, whatever they attack; they keep defender. `EffectKind::CanAttackDespiteDefender`
+    /// says it of one creature. Wakestone Gargoyle.
+    CanAttackDespiteDefender,
     /// "Can't block" (CR 509.1b): Falter's "creatures without flying", Aragorn, King of Gondor's "creatures", Headliner
     /// Scarlett's "creatures target player controls".
     CantBlock,

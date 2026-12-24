@@ -684,7 +684,8 @@ pub fn cant_lose_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId
 
 /// Whether `creature` may attack `defender` - a player, planeswalker or battle (CR 508.1b) - as though it didn't have
 /// defender (CR 702.3b, 609.4): a resolved effect says it can attack this turn so, whatever it attacks
-/// (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), or a static ability of a permanent on the
+/// (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), or says so of an open set
+/// that takes it in (`LastingRuleKind::CanAttackDespiteDefender`: Wakestone Gargoyle), or a static ability of a permanent on the
 /// battlefield says so of that attack (`CardDef::attacks_despite_defender`: Demon Wall's "as long as this creature has a
 /// counter on it", of every attack; Weathered Sentinels' "players who attacked you during their last turn", of those players
 /// alone), which stops when the permanent leaves or loses its abilities (CR 611.3a, 613.1f). It is a permission about
@@ -693,7 +694,9 @@ pub fn cant_lose_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId
 /// creature with defender, so the battlefield is searched then.
 pub fn may_attack_despite_defender(q: &dyn Query, cards: &'static CardTable, creature: ObjectId, defender: Target) -> bool {
     let s = q.state();
-    if s.effects.iter().any(|e| e.affected == creature && e.kind == EffectKind::CanAttackDespiteDefender) {
+    if s.effects.iter().any(|e| e.affected == creature && e.kind == EffectKind::CanAttackDespiteDefender)
+        || lasting_rules_on(q, cards, creature, LastingRuleKind::CanAttackDespiteDefender).next().is_some()
+    {
         return true;
     }
     s.battlefield().iter().any(|&id| {
