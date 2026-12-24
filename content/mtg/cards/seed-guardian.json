@@ -1,0 +1,11 @@
+{
+  "name": "Seed Guardian",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Reach\nWhen this creature dies, create an X/X green Elemental creature token, where X is the number of creature cards in your graveyard.",
+  "keywords": [
+    "Reach"
+  ]
+}

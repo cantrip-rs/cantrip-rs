@@ -1,0 +1,52 @@
+# Memnite dies first, then Seed Guardian. Two creature cards are in Bot1's graveyard as the ability resolves (CR 608.2h), Black
+# Lotus is none: a 2/2 green Elemental.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Seed Guardian
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Murder
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seed Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Seed Guardian)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Elemental Token
+Bot1.Battlefield.Elemental Token.Power = 2
+Bot1.Battlefield.Elemental Token.Toughness = 2
+Bot1.Battlefield.Elemental Token.Colors = Green
+Bot1.Battlefield.Elemental Token.Subtypes = Elemental
