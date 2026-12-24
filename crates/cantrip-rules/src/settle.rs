@@ -610,7 +610,9 @@ fn put_triggers_on_stack(cx: &mut Cx) -> R<()> {
 
 /// Chooses the targets of a triggered ability's slots as it is put on the stack (CR 603.3d). Whether it can be put
 /// there at all: a required slot with no legal target removes it. `all_of_few` takes every candidate of a required
-/// slot without asking when there are no more than its fewest, so no choice is left (CR 601.2c).
+/// slot without asking when there are no more than its fewest, so no choice is left (CR 601.2c). `opponent` is the one who
+/// chooses the ability's slots of an opponent's choice (`TargetSpec::opponent_chooses`), once decided.
+#[allow(clippy::too_many_arguments)]
 fn choose_trigger_targets(
     cx: &mut Cx,
     trigger: &PendingTrigger,
@@ -619,14 +621,16 @@ fn choose_trigger_targets(
     targets: &mut Vec<Target>,
     of: &mut Vec<u8>,
     first_spec: u8,
+    opponent: &mut Option<PlayerId>,
 ) -> R<bool> {
-    choose_trigger_targets_after(cx, trigger, specs, all_of_few, targets, of, first_spec, false)
+    choose_trigger_targets_after(cx, trigger, specs, all_of_few, targets, of, first_spec, false, opponent)
 }
 
 #[allow(clippy::too_many_arguments)]
 fn choose_trigger_targets_after(
     cx: &mut Cx, trigger: &PendingTrigger, specs: &[TargetSpec], all_of_few: bool,
     targets: &mut Vec<Target>, of: &mut Vec<u8>, first_spec: u8, after_divided: bool,
+    opponent: &mut Option<PlayerId>,
 ) -> R<bool> {
     // Asked as the ability it is (CR 607.5): one an effect gave its source reads only its own links.
     let asker = Asker { asks: Asking::Ability(trigger.asked()), source: trigger.source, controller: trigger.controller, by: layers::given_link(cx.cards(), cx.s(), trigger.source, trigger.ability, trigger.acquired) };
@@ -641,17 +645,31 @@ fn choose_trigger_targets_after(
         let spec = &spec.when_paid(kicked);
         let before = targets.len();
         'slot: loop {
-            let candidates = crate::targets::target_candidates_with_text(
-                cx,
-                &asker,
-                spec,
-                if after_divided { &targets[..] } else if slots.len() > 1 { &targets[start..] } else { &[] },
-                trigger.subject,
-                trigger.data,
-                *slot_player,
-                text,
-            );
             let counted = u32::from(trigger_counted(cx, trigger));
+            let earlier = if after_divided { &targets[..] } else if slots.len() > 1 { &targets[start..] } else { &[] };
+            let candidates_for = |cx: &Cx, player: Option<PlayerId>| {
+                crate::targets::target_candidates_with_text(cx, &asker, spec, earlier, trigger.subject, trigger.data, player, text)
+            };
+            // "Of an opponent's choice" (CR 603.3d by way of 601.2c): the opponent who chooses is decided first, among those the
+            // slot has a legal choice for, and its filter asks about them, as for a spell (`targets::opponent_choosing`).
+            let slot_player = if spec.opponent_chooses {
+                let decided = crate::targets::decide_opponent_choosing(cx, &asker, *opponent, false, &|cx, p| {
+                    let own = crate::resolve::Given { q: cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
+                    let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates_for(cx, Some(p)));
+                    crate::targets::enough_together(&own, &asker, &together, &candidates, spec.bounds(counted).0)
+                })?;
+                match decided {
+                    crate::targets::Deciding::Opponent(p) => *opponent = Some(p),
+                    // No opponent has a legal choice: it is removed from the stack (CR 603.3d).
+                    crate::targets::Deciding::Nobody => return Ok(false),
+                    crate::targets::Deciding::Again if cx.s().in_game(trigger.controller) => continue,
+                    crate::targets::Deciding::Again => return Ok(false),
+                }
+                *opponent
+            } else {
+                *slot_player
+            };
+            let candidates = candidates_for(cx, slot_player);
             let own = crate::resolve::Given { q: &*cx, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: None };
             let (candidates, together) = crate::targets::within_together(&own, &asker, spec, counted, candidates);
             let (least, most) = spec.bounds(counted);
@@ -680,9 +698,11 @@ fn choose_trigger_targets_after(
             }
             // No more than there are candidates to choose (CR 601.2c: each target is a different object or player).
             let count = most.min(cantrip_state::count_u32(candidates.len()));
-            // The ability's controller chooses its targets (CR 603.3d), unless it says that player does: the one it is about.
+            // The ability's controller chooses its targets (CR 603.3d), unless it says that player does, the one it is about, or
+            // that they are of an opponent's choice.
             let chooser = match trigger.subject {
                 Target::Player(p) if triggered(cx, trigger.ability).subject_chooses_targets => cx.who_chooses(p, trigger.controller, trigger.source)?,
+                _ if spec.opponent_chooses => slot_player,
                 _ => Some(trigger.controller),
             };
             // A player who leaves the game as the slot is asked (CR 104.3a) takes what is theirs with them (CR 800.4a): whether it
@@ -693,7 +713,7 @@ fn choose_trigger_targets_after(
                 }
                 continue;
             };
-            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: spec.label, slot_player: *slot_player,
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: spec.label, slot_player,
                 source: trigger.source,
                 purpose: Purpose::Targets,
                 candidates,
@@ -800,6 +820,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
     let mut of: Vec<u8> = Vec::new();
     let mut shares: Vec<u32> = Vec::new();
     let mut mask = 0u32;
+    let mut opponent = None;
     if let Some(modal) = def.modal {
         // A modal ability's modes are chosen as it is put on the stack (CR 603.3c, 700.2), then each chosen mode's
         // target, in printed order. A mode whose required target has no candidate cannot be chosen (CR 700.2a), and with
@@ -848,7 +869,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         let mut first_spec = 0u8;
         for (n, mode) in modal.modes.iter().enumerate() {
             for _ in 0..modal.times(mask, n) {
-                if !choose_trigger_targets(cx, &trigger, mode.targets, true, &mut targets, &mut of, first_spec)? {
+                if !choose_trigger_targets(cx, &trigger, mode.targets, true, &mut targets, &mut of, first_spec, &mut opponent)? {
                     return Ok(None);
                 }
                 first_spec += mode.targets.len() as u8;
@@ -872,10 +893,10 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
             crate::targets::Divided::Impossible => return Ok(None),
         }
         of.resize(targets.len(), 0);
-        if !choose_trigger_targets_after(cx, &trigger, &def.targets[1..], false, &mut targets, &mut of, 1, true)? {
+        if !choose_trigger_targets_after(cx, &trigger, &def.targets[1..], false, &mut targets, &mut of, 1, true, &mut opponent)? {
             return Ok(None);
         }
-    } else if !choose_trigger_targets(cx, &trigger, def.targets, false, &mut targets, &mut of, 0)? {
+    } else if !choose_trigger_targets(cx, &trigger, def.targets, false, &mut targets, &mut of, 0, &mut opponent)? {
         return Ok(None);
     }
     let mut item = StackItem { instance: trigger.asked().acquisition, event_amount: trigger.event_amount,
@@ -901,7 +922,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         // give its gift after the permanent has left.
         gift: cx.s().obj(trigger.source).gift,
         shares: StackItem::NO_SHARES,
-        opponent_choosing: None,
+        opponent_choosing: opponent,
         spill: 0,
         exile_instead: ExileInsteads::NONE,
         flashback: false,

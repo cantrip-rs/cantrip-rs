@@ -404,35 +404,53 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: 
 /// (`StackItem::opponent_choosing`), where the slot's filter asks about them as its targets are judged again. One who has left
 /// the game since chooses nothing, and another is decided on (CR 800.4g).
 fn opponent_choosing(cx: &mut Cx, asker: &Asker, spec: &TargetSpec, earlier: &[Target], counted: u32, x: Option<u32>) -> R<PlayerId> {
-    if let Some(chosen) = cx.s().stack.last().ok_or(Stop::Cancel)?.opponent_choosing
-        && cx.s().in_game(chosen)
-    {
-        return Ok(chosen);
-    }
-    let opponents: Vec<PlayerId> = cx.s().opponents(asker.controller).collect();
-    let (least, _) = spec.bounds(counted);
+    let decided = cx.s().stack.last().ok_or(Stop::Cancel)?.opponent_choosing;
     let able = |cx: &Cx, p: PlayerId| {
         let candidates = target_candidates_given(cx, asker, spec, earlier, Target::None, Some(p), x);
         let (candidates, together) = within_together(cx, asker, spec, counted, candidates);
-        enough_together(cx, asker, &together, &candidates, least)
+        enough_together(cx, asker, &together, &candidates, spec.bounds(counted).0)
     };
-    let candidates: Vec<PlayerId> = if opponents.len() > 1 { opponents.iter().copied().filter(|&p| able(cx, p)).collect() } else { opponents };
-    let chosen = match candidates.as_slice() {
-        [] => return Err(Stop::Cancel),
-        [one] => *one,
-        _ => {
-            let ask = RequestKind::ChoosePlayer { source: asker.source, candidates: candidates.clone(), verb: "chooses its targets", amount: 0, subject: None };
-            match cx.ask_core(asker.controller, ask, true)? {
-                Answer::Player(p) if candidates.contains(&p) => p,
-                _ => return Err(Stop::Cancel),
-            }
-        }
-    };
+    let Deciding::Opponent(chosen) = decide_opponent_choosing(cx, asker, decided, true, &able)? else { return Err(Stop::Cancel) };
     let top = cx.s().stack.len() - 1;
     let mut item = cx.s().stack[top];
     item.opponent_choosing = Some(chosen);
     cx.st().stack_set(top, item);
     Ok(chosen)
+}
+
+/// What deciding on the opponent who chooses a slot's targets came to (`decide_opponent_choosing`).
+pub(crate) enum Deciding {
+    Opponent(PlayerId),
+    /// No opponent has a legal choice for the slot.
+    Nobody,
+    /// A player left the game as it was to be asked (CR 104.3a): what there is to choose is read again first. Only for a
+    /// question that cannot be taken back.
+    Again,
+}
+
+/// The opponent of `asker`'s controller who chooses a slot "of an opponent's choice" (CR 601.7a, 602.3a, 603.3d): `decided`
+/// if they are still in the game, the one opponent left, or the one the controller picks among those `able` to choose for it.
+/// `may_cancel` where the announcement can be taken back: a spell's or an activated ability's, not a triggered ability's.
+pub(crate) fn decide_opponent_choosing(cx: &mut Cx, asker: &Asker, decided: Option<PlayerId>, may_cancel: bool, able: &dyn Fn(&Cx, PlayerId) -> bool) -> R<Deciding> {
+    if let Some(chosen) = decided
+        && cx.s().in_game(chosen)
+    {
+        return Ok(Deciding::Opponent(chosen));
+    }
+    let opponents: Vec<PlayerId> = cx.s().opponents(asker.controller).collect();
+    let candidates: Vec<PlayerId> = if opponents.len() > 1 { opponents.iter().copied().filter(|&p| able(cx, p)).collect() } else { opponents };
+    match candidates.as_slice() {
+        [] => Ok(Deciding::Nobody),
+        [one] => Ok(Deciding::Opponent(*one)),
+        _ if !may_cancel && cx.concessions_here() => Ok(Deciding::Again),
+        _ => {
+            let ask = RequestKind::ChoosePlayer { source: asker.source, candidates: candidates.clone(), verb: "chooses its targets", amount: 0, subject: None };
+            match cx.ask_core(asker.controller, ask, may_cancel)? {
+                Answer::Player(p) if candidates.contains(&p) => Ok(Deciding::Opponent(p)),
+                _ => Err(Stop::Cancel),
+            }
+        }
+    }
 }
 
 /// What asking a divided slot came to.

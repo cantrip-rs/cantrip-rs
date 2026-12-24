@@ -1271,8 +1271,8 @@ impl TargetSpec {
         TargetSpec { together: Some(rule), ..self }
     }
 
-    /// "Target [thing] of an opponent's choice" (CR 601.7, 602.3): the same slot, its targets chosen by an opponent
-    /// (`TargetSpec::opponent_chooses`). Nova Pentacle's "target creature of an opponent's choice".
+    /// "Target [thing] of an opponent's choice" (CR 601.7, 602.3, 603.3d): the same slot, its targets chosen by an opponent
+    /// (`TargetSpec::opponent_chooses`). Nova Pentacle's "target creature of an opponent's choice", Mausoleum Turnkey's creature card.
     pub const fn of_an_opponents_choice(self) -> TargetSpec {
         TargetSpec { opponent_chooses: true, ..self }
     }
