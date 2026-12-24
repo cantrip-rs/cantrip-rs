@@ -1960,6 +1960,14 @@ pub fn a_player_plays_a_land(_: &dyn Query, _: &Asker, event: &Event) -> Option<
     }
 }
 
+/// "Whenever a player casts a spell" (CR 601.2i, 603.2): any player's spell, the ability's controller's own included; a spell
+/// cast, not a copy (CR 707.10). Forgotten Ancient, Desecration Elemental and Kaito, Cunning Infiltrator's emblem print it.
+pub fn a_player_casts_a_spell(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    if matches!(event, Event::SpellCast { .. }) { Fired::PLAIN } else { None }
+}
+
+pub const A_PLAYER_CASTS_A_SPELL: Trigger = when(EventMask::SPELL_CAST, a_player_casts_a_spell);
+
 /// "Whenever an opponent casts a spell" (CR 603.2, 601.2i): a spell cast, not one copied (CR 707.10), by an opponent of the
 /// ability's controller (CR 102.2, so a teammate is not one). The trigger is about the player who cast it ("that player",
 /// `StackItem::subject`). Painful Quandary and Taurean Mauler print it.
@@ -2000,6 +2008,19 @@ pub fn a_player_casts_a_spell_on_a_turn_not_theirs(q: &dyn Query, _: ObjectId, e
         _ => None,
     }
 }
+
+/// "Whenever a player casts a spell", for an ability whose effect is about "that player" (CR 601.2i, 603.2): any player's spell,
+/// the ability's controller's own included; a spell cast, not a copy (CR 707.10). The trigger is about the player who cast it
+/// (`StackItem::subject`). `a_player_casts_a_spell` is the same event for an effect that names nobody. Standstill and Unifying
+/// Theory print it.
+pub fn a_player_casts_a_spell_about_that_player(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { player, .. } => Fired::about(Target::Player(*player)),
+        _ => None,
+    }
+}
+
+pub const A_PLAYER_CASTS_A_SPELL_ABOUT_THAT_PLAYER: Trigger = when(EventMask::SPELL_CAST, a_player_casts_a_spell_about_that_player);
 
 /// "For each of that spell's colors", for an ability `you_cast_a_spell_about_it` put on the stack: the colors the
 /// spell has as the ability resolves, or as it last was on the stack if it has left (CR 608.2h), so a spell made another color
