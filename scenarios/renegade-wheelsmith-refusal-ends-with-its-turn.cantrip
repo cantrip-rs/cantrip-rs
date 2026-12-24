@@ -1,0 +1,55 @@
+# Renegade Wheelsmith's trigger on turn 3 stops Ornithopter #1 from blocking (CR 509.1b), and Ornithopter #2 dies blocking. On turn 5
+# the refusal has ended with turn 3: the trigger targets Wheelsmith itself, and the surviving Ornithopter #1 blocks it and dies.
+
+[Bot1 Deck]
+Renegade Wheelsmith
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Renegade Wheelsmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Renegade Wheelsmith > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > Renegade Wheelsmith)
+Bot2.Block(Ornithopter#2 > Renegade Wheelsmith)
+[Bot1.End]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Renegade Wheelsmith > Bot2)
+Bot1.Target(Bot1.Battlefield.Renegade Wheelsmith)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter#1 > Renegade Wheelsmith)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0
