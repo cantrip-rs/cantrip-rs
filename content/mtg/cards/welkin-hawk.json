@@ -1,0 +1,11 @@
+{
+  "name": "Welkin Hawk",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature dies, you may search your library for a card named Welkin Hawk, reveal that card, put it into your hand, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
