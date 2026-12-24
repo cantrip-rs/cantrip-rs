@@ -1,0 +1,51 @@
+# Bot2 discards its Forest to hand size at the end of turn 2 (the default answer), so the Forest is in its graveyard too.
+# Demon of Loathing (7/7 flying, trample): "that player sacrifices a creature of their choice" (CR 701.21a). Cast on turn 3 with Black
+# Lotus, Mox Jet, Sol Ring and a Swamp (7 mana, BB paid), attacking on turn 5 into Bot2's Phyrexian Walker and Ornithopter. Neither
+# blocks, so Bot2 takes 7 (20 down to 13), then chooses to sacrifice the Walker and keeps the Ornithopter.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Demon of Loathing
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Demon of Loathing.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Demon of Loathing.Power = 7
+Bot1.Attack(Demon of Loathing > Bot2)
+Bot2.Choose(Phyrexian Walker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Phyrexian Walker; Forest

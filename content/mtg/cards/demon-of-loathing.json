@@ -1,0 +1,12 @@
+{
+  "name": "Demon of Loathing",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Flying, trample\nWhenever this creature deals combat damage to a player, that player sacrifices a creature of their choice.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
