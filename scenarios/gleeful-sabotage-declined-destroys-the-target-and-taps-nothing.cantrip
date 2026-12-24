@@ -1,0 +1,69 @@
+# Gleeful Sabotage {1}{G}: a creature and a land are no targets (CR 115.1). Aimed at Bot2's Mox Ruby with conspire declined (CR 702.78a,
+# "you may"), it destroys that alone. No copy is made, so Mox Sapphire survives, and both of Bot1's bears stay untapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Grizzly Bears
+Balduvian Bears
+Forest
+Gleeful Sabotage
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Gleeful Sabotage.Cast(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Hand.Gleeful Sabotage.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Gleeful Sabotage.Cast(Mox Ruby)
+Bot1.Modes(1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mox Ruby
+Bot2.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Balduvian Bears.Tapped = false
+Bot1.Mana =

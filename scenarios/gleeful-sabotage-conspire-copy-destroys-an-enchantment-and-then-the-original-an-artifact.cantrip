@@ -1,0 +1,77 @@
+# Gleeful Sabotage {1}{G} with conspire paid (CR 702.78a): Bot1 taps its two green bears and aims the spell at Bot2's Mox Pearl, an
+# artifact. The copy takes a new target, the enchantment Ajani's Welcome (CR 707.10c), and resolves first: the Welcome is destroyed while
+# the Pearl is still there. Then the original destroys the Pearl.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Grizzly Bears
+Balduvian Bears
+Forest
+Gleeful Sabotage
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Ajani's Welcome
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ajani's Welcome.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gleeful Sabotage.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Grizzly Bears; Balduvian Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ajani's Welcome)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Pearl
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mox Pearl; Ajani's Welcome
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Balduvian Bears.Tapped = true
+Bot1.Mana =
