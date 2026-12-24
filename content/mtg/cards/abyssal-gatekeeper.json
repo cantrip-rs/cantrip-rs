@@ -1,0 +1,8 @@
+{
+  "name": "Abyssal Gatekeeper",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Horror",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, each player sacrifices a creature of their choice."
+}

@@ -1,0 +1,68 @@
+# Abyssal Gatekeeper, in a game of three: Bot3 has no creature when it dies (Bot2's Lightning Bolt on turn 5), so Bot3 sacrifices
+# nothing (CR 701.21a) while Bot2 gives up its Memnite and Bot1 its Ornithopter. Bot3 plays no creature and has nothing on the battlefield to lose.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Abyssal Gatekeeper
+Memnite
+Ornithopter
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Ornithopter
+Forest
+Forest
+Forest
+Island x20
+
+[Bot3 Deck]
+Island x26
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Abyssal Gatekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Abyssal Gatekeeper)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot2.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Abyssal Gatekeeper
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield = Mountain; Ornithopter
+Bot3.Battlefield.Count = 0
