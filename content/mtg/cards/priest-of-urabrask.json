@@ -1,0 +1,8 @@
+{
+  "name": "Priest of Urabrask",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Phyrexian Human Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, add {R}{R}{R}."
+}
