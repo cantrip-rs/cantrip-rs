@@ -1,0 +1,12 @@
+{
+  "name": "Eater of Days",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Leviathan",
+  "power": 9,
+  "toughness": 8,
+  "oracleText": "Flying, trample\nWhen this creature enters, you skip your next two turns.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
