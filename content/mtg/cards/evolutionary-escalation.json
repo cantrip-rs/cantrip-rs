@@ -1,0 +1,6 @@
+{
+  "name": "Evolutionary Escalation",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, put three +1/+1 counters on target creature you control and three +1/+1 counters on target creature an opponent controls."
+}
