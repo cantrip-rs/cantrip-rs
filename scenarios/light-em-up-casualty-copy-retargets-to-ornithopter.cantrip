@@ -1,0 +1,58 @@
+# Light 'Em Up with casualty 2 on turn 3: Bot1 sacrifices Gray Ogre (power 2, the lowest power that qualifies). The original targets Bot2's
+# Llanowar Elves; the copy (CR 707.10) resolves first with a new target, Bot1's own Ornithopter (0/2), which dies to 2 damage. The original
+# then kills the Elves. The graveyard lists the spell, then the Ornithopter, then the sacrificed Gray Ogre (the engine order).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Ornithopter
+Light 'Em Up
+Lightning Bolt
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Light 'Em Up.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Modes(Casualty 2)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Graveyard = Light 'Em Up; Ornithopter; Gray Ogre
+Bot2.Graveyard = Llanowar Elves
