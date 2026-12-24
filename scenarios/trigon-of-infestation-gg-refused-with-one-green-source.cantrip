@@ -1,0 +1,38 @@
+# Trigon of Infestation: "{G}{G}, {T}: Put a charge counter on this artifact." Turn 1: Black Lotus (BBB) and Mox Ruby pay the {4} cast.
+# Turn 3: Forest is the only green source (Mox Ruby and Mox Jet make red and black), so there is one G, not two: the {G}{G} ability
+# is refused (Mana: short) and Trigon keeps its three counters and stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Trigon of Infestation
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Trigon of Infestation.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Trigon of Infestation.Activate(Ability: Put; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Trigon of Infestation.Tapped = false
+Bot1.Battlefield.Trigon of Infestation.Counters.Charge = 3
+Bot1.Battlefield.Phyrexian Insect Token = (absent)
+Bot2.Battlefield.Count = 0
