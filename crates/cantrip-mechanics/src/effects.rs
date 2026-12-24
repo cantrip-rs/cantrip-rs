@@ -2825,6 +2825,18 @@ pub fn may_untap_this_if_tapped(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+/// "That [permanent] doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): as
+/// `target_doesnt_untap_during_its_controllers_next_untap_step`, for the permanent the trigger is about, if it is still on the
+/// battlefield (CR 400.7). Vorinclex, Voice of Hunger and Winter's Night print it.
+pub fn that_permanent_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(permanent) = item.subject
+        && g.is_on_battlefield(permanent)
+    {
+        g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+    }
+    Ok(())
+}
+
 /// "You may pay [cost]. If you do, untap this [permanent]" (CR 608.2c, 701.26).
 /// Brass Man and Mana Vault print this; the payment is offered even if the source has left.
 pub fn may_pay_to_untap_self(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Result<(), Suspend> {
