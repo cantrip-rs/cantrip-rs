@@ -1,0 +1,60 @@
+# CR 122.5, 115.1. Splendid Agony puts two -1/-1 counters on Bot1's first Aegis Turtle (0/5, so -2/3 with them). Fate Transfer
+# then moves them onto the second Aegis Turtle: the first is 0/5 again, the second -2/3. Mox Jet (B) and an Island pay {1}{U/B}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Aegis Turtle
+Aegis Turtle
+Splendid Agony
+Island
+Fate Transfer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Splendid Agony.Cast
+Bot1.Divide(Aegis Turtle: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Fate Transfer.Cast
+Bot1.Target(Bot1.Battlefield.Aegis Turtle#1)
+Bot1.Target(Bot1.Battlefield.Aegis Turtle#2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aegis Turtle#1.Power = 0
+Bot1.Battlefield.Aegis Turtle#1.Toughness = 5
+Bot1.Battlefield.Aegis Turtle#2.Power = -2
+Bot1.Battlefield.Aegis Turtle#2.Toughness = 3
+Bot1.Graveyard = Fate Transfer; Splendid Agony; Black Lotus
+Bot1.Life = 20
+Stack.Count = 0
