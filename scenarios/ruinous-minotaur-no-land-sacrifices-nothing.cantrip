@@ -1,0 +1,28 @@
+# Ruinous Minotaur: with no land to sacrifice, the trigger does nothing (CR 701.21a). Bot1 casts the Minotaur with Black Lotus alone and
+# never plays a land. Turn 5, Bot2 takes 5 (20 down to 15), and Bot1 keeps its Minotaur (no land, nothing sacrificed).
+
+[Bot1 Deck]
+Black Lotus
+Ruinous Minotaur
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Ruinous Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Ruinous Minotaur > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Ruinous Minotaur
+Bot1.Graveyard = Black Lotus

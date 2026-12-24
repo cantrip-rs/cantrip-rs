@@ -1,0 +1,34 @@
+# Ruinous Minotaur: the trigger needs damage to an opponent, not to a creature. Turn 5, Bot2's Phyrexian Walker (0/3) blocks the 5/2
+# Minotaur, so the Minotaur deals its damage to the Walker: Bot2 stays at 20 and Bot1 sacrifices no land (Mountain and Island stay).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Ruinous Minotaur
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Ruinous Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Ruinous Minotaur > Bot2)
+Bot2.Block(Phyrexian Walker > Ruinous Minotaur)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Island; Mountain; Ruinous Minotaur
