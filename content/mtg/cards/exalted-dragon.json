@@ -1,0 +1,11 @@
+{
+  "name": "Exalted Dragon",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nThis creature can't attack unless you sacrifice a land. (This cost is paid as attackers are declared.)",
+  "keywords": [
+    "Flying"
+  ]
+}

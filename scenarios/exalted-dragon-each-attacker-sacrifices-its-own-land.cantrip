@@ -1,0 +1,67 @@
+# Exalted Dragon: each attacking Dragon has its own "sacrifice a land" cost (CR 508.1h, paid per creature). Two Dragons attack
+# together with two Plains in play, so both Plains go to the graveyard and the Mox Pearls and the two Dragons stay. A grouped
+# cost would take only one Plains and leave the battlefield at 9.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Exalted Dragon
+Exalted Dragon
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Battlefield.Mox Pearl#6.Activate
+Bot1.Hand.Exalted Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Battlefield.Mox Pearl#6.Activate
+Bot1.Hand.Exalted Dragon.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Exalted Dragon#1 > Bot2)
+Bot1.Choose(Plains)
+Bot1.Attack(Exalted Dragon#2 > Bot2)
+Bot1.Choose(Plains)
+
+[Expect]
+Bot1.Graveyard = Plains; Plains
+Bot1.Battlefield.Count = 8
