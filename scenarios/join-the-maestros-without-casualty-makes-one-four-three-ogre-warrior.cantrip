@@ -1,0 +1,41 @@
+# Join the Maestros without casualty: on turn 1 Bot1 casts it with the Swamp and four Moxes, five mana for {4}{B}. Bot1 gets one
+# black Ogre Warrior creature token, 4/3 (CR 111.1, 111.4). The Ogre is a token: it is not a card in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Join the Maestros
+Ornithopter
+Lightning Bolt
+Black Lotus
+Counterspell
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Join the Maestros.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Join the Maestros
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Ogre Warrior Token.Power = 4
+Bot1.Battlefield.Ogre Warrior Token.Toughness = 3
+Bot1.Battlefield.Ogre Warrior Token.Colors = Black
+Stack.Count = 0
