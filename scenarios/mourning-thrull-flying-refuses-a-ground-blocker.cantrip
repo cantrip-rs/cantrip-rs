@@ -1,0 +1,43 @@
+# Mourning Thrull has flying (CR 702.9b): Bot2's Grizzly Bears, a ground creature, cannot block it, so the refusal stands and the Thrull's 1 combat
+# damage hits Bot2 (20 -> 19). Its trigger gains Bot1 1 (20 -> 21).
+
+[Bot1 Deck]
+Mourning Thrull
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mourning Thrull.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mourning Thrull > Bot2)
+! Bot2.Block(Grizzly Bears > Mourning Thrull)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
