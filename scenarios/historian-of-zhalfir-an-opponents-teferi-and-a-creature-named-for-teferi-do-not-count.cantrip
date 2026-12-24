@@ -1,0 +1,54 @@
+# Historian of Zhalfir: "Whenever this creature attacks, if you control a Teferi planeswalker, draw a card." Bot2
+# controls Teferi, Time Raveler, and Bot1 controls Teferi's Drake, a creature with Teferi in its name. Neither is a
+# Teferi planeswalker Bot1 controls, so the ability doesn't trigger (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Historian of Zhalfir
+Teferi's Drake
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Teferi, Time Raveler
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Historian of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Teferi, Time Raveler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi's Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Historian of Zhalfir > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Life = 17
+Bot2.Battlefield.Teferi, Time Raveler.Counters.Loyalty = 4

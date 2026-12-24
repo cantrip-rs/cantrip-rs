@@ -1,0 +1,51 @@
+# Historian of Zhalfir: "Whenever this creature attacks, if you control a Teferi planeswalker, draw a card." The
+# intervening "if" is checked again as the ability resolves (CR 603.4). Bot1 controls Teferi, Time Raveler as Historian
+# attacks, so the ability triggers, and Bot1 destroys Teferi with Hero's Downfall in response. No card is drawn: library
+# 13 -> 12 (turn 3).
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Historian of Zhalfir
+Teferi, Time Raveler
+Hero's Downfall
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Historian of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teferi, Time Raveler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Historian of Zhalfir > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hero's Downfall.Cast(Bot1.Battlefield.Teferi, Time Raveler)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Life = 17
