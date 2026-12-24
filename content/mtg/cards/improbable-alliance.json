@@ -1,0 +1,6 @@
+{
+  "name": "Improbable Alliance",
+  "manaCost": "{U}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you draw your second card each turn, create a 1/1 blue Faerie creature token with flying.\n{4}{U}{R}: Draw a card, then discard a card."
+}
