@@ -1,0 +1,33 @@
+# Aven Courier: two Clockwork Beetles have +1/+1 counters, the only kind Bot1 has. As the trigger resolves there is one kind, so
+# nothing is asked, and Memnite gets one +1/+1 counter, not the two that each Beetle has.
+[Bot1 Deck]
+Black Lotus
+Aven Courier
+Clockwork Beetle
+Black Lotus
+Clockwork Beetle
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aven Courier.Cast
+Bot1.Hand.Clockwork Beetle.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clockwork Beetle.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aven Courier > Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
