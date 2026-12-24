@@ -5,10 +5,10 @@ use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
 /// "Whenever you play a card with two or more card types" (CR 603.2, 305.1, 601.2a): a spell you cast or a land you play,
-/// as it is when the event happens, with at least two card types.
+/// as it is when the event happens, with at least two card types. A copy that is cast is no card (CR 108.2, 707.12).
 fn you_play_a_card_with_two_types(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::SpellCast { spell, player, .. } if *player == me.controller && q.chars(*spell).types.iter().count() >= 2 => Fired::PLAIN,
+        Event::SpellCast { spell, player, .. } if *player == me.controller && q.obj(*spell).is_card() && q.chars(*spell).types.iter().count() >= 2 => Fired::PLAIN,
         Event::LandPlayed { land, player, .. } if *player == me.controller && q.chars(*land).types.iter().count() >= 2 => Fired::PLAIN,
         _ => None,
     }
