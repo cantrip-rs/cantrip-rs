@@ -1,0 +1,53 @@
+# Screeching Griffin, a 2/2 with flying: "{R}: Target creature can't block this creature this turn." In turn 3 a Mox
+# Sapphire's blue mana can't pay {R}; a Mox Ruby does. Bot2's Memnite can't block a flyer (CR 702.9b) and the
+# Ornithopter that was targeted can't block the Griffin, though it blocks Bot1's Memnite. In turn 5 the effect is
+# over and that Ornithopter blocks the Griffin.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Screeching Griffin
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Screeching Griffin.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Screeching Griffin.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Screeching Griffin.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Screeching Griffin; Memnite > Bot2)
+! Bot2.Block(Memnite > Screeching Griffin)
+! Bot2.Block(Ornithopter > Screeching Griffin)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Screeching Griffin > Bot2)
+Bot2.Block(Ornithopter > Screeching Griffin)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter

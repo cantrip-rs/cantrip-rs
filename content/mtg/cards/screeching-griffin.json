@@ -1,0 +1,11 @@
+{
+  "name": "Screeching Griffin",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Griffin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{R}: Target creature can't block this creature this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
