@@ -1,0 +1,47 @@
+# Battered Golem: the same artifact-enters trigger, declined. Golem attacks on turn 3, Bot2 casts Ornithopter on turn 4 and Bot1
+# declines the "may", so Golem stays tapped through Bot1's turn-5 untap step ("doesn't untap during your untap step", CR 502.3).
+
+[Bot1 Deck]
+Black Lotus x2
+Battered Golem
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Battered Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battered Golem > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Battered Golem.Tapped = true
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Battered Golem.Tapped = true

@@ -1,0 +1,8 @@
+{
+  "name": "Battered Golem",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature doesn't untap during your untap step.\nWhenever an artifact enters, you may untap this creature."
+}
