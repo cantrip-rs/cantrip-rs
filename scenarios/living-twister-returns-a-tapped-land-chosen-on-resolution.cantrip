@@ -1,0 +1,41 @@
+# Living Twister's {G} ability returns a tapped land you control to its owner's hand, chosen as it resolves. On turn 3 Bot1 taps
+# only the Forest; the Mountain played that turn stays untapped and is not a legal choice, so the Forest is returned and the Mountain
+# stays on the battlefield untapped (CR 400.3, 608.2d). Living Twister is cast on turn 1 with Black Lotus (three red) and the Forest (green).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Living Twister
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Living Twister.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Living Twister.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mountain)
+Bot1.Choose(Forest)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Living Twister.Power = 2
