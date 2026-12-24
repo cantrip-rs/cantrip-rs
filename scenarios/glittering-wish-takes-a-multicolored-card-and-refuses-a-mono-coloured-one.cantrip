@@ -1,0 +1,33 @@
+# Glittering Wish: Mox Pearl and Mox Emerald pay {G}{W}. Healer's Hawk (white) is refused; Ghostly Flame ({B}{R}) is multicolored and
+# is taken. Terminate ({B}{R}) is multicolored too but stays in the sideboard: only one card is chosen. Glittering
+# Wish is exiled as it resolves.
+
+[Bot1 Deck]
+Glittering Wish
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot1 Sideboard]
+Healer's Hawk
+Ghostly Flame
+Terminate
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Glittering Wish.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Choose(Healer's Hawk)
+Bot1.Choose(Ghostly Flame)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Sideboard = Healer's Hawk; Terminate
+Exile = Glittering Wish
+Stack.Count = 0

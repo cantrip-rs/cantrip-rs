@@ -1,0 +1,6 @@
+{
+  "name": "Glittering Wish",
+  "manaCost": "{G}{W}",
+  "type": "Sorcery",
+  "oracleText": "You may reveal a multicolored card you own from outside the game and put it into your hand. Exile Glittering Wish."
+}
