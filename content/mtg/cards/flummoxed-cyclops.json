@@ -1,0 +1,11 @@
+{
+  "name": "Flummoxed Cyclops",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Cyclops",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever two or more creatures your opponents control attack, this creature can't block this combat.",
+  "keywords": [
+    "Reach"
+  ]
+}
