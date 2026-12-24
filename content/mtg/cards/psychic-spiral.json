@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Spiral",
+  "manaCost": "{4}{U}",
+  "type": "Instant",
+  "oracleText": "Shuffle all cards from your graveyard into your library. Target player mills that many cards."
+}
