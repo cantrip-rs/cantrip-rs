@@ -1,0 +1,37 @@
+# Civic Guildmage ({W}, 1/1; {G}, {T}: Target creature gets +0/+1 until end of turn. {U}, {T}: Put target creature you control on top of its
+# owner's library.): on turn 3 a Forest pays {G}, and Memnite goes from 1/1 to 1/2 with no change to its power, until the end of the turn (CR 611.2a).
+
+[Bot1 Deck]
+Plains
+Civic Guildmage
+Memnite
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Civic Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Civic Guildmage.Activate(Bot1.Battlefield.Memnite; Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 1
