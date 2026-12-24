@@ -1,0 +1,34 @@
+# Wild Swing (CR 601.2c): it needs three target nonenchantment permanents. With Mox Ruby, Memnite and Bot2's Pacifism on the battlefield
+# there are only two, the Aura being none, so Bot1 can't cast it though {3}{R} is in its mana pool.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Wild Swing
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{R}{R}{R}
+! Bot1.Hand.Wild Swing.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Memnite
+Bot2.Battlefield = Pacifism
+Bot1.Graveyard = Black Lotus
