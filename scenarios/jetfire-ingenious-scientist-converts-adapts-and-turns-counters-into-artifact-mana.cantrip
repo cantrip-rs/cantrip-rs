@@ -1,0 +1,101 @@
+# For {U}{U}{U}, not for {U}{U}, Jetfire, Air Guardian converts and adapts 3, a 6/7. Bot1 then removes two counters from
+# it and one from Walking Ballista; Bot2's Ballista can't be used. Bot1 gets {C}{C}{C}, which can't be spent on
+# Divination, no artifact, but on Mind Stone, and Jetfire converts. Another {U}{U}{U} converts it with no new counters,
+# as one is left (CR 701.46a).
+
+[Variant]
+Bot1: hand 14
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Jetfire, Ingenious Scientist
+Walking Ballista
+Divination
+Mind Stone
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jetfire, Ingenious Scientist.Cast(Ability: More Than Meets)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jetfire, Air Guardian.Activate(Ability: Convert; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Jetfire, Air Guardian.Activate(Ability: Convert)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jetfire, Ingenious Scientist.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Jetfire, Ingenious Scientist.Power = 6
+? Bot1.Battlefield.Jetfire, Ingenious Scientist.Keywords = Flying
+Bot1.Battlefield.Jetfire, Ingenious Scientist.Activate(Bot1; Ability: Remove; X: 3)
+! Bot1.RemoveCounters(Bot2.Battlefield.Walking Ballista: 1)
+Bot1.RemoveCounters(Jetfire, Ingenious Scientist: 2; Bot1.Battlefield.Walking Ballista: 1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}{C}{C} (NotNonartifactSpells)
+? Bot1.Battlefield.Jetfire, Air Guardian.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+! Bot1.Hand.Divination.Cast(Mana: short)
+Bot1.Hand.Mind Stone.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Jetfire, Air Guardian.Activate(Ability: Convert)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Jetfire, Ingenious Scientist.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Jetfire, Ingenious Scientist.Power = 4
+Bot1.Battlefield.Mind Stone.Tapped = false
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1

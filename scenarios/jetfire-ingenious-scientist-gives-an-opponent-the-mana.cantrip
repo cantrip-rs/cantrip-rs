@@ -1,0 +1,50 @@
+# Jetfire's ability targets a player, so it goes on the stack and Bot1 can have Bot2 add the mana (CR 605.1a): on Bot2's
+# turn the counter of Bot1's Walking Ballista gives Bot2 {C}, spent on Sol Ring. Jetfire, with no counters itself,
+# converts.
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Black Lotus
+Jetfire, Ingenious Scientist
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jetfire, Ingenious Scientist.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Jetfire, Ingenious Scientist.Activate(Bot2; Ability: Remove; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Mana = {C} (NotNonartifactSpells)
+Bot2.Hand.Sol Ring.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Jetfire, Air Guardian.Transformed = true
+Bot1.Battlefield.Walking Ballista = (absent)
+Bot2.Battlefield.Sol Ring.Tapped = false
