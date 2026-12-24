@@ -1,0 +1,50 @@
+# Shattergang Brothers: "{2}{B}, Sacrifice a creature: Each other player sacrifices a creature." On turn 3 Bot1 sacrifices Mox Jet, its
+# only black source, to the artifact ability (Mox Ruby, Mox Emerald and Island pay {2}{R}; Bot1 chooses Mox Jet among its three
+# artifacts). On turn 5 Mox Ruby, Mox Emerald and Island are untapped, enough for {2} and a red mana, but no black mana is left, so the
+# creature ability is refused: its {B} is not payable by any source (CR 118.3). Bot2 has no creature and nothing happens to it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shattergang Brothers
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shattergang Brothers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Shattergang Brothers.Activate(Ability: Sacrifice an artifact)
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Shattergang Brothers.Activate(Ability: Sacrifice a creature; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Mox Jet
+Bot1.Battlefield = Shattergang Brothers; Mox Ruby; Mox Emerald; Island

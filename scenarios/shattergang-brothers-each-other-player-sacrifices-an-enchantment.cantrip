@@ -1,0 +1,73 @@
+# Shattergang Brothers: "{2}{G}, Sacrifice an enchantment: Each other player sacrifices an enchantment." Bot1 puts Wild Growth on its
+# Forest on turn 3 (Rancor would return itself to hand when it leaves the battlefield). On turn 4 Bot2 puts its second Wild Growth on
+# its own second Forest, so it controls two enchantments. On turn 5 Bot1 pays {2}{G} from Forest, Mox Emerald and Mox Ruby, with no black mana and sacrifices its
+# Wild Growth, its only enchantment, so no choice is asked. Bot2 chooses one of its two Wild Growths (CR 701.21a, 101.4); the other one
+# and its Memnite, which is not an enchantment, stay. A count of two would take both Wild Growths.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shattergang Brothers
+Memnite
+Wild Growth
+Forest x2
+Island x4
+
+[Bot2 Deck]
+Memnite
+Wild Growth
+Wild Growth
+Forest x3
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shattergang Brothers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest#2)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shattergang Brothers.Activate(Ability: Sacrifice an enchantment)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Choose(Wild Growth)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Wild Growth
+Bot1.Battlefield = Shattergang Brothers; Memnite; Mox Jet; Mox Ruby; Mox Emerald; Forest; Forest
+Bot2.Graveyard = Wild Growth
+Bot2.Battlefield = Memnite; Wild Growth; Forest; Forest
