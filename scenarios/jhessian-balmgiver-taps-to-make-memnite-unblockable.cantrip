@@ -1,0 +1,64 @@
+# Jhessian Balmgiver ({T}: target creature can't be blocked this turn). Cast on turn 1 for {1}{W}{U} with Black
+# Lotus's three white and Mox Sapphire's blue. On turn 3 the Balmgiver taps to make Bot1's Memnite unblockable, so
+# the Ornithopter's block is refused and Memnite deals 1 (20 to 19). In turn 5 the effect is over and the Ornithopter
+# blocks Memnite. Using the ability again after that doesn't undo the block, so Bot2 stays at 19.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Jhessian Balmgiver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jhessian Balmgiver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jhessian Balmgiver.Activate(Bot1.Battlefield.Memnite; Ability: can't be blocked)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Jhessian Balmgiver.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Battlefield.Jhessian Balmgiver.Activate(Bot1.Battlefield.Memnite; Ability: can't be blocked)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
