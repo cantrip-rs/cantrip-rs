@@ -1,0 +1,51 @@
+# Historian's Boon: "you control". Bot2's Year of Hell enters on turn 2 and its chapter III, the final one, triggers on turn 6: no Soldier and no
+# Angel for Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Historian's Boon
+Plains x17
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Year of Hell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Historian's Boon.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Year of Hell.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Year of Hell.Counters.Lore = 3
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Year of Hell
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Angel Token = (absent)
+Bot2.Battlefield.Angel Token = (absent)
