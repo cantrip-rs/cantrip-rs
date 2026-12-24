@@ -1,0 +1,68 @@
+# Love Song of Night and Day read ahead choosing chapter III: "up to two target creatures" (CR 601.2c) takes at most two targets,
+# so the three-creature choice is refused and the two-creature choice goes on the stack. Bot1's Border Guard and Bot1's Llanowar Elves
+# and Bot2's Llanowar Elves are all creatures in play when chapter III goes on the stack; Bot1 targets Border Guard and Bot2's Elves, and
+# Bot1's own Elves gets no counter. The Saga is sacrificed after chapter III (CR 715.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Border Guard
+Llanowar Elves
+Love Song of Night and Day
+Forest
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Border Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Love Song of Night and Day.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+! Bot1.Target(Bot1.Battlefield.Border Guard; Bot1.Battlefield.Llanowar Elves; Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Border Guard; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Border Guard.Power = 2
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Love Song of Night and Day
