@@ -653,6 +653,13 @@ pub fn half_chosen_to_sacrifice(g: &mut dyn Game, player: PlayerId, source: Obje
     chosen_to_sacrifice(g, player, source, half as u32, counted)
 }
 
+/// "if this [permanent] is untapped" as an intervening condition (CR 603.4): the ability's source is untapped as the trigger
+/// is checked and again as it resolves, read from its last status if it has left (CR 608.2h). Genesis Chamber and Howling Mine
+/// print it.
+pub fn source_is_untapped(q: &dyn Query, asker: &Asker) -> bool {
+    !q.obj(asker.source).tapped
+}
+
 /// "An untapped creature you control" as the permanents a cost taps (CR 118.3): `TAP_AN_UNTAPPED_CREATURE` taps one, Group Project's
 /// flashback (`tap_untapped(3, ..)`) three. A creature that came under your control this turn counts (CR 302.6 limits only {T}).
 pub fn untapped_creature_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
