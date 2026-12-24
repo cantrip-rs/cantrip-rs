@@ -1,0 +1,62 @@
+# Neurok Invisimancer {1}{U}{U} (CR 603.1, 509.1b): "target creature can't be blocked this turn" has no power limit. On turn 1 Black Lotus
+# (red) and Mox Ruby pay for Juggernaut (power 5). On turn 3 Islands and Mox Pearl pay for Neurok, and its trigger targets Juggernaut:
+# the power-5 creature is a legal target. Juggernaut attacks, and Bot2's Memnite and Ornithopter are refused as blockers, so Bot2 takes 5.
+
+[Bot1 Deck]
+Neurok Invisimancer
+Juggernaut
+Black Lotus
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juggernaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Neurok Invisimancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Juggernaut > Bot2)
+! Bot2.Block(Memnite > Juggernaut)
+! Bot2.Block(Ornithopter > Juggernaut)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
