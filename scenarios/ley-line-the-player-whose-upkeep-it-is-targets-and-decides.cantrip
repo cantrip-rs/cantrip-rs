@@ -1,0 +1,44 @@
+# Ley Line: "that player may put a +1/+1 counter on target creature of their choice." On turn 2 Bot2 targets Bot1's Memnite as the
+# trigger goes on the stack, and says yes as it resolves. On turn 3 Bot1 targets Ornithopter and says no.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ley Line
+Ornithopter
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ley Line.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+Bot2.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
