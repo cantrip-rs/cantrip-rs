@@ -1,13 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::level_up;
 use cantrip_mechanics::statics::base_pt;
-use cantrip_mechanics::{effects, triggers, your_turn};
+use cantrip_mechanics::{effects, not_your_turn, triggers};
 use cantrip_oracle as oracle;
-
-/// "if it's not your turn" (CR 603.4): checked as the end step begins and again as the ability resolves.
-fn not_your_turn(q: &dyn Query, asker: &Asker) -> bool {
-    !your_turn(q, asker)
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
