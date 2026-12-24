@@ -1,0 +1,79 @@
+# Healing Technique ({3}{G}): "Return target card from your graveyard to your hand. You gain life equal to that card's mana value.
+# Exile Healing Technique." with demonstrate (CR 702.144a). Cast at Bot1's Shivan Dragon (mana value 6), Bot1's copy takes the
+# Island (a land card, mana value 0) and Bot2's copy Bot2's own Murder (3): "your" on Bot2's copy is Bot2 (CR 707.10), so it can't
+# take Bot1's Shock. Healing Technique is exiled as it resolves, its copies are no cards. Four mana, one of them green, pay for it
+# exactly.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Shivan Dragon
+Island
+Healing Technique
+Black Lotus
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Murder
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shivan Dragon; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Murder; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Healing Technique.Cast(Bot1.Graveyard.Shivan Dragon; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Healing Technique.Cast(Bot2.Graveyard.Murder)
+Bot1.Hand.Healing Technique.Cast(Bot1.Graveyard.Shivan Dragon)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Graveyard.Island)
+! Bot2.Target(Bot1.Graveyard.Faithless Looting)
+Bot2.Target(Bot2.Graveyard.Murder)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 23
+? Bot1.Life = 20
+? Bot2.Graveyard = Faithless Looting; Memnite
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Graveyard = Black Lotus; Faithless Looting; Shivan Dragon
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 23
+Bot1.Graveyard = Black Lotus; Faithless Looting
+Exile = Healing Technique
+Stack.Count = 0
