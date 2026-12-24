@@ -1,0 +1,40 @@
+# Snake Basket: X=4 paid from four Mox mana makes four 1/1 Snakes and the Basket is sacrificed.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Snake Basket
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Snake Basket.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Snake Basket.Activate(X: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Snake Token#1.Power = 1
+Bot1.Battlefield.Snake Token#4.Toughness = 1
+Bot1.Battlefield.Snake Basket = (absent)
+Bot1.Battlefield.Count = 8
+Bot1.Life = 20
