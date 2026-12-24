@@ -1057,7 +1057,9 @@ pub(crate) fn measured_most(cx: &Cx, paid: Option<CostFor>, paying: &pay::Paymen
     let does = part.rule.does;
     let player = paying.payer();
     if does.from.meets(pay::Zones::BATTLEFIELD) {
-        return most_by_then(cx, player, now, if does.counts { permanents_at_most(cx) } else { i32::MAX as u32 });
+        // Counters removed are counted by the counter, not the permanent (CR 122.1): any number of them may be there by then.
+        let counts_permanents = does.counts && does.act != pay::Act::RemoveCounters;
+        return most_by_then(cx, player, now, if counts_permanents { permanents_at_most(cx) } else { i32::MAX as u32 });
     }
     if does.counts && does.from == pay::Zones::GRAVEYARD {
         let feed = mana_feed(cx, player);

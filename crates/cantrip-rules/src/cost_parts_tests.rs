@@ -368,6 +368,25 @@ static ABILITY_SACRIFICING_ONE_OR_MORE: CardDef = CardDef {
     abilities: &[ability(measured(&cantrip_api::pay::chosen::SACRIFICE_X_ONE_OR_MORE, is_bear), gain_x, "Sacrifice one or more Bears: You gain 1 life for each Bear sacrificed this way.")],
     ..CardDef::BLANK
 };
+/// "Remove one or more +1/+1 counters from among creatures you control: You gain that much life." (Jetfire, Ingenious
+/// Scientist's cost.)
+static ABILITY_REMOVING_COUNTERS_AMONG: CardDef = CardDef {
+    name: "Cost Test One Or More Counters", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(
+        cantrip_api::remove_one_or_more_kind_counters_among(CounterKind::PlusOne, is_creature), gain_x,
+        "Remove one or more +1/+1 counters from among creatures you control: You gain that much life.",
+    )],
+    ..CardDef::BLANK
+};
+/// "{1}, Remove one or more +1/+1 counters from among creatures you control: You gain that much life."
+static ABILITY_REMOVING_COUNTERS_WITH_MANA: CardDef = CardDef {
+    name: "Cost Test One Or More Counters With Mana", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(
+        cost("{1}").and(cantrip_api::remove_one_or_more_kind_counters_among(CounterKind::PlusOne, is_creature)), gain_x,
+        "{1}, Remove one or more +1/+1 counters from among creatures you control: You gain that much life.",
+    )],
+    ..CardDef::BLANK
+};
 /// "Sacrifice X Bears: You gain X life. X can't be 0." (Ruthless Technomancer's cost.)
 static ABILITY_SACRIFICING_X: CardDef = CardDef {
     name: "Cost Test Sacrifice X", types: TypeSet::of(&[CardType::Artifact]),
@@ -1091,7 +1110,7 @@ static EXILING_MANA: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &DISCARD_CHOOSE_AND_BEHOLD_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_FOUR_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &SPELL_WITH_OVERFULL_OPTIONAL, &SPELL_WITH_OVERFULL_COST, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &CRAFT_WATCHING_ARTIFACTS, &EXILING_MANA, &ABILITY_EXILING_X_WITH_MANA, &ABILITY_EXILING_X_PAYING_X, &CREATURE_SACRIFICED_FOR_MANA, &EXILE_X_MANA_TAX, &MANA_WITH_TWO_CHOSEN_PARTS, &ABILITY_SACRIFICING_AND_DISCARDING, &ABILITY_TAPPING_AN_ARTIFACT_AND_SACRIFICING, &TRINKET, &STEEL_BEAR, &ABILITY_SACRIFICING_X_MEASURED, &ABILITY_SACRIFICING_X_MEASURED_WITH_MANA, &CREATURE_COPIED_FOR_MANA, &BANS_MANA_VALUE_3_SACRIFICES])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &DISCARD_CHOOSE_AND_BEHOLD_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_FOUR_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_REMOVING_COUNTERS_AMONG, &ABILITY_REMOVING_COUNTERS_WITH_MANA, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &SPELL_WITH_OVERFULL_OPTIONAL, &SPELL_WITH_OVERFULL_COST, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &CRAFT_WATCHING_ARTIFACTS, &EXILING_MANA, &ABILITY_EXILING_X_WITH_MANA, &ABILITY_EXILING_X_PAYING_X, &CREATURE_SACRIFICED_FOR_MANA, &EXILE_X_MANA_TAX, &MANA_WITH_TWO_CHOSEN_PARTS, &ABILITY_SACRIFICING_AND_DISCARDING, &ABILITY_TAPPING_AN_ARTIFACT_AND_SACRIFICING, &TRINKET, &STEEL_BEAR, &ABILITY_SACRIFICING_X_MEASURED, &ABILITY_SACRIFICING_X_MEASURED_WITH_MANA, &CREATURE_COPIED_FOR_MANA, &BANS_MANA_VALUE_3_SACRIFICES])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -3530,6 +3549,62 @@ fn announce_measured(g: &mut Game, source: ObjectId, bounds: (u32, u32), governs
     }
     answer(g, &r, Answer::Announce(announce));
     next(g)
+}
+
+/// CR 118.3, 122.1, 107.3a: "one or more +1/+1 counters from among creatures you control" is announced with the activation, one
+/// at least and as many as those creatures hold together at most, counters of no other kind; which come off is chosen as the
+/// cost is paid, and the effect reads how many.
+#[test]
+fn an_abilitys_removal_of_one_or_more_counters_announces_up_to_the_counters_there_are() {
+    let mut g = game();
+    let source = put(&mut g, &ABILITY_REMOVING_COUNTERS_AMONG, Zone::BATTLEFIELD);
+    let bears: Vec<ObjectId> = (0..2).map(|_| put(&mut g, &BEAR, Zone::BATTLEFIELD)).collect();
+    crate::counters::put(&mut cx(&mut g), bears[0], CounterKind::PlusOne, 3, YOU, crate::counters::How::Effect);
+    crate::counters::put(&mut cx(&mut g), bears[1], CounterKind::PlusOne, 2, YOU, crate::counters::How::Effect);
+    crate::counters::put(&mut cx(&mut g), bears[1], CounterKind::Stun, 4, YOU, crate::counters::How::Effect);
+    // A counter on what isn't a creature is none of them.
+    crate::counters::put(&mut cx(&mut g), source, CounterKind::PlusOne, 1, YOU, crate::counters::How::Effect);
+    let life = g.state.player(YOU).life;
+    let r = announce_measured(&mut g, source, (1, 5), "the number of counters you remove", 4);
+    let RequestKind::RemoveCounters { pools, total: 4, up_to: false, .. } = &r.kind else { panic!("which come off is asked: {:?}", r.kind) };
+    assert_eq!(pools.iter().map(|p| (p.object, p.kind, p.count)).collect::<Vec<_>>(), vec![(bears[0], CounterKind::PlusOne, 3), (bears[1], CounterKind::PlusOne, 2)]);
+    answer(&mut g, &r, Answer::Counters(vec![(bears[0], CounterKind::PlusOne, 3), (bears[1], CounterKind::PlusOne, 1)]));
+    resolve_all(&mut g);
+    assert_eq!((g.state.obj(bears[0]).counters(CounterKind::PlusOne), g.state.obj(bears[1]).counters(CounterKind::PlusOne)), (0, 1));
+    assert_eq!(g.state.obj(bears[1]).counters(CounterKind::Stun), 4);
+    assert_eq!(g.state.player(YOU).life, life + 4, "the effect reads how many were removed");
+}
+
+/// CR 118.3: with no counter to remove, "one or more" can't be paid.
+#[test]
+fn a_removal_of_one_or_more_counters_is_not_payable_with_none_to_remove() {
+    let mut g = game();
+    let source = put(&mut g, &ABILITY_REMOVING_COUNTERS_AMONG, Zone::BATTLEFIELD);
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    crate::counters::put(&mut cx(&mut g), bear, CounterKind::Stun, 2, YOU, crate::counters::How::Effect);
+    let r = next(&mut g);
+    let ability = option_of(&g, &r, source).expect("the ability is listed");
+    let payable = |g: &Game| crate::advice::looks_payable(&crate::advice::Advice::new(g), YOU, &ability);
+    assert!(!payable(&g), "a stun counter pays none of it");
+    crate::counters::put(&mut cx(&mut g), bear, CounterKind::PlusOne, 1, YOU, crate::counters::How::Effect);
+    assert!(payable(&g), "one +1/+1 counter pays it");
+}
+
+/// CR 601.2b, 601.2g-h: with mana to pay, the number is announced before the mana abilities, and is bounded by the counters
+/// there are, not by how many permanents hold them.
+#[test]
+fn a_removal_of_counters_paid_with_mana_is_not_bounded_by_the_permanents_there_are() {
+    let mut g = game();
+    let source = put(&mut g, &ABILITY_REMOVING_COUNTERS_WITH_MANA, Zone::BATTLEFIELD);
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    crate::counters::put(&mut cx(&mut g), bear, CounterKind::PlusOne, 9, YOU, crate::counters::How::Effect);
+    g.state.add_mana(YOU, Mana::C, 1, source, None, Default::default(), false);
+    let r = next(&mut g);
+    let ability = option_of(&g, &r, source).expect("the ability is offered");
+    answer(&mut g, &r, Answer::Act(Action::of(&ability)));
+    let r = next(&mut g);
+    let RequestKind::PayCosts { announcing: true, least: 1, most, .. } = r.kind else { panic!("the number is announced: {:?}", r.kind) };
+    assert!(most >= 9, "all nine counters of the one creature may be removed: {most}");
 }
 
 /// A payment that can't be made is an illegal action, taken back (CR 734.1): nothing paid, nothing on the stack.

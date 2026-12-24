@@ -333,8 +333,14 @@ fn counter_read(kind: CounterKind, reads: StaticReads) -> bool {
 /// chooses (Haruspex), or of other permanents.
 fn counts_counters(def: &ActivatedDef, reads: StaticReads) -> bool {
     std::iter::once(&def.cost).any(|p| {
-        p.removes_any_counter() || p.removes_counters_among() > 0 || p.removes_x_counters().is_some_and(|kind| counter_read(kind, reads))
+        p.removes_any_counter() || p.removes_counters_among() > 0 || removes_x_among(p) || p.removes_x_counters().is_some_and(|kind| counter_read(kind, reads))
     })
+}
+
+/// Whether a part of `cost` removes as many counters from among permanents as its payer announces
+/// (`pay::chosen::REMOVE_X_COUNTERS_AMONG_ONE_OR_MORE`).
+fn removes_x_among(cost: &Cost) -> bool {
+    cost.parts.iter().any(|p| p.measures_x() && p.rule.does.act == cantrip_api::pay::Act::RemoveCounters && !p.rule.does.what.given())
 }
 
 /// Whether the cost of the mana ability `def` moves cards from a hand or a graveyard.
