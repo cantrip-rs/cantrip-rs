@@ -1,0 +1,56 @@
+# Scab-Clan Berserker: haste, and "Whenever an opponent casts a noncreature spell, if this creature is renowned, this creature
+# deals 2 damage to that player." Three players. On turn 1 it attacks Bot2 the turn it enters and becomes renowned; Bot1's own
+# Mox Ruby then triggers nothing. On turn 2 Bot2's Memnite, a creature spell, triggers nothing, and its Mox Jet deals 2 to
+# Bot2 and none to Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Scab-Clan Berserker
+Mox Ruby
+Mountain x17
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scab-Clan Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Scab-Clan Berserker > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Scab-Clan Berserker.Renowned = true
+? Bot1.Battlefield.Scab-Clan Berserker.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 18
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 16
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 20
