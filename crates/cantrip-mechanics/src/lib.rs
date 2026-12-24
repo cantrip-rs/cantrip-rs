@@ -342,6 +342,13 @@ pub fn your_turn(q: &dyn Query, asker: &Asker) -> bool {
     q.state().turn.active == asker.controller
 }
 
+/// "If it's not your turn" (CR 118.9 for an alternative cost, CR 603.4 for an intervening "if"): the ability's or spell's
+/// controller is not the active player. Force of Negation, Force of Vigor and Force of Virtue print it on an alternative cost;
+/// Lighthouse Chronologist prints it as an intervening "if" on each end step.
+pub fn not_your_turn(q: &dyn Query, asker: &Asker) -> bool {
+    !your_turn(q, asker)
+}
+
 /// "If there are four or more card types among cards in your graveyard" (delirium, an ability word, CR 207.2c) as an intervening "if"
 /// (CR 603.4), asked as the ability would trigger and again as it resolves, or as an activation restriction (CR 602.5b), asked only as
 /// the ability is activated: the ability's controller has delirium (`delirium`). Fear of Missing Out and Omnivorous Flytrap (triggered),
