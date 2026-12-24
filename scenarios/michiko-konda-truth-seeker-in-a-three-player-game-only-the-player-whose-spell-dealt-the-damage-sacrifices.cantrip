@@ -1,0 +1,51 @@
+# Michiko Konda, Truth Seeker in a game of three: "that player" is the opponent who controlled the source, here the Lightning Bolt Bot3
+# casts at Bot1 (CR 603.2). Bot3 chooses the Memnite and keeps its Mountain; Bot2 controls permanents too and is asked nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Michiko Konda, Truth Seeker
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Michiko Konda, Truth Seeker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Choose(Memnite)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield = Island; Memnite
+Bot3.Battlefield = Mountain

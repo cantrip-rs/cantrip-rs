@@ -1,0 +1,51 @@
+# Michiko Konda, Truth Seeker: Bot2's Ornithopter has no power, so its attack deals no damage to Bot1. Zero damage is no event, so Michiko
+# does not trigger and Bot2 keeps both its Forest and its Ornithopter without a choice being offered.
+
+[Bot1 Deck]
+Michiko Konda, Truth Seeker
+Sol Ring
+Lightning Bolt
+Plains
+Plains
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Michiko Konda, Truth Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Michiko Konda, Truth Seeker.Power = 2
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Ornithopter.Tapped = true

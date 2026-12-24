@@ -1,0 +1,54 @@
+# Michiko Konda, Truth Seeker: Bot2 lightning-bolts itself. The damage is dealt to Bot2, not to Bot1 (Michiko's controller), so Michiko
+# does not trigger and Bot2 keeps both of its Mountains without a choice being offered.
+
+[Bot1 Deck]
+Michiko Konda, Truth Seeker
+Sol Ring
+Lightning Bolt
+Plains
+Plains
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Michiko Konda, Truth Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot2.Battlefield.Count = 3
