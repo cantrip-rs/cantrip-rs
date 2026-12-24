@@ -1,0 +1,8 @@
+{
+  "name": "Flanking Troops",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, you may tap target creature."
+}
