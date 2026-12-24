@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{double, modified};
+use cantrip_mechanics::{double, modified, triggers::ward_discard};
 use cantrip_oracle as oracle;
 
 /// "Whenever a modified creature you control attacks" (CR 508.1m, 700.9): a creature you control that is modified (a counter, an
@@ -32,10 +32,13 @@ fn double_and_copy_attachments(g: &mut dyn Game, item: &StackItem) -> Result<(),
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(
-        MODIFIED_CREATURE_YOU_CONTROL_ATTACKS,
-        double_and_copy_attachments,
-        "Whenever a modified creature you control attacks, double the number of each kind of counter on it. Then for each nontoken permanent attached to it, create a token that's a copy of that permanent attached to that creature.",
-    )],
+    abilities: &[
+        ward_discard("Ward\u{2014}Discard a card."),
+        triggered(
+            MODIFIED_CREATURE_YOU_CONTROL_ATTACKS,
+            double_and_copy_attachments,
+            "Whenever a modified creature you control attacks, double the number of each kind of counter on it. Then for each nontoken permanent attached to it, create a token that's a copy of that permanent attached to that creature.",
+        ),
+    ],
     ..oracle::ARNA_KENNER_D_SKYCAPTAIN
 };
