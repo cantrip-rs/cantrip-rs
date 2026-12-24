@@ -1,0 +1,109 @@
+# Chittering Host destroyed is one permanent leaving as two cards: Graf Rats and Midnight Scavengers go to the graveyard
+# (CR 713.8, 731.3). A second Midnight Scavengers: "you may return target creature card with mana value 3 or less from your
+# graveyard to your hand." Graf Rats (2, its front face there, CR 713.5a) is a target; the first Midnight Scavengers (5), Hill
+# Giant (4), Duress, no creature card, and Ornithopter in Bot2's graveyard are not. Bot1 declined the return of Memnite by the
+# first one's ability on turn 3, and accepts Graf Rats on turn 5.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Sol Ring
+Graf Rats
+Stitcher's Supplier
+Midnight Scavengers
+Memnite
+Duress
+Hill Giant
+Midnight Scavengers
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Murder
+Entomb
+Swamp x5
+Ornithopter
+Swamp x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Hill Giant; Duress; Memnite
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Graf Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Midnight Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Hill Giant; Duress; Memnite
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Chittering Host)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Sol Ring; Stitcher's Supplier; Swamp
+? Bot1.Graveyard = Midnight Scavengers; Graf Rats; Hill Giant; Duress; Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Midnight Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Midnight Scavengers)
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+! Bot1.Target(Bot1.Graveyard.Duress)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Graf Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Exile =
+Bot1.Hand = Graf Rats; Swamp
+Bot1.Graveyard = Midnight Scavengers; Hill Giant; Duress; Memnite

@@ -1,0 +1,56 @@
+# Graf Rats: "if you both own and control this creature and a creature named Midnight Scavengers". Bot1 owns and controls Midnight
+# Scavengers and has taken Bot2's Graf Rats for the turn (Act of Treason): it controls both but does not own Graf Rats, and
+# nothing triggers at the beginning of its combat (CR 603.4).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Midnight Scavengers
+Act of Treason
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Graf Rats
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Midnight Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Graf Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Graf Rats)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Graf Rats.Tapped = false
+Bot1.Battlefield.Midnight Scavengers.Tapped = false
+Exile =

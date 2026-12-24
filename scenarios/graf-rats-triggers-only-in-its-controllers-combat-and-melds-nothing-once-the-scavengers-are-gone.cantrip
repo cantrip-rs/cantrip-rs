@@ -1,0 +1,64 @@
+# Graf Rats: "At the beginning of combat on your turn, if you both own and control this creature and a creature named Midnight
+# Scavengers, ..." With both on the battlefield since turn 3's second main phase, nothing triggers in Bot2's combat on turn 4.
+# On turn 5 it triggers in Bot1's, Bot2 destroys Midnight Scavengers in response, and the condition is false as the ability
+# resolves (CR 603.4): Graf Rats is not exiled.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Black Lotus
+Graf Rats
+Swamp
+Swamp
+Midnight Scavengers
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Go for the Throat
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Graf Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Midnight Scavengers.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.BeginCombat]
+? Stack.Count = 0
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Midnight Scavengers)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Midnight Scavengers; Black Lotus
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Step = BeginCombat
+Exile =
+Bot1.Battlefield = Graf Rats; Mox Jet; Mox Ruby; Swamp
+Bot1.Graveyard = Midnight Scavengers; Black Lotus
