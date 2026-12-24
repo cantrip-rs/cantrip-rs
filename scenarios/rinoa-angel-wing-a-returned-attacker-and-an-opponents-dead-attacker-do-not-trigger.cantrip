@@ -1,0 +1,48 @@
+# "Whenever one or more attacking creatures you control die": turn 3, Bot1's attacking Memnite goes back to its owner's hand and
+# doesn't die, so nothing triggers (CR 700.4). Turn 4, Bot2's attacking Memnite dies, a creature Bot1 doesn't control: nothing either.
+[Bot1 Deck]
+Black Lotus
+Rinoa, Angel Wing
+Memnite
+Mountain
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rinoa, Angel Wing.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Shock; Black Lotus

@@ -1,0 +1,70 @@
+# "Do this only once each turn" is spent by the return, not by the trigger (CR 603.2h). Shocks kill one attacker, then a second with
+# the first trigger still waiting. Bot1 says no for the second creature and yes for the first; the third attacker's death then
+# doesn't trigger at all.
+[Bot1 Deck]
+Black Lotus
+Rinoa, Angel Wing
+Black Lotus
+Memnite
+Savannah Lions
+Elite Vanguard
+Plains
+Plains x20
+
+[Bot2 Deck]
+Shock
+Shock
+Shock
+Mox Ruby
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rinoa, Angel Wing.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2; Elite Vanguard > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Savannah Lions = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Memnite.Counters.Flying = 1
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Elite Vanguard)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Elite Vanguard = (absent)
+? Stack.Count = 0
+? Bot1.Graveyard = Elite Vanguard; Savannah Lions; Black Lotus; Black Lotus
+
+[Expect]
+Bot2.Life = 20
