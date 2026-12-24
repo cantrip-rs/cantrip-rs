@@ -1,0 +1,65 @@
+# Aven Courier: "choose a counter on a permanent you control. Put a counter of that kind on target permanent you control if it
+# doesn't have a counter of that kind on it." Bot1 has oil counters (Lattice-Blade Mantis) and +1/+1 counters (Clockwork Beetle).
+# Turn 3: oil goes on Memnite; Bot2's Saga is refused as the target.
+# Turn 5: +1/+1 is chosen for Clockwork Beetle, which has two already, so nothing is put.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Aven Courier
+Clockwork Beetle
+Lattice-Blade Mantis
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Song of Freyalise
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aven Courier.Cast
+Bot1.Hand.Clockwork Beetle.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lattice-Blade Mantis.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Song of Freyalise.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aven Courier > Bot2; Memnite > Bot2)
+! Bot1.Target(Song of Freyalise)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(oil)
+! Bot2.Block(Phyrexian Walker > Aven Courier)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Counters.Oil = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aven Courier > Bot2)
+Bot1.Target(Clockwork Beetle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/+1)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Clockwork Beetle.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Clockwork Beetle.Counters.Oil = (absent)
+Bot1.Battlefield.Lattice-Blade Mantis.Counters.Oil = 2
+Bot1.Battlefield.Memnite.Counters.Oil = 1
