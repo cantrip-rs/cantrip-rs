@@ -2524,6 +2524,18 @@ pub fn this_becomes_the_target_of_a_spell(_: &dyn Query, source: ObjectId, event
     }
 }
 
+/// "Whenever this [permanent] becomes the target of a spell", as `this_becomes_the_target_of_a_spell` judges it, but with the
+/// targeting spell as the trigger's subject (`Fired::about`), so the effect can act on that spell's controller (CR 603.2, 115.10).
+/// Forsaken Wastes and Bonecrusher Giant print it.
+pub fn this_becomes_the_target_of_a_spell_about_the_spell(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::BecameTarget { target: Target::Object(id), by, ability: false, .. } if *id == source => {
+            Fired::about(Target::Object(*by))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a colorless spell" (CR 603.2): judged on the spell as it is on the stack, not by its mana cost. Forsaken
 /// Monument, Ugin, Eye of the Storms, Kozilek's Sentinel, Nettle Drone and Thought Harvester print it.
 pub fn colorless_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
