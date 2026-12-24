@@ -1281,6 +1281,13 @@ pub fn creatures_you_control_except(q: &dyn Query, player: PlayerId, except: Obj
     q.permanents_of(player).into_iter().filter(|&id| id != except && q.chars(id).is(CardType::Creature)).count()
 }
 
+/// "The number of tapped creatures you control": every creature `player` controls that is tapped now, whatever tapped it.
+/// Dragonscale General prints it (as do Harvest Season and Throne of the God-Pharaoh), and
+/// `triggers::you_control_two_or_more_tapped_creatures` compares it.
+pub fn tapped_creatures_you_control(q: &dyn Query, player: PlayerId) -> usize {
+    q.permanents_of(player).into_iter().filter(|&id| q.obj(id).tapped && q.chars(id).is(CardType::Creature)).count()
+}
+
 /// "The number of attacking creatures" (CR 508.1k, 611.2c): every creature attacking right now, whoever controls it, counted as
 /// the ability resolves. Marshal of the Lost and Raffine, Scheming Seer count it for their triggers, Jazal Goldmane for its pump.
 pub fn attacking_creatures(q: &dyn Query) -> usize {
