@@ -1,0 +1,37 @@
+# With no land on the battlefield the first mode has no target, so entwine is not offered (CR 700.2a). Cast for {3}{G},
+# the spell finds a land card; Bot1's Ornithopter is refused.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Reap and Sow
+Plains x4
+Ornithopter x3
+Forest
+Ornithopter x10
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Reap and Sow.Cast
+! Bot1.Modes(Entwine {1}{G})
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Ornithopter)
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Emerald; Forest
+Bot1.Library.Count = 13

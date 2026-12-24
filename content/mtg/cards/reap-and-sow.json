@@ -1,0 +1,6 @@
+{
+  "name": "Reap and Sow",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Destroy target land.\n• Search your library for a land card, put that card onto the battlefield, then shuffle.\nEntwine {1}{G} (Choose both if you pay the entwine cost.)"
+}

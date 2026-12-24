@@ -1,0 +1,35 @@
+# "Choose one" without entwine: both modes together are refused, and the first alone destroys Bot2's Island with no
+# search.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Reap and Sow
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Reap and Sow.Cast
+Bot1.Modes(Cast without)
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Target(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Mox Emerald
+Bot1.Searches = 0
