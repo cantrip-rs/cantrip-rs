@@ -1,0 +1,43 @@
+# Dig Up the Body (casualty 1, CR 702.153a) with only Ornithopter (power 0) on Bot1's battlefield: no creature has power 1 or greater,
+# so the casualty choice is refused (`!`), and Dig resolves as a plain cast. It mills Island and Island, and no creature card is
+# milled, so nothing is returned.
+
+[Bot1 Deck]
+Mox Jet
+Ornithopter
+Mox Sapphire
+Dig Up the Body
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Island
+Llanowar Elves
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dig Up the Body.Cast
+! Bot1.Modes(Casualty 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Ornithopter; Swamp
+Bot1.Graveyard = Dig Up the Body; Island; Island
+Stack.Count = 0

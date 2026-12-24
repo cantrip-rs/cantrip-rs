@@ -1,0 +1,57 @@
+# "Then you may return a creature card from your graveyard to your hand": any creature card there, not only a milled one. Bot1 pays
+# casualty 1 with Llanowar Elves (CR 702.153a). The copy mills two Islands and Bot1 returns the Elves it sacrificed. The original
+# mills Mountain and Grizzly Bears, and Bot1 returns nothing (CR 608.2d): the Bears stay in the graveyard.
+
+[Bot1 Deck]
+Llanowar Elves
+Forest
+Mox Jet
+Mox Sapphire
+Dig Up the Body
+Swamp
+Swamp
+Island
+Island
+Island
+Mountain
+Grizzly Bears
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dig Up the Body.Cast
+Bot1.Modes(Casualty 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Llanowar Elves; Swamp
+Bot1.Graveyard = Dig Up the Body; Grizzly Bears; Mountain; Island; Island
+Bot1.Library = Island; Island

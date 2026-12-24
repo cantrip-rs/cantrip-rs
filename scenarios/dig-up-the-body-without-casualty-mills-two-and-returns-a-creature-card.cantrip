@@ -1,0 +1,42 @@
+# Dig Up the Body with no casualty (CR 701.17a): the top two cards, Llanowar Elves and Ornithopter, are milled. Bot1 may return a
+# creature card from the graveyard: it takes the Elves and the Ornithopter stays there.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Dig Up the Body
+Swamp
+Swamp
+Swamp
+Swamp
+Island
+Llanowar Elves
+Ornithopter
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dig Up the Body.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Bot1.Graveyard = Dig Up the Body; Ornithopter
+Bot1.Hand = Swamp; Swamp; Swamp; Island; Llanowar Elves
+Bot1.Library = Island; Island
+Stack.Count = 0
