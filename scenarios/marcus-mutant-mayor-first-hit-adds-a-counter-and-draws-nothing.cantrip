@@ -1,0 +1,45 @@
+# Marcus, Mutant Mayor (4/4 vigilance trample, {3}{G}{U}): "whenever a creature you control deals combat damage to a player, draw a card
+# if that creature has a +1/+1 counter on it. If it doesn't, put a +1/+1 counter on it" (CR 510.2, 121.1). Bot1 pays with Black Lotus
+# (green), Mox Sapphire (blue) and Mox Ruby on turn 1. On turn 3 Marcus hits Bot2 for 4 (20 -> 16) with no counter: it gets one and
+# nobody draws. Hand: 3 Islands + 1 draw step, Island played = 3; library 13 -> 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Marcus, Mutant Mayor
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marcus, Mutant Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Marcus, Mutant Mayor > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12
+Bot1.Battlefield.Marcus, Mutant Mayor.Counters.PlusOnePlusOne = 1

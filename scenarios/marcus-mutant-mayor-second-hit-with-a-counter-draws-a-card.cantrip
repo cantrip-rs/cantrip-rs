@@ -1,0 +1,54 @@
+# Marcus, Mutant Mayor: the counter placed on the first hit makes the second hit draw instead. Turn 3: 4 damage (20 -> 16), Marcus gets
+# a counter. Turn 5: Marcus (5/5 with the counter) hits for 5 (16 -> 11); it has a +1/+1 counter, so Bot1 draws one and no second
+# counter is added. Hand: 3 after turn 3; turn 5 draw step 4, Island played 3, +1 -> 4; library 13 -> 12 (T3) -> 11 (T5) -> 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Marcus, Mutant Mayor
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marcus, Mutant Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Marcus, Mutant Mayor > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Marcus, Mutant Mayor > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+
+[Expect]
+Bot2.Life = 11
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10
+Bot1.Battlefield.Marcus, Mutant Mayor.Counters.PlusOnePlusOne = 1
