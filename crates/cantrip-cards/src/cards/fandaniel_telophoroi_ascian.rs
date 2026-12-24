@@ -1,16 +1,6 @@
-use cantrip_api::select::{Choice, SelectFn, Verdict};
 use cantrip_api::*;
 use cantrip_mechanics::{choose, effects, library, players, select, triggers};
 use cantrip_oracle as oracle;
-
-/// "A nontoken creature" (CR 111.1, 205.2a): a creature as its layers make it, that is a card and not a token.
-fn nontoken_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |id| q.chars(id).is(CardType::Creature) && !q.obj(id).token)
-}
-
-/// What an opponent may sacrifice: up to one, so choosing none is declining (CR 608.2d).
-const NONTOKEN_CREATURE: select::Selection =
-    select::Selection::of(select::up_to(1), &[select::part(&(nontoken_creature as SelectFn), 0, "")]).called("nontoken creature");
 
 /// "Each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and
 /// sorcery card in your graveyard."
@@ -25,7 +15,7 @@ fn sacrifice_or_lose_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     let mut chosen: Vec<(PlayerId, ObjectId)> = Vec::new();
     players::each_in_turn(g, &opponents, |g, opponent| {
         let permanents = g.permanents_of(opponent);
-        chosen.extend(choose::select(g, opponent, item.object, Purpose::Sacrifice, permanents, NONTOKEN_CREATURE)?.into_iter().map(|id| (opponent, id)));
+        chosen.extend(choose::select(g, opponent, item.object, Purpose::Sacrifice, permanents, select::nontoken_creature_permanents(select::up_to(1)))?.into_iter().map(|id| (opponent, id)));
         Ok(())
     })?;
     let left = g.sacrifice_each(&chosen);

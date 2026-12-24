@@ -151,6 +151,7 @@ pub mod outside;
 pub mod opening_hand;
 pub mod persist;
 pub mod riot;
+pub mod bloodthirst;
 pub mod rooms;
 pub mod umbra_armor;
 pub mod undaunted;

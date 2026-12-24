@@ -327,6 +327,18 @@ pub fn damage_dealt_to_player_this_turn(history: History<'_>, player: PlayerId) 
     history.damage_dealt().filter(|d| d.target == Target::Player(player)).map(|d| d.amount).sum()
 }
 
+/// The total damage `player`'s opponents have been dealt this turn (CR 120.2), 0 while none was dealt any: combat and noncombat, from
+/// any source, whoever controls it, one who has left the game since included (CR 800.4i). Damage prevented was never dealt
+/// (CR 615.1). Bloodthirst (CR 702.54a-b), Skarrgan Firebird's activation condition and War Elemental's "unless an opponent was dealt
+/// damage this turn" ask it.
+pub fn damage_dealt_to_opponents_this_turn(history: History<'_>, state: &GameState, player: PlayerId) -> u32 {
+    history
+        .damage_dealt()
+        .filter(|d| matches!(d.target, Target::Player(p) if state.opponents_ever(player).any(|opponent| opponent == p)))
+        .map(|d| d.amount)
+        .sum()
+}
+
 /// Whether a draw `player` is about to make (or is making, from a trigger on it) is the first card they draw in their
 /// own draw step this turn: the draw that "except the first one they draw in each of their draw steps" exempts. Orcish
 /// Bowmasters (a trigger) and Hullbreacher (a replacement) print it.
