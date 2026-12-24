@@ -1,0 +1,54 @@
+# Éowyn, Lady of Rohan: "If that creature is equipped, it gains first strike and vigilance until end of turn instead." and "Equip
+# abilities you activate cost {1} less to activate." (CR 608.2h, 601.2f). Turn 1 is paid for exactly: Black Lotus, Mox Pearl and a
+# Plains make five mana; Éowyn (3), Bonesplitter (1) and Savannah Lions (1) use all of it. So Bonesplitter's equip {1} can be paid
+# only because Éowyn makes it {0}: with the pool empty, the equip is refused without her. Bonesplitter is equipped to the Lions
+# and at the beginning of combat the Lions, equipped, gets both keywords with no choice asked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Éowyn, Lady of Rohan
+Savannah Lions
+Bonesplitter
+Island
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Éowyn, Lady of Rohan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter.Activate(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Savannah Lions
+[T1 Bot1.BeginCombat]
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = FirstStrike; Vigilance
+[T1 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 1
+Bot1.Battlefield.Bonesplitter.AttachedTo = Savannah Lions

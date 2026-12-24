@@ -1,0 +1,38 @@
+# Éowyn, Lady of Rohan: the same trigger, with Bot1 choosing vigilance (the second label) and targeting Éowyn herself: a creature
+# may target itself (CR 115.1). Éowyn is unequipped, so the choice is asked and the keyword is the one chosen. Turn 1, the same mana
+# as the first-strike scenario: Éowyn cast, then Éowyn is the only creature, so the trigger takes her automatically.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Éowyn, Lady of Rohan
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Éowyn, Lady of Rohan.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vigilance)
+? Bot1.Battlefield.Éowyn, Lady of Rohan.Keywords = Vigilance
+[T1 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 1
