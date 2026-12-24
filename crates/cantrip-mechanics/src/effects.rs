@@ -3962,6 +3962,14 @@ pub fn tap_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem) -
     Ok(())
 }
 
+/// "All creatures defending player controls" (CR 508.5, 509.1a): every creature controlled now by the player `attacker` attacks or attacked
+/// last (`Query::defending_player`: the controller of an attacked planeswalker, the protector of an attacked battle), and no other
+/// opponent's; none if it has never attacked. Torrent Elemental taps them and Jangling Automaton untaps them.
+pub fn creatures_defending_player_controls(q: &dyn Query, attacker: ObjectId) -> Vec<ObjectId> {
+    let Some(defending) = q.defending_player(attacker) else { return Vec::new() };
+    q.permanents_of(defending).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).collect()
+}
+
 /// "Tap [up to N] target [permanents]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a,
 /// 608.2b): the targets still legal are tapped together, then each is held tapped through the next untap step of whoever controls
 /// it as that step comes, one already tapped included; with none chosen it does nothing.
@@ -4051,6 +4059,79 @@ pub fn sacrifice_this_when_you_do(g: &mut dyn Game, item: &StackItem) -> Result<
         return Ok(());
     }
     g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::None);
+    Ok(())
+}
+
+/// "You may tap [target creature]" (CR 603.5, 701.26a): the "may" is asked of the ability's controller as it resolves, and a yes taps
+/// the targets still legal (CR 608.2b) together. Nothing is asked when none of those is untapped, since only an untapped permanent can
+/// be tapped. Flanking Troops, Niblis of the Urn, Seasoned Marshal and Alaborn Cavalier print it with one target creature, Cho-Arrim
+/// Bruiser with up to two.
+pub fn you_may_tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let untapped: Vec<ObjectId> = crate::targets::legal_objects(g, item).into_iter().filter(|&id| !g.obj(id).tapped).collect();
+    if !untapped.is_empty() && ask_may(g, item.controller, item.object, Purpose::Tap)? {
+        g.tap_together(&untapped);
+    }
+    Ok(())
+}
+
+/// "This creature doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): the source itself stays tapped through
+/// the next untap step of whoever controls it when that step comes, not of the player who controls it as this resolves. Nothing
+/// happens if the source has left the battlefield (CR 400.7). Lead Golem and Apes of Rath print it as an attack trigger.
+pub fn this_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) {
+        g.add_effect(item.object, item.object, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+    }
+    Ok(())
+}
+
+/// "If [...], it doesn't untap during your next untap step" (CR 502.3, 611.2a): the source stays tapped through the next untap step of the
+/// player who controls the ability, and of no one else: under another player's control it untaps in that player's
+/// (`Duration::DuringNextUntapStepOf`). Nothing happens if the source has left the battlefield (CR 400.7). Spectral Bears and Spectral
+/// Force print it as an attack trigger.
+pub fn this_doesnt_untap_during_your_next_untap_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) {
+        g.add_effect(item.object, item.object, EffectKind::DoesntUntap, Duration::DuringNextUntapStepOf(item.controller));
+    }
+    Ok(())
+}
+
+/// "Another target attacking creature gets +`P`/+`T` until end of turn. Untap that creature." (CR 608.2c, 611.2a, 701.26b): the
+/// target is chosen as the ability goes on the stack (`targets::ANOTHER_ATTACKING_CREATURE`); one instruction holds the pump and
+/// the sentence after it is the untap. Nothing happens if the target is no longer legal (CR 608.2b). Restless Ridgeline (+2/+0) and
+/// Bazaar Krovod (+0/+2) print it.
+pub fn another_attacking_creature_gets_and_untaps<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    instruction(g, |g| g.add_effect(item.object, creature, EffectKind::Pump(P, T), Duration::EndOfTurn));
+    g.end_sentence();
+    g.untap(creature);
+    Ok(())
+}
+
+/// "That creature doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): the creature the trigger is about
+/// (`StackItem::subject`) stays tapped through the next untap step of whoever controls it then; nothing if it has left the battlefield
+/// (CR 400.7). Cleric of Chill Depths, Wall of Frost, Labyrinth Minotaur and Vertigo Spawn print it of a creature they block.
+pub fn that_creature_doesnt_untap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = item.subject.object()
+        && is_live(g, creature)
+    {
+        g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+    }
+    Ok(())
+}
+
+/// "You may untap [it / that creature] and remove it from combat" (CR 506.4, 603.5, 701.26b): the creature the trigger is about
+/// (`StackItem::subject`), or the ability's source when the trigger names no other. One question for both, asked as the ability resolves
+/// and only while the creature is tapped or attacking, so that a yes does something. Gustcloak Harrier, Runner, Sentinel and Skirmisher
+/// print it about themselves, Gustcloak Savior about any creature you control that becomes blocked.
+pub fn you_may_untap_it_and_remove_it_from_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creature = item.subject.object().unwrap_or(item.object);
+    if !is_live(g, creature) || !(g.obj(creature).tapped || g.is_attacking(creature)) {
+        return Ok(());
+    }
+    if ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        g.untap(creature);
+        g.remove_from_combat(creature);
+    }
     Ok(())
 }
 
