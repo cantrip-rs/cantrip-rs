@@ -12,7 +12,8 @@ fn shield_target_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
 
 /// "Whenever you put one or more counters on a creature you don't control" (CR 122.6, 603.2): each placement of counters
 /// by this card's controller on a creature on the battlefield that another player controls, of any kind. The trigger is
-/// about that creature.
+/// about that creature. Counters of several kinds put on it at once are one trigger for it, and counters put on several creatures at
+/// once one for each (CR 603.2c): the batch is split by the creature.
 fn you_put_counters_on_a_creature_you_dont_control(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::CountersPut { object, amount, by, types, .. }
@@ -22,7 +23,7 @@ fn you_put_counters_on_a_creature_you_dont_control(q: &dyn Query, me: &Asker, ev
                 && q.is_on_battlefield(*object)
                 && q.controller(*object) != me.controller =>
         {
-            Fired::about(Target::Object(*object))
+            Some(Fired { subject: Target::Object(*object), data: [0, object.0] })
         }
         _ => None,
     }
@@ -61,7 +62,9 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::COUNTERS, you_put_counters_on_a_creature_you_dont_control),
             tap_and_goad_it,
             "Whenever you put one or more counters on a creature you don't control, tap that creature and goad it. It gains trample until your next turn. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
-        ),
+        )
+        .once_per_batch()
+        .batch_by_data(),
     ],
     ..oracle::KROS_DEFENSE_CONTRACTOR
 };

@@ -1,0 +1,51 @@
+# Kros, Defense Contractor, "whenever you put one or more counters on a creature you don't control": Bot2's Walking Ballista has two
+# +1/+1 counters and the shield counter of Bot1's upkeep. Tezzeret's Gambit proliferates it, a counter of each kind put on it at
+# once, and Kros triggers once (CR 603.2c, 701.34a).
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Kros, Defense Contractor
+Tezzeret's Gambit
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Walking Ballista
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kros, Defense Contractor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tezzeret's Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Walking Ballista)
+? Stack.Count = 1
+
+[Expect]
+Turn = 3
