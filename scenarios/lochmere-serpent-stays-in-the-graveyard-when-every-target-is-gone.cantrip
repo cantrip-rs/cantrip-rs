@@ -1,0 +1,54 @@
+# Lochmere Serpent's graveyard ability with no legal target left: Bot2 exiles its own graveyard with Tormod's Crypt
+# in response. The ability doesn't resolve (CR 608.2b), so the Serpent stays in Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Careful Study
+Lochmere Serpent
+Island x20
+
+[Bot2 Deck]
+Black Lotus x5
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lochmere Serpent; Island)
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Lochmere Serpent.Activate(Ability: Exile five)
+Bot1.Target(Bot2.Graveyard.Black Lotus#1; Bot2.Graveyard.Black Lotus#2; Bot2.Graveyard.Black Lotus#3; Bot2.Graveyard.Black Lotus#4; Bot2.Graveyard.Black Lotus#5)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Exile = Black Lotus; Black Lotus; Black Lotus; Black Lotus; Black Lotus; Tormod's Crypt
+Bot1.Graveyard.Count = 3
