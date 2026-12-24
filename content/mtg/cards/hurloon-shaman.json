@@ -1,0 +1,8 @@
+{
+  "name": "Hurloon Shaman",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Minotaur Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature dies, each player sacrifices a land of their choice."
+}
