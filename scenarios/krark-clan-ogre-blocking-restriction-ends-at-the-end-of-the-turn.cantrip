@@ -1,0 +1,54 @@
+# Krark-Clan Ogre: "Target creature can't block this turn." applies only to turn 3. On turn 5 the Ornithopter is free to block: Bot1
+# attacks with the Ogre, Bot2 blocks with the Ornithopter (0/2), and the Ornithopter dies while Bot2 stays at 17 from turn 3.
+
+[Bot1 Deck]
+Mox Ruby x5
+Krark-Clan Ogre
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Ruby#5.Activate
+Bot1.Hand.Krark-Clan Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Krark-Clan Ogre.Activate(Ability: {R}, Sacrifice an artifact; Sacrifice: Mox Ruby; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Krark-Clan Ogre > Bot2)
+! Bot2.Block(Ornithopter > Krark-Clan Ogre)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Krark-Clan Ogre > Bot2)
+Bot2.Block(Ornithopter > Krark-Clan Ogre)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter = (absent)
