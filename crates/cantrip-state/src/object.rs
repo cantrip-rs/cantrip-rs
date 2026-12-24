@@ -2701,6 +2701,11 @@ pub enum PlayCondition {
     /// came back is another object, and counters put on it do not count. Asked of this turn's history, so the counter
     /// being removed or the object leaving later that turn does not undo it.
     PutCounterOnThisTurn(ObjectId, CounterKind),
+    /// This object was declared as an attacker by the permitted player this turn (CR 508.1): Goblin Researcher's "during any
+    /// turn you attacked with this creature". The object is the one that existed then (CR 400.7). Asked of this turn's
+    /// history, so the creature dying or changing controllers later that turn does not undo it, and an attack another player
+    /// declared with it is not the permitted player's.
+    AttackedWithThis(ObjectId),
     /// It is the permitted player's own turn (CR 500.1): Hama, the Bloodbender's "you may cast the exiled card during your turn".
     DuringYourTurn,
 }
