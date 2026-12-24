@@ -1,0 +1,57 @@
+# Jhessian Thief (1/3, prowess, {2}{U}): "Whenever this creature deals combat damage to a player, draw a card." (CR 702.108a, 510.2,
+# 603.2, 121.1). Cast on turn 1 with Mox Sapphire, Mox Ruby and Mox Pearl. On turn 3 Bot1 casts Mox Jet, a noncreature spell, so
+# the Thief is 2/4 and deals 2 to Bot2 (18); the draw is forced, no choice. On turn 5 prowess has ended: the Thief is 1/3 again.
+# Hand: 7 - 4 cast (three moxen and the Thief) = 3 (Jet, Plains, Swamp); turn-3 draw Island = 4; Jet cast = 3;
+# forced draw = 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Jhessian Thief
+Mox Jet
+Plains
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jhessian Thief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jhessian Thief.Power = 2
+? Bot1.Battlefield.Jhessian Thief.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 3
+Bot1.Attack(Jhessian Thief > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Jhessian Thief.Power = 1
+? Bot1.Battlefield.Jhessian Thief.Toughness = 3
+
+[Expect]
+Bot2.Life = 18

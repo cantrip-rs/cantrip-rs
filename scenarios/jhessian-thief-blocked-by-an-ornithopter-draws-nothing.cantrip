@@ -1,0 +1,55 @@
+# Jhessian Thief (2/4 after prowess) cast on turn 1 with three moxen, attacks on turn 3 after Mox Jet is cast (prowess). Bot2's
+# Ornithopter (0/2 flying, cast on turn 2 for nothing) blocks it, so no combat damage reaches Bot2 and the Thief's draw does not
+# happen (CR 510.1, 510.2, 603.2). Bot2 stays at 20; the hand stays at 3 (Plains, Swamp, Island). The Ornithopter takes 2 and dies.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Jhessian Thief
+Mox Jet
+Plains
+Swamp
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jhessian Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 3
+Bot1.Attack(Jhessian Thief > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Jhessian Thief)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 0
