@@ -18,6 +18,7 @@ pub mod blight;
 pub mod blitz;
 pub mod bestow;
 pub mod boast;
+pub mod bolster;
 pub mod battle_cry;
 pub mod battlefront;
 pub mod awaken;
