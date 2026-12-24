@@ -1,0 +1,56 @@
+# Boltwave is a sorcery, so it can be cast only in Bot1's main phase on T1, and it goes to the graveyard. Pyromancer
+# Ascension comes down on T3. On T5 a second Boltwave, which has the same name as the sorcery in the graveyard, is cast:
+# Bot1 accepts and Pyromancer Ascension gets a quest counter.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Pyromancer Ascension
+Boltwave
+Boltwave
+Mountain x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyromancer Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pyromancer Ascension.Counters.Quest = 1
+Bot2.Life = 14
