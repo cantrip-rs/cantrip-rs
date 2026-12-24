@@ -79,6 +79,13 @@ pub fn less_if_a_creature_died_this_turn<const N: u32>(q: &dyn Query, _: ObjectI
     if crate::history::creatures_died_this_turn(q, None) > 0 { CostDelta::less(N) } else { CostDelta::NONE }
 }
 
+/// "This spell costs {1} less to cast for each attacking creature" (CR 601.2f, 118.7a, 508.1k): counted as the cost is determined, the
+/// attackers of every player, generic mana only, and nothing outside combat. A creature that has died or left combat is no longer
+/// among `attackers` (CR 506.4). Ancient Stone Idol and Stone Idol Trap print it.
+pub fn for_each_attacking_creature(q: &dyn Query, _: ObjectId, _: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(q.state().attackers.len() as u32)
+}
+
 /// "[Type] spells you cast cost {N} less to cast" (CR 601.2f, 118.7): Planar Gate
 /// reduces its controller's creature spells by {2}; Shuri, Wakandan Inventor reduces artifact spells by {1}.
 pub fn spells_you_cast(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, card_type: CardType, amount: u32) -> CostDelta {
