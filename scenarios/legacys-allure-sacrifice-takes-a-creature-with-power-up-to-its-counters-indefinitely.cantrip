@@ -1,0 +1,43 @@
+# Sacrificing Legacy's Allure is a cost, so its two treasure counters are read as they last were (CR 113.7a): Grizzly Bears
+# (power 2) is a legal target for "power less than or equal to the number of treasure counters" (CR 115.1). The control lasts
+# indefinitely (CR 611.2b): it is still Bot1's on turn 8, after Bot2's turn.
+
+[Bot1 Deck]
+Island x2
+Legacy's Allure
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Legacy's Allure.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Battlefield.Legacy's Allure.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
