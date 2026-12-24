@@ -1,0 +1,63 @@
+# "Each opponent can't cast instant or sorcery spells during that player's next turn." (CR 611.2a), in a game of three. Azor enters in
+# Bot1's turn 1, where Bot2 may still cast Mutagenic Growth. In turn 2 Bot2 can cast neither Lightning Bolt nor Faithless Looting, but
+# casts Ornithopter; Bot3 is not barred until its own turn 3, when Bot2 is free again. Both cast in their turns after that.
+
+[Bot1 Deck]
+Black Lotus x2
+Azor, the Lawbringer
+Island x17
+
+[Bot2 Deck]
+Mountain
+Mutagenic Growth
+Lightning Bolt
+Faithless Looting
+Ornithopter
+Mountain x15
+
+[Bot3 Deck]
+Mountain
+Mutagenic Growth
+Lightning Bolt
+Mountain x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Azor, the Lawbringer.Cast
+[T1 Bot1.Main2]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Hand.Mutagenic Growth.Cast(Azor, the Lawbringer)
+Bot2.Modes(1)
+[T2 Bot2.Main1]
+? Bot2.Graveyard = Mutagenic Growth
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast
+! Bot2.Hand.Faithless Looting.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Hand.Mutagenic Growth.Cast(Ornithopter)
+Bot3.Modes(1)
+[T3 Bot3.Main1]
+? Bot3.Graveyard = Mutagenic Growth
+Bot3.Hand.Mountain.Play
+! Bot3.Hand.Lightning Bolt.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T5 Bot2.Main1]
+? Bot1.Life = 17
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+[T6 Bot3.Main1]
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+
+[Expect]
+Turn = 6
+Bot1.Life = 14

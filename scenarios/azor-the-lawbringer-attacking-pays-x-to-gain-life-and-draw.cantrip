@@ -1,0 +1,58 @@
+# "Whenever Azor attacks, you may pay {X}{W}{U}{U}. If you do, you gain X life and draw X cards." (CR 107.3f, 118.12.) In turn 3 Bot1
+# has {U}, {W} and three {U} from Black Lotus, all of it needed for an X of 2: 2 life and two cards. In turn 5 Bot1 has the mana and
+# declines, and nothing happens; before that, three {U} alone can't pay the {W}. Memnite can't block Azor, who flies.
+
+[Bot1 Deck]
+Black Lotus x2
+Azor, the Lawbringer
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Memnite
+Plains x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Azor, the Lawbringer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Hand.Count = 2
+Bot1.Attack(Azor, the Lawbringer > Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.PayCost(X: 2)
+? Bot1.Mana =
+! Bot2.Block(Memnite > Azor, the Lawbringer)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+? Bot1.Hand.Count = 4
+? Bot2.Life = 14
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 3
+Bot1.Attack(Azor, the Lawbringer > Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 8
