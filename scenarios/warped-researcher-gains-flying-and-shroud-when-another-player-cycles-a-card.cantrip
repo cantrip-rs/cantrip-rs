@@ -1,0 +1,53 @@
+# Warped Researcher: "Whenever a player cycles a card, this creature gains flying and shroud until end of turn" (CR 702.29a, 611.2a).
+# Bot1 casts the Researcher on turn 9 with five Islands. Bot2, the other player, plays an Island on each of its turns, so its hand
+# stays at seven and nothing is discarded to hand size. On turn 10 Bot2 cycles Bloated Toad: the Researcher gains flying and shroud,
+# and they are gone on turn 11, when the grant has ended.
+
+[Bot1 Deck]
+Warped Researcher
+Island x26
+[Bot2 Deck]
+Bloated Toad
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Warped Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warped Researcher.Keywords = (absent)
+[T10 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Bloated Toad.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Warped Researcher.Keywords = Flying; Shroud
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Warped Researcher.Keywords = (absent)
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Warped Researcher.Keywords = (absent)
