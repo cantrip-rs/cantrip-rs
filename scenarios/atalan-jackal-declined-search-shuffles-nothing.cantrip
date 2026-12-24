@@ -1,0 +1,35 @@
+# Atalan Jackal: the search is "may" (CR 701.23). Same board as the accept scenario: Atalan Jackal cast on turn 1 with three
+# Gleemox, attacks on turn 3 and deals 2 to Bot2. Bot1 declines: Bot2 still takes 2, the library keeps its four cards after the
+# turn-3 draw, no land enters the battlefield, and it is not shuffled.
+
+[Bot1 Deck]
+Gleemox x3
+Atalan Jackal
+Plains x4
+Mountain x2
+Island x2
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Atalan Jackal.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Atalan Jackal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 4
+Bot1.Shuffles = 0
