@@ -1,0 +1,42 @@
+# Ikra Shidiqi's trigger needs a creature you control to deal combat damage to a player: on turn 1, with Ikra summoning sick and no
+# attack, nothing is gained (Bot1 stays at 20) and nothing is lost by Bot2 (20).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Sol Ring
+Ikra Shidiqi, the Usurper
+Swamp x8
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ikra Shidiqi, the Usurper.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
