@@ -1,0 +1,6 @@
+{
+  "name": "Harmonic Convergence",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Put all enchantments on top of their owners' libraries."
+}
