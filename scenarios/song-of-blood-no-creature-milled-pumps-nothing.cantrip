@@ -1,0 +1,63 @@
+# Song of Blood {1}{R}: Bot1 draws two Mountains (turns 1 and 4) before the mill, so the mill of four takes Island, Forest and two
+# Swamps, none a creature. Raging Goblin (1/1, cast on turn 1) attacks Bot2 on turn 4, gets +0/+0 and deals only its one damage.
+
+[Bot1 Deck]
+Song of Blood
+Black Lotus
+Raging Goblin
+Mountain x6
+Island
+Forest
+Swamp x2
+Mountain x20
+
+[Bot2 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Mountain x20
+
+[Bot3 Deck]
+Swamp x8
+Grizzly Bears
+Island
+Forest
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Song of Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 6
+Bot2.Life = 19
+Bot1.Life = 20

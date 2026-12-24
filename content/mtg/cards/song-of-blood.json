@@ -1,0 +1,6 @@
+{
+  "name": "Song of Blood",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Mill four cards. Whenever a creature attacks this turn, it gets +1/+0 until end of turn for each creature card put into your graveyard this way."
+}
