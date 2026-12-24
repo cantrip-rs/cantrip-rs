@@ -1,0 +1,38 @@
+# "If you can't, you lose the game" (CR 104.3e). Bot1's library is empty on turn 3 and their graveyard has only Swamps and Black Lotus.
+# The creature card in Bot2's graveyard is no help.
+
+[Bot1 Deck]
+Black Lotus
+Out of the Tombs
+Swamp x5
+Swamp x2
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Out of the Tombs.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Result = InProgress
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Status = Lost

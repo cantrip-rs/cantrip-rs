@@ -1,0 +1,55 @@
+# Turn 3 mills Bot1's last two cards, so the draw of that turn returns a creature card from Bot1's graveyard instead: Bot1 picks among
+# their own two, not Bot2's Ornithopter. The turn-5 draw returns the other. Neither draw loses Bot1 the game (CR 614.6, 704.5b).
+
+[Bot1 Deck]
+Black Lotus
+Out of the Tombs
+Swamp x5
+Memnite
+Grizzly Bears
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Disenchant
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Out of the Tombs.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Disenchant; Ornithopter
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+! Bot1.Choose()
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Hand.Count = 5
+? Result = InProgress
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Result = InProgress
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 5
