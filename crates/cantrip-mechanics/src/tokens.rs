@@ -1294,6 +1294,15 @@ pub fn create_a_3_3_elephant(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
+/// The 3/2 colorless Eldrazi Horror creature token (CR 111.4). Wharf Infiltrator and Hanweir, the Writhing Township make it.
+pub static ELDRAZI_HORROR: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(2),
+    ..token!(Eldrazi Horror)
+};
+
 /// The 10/10 colorless Eldrazi creature token. Idol of Oblivion, Desolation Twin and Ulamog's Dreadsire make it.
 pub static ELDRAZI_10_10: CardDef = CardDef {
     colors: Some(ColorSet::NONE),
@@ -1447,6 +1456,15 @@ pub static HUMAN_CITIZEN: CardDef = CardDef {
 /// The 1/1 white Human creature token. Adeline, Resplendent Cathar and Castle Ardenvale make it.
 pub static HUMAN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Human)
+};
+
+/// The 1/1 red Human creature token (CR 111.4). Hanweir Garrison makes it, and Thatcher Revolt and Stensia Uprising print it.
+pub static HUMAN_1_1_RED: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),

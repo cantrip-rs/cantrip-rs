@@ -4,26 +4,17 @@ use cantrip_oracle as oracle;
 
 const PAY: Question = Question::new("Pay", "pay {cost} to create a 3/2 colorless Eldrazi Horror creature token?", "", "Pay {cost}", "Don't pay");
 
-/// "A 3/2 colorless Eldrazi Horror creature token".
-pub static HORROR: CardDef = CardDef {
-    colors: Some(ColorSet::NONE),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(3),
-    toughness: Some(2),
-    ..token!(Eldrazi Horror)
-};
-
 /// "You may pay {2}. If you do, create a 3/2 colorless Eldrazi Horror creature token" (CR 118.12): the payment is chosen
 /// as the ability resolves, and the token is made under its controller's control.
 fn pay_for_a_horror(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !g.may_pay(g.item_asker(item, item.controller), item.object, cost("{2}"), &PAY)? {
         return Ok(());
     }
-    tokens::create(g, item.controller, &HORROR, 1)?;
+    tokens::create(g, item.controller, &tokens::ELDRAZI_HORROR, 1)?;
     Ok(())
 }
 
-pub static EXTRA: &[&CardDef] = &[&HORROR];
+pub static EXTRA: &[&CardDef] = &[&tokens::ELDRAZI_HORROR];
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
