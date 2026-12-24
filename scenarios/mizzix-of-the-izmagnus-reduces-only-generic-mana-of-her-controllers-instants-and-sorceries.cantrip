@@ -1,0 +1,88 @@
+# Mizzix of the Izmagnus: "Instant and sorcery spells you cast cost {1} less to cast" (CR 118.7a, 601.2f). Bot2's Divination on turn 8
+# gives Bot1 no counter. On turn 9 Bot1's first Lightning Bolt gives it one experience counter. With both Mountains spent on Bolts, a
+# third ({R}) is refused: the reduction takes no coloured mana. With one Island left, Coral Eel ({1}{U}) is refused: it is a creature
+# spell. On turn 10 Bot2 spends one of its three Islands on a Merfolk, and its Divination is refused with the other two: it is not Bot1's
+# spell.
+
+[Bot1 Deck]
+Mizzix of the Izmagnus
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Mountain
+Mountain
+Lightning Bolt
+Coral Eel
+Merfolk of the Pearl Trident
+Plains x20
+
+[Bot2 Deck]
+Divination
+Divination
+Merfolk of the Pearl Trident
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mizzix of the Izmagnus.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Divination.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Experience = (absent)
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Coral Eel.Cast(Mana: short)
+[T10 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Divination.Cast(Mana: short)
+
+[Expect]
+Turn = 10
+Bot1.Experience = 1
+Bot2.Life = 14
