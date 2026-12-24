@@ -1142,7 +1142,7 @@ fn a_lasting_additional_block_keeps_the_words_it_was_made_in() {
     let source = put(&mut g, &FILLER);
     let members = TRIBES.map(|(tribe, member, _)| (tribe, put(&mut g, member)));
     let (card, timestamp) = (g.cards.id_of(&GUARD), g.state.timestamp());
-    let kind = EffectKind::LastingRule { card, index: 0, about: Target::None };
+    let kind = EffectKind::LastingRule { card, index: 0, about: Target::None, value: 0 };
     g.state.effect_push(ContinuousEffect { source, controller: YOU, timestamp, affected: source, kind, duration: Duration::EndOfTurn, words: Words::NONE });
     change(&mut g, source, Subtype::Goblin, Subtype::Elf);
     for (tribe, id) in members {
