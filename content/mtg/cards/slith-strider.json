@@ -1,0 +1,8 @@
+{
+  "name": "Slith Strider",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Slith",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, draw a card.\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it."
+}
