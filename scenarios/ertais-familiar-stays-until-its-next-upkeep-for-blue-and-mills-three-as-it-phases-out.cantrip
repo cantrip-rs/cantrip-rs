@@ -1,0 +1,48 @@
+# Ertai's Familiar, "{U}: Until your next upkeep, this creature can't phase out": activated on turn 1 for the last blue mana, it stops
+# Talon Gates of Madara's trigger from phasing it out that turn and phasing itself in the untap step of turn 3, so it attacks for 2 and
+# nothing is milled. The effect ended with that upkeep: on turn 5 it phases out, and Bot1 mills three cards.
+
+[Bot1 Deck]
+Black Lotus
+Ertai's Familiar
+Talon Gates of Madara
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ertai's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ertai's Familiar.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Talon Gates of Madara.Play
+Bot1.Target(Ertai's Familiar)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut.Count = 0
+[T3 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+Bot1.Attack(Ertai's Familiar > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Graveyard = Black Lotus
+[T5 Bot1.Upkeep]
+? Bot1.PhasedOut = Ertai's Familiar
+? Stack.Count = 1
+? Bot1.Library.Count = 13
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Library.Count = 10
+Bot1.Graveyard = Island; Island; Island; Black Lotus
+Bot2.Library.Count = 11
