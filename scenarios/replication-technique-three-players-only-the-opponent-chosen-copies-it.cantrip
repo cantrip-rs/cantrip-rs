@@ -1,0 +1,49 @@
+# Demonstrate with two opponents (CR 702.144a: "choose an opponent"; an untargeted choice as the ability resolves, CR 608.2d): Bot1
+# can't choose itself and picks Bot3, who copies its own Ornithopter. Bot2, with an Ornithopter too, copies nothing.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Replication Technique
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Replication Technique.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+Bot3.Target(Bot3.Battlefield.Ornithopter)
+? Stack.Count = 3
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Sapphire; Mox Pearl; Memnite; Memnite
+Bot2.Battlefield = Ornithopter
+Bot3.Battlefield = Ornithopter; Ornithopter
+Stack.Count = 0
