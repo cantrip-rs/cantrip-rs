@@ -1212,17 +1212,17 @@ pub const fn spell(targets: &'static [TargetSpec], effect: Effect) -> Option<Spe
 
 /// One target that passes the filter (CR 115.1).
 pub const fn target(filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 1, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false }
+    TargetSpec { min: 1, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 /// "Up to one target" (CR 115.1d).
 pub const fn up_to_one(filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 0, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false }
+    TargetSpec { min: 0, max: 1, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 /// "Up to N targets" (CR 115.1d).
 pub const fn up_to(n: u32, filter: TargetFilter) -> TargetSpec {
-    TargetSpec { min: 0, max: n, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false }
+    TargetSpec { min: 0, max: n, filter, label: "", if_paid: None, if_promised: None, together: None, opponent_chooses: false, at_random: false }
 }
 
 impl TargetSpec {
@@ -1275,6 +1275,12 @@ impl TargetSpec {
     /// (`TargetSpec::opponent_chooses`). Nova Pentacle's "target creature of an opponent's choice".
     pub const fn of_an_opponents_choice(self) -> TargetSpec {
         TargetSpec { opponent_chooses: true, ..self }
+    }
+
+    /// "Target [thing] chosen at random" (CR 115.1, 603.3d): the same slot of a triggered ability, its one target chosen by the
+    /// game (`TargetSpec::at_random`). Scab-Clan Giant's "target creature an opponent controls chosen at random".
+    pub const fn chosen_at_random(self) -> TargetSpec {
+        TargetSpec { at_random: true, ..self }
     }
 }
 

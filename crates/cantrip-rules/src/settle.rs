@@ -678,6 +678,12 @@ fn choose_trigger_targets_after(
             if most == 0 {
                 break 'slot;
             }
+            // "Chosen at random": the game chooses among the legal targets and no player is asked (`TargetSpec::at_random`).
+            if spec.at_random {
+                let chosen = cx.choose_at_random(candidates.len());
+                targets.push(candidates[chosen]);
+                break 'slot;
+            }
             // No more than there are candidates to choose (CR 601.2c: each target is a different object or player).
             let count = most.min(cantrip_state::count_u32(candidates.len()));
             // The ability's controller chooses its targets (CR 603.3d), unless it says that player does: the one it is about.

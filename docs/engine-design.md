@@ -388,6 +388,11 @@ targets are judged again (Preacher's "target creature of an opponent's choice th
 whether the slot has a legal choice asks every opponent in turn. A spell's or an activated ability's slot; no triggered
 ability implemented prints it.
 
+"Target [thing] chosen at random" is `TargetSpec::chosen_at_random`: as the triggered ability is put on the stack
+(`settle::choose_trigger_targets`) the game picks one of the slot's legal targets with `Game::choose_at_random`, which a
+scenario fixes under `[Dice]`, and asks no player (Scab-Clan Giant). It is a target like any other after that. A triggered
+ability's slot of one target; no spell or activated ability implemented prints it.
+
 A spell's text that bounds or defines the X of its mana cost is `CardDef::x_rule` (`XRule`, CR 107.3, 601.2b), read by
 the cast's announcement and by what judges whether it may be cast, never by a test in its effect. `XRule::AtMost`
 bounds the X announced ("X can't be greater than the number of snow lands you control": Winter's Chill). `XRule::OfPlayer`
