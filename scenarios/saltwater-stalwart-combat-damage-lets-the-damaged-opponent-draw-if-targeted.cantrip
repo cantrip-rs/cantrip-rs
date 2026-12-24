@@ -1,0 +1,27 @@
+# Saltwater Stalwart (2/4) hits Bot2 unblocked on turn 3 (20 -> 18). "Target player" may be either player (CR 115.1); Bot1 targets Bot2,
+# who draws: Bot2's library 13, turn-2 draw 12, this draw 11. Bot1's is 13, turn-3 draw 12, and no more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Saltwater Stalwart
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saltwater Stalwart.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Saltwater Stalwart > Bot2)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 12
+Bot2.Library.Count = 11
