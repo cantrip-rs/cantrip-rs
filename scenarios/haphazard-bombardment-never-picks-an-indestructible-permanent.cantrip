@@ -1,0 +1,43 @@
+# Bot2's Darksteel Relic, Darksteel Citadel and Island are aimed. The one destroyed is drawn from those without indestructible (the
+# rulings, 2018-04-27), so it is Island. On turn 7 the two indestructible ones still are two aimed permanents, and nothing is destroyed.
+
+[Bot1 Deck]
+Black Lotus x2
+Haphazard Bombardment
+Mountain x20
+
+[Bot2 Deck]
+Darksteel Relic
+Darksteel Citadel
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Relic.Cast
+Bot2.Hand.Darksteel Citadel.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Haphazard Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Darksteel Relic; Darksteel Citadel; Island)
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Battlefield = Darksteel Citadel; Darksteel Relic
+Bot2.Graveyard = Island
