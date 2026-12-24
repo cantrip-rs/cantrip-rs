@@ -1,0 +1,11 @@
+{
+  "name": "Medomai the Ageless",
+  "manaCost": "{4}{W}{U}",
+  "type": "Legendary Creature — Sphinx",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever Medomai deals combat damage to a player, take an extra turn after this one.\nMedomai can't attack during extra turns.",
+  "keywords": [
+    "Flying"
+  ]
+}
