@@ -1,0 +1,66 @@
+# Neyith of the Dire Hunt: Ulvenwald Tracker has Memnite (1/1) fight Phyrexian Walker (0/3), both Bot1's: one or more
+# creatures Bot1 controls fought, so it draws one card, not two (CR 603.2c, 701.14a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Neyith of the Dire Hunt
+Mox Jet
+Memnite
+Phyrexian Walker
+Mox Emerald
+Ulvenwald Tracker
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Neyith of the Dire Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Ulvenwald Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Ulvenwald Tracker.Activate
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Damage = 1
+? Stack = Neyith of the Dire Hunt
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Main1
+? Bot1.Hand.Count = 2
+
+[Expect]
+Turn = 5
