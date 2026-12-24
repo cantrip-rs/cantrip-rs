@@ -1,0 +1,55 @@
+# Breena, the Demagogue: "Whenever a player attacks one of your opponents" triggers once for each opponent attacked,
+# however many creatures attack them (CR 508.3e, 603.2c). Bot3 is at 17 after a Lightning Bolt. On turn 4 Breena and
+# Memnite both attack Bot2 (20): one trigger. Bot1 draws (library 17 -> 16 on turn 1 -> 15 on turn 4 -> 14) and puts the
+# two counters on Memnite, not Breena. 1 + 3 damage: Bot2 20 -> 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Breena, the Demagogue
+Memnite
+Lightning Bolt
+Island
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breena, the Demagogue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Breena, the Demagogue > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 17
+Bot1.Library.Count = 14
+Bot1.Battlefield.Breena, the Demagogue.Power = 1

@@ -1,0 +1,58 @@
+# Breena, the Demagogue: attacking a planeswalker is not attacking its controller (CR 508.3e). Bot2 (20 life, more than
+# Bot3's 17) controls Liliana of the Veil. Memnite attacks only Liliana, so nothing triggers: Liliana goes from loyalty
+# 3 to 2 and Bot1 draws nothing more (library 17 -> 16 on turn 1 -> 15 on turn 4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Breena, the Demagogue
+Memnite
+Lightning Bolt
+Island
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breena, the Demagogue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Liliana of the Veil)
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot2.Life = 20
+Bot1.Library.Count = 15
+Bot1.Battlefield.Memnite.Power = 1
