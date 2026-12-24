@@ -1,0 +1,8 @@
+{
+  "name": "Ballynock Trapper",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Kithkin Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Tap target creature.\nWhenever you cast a white spell, you may untap this creature."
+}

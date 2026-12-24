@@ -1,0 +1,50 @@
+# Ballynock Trapper: "{T}: Tap target creature." Trapper taps Bot2's Ornithopter on turn 3 (its Island, a land, is refused first), then Bot1 casts Holy Day (white).
+# The trigger goes on the stack above it; accepting "you may untap this creature" untaps Trapper as it resolves (CR 603.3, 608.2d).
+
+[Bot1 Deck]
+Black Lotus x2
+Ballynock Trapper
+Holy Day
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ballynock Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ballynock Trapper.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Ballynock Trapper.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Holy Day.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Ballynock Trapper.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Ballynock Trapper.Tapped = false
+Bot2.Life = 20

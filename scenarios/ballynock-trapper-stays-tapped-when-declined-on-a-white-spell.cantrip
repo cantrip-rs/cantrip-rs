@@ -1,0 +1,46 @@
+# Ballynock Trapper: the same white-spell trigger, declined. Trapper taps Bot1's own Ornithopter on turn 3, Bot1 casts Holy Day (white),
+# and Bot1 declines "you may untap this creature" on resolution, so Trapper stays tapped (CR 603.3, 608.2d).
+
+[Bot1 Deck]
+Black Lotus x2
+Ballynock Trapper
+Holy Day
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ballynock Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ballynock Trapper.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Holy Day.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ballynock Trapper.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Ballynock Trapper.Tapped = true
+Bot2.Life = 20
