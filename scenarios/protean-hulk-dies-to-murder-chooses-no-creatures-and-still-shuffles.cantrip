@@ -1,0 +1,54 @@
+# Protean Hulk: "When this creature dies, search your library for any number of creature cards with total mana value 6 or less,
+# put them onto the battlefield, then shuffle". Bot1 casts the Hulk on turn 1 with four Moxes and Black Lotus (green for {G}{G}),
+# then kills it on turn 3 with its own Murder. Bot1 chooses no creature: nothing enters, and the library is still shuffled.
+
+[Bot1 Deck]
+Protean Hulk
+Black Lotus
+Murder
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Serra Angel
+Grizzly Bears
+Memnite
+Forest x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Protean Hulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Protean Hulk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Serra Angel; Grizzly Bears)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Library.Count = 7
+Bot1.Shuffles = 1

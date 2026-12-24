@@ -1,0 +1,48 @@
+# "Any number of creature cards": Bot1 finds three Grizzly Bears (6), a Memnite and an Ornithopter (0 each), five cards with
+# total mana value exactly 6. A fourth Grizzly Bears makes 8 and an Island is no creature, so both are refused. They enter
+# together, untapped and unrevealed.
+
+[Bot1 Deck]
+Gleemox x7
+Protean Hulk
+Murder
+Grizzly Bears x4
+Memnite
+Ornithopter
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Protean Hulk.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T5 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Protean Hulk)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Search(Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears)
+! Bot1.Search(Island)
+Bot1.Search(Grizzly Bears; Grizzly Bears; Grizzly Bears; Memnite; Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Count = 12
+Bot1.Battlefield.Grizzly Bears#1.Tapped = false
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
