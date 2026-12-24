@@ -1,0 +1,55 @@
+# Dire Fleet Daredevil: "exile target instant or sorcery card from an opponent's graveyard" (CR 115.1). Bot2 casts Black Lotus
+# on turn 2, taps it for three blue mana and casts Divination, a sorcery that draws two cards. It discards a Forest at cleanup,
+# so its graveyard holds Black Lotus and the Forest, neither a legal target, and Divination, the only one. As soon as the
+# trigger has resolved Bot1 casts Divination, in its first main phase and with three black mana: the {U} is paid by black, which
+# mana of any type allows. Divination would then go to a graveyard, so it is exiled instead.
+
+[Bot1 Deck]
+Gleemox x7
+Dire Fleet Daredevil
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Dire Fleet Daredevil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Divination
+? Step = Main1
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Exile.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+
+[Expect]
+Exile = Divination
+Bot2.Graveyard.Count = 2

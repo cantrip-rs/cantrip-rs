@@ -1,0 +1,54 @@
+# Dire Fleet Daredevil: its target is an instant or sorcery card in an OPPONENT's graveyard. Bot1's own Lightning Bolt in its own
+# graveyard is not a legal target, so the enters trigger has no target and exiles nothing.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Plains
+Dire Fleet Daredevil
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dire Fleet Daredevil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt
+Bot2.Life = 17
+Bot1.Battlefield.Dire Fleet Daredevil.Power = 2
