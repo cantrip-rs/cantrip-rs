@@ -1,0 +1,37 @@
+# Genesis Chamber: "Whenever a nontoken creature enters". Bot1's untapped Chamber sees the two Goblin tokens of Dragon
+# Fodder enter: they are
+# tokens, so nothing triggers and there is no Myr.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Genesis Chamber
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Genesis Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Genesis Chamber.Tapped = false
+Bot1.Battlefield.Myr Token = (absent)
+Bot1.Battlefield.Count = 5
