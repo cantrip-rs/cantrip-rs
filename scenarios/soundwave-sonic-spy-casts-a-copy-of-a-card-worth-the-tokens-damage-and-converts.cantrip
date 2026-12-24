@@ -1,0 +1,80 @@
+# Two Goblin tokens deal 2 combat damage to Bot2 together, one trigger with 2 added up (CR 603.2c). Of Bot2's graveyard
+# Night's Whisper or Sign in Blood, mana value 2, can be exiled: not Shock (1), not Mind Stone (2, but an artifact), nor
+# Bot1's own Dragon Fodder (2). Bot1 casts the copy free, draws two cards, loses 2 life, and Soundwave converts.
+
+[Variant]
+Bot2: hand 11
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Soundwave, Sonic Spy
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Shock
+Night's Whisper
+Sign in Blood
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soundwave, Sonic Spy.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Night's Whisper.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sign in Blood.Cast(Bot2)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mind Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Token#1; Goblin Token#2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Graveyard.Shock)
+! Bot1.Target(Bot1.Graveyard.Dragon Fodder)
+Bot1.Target(Bot2.Graveyard.Night's Whisper)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 14
+Exile = Night's Whisper
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Soundwave, Superior Captain.Transformed = true
