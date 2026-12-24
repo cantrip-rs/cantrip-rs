@@ -1,0 +1,8 @@
+{
+  "name": "Grave Sifter",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Elemental Beast",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "When this creature enters, each player chooses a creature type and returns any number of cards of that type from their graveyard to their hand."
+}

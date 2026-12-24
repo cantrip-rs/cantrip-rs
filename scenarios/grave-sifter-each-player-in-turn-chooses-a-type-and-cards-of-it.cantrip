@@ -1,0 +1,82 @@
+# Grave Sifter: "each player chooses a creature type and returns any number of cards of that type from their graveyard to their hand." Each
+# player has milled four cards with Venture Deeper. In turn order (CR 101.4) each chooses a type and then cards of their own: Bot1 Goblin,
+# taking the Goblin Wizard and the Boggart Mischief (a kindred enchantment, no creature card) and leaving the Goblin King; Bot2 Elf,
+# taking the Avian Changeling, which is every creature type (CR 702.73a), and one of two Elves; Bot3 Merfolk, which none of its cards
+# are, so it chooses no cards. A land type is no creature type. The cards return together once all have chosen: Bot1's are still in its
+# graveyard as Bot2 chooses.
+
+[Bot1 Deck]
+Mox Sapphire
+Merfolk Secretkeeper
+Black Lotus
+Mox Jet
+Mox Ruby
+Grave Sifter
+Island
+Island
+Goblin Wizard
+Boggart Mischief
+Goblin King
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Merfolk Secretkeeper
+Island x6
+Elvish Mystic
+Llanowar Elves
+Goblin King
+Avian Changeling
+Island x10
+
+[Bot3 Deck]
+Mox Sapphire
+Merfolk Secretkeeper
+Island x6
+Elvish Mystic
+Goblin King
+Lightning Bolt
+Pacifism
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk Secretkeeper.Cast(Bot1; Ability: Venture Deeper)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk Secretkeeper.Cast(Bot2; Ability: Venture Deeper)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Merfolk Secretkeeper.Cast(Bot3; Ability: Venture Deeper)
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grave Sifter.Cast
+! Bot1.Modes(Island)
+Bot1.Modes(Goblin)
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Goblin Wizard; Boggart Mischief)
+? Bot1.Graveyard = Black Lotus; Llanowar Elves; Goblin King; Boggart Mischief; Goblin Wizard
+Bot2.Modes(Elf)
+! Bot2.Choose(Goblin King)
+Bot2.Choose(Elvish Mystic; Avian Changeling)
+Bot3.Modes(Merfolk)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Llanowar Elves; Goblin King
+Bot2.Graveyard = Goblin King; Llanowar Elves
+Bot3.Graveyard = Pacifism; Lightning Bolt; Goblin King; Elvish Mystic
+Bot1.Hand.Goblin Wizard.Power = 1
+Bot1.Hand.Count = 5
+Bot2.Hand.Avian Changeling.Power = 2
+Bot1.Battlefield.Grave Sifter.Power = 5
