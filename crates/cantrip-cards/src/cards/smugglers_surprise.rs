@@ -10,10 +10,7 @@ fn mill_four(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 /// Mode 1: "You may put up to two creature cards from your hand onto the battlefield." (CR 608.2d, 101.4) A card put this way is not cast
 /// and not played. When the first mode was chosen too, it is resolved first (CR 700.2a), so a card it put into the hand is available.
-fn put_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    hand::may_put_up_to_onto_battlefield(g, item.controller, item.object, select::creature_cards(select::up_to(2)))?;
-    Ok(())
-}
+const PUT_CREATURES: Effect = hand::put_up_to_creature_cards_onto_battlefield::<2>;
 
 /// Mode 2: "Creatures you control with power 4 or greater gain hexproof and indestructible until end of turn." (CR 611.2c) The creatures
 /// as the mode resolves, their power read then (so after the creatures the second mode put onto the battlefield); none that enters or
@@ -25,7 +22,7 @@ fn guard_big_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 
 const MODES: &[ModeDef] = &[
     mode(mill_four, "+ {2} \u{2014} Mill four cards. You may put up to two creature and/or land cards from among the milled cards into your hand.").cost(mana("{2}")),
-    mode(put_creatures, "+ {4}{G} \u{2014} You may put up to two creature cards from your hand onto the battlefield.").cost(mana("{4}{G}")),
+    mode(PUT_CREATURES, "+ {4}{G} \u{2014} You may put up to two creature cards from your hand onto the battlefield.").cost(mana("{4}{G}")),
     mode(guard_big_creatures, "+ {1} \u{2014} Creatures you control with power 4 or greater gain hexproof and indestructible until end of turn.").cost(mana("{1}")),
 ];
 

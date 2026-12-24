@@ -1754,6 +1754,16 @@ fn look_for_one(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usi
 /// and each of them draws seven in that order; nobody is asked. Echo of Eons, Timetwister, Time Spiral and Day's Undoing pass
 /// every player; Weftwalking (its controller) and Turtles in Time (those who chose to) pass some.
 pub fn shuffle_hands_and_graveyards_in_and_draw_seven(g: &mut dyn Game, players: &[PlayerId]) {
+    shuffle_hands_and_graveyards_in(g, players);
+    for &p in players {
+        g.draw(p, 7);
+    }
+}
+
+/// "[Players] shuffle their hand and graveyard into their library" (CR 701.24, 101.4), the first half of
+/// `shuffle_hands_and_graveyards_in_and_draw_seven`: every card in one move, then each library shuffled in the order given. A library
+/// is shuffled even when its owner's hand and graveyard are empty (CR 701.24d). Temporal Cascade prints it alone, as a mode.
+pub fn shuffle_hands_and_graveyards_in(g: &mut dyn Game, players: &[PlayerId]) {
     let mut cards: Vec<ObjectId> = Vec::new();
     for &p in players {
         cards.extend(g.state().zone(Zone::hand(p)).iter().copied().chain(g.state().graveyard_cards(p)));
@@ -1761,9 +1771,6 @@ pub fn shuffle_hands_and_graveyards_in_and_draw_seven(g: &mut dyn Game, players:
     g.put_into_library(&cards, LibraryPlace::Top);
     for &p in players {
         g.shuffle(p);
-    }
-    for &p in players {
-        g.draw(p, 7);
     }
 }
 

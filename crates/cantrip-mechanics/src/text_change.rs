@@ -31,6 +31,15 @@ pub fn replace_a_color_word_of_target(g: &mut dyn Game, item: &StackItem) -> Res
     Ok(())
 }
 
+/// `replace_a_color_word_of_target` for "... all instances of one basic land type with another" (CR 612.2): the basic land type and
+/// the one it becomes. Magical Hack and Spectral Shift print it.
+pub fn replace_a_basic_land_type_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let words = basic_land_type(g, item.controller, item.object)?;
+    change(g, item.object, object, words, Duration::Indefinite);
+    Ok(())
+}
+
 /// "One color word with another" (CR 612.2): the color word, then a different one it becomes, chosen by `player`.
 pub fn color_word(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(Word, Word), Suspend> {
     let from = crate::choose_color_for(g, player, source, ColorUse::ReplacedWord)?;

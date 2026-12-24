@@ -1,6 +1,8 @@
 //! Commander recipes over the core designation and fixed identity queries (CR 903.3, 903.4).
 use cantrip_api::*;
 
+use crate::{choose, select};
+
 /// Arcane Signet, Command Tower, Commander's Sphere and Path of Ancestry:
 /// "Add one mana of any color in your commander's color identity." (CR 903.4f).
 /// An empty identity still offers the ability, pays its cost and adds nothing (CR 106.5).
@@ -28,6 +30,26 @@ pub fn you_control_your_commander(q: &dyn Query, asker: &Asker) -> bool {
 /// (`ModalDef::up_to_if`, CR 601.2b, 700.2a).
 pub fn you_control_a_commander(q: &dyn Query, asker: &Asker) -> bool {
     q.permanents_of(asker.controller).into_iter().any(|id| q.obj(id).commander)
+}
+
+/// "Put your commander into your hand from the command zone." (CR 903.3, 408.3): only a commander card in the command zone that
+/// this player owns. With two of them there the player chooses one as it happens (CR 608.2d), and with none it does nothing. A
+/// commander cast from hand afterwards costs no commander tax (CR 903.8). Command Beacon's ability and Road of Return's second mode
+/// print it.
+pub fn return_your_commander_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let commanders: Vec<ObjectId> = g
+        .state()
+        .zone(Zone::COMMAND)
+        .iter()
+        .copied()
+        .filter(|&id| g.obj(id).commander && g.obj(id).owner == you)
+        .collect();
+    let chosen = choose::select(g, you, item.object, Purpose::ReturnToHand, commanders, select::cards(select::exactly(1)))?;
+    if let Some(&chosen) = chosen.first() {
+        g.return_to_hand(&[chosen]);
+    }
+    Ok(())
 }
 
 pub const MANA: AbilityDef = mana_ability(

@@ -372,6 +372,13 @@ pub fn may_put_up_to_onto_battlefield(g: &mut dyn Game, player: PlayerId, source
     put_up_to_from_hand(g, player, source, rule, false)
 }
 
+/// `may_put_up_to_onto_battlefield` for "[You may] put up to `N` creature cards from your hand onto the battlefield" as an effect's
+/// whole instruction. Smuggler's Surprise and Tooth and Nail (two) print it.
+pub fn put_up_to_creature_cards_onto_battlefield<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_put_up_to_onto_battlefield(g, item.controller, item.object, crate::select::creature_cards(crate::select::up_to(N)))?;
+    Ok(())
+}
+
 fn put_up_to_from_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: Selection, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
     let hand = g.state().zone(Zone::hand(player)).to_vec();
     let chosen = choose::select(g, player, source, Purpose::PutOntoBattlefield, hand, rule)?;
