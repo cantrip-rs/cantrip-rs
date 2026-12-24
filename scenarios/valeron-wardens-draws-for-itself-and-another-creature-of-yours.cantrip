@@ -1,0 +1,52 @@
+# Valeron Wardens: "Whenever a creature you control becomes renowned, draw a card." On turn 3 the Wardens (renown 2) and Topan
+# Freeblade both deal combat damage to Bot2; each becomes renowned, and Bot1 draws a card for each. On turn 5 both hit again:
+# no one becomes renowned, and no card is drawn but the turn's.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Valeron Wardens
+Topan Freeblade
+Mox Pearl
+Mox Jet
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Valeron Wardens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Topan Freeblade.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Attack(Valeron Wardens > Bot2; Topan Freeblade > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Triggers(Valeron Wardens; Topan Freeblade)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Valeron Wardens.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Topan Freeblade.Renowned = true
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Valeron Wardens > Bot2; Topan Freeblade > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 11
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Valeron Wardens.Counters.PlusOnePlusOne = 2
