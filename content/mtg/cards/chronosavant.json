@@ -1,0 +1,8 @@
+{
+  "name": "Chronosavant",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Giant",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "{1}{W}: Return this card from your graveyard to the battlefield tapped. You skip your next turn."
+}
