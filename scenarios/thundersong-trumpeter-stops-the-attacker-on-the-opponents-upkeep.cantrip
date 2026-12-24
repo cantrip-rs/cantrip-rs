@@ -1,0 +1,47 @@
+# Thundersong Trumpeter (2/1): "{T}: Target creature can't attack or block this turn." In Bot2's upkeep of turn 4 it
+# taps to target Bot2's Memnite, whose attack is then refused while the Ornithopter may attack. In turn 6 the effect
+# is over and the Memnite attacks: Bot1 goes 20 to 19.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Thundersong Trumpeter
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thundersong Trumpeter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Thundersong Trumpeter.Activate(Ability: {T}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thundersong Trumpeter.Tapped = true
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
