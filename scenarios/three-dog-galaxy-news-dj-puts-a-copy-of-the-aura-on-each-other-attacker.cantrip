@@ -1,0 +1,67 @@
+# Three Dog attacks with two Memnites while a third stays home. Bot1 pays {2} and sacrifices Holy Strength, not Bot2's Unholy
+# Strength, which it can't sacrifice: each other attacker gets a token copy of Holy Strength (+1/+2), and the one at home doesn't.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Three Dog, Galaxy News DJ
+Memnite x3
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Swamp
+Unholy Strength
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Three Dog, Galaxy News DJ.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot1.Battlefield.Three Dog, Galaxy News DJ)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Three Dog, Galaxy News DJ)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Three Dog, Galaxy News DJ > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot1.PayCost
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Holy Strength
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#2.Toughness = 3
+? Bot1.Battlefield.Memnite#3.Power = 1
+? Bot1.Battlefield.Holy Strength#1.Token = true
+? Bot1.Battlefield.Holy Strength#2.Token = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Three Dog, Galaxy News DJ.Power = 3
+Bot2.Battlefield = Swamp; Unholy Strength
+Bot1.Battlefield.Memnite#2.Power = 2
