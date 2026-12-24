@@ -1,0 +1,48 @@
+# Nettle Sentinel: the same green-spell trigger, declined. Nettle attacks on turn 3, stays tapped through turn 5's untap step, and
+# Bot1 declines "you may untap this creature" when Llanowar Elves (green) is cast, so Nettle stays tapped (CR 502.3, 608.2d).
+
+[Bot1 Deck]
+Nettle Sentinel
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Nettle Sentinel.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nettle Sentinel > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Nettle Sentinel.Tapped = true
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nettle Sentinel.Tapped = true
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Nettle Sentinel.Tapped = true
