@@ -1,0 +1,59 @@
+# The entwined spell's second target, Bot2's Memnite, is exiled in response. The spell resolves for the first: Bot1
+# takes the Hill Giant and still sacrifices a creature (CR 608.2b stops only what the illegal target would be dealt),
+# the Giant being its only one.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Black Lotus
+Grab the Reins
+Island x3
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Hill Giant
+Mox Pearl
+Swords to Plowshares
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grab the Reins.Cast
+Bot1.Modes(Entwine {2}{R})
+Bot1.Modes(1; 2)
+Bot1.Target(Hill Giant)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Memnite
+Bot2.Graveyard = Hill Giant; Swords to Plowshares; Black Lotus
+Bot2.Life = 21
+Bot1.Battlefield = Mox Ruby
