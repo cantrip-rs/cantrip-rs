@@ -1,0 +1,43 @@
+# Intimidator Initiate's trigger resolves in main phase 1, before attackers are declared. Bot1 casts Shock (red) and pays {1}; the only
+# creature in play is Intimidator Initiate itself (Bot2 has none), so the target is chosen automatically. "Can't block this turn" (CR 509.1b)
+# does not stop the attack Bot1 declares afterwards, so Intimidator Initiate hits for 1 as well as Shock's 2: 20 -> 17.
+
+[Bot1 Deck]
+Intimidator Initiate
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Intimidator Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Intimidator Initiate > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Intimidator Initiate.Tapped = true
