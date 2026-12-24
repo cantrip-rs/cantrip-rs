@@ -1,0 +1,80 @@
+# Inspiring Bard's Bardic Inspiration asks for "target creature": Bot2's Mountain is refused (not a creature, CR 115.1), while Bot2's
+# Goblin Piker is a legal creature target. Bot1 chooses its own Grizzly Bears, so the Bears is 4/4 and the Piker stays 2/1 (CR 611.2a).
+# Three legal creatures (Bears, Bard, Piker) make the target prompt real.
+
+[Bot1 Deck]
+Forest
+Forest
+Grizzly Bears
+Inspiring Bard
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Goblin Piker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Inspiring Bard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bardic Inspiration)
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot2.Battlefield.Goblin Piker.Power = 2
+Bot2.Battlefield.Goblin Piker.Toughness = 1
+Bot1.Battlefield.Inspiring Bard.Power = 3
