@@ -1,0 +1,21 @@
+{
+  "name": "Urza, Lord Protector",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Artifact, instant, and sorcery spells you cast cost {1} less to cast.\n{7}: If you both own and control Urza, Lord Protector and an artifact named The Mightstone and Weakstone, exile them, then meld them into Urza, Planeswalker. Activate only as a sorcery.",
+  "meld": {
+    "with": "The Mightstone and Weakstone",
+    "into": {
+      "name": "Urza, Planeswalker",
+      "colorIndicator": [
+        "White",
+        "Blue"
+      ],
+      "type": "Legendary Planeswalker — Urza",
+      "loyalty": 7,
+      "oracleText": "You may activate the loyalty abilities of Urza twice each turn rather than only once.\n+2: Artifact, instant, and sorcery spells you cast this turn cost {2} less to cast. You gain 2 life.\n+1: Draw two cards, then discard a card.\n0: Create two 1/1 colorless Soldier artifact creature tokens.\n−3: Exile target nonland permanent.\n−10: Artifacts and planeswalkers you control gain indestructible until end of turn. Destroy all nonland permanents."
+    }
+  }
+}

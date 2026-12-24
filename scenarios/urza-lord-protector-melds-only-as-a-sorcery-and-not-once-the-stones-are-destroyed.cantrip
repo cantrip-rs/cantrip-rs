@@ -1,0 +1,104 @@
+# Urza, Lord Protector: "{7}: If you both own and control Urza, Lord Protector and an artifact named The Mightstone and
+# Weakstone, exile them, then meld them into Urza, Planeswalker. Activate only as a sorcery." With seven mana ready it is
+# refused after attackers on turn 5, in Bot2's main phase on turn 8 and, on turn 9, with Memnite on the stack (CR 602.5d). Then
+# it is activated, Bot2 destroys the Stones in response, and the "if", asked only as it resolves (CR 608.2c), is false: Urza is
+# not exiled. His discount is not Bot2's: Naturalize costs its {1}{G}.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Urza, Lord Protector
+Sol Ring
+The Mightstone and Weakstone
+Island
+Island
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Naturalize
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Urza, Lord Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.The Mightstone and Weakstone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Urza, Lord Protector > Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.The Mightstone and Weakstone.Activate
+! Bot1.Battlefield.Urza, Lord Protector.Activate
+? Turn = 5
+? Step = Attackers
+[T8 Bot2.Main1]
+! Bot2.Hand.Naturalize.Cast(Mana: short)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.The Mightstone and Weakstone.Activate
+! Bot1.Battlefield.Urza, Lord Protector.Activate
+? Turn = 8
+? Step = Main1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.The Mightstone and Weakstone.Activate
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Urza, Lord Protector.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Urza, Lord Protector.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.The Mightstone and Weakstone)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Step = Main1
+Exile =
+Bot1.Battlefield.Urza, Lord Protector.Tapped = false
+Bot1.Graveyard = The Mightstone and Weakstone
