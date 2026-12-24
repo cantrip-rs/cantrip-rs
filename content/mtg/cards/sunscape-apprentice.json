@@ -1,0 +1,8 @@
+{
+  "name": "Sunscape Apprentice",
+  "manaCost": "{W}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, {T}: Target creature gets +1/+1 until end of turn.\n{U}, {T}: Put target creature you control on top of its owner's library."
+}
