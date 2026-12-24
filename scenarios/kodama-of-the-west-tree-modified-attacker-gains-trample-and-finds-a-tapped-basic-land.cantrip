@@ -1,0 +1,75 @@
+# Kodama of the West Tree: "Modified creatures you control have trample" and "Whenever a modified creature you control deals combat
+# damage to a player, search your library for a basic land card, put it onto the battlefield tapped, then shuffle." Bot1's Memnite
+# (1/1) is equipped with Basilisk Collar on turn 3, so it is modified (an Equipment is a modification) and has trample from Kodama.
+# It attacks Bot2 with no blocker and deals one damage to the player; the trigger finds a Forest that enters tapped.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Kodama of the West Tree
+Basilisk Collar
+Memnite
+Forest x3
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kodama of the West Tree.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kodama of the West Tree.Keywords = Reach
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; Lifelink; Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest; Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Forest#3.Tapped = true
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
