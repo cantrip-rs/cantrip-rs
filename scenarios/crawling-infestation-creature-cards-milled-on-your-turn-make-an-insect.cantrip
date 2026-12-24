@@ -1,0 +1,45 @@
+# Crawling Infestation ({2}{G}): "At the beginning of your upkeep, you may mill two cards." and "Whenever one or more creature cards
+# are put into your graveyard from anywhere during your turn, create a 1/1 green Insect creature token. This ability triggers only
+# once each turn." Turn 1 Bot1 casts three Moxen and the Infestation (Emerald for {G}). On turn 3 Bot1's upkeep it accepts the mill:
+# the top two cards are two Memnites, both creature cards put into its graveyard on its own turn in one batch, so one Insect
+# (CR 603.2c, 603.10a). Bot2 plays only Islands.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Crawling Infestation
+Plains x3
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crawling Infestation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Memnite; Memnite
+Bot1.Battlefield.Insect Token.Token = true
+Bot1.Battlefield.Insect Token.Power = 1
+Bot1.Battlefield.Insect Token.Toughness = 1
