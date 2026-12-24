@@ -1,0 +1,51 @@
+# Captain America, Steve Rogers: with Savannah Lions also attacking, the trigger's counter makes Lions 3/2 before damage, so the attack deals 4 + 3 = 7 (Bot2 20 -> 13); Elite Vanguard stays home; lifelink gains Bot1 4 (Bot1 20 -> 24).
+
+[Bot1 Deck]
+Black Lotus
+Captain America, Steve Rogers
+Plains
+Mox Pearl
+Savannah Lions
+Elite Vanguard
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Captain America, Steve Rogers.Cast
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Captain America, Steve Rogers > Bot2; Savannah Lions > Bot2)
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 24
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Elite Vanguard.Counters.PlusOnePlusOne = (absent)
