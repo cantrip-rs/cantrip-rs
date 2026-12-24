@@ -1,0 +1,11 @@
+{
+  "name": "Neurok Commando",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shroud (This creature can't be the target of spells or abilities.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
+  "keywords": [
+    "Shroud"
+  ]
+}

@@ -1,0 +1,42 @@
+# Neurok Commando (2/1, shroud, {1}{U}{U}) cast on turn 1 with Mox Sapphire, Mox Pearl and an Island played that turn. Bot2 has no
+# creature and no spell here. On turn 3 the Commando attacks and deals 2 to Bot2 (18); Bot1 declines "you may draw a card", so the
+# hand stays at 4 (Plains, Swamp, Mountain, Island) and nothing is drawn (CR 510.2, 603.2, 121.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Island
+Neurok Commando
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Neurok Commando.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Neurok Commando > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
