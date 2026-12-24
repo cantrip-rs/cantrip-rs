@@ -1,0 +1,54 @@
+# Mayael's Aria: "Then you win the game if you control a creature with power 20 or greater." Blightsteel Colossus (11/11) has had
+# counters on turns 3, 5 and 7. With the turn-9 trigger on the stack Howl from Beyond for 5 makes it
+# 19/19. The first step's counter makes it 20/20, so Bot1 wins the game.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Blightsteel Colossus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mayael's Aria
+Black Lotus
+Howl from Beyond
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Blightsteel Colossus)
+Bot2.Choose()
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mayael's Aria.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T9 Bot1.Upkeep]
+? Bot1.Battlefield.Blightsteel Colossus.Power = 14
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Howl from Beyond.Cast(Bot1.Battlefield.Blightsteel Colossus; X: 5)
+Bot1.Pass
+Bot2.Pass
+? Result = InProgress
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot2.Status = Lost
