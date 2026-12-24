@@ -1,0 +1,69 @@
+# Wicked Akuba in a game of three: "Target player dealt damage by this creature this turn loses 1 life" (CR 115.1, 120.2). Before it has
+# dealt damage no one is a target. It hits Bot2 for 2 while Lightning Bolt hits Bot3: Bot2 is then the only target
+# and loses 1 for each {B}. On Bot1's next turn that damage no longer counts.
+
+[Bot1 Deck]
+Wicked Akuba
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wicked Akuba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Wicked Akuba.Activate
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Wicked Akuba > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 17
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Wicked Akuba.Activate(Bot3)
+! Bot1.Battlefield.Wicked Akuba.Activate(Bot1)
+Bot1.Battlefield.Wicked Akuba.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Wicked Akuba.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Wicked Akuba.Activate
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 17

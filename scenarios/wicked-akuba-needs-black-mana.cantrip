@@ -1,0 +1,27 @@
+# Wicked Akuba: after it has dealt 2 combat damage to Bot2, red mana does not pay for its {B} ability.
+
+[Bot1 Deck]
+Wicked Akuba
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wicked Akuba.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Wicked Akuba > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Wicked Akuba.Activate(Mana: short)
+
+[Expect]
+Bot2.Life = 18
