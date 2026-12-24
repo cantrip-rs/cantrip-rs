@@ -1,0 +1,24 @@
+{
+  "name": "Jetfire, Ingenious Scientist",
+  "manaCost": "{4}{U}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "More Than Meets the Eye {3}{U} (You may cast this card converted for {3}{U}.)\nFlying\nRemove one or more +1/+1 counters from among artifacts you control: Target player adds that much {C}. This mana can't be spent to cast nonartifact spells. Convert Jetfire.",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Jetfire, Air Guardian",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Legendary Artifact — Vehicle",
+    "power": 3,
+    "toughness": 4,
+    "oracleText": "Living metal (During your turn, this Vehicle is also a creature.)\nFlying\n{U}{U}{U}: Convert Jetfire, then adapt 3. (If it has no +1/+1 counters on it, put three +1/+1 counters on it.)",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}
