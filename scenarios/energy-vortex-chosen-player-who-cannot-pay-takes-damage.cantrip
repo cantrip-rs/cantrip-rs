@@ -1,0 +1,53 @@
+# Bot2 is chosen and has no mana source at all on its T4 upkeep, so it cannot pay {2} for the two vortex counters. The payment is
+# impossible, so Energy Vortex deals its 3 damage to Bot2 (CR 118.12a, 120.3). Had the cost been sized from zero counters, Bot2 would
+# have been able to pay and taken no damage.
+
+[Bot1 Deck]
+Energy Vortex
+Mox Sapphire x2
+Mox Jet x2
+Island x2
+Island x10
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Energy Vortex.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.ChoosePlayer(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Energy Vortex.Activate(X: 2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Energy Vortex.Counters.Vortex = 2
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
