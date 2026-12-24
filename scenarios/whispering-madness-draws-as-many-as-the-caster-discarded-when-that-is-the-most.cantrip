@@ -1,0 +1,39 @@
+# The number is the greatest any player discarded, the caster included: Bot1 discards four cards and Bot2 only two, so each draws four.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Whispering Madness
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite x5
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whispering Madness.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 4
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 6

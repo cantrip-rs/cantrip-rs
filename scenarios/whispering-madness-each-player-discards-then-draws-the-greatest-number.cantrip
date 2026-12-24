@@ -1,0 +1,27 @@
+# Whispering Madness: each player discards their hand, then draws cards equal to the greatest number any player discarded this way (CR 701.9a, 121.1).
+# Bot2 holds 7 cards on turn 3 and Bot1 holds fewer, so both players end with 7 cards.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Whispering Madness
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whispering Madness.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Stack.Count = 0
