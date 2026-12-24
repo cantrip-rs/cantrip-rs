@@ -1,0 +1,38 @@
+# With X = 1 Metathran Aerostat refuses Memnite (mana value 0) and Grizzly Bears (mana value 2). Llanowar Elves (mana value 1) goes
+# onto the battlefield and the Aerostat returns to hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Metathran Aerostat
+Llanowar Elves
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Metathran Aerostat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Metathran Aerostat.Activate(X: 1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Island; Llanowar Elves
+Bot1.Hand = Metathran Aerostat; Memnite; Grizzly Bears; Island
