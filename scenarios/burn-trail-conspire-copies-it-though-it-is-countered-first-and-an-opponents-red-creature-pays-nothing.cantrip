@@ -1,0 +1,68 @@
+# Burn Trail: conspire's trigger is an ability on the stack of its own (CR 702.78a, 603.3): Bot2 answers it by countering Burn
+# Trail, and it still copies the spell as it last was on the stack (CR 707.10, 608.2h). Before that, on turn 3, Bot1 has one red
+# creature and Bot2 two: "creatures you control", so conspire can only be declined.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Crimson Kobolds
+Mox Ruby
+Burn Trail
+Burn Trail
+Mountain
+Crookshank Kobolds
+Island x20
+
+[Bot2 Deck]
+Kobolds of Kher Keep
+Crimson Kobolds
+Counterspell
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burn Trail.Cast(Bot2)
+! Bot1.Modes(Conspire:)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burn Trail.Cast(Bot2)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Crimson Kobolds; Crookshank Kobolds)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Burn Trail)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Bot2.Battlefield.Kobolds of Kher Keep.Tapped = false
+Stack.Count = 0
