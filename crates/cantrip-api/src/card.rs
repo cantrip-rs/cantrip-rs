@@ -1844,7 +1844,7 @@ impl TriggeredDef {
 /// What a triggered mana ability (CR 605.1b) adds each time it triggers on what a mana ability's activation does - a
 /// permanent tapped for mana, a permanent sacrificed to pay its cost (Crime Novelist's) - to the player who activated it:
 /// stated so the advice of what a player can pay counts it before anything is tapped (CR 601.2g), as the effect itself is code.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, Debug)]
 pub enum TriggeredMana {
     /// Not stated: the advice counts nothing for it. Only for mana no cost the advice judges could be paid with (Snowfall's,
     /// spent only on cumulative upkeep, which is paid as an ability resolves and offered whatever the advice says).
@@ -1855,6 +1855,9 @@ pub enum TriggeredMana {
     Several(Mana, u8),
     /// One mana of any type that permanent produced (Mana Flare, Lavaleaper).
     OneOfProduced,
+    /// As many mana as this answers of the ability and of the event it triggers on, each of any type that permanent produced: "one
+    /// mana of any type that land produced for each ..." (Sasaya's Essence).
+    CountOfProduced(fn(&dyn Query, &Asker, &Event) -> u32),
     /// One mana of the color its source chose as it entered (Utopia Sprawl).
     ChosenColor,
     /// One mana of any color (CR 106.1a), chosen as it resolves: "add an additional one mana of any color" (Regal Behemoth,

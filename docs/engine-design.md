@@ -4272,7 +4272,8 @@ each mana of its rider spent to cast that spell, when its own matcher accepts th
 gone; once none of its mana is left in a pool (spent, or lost as a step ends) it is dropped (`drop_spent_mana_riders`).
 
 Every triggered mana ability states what it adds (`TriggeredDef::mana_yield`, a `TriggeredMana`: one mana of a type, several of it,
-one of a type the permanent produced, one of its source's chosen color, one of any color, several in any combination of
+one of a type the permanent produced, a count of them read from the game as the tap happens (`CountOfProduced`: Sasaya's
+Essence), one of its source's chosen color, one of any color, several in any combination of
 colors), since its effect is code. The advice of what a player can pay (`mana::available::available_without`) counts it: while some permanent's or delayed triggered mana ability waits
 (`waiting_mana_triggers`, empty and unallocated otherwise), each mana source the player could tap is asked whether its
 tap would trigger it (`tap_triggers`, the ability's own matcher on a `TappedForMana` of that source), and each permanent a
