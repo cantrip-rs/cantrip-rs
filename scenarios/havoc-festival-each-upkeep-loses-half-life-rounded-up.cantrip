@@ -1,0 +1,60 @@
+# Havoc Festival: "Players can't gain life. At the beginning of each player's upkeep, that player loses half their life, rounded up."
+# Bot1 pays {4}{B}{R} on turn 7 from Swamp, Mountain, Swamp and Black Lotus (6 mana). Bot2's Memnite hits Bot1 on turn 5 so Bot1 is at
+# 19 (odd) when the festival is out. Each upkeep then halves rounded up: Bot2 20 to 10 (turn 8), Bot3 20 to 10 (turn 9), and Bot1 19 to 9
+# (turn 10, loses 10). Nobody's upkeep comes before the festival is on the battlefield except as noted.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mountain
+Black Lotus
+Havoc Festival
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot3.Main1]
+? Bot1.Life = 19
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Havoc Festival.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+? Bot2.Life = 10
+[T9 Bot3.Main1]
+? Bot3.Life = 10
+[T10 Bot1.Main1]
+? Bot1.Life = 9
+
+[Expect]
+Bot1.Life = 9
+Bot2.Life = 10
+Bot3.Life = 10
+Stack.Count = 0

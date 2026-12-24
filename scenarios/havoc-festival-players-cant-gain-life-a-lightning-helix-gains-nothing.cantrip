@@ -1,0 +1,59 @@
+# Havoc Festival: "Players can't gain life." Bot1 plays Swamp on turn 1 and casts Black Lotus; on turn 4 it plays Mountain, and on
+# turn 7 it plays Swamp and pays {4}{B}{R} from Black Lotus (three black) and three lands, casting the festival. Upkeeps then halve
+# life rounded up: Bot2 20 to 10 (turn 8), Bot3 20 to 10 (turn 9), Bot1 20 to 10 (turn 10). On turn 10 Bot1 plays Plains and casts
+# Lightning Helix at Bot2: 3 damage (Bot2 10 to 7), and the controller would gain 3, but players can't gain life, so Bot1 stays at 10.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mountain
+Black Lotus
+Havoc Festival
+Plains
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Havoc Festival.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T10 Bot1.Main1]
+? Bot1.Life = 10
+Bot1.Hand.Plains.Play
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 7
+? Bot1.Life = 10
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 7
+Bot3.Life = 10
