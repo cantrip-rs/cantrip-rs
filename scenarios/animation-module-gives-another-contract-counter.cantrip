@@ -1,0 +1,46 @@
+# Animation Module: "Give that permanent or player another counter of that kind" (CR 122.1). Bot2 has only the contract counter Miss
+# Highwater's trigger gave it, so that is the kind, unasked: it has two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Miss Highwater
+Animation Module
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Miss Highwater.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T3 Bot1.Main2]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Animation Module.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Animation Module.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Contract = 2

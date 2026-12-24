@@ -28,10 +28,9 @@ fn half(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
             *n /= 2;
         }
     } else if let Proposal::PlayerCounters(c) = proposal {
-        c.poison /= 2;
-        c.energy /= 2;
-        c.experience /= 2;
-        c.rad /= 2;
+        for n in c.counts_mut() {
+            *n /= 2;
+        }
     }
 }
 

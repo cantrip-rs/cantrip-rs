@@ -26,7 +26,7 @@ fn you_put_counters_on_yours_or_yourself(q: &dyn Query, asker: &Asker, proposal:
 fn that_many_plus_one(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     replacements::plus_one_of_each_kind_apply(proposal);
     if let Proposal::PlayerCounters(c) = proposal {
-        for n in [&mut c.poison, &mut c.energy, &mut c.experience, &mut c.rad] {
+        for n in c.counts_mut() {
             if *n > 0 {
                 *n += 1;
             }

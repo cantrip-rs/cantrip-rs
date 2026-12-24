@@ -20,9 +20,9 @@ fn give_another_of_each_kind(g: &mut dyn Game, item: &StackItem) -> Result<(), S
         return Ok(());
     }
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    let (poison, energy, experience, rad) = {
+    let (poison, energy, experience, rad, contract) = {
         let counters = g.state().player(player);
-        (counters.poison() > 0, counters.energy() > 0, counters.experience() > 0, counters.rad() > 0)
+        (counters.poison() > 0, counters.energy() > 0, counters.experience() > 0, counters.rad() > 0, counters.contract() > 0)
     };
     if poison {
         g.give_poison(player, 1);
@@ -35,6 +35,9 @@ fn give_another_of_each_kind(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     }
     if rad {
         g.give_rad(player, 1);
+    }
+    if contract {
+        g.give_contract(player, 1);
     }
     Ok(())
 }

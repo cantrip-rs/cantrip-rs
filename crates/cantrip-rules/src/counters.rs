@@ -702,22 +702,11 @@ pub(crate) fn place_players_prepared(cx: &mut Cx, placements: &[PlayerPlacement]
     events
 }
 
-/// How many counters of `kind` `player` has (CR 122.1).
-pub fn player_has(player: &cantrip_state::Player, kind: PlayerCounter) -> u32 {
-    match kind {
-        PlayerCounter::Poison => player.poison(),
-        PlayerCounter::Energy => player.energy(),
-        PlayerCounter::Experience => player.experience(),
-        PlayerCounter::Rad => player.rad(),
-        PlayerCounter::Contract => player.contract(),
-    }
-}
-
 /// `player` removes `amount` counters of `kind` from themselves, or loses them (CR 122.1): as many as they have, if fewer.
 /// How many came off. Losing counters is not getting them: no replacement of counters being put applies, nothing stops it,
 /// and no event records it (`Event::PlayerCountersPut`'s note) - no printed card asks about it.
 pub fn remove_from_player(cx: &mut Cx, player: PlayerId, kind: PlayerCounter, amount: u32) -> u32 {
-    let off = amount.min(player_has(cx.s().player(player), kind));
+    let off = amount.min(kind.on(cx.s().player(player)));
     if off == 0 {
         return 0;
     }

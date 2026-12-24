@@ -1,0 +1,44 @@
+# Powerful Broker: "For each kind of counter on target permanent or player, give that permanent or player another counter of that kind"
+# (CR 122.1). Bot2 has a contract counter from Miss Highwater and gets another, and none of a kind it has none of.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Miss Highwater
+Gleemox
+Powerful Broker
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Miss Highwater.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Miss Highwater > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T3 Bot1.Main2]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Powerful Broker.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Powerful Broker.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Contract = 2
+Bot2.Energy = 0

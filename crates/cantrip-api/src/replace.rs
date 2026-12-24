@@ -175,6 +175,21 @@ pub struct PlayerCounters {
     pub contract: u32,
 }
 
+impl PlayerCounters {
+    /// How many of each kind would be put, in the order of `PlayerCounter::ALL`.
+    pub fn counts(&self) -> [u32; crate::card::PlayerCounter::ALL.len()] {
+        let PlayerCounters { player: _, putter: _, poison, energy, experience, rad, contract } = *self;
+        [poison, energy, experience, rad, contract]
+    }
+
+    /// `counts`, for an effect that changes how many of "each of those kinds of counters" are put (CR 614.1a): every kind there
+    /// is, so that no effect leaves one out.
+    pub fn counts_mut(&mut self) -> [&mut u32; crate::card::PlayerCounter::ALL.len()] {
+        let PlayerCounters { player: _, putter: _, poison, energy, experience, rad, contract } = self;
+        [poison, energy, experience, rad, contract]
+    }
+}
+
 /// An instruction to draw cards, before any of the individual draws (CR 121.2a).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct DrawInstruction {

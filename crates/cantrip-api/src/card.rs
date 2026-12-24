@@ -3798,6 +3798,24 @@ pub enum PlayerCounter {
     Contract,
 }
 
+impl PlayerCounter {
+    /// Every kind: what "each kind of counter on [a player]" walks. `PlayerCounters::counts` has as many, one for each of its
+    /// fields, so a kind given a field there and forgotten here does not compile.
+    pub const ALL: [PlayerCounter; 5] =
+        [PlayerCounter::Poison, PlayerCounter::Energy, PlayerCounter::Experience, PlayerCounter::Rad, PlayerCounter::Contract];
+
+    /// How many counters of this kind `player` has (CR 122.1).
+    pub fn on(self, player: &cantrip_state::Player) -> u32 {
+        match self {
+            PlayerCounter::Poison => player.poison(),
+            PlayerCounter::Energy => player.energy(),
+            PlayerCounter::Experience => player.experience(),
+            PlayerCounter::Rad => player.rad(),
+            PlayerCounter::Contract => player.contract(),
+        }
+    }
+}
+
 /// A static ability that says a player can't get counters of a kind (CR 122.1, 101.2): true for `player` and `kind`.
 /// Melira, Sylvok Outcast's "you can't get poison counters"; Solemnity's "players can't get counters".
 pub type PlayerCounterBan = fn(&dyn Query, &Asker, PlayerId, PlayerCounter) -> bool;

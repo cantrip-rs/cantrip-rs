@@ -31,15 +31,9 @@ fn permanent_or_player(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     (targets::PERMANENT.filter)(q, asker, t) || (targets::PLAYER.filter)(q, asker, t)
 }
 
-/// The player counter kinds in the order the card's labels name them, with how many the player has of each.
-fn player_counter_kinds(q: &dyn Query, player: PlayerId) -> Vec<(u8, u32)> {
-    let p = q.state().player(player);
-    [p.poison(), p.energy(), p.experience(), p.rad()].into_iter().enumerate().filter(|&(_, n)| n > 0).map(|(i, n)| (i as u8, n)).collect()
-}
-
 /// "{3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind." (CR 122.1,
-/// 608.2d): a permanent's kind is chosen among the counters it has; a player's among the poison, energy, experience and rad counters
-/// it has, each then given one more of the same kind. A target with no counters gets nothing.
+/// 608.2d): a permanent's kind is chosen among the counters it has; a player's among the kinds of
+/// player counter it has, each then given one more of the same kind. A target with no counters gets nothing.
 fn give_another_counter_of_a_chosen_kind(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     match g.state().target(item, 0) {
         Target::Object(object) => {
@@ -48,13 +42,15 @@ fn give_another_counter_of_a_chosen_kind(g: &mut dyn Game, item: &StackItem) -> 
             }
         }
         Target::Player(player) => {
-            let kinds = player_counter_kinds(g, player);
-            let Some(&(chosen, _)) = (match kinds.len() {
+            let has = g.state().player(player);
+            let kinds: Vec<PlayerCounter> = PlayerCounter::ALL.into_iter().filter(|kind| kind.on(has) > 0).collect();
+            let Some(&chosen) = (match kinds.len() {
                 0 => None,
                 1 => kinds.first(),
                 _ => {
                     let card = g.card_id(&CARD);
-                    let labels = kinds.iter().map(|&(i, _)| Label::Card(card, i)).collect();
+                    // The card's labels are in the order of the kinds.
+                    let labels = kinds.iter().map(|&kind| Label::Card(card, kind as u8)).collect();
                     let index = choose::one_of(g, item.controller, item.object, labels)? as usize;
                     kinds.get(index)
                 }
@@ -62,10 +58,11 @@ fn give_another_counter_of_a_chosen_kind(g: &mut dyn Game, item: &StackItem) -> 
                 return Ok(());
             };
             match chosen {
-                0 => g.give_poison(player, 1),
-                1 => g.change_energy(player, 1),
-                2 => g.give_experience(player, 1),
-                _ => g.give_rad(player, 1),
+                PlayerCounter::Poison => g.give_poison(player, 1),
+                PlayerCounter::Energy => g.change_energy(player, 1),
+                PlayerCounter::Experience => g.give_experience(player, 1),
+                PlayerCounter::Rad => g.give_rad(player, 1),
+                PlayerCounter::Contract => g.give_contract(player, 1),
             }
         }
         _ => {}
@@ -76,7 +73,7 @@ fn give_another_counter_of_a_chosen_kind(g: &mut dyn Game, item: &StackItem) -> 
 pub static EXTRA: &[&CardDef] = &[&tokens::SERVO];
 
 pub static CARD: CardDef = CardDef {
-    labels: &["Poison counter", "Energy counter", "Experience counter", "Rad counter"],
+    labels: &["Poison counter", "Energy counter", "Experience counter", "Rad counter", "Contract counter"],
     abilities: &[
         triggered(
             when(EventMask::COUNTERS, plus_one_counters_put_on_a_permanent_you_control),
