@@ -1,0 +1,37 @@
+# Untap mode alone (CR 700.2): Bot2's Forest is tapped for mana on its turn and stays tapped into Bot1's turn. Bot1 casts
+# Dream's Grip without entwine and untaps it; the Llanowar Elves is not tapped, as the tap mode is not chosen.
+
+[Bot1 Deck]
+Island
+Dream's Grip
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dream's Grip.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Target(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = false
