@@ -1,0 +1,57 @@
+# Raggadragga, Goreguts Boss: Bot1's Fireball with X = 5 had six mana spent on it, so nothing triggers (CR 601.2h, 603.4): only the spell is
+# on the stack. Bot2 then spends seven on a Fireball of its own, which "whenever you cast" doesn't see either.
+
+[Bot1 Deck]
+Raggadragga, Goreguts Boss
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Forest
+Fireball
+Mountain x20
+
+[Bot2 Deck]
+Fireball
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Raggadragga, Goreguts Boss.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fireball.Cast(X: 5)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fireball.Cast(X: 6)
+Bot2.Target(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 14
+Bot1.Battlefield.Raggadragga, Goreguts Boss.Power = 4

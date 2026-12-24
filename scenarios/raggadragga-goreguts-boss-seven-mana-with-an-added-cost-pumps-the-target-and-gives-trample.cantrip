@@ -1,0 +1,63 @@
+# Raggadragga, Goreguts Boss: a Fireball with X = 5 and two targets has mana value 6, but {1} more for the second target makes it seven
+# mana spent, so the ability triggers (CR 601.2f, 601.2h). It targets Raggadragga: 11/11 with trample until end of turn (CR 611.2a).
+# Blocked by Bot2's Darksteel Myr (0/1, indestructible), it deals all 11 to Bot2: the Myr already has 2 damage
+# from Fireball, lethal for it (CR 702.19b). Bot2 took 2 from Fireball too. On turn 4 Raggadragga has power 4.
+
+[Bot1 Deck]
+Raggadragga, Goreguts Boss
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Forest
+Fireball
+Mountain x20
+
+[Bot2 Deck]
+Darksteel Myr
+Mox Pearl
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Raggadragga, Goreguts Boss.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fireball.Cast(X: 5)
+Bot1.Target(Bot2; Bot2.Battlefield.Darksteel Myr)
+Bot1.Target(Bot1.Battlefield.Raggadragga, Goreguts Boss)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raggadragga, Goreguts Boss.Power = 11
+? Bot1.Battlefield.Raggadragga, Goreguts Boss.Toughness = 11
+? Bot1.Battlefield.Raggadragga, Goreguts Boss.Keywords = Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raggadragga, Goreguts Boss > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Darksteel Myr > Raggadragga, Goreguts Boss)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Raggadragga, Goreguts Boss.Power = 4
+
+[Expect]
+Bot2.Life = 7
