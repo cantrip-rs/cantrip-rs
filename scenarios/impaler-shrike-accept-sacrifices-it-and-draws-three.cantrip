@@ -1,0 +1,42 @@
+# Impaler Shrike (3/1 flying, {2}{U}{U}): "whenever this creature deals combat damage to a player, you may sacrifice it. If you do, draw
+# three cards" (CR 510.2, 118.3, 121.1). Bot1 pays with Black Lotus (blue) and Mox Sapphire on turn 1. On turn 3 it hits Bot2 for 3
+# (20 -> 17); Bot1 accepts, the Shrike is sacrificed (battlefield: Sapphire and the Island) and Bot1 draws three. Hand: 4 Islands +
+# draw 1 -> 5, Island played -> 4, +3 -> 7. Library 12 -> 11 -> 8.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Impaler Shrike
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Impaler Shrike.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Impaler Shrike > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 8
+Bot1.Battlefield.Count = 2
