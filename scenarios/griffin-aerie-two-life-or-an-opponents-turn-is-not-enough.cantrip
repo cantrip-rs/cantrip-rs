@@ -1,0 +1,65 @@
+# Griffin Aerie ({1}{W}): "At the beginning of your end step, if you gained 3 or more life this turn". Bot1 gains 3 on Bot2's turn: nothing at Bot2's
+# end step, and nothing at its own on turn 3, when Radiant Fountain gains it only 2. On turn 5 Healing Salve gains exactly 3: a Griffin.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Griffin Aerie
+Healing Salve
+Healing Salve
+Radiant Fountain
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Griffin Aerie.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 4
+Bot1.Hand.Radiant Fountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Count = 5
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 28
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Griffin Token.Token = true
+Bot1.Battlefield.Griffin Token.Power = 2
+Bot1.Battlefield.Griffin Token.Toughness = 2
+Bot1.Battlefield.Griffin Token.Colors = White
+Bot1.Battlefield.Griffin Token.Keywords = Flying
