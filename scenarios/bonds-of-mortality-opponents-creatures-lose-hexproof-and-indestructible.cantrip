@@ -1,0 +1,87 @@
+# Bonds of Mortality, "When this enchantment enters, draw a card. {G}: Creatures your opponents control lose hexproof and indestructible
+# until end of turn." Bot1 casts Bonds on turn 3 with two Forests and draws from its enter trigger. Bot2 has Gladecover Scout (hexproof,
+# turn 2) and Darksteel Myr (indestructible, {3}, turn 6); Darksteel Relic (an indestructible artifact, not a creature, turn 4) is the
+# control. On turn 7 Bot1 activates the {G} ability: Bot2's Scout and Myr lose both keywords, Relic keeps indestructible, and Bot1's own
+# Scout keeps hexproof. On turn 8 the loss has ended.
+
+[Bot1 Deck]
+Forest
+Gladecover Scout
+Bonds of Mortality
+Forest x10
+
+[Bot2 Deck]
+Forest
+Gladecover Scout
+Darksteel Myr
+Darksteel Relic
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gladecover Scout.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Bonds of Mortality.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Darksteel Relic.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Bonds of Mortality.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Gladecover Scout.Keywords = (absent)
+? Bot2.Battlefield.Darksteel Myr.Keywords = (absent)
+? Bot2.Battlefield.Darksteel Relic.Keywords = Indestructible
+? Bot1.Battlefield.Gladecover Scout.Keywords = Hexproof
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Gladecover Scout.Keywords = Hexproof
+? Bot2.Battlefield.Darksteel Myr.Keywords = Indestructible
+
+[Expect]
+Bot2.Battlefield.Gladecover Scout.Keywords = Hexproof
+Bot2.Battlefield.Darksteel Myr.Keywords = Indestructible
