@@ -1,0 +1,80 @@
+# Goblin Locksmith {1}{R} (CR 509.1b, 500.8): "creatures with defender can't block this turn" lasts the whole turn, not just its combat.
+# Turn 1: Black Lotus pays for Goblin Locksmith and Memnite is cast. Turn 4: Bot2 casts Steel Wall (defender). Turn 5: Locksmith attacks alone,
+# and Steel Wall is refused. Overpowering Attack (cast in Main 2) adds a combat (CR 500.8): Memnite attacks alone there and Steel Wall is still
+# refused (the defender rule holds all turn). Bot2 takes 2 + 1 (20 -> 17). A rule ending with the first combat would let Steel Wall block.
+
+[Bot1 Deck]
+Goblin Locksmith
+Black Lotus
+Mox Ruby
+Mox Pearl
+Overpowering Attack
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Steel Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Locksmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Locksmith > Bot2)
+! Bot2.Block(Steel Wall > Goblin Locksmith)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Overpowering Attack.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Steel Wall > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
