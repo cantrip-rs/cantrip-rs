@@ -1,0 +1,6 @@
+{
+  "name": "Rain of Gore",
+  "manaCost": "{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "If a spell or ability would cause its controller to gain life, that player loses that much life instead."
+}
