@@ -1,0 +1,54 @@
+# Rampart Architect: "Whenever a creature you control with defender dies, you may search your library for a basic land card, put that
+# card onto the battlefield tapped, then shuffle." Bot2's Aloe Alchemist (3/2, trample) is cast on turn 4 and attacks on turn 6. Bot1's
+# Wall (1/3, Defender) blocks: the Aloe's 3 damage kills the Wall, which is a creature Bot1 controls with defender. Bot1 accepts
+# and searches for a Plains, which enters tapped; the library is shuffled. Bot2 takes no damage (it was blocked).
+
+[Bot1 Deck]
+Gleemox x4
+Rampart Architect
+Plains x2
+Mountain
+Island
+Mountain
+Island
+Plains x2
+
+[Bot2 Deck]
+Forest x2
+Aloe Alchemist
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Rampart Architect.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Aloe Alchemist.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Aloe Alchemist > Bot1)
+Bot1.Block(Wall Token > Bot2.Battlefield.Aloe Alchemist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Count = 6
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
