@@ -16,7 +16,7 @@ fn return_with_a_duty(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     }
     instruction(g, |g| {
         goad::goad_for(g, item, creature, DUTY);
-        g.add_effect(item.object, creature, EffectKind::CantAttackPlayer { player: item.controller, planeswalkers: true }, DUTY);
+        g.add_effect(item.object, creature, EffectKind::CantAttackPlayer { player: item.controller, planeswalkers: true, battles: true }, DUTY);
         g.add_effect(item.object, creature, EffectKind::BlockRestriction { card: item.ability.card, index: 0 }, DUTY);
     });
     Ok(())
