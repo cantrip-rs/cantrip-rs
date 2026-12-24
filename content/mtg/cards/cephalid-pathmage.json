@@ -1,0 +1,11 @@
+{
+  "name": "Cephalid Pathmage",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Octopus Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "This creature can't be blocked.\n{T}, Sacrifice this creature: Target creature can't be blocked this turn.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
