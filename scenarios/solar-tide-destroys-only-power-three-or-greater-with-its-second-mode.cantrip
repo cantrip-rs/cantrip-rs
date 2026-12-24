@@ -1,0 +1,66 @@
+# The second mode alone: Bot2's Hill Giant (power 3) is destroyed and Bot2's Grizzly Bears (power 2) and Bot1's Memnite
+# are not. Not entwined, the lands stay and both modes together are refused.
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Black Lotus
+Memnite
+Solar Tide
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Hill Giant
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solar Tide.Cast
+Bot1.Modes(Cast without)
+! Bot1.Modes(1; 2)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Pearl; Plains; Sol Ring; Memnite; Plains
+Bot2.Battlefield = Forest; Mox Emerald; Mox Ruby; Grizzly Bears
+Bot2.Graveyard = Hill Giant; Black Lotus

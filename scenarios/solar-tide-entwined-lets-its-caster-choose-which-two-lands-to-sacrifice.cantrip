@@ -1,0 +1,42 @@
+# Of the three lands Bot1 controls it sacrifices the two it chooses, both Plains, and keeps the Island.
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Black Lotus
+Solar Tide
+Plains
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solar Tide.Cast
+Bot1.Modes(Entwine (sacrifice two lands)
+Bot1.Modes(1; 2)
+Bot1.Choose(Plains#1; Plains#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Mox Pearl; Sol Ring; Island
+Bot1.Graveyard = Solar Tide; Plains; Plains; Black Lotus
