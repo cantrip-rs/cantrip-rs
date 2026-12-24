@@ -1,0 +1,11 @@
+{
+  "name": "Spider-Man, Hometown Hero",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Spider Human Hero",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nWhen Spider-Man enters, target creature with power 2 or less can't be blocked this turn.",
+  "keywords": [
+    "Reach"
+  ]
+}
