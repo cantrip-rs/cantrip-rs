@@ -1,0 +1,57 @@
+# Burn Trail ({3}{R}) with conspire declined (CR 702.78a, "you may"): the two red Kobolds that could be tapped stay untapped and
+# nothing is copied. White, blue, black and green mana do not pay for it (Mana: short); with red for the blue they do, exactly. It
+# deals its damage to a creature of Bot1's own; a land is no "any target" (CR 115.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Crimson Kobolds
+Crookshank Kobolds
+Burn Trail
+Island
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Burn Trail.Cast(Bot2; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Burn Trail.Cast(Bot1.Battlefield.Island)
+Bot1.Hand.Burn Trail.Cast(Bot1.Battlefield.Crimson Kobolds)
+Bot1.Modes(1)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Crimson Kobolds = (absent)
+Bot1.Battlefield.Crookshank Kobolds.Tapped = false
+Bot1.Graveyard = Crimson Kobolds; Burn Trail
+Stack.Count = 0
