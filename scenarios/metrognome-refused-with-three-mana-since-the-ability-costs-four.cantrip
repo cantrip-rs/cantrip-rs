@@ -1,0 +1,36 @@
+# Metrognome: "{4}, {T}: Create a 1/1 colorless Gnome artifact creature token." (CR 602.2b). Turn 1: Black Lotus (BBB) and Mox Ruby pay
+# Metrognome's {4}, leaving Mox Jet and Mox Emerald on the battlefield as well: on turn 3 only three mana sources are untapped
+# (Mox Ruby, Mox Jet, Mox Emerald), so the {4} activation is refused and no Gnome is made and Metrognome stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Metrognome
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Metrognome.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Metrognome.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Metrognome.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Gnome Token = (absent)
+Bot2.Battlefield.Count = 0
