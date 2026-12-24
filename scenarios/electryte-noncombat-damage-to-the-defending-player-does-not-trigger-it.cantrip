@@ -1,0 +1,87 @@
+# Electryte triggers on combat damage only. On turn 5 it attacks with Vigilance beside Memnite, which Ancient Crab blocks.
+# In the declare blockers step Electryte taps for Quicksilver Dagger's ability and deals 1 damage to Bot2, the defending
+# player: nothing triggers. Its 3 combat damage then does trigger it, and the Crab has 1 + 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Memnite
+Electryte
+Quicksilver Dagger
+Vigilance
+Mox Sapphire
+Mox Pearl
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Ancient Crab
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Electryte.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quicksilver Dagger.Cast(Bot1.Battlefield.Electryte)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vigilance.Cast(Bot1.Battlefield.Electryte)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Electryte > Bot2; Memnite > Bot2)
+Bot2.Block(Ancient Crab > Memnite)
+Bot1.Battlefield.Electryte.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Step = Blockers
+? Bot2.Life = 19
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Damage
+? Bot2.Life = 16
+? Stack = Electryte
+Bot1.Pass
+Bot2.Pass
+? Step = Damage
+? Bot2.Battlefield.Ancient Crab.Damage = 4
+
+[Expect]
+Bot2.Life = 16
