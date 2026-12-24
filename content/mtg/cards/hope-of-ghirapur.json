@@ -1,0 +1,11 @@
+{
+  "name": "Hope of Ghirapur",
+  "manaCost": "{1}",
+  "type": "Legendary Artifact Creature — Thopter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nSacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+  "keywords": [
+    "Flying"
+  ]
+}
