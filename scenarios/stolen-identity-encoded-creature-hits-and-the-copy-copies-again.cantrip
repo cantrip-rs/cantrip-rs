@@ -1,0 +1,44 @@
+# Stolen Identity copies an artifact that isn't a creature, Mox Sapphire. Encoded on Llanowar Elves, it is copied when they deal combat damage
+# (CR 702.99a), and the copy targets the token: a copy of a token that is a copy has the values it copies (CR 707.3), so it is a Mox Sapphire too.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Stolen Identity
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stolen Identity.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield.Mox Sapphire#2.Token = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Mox Sapphire#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Forest; Island; Llanowar Elves; Mox Sapphire; Mox Sapphire; Mox Sapphire
+Bot1.Battlefield.Mox Sapphire#3.Token = true
+Exile = Stolen Identity

@@ -1,0 +1,41 @@
+# Stolen Identity's target is an artifact or creature, whoever controls it, and not a land (CR 115.1). Bot1 controls the token copying Bot2's
+# Memnite, which is there before the encoding, so Bot1, who has no other creature, can encode the card on it (CR 702.99a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Mox Jet
+Stolen Identity
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Stolen Identity.Cast(Bot1.Battlefield.Island)
+! Bot1.Hand.Stolen Identity.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Stolen Identity.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Exile = Stolen Identity
+Bot1.Battlefield = Forest; Island; Mox Sapphire; Memnite
+Bot1.Battlefield.Memnite.Token = true
+Bot2.Battlefield = Island; Memnite
