@@ -1,0 +1,8 @@
+{
+  "name": "Cinder Pyromancer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{T}: This creature deals 1 damage to target player or planeswalker.\nWhenever you cast a red spell, you may untap this creature."
+}
