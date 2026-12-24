@@ -1,0 +1,44 @@
+# Shorecrasher Mimic (2/1, {1}{G/U}): "Whenever you cast a spell that's both green and blue" (CR 105.2b, 603.2, 613.4b). Turn 3: Forest and
+# Island pay for the Mimic. Turn 5: Llanowar Elves ({G}) is cast: it is green and not blue, so no trigger goes on the stack and the Mimic
+# stays 2/1 with no trample (a green-only spell does not satisfy "both green and blue").
+
+[Bot1 Deck]
+Forest
+Island
+Shorecrasher Mimic
+Llanowar Elves
+Forest
+Forest
+Island
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shorecrasher Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shorecrasher Mimic.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shorecrasher Mimic.Power = 2
+? Bot1.Battlefield.Shorecrasher Mimic.Toughness = 1
+? Bot1.Battlefield.Shorecrasher Mimic.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Shorecrasher Mimic.Power = 2
+Bot1.Battlefield.Shorecrasher Mimic.Keywords = (absent)
