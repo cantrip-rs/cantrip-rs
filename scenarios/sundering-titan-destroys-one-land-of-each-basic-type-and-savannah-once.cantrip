@@ -1,0 +1,54 @@
+# Sundering Titan, {8}, 7/10: "When this creature enters or leaves the battlefield, choose a land of each basic land type, then destroy
+# those lands" (CR 603.1, 701.8). Bot1 holds three Black Lotuses (nine mana, all blue) and casts the Titan on turn 5 with an Island,
+# a Mountain and a Savannah on the battlefield. Savannah is both a Plains and a Forest; it is chosen for both types but destroyed
+# once. No Swamp is out, so no Swamp is chosen. Only the Titan is left.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sundering Titan
+Island
+Mountain
+Savannah
+Island x17
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Savannah.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sundering Titan.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah)
+Bot1.Choose(Island)
+Bot1.Choose(Mountain)
+Bot1.Choose(Savannah)
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 1
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot1
+Bot1.Battlefield = Sundering Titan

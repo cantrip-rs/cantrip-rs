@@ -1,0 +1,68 @@
+# Sundering Titan leaves: "When this creature enters or leaves the battlefield, choose a land of each basic land type, then destroy
+# those lands" (CR 603.1, 701.8). Bot1 casts the Titan on turn 1 with three Black Lotuses while no land is out, so the enter trigger
+# chooses nothing. Island (turn 3) and Savannah (turn 5) come out. On turn 6 Bot2 casts Murder on the Titan from three Swamps. The
+# leave trigger chooses Savannah for Plains, Island for Island, one of Bot2's Swamps for Swamp (any player's land), and Savannah again
+# for Forest; Savannah is destroyed once. Bot1 has no lands left and Bot2 keeps two Swamps.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sundering Titan
+Island
+Savannah
+Island
+Island x17
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swamp
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sundering Titan.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Savannah.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Swamp#3.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Sundering Titan)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Savannah)
+Bot1.Choose(Island)
+Bot1.Choose(Swamp)
+Bot1.Choose(Savannah)
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 0
+? Bot2.Battlefield.Count = 2
+
+[Expect]
+Turn = 6
+ActivePlayer = Bot2
+Bot1.Battlefield.Count = 0
+Result = InProgress
