@@ -1,0 +1,45 @@
+# Pitiless Vizier (4/2, {3}{B}): "Whenever you cycle or discard a card, this creature gains indestructible until end of turn" (CR 603.2,
+# 702.29d). Mox Pearl is a noncreature spell that discards nothing, so casting it on turn 5 gives the Vizier no indestructible. Turn 3:
+# Black Lotus (black) and a Swamp pay for the Vizier, as in the discard scenario.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Pitiless Vizier
+Mox Pearl
+Mountain
+Mountain
+Swamp
+Swamp
+Swamp
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pitiless Vizier.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pitiless Vizier.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Pitiless Vizier.Keywords = (absent)
