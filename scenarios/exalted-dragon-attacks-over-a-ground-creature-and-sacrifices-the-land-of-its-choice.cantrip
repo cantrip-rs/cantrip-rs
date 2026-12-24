@@ -1,0 +1,60 @@
+# Exalted Dragon: with two Plains on the battlefield, Bot1 chooses which one to sacrifice as the attack cost (CR 508.1h, 701.21a).
+# Bot2's Memnite has no flying or reach, so it cannot block the Dragon (! Block), and 5 damage reaches Bot2 (15 life). One Plains
+# and the six Mox Pearls stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Exalted Dragon
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Battlefield.Mox Pearl#6.Activate
+Bot1.Hand.Exalted Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Exalted Dragon > Bot2)
+Bot1.Choose(Plains)
+! Bot2.Block(Memnite > Exalted Dragon)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Plains
+Bot1.Battlefield.Count = 8
+Bot2.Life = 15
