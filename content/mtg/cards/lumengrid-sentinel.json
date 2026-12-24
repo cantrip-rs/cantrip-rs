@@ -1,0 +1,11 @@
+{
+  "name": "Lumengrid Sentinel",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever an artifact you control enters, you may tap target permanent.",
+  "keywords": [
+    "Flying"
+  ]
+}

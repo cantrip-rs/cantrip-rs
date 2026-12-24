@@ -1,0 +1,40 @@
+# Lumengrid Sentinel has flying (its Oracle text, CR 702.9b). On turn 3 it attacks Bot2, and Bot2's Memnite, which has no flying,
+# cannot block it: the refused block is checked first. Bot2 then takes the Sentinel's 1 damage (life 20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Lumengrid Sentinel
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lumengrid Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lumengrid Sentinel > Bot2)
+! Bot2.Block(Memnite > Lumengrid Sentinel)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
