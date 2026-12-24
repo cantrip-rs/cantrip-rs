@@ -1,0 +1,12 @@
+{
+  "name": "Wurmcoil Engine",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Phyrexian Wurm",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Deathtouch, lifelink\nWhen this creature dies, create a 3/3 colorless Phyrexian Wurm artifact creature token with deathtouch and a 3/3 colorless Phyrexian Wurm artifact creature token with lifelink.",
+  "keywords": [
+    "Deathtouch",
+    "Lifelink"
+  ]
+}
