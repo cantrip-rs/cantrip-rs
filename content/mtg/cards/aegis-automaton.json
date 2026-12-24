@@ -1,0 +1,8 @@
+{
+  "name": "Aegis Automaton",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{4}{W}: Return another target creature you control to its owner's hand."
+}
