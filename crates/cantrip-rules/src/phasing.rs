@@ -417,6 +417,25 @@ mod tests {
         assert!(s.obj(bear).tapped && !s.obj(aura).tapped);
     }
 
+    /// CR 702.26a, 101.2: `EffectKind::CantPhaseIn` keeps the permanent it names phased out in its controller's untap step, with its
+    /// Aura, while another phases in; and "for as long as you control" its source, it ends as that player loses the source.
+    #[test]
+    fn a_permanent_that_cant_phase_in_stays_out_with_its_aura_until_the_effect_ends() {
+        let (mut game, bear, aura, warden) = game();
+        let other = game.state.push_obj(Obj::new(game.cards.id_of(&BEAR), PlayerId(0), Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, other);
+        let mut cx = cx(&mut game);
+        cantrip_api::Game::add_effect(&mut cx, warden, bear, EffectKind::CantPhaseIn, Duration::WhileSourceControlled);
+        phase_out(&mut cx, &[bear, other], None, false);
+        untap_step(&mut cx, PlayerId(0));
+        assert_eq!(cx.s().battlefield(), &[warden, other]);
+        assert_eq!(cx.s().zone(Zone::PHASED_OUT), &[bear, aura]);
+        crate::ops::move_to(&mut cx, warden, Zone::graveyard(PlayerId(0)));
+        assert_eq!(cx.s().zone(Zone::PHASED_OUT), &[bear, aura], "the end of the effect phases nothing in by itself");
+        untap_step(&mut cx, PlayerId(0));
+        assert_eq!(cx.s().battlefield(), &[other, bear, aura]);
+    }
+
     #[test]
     fn a_phased_out_permanent_is_moved_by_nothing() {
         let (mut game, bear, aura, _) = game();

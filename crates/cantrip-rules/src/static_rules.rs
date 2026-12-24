@@ -1688,12 +1688,14 @@ pub fn untap_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> b
     any_static(q, cards, RuleList::UntapBans, |d| d.untap_bans, |rule, asker| rule(q, asker, id))
 }
 
-/// Whether a static ability of a permanent on the battlefield says the permanent `id` can't phase in (CR 702.26a, 101.2,
-/// `CardDef::phase_in_bans`: The City on the Edge of Forever's "Permanents can't phase in"). No ability of `id`'s, so it
-/// holds whatever abilities `id` has lost (CR 613.1f), and it keeps `id` phased out rather than phasing it in and out
+/// Whether an effect on the permanent `id` (`EffectKind::CantPhaseIn`: The Phasing of Zhalfir's "It can't phase in for as long as
+/// you control this Saga"), or a static ability of a permanent on the battlefield, says it can't phase in (CR 702.26a, 101.2,
+/// `CardDef::phase_in_bans`: The City on the Edge of Forever's "Permanents can't phase in"). No ability of `id`'s, so
+/// it holds whatever abilities `id` has lost (CR 613.1f), and it keeps `id` phased out rather than phasing it in and out
 /// again.
 pub fn phase_in_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> bool {
-    any_static(q, cards, RuleList::PhaseInBans, |d| d.phase_in_bans, |rule, asker| rule(q, asker, id))
+    q.state().effects.iter().any(|e| e.affected == id && matches!(e.kind, EffectKind::CantPhaseIn))
+        || any_static(q, cards, RuleList::PhaseInBans, |d| d.phase_in_bans, |rule, asker| rule(q, asker, id))
 }
 
 /// The rules about an open set of objects that resolved spells and abilities made (CR 611.2c, `EffectKind::LastingRule`) that

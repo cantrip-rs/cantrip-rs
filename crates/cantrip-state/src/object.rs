@@ -1980,6 +1980,11 @@ pub enum EffectKind {
     /// when an effect would untap it, and a stun counter on it stays (CR 122.1d). As `CardDef::cant_become_untapped`, but a
     /// resolved effect of an ability on the permanent it names, so it is no ability of that permanent (CR 613.1f).
     CantBecomeUntapped,
+    /// "It can't phase in" (CR 101.2, 702.26a) for as long as the effect lasts: a permanent that phased out stays phased out, and
+    /// what phased out indirectly with it stays with it. A resolved effect on the permanent it names, where
+    /// `CardDef::phase_in_bans` is a static ability. An effect can't begin on a permanent already phased out (CR 702.26e), so it is
+    /// made just before the permanent phases out, in the same instruction (The Phasing of Zhalfir).
+    CantPhaseIn,
     /// "It doesn't untap during its controller's next untap step" (CR 502.3, 611.2c) for as long as the effect lasts: the
     /// permanent stays tapped in the untap step of the player who controls it then - with
     /// `Duration::DuringItsControllersNextUntapStep`, whoever that is by then (the Frost Titan and Tamiyo, the Moon Sage

@@ -2124,7 +2124,9 @@ resolved effect never includes a phased-out permanent (702.26e, `add_effect`). C
 permanents too (514.2). Events: `PhasedOut`, `PhasedIn` (recorded; nothing triggers on them). The phasing keyword itself
 (`Keyword::Phasing`, 702.26a) is the core's: Breezekeeper, Merfolk Raiders, Sandbar Crocodile, Teferi's Drake and Tolarian
 Drake print it. Teferi's Protection (`Game::phase_out`) and Oubliette
-(`Game::phase_out_until_leaves`) use it; the host shows a phased-out permanent with the battlefield, marked
+(`Game::phase_out_until_leaves`) use it. "It can't phase in for as long as ..." of one permanent is `EffectKind::CantPhaseIn` (The Phasing of Zhalfir), made just
+before the permanent phases out because no effect begins on one already out (702.26e); a static "Permanents can't phase in" is
+`CardDef.phase_in_bans`. The host shows a phased-out permanent with the battlefield, marked
 `ObjectView::phased_out`, and the script dump lists them as `BotN.PhasedOut`.
 
 Counters and phasing (CR 702.26b-d): `counters::put_together` excludes phased-out recipients before replacements and rechecks
