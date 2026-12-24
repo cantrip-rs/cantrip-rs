@@ -1,0 +1,97 @@
+# Biovisionary: "At the beginning of the end step, if you control four or more creatures named Biovisionary, you win the game."
+# Bot2 casts its own Biovisionary on turn 6, a creature named Biovisionary that Bot1 does not control. Bot1 casts one on each of
+# turns 5, 7 and 9: it controls three at turn 9's end step. The opponent's copy must not count toward Bot1's four, so the game
+# goes on (a count that took any named creature would reach four and win). On turn 11 Bot1 controls four and wins.
+
+[Bot1 Deck]
+Forest
+Island
+Forest
+Biovisionary
+Biovisionary
+Biovisionary
+Biovisionary
+Forest x10
+Island x10
+
+[Bot2 Deck]
+Forest
+Island
+Forest
+Biovisionary
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Biovisionary.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.End]
+? Result = InProgress
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.End]
+
+[Expect]
+Result = Bot1 won
