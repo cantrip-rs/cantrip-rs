@@ -29,6 +29,23 @@ pub fn among_creatures_you_control_where(q: &dyn Query, player: PlayerId, keep: 
         .unwrap_or(0)
 }
 
+/// Whether `player` controls a creature with the greatest power among all creatures on the battlefield, or tied for it (CR
+/// 208.1), read as the characteristics are now: every creature counts, the player's own included. With no creature on the
+/// battlefield there is none to control, so the answer is no. Summon Fenrir's Ecliptic Growl, Thickest in the Thicket's end
+/// step and Triumph of Ferocity's upkeep ask it.
+pub fn controls_a_greatest_power_creature(q: &dyn Query, player: PlayerId) -> bool {
+    let creatures: Vec<(ObjectId, i32)> = q
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| q.chars(id).is(CardType::Creature))
+        .map(|id| (id, q.chars(id).power.unwrap_or(0)))
+        .collect();
+    let Some(greatest) = creatures.iter().map(|&(_, power)| power).max() else { return false };
+    creatures.iter().any(|&(id, power)| power == greatest && q.controller(id) == player)
+}
+
 /// "Each of `players` sacrifices a creature with the greatest power among creatures they control" (CR 701.21a, 208.1, 101.4):
 /// in the order given, each player still in the game picks one of their creatures tied for the greatest power as it is now (a
 /// creature that left the battlefield reads its last known power), and all the picks are sacrificed together as one action.

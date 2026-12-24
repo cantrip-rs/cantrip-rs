@@ -1,5 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::library::{Find, search_to_battlefield};
+use cantrip_mechanics::greatest_power;
 use cantrip_mechanics::next_creature_counter;
 use cantrip_mechanics::{effects, lands};
 use cantrip_oracle as oracle;
@@ -13,16 +14,7 @@ fn crescent_fang(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// III: "Draw a card if you control the creature with the greatest power or tied for the greatest power": judged as the
 /// chapter resolves, among all creatures on the battlefield, Fenrir itself included while it is still there.
 fn ecliptic_growl(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let creatures: Vec<(ObjectId, i32)> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| g.chars(id).is(CardType::Creature))
-        .map(|id| (id, g.chars(id).power.unwrap_or(0)))
-        .collect();
-    let greatest = creatures.iter().map(|&(_, power)| power).max();
-    if creatures.iter().any(|&(id, power)| Some(power) == greatest && g.controller(id) == item.controller) {
+    if greatest_power::controls_a_greatest_power_creature(g, item.controller) {
         return effects::draw(g, item, 1);
     }
     Ok(())
