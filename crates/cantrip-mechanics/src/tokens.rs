@@ -1478,6 +1478,17 @@ pub static HOMUNCULUS_2_2_BLUE: CardDef = CardDef {
     ..token!(Homunculus)
 };
 
+/// A 3/3 black, red, and green Cat Dragon creature token with flying (CR 111.1). Wasitora, Nekoru Queen makes it when the player it
+/// damaged has no creature to sacrifice; the card file lists it in its `EXTRA`.
+pub static CAT_DRAGON_3_3_BRG_FLYING: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Black).0 | ColorSet::of(Color::Red).0 | ColorSet::of(Color::Green).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    ..token!(Cat Dragon)
+};
+
 /// The 1/1 white Soldier creature token. Hero of Bladehold, Elspeth, Storm Slayer and Torsten, Founder of Benalia make
 /// it. (Third Path Iconoclast's is an artifact Soldier of the same name.)
 pub static SOLDIER: CardDef = CardDef {
