@@ -4370,6 +4370,16 @@ pub fn may_draw_that_many_once_each_turn(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
+const MAY_DRAW_FOR_THE_DAMAGE: Question = Question::new("Draw", "draw that many cards?", "One for each point of damage", "Draw", "Don't draw");
+
+/// "You may draw that many cards" (CR 121.3, 608.2d) of a trigger on damage, `n` being the damage it was about (above 0, CR 120.8):
+/// all of them or none, asked of the ability's controller, not offered a player who can't draw that many (`may_draw`). Starwinder
+/// and Cold-Eyed Selkie print it.
+pub fn may_draw_that_many(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    may_draw(g, item.controller, item.object, n, &MAY_DRAW_FOR_THE_DAMAGE)?;
+    Ok(())
+}
+
 /// "You may draw a card" (CR 121.3, 608.2d): asked of the ability's controller, not offered a player who can't draw a card
 /// (`may_draw`). Leovold, Emissary of Trest and Mister Fantastic, Reed Richards print it.
 pub fn may_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
