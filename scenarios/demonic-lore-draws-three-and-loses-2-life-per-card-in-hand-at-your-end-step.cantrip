@@ -1,0 +1,45 @@
+# Demonic Lore: "When this enchantment enters, draw three cards. At the beginning of your end step, you lose 2 life for each card in your hand."
+# Bot1 pays {2}{B} with Black Lotus on turn 1 (Bot1 draws on turn 1, so 6 cards are in hand). The enchantment enters and Bot1 draws three
+# (9 cards). At Bot1's own end step (still turn 1) Bot1 loses 2 life for each card in hand: 9 × 2 = 18, so 20 to 2.
+# The hand is read as the trigger resolves; the cleanup step then discards Bot1 down to seven (CR 514.1). The opponents' end steps cost them nothing.
+
+[Bot1 Deck]
+Black Lotus
+Demonic Lore
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demonic Lore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 9
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 7
+? Bot1.Life = 2
+[T3 Bot3.Main1]
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 2
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Hand.Count = 7
+Stack.Count = 0
