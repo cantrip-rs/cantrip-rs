@@ -1,0 +1,44 @@
+# Lyev Skyknight {1}{W}{U}: its enters trigger needs a nonland permanent an opponent controls. Bot2 has only lands, and Bot1's
+# own Mox Pearl is not a choice, so the trigger has no legal target: it is removed from the stack and no target is asked
+# (`! Bot1.Target`). Bot2 keeps its Forest, and Lyev Skyknight has power 3.
+
+[Bot1 Deck]
+Plains
+Island
+Mox Pearl
+Mox Sapphire
+Lyev Skyknight
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lyev Skyknight.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Lyev Skyknight.Power = 3
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Forest

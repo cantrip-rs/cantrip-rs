@@ -1,0 +1,59 @@
+# Lyev Skyknight {1}{W}{U} (3/1 flying): an Island, a Mox Sapphire and a Mox Jet can't pay for it, having no white. Its
+# trigger detains a nonland permanent that is no creature, Bot2's Mox Ruby: the Mox can't be tapped for mana on Bot2's turn 4
+# (a mana ability is an activated ability, CR 605.1a). On turn 5 the detain is over and the Mox makes {R}; the Skyknight
+# attacks, and Bot2's untapped Llanowar Elves, with neither flying nor reach, can't block it (CR 702.9b): 3 damage.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Lyev Skyknight
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Mox Ruby
+Plains x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Lyev Skyknight.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lyev Skyknight.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Mox Ruby.Activate
+? Turn = 4
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+? Bot2.Mana = {R}
+? Step = Upkeep
+[T5 Bot1.Main1]
+Bot1.Attack(Lyev Skyknight > Bot2)
+! Bot2.Block(Llanowar Elves > Lyev Skyknight)
+? Turn = 5
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 17
