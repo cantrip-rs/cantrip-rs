@@ -1,0 +1,49 @@
+# Worst Fears (CR 724): Bot1 pays {7}{B} on turn 1 (Black Lotus for three black, five Moxes for five more) and targets Bot2.
+# Bot1 controls Bot2 during Bot2's next turn, turn 2; Bot2 plays its Mountain under Bot1's control. Worst Fears is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Worst Fears
+Swamp x20
+
+[Bot2 Deck]
+Mountain x7
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Worst Fears.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Worst Fears
+? Bot2.NextTurnControlledBy = Bot1
+[T2 Bot2.Main1]
+? Bot2.ControlledBy = Bot1
+Bot2.Hand.Mountain.Play
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.ControlledBy = (absent)
+
+[Expect]
+Exile = Worst Fears
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield = Mountain
+Stack.Count = 0
