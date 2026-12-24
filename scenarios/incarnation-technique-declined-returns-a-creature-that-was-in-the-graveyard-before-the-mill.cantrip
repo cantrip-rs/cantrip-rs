@@ -1,0 +1,59 @@
+# Incarnation Technique ({4}{B}), demonstrate declined: "Mill five cards, then return a creature card from your graveyard to the
+# battlefield" - any creature card there, not only one of those milled. Faithless Looting has put Grizzly Bears in the graveyard on turn 1;
+# on turn 3 Hill Giant and Consider are milled. Consider is no creature card, and Bot1 returns the Bears.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Incarnation Technique
+Faithless Looting
+Grizzly Bears
+Island
+Swamp
+Island
+Consider
+Hill Giant
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Incarnation Technique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Consider)
+! Bot1.Choose()
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Pearl; Mox Emerald; Mox Sapphire; Grizzly Bears
+Bot1.Graveyard = Incarnation Technique; Island; Island; Hill Giant; Consider; Island; Faithless Looting; Island
+Bot1.Library.Count = 20
+Stack.Count = 0
