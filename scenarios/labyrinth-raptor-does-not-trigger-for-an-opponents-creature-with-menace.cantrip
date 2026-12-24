@@ -1,0 +1,41 @@
+# Labyrinth Raptor: "a creature you control with menace". Bot2's own Boggart Brute, which has menace, is blocked by the Raptor and
+# Phyrexian Walker, and nothing triggers.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Labyrinth Raptor
+Phyrexian Walker
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Boggart Brute
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Labyrinth Raptor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Boggart Brute.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Boggart Brute > Bot1)
+Bot1.Block(Labyrinth Raptor > Boggart Brute; Phyrexian Walker > Boggart Brute)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20

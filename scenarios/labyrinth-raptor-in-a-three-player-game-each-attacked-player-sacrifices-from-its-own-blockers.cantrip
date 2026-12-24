@@ -1,0 +1,58 @@
+# Labyrinth Raptor in a game of three: "defending player" is the player the blocked creature attacked (CR 508.5a). Bot1 attacks Bot2 with
+# the Raptor and Bot3 with Boggart Brute; both have menace and both are blocked, so the ability triggers twice. Bot2 and Bot3 each choose
+# among the creatures blocking the attacker that came at them, and nobody sacrifices twice.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Labyrinth Raptor
+Boggart Brute
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Labyrinth Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Boggart Brute.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Labyrinth Raptor > Bot2; Boggart Brute > Bot3)
+Bot2.Block(Ornithopter > Labyrinth Raptor; Phyrexian Walker > Labyrinth Raptor)
+Bot3.Block(Ornithopter > Boggart Brute; Phyrexian Walker > Boggart Brute)
+Bot3.Choose(Ornithopter)
+? Bot2.Graveyard.Count = 0
+Bot2.Choose(Phyrexian Walker)
+? Bot2.Battlefield = Ornithopter
+? Bot3.Battlefield = Phyrexian Walker
+? Bot1.Battlefield = Boggart Brute; Labyrinth Raptor; Mox Jet; Mox Ruby
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20
