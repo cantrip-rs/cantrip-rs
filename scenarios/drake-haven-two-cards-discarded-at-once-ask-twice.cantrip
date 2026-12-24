@@ -1,0 +1,45 @@
+# Drake Haven: "Whenever you discard a card" is one trigger for each card (CR 603.2c). Careful Study discards two: Bot1 pays {1} for the first and
+# declines the second, so one Drake.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Drake Haven
+Careful Study
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Drake Haven.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Swamp)
+Bot1.Triggers(Drake Haven; Drake Haven)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Drake Token.Token = true

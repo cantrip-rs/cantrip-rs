@@ -1,0 +1,36 @@
+# Drake Haven: "you may pay {1}. If you do, create a 2/2 blue Drake". Bot1 plainscycles Alabaster Host Intercessor on turn 3 with only two
+# Sapphires untapped, both spent on the cycling cost. There is no mana left to pay {1}, so no Drake is created (CR 118.3, 118.12).
+
+[Bot1 Deck]
+Mox Sapphire x3
+Drake Haven
+Alabaster Host Intercessor
+Island
+Island x10
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Drake Haven.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Alabaster Host Intercessor.Activate(Ability: Plainscycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+? Bot1.Battlefield.Count = 4
+
+[Expect]
+Bot1.Battlefield.Drake Token = (absent)

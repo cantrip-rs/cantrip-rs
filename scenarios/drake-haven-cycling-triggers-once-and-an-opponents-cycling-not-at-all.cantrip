@@ -1,0 +1,51 @@
+# Drake Haven ({2}{U}): "Whenever you cycle or discard a card" triggers once for a cycled card (the 2017-04-18 ruling): with the cycling
+# ability, two on the stack. Bot2 cycling its own Locust Spray triggers nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Drake Haven
+Locust Spray
+Swamp x15
+
+[Bot2 Deck]
+Mox Jet
+Locust Spray
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Drake Haven.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Locust Spray.Activate(Ability: Cycling)
+Bot2.Battlefield.Mox Jet.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Locust Spray.Activate(Ability: Cycling)
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Drake Token.Token = true
+Bot1.Battlefield.Drake Token.Colors = Blue
