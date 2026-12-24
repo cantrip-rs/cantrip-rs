@@ -1,0 +1,57 @@
+# Bot2 answers the Witch's trigger with Teferi's Protection, and protection from everything makes Bot2 an illegal target (CR
+# 702.16b). The ability's only target is illegal as it would resolve, so it does nothing (CR 608.2b): Bot1 is not asked, and
+# searches and shuffles nothing.
+
+[Bot1 Deck]
+Gleemox x5
+Bitterheart Witch
+Murder
+Island x3
+Curse of Predation
+Control Magic
+Curse of Opulence
+Grievous Wound
+Island x9
+
+[Bot2 Deck]
+Gleemox x3
+Teferi's Protection
+Island x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Bitterheart Witch.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Bitterheart Witch)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Target(Bot2)
+Bot2.Hand.Teferi's Protection.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Battlefield.Count = 5
