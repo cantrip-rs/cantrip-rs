@@ -1,0 +1,57 @@
+# Lyev Skyknight {1}{W}{U} (3/1 flying): "When this creature enters, detain target nonland permanent an opponent controls."
+# A Plains, a Mox Pearl and a Mox Jet can't pay for it, having no blue. The trigger refuses Bot1's own Mox Pearl and Bot2's
+# Forest, and detains Bot2's Llanowar Elves, leaving the Ornithopter free. The Elves can't attack or tap for mana on Bot2's
+# turn 4, and attack on turn 6, once Bot1's turn 5 has begun (CR 701.35a).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Lyev Skyknight
+Island x24
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Mox Ruby
+Plains x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Lyev Skyknight.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lyev Skyknight.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+? Turn = 4
+[T6 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+? Turn = 6
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Life = 20
