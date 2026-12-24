@@ -1,0 +1,11 @@
+{
+  "name": "Tectonic Hellion",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Hellion",
+  "power": 8,
+  "toughness": 5,
+  "oracleText": "Haste\nWhenever this creature attacks, each player who controls the most lands sacrifices two lands of their choice.",
+  "keywords": [
+    "Haste"
+  ]
+}
