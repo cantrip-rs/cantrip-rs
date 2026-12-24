@@ -1,0 +1,46 @@
+# Swords to Plowshares exiles Symbiotic Wurm: it leaves without dying, so its dies trigger makes no Insect tokens (CR 700.4, 603.6c).
+# Bot1 pays for the Wurm as in the Fell scenario: Forest, four moxes and Black Lotus (green) in one main phase.
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Symbiotic Wurm
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Symbiotic Wurm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Symbiotic Wurm)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile = Symbiotic Wurm
+Bot1.Battlefield.Insect Token#1 = (absent)
