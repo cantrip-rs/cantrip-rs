@@ -1,0 +1,8 @@
+{
+  "name": "Nightscape Master",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}{U}, {T}: Return target creature to its owner's hand.\n{R}{R}, {T}: This creature deals 2 damage to target creature."
+}
