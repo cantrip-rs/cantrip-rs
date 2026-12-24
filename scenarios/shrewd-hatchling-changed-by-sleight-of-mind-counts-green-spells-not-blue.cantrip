@@ -1,0 +1,60 @@
+# The colors in Shrewd Hatchling's triggers are color words (CR 612.2). Sleight of Mind, a blue spell, takes one
+# counter off as it is cast, then replaces blue with green in the Hatchling's text: a green Elvish Mystic takes
+# another off, a blue Ancestral Recall none, and a red Lightning Bolt still takes one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Shrewd Hatchling
+Mox Sapphire
+Sleight of Mind
+Mox Emerald
+Elvish Mystic
+Ancestral Recall
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shrewd Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Shrewd Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Shrewd Hatchling.Counters.MinusOneMinusOne = 3
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shrewd Hatchling.Counters.MinusOneMinusOne = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shrewd Hatchling.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Shrewd Hatchling.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Shrewd Hatchling.Power = 5
