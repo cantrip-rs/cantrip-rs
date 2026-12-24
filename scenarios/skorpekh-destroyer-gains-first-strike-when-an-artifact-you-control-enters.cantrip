@@ -1,0 +1,55 @@
+# Skorpekh Destroyer (4/2, {2}{B}{B}): deathtouch, and "Whenever an artifact you control enters, this creature gains first strike until
+# end of turn" (CR 603.2, 611.2a, 702.7b). Turn 3: Black Lotus (black), Mox Jet and two Swamps pay for the Destroyer. Its own entry does not
+# give first strike (the ability is about artifacts, not this creature entering), so the turn-3 check is Deathtouch only. Turn 5: Sol Ring
+# (an artifact Bot1 controls) enters and the Destroyer has first strike until end of turn 5; the turn-3 entry cannot supply it, since
+# that effect ended in turn 3. On turn 7 first strike is gone and deathtouch stays (CR 702.2).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Skorpekh Destroyer
+Sol Ring
+Swamp
+Swamp
+Swamp x3
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skorpekh Destroyer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skorpekh Destroyer.Keywords = Deathtouch
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skorpekh Destroyer.Keywords = Deathtouch; FirstStrike
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Skorpekh Destroyer.Keywords = Deathtouch
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Skorpekh Destroyer.Keywords = Deathtouch
