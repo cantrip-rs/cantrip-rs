@@ -1,0 +1,54 @@
+# Each instance of bloodthirst applies (CR 702.54c, the ruling): the second Bloodlord of Vaasgoth, cast after the first
+# dealt 3 combat damage in the air over Bot2's Memnite, has its own bloodthirst 3 and the one the first gave it, and
+# enters with six +1/+1 counters.
+
+[Bot1 Deck]
+Gleemox x5
+Black Lotus
+Bloodlord of Vaasgoth
+Bloodlord of Vaasgoth
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodlord of Vaasgoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Bloodlord of Vaasgoth > Bot2)
+! Bot2.Block(Memnite > Bloodlord of Vaasgoth)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Bloodlord of Vaasgoth.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Bloodlord of Vaasgoth#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bloodlord of Vaasgoth#2.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Bloodlord of Vaasgoth#2.Power = 9
+Bot1.Battlefield.Bloodlord of Vaasgoth#2.Toughness = 9
