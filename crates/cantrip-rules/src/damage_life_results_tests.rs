@@ -57,6 +57,19 @@ static AWE_STRIKE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "If a spell or ability would cause its controller to gain life, that player loses that much life instead" (Rain of Gore).
+static RAIN: CardDef = CardDef {
+    name: "Damage Life Results Rain of Gore",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(
+        ReplacementKind::LifeChange,
+        |_, _, proposal| matches!(proposal, Proposal::LifeChange(l) if l.amount > 0 && l.by == Some(l.player)),
+        replacements::loses_that_much_life,
+        "you lose that much life instead",
+    )],
+    ..CardDef::BLANK
+};
+
 struct Table {
     game: Game,
     /// The resolved Awe Strike, in YOU's graveyard.
@@ -69,7 +82,7 @@ struct Table {
 }
 
 fn table(you: &[&'static CardDef]) -> Table {
-    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&ALI, &BOON, &GIANT, &LIFELINKER, &AWE_STRIKE])));
+    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&ALI, &BOON, &GIANT, &LIFELINKER, &AWE_STRIKE, &RAIN])));
     let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     // Turn 1: no turn of the game is one in which damage can't be prevented (`no_prevention_turn` starts at 0).
     game.state.update_turn(|t| t.number = 1);
@@ -205,4 +218,20 @@ fn the_floor_knows_a_loss_is_damages_result() {
     cx.st().update_player(YOU, |p| p.life = 0);
     damage(&mut cx, giant, Target::Player(YOU), 5, false);
     assert_eq!(cx.s().player(YOU).life, -5);
+}
+
+/// `LifeChange::by`: lifelink's gain is a result of the damage, no spell's or ability's doing (CR 120.3f, 702.15b), and a change made
+/// with nothing resolving is nobody's. A prevention effect's gain is its controller's (CR 615.5): that one Rain of Gore turns.
+#[test]
+fn a_gain_knows_the_controller_of_the_effect_that_causes_it() {
+    let Table { mut game, strike, giant, lifelinker, .. } = table(&[&RAIN]);
+    let mut cx = cx(&mut game);
+    damage(&mut cx, lifelinker, Target::Player(THEM), 3, false);
+    assert_eq!(changes(&cx, YOU), [3], "lifelink is not a spell or ability causing the gain");
+    change_life(&mut cx, YOU, 1);
+    assert_eq!(changes(&cx, YOU), [3, 1], "nothing is resolving");
+    awe_strike(&mut cx, strike, giant);
+    damage(&mut cx, giant, Target::Player(YOU), 5, false);
+    assert_eq!(changes(&cx, YOU), [3, 1, -5]);
+    assert_eq!(cx.s().player(YOU).life, 1);
 }
