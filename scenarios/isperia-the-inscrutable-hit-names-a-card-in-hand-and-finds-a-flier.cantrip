@@ -1,0 +1,73 @@
+# Isperia the Inscrutable (CR 601.2, 508.1) is cast on turn 3 with Black Lotus (three blue) and two Plains (WW); it attacks on turn 5.
+# Bot2's Memnite is in its hand, so when Isperia deals combat damage (CR 510.2) Bot1 names Memnite, Bot2 reveals its hand and the
+# name is found there (701.20a). Bot1 then searches its library for a creature card with flying: Memnite is refused (it has no flying)
+# and Augury Raven is taken to hand, the library is shuffled (701.23a). Bot1's library is 22 cards at the end.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Isperia the Inscrutable
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Memnite
+Augury Raven
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Isperia the Inscrutable.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Isperia the Inscrutable > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Memnite)
+! Bot1.Search(Memnite)
+Bot1.Search(Augury Raven)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Shuffles = 1
+Bot1.Library.Count = 22
+Bot1.Revealed = Augury Raven
+Bot2.Shuffles = 0
+Bot2.Revealed = Memnite; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
