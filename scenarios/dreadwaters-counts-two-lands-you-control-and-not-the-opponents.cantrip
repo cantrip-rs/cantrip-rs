@@ -1,0 +1,32 @@
+# Dreadwaters {3}{U}: "Target player mills X cards, where X is the number of lands you control." As it resolves Bot1 controls two Islands,
+# a Memnite and Mox Sapphire, and Bot2 an Island: X is 2, and two of the 12 cards of Bot2's library are milled.
+
+[Bot1 Deck]
+Black Lotus
+Island x2
+Mox Sapphire
+Memnite
+Dreadwaters
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dreadwaters.Cast(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Island; Island
+Bot2.Library.Count = 10
+Bot1.Graveyard = Dreadwaters; Black Lotus
