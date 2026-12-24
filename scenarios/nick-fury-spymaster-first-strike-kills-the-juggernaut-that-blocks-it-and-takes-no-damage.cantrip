@@ -1,0 +1,61 @@
+# Nick Fury, Spymaster (4/4 first strike) and Memnite attack on turn 3 (two attackers, so no trigger and nothing to choose). Bot2
+# casts Juggernaut (5/3) on turn 2 with Black Lotus and a Plains, and blocks Nick. Nick's first-strike 4 damage kills the 3-toughness
+# Juggernaut before it deals any damage, so Nick takes none and survives. Memnite is unblocked: Bot2 20 - 1 = 19.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Plains
+Nick Fury, Spymaster
+Memnite
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Juggernaut
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nick Fury, Spymaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nick Fury, Spymaster > Bot2; Memnite > Bot2)
+Bot2.Block(Juggernaut > Nick Fury, Spymaster)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Juggernaut = (absent)
+Bot1.Battlefield.Nick Fury, Spymaster.Power = 4
