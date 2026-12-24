@@ -1,0 +1,53 @@
+# Midnight Guard: "Whenever another creature enters, untap this creature" (CR 603.2). Bot1's Guard attacks on turn 3 and is tapped. On
+# turn 4 Bot2's Ornithopter, an opponent's creature, enters and untaps it. Bot1's Island entering on turn 5 (a land) leaves it tapped,
+# and on turn 5 Bot1's own Ornithopter (a creature) entering untaps it again.
+
+[Bot1 Deck]
+Black Lotus
+Midnight Guard
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Midnight Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Midnight Guard)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Midnight Guard.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Midnight Guard.Tapped = false
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Midnight Guard)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Midnight Guard.Tapped = true
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Midnight Guard.Tapped = true
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Midnight Guard.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Midnight Guard.Tapped = false
