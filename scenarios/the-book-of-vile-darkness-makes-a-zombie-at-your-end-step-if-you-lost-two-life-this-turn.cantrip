@@ -1,0 +1,58 @@
+# The Book of Vile Darkness: "At the beginning of your end step, if you lost 2 or more life this turn, create a 2/2
+# black Zombie creature
+# token." No life is lost in turn 1: no Zombie. In turn 3 Night's Whisper takes 2: one. In turn 4 Bot2's Lightning Bolt
+# takes 3, but that end
+# step is Bot2's, and in turn 5 nothing is lost: no second one. Bot1 has no Eye or Hand of Vecna, so the last ability
+# can't be paid.
+
+[Bot1 Deck]
+Black Lotus
+The Book of Vile Darkness
+Mox Jet
+Mox Ruby
+Night's Whisper
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Book of Vile Darkness.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.The Book of Vile Darkness.Activate(Cost: short)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Zombie Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield.Zombie Token = (absent)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Zombie Token.Power = 2
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 15
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Zombie Token.Types = Creature
+Bot1.Battlefield.Zombie Token.Subtypes = Zombie
+Bot1.Battlefield.Zombie Token#2 = (absent)
+Bot2.Battlefield.Zombie Token = (absent)
