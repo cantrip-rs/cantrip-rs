@@ -1,0 +1,40 @@
+# Attacking a planeswalker is not attacking a player (the 2024-01-12 ruling): unblocked, Master of Cruelties has no trigger, Bot2's life stays 20,
+# and its 1 combat damage takes Wrenn and Six from 3 loyalty to 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Master of Cruelties
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master of Cruelties.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Cruelties > Bot2.Battlefield.Wrenn and Six)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 2

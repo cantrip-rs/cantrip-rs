@@ -1,0 +1,46 @@
+# "Assigns no combat damage this combat" ends with that combat (CR 511.3). Bot2's life total becomes 1 in the first; Waves of Aggression makes
+# another, where Ornithopter blocks and the Master's 1 deathtouch damage destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Master of Cruelties
+Black Lotus
+Waves of Aggression
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master of Cruelties.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Cruelties > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+? Bot2.Life = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Waves of Aggression.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Master of Cruelties > Bot2)
+Bot2.Block(Ornithopter > Master of Cruelties)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 1
+Bot2.Graveyard = Ornithopter
