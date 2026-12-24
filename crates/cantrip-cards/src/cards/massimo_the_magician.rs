@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{copy, targets, triggers};
+use cantrip_mechanics::{choose, copy, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Instant or sorcery card with mana value 1 from your graveyard" (CR 115.1, 202.3).
@@ -36,11 +36,17 @@ fn exile_and_grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// "Copy the exiled card. You may cast the copy without paying its mana cost" (CR 707.12, 608.2g): the card linked to this instance of the
-/// ability, which stays in exile, so every hit copies it again. Nothing if it has left exile.
+/// ability, which stays in exile, so every hit copies it again. Nothing if it has left exile. Massimo's own two abilities are linked,
+/// so an enters trigger that happened twice for him exiled several: each of them is "the exiled card" (CR 607.3), and the player may cast
+/// any of the copies.
 fn cast_a_copy_of_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let by = g.linked(item);
-    let Some(&card) = g.exiled_with(by).first() else { return Ok(()) };
-    copy::may_cast_a_copy_without_paying(g, item.controller, card)
+    let exiled = g.exiled_with(by);
+    if let [card] = exiled[..] {
+        return copy::may_cast_a_copy_without_paying(g, item.controller, card);
+    }
+    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy_in_exile(card, item.controller)).collect();
+    choose::cast_any_number_free(g, item.controller, item.object, &copies)
 }
 
 pub static CARD: CardDef = CardDef {
