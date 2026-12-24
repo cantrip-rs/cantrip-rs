@@ -1,0 +1,47 @@
+# Lead Golem's attack trigger: it doesn't untap during its controller's next untap step (CR 502.3, 611.2a): still tapped on turn 5, untapped on turn 7.
+[Bot1 Deck]
+Lead Golem
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lead Golem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Lead Golem > Bot2)
+? Bot1.Battlefield.Lead Golem.Power = 3
+? Bot1.Battlefield.Lead Golem.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lead Golem.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Lead Golem.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Lead Golem.Tapped = false
+[Expect]
+Bot2.Life = 17
