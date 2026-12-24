@@ -1,0 +1,59 @@
+# Relic Seeker's search is a "may", and a player who searches may find nothing (CR 701.23b). Bot1's Seeker becomes renowned on
+# turn 3 and Bot1 declines: nothing is shuffled. Bot2's becomes renowned on turn 4 and Bot2 searches a library that has no
+# Equipment card: nothing is revealed, and the library is shuffled.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Relic Seeker
+Plains x5
+Short Sword
+Plains x11
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Relic Seeker
+Plains x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Relic Seeker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Relic Seeker.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Relic Seeker > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Shuffles = 0
+? Bot1.Battlefield.Relic Seeker.Renowned = true
+[T4 Bot2.Main1]
+Bot2.Attack(Relic Seeker > Bot1)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Shuffles = 0
+Bot2.Shuffles = 1
+Bot2.Revealed = (absent)
+Bot2.Battlefield.Relic Seeker.Renowned = true
