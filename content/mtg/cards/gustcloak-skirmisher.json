@@ -1,0 +1,11 @@
+{
+  "name": "Gustcloak Skirmisher",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Bird Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature becomes blocked, you may untap it and remove it from combat.",
+  "keywords": [
+    "Flying"
+  ]
+}
