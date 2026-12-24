@@ -1,0 +1,59 @@
+# Witch-king, Bringer of Ruin in a game of three: Bot1 attacks Bot3, so Bot3 is the defending player and sacrifices its own
+# Ornithopter (the least power among Bot3's creatures). Bot2's Ornithopter, which has the same power, is not touched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Witch-king, Bringer of Ruin
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Hand.Witch-king, Bringer of Ruin.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+[T7 Bot1.Main1]
+Bot1.Attack(Witch-king, Bringer of Ruin > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot3.Graveyard = Ornithopter
+Bot3.Battlefield = Island; Memnite
+Bot2.Battlefield = Island; Island; Ornithopter

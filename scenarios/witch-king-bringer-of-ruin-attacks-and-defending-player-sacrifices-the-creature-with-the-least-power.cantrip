@@ -1,0 +1,60 @@
+# Witch-king, Bringer of Ruin: "defending player sacrifices a creature with the least power among creatures they control" (CR
+# 701.21a, 208.1). Bot2 has Memnite (power 1) and Ornithopter (power 0); only Ornithopter has the least power, so it is the
+# one sacrificed, without a choice. Memnite stays, and cannot block Witch-king, which flies (the refused block).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Witch-king, Bringer of Ruin
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Hand.Witch-king, Bringer of Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Witch-king, Bringer of Ruin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot2.Block(Memnite > Witch-king, Bringer of Ruin)
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Island; Island; Memnite
+Bot1.Battlefield.Count = 7
