@@ -1,0 +1,8 @@
+{
+  "name": "Nantuko Tracer",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Insect Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may put target card from a graveyard on the bottom of its owner's library."
+}
