@@ -1,0 +1,44 @@
+# Dormant Gomazoa (5/5 flying; enters tapped). Bot1 casts it on turn 1 from Black Lotus, and on turn 3 Lightning Bolts itself: the
+# Gomazoa's "you become the target of a spell" trigger untaps it (Bot1 accepts). It then attacks; Bot2's Memnite (no flying) is refused
+# as the blocker, so the 5 damage goes through: Bot2 goes 20 -> 15 and Bot1 takes 3 (20 -> 17) (CR 702.9b, 115.1, 603.2c).
+
+[Bot1 Deck]
+Black Lotus
+Dormant Gomazoa
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dormant Gomazoa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Dormant Gomazoa > Bot2)
+! Bot2.Block(Memnite > Dormant Gomazoa)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 15

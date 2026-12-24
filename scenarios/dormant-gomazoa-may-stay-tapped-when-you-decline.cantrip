@@ -1,0 +1,37 @@
+# Dormant Gomazoa: the same turn-3 Lightning Bolt at Bot1 as its sibling, but Bot1 declines the untap, so the Gomazoa stays tapped (CR 603.2c, 502.3,
+# 611.3a). Bot1 takes 3 (20 to 17).
+
+
+[Bot1 Deck]
+Black Lotus
+Dormant Gomazoa
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dormant Gomazoa.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dormant Gomazoa.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Dormant Gomazoa.Tapped = true
