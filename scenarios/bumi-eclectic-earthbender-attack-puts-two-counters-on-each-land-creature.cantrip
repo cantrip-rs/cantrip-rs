@@ -1,0 +1,46 @@
+# Bumi's enters trigger earthbends the Island (one counter, a 0/0 haste land creature). Its attack trigger puts two counters
+# on each land creature its controller controls (CR 122.1): the earthbent Island gets two more and attacks as a 3/3; Bumi, not a
+# land, gets none.
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bumi, Eclectic Earthbender
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bumi, Eclectic Earthbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bumi, Eclectic Earthbender > Bot2; Island > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Island.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Island.Power = 3
+? Bot1.Battlefield.Bumi, Eclectic Earthbender.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Island.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Island.Power = 3
+Bot1.Battlefield.Bumi, Eclectic Earthbender.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 13

@@ -1,0 +1,45 @@
+# Bumi, Eclectic Earthbender: "When Bumi enters, earthbend 1" (CR 701.66a) makes the Island a 1/1 haste land creature with one
+# +1/+1 counter. On turn 3 Lightning Bolt kills it, and the earthbend delayed return (CR 603.7) puts the Island back on the
+# battlefield tapped as a plain land: no creature, no counter. Bot2 takes no damage in this scenario.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bumi, Eclectic Earthbender
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bumi, Eclectic Earthbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Battlefield.Island.Types = Land
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Island.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 20
