@@ -1,0 +1,54 @@
+# Qala, Ajani's Pridemate: paying {3}{W} gains 1 life, and the lifegain trigger puts a +1/+1 counter on Qala; attacking with Savannah Lions, Qala's trigger gives Lions +1/+0, so Qala deals 4 and Lions 3 (Bot2 20 -> 13, Bot1 20 -> 21).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Mox Pearl
+Qala, Ajani's Pridemate
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Qala, Ajani's Pridemate.Cast
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Qala, Ajani's Pridemate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Qala, Ajani's Pridemate > Bot2; Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 21
+Bot1.Battlefield.Qala, Ajani's Pridemate.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 1
