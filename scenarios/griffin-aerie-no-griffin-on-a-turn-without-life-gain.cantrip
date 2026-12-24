@@ -1,0 +1,37 @@
+# Griffin Aerie ({1}{W}): "At the beginning of your end step, if you gained 3 or more life this turn, create a 2/2 white Griffin
+# creature token with flying." Bot1 gains 3 on turn 1 and gets one Griffin at its end step. On turn 3 it gains no life, so its end
+# step makes no second Griffin: the battlefield holds three Moxen, Griffin Aerie and one Griffin, five permanents (CR 603.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Griffin Aerie
+Healing Salve
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Griffin Aerie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Griffin Token.Token = true
