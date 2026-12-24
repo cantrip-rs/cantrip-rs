@@ -1252,6 +1252,11 @@ public static partial class CardFace
             parts.Add("SOLVED");
         }
 
+        if (card.Renowned)
+        {
+            parts.Add("RENOWNED");
+        }
+
         if (card.Suspected)
         {
             parts.Add("SUSPECTED");

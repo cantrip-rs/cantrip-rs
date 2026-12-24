@@ -4956,6 +4956,12 @@ beginning of your end step, if [condition] and this Case is not solved, this Cas
 `PlayRule::While` ("as long as", CR 702.169b) that every reader of play rules walks through (`permissions::each_play_rule`). The
 host greys a Case's "To solve" line once it is solved and its "Solved" line while it is not, and says SOLVED on the card.
 
+Renowned (CR 702.112b) is a designation of the same kind, `Marks::renowned`. `Game::renown(id, n)` is renown N's instruction (CR
+702.112a): a permanent on the battlefield that lacks the designation gets N +1/+1 counters and becomes renowned, though no
+counter could be put on it, and `Event::Renowned` is recorded; one that has it is left alone, so a second renown ability does
+nothing (CR 702.112c). `Query::is_renowned` reads it, and `cantrip_mechanics::renown` is the keyword ability and what reads the
+designation. The host sends it (`ObjectView::Renowned`), and the client says RENOWNED on the card.
+
 Suspect (CR 701.60) is `Game::suspect`: an `EffectKind::Suspected` on the permanent until it leaves the battlefield, read as
 the designation (`Query::is_suspected`), whose layer-6 grant is menace and "This creature can't block" (CR 701.60c) at the
 effect's timestamp, so "loses all abilities" later takes them while the creature stays suspected (the rulings). A suspected

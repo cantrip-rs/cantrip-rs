@@ -426,6 +426,8 @@ mod unsuspect_tests;
 #[cfg(test)]
 mod cant_become_suspected_tests;
 #[cfg(test)]
+mod renown_tests;
+#[cfg(test)]
 mod colorless_damage_source_tests;
 #[cfg(test)]
 mod damage_expansion_tests;
@@ -4744,6 +4746,11 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn solve(&mut self, permanent: ObjectId) {
         ops::solve(self, permanent);
+    }
+
+    fn renown(&mut self, permanent: ObjectId, counters: i32) {
+        let by = self.doer();
+        ops::renown(self, permanent, counters, by);
     }
 
     fn suspect(&mut self, permanent: ObjectId) {

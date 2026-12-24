@@ -102,7 +102,7 @@ impl Obj {
 impl Marks {
     fn carried(from: Marks, to: Marks, here: Marks) -> Marks {
         carried!(Marks, from, to, here, {
-            set: monstrous, solved, protector, untimely_by_own_flash, cant_be_countered, choices, phased, face_down_as;
+            set: monstrous, solved, renowned, protector, untimely_by_own_flash, cant_be_countered, choices, phased, face_down_as;
             mark: saddled_turn;
             bits: doors, exerted_by;
             board: ring_bearer, control_base, control_applied;

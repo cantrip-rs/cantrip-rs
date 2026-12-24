@@ -1853,6 +1853,7 @@ impl<'a> Projector<'a> {
             produces_mana: c.abilities().any(|a| matches!(game.cards.ability(a), AbilityDef::Activated(d) if d.is_mana_ability())),
             monstrous: obj.marks.monstrous,
             solved: on_battlefield && obj.marks.solved,
+            renowned: on_battlefield && obj.marks.renowned,
             suspected: on_battlefield && effect(EffectKind::Suspected),
             ring_bearer: game.is_ring_bearer(id),
             phased_out,
@@ -3393,6 +3394,28 @@ mod tests {
             let shown = projector.describe(ring, handle, None, &mut handles);
             assert_eq!(shown.oracle_text.split('\n').count(), 4);
             assert_eq!(shown.spent_lines, vec![2, 3], "two temptations, two abilities");
+        }
+    }
+
+    /// A renowned permanent is shown as one (CR 702.112b), to every viewer, and one that is not renowned isn't.
+    #[test]
+    fn a_renowned_creature_is_shown_as_renowned_to_everyone() {
+        static BEAR: CardDef =
+            CardDef { name: "Renown view bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&BEAR])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let bear = game.state.push_obj(Obj::new(cards.id_of(&BEAR), PlayerId(0), Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, bear);
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for renowned in [false, true] {
+            game.state.update_obj(bear, |o| o.marks.renowned = renowned);
+            for viewer in [PlayerId(0), PlayerId(1), PUBLIC] {
+                let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+                let mut handles = HandleSpace::new();
+                let handle = handles.handle(bear);
+                assert_eq!(projector.describe(bear, handle, None, &mut handles).renowned, renowned);
+            }
         }
     }
 

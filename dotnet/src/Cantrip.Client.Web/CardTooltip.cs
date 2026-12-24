@@ -271,6 +271,11 @@ public sealed class CardTooltip : Canvas
             lines.Add("Solved (CR 720.3b): its \"Solved\" ability works.");
         }
 
+        if (card.Renowned)
+        {
+            lines.Add("Renowned (CR 702.112b).");
+        }
+
         if (card.Suspected)
         {
             lines.Add("Suspected (CR 701.60): menace, and can't block.");

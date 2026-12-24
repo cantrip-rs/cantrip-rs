@@ -67,6 +67,7 @@ internal static class Faces
             .Append(card.FaceDown ? 'F' : 'f')
             .Append(card.Monstrous ? 'M' : 'm')
             .Append(card.Solved ? 'V' : 'v')
+            .Append(card.Renowned ? 'N' : 'n')
             .Append(card.Suspected ? 'Q' : 'q')
             .Append(card.RingBearer ? 'R' : 'r')
             .Append(card.PhasedOut ? 'P' : 'p')
@@ -152,7 +153,7 @@ internal static class Faces
         && card.SpentLines.Count == 0
         && card.ChosenModes.Count == 0
         && card.ClassLevel == 0
-        && !card.Monstrous && !card.Solved && !card.Suspected && !card.RingBearer && !card.PhasedOut && !card.Harnessed && !card.Saddled && !card.Exerted && !card.Goaded
+        && !card.Monstrous && !card.Solved && !card.Renowned && !card.Suspected && !card.RingBearer && !card.PhasedOut && !card.Harnessed && !card.Saddled && !card.Exerted && !card.Goaded
         && (!Printed.TryGetValue(card.Name, out string? printed) || printed == cardLook);
 
     /// <summary>A face's look as drawn: the card's own, faded or not, with any line over its art.</summary>
