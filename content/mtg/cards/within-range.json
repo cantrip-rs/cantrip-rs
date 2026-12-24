@@ -1,0 +1,6 @@
+{
+  "name": "Within Range",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create two 1/1 red Warrior creature tokens.\nWhenever you attack, each opponent loses life equal to the number of creatures attacking them."
+}
