@@ -537,6 +537,7 @@ mod tests {
         const DECIDED: &[&str] = &[
             "Atog | Atog | not in its text | -",
             "Aurochs | Aurochs | rn for each other attacking [Aurochs]. | type",
+            "Bard, Heir of Girion | Bard | not in its text | -",
             "Bard, King of Dale | Bard | not in its text | -",
             "Beast, Erudite Aerialist | Beast | e or more +1/+1 counters on [Beast] this turn, he has flyin | name",
             "Beast, Erudite Aerialist | Beast | rn, he has flying. / Whenever [Beast] deals combat damage to  | name",
