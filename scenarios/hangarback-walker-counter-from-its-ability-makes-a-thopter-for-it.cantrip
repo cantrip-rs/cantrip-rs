@@ -1,0 +1,45 @@
+# Hangarback Walker X=1 enters a 1/1 with one +1/+1 counter. On turn 3 Bot1 pays {1}, {T} (Mox Jet's mana) to put a second counter on it: a 2/2. Bot2's
+# Lightning Bolt kills it on turn 4, and its death makes two 1/1 colorless Thopters with flying: the counter its ability added counts (CR 122.1).
+
+[Bot1 Deck]
+Hangarback Walker
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hangarback Walker.Cast(X: 1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Hangarback Walker.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hangarback Walker)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Hangarback Walker
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Thopter Token#1.Token = true
+Bot1.Battlefield.Thopter Token#2.Token = true
+Bot1.Battlefield.Thopter Token#3 = (absent)
+Stack.Count = 0
