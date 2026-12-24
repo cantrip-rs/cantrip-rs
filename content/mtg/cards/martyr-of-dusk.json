@@ -1,0 +1,8 @@
+{
+  "name": "Martyr of Dusk",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Vampire Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a 1/1 white Vampire creature token with lifelink."
+}
