@@ -1,0 +1,93 @@
+# Gix, Yawgmoth Praetor's ability with X = 2 exiles Plains and Lightning Helix from the top of Bot2's library (13 -> 11) on turn 4.
+# "You may play": Bot1 is offered both, one at a time (choosing both at once is refused), casts the Helix first at Bot3 (20 -> 17, Bot1
+# 20 -> 23), and then is offered the Plains alone, which it could play (no land was played this turn) and declines. The Plains stays in
+# exile: once the ability has resolved there is no permission to play it later in the turn (refused, though Bot1 still has its land play).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Gix, Yawgmoth Praetor
+Black Lotus
+Swamp
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x8
+Plains
+Lightning Helix
+Island x11
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Gix, Yawgmoth Praetor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+? Bot1.Battlefield = Mox Jet; Mox Jet; Mox Jet; Mox Jet; Gix, Yawgmoth Praetor
+? Bot1.Hand.Count = 3
+? Bot2.Library.Count = 13
+Bot1.Battlefield.Gix, Yawgmoth Praetor.Activate(X: 2; Target: Bot2)
+Bot1.Choose(Swamp; Island)
+? Bot1.Mana =
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 2
+! Bot1.Choose(Plains; Lightning Helix)
+Bot1.Choose(Lightning Helix)
+Bot1.Exile.Lightning Helix.Cast(Bot3)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Exile.Plains.Play
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot3.Life = 17
+Bot2.Library.Count = 11
+Bot1.Graveyard.Count = 3
+Exile.Count = 1
+Exile = Plains

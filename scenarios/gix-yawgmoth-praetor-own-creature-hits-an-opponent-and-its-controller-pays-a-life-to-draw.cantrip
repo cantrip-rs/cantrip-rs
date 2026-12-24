@@ -1,0 +1,74 @@
+# Gix, Yawgmoth Praetor (3/3, {1}{B}{B}) on turn 1, cast with Black Lotus and three Mox Jets. Walking Corpse, cast with the spare
+# black mana, attacks Bot2 on turn 4 and connects: "whenever a creature deals combat damage to one of your opponents, its controller
+# may pay 1 life. If they do, they draw a card." Bot1 controls the creature, so Bot1 is asked, accepts, and goes 20 -> 19 with one card
+# drawn; Bot2 takes 2 (20 -> 18) and Bot3, the other opponent, is untouched (20).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Gix, Yawgmoth Praetor
+Walking Corpse
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Gix, Yawgmoth Praetor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Gix, Yawgmoth Praetor.Power = 3
+[T2 Bot2.Main1]
+[T4 Bot1.Main1]
+Bot1.Attack(Walking Corpse > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 3
+Bot1.Accept
+? Bot2.Life = 18
+? Bot1.Life = 19
+? Bot1.Hand.Count = 4
+? Bot3.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Battlefield = Gix, Yawgmoth Praetor; Walking Corpse; Mox Jet; Mox Jet; Mox Jet
