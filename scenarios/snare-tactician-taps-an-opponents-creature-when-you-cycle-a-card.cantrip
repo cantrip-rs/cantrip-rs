@@ -1,0 +1,46 @@
+# Snare Tactician (2/3; "Whenever you cycle a card, tap target creature an opponent controls."): Turn 1 Bot1 plays an Island, casts
+# Black Lotus for white and casts Snare Tactician ({2}{W}). Bot2 casts Memnite on turn 2. On turn 3 Bot1 plays a second Island and
+# cycles Vizier of Tumbling Sands from hand ({1}{U}); the cycling trigger's only legal target is Bot2's Memnite, which becomes tapped,
+# and the cycled card draws Bot1 a card (CR 702.29a, 603.3). Bot1's hand is four: three Islands and the drawn card.
+
+[Bot1 Deck]
+Black Lotus
+Snare Tactician
+Vizier of Tumbling Sands
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Snare Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Vizier of Tumbling Sands.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Count = 4
