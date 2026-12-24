@@ -1,0 +1,8 @@
+{
+  "name": "Jamuraan Lion",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Cat",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Target creature can't block this turn."
+}
