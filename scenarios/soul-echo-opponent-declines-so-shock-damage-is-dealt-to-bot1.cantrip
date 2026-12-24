@@ -1,0 +1,53 @@
+# Soul Echo enters with 2 echo counters. Shock on T2 is dealt in full, as no replacement exists before an upkeep choice (CR 614.1a). At Bot1's
+# upkeep (T3) Bot2, the target opponent, declines, so the replacement never exists. Shock on T4 is dealt in full again (CR 120.3): Bot1 goes
+# to 16 and keeps both counters.
+
+[Bot1 Deck]
+Soul Echo
+Mox Pearl x2
+Mox Sapphire x2
+Plains x2
+Plains x18
+
+[Bot2 Deck]
+Shock x2
+Mountain x5
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Soul Echo.Cast(X: 2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Soul Echo.Counters.Echo = 2
