@@ -1,0 +1,62 @@
+# Rooftop Nuisance with casualty 1 sacrificing Bot1's own Llanowar Elves (power 1, the lowest power that qualifies). Bot1 casts the Elves
+# with Mox Emerald on turn 1. The copy has only one legal target, Bot2's Elves, so the engine picks it with no prompt; the original taps it too. Both draw a card: Counterspell and Island (Lightning Bolt is the turn-3 draw).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Llanowar Elves
+Rooftop Nuisance
+Lightning Bolt
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rooftop Nuisance.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Modes(Casualty 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Rooftop Nuisance; Llanowar Elves
+Bot1.Hand = Counterspell; Island; Lightning Bolt
+Bot2.Battlefield.Llanowar Elves.Tapped = true
