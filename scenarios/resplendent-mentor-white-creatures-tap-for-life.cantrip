@@ -1,0 +1,43 @@
+# Resplendent Mentor gives each white creature its controller controls "{T}: You gain 1 life." (CR 613.1f, layer 6). The Mentor is
+# white, so on turn 3 it taps for 1 (20 -> 21). Savannah Lions, a white creature cast that turn, taps for 1 on turn 5 (21 -> 22).
+# Bot1 starts at 20 life by default.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Resplendent Mentor
+Savannah Lions
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Resplendent Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Resplendent Mentor.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Savannah Lions.Activate
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Savannah Lions.Tapped = true

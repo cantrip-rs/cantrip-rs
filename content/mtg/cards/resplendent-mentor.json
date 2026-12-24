@@ -1,0 +1,8 @@
+{
+  "name": "Resplendent Mentor",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Kithkin Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "White creatures you control have \"{T}: You gain 1 life.\""
+}
