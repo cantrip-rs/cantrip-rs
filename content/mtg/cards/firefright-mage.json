@@ -1,0 +1,8 @@
+{
+  "name": "Firefright Mage",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{R}, {T}, Discard a card: Target creature can't be blocked this turn except by artifact creatures and/or red creatures."
+}
