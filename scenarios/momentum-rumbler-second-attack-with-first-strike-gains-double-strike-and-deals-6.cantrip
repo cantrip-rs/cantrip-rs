@@ -1,0 +1,54 @@
+# Momentum Rumbler's first attack (turn 5) puts a first strike counter on it and deals 3 (Bot2 to 17). On its second attack
+# (turn 7) it already has first strike, so the second trigger is the one that fires: it gains double strike until end of turn,
+# and the Rumbler deals 3 twice for 6 (Bot2 to 11). The first strike counter stays on it.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Sol Ring
+Momentum Rumbler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Momentum Rumbler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Momentum Rumbler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Momentum Rumbler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 11
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Momentum Rumbler.Counters.FirstStrike = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Momentum Rumbler",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, if it doesn't have first strike, put a first strike counter on it.\nWhenever this creature attacks, if it has first strike, it gains double strike until end of turn."
+}

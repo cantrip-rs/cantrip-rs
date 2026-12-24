@@ -1,0 +1,35 @@
+# Momentum Rumbler: "if it doesn't have first strike" is asked again as the trigger resolves (CR 603.4). Bot1 casts Kindled Fury on it
+# in response, so it has first strike by then and gets no counter. It deals 4 once: the second ability did not trigger, since the
+# Rumbler had no first strike as it attacked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Momentum Rumbler
+Kindled Fury
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Momentum Rumbler.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Momentum Rumbler > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kindled Fury.Cast(Momentum Rumbler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Momentum Rumbler.Keywords = FirstStrike
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Momentum Rumbler.Counters.FirstStrike = (absent)
+Bot2.Life = 16
