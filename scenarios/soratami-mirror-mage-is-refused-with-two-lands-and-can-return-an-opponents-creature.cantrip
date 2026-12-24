@@ -1,0 +1,45 @@
+# Soratami Mirror-Mage's cost returns three lands: with three Moxen for {3} but only two Islands it is refused on turn 3. On turn 5, with
+# the third Island, it returns Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Soratami Mirror-Mage
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soratami Mirror-Mage.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Soratami Mirror-Mage.Activate(Bot2.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Soratami Mirror-Mage.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Choose(Island; Island; Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Mox Sapphire; Soratami Mirror-Mage; Mox Jet; Mox Ruby
+Bot2.Battlefield = Island
