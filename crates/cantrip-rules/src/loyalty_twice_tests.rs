@@ -21,9 +21,12 @@ static WALKER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A permanent with a loyalty ability that is no planeswalker (Kaito, Bane of Nightmares on his controller's turn).
+static NO_WALKER: CardDef = CardDef { name: "Loyalty twice creature", types: TypeSet::of(&[CardType::Creature]), toughness: Some(4), ..WALKER };
+
 fn board() -> RulesGame {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    let cards = TABLE.get_or_init(|| CardTable::new([&WALKER]));
+    let cards = TABLE.get_or_init(|| CardTable::new([&WALKER, &NO_WALKER]));
     let mut g = RulesGame::new(cards, &crate::Setup { decks: vec![vec![cards.id_of(&WALKER); 20]; 2], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -44,7 +47,11 @@ fn your_turn(g: &mut RulesGame, number: u32) {
 }
 
 fn walker(g: &mut RulesGame) -> ObjectId {
-    let id = g.state.push_obj(Obj::new(g.cards.id_of(&WALKER), YOU, Zone::BATTLEFIELD));
+    permanent(g, &WALKER)
+}
+
+fn permanent(g: &mut RulesGame, card: &'static CardDef) -> ObjectId {
+    let id = g.state.push_obj(Obj::new(g.cards.id_of(card), YOU, Zone::BATTLEFIELD));
     g.state.zone_push(Zone::BATTLEFIELD, id);
     crate::counters::put(&mut cx(g), id, CounterKind::Loyalty, 3, YOU, crate::counters::How::Effect);
     id
@@ -71,6 +78,15 @@ fn activations(g: &mut RulesGame, walker: ObjectId) -> usize {
             true
         })
         .count()
+}
+
+#[test]
+fn a_permanent_that_is_no_planeswalker_is_still_activated_once() {
+    let mut g = board();
+    let (planeswalker, creature) = (walker(&mut g), permanent(&mut g, &NO_WALKER));
+    grant(&mut g, YOU, planeswalker);
+    assert_eq!(activations(&mut g, creature), 1);
+    assert_eq!(activations(&mut g, planeswalker), 2);
 }
 
 #[test]
