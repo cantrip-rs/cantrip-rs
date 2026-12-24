@@ -1,0 +1,42 @@
+# Sphinx of the Second Sun: "each of your postcombat main phases" (the 2020-11-10 ruling). World at War gives turn 5 a third main phase,
+# a postcombat one as the second is (CR 505.1a): the Sphinx triggers in both.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sphinx of the Second Sun
+Tropical Island
+Island
+Black Lotus
+World at War
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {U})
+Bot1.Hand.Sphinx of the Second Sun.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {U})
+Bot1.Hand.World at War.Cast
+[T5 Bot1.Main2]
+? Stack.Count = 1
+[T5 Bot1.BeginCombat]
+[T5 Bot1.Main2]
+? Stack.Count = 1
