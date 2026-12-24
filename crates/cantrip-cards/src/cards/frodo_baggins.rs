@@ -9,11 +9,16 @@ fn must_be_blocked_while_ring_bearer(q: &dyn Query, source: ObjectId, attacker: 
     q.is_ring_bearer(source) && combat::this_must_be_blocked_if_able(q, source, attacker)
 }
 
-/// "Whenever Frodo Baggins or another legendary creature you control enters, the Ring tempts you" (CR 603.6a, 701.54a): the trigger is
-/// `LEGENDARY_CREATURE_YOU_CONTROL_ENTERS`, which includes Frodo itself and asks no more of the creature than that it is legendary.
+/// "Whenever Frodo Baggins or another legendary creature you control enters, the Ring tempts you" (CR 603.6a, 701.54a): this
+/// permanent entering asks nothing more of it, so a copy that is not legendary (Spark Double, Helm of the Host) triggers too; another
+/// creature has to be legendary and under your control. One trigger for one creature that enters.
+fn this_or_another_legendary_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    triggers::this_enters(q, me.source, event).or_else(|| triggers::legendary_creature_you_control_enters(q, me, event))
+}
+
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        triggers::LEGENDARY_CREATURE_YOU_CONTROL_ENTERS,
+        when_asked(EventMask::ZONE_CHANGE, this_or_another_legendary_creature_you_control_enters),
         the_ring::the_ring_tempts_you,
         "Whenever Frodo Baggins or another legendary creature you control enters, the Ring tempts you.",
     )],
