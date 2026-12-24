@@ -1,0 +1,60 @@
+# Each Cut Your Losses counts the library as it is when that one resolves (CR 608.2h, 107.1a). Bot1 pays casualty 2 with Grizzly Bears
+# and leaves the copy on Bot2, whose library holds 11: the copy mills 5, half of 11 rounded down, and the original 3, half
+# of the 6 left. Bot2's graveyard holds those 8 and its 2 discards to hand size (CR 514.1).
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Grizzly Bears
+Cut Your Losses
+Island
+Island
+Forest
+Forest
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Cut Your Losses.Cast(Bot2)
+Bot1.Modes(Casualty 2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 3
+Bot2.Library.Count = 3
+Bot2.Graveyard.Count = 10
+Stack.Count = 0
