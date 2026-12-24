@@ -1,0 +1,6 @@
+{
+  "name": "Forced Fruition",
+  "manaCost": "{4}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a spell, that player draws seven cards."
+}

@@ -1,0 +1,84 @@
+# Forced Fruition, "Whenever an opponent casts a spell, that player draws seven cards." Bot1 casts it on turn 4 with four Moxes and
+# two Islands (six mana, UU from the two Mox Sapphires). On turn 5 Bot2 casts Mox Ruby: Bot2, the caster, draws seven (hand 7 -> 14),
+# not Bot1. On turn 6 Bot3 casts Mox Sapphire and draws seven the same way. Bot1's hand does not move on those turns.
+# Bot2 holds 14 at the end of turn 5 and discards seven to hand size in its cleanup step (CR 514.1), so 7 are in its graveyard.
+
+[Bot1 Deck]
+Forced Fruition
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Island
+Mox Jet
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Forced Fruition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Count = 7
+[T5 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 14
+? Bot1.Hand.Count = 2
+[T6 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Hand.Count = 14
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 7
+Bot3.Hand.Count = 14
