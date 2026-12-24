@@ -1,0 +1,44 @@
+# Dogged Pursuit drains at every end step of its controller: at Bot1's end step of turn 1 and again at Bot1's end step of turn 4,
+# after two opponents' end steps (turns 2 and 3) that drain nothing. Bot1 21 then 22; Bot2 and Bot3 19 then 18 (CR 603.2).
+
+[Bot1 Deck]
+Dogged Pursuit
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dogged Pursuit.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot2.Main1]
+? Turn = 5
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Stack.Count = 0

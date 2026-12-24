@@ -1,0 +1,6 @@
+{
+  "name": "Dogged Pursuit",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, each opponent loses 1 life and you gain 1 life."
+}

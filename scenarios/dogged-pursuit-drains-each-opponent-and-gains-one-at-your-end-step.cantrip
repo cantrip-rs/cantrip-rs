@@ -1,0 +1,42 @@
+# Dogged Pursuit: "At the beginning of your end step, each opponent loses 1 life and you gain 1 life." Bot1 casts it on turn 1 off four
+# Moxen; at Bot1's end step of turn 1 both opponents lose 1 (20 to 19 each, in a game of three) and Bot1 gains 1 (20 to 21) (CR 603.2, 119.3).
+
+[Bot1 Deck]
+Dogged Pursuit
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dogged Pursuit.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
+Stack.Count = 0
