@@ -1,0 +1,57 @@
+# Bot1's one Spirit spell puts one ki counter on Faithful Squire. With one counter there is no "two or more" (CR 603.4), so at Bot1's
+# end step nothing asks and Bot1 cannot accept a flip: Faithful Squire stays a 2/2 with one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Faithful Squire
+Wandering Ones
+Will-o'-the-Wisp
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Wandering Ones
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Faithful Squire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faithful Squire.Counters.Ki = 1
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Faithful Squire.Flipped = (absent)
+? Bot1.Battlefield.Faithful Squire.Counters.Ki = 1
+
+[Expect]
+Bot1.Battlefield.Faithful Squire.Counters.Ki = 1
+Bot1.Battlefield.Faithful Squire.Flipped = (absent)
