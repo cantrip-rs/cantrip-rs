@@ -1,0 +1,58 @@
+# Basri's Lieutenant puts a +1/+1 counter on Deathknell Berserker, so its power is exactly 3 as Murder kills it. The ability uses
+# the power it last had on the battlefield (CR 603.10a, 608.2h) and makes a 2/2 black Zombie Berserker. The Lieutenant makes a
+# Knight for the same death.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Deathknell Berserker
+Black Lotus
+Mox Ruby
+Basri's Lieutenant
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deathknell Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Basri's Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Deathknell Berserker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathknell Berserker.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Deathknell Berserker)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Zombie Berserker Token.Token = true
+Bot1.Battlefield.Zombie Berserker Token.Power = 2
+Bot1.Battlefield.Zombie Berserker Token.Toughness = 2
+Bot1.Battlefield.Zombie Berserker Token.Colors = Black
+Bot1.Battlefield.Zombie Berserker Token.Subtypes = Berserker; Zombie
+Bot1.Battlefield.Zombie Berserker Token#2 = (absent)
+Bot1.Battlefield.Knight Token.Token = true
