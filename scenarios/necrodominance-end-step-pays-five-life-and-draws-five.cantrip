@@ -1,0 +1,39 @@
+# Necrodominance's end-step trigger at turn 3: Bot1 chooses five, pays five life (20 to 15) and draws five cards (four to nine).
+# Its maximum hand size is five, so the cleanup step discards down to five. Turn 1's end step is answered with zero.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Necrodominance
+Swamp
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necrodominance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(5)
+? Bot1.Life = 15
+? Bot1.Hand.Count = 9
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot1.Hand.Count = 5

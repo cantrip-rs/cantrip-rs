@@ -1,0 +1,45 @@
+# Necrodominance with Platinum Emperion ("Your life total can't change") on the same side: a player whose life total can't change can't
+# pay any amount of life but zero (CR 119.4b, 119.8). At turn 3's end step Bot1 can pay no life, so no life is paid and no card is drawn.
+
+[Bot1 Deck]
+Swamp
+Black Lotus x3
+Necrodominance
+Mishra's Workshop
+Platinum Emperion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necrodominance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Workshop.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mishra's Workshop.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(1)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 20
