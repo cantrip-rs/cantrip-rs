@@ -1,0 +1,34 @@
+# Gollum, Scheming Guide: "look at the top two cards of your library, put them back in any order, then choose land or
+# nonland. An opponent guesses whether the top card of your library is the chosen kind. Reveal that card." One card is
+# left in Bot1's library: there is nothing to put in order, and the guess is about that Island. Bot2 rightly says that
+# it is a land card: Gollum is removed from combat and the card stays.
+
+[Bot1 Deck]
+Black Lotus
+Gollum, Scheming Guide
+Island x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gollum, Scheming Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Library.Count = 1
+Bot1.Attack(Gollum, Scheming Guide > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Island
+Bot1.Name(Land)
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 1
+Bot2.Life = 20

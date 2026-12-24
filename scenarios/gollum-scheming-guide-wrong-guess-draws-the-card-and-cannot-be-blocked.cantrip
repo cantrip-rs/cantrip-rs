@@ -1,0 +1,47 @@
+# Gollum, Scheming Guide: "look at the top two cards of your library, put them back in any order, then choose land or
+# nonland. An opponent guesses whether the top card of your library is the chosen kind. Reveal that card." Bot1 sees
+# Memnite and Swamp, puts Swamp on top and chooses land. Bot2 guesses that it is not a land and is wrong: Bot1 draws
+# Swamp (library 12 -> 11), and Gollum can't be blocked this turn, so Bot2's Memnite may not block and Bot2 takes 2. On
+# the next turn that has ended.
+
+[Bot1 Deck]
+Black Lotus
+Gollum, Scheming Guide
+Island x6
+Memnite
+Swamp
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gollum, Scheming Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gollum, Scheming Guide > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp; Memnite)
+Bot1.Name(Land)
+Bot2.Decline
+? Bot1.Revealed = Swamp
+? Bot1.Looked = Memnite; Swamp
+? Bot1.Battlefield.Gollum, Scheming Guide.CantBeBlocked = true
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Library.Count = 11
+Bot1.Battlefield.Gollum, Scheming Guide.CantBeBlocked = (absent)
