@@ -1,0 +1,36 @@
+# Triskaidekaphile's upkeep trigger needs exactly thirteen cards in hand (CR 603.4). Same opening as the thirteen-card scenario:
+# at turn 17's upkeep Bot1 holds twelve cards, so the intervening "if" is false, no trigger goes on the stack, and nobody wins.
+
+[Bot1 Deck]
+Island
+Island
+Ancestral Recall
+Triskaidekaphile
+Ancestral Recall
+Island
+Island
+Island x18
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Discard(Island)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triskaidekaphile.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T17 Bot1.Upkeep]
+? Bot1.Hand.Count = 12
+? Stack.Count = 0
+
+[Expect]
+Result = InProgress

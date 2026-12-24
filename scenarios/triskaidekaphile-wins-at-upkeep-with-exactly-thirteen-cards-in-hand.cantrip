@@ -1,0 +1,43 @@
+# Triskaidekaphile: "At the beginning of your upkeep, if you have exactly thirteen cards in your hand, you win the game" (CR 603.4).
+# Bot1 keeps seven cards. Ancestral Recall on turn 1 leaves eight, so Bot1 discards one at cleanup (CR 514.1; seven is the
+# maximum hand size until Triskaidekaphile is out). Triskaidekaphile is cast on turn 3, after which there is no maximum hand
+# size, so nothing is discarded again. Bot1 gains one card a turn from then on, and thirteen is reached at turn 19's upkeep.
+
+[Bot1 Deck]
+Island
+Island
+Ancestral Recall
+Triskaidekaphile
+Ancestral Recall
+Island
+Island
+Island x18
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Discard(Island)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triskaidekaphile.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T17 Bot1.Upkeep]
+? Bot1.Hand.Count = 12
+? Stack.Count = 0
+[T19 Bot1.Upkeep]
+? Bot1.Hand.Count = 13
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
