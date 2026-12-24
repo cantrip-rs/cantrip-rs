@@ -1,0 +1,77 @@
+# Anointer of Valor: "Whenever a creature attacks, you may pay {3}. When you do, put a +1/+1 counter on that creature."
+# Turn 3: it attacks, Bot1 pays with Sol Ring and Mox Pearl, and a second trigger (CR 603.12) puts the counter on it.
+# Turn 4: Bot2's Memnite attacks and Bot1 pays with Black Lotus: the counter goes on Memnite, whoever controls it.
+# Turn 5: two attackers are two triggers, and Bot1 pays for neither.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Anointer of Valor
+Mox Pearl
+Sol Ring
+Black Lotus
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Anointer of Valor.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Anointer of Valor > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+? Stack.Count = 1
+? Bot1.Battlefield.Anointer of Valor.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Anointer of Valor.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.PayCost
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Anointer of Valor > Bot2; Memnite > Bot2)
+Bot1.Triggers(Anointer of Valor; Anointer of Valor)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Anointer of Valor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Anointer of Valor.Power = 4
+Bot1.Battlefield.Anointer of Valor.Keywords = Flying
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

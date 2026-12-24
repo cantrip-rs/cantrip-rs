@@ -1,0 +1,38 @@
+# Anointer of Valor: with no attack declared on turn 5 there is no attack trigger and so no payment is asked. Anointer stays 3/5 with no counter and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Anointer of Valor
+Plains
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Anointer of Valor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Anointer of Valor.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Anointer of Valor.Power = 3
