@@ -1,0 +1,62 @@
+# Bot2 returns Mistbind Clique to its owner's hand with the enters ability on the stack. Bot1 still exiles Cloud Sprite, but the
+# Clique is no longer on the battlefield to see it championed (CR 603.6, 113.6), so neither player's Island is tapped, and
+# Cloud Sprite stays in exile.
+
+[Bot1 Deck]
+Cloud Sprite
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mistbind Clique
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mistbind Clique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Mistbind Clique)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Cloud Sprite)
+? Exile = Cloud Sprite
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Target
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Exile = Cloud Sprite
+Bot1.Hand.Mistbind Clique.Power = 4
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Island.Tapped = false

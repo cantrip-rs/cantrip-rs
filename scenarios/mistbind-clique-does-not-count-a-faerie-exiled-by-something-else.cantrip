@@ -1,0 +1,85 @@
+# Only an exile that is the direct result of a champion ability champions (CR 702.72c). In answer to Mistbind Clique's enters
+# ability Bot2 exiles Cloud Sprite with Swords to Plowshares: nothing triggers. The champion ability then exiles Zephyr Sprite,
+# and that does: Bot2's Island is tapped. Nor does anything trigger when Bot2's Banishing Light, whose exile is linked
+# with it, exiles another Cloud Sprite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cloud Sprite
+Cloud Sprite
+Zephyr Sprite
+Mistbind Clique
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Banishing Light
+Memnite
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Zephyr Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mistbind Clique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Cloud Sprite)
+Bot2.Pass
+Bot1.Pass
+? Exile = Cloud Sprite
+! Bot1.Target
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Island.Tapped = false
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Zephyr Sprite)
+Bot1.Target(Bot2)
+? Exile = Cloud Sprite; Zephyr Sprite
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Tapped = true
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cloud Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Banishing Light.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Cloud Sprite)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Exile = Cloud Sprite; Cloud Sprite; Zephyr Sprite
