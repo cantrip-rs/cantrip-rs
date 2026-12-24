@@ -1,0 +1,55 @@
+# Arcbound Tracker grows for each spell its controller casts "other than your first spell each turn", and the spells cast before it count. It is Bot1's fourth spell on turn 1, was not on the battlefield
+# as it was cast and enters with modular 2's two counters; Memnite, the fifth, gives it a third. On turn 4 Bot2's two Moxen, one of them a second spell, give nothing;
+# Bot1's first Lightning Bolt that turn gives nothing and the second gives a fourth counter.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Arcbound Tracker
+Memnite
+Lightning Bolt x2
+Mountain x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcbound Tracker.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Arcbound Tracker.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Arcbound Tracker.Counters.PlusOnePlusOne = 3
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 3
+[T4 Bot2.End]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Arcbound Tracker.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Arcbound Tracker.Power = 4
