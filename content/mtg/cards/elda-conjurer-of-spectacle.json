@@ -1,0 +1,8 @@
+{
+  "name": "Elda, Conjurer of Spectacle",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "The first nonlegendary creature spell you cast each turn has demonstrate. (When you cast that spell, you may copy it. If you do, choose an opponent to also copy it. Each copy becomes a token.)"
+}
