@@ -1,0 +1,42 @@
+# Goblin Sharpshooter (1/1; "doesn't untap during your untap step", "Whenever a creature dies, untap this creature.", "{T}: This creature
+# deals 1 damage to any target."): Bot1 casts it on turn 1 from Black Lotus. On turn 3 it pings Bot2's Memnite, which dies, so its
+# death trigger untaps the Sharpshooter (CR 603.2, 700.4). On turn 5 it pings Bot2 (19) and stays tapped through the turn-7 untap step
+# (CR 502.3).
+
+[Bot1 Deck]
+Black Lotus
+Goblin Sharpshooter
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Sharpshooter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Sharpshooter.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Sharpshooter.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Goblin Sharpshooter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Goblin Sharpshooter.Tapped = true
