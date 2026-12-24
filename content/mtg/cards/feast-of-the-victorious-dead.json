@@ -1,0 +1,6 @@
+{
+  "name": "Feast of the Victorious Dead",
+  "manaCost": "{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, if one or more creatures died this turn, you gain that much life and distribute that many +1/+1 counters among any number of creatures you control."
+}
