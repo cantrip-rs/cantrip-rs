@@ -1,0 +1,50 @@
+# Angelic Accord: "At the beginning of each end step". Bot1 casts the Accord on turn 1, then on Bot2's turn 4 (Bot2 passes first) casts
+# two Healing Salves on itself for six life. Bot2's end step on turn 4 is an end step, so the Angel is made under Bot1's control (CR 603.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Jet
+Angelic Accord
+Healing Salve
+Healing Salve
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Angelic Accord.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Keywords = Flying

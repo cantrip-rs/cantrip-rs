@@ -1,0 +1,49 @@
+# Angelic Accord ({3}{W}): "if you gained 4 or more life this turn". Restore with Empathy gains Bot1 exactly 4 on turn 3: a 4/4 white Angel with
+# flying at that end step, and none at Bot2's end step, a turn in which Bot1 gains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Angelic Accord
+Restore with Empathy
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Angelic Accord.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Restore with Empathy.Cast(Black Lotus)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T4 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Angel Token.Token = true
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Toughness = 4
+Bot1.Battlefield.Angel Token.Colors = White
+Bot1.Battlefield.Angel Token.Keywords = Flying
