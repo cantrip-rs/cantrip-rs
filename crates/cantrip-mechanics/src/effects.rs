@@ -3483,6 +3483,29 @@ pub fn target_player_mills_half_rounded_down(g: &mut dyn Game, item: &StackItem)
     Ok(())
 }
 
+/// "Target opponent looks at the top N cards of your library and separates them into a face-down pile and a face-up pile. Put one
+/// pile into your hand and the other into your graveyard" (CR 700.3, 608.2c-d, 115.1): the targeted opponent separates (CR 700.3a)
+/// and the controller of the spell or ability chooses the pile that goes into hand (CR 608.2d). The face-up cards are revealed to
+/// every player and a face-up pile that goes to hand is revealed as it moves (CR 701.20a); the face-down pile never is. An opponent
+/// who has left the game, or an empty library, makes this do nothing (CR 608.2b). Fortune's Favor (four) and Atris (three) print it.
+pub fn target_opponent_separates_top_n_you_keep_a_pile<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let top = crate::top_of_library(g, you, N);
+    if top.is_empty() {
+        return Ok(());
+    }
+    let (face_down, face_up) = crate::choose::separate_face_down_and_face_up(g, opponent, item.object, top)?;
+    let (keep, rest) = crate::choose::face_down_or_face_up_pile(g, you, item.object, face_down, face_up.clone())?;
+    if keep == face_up {
+        g.return_to_hand_revealed(&keep);
+    } else {
+        g.return_to_hand(&keep);
+    }
+    g.put_into_graveyard(&rest);
+    Ok(())
+}
+
 /// "Mill N cards" (CR 701.17a): the top `N` cards of the controller's library, together; fewer from a smaller library, none from an
 /// empty one. Aftermath Analyst, Dark Matter Manipulator, Paramecia Coloniex and Seedship Broodtender (when they enter), Awaken the
 /// Honored Dead (chapter II) and Billowing Shriekmass print it (three).
