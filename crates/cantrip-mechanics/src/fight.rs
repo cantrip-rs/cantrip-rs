@@ -154,6 +154,17 @@ pub fn first_target_bites_second(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "Target creature deals damage to itself equal to its power" (CR 120.3, 608.2b, 608.2c): the creature is both the source
+/// and the recipient of the damage, so its own abilities (lifelink, deathtouch) count, and its power is read as the spell
+/// resolves (`bite`). A target that is no longer legal takes nothing (CR 608.2b). Repentance, Inner Struggle, Justice Strike,
+/// Wrack with Madness and Kiku's Shadow print it.
+pub fn targets_damage_itself(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = targets::object(g, item, 0) {
+        bite(g, creature, creature);
+    }
+    Ok(())
+}
+
 /// "This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature"
 /// (CR 120.3, 608.2c, 608.2h): `bite` each way, one after the other, so the target's power is read after the first damage. A
 /// source that has left the battlefield still deals its damage, with the power it last had (CR 113.7a), and an illegal target neither
