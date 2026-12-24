@@ -1,0 +1,53 @@
+# Liability: "a nontoken permanent" is any, Liability itself included, and no token. On turn 2 Bot2's Lightning Bolt kills a Goblin
+# token Bot2 made with Dragon Fodder: nobody loses life. On turn 5 Bot2 destroys Liability with Disenchant: it was put into Bot1's
+# graveyard from the battlefield, and it sees itself go (CR 603.10a), so Bot1 loses 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Liability
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mountain
+Plains
+Dragon Fodder
+Lightning Bolt
+Disenchant
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liability.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T2 Bot2.Main2]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Token#1)
+[T3 Bot3.Main1]
+? Bot2.Battlefield.Count = 4
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T5 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Liability)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Liability; Black Lotus
+Bot1.Life = 19
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
