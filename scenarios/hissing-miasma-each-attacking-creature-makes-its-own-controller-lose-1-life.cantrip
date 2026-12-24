@@ -1,0 +1,64 @@
+# Hissing Miasma: "Whenever a creature attacks you, its controller loses 1 life." Each attacking creature is its own trigger,
+# and the life is lost by the controller of that creature, not by Hissing Miasma's controller.
+# Bot1 casts Hissing Miasma on turn 1 with Black Lotus: BBB pays {1}{B}{B} exactly, so the pool is empty after it resolves.
+# Turn 2: Bot2 casts two Memnites. Turn 3: Bot3 casts a Memnite.
+# Turn 5: Bot2's two Memnites attack Bot1: two triggers, Bot2 loses 2 (20 to 18); Bot1 takes 2 combat damage (20 to 18).
+# Turn 6: Bot3's Memnite attacks Bot1: Bot3 loses 1 (20 to 19); Bot1 takes 1 combat damage (18 to 17). Bot2 keeps 18.
+
+[Bot1 Deck]
+Black Lotus
+Hissing Miasma
+Swamp
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hissing Miasma.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 18
+Bot3.Life = 19
+Bot1.Mana =
+Stack.Count = 0
