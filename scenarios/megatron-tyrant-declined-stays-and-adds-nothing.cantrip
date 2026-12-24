@@ -1,0 +1,38 @@
+# Bot2 lost 2 life to Shock this turn. Bot1 declines to convert Megatron at its postcombat main phase: it stays the 7/5
+# front face and no mana is added ("If you do").
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Megatron, Tyrant
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Megatron, Tyrant.Cast
+[T1 Bot1.Main2]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T3 Bot1.Main2]
+Bot1.Decline
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Megatron, Tyrant.Power = 7
+Bot1.Battlefield.Megatron, Tyrant.Transformed = (absent)

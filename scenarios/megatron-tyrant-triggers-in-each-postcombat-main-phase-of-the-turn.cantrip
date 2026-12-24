@@ -1,0 +1,71 @@
+# "At the beginning of each of your postcombat main phases": Bot1 declines after the first combat and has Aggravated
+# Assault add a combat phase and a main phase. That one is postcombat too (CR 505.1a), so Megatron triggers again, and the
+# {C} is for all the 14 life Bot2 has lost this turn.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Megatron, Tyrant
+Aggravated Assault
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Megatron, Tyrant.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aggravated Assault.Cast
+[T1 Bot1.Main2]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Attack(Megatron, Tyrant)
+[T3 Bot1.Main2]
+Bot1.Decline
+? Bot2.Life = 13
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Megatron, Tyrant)
+[T3 Bot1.Main2]
+Bot1.Accept
+? Bot1.Mana = {C}{C}{C}{C}{C}{C}{C}{C}{C}{C}{C}{C}{C}{C}
+
+[Expect]
+Turn = 3
+Step = Main2
+Stack.Count = 0
+Bot2.Life = 6
+Bot1.Battlefield.Megatron, Destructive Force.Transformed = true

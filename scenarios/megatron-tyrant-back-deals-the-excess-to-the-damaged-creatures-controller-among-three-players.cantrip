@@ -1,0 +1,71 @@
+# Three players: Megatron, Destructive Force attacks Bot2, and Bot1 sacrifices Darksteel Ingot, mana value 3, for Bot3's
+# Fanatic of Rhonas, a 1/4 that Shock has dealt 2 this turn. 2 more are lethal, so 1 of the 3 damage is excess (CR 120.4a)
+# and is dealt to Bot3, the Fanatic's controller. Bot2, the player attacked, takes only the 7 combat damage.
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Megatron, Tyrant
+Darksteel Ingot
+Mox Emerald
+Shock
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Mox Emerald
+Fanatic of Rhonas
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Megatron, Tyrant.Cast(Ability: More Than Meets)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darksteel Ingot.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Fanatic of Rhonas.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Fanatic of Rhonas)
+Bot1.Attack(Megatron, Destructive Force > Bot2)
+Bot1.Choose(Darksteel Ingot)
+Bot1.Target(Fanatic of Rhonas)
+[T4 Bot1.DeclareBlockers]
+? Bot3.Life = 19
+? Bot2.Life = 20
+[T4 Bot1.Main2]
+Bot1.Decline
+
+[Expect]
+Bot3.Life = 19
+Bot2.Life = 13
+Bot1.Life = 20
+Bot3.Graveyard = Fanatic of Rhonas
+Bot1.Battlefield.Megatron, Tyrant.Power = 7
