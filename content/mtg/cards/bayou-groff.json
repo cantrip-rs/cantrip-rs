@@ -1,0 +1,8 @@
+{
+  "name": "Bayou Groff",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant Dog",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "As an additional cost to cast this spell, sacrifice a creature or pay {3}."
+}
