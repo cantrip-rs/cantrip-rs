@@ -17,13 +17,6 @@ fn plus_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Target creature you control fights target creature an opponent controls." (CR 701.14a-b): neither deals damage when either
-/// target is no longer legal.
-fn fight_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    fight::targets_fight(g, item, 0, 1);
-    Ok(())
-}
-
 /// "Choose two" (CR 700.2): the modes are carried out in the order printed (CR 608.2c), so a token made by the second mode
 /// can be pumped by the third only if it was chosen as a target, which it cannot be.
 static MODAL: ModalDef = modes(&[
@@ -31,7 +24,7 @@ static MODAL: ModalDef = modes(&[
         .targets(&[target(targets::permanent_of_subtype_you_control::<{ lands::sub(Subtype::Kithkin) }>)]),
     mode(player_makes_kithkin, "Target player creates a 1/1 green and white Kithkin creature token.").targets(&[targets::PLAYER]),
     mode(plus_three, "Target creature you control gets +3/+3 until end of turn.").targets(&[targets::CREATURE_YOU_CONTROL]),
-    mode(fight_targets, "Target creature you control fights target creature an opponent controls.")
+    mode(fight::first_target_fights_second, "Target creature you control fights target creature an opponent controls.")
         .targets(&[targets::CREATURE_YOU_CONTROL, targets::CREATURE_AN_OPPONENT_CONTROLS]),
 ])
 .choose(2, 2);
