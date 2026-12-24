@@ -1,0 +1,79 @@
+# Traitor's Roar with conspire paid (CR 702.78a): the copy is given the same Hill Giant as its new target. The copy resolves first, taps
+# the Giant and deals 3 to Bot2 (its controller); the original then finds the Giant tapped, is no longer aimed at a legal target and
+# does nothing (CR 608.2b). Bot2 ends at 17, not 14. Bot1 keeps 20 and its two red Kobolds end tapped, paid by the cost.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Crimson Kobolds
+Crookshank Kobolds
+Traitor's Roar
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Kobolds of Kher Keep
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Traitor's Roar.Cast(Hill Giant)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Crimson Kobolds; Crookshank Kobolds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Crimson Kobolds.Tapped = true
+Bot1.Battlefield.Crookshank Kobolds.Tapped = true
+Bot2.Battlefield.Hill Giant.Tapped = true
+Bot2.Battlefield.Kobolds of Kher Keep.Tapped = false
+Bot1.Mana =
+Stack.Count = 0
