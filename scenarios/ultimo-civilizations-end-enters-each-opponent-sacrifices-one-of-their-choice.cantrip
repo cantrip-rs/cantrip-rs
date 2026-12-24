@@ -1,0 +1,73 @@
+# Ultimo's enters trigger: each opponent sacrifices one creature of THEIR choice, in turn order (Bot2 then Bot3). Each has
+# a Forest (not a creature: refused), Llanowar Elves and Ornithopter. Bot2 chooses Ornithopter, Bot3 chooses Llanowar
+# Elves, so each keeps the other. Bot1 is not asked; its own creature (Ultimo) stays.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Ultimo, Civilization's End
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x20
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ultimo, Civilization's End.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Forest)
+Bot2.Choose(Ornithopter)
+Bot3.Choose(Llanowar Elves)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Ultimo, Civilization's End.Power = 6
+? Bot2.Battlefield = Forest; Llanowar Elves
+? Bot3.Battlefield = Forest; Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot3.Graveyard = Llanowar Elves
+Bot1.Life = 20

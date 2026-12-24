@@ -1,0 +1,47 @@
+# Ultimo's hand ability needs {B} in the cost: the Black Lotus's UUU cannot pay it, so the activation is refused and the
+# card stays in hand. Each opponent keeps its creatures. The same Lotus, made black, does pay it (see the discard scenario).
+
+[Bot1 Deck]
+Ultimo, Civilization's End
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x20
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+! Bot1.Hand.Ultimo, Civilization's End.Activate(Mana: short)
+[T4 Bot1.Main2]
+? Bot1.Hand.Count = 8
+? Bot2.Battlefield = Forest; Llanowar Elves; Ornithopter
+? Bot3.Battlefield = Forest; Llanowar Elves; Ornithopter
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot2.Graveyard.Count = 0
+Bot3.Graveyard.Count = 0
