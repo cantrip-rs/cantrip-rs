@@ -1,0 +1,40 @@
+# First strike: on turn 3 Bot2's Topan Freeblade (2/2) blocks Consul's Lieutenant (2/1) and dies before it deals damage (CR
+# 702.7b). Damage to a creature makes nothing renowned: the Lieutenant has no counter.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Consul's Lieutenant
+Plains x17
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Topan Freeblade
+Plains x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Consul's Lieutenant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Topan Freeblade.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Consul's Lieutenant > Bot2)
+Bot2.Block(Topan Freeblade > Consul's Lieutenant)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Topan Freeblade
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Consul's Lieutenant.Damage = 0
+Bot1.Battlefield.Consul's Lieutenant.Renowned = (absent)
+Bot1.Battlefield.Consul's Lieutenant.Counters.PlusOnePlusOne = (absent)
