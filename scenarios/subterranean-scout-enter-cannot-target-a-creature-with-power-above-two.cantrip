@@ -1,0 +1,55 @@
+# Subterranean Scout {1}{R} (CR 603.1, 509.1b): "target creature with power 2 or less can't be blocked this turn." Turn 1: Black Lotus
+# (red) and Mox Ruby pay for Juggernaut (power 5); Memnite (power 1) is cast as well. Turn 3: Ruby and a Mountain pay for Scout. Its enter
+# trigger refuses Juggernaut (power 5) as a target and accepts Bot1's own Memnite (power 1). Bot2 has no creatures, so Juggernaut deals 5 (20 -> 15).
+
+[Bot1 Deck]
+Subterranean Scout
+Juggernaut
+Black Lotus
+Mox Ruby
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juggernaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Subterranean Scout.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Juggernaut)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Juggernaut > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
