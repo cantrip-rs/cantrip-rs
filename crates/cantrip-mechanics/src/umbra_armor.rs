@@ -14,6 +14,9 @@
 //! permanent was saved all the same (CR 614.6). Where the same event destroys the Aura itself too, it is destroyed "in two
 //! different ways at the same time, but the result is the same as destroying it once" (the ruling): what replaces its
 //! destruction there - its own shield counter, a regeneration shield - saves it from both.
+//!
+//! What would have destroyed the permanent is what destroys the Aura (the ruling): an effect that says "destroy", or, for lethal
+//! damage, the game's rules. A shield counter on the Aura replaces only the first (CR 122.1c).
 
 use cantrip_api::*;
 
@@ -34,12 +37,14 @@ fn not_destroyed(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
 
 /// "Remove all damage marked on it and destroy this Aura."
 fn heal_it_and_destroy_this(g: &mut dyn Game, asker: &Asker, parts: &[Replaced]) -> Vec<Together> {
+    let mut by_rules = false;
     for part in parts {
         if let Proposal::ZoneChange(z) = part.before {
             g.heal(z.object);
+            by_rules |= z.reason == ZoneReason::StateBased;
         }
     }
-    vec![Together::Destroy { permanent: asker.source }]
+    vec![Together::Destroy { permanent: asker.source, by_rules }]
 }
 
 /// "Umbra armor" (CR 702.89a).

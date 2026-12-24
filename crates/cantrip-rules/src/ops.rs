@@ -6030,9 +6030,10 @@ fn together_at_once(cx: &mut Cx, parts: &[(Option<&Doing>, Together)]) -> R<i32>
             Together::Life { player, amount } if amount != 0 => changes.push(LifePart { player, amount: i64::from(amount), paid: false, by }),
             Together::Discard { card } => discards.extend(doing(cx, by, |cx| discard_moves(cx, &[card], &[], false))),
             Together::Sacrifice { player, permanent } => leaving.extend(doing(cx, by, |cx| sacrifice_moves(cx, &[(player, permanent)]))),
-            Together::Destroy { permanent } if cx.can_destroy(permanent) => {
+            Together::Destroy { permanent, by_rules } if cx.can_destroy(permanent) => {
                 let to = Zone::graveyard(cx.s().obj(permanent).owner);
-                leaving.push(Moving { reason: Some(ZoneReason::Destroy), ..Moving::to(permanent, to) });
+                let reason = if by_rules { ZoneReason::StateBased } else { ZoneReason::Destroy };
+                leaving.push(Moving { reason: Some(reason), destroy: true, ..Moving::to(permanent, to) });
             }
             // Zero damage is no event (CR 120.8).
             Together::Damage { source, to, amount } if amount != 0 => hits.push((source, to, amount)),

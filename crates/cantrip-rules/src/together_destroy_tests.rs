@@ -34,7 +34,7 @@ fn not_destroyed(_: &dyn Query, _: &Asker, p: &mut Proposal) {
     }
 }
 fn destroy_this(_: &mut dyn cantrip_api::Game, me: &Asker, _: &[Replaced]) -> Vec<Together> {
-    vec![Together::Destroy { permanent: me.source }]
+    vec![Together::Destroy { permanent: me.source, by_rules: false }]
 }
 /// "If the permanent this is attached to would be destroyed, destroy this instead."
 static GUARD: CardDef = CardDef {
@@ -92,7 +92,7 @@ fn stays(g: &Game, id: ObjectId) -> bool {
 fn the_permanents_named_are_destroyed_once_each() {
     let mut g = game();
     let (one, other) = (put(&mut g, &CREATURE), put(&mut g, &CREATURE));
-    cx(&mut g).together(&[Together::Destroy { permanent: one }, Together::Destroy { permanent: other }, Together::Destroy { permanent: one }]);
+    cx(&mut g).together(&[Together::Destroy { permanent: one, by_rules: false }, Together::Destroy { permanent: other, by_rules: false }, Together::Destroy { permanent: one, by_rules: false }]);
     assert!(in_graveyard(&g, one) && in_graveyard(&g, other));
     assert_eq!(g.state.zone(Zone::graveyard(YOU)).len(), 2);
 }
@@ -102,7 +102,7 @@ fn the_permanents_named_are_destroyed_once_each() {
 fn an_indestructible_permanent_is_not_destroyed() {
     let mut g = game();
     let (plate, creature) = (put(&mut g, &INDESTRUCTIBLE), put(&mut g, &CREATURE));
-    cx(&mut g).together(&[Together::Destroy { permanent: plate }, Together::Destroy { permanent: creature }]);
+    cx(&mut g).together(&[Together::Destroy { permanent: plate, by_rules: false }, Together::Destroy { permanent: creature, by_rules: false }]);
     assert!(stays(&g, plate));
     assert!(in_graveyard(&g, creature));
 }
@@ -113,9 +113,9 @@ fn a_regeneration_shield_replaces_it() {
     let mut g = game();
     let creature = put(&mut g, &CREATURE);
     cx(&mut g).add_effect(creature, creature, EffectKind::RegenerationShield, Duration::EndOfTurn);
-    cx(&mut g).together(&[Together::Destroy { permanent: creature }]);
+    cx(&mut g).together(&[Together::Destroy { permanent: creature, by_rules: false }]);
     assert!(stays(&g, creature) && g.state.obj(creature).tapped);
-    cx(&mut g).together(&[Together::Destroy { permanent: creature }]);
+    cx(&mut g).together(&[Together::Destroy { permanent: creature, by_rules: false }]);
     assert!(in_graveyard(&g, creature));
 }
 

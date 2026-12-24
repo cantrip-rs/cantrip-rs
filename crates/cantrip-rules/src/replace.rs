@@ -2664,7 +2664,7 @@ fn carry_out(cx: &mut Cx, mut rest: Vec<Afterward>, spared: &[ObjectId]) {
         });
     }
     let parts: Vec<(Option<&Doing>, Together)> = done.iter().flat_map(|(by, with)| with.iter().map(move |&part| (by.as_ref(), part)))
-        .filter(|(_, part)| !matches!(part, Together::Destroy { permanent } if spared.contains(permanent)))
+        .filter(|(_, part)| !matches!(part, Together::Destroy { permanent, .. } if spared.contains(permanent)))
         .collect();
     let source = match parts.first() {
         Some((Some(by), _)) => by.source,
