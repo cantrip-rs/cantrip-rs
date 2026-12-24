@@ -543,7 +543,9 @@ fn opponent_would_gain_life(q: &dyn Query, asker: &Asker, proposal: &Proposal) -
         if l.amount > 0 && q.state().opponents(asker.controller).any(|p| p == l.player))
 }
 
-fn loses_that_much_life(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+/// "... that player loses that much life instead", of a life gain (CR 119.3, 614.1a): the gain becomes a loss as large. The `apply` of
+/// `OPPONENTS_LOSE_LIFE_INSTEAD_OF_GAINING` and of Rain of Gore, which differ only in the gains they replace.
+pub fn loses_that_much_life(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::LifeChange(l) = proposal {
         l.amount = -l.amount;
     }

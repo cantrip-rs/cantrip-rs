@@ -504,7 +504,11 @@ fn move_together_entering_moves(
             let delta = amount as i32;
             if delta != 0 && cx.s().in_game(player) && !blocked(cx, player, delta) && !life_total_cant_change(cx.s(), player) {
                 applied.extend(by.map(|by| (proposals.len(), &by.applied[..])));
-                proposals.push(Proposal::LifeChange(if paid { LifeChange::paying(player, delta) } else { LifeChange::of(player, delta) }));
+                proposals.push(Proposal::LifeChange(if paid {
+                    LifeChange::paying(player, delta)
+                } else {
+                    LifeChange { by: by.map(|by| by.controller).or_else(|| cx.effect_controller()), ..LifeChange::of(player, delta) }
+                }));
             }
         }
         let replacements_possible = replace::mixed_life_and_zone(cx, &mut proposals, &dependencies, &applied);
@@ -5766,17 +5770,19 @@ impl DamageBatch {
     /// Every result of the event prepared (CR 120.4c, 616.1) - its replacements applied and its prohibitions judged against the
     /// game as it now is - and none applied yet.
     fn prepare_results(&mut self, cx: &mut Cx, prevention_gains: Vec<(PlayerId, i64)>) -> DamageResults {
-        // Each result: its player, its signed amount, and whether it is the loss damage dealt to them causes (CR 120.3a).
-        let mut life: Vec<(PlayerId, i64, bool)> = std::mem::take(&mut self.life).into_iter().map(|(p, amount)| (p, amount, true)).collect();
-        life.extend(std::mem::take(&mut self.lifelink).into_iter().map(|(_, controller, amount)| (controller, amount, false)));
-        life.extend(prevention_gains.into_iter().map(|(p, amount)| (p, amount, false)));
+        // Each result: its player, its signed amount, whether it is the loss damage dealt to them causes (CR 120.3a), and whose
+        // effect it is: a prevention effect's gain is by its controller, what damage and lifelink cause is no effect's.
+        let mut life: Vec<(PlayerId, i64, bool, Option<PlayerId>)> =
+            std::mem::take(&mut self.life).into_iter().map(|(p, amount)| (p, amount, true, None)).collect();
+        life.extend(std::mem::take(&mut self.lifelink).into_iter().map(|(_, controller, amount)| (controller, amount, false, None)));
+        life.extend(prevention_gains.into_iter().map(|(p, amount)| (p, amount, false, Some(p))));
         let mut changes = Vec::with_capacity(life.len());
         let mut counters = std::mem::take(&mut self.counters);
         while let Some(player) = counters.next_player(cx, |player| life.iter().any(|&(p, ..)| p == player)) {
             if life.iter().any(|&(p, ..)| p == player) {
                 // All of a player's life results of the event are replaced together (CR 120.4c, 616.1).
                 let mut results = Vec::new();
-                life.retain(|&(p, amount, damage)| if p == player { results.push((amount, damage)); false } else { true });
+                life.retain(|&(p, amount, damage, by)| if p == player { results.push((amount, damage, by)); false } else { true });
                 prepare_damage_life(cx, player, &results, &mut changes);
             } else {
                 counters.prepare_next(cx, player, counters::How::Effect);
@@ -6366,19 +6372,19 @@ fn prepare_life_changes_of(cx: &mut Cx, player: PlayerId, changes: &[LifePart], 
 }
 
 /// One player's life results of one damage event (CR 120.4c), signed, each with whether it is the loss the damage dealt to
-/// them causes (CR 120.3a): judged as `prepare_life_change` judges one change - a gain the player can't have, a loss they
-/// can't have or a life total that can't change is no result, before the effects and of what they leave (CR 119.7-8) - but
-/// replaced together, as results of one event (`replace::damage_life_results`, CR 616.1). What is left of each, in order,
-/// is added to `changes`.
-fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], changes: &mut Vec<(PlayerId, i32)>) {
+/// them causes (CR 120.3a) and whose effect it is (`LifeChange::by`): judged as `prepare_life_change` judges one change - a
+/// gain the player can't have, a loss they can't have or a life total that can't change is no result, before the effects and
+/// of what they leave (CR 119.7-8) - but replaced together, as results of one event (`replace::damage_life_results`,
+/// CR 616.1). What is left of each, in order, is added to `changes`.
+fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool, Option<PlayerId>)], changes: &mut Vec<(PlayerId, i32)>) {
     let allowed = |cx: &Cx, amount: i32| amount != 0 && cx.s().in_game(player) && !blocked(cx, player, amount) && !life_total_cant_change(cx.s(), player);
     if !replace::possible(cx, None) {
-        changes.extend(results.iter().map(|&(amount, _)| amount as i32).filter(|&amount| allowed(cx, amount)).map(|amount| (player, amount)));
+        changes.extend(results.iter().map(|&(amount, ..)| amount as i32).filter(|&amount| allowed(cx, amount)).map(|amount| (player, amount)));
         return;
     }
-    let mut proposals: Vec<Proposal> = results.iter().filter_map(|&(amount, damage)| {
+    let mut proposals: Vec<Proposal> = results.iter().filter_map(|&(amount, damage, by)| {
         let amount = amount as i32;
-        allowed(cx, amount).then_some(Proposal::LifeChange(LifeChange { player, amount, damage, alongside: 0, paid: 0 }))
+        allowed(cx, amount).then_some(Proposal::LifeChange(LifeChange { player, amount, damage, alongside: 0, paid: 0, by }))
     }).collect();
     replace::damage_life_results(cx, &mut proposals);
     changes.extend(proposals.into_iter().filter_map(|p| match p {

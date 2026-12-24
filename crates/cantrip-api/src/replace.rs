@@ -340,12 +340,19 @@ pub struct LifeChange {
     /// asks a player to pay - the loss "if you would pay life" is about. Set by the core, never by a
     /// replacement: an effect that turns it into another change leaves it a payment of what was proposed (CR 118.11).
     pub paid: u32,
+    /// The controller of the spell or ability whose effect this is (CR 109.5, 119.3, 609.1; `Query::effect_controller`): what "if
+    /// a spell or ability would cause its controller to gain life" is about, Rain of Gore's. A replacement effect's is its
+    /// controller, and so is that of a prevention effect that gains what it prevented. None for what damage itself causes, whoever
+    /// deals it - the loss (CR 120.3a) and lifelink's gain (CR 120.3f, 702.15b) - and for a cost, whose life no effect gives or
+    /// takes (CR 118.1). Set by the core, never by a replacement.
+    pub by: Option<PlayerId>,
 }
 
 impl LifeChange {
-    /// A gain or loss of life that is no damage event's result and no payment: an effect's, a life total set to a number.
+    /// A gain or loss of life that is no damage event's result and no payment: an effect's, a life total set to a number. Whose
+    /// effect (`by`) is the core's to say.
     pub const fn of(player: PlayerId, amount: i32) -> Self {
-        LifeChange { player, amount, damage: false, alongside: 0, paid: 0 }
+        LifeChange { player, amount, damage: false, alongside: 0, paid: 0, by: None }
     }
 
     /// Life `player` pays (CR 119.4): `amount` is signed as any change of life is, below zero for what is paid.
