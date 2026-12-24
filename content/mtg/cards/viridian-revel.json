@@ -1,0 +1,6 @@
+{
+  "name": "Viridian Revel",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an artifact is put into an opponent's graveyard from the battlefield, you may draw a card."
+}
