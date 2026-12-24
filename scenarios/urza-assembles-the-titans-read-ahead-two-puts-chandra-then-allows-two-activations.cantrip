@@ -1,0 +1,66 @@
+# Urza read ahead choosing chapter II, then III (CR 715.3b). Turn 3: Urza enters with two lore counters, so chapter II triggers: Bot1 puts
+# Chandra, Awakened Inferno from hand onto the battlefield with loyalty 6. Its mana value is 6, which chapter II allows (6 or less),
+# and Teferi, Time Raveler can't come with it: "a planeswalker card" is one.
+# Turn 5: Urza gets its third lore counter at the precombat main phase, and chapter III lets Bot1 activate the loyalty abilities of
+# planeswalkers it controls twice this turn. Chandra has no self-grant, so only Urza's allowance lets her be activated twice: loyalty 6 + 2 + 2 = 10.
+# A third activation is refused. Urza is sacrificed after chapter III (CR 715.4).
+
+[Bot1 Deck]
+Plains
+Plains
+Sol Ring
+Mox Jet
+Urza Assembles the Titans
+Chandra, Awakened Inferno
+Teferi, Time Raveler
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Chandra, Awakened Inferno; Teferi, Time Raveler)
+Bot1.Choose(Chandra, Awakened Inferno)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Awakened Inferno.Activate(Ability: Each opponent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Chandra, Awakened Inferno.Activate(Ability: Each opponent)
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+! Bot1.Battlefield.Chandra, Awakened Inferno.Activate(Ability: Each opponent)
+
+[Expect]
+Bot1.Battlefield.Chandra, Awakened Inferno.Counters.Loyalty = 10
+Bot1.Graveyard = Urza Assembles the Titans

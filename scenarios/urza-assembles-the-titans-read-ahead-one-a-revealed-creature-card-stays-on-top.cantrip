@@ -1,0 +1,44 @@
+# Urza Assembles the Titans read ahead choosing chapter I: Bot1 scries four, keeps Border Guard on top with Teferi, Time
+# Raveler under it, and reveals the top card. It is no planeswalker card, so it isn't put into the hand and stays on top of the
+# library (CR 701.20b).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Urza Assembles the Titans
+Island
+Island
+Island
+Teferi, Time Raveler
+Border Guard
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Urza Assembles the Titans.Cast
+Bot1.Number(1)
+Bot1.Arrange(Border Guard; Teferi, Time Raveler | Island; Island)
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Library.Top = Border Guard
+Bot1.Library.Count = 25
+Bot1.Revealed = Border Guard
