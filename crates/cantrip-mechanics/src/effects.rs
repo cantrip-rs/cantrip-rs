@@ -1284,6 +1284,32 @@ pub fn draw_a_card_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackIte
     gain_life(g, item, N)
 }
 
+/// "Draw a card" (CR 121.1) as the whole of an ability: one card for its controller. Ellivere of the Wild Court, Teferi's Imp, the Clue
+/// and Blood tokens (CR 111.10f, 111.10g), a blitzed creature and empower's Jace print it.
+pub fn draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    draw(g, item, 1)
+}
+
+/// "Discard a card" (CR 701.9a) as the whole of an ability: one card of its controller's choice; with an empty hand nothing is
+/// discarded. Teferi's Imp and Pale Rider of Trostad print it.
+pub fn discard_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::discard_chosen(g, item.controller, item.object, 1)?;
+    Ok(())
+}
+
+/// "This creature phases out" (CR 702.26b): the ability's source, if it is still on the battlefield (CR 400.7). Creeping Inn prints it.
+pub fn this_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.phase_out(&[item.object]);
+    Ok(())
+}
+
+/// "Target creature phases out" (CR 702.26b, 115.1): the first target, or nothing when none was chosen or it is no longer legal
+/// (CR 608.2b). Shimmering Efreet and Talon Gates of Madara (up to one) print it.
+pub fn target_creature_phases_out(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.phase_out(&crate::targets::legal_objects(g, item));
+    Ok(())
+}
+
 /// "Draw CARDS cards and create TREASURES Treasure tokens" (CR 121.1, 111.10a, 608.2c): the draw is finished before the tokens are
 /// made, and the Treasures, made by one instruction, are created together as one event (so "whenever one or more tokens enter"
 /// triggers once, CR 603.2c). Deadly Dispute and Seize the Spoils (two cards, a Treasure), The Sackville-Bagginses and Redrock
@@ -2244,6 +2270,46 @@ pub fn you_win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
+/// "You lose the game" (CR 104.3e) as an ability's whole effect. Demonic Pact, Kobayashi Maru Scenario, Glorious End, Lich and Phage the
+/// Untouchable print it.
+pub fn you_lose_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.lose_game(item.controller);
+    Ok(())
+}
+
+/// "That player loses the game" (CR 104.3e): the player the trigger is about. Vraska, Golgari Queen's emblem, Summon: Primal Odin and
+/// Phage the Untouchable print it.
+pub fn that_player_loses_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Player(player) = item.subject {
+        g.lose_game(player);
+    }
+    Ok(())
+}
+
+/// "Take an extra turn after this one" (CR 500.7) as an ability's whole effect: the controller's, taken before any extra turn created
+/// earlier. Time Walk, Time Sieve, Emrakul, the Aeons Torn and Medomai the Ageless print it.
+pub fn take_an_extra_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_extra_turns(item.controller, 1);
+    Ok(())
+}
+
+/// "Target player skips their next combat phase" (CR 500.11, 614.10) as an ability's whole effect, the player being its first target: the
+/// next one that would begin for them, this turn's if it is still to come; two such effects skip two (CR 614.10a). "Target opponent" is
+/// the slot's to say. Stonehorn Dignitary and Revenant Patriarch print it.
+pub fn target_player_skips_their_next_combat_phase(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.skip_next(item, player, SkippedPart::CombatPhase);
+    }
+    Ok(())
+}
+
+/// "You skip your next N turns" (CR 614.10, 614.10a) as an ability's whole effect: each skip waits for a turn of the controller's that
+/// would begin, so two of them skip two turns. Eater of Days (two) and Wormfang Manta (one) print it.
+pub fn you_skip_your_next_turns<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.skip_next_turns(item.object, item.controller, N);
+    Ok(())
+}
+
 /// "Scry N" (CR 701.22) for the ability's controller. The scry lands (Crystal Grotto, Temple of Deceit) print it.
 pub fn scry(g: &mut dyn Game, item: &StackItem, n: usize) -> Result<(), Suspend> {
     crate::scry(g, item.controller, item.object, n)
@@ -2658,6 +2724,15 @@ pub fn each_target_cant_block_this_turn(g: &mut dyn Game, item: &StackItem) -> R
 pub fn destroy_subject(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(it) = item.subject {
         g.destroy(it);
+    }
+    Ok(())
+}
+
+/// "Destroy it. It can't be regenerated" (CR 701.8a, 701.19c) for a trigger about an object: the trigger's subject, if it is an object.
+/// Phyrexian Slayer and Phyrexian Reaper print it for the creature that blocked them, Toxin Sliver for the creature dealt damage.
+pub fn destroy_subject_no_regen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(it) = item.subject {
+        g.destroy_no_regen(it);
     }
     Ok(())
 }
@@ -5178,6 +5253,19 @@ pub fn each_player_discards_hand_then_draws_the_greatest(g: &mut dyn Game, _: &S
     let greatest = players.iter().map(|&p| discarded.iter().filter(|&&card| g.obj(card).owner == p).count() as u32).max().unwrap_or_default();
     for &p in &players {
         g.draw(p, greatest);
+    }
+    Ok(())
+}
+
+/// "When this creature enters, exile a land you control" (Wormfang Turtle, Wormfang Newt; CR 607.2a, 608.2d): the controller
+/// chooses one land they control as the ability resolves, and it is exiled with this creature, for its leaves ability to
+/// return (`return_exiled_to_battlefield`). With no land to choose, nothing is exiled.
+pub fn exile_a_land_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let lands: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Land)).collect();
+    let rule = crate::select::Selection::of(crate::select::exactly(1), &[crate::select::LAND]).called("land");
+    let chosen = crate::choose::select(g, item.controller, item.object, Purpose::Exile, lands, rule)?;
+    if !chosen.is_empty() {
+        g.exile_with(&chosen, g.linked(item), false);
     }
     Ok(())
 }

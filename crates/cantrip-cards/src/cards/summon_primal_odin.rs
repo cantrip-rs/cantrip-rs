@@ -22,14 +22,6 @@ fn hall_of_sorrow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "That player loses the game" (CR 104.3e): the player the creature dealt combat damage to, the trigger's subject.
-fn that_player_loses(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Player(p) = item.subject {
-        g.lose_game(p);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, effects::destroy_first_target, "I \u{2014} Gungnir \u{2014} Destroy target creature an opponent controls.")
@@ -39,7 +31,7 @@ pub static CARD: CardDef = CardDef {
     ],
     delayed: &[triggered(
         DEALS_COMBAT_DAMAGE_TO_PLAYER_SUBJECT,
-        that_player_loses,
+        effects::that_player_loses_the_game,
         "Whenever this creature deals combat damage to a player, that player loses the game.",
     )],
     ..oracle::SUMMON_PRIMAL_ODIN
