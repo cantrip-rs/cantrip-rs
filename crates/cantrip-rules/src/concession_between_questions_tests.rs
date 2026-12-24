@@ -57,6 +57,8 @@ static ECHO: CardDef = CardDef {
         triggered(when(EventMask::LIFE_CHANGE, never), nothing, "Whenever ..., divide 2 among one or two target creatures.")
             .targets(&[cantrip_mechanics::targets::CREATURE.between(1, 2)])
             .divide(Divide { total: 2, reads: None }),
+        triggered(when(EventMask::LIFE_CHANGE, never), nothing, "Whenever ..., target creature of an opponent's choice.")
+            .targets(&[cantrip_mechanics::targets::CREATURE.of_an_opponents_choice()]),
     ],
     ..STONE
 };
@@ -433,6 +435,30 @@ fn the_one_player_left_chooses_a_triggers_target() {
     assert!(matches!(asks(&mut g, P1), RequestKind::ChoosePlayer { .. }));
     let (asked, kind) = after_concession(&mut g, P3);
     assert!(asked == P4 && matches!(kind, RequestKind::ChooseTarget { .. }), "{kind:?}");
+}
+
+/// CR 603.3d, 601.7a, 800.4g: P1 picks which opponent chooses a trigger's target "of an opponent's choice", P2, who concedes as
+/// they choose: P1 picks again among those left. P3 concedes as P1 does: P4, the one opponent left, chooses, unasked for, and
+/// the ability keeps who chose. P4 chooses the second trigger's target too.
+#[test]
+fn who_chooses_a_triggers_target_of_an_opponents_choice_is_picked_again() {
+    let mut g = game(4);
+    let (theirs, own) = (put(&mut g, &BEAR, P4, P4), put(&mut g, &BEAR, P1, P1));
+    two_triggers(&mut g, 3, Target::None);
+    let RequestKind::ChoosePlayer { candidates, .. } = asks(&mut g, P1) else { panic!("no opponent asked for") };
+    assert_eq!(candidates, [P2, P3, P4]);
+    answer(&mut g, Answer::Player(P2));
+    let RequestKind::ChooseTarget { candidates, .. } = asks(&mut g, P2) else { panic!("no target asked") };
+    assert_eq!(candidates, [theirs, own].map(Target::Object));
+    let (asked, kind) = after_concession(&mut g, P2);
+    let RequestKind::ChoosePlayer { candidates, .. } = kind else { panic!("{kind:?}") };
+    assert_eq!((asked, candidates), (P1, vec![P3, P4]));
+    let (asked, kind) = after_concession(&mut g, P3);
+    assert!(asked == P4 && matches!(kind, RequestKind::ChooseTarget { .. }), "{kind:?}");
+    answer(&mut g, Answer::Targets(vec![Target::Object(own)]));
+    assert!(matches!(asks(&mut g, P4), RequestKind::ChooseTarget { .. }));
+    let first = g.state.stack[0];
+    assert_eq!((first.controller, first.opponent_choosing), (P1, Some(P4)));
 }
 
 /// CR 500.5, 616.1: P1 has had their mana become red, by P2's permanent they control, when P2 concedes as P3 is asked the same:

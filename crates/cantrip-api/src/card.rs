@@ -895,8 +895,8 @@ pub struct TargetSpec {
     /// one could (CR 601.7a, 602.3a). The targets are the spell's or ability's all the same, judged as its controller's
     /// (CR 115.1), so the slot is never announced with the action (`targets_with_action`). The opponent is decided before
     /// the targets and kept with the spell or ability (`StackItem::opponent_choosing`): the slot's filter asks about them as
-    /// `Query::slot_opponent`, as Preacher's "target creature of an opponent's choice they control" does. A spell's or an
-    /// activated ability's slot (`TargetSpec::of_an_opponents_choice`).
+    /// `Query::slot_opponent`, as Preacher's "target creature of an opponent's choice they control" does. A triggered
+    /// ability's slot is chosen the same way as it is put on the stack (CR 603.3d; `TargetSpec::of_an_opponents_choice`).
     pub opponent_chooses: bool,
 }
 
