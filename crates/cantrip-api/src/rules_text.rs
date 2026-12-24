@@ -349,7 +349,8 @@ const MODIFIED_NOUNS: [&str; 20] = [
 ///   (`TYPE_MODIFIERS`), a numeral or a power and toughness ("4/4"), a color word, or a type ("Elf Lizard"); "target"
 ///   too, but not the verb after "that" or "which" ("abilities that target Cloud");
 /// - it is written "non-" ("non-Lizard");
-/// - it goes on a list of types after "or", "and", "and/or" or a comma ("a Cat, Elemental, or Beast");
+/// - it goes on a list of types after "or", "and" or "and/or" ("a Cat, Elemental, or Beast"), or between two commas ("a Cat,
+///   Beast, or Elf"): a comma alone can also end a clause ("If it was a Treasure, Evereth gains lifelink");
 /// - the word after it is a noun it modifies (`MODIFIED_NOUNS`) or a type ("Lizard creature", "Lizard Warrior").
 ///
 /// Wherever any card the engine has says one of its own one-word names, it finds a type in two places, the two the engine
@@ -374,8 +375,8 @@ pub fn used_as_type(text: &str, at: usize, len: usize) -> bool {
         } else if bare == prev && (TYPE_MODIFIERS.contains(&lower.as_str()) || is_color(bare) || is_type(bare) || number(bare)) {
             return true;
         }
-        // A list of types: the item before the conjunction or the comma is one.
-        let item = if bare != prev { Some(bare) } else if ["or", "and", "and/or"].contains(&prev) { previous.next().map(|w| w.trim_end_matches(',')) } else { None };
+        // A list of types: the item before the conjunction or the comma is one. After a comma, the list goes on past the word.
+        let item = if bare != prev { Some(bare).filter(|_| text[at + len..].starts_with(',')) } else if ["or", "and", "and/or"].contains(&prev) { previous.next().map(|w| w.trim_end_matches(',')) } else { None };
         if item.is_some_and(is_type) {
             return true;
         }

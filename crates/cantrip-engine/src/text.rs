@@ -264,12 +264,12 @@ mod tests {
         assert_eq!(
             changed_text(
                 "Whenever Beast attacks, each other Beast and each non-Beast creature, a Cat or Beast, a Cat, Beast, or Elf, two \
-                 Beast tokens, other Beasts, a 2/2 Beast, target Beast, a Beast Warrior, abilities that target Beast. Beast's power.",
+                 Beast tokens, other Beasts, a 2/2 Beast, target Beast, a Beast Warrior, abilities that target Beast. Beast's power. If it was a Cat, Beast gains flying.",
                 "Beast, Erudite Aerialist",
                 goblin
             ),
             "Whenever Beast attacks, each other Goblin and each non-Goblin creature, a Cat or Goblin, a Cat, Goblin, or Elf, two \
-             Goblin tokens, other Goblins, a 2/2 Goblin, target Goblin, a Goblin Warrior, abilities that target Beast. Beast's power."
+             Goblin tokens, other Goblins, a 2/2 Goblin, target Goblin, a Goblin Warrior, abilities that target Beast. Beast's power. If it was a Cat, Beast gains flying."
         );
     }
 
