@@ -1,0 +1,43 @@
+# Entwine {B}: the three mana of a Black Lotus. Bot1 sacrifices both creatures and gains 6 life first (CR 702.42b), so
+# of its 26 life it can pay 21, and no more than 26 (CR 119.4). Its library has 20 cards: all are looked at (CR 609.3),
+# one goes to its hand and the rest are exiled.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Plunge into Darkness
+Island x3
+Lightning Bolt
+Island x19
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plunge into Darkness.Cast
+Bot1.Modes(Entwine {B})
+Bot1.Modes(1; 2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter)
+? Bot1.Life = 26
+! Bot1.Number(27)
+Bot1.Number(21)
+Bot1.Choose(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 5
+Bot1.Hand = Island; Island; Island; Lightning Bolt
+Exile.Count = 19
+Bot1.Library.Count = 0
+Bot1.Battlefield.Count = 0

@@ -1,0 +1,31 @@
+# "Any amount of life" may be 0 (CR 119.4b): Bot1 pays nothing, looks at nothing and exiles nothing.
+
+[Bot1 Deck]
+Black Lotus
+Plunge into Darkness
+Island x5
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plunge into Darkness.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Hand.Count = 5
+Exile.Count = 0
+Bot1.Library.Count = 11

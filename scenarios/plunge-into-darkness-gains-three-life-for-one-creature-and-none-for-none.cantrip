@@ -1,0 +1,47 @@
+# "Any number" may be none (CR 107.1c): Bot1's first Plunge into Darkness sacrifices nothing and gains nothing, its
+# second sacrifices the Memnite alone for 3 life. The Ornithopter stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Plunge into Darkness
+Plunge into Darkness
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plunge into Darkness.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Life = 20
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plunge into Darkness.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Life = 23
+Bot1.Battlefield = Ornithopter
