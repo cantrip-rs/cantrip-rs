@@ -23,9 +23,6 @@ static SPELL: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
-/// A mana cost of {1}{U}: the {2} takes the {1} and no colored mana.
-static CHEAP: CardDef = CardDef { name: "Foretell Probe Cheap", cost: ManaCost { generic: 1, symbols: [0, 1, 0, 0, 0, 0], ..ManaCost::ZERO }, ..SPELL };
-
 /// No mana cost at all.
 static COSTLESS: CardDef = CardDef { name: "Foretell Probe Costless", cost: ManaCost::ZERO, has_cost: false, ..SPELL };
 
@@ -49,7 +46,7 @@ static SOURCE: CardDef = CardDef {
 
 fn table() -> &'static CardTable {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    TABLE.get_or_init(|| CardTable::new([&SPELL, &CHEAP, &COSTLESS, &FORETELLER, &LAND, &SOURCE]))
+    TABLE.get_or_init(|| CardTable::new([&SPELL, &COSTLESS, &FORETELLER, &LAND, &SOURCE]))
 }
 
 /// A game in which the first player has priority in `step` of `active`'s turn, holding `card` among lands, with two colorless
@@ -106,27 +103,37 @@ fn foretold(card: &str) -> (RulesGame, ObjectId) {
     (game, exiled)
 }
 
-/// What the permission to play `card` from exile says it costs, if there is one.
-fn later_cost(game: &RulesGame, card: ObjectId) -> Option<ManaCost> {
-    let permission = game.state.permissions.iter().find(|p| p.what == Playable::Card(card))?;
+/// What the permission to play `card` from exile says it costs: its own foretell cost, or its mana cost less so much.
+fn later_cost(game: &RulesGame, card: ObjectId) -> (Option<ManaCost>, Foretell) {
+    let permission = game.state.permissions.iter().find(|p| p.what == Playable::Card(card)).expect("foretold");
     assert!(permission.grant.later_turns, "on a later turn only");
-    permission.grant.instead
+    (permission.grant.instead, permission.grant.foretell)
+}
+
+/// Whether `card` may be cast from exile two turns later.
+fn castable_later(mut game: RulesGame, card: ObjectId) -> bool {
+    game.state.update_turn(|t| t.number += 2);
+    game.state.frame_push(Frame::new(FrameKind::Priority));
+    game.run();
+    match &game.pending().expect("a priority request").kind {
+        RequestKind::Priority { options } => options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)),
+        other => panic!("expected priority, got {other:?}"),
+    }
 }
 
 /// CR 702.143a, 118.7a: the card is exiled face down for {2}, to be cast later for its mana cost less {2} of its generic mana.
 #[test]
 fn a_foretold_card_costs_its_mana_cost_less_two_generic() {
     let (game, card) = foretold("Foretell Probe Spell");
-    assert_eq!(later_cost(&game, card), Some(ManaCost { generic: 1, symbols: [0, 1, 0, 0, 0, 0], ..ManaCost::ZERO }));
-    let (game, card) = foretold("Foretell Probe Cheap");
-    assert_eq!(later_cost(&game, card), Some(ManaCost { symbols: [0, 1, 0, 0, 0, 0], ..ManaCost::ZERO }), "never colored mana");
+    assert_eq!(later_cost(&game, card), (None, Foretell::ManaCostLess(2)));
+    assert!(castable_later(game, card));
 }
 
 /// CR 118.6: a card with no mana cost may be foretold, and has no foretell cost to be cast for.
 #[test]
 fn a_card_with_no_mana_cost_is_foretold_and_never_cast_for_it() {
     let (game, card) = foretold("Foretell Probe Costless");
-    assert_eq!(later_cost(&game, card), None);
+    assert!(!castable_later(game, card));
 }
 
 /// "Each nonland card in your hand": the six lands held are offered nothing, whatever else is; two such rules give it once.
@@ -140,7 +147,8 @@ fn each_nonland_card_has_it_once() {
 #[test]
 fn a_card_with_foretell_keeps_its_own() {
     let (game, card) = foretold("Foretell Probe Foreteller");
-    assert_eq!(later_cost(&game, card), Some(ManaCost { symbols: [0, 1, 0, 0, 0, 0], ..ManaCost::ZERO }), "its own foretell cost");
+    let own = ManaCost { symbols: [0, 1, 0, 0, 0, 0], ..ManaCost::ZERO };
+    assert_eq!(later_cost(&game, card), (Some(own), Foretell::Printed), "its own foretell cost");
 }
 
 /// "In your hand": the rule is for its controller's hand.

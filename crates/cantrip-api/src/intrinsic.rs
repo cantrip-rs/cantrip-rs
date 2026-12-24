@@ -151,14 +151,13 @@ fn plot_from_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
 }
 
 /// Exile the card face down and let its owner cast it on a later turn for its mana cost reduced by {2} (CR 702.143a), generic
-/// mana alone (CR 118.7a). A card with no mana cost has no such cost, so it is foretold and never cast for it (CR 118.6). The
-/// permission is the card's own from here on: what gave it foretell in the hand need not last.
+/// mana alone (CR 118.7a): the mana cost of the face cast, read as it is cast (`Foretell::ManaCostLess`). A card with no mana cost
+/// has no such cost, so it is foretold and never cast for it (CR 118.6). The permission is the card's own from here on: what gave it foretell in the hand need not last.
 fn foretell_from_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let exiled = g.exile_face_down(&[item.object], None)[0];
-    let (def, owner) = (g.card(g.obj(exiled).card), g.obj(exiled).owner);
-    if def.has_cost && g.obj(exiled).zone.is(ZoneKind::Exile) {
-        let instead = Some(crate::card::reduced_by(def.cost, 2).0);
-        g.allow_play(exiled, owner, PlayGrant { instead, later_turns: true, ..PlayGrant::CAST });
+    if g.obj(exiled).zone.is(ZoneKind::Exile) {
+        let owner = g.obj(exiled).owner;
+        g.allow_play(exiled, owner, PlayGrant { foretell: Foretell::ManaCostLess(2), later_turns: true, ..PlayGrant::CAST });
     }
     Ok(())
 }
