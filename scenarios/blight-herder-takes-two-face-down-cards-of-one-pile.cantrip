@@ -1,0 +1,55 @@
+# Blight Herder and cards exiled face down (CR 406.4): they are cards in exile all the same, and a player who may not look at
+# them chooses a pile, a card of it being taken at random. Bot2 hides Kazuul's Fury under Shelldock Isle, one pile, and exiles
+# Lightning Bolt and a Mountain face down with Flameshape, another. Bot1 names the two cards of the second pile, so both go to
+# Bot2's graveyard, the Fury stays exiled, and three Scions are made.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Blight Herder
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Gandalf, Goblins' Bane
+Shelldock Isle
+Island x5
+Kazuul's Fury
+Island
+Island
+Island
+Mountain
+Lightning Bolt
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Shelldock Isle.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Kazuul's Fury | Island; Island; Island)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gandalf, Goblins' Bane.Cast(Ability: Adventure)
+Bot2.Pass
+Bot1.Pass
+? Exile.FaceDown = Kazuul's Fury; Lightning Bolt; Mountain
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blight Herder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Mountain; Lightning Bolt)
+? Bot1.Battlefield.Eldrazi Scion Token#3.Power = 1
+
+[Expect]
+Bot2.Graveyard = Mountain; Lightning Bolt; Black Lotus
+Exile.FaceDown = Kazuul's Fury
+Bot1.Battlefield.Eldrazi Scion Token#4 = (absent)
