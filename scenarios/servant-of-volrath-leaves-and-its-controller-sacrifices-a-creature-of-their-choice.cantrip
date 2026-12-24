@@ -1,0 +1,55 @@
+# Servant of Volrath: when Bot2's Lightning Bolt kills it, Bot1 sacrifices a creature of their choice (CR 603.2, 701.21a). Bot1
+# gives up its Memnite and keeps its Ornithopter; Bot2's Mountain stays.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Servant of Volrath
+Memnite
+Ornithopter
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Servant of Volrath.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Servant of Volrath)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Memnite; Servant of Volrath
+Bot1.Battlefield.Count = 4
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mountain

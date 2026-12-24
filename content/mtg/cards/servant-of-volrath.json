@@ -1,0 +1,8 @@
+{
+  "name": "Servant of Volrath",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Minion",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature leaves the battlefield, sacrifice a creature."
+}
