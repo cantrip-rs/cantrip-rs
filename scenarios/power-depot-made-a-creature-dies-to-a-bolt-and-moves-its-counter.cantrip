@@ -1,0 +1,48 @@
+# Bot1's March of the Machines makes Power Depot a 0/0 artifact creature (its mana value is 0); its +1/+1 counter keeps it a 1/1, while the Moxen, 0/0 with no
+# counter, die. Lightning Bolt then kills the Depot, and its modular ability triggers as for any permanent put into a graveyard: Bot1 puts the counter on Memnite.
+
+[Bot1 Deck]
+Power Depot
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Memnite
+Ornithopter
+March of the Machines
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp x12
+
+[Actions]
+Bot1.Hand.Power Depot.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.March of the Machines.Cast
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Power Depot.Types = Artifact; Land; Creature
+? Bot1.Battlefield.Power Depot.Power = 1
+? Bot1.Battlefield.Power Depot.Toughness = 1
+? Bot1.Graveyard.Count = 3
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Power Depot)
+Bot1.Target(Memnite)
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

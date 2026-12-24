@@ -1,0 +1,48 @@
+# Power Depot enters tapped with a +1/+1 counter on it. On turn 3 its red mana, "only to cast artifact spells or activate abilities of artifacts", can't pay for
+# Lightning Bolt but pays for Arcbound Worker, an artifact spell. On turn 5 its red mana pays for the ability of Zabaz, the Glimmerwasp, an artifact, which
+# destroys a Mox. On turn 7 its {C}, which is ordinary mana, pays part of Balduvian Bears.
+
+[Bot1 Deck]
+Power Depot
+Mox Pearl
+Mox Emerald
+Zabaz, the Glimmerwasp
+Arcbound Worker
+Lightning Bolt
+Balduvian Bears
+Island x12
+
+[Bot2 Deck]
+Swamp x12
+
+[Actions]
+Bot1.Hand.Power Depot.Play
+? Bot1.Battlefield.Power Depot.Tapped = true
+? Bot1.Battlefield.Power Depot.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zabaz, the Glimmerwasp.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Power Depot.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R} (ArtifactSpellsOrAbilitiesOfArtifacts)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Arcbound Worker.Cast
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Power Depot.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Zabaz, the Glimmerwasp.Activate(Bot1.Battlefield.Mox Pearl; Ability: Destroy)
+[T7 Bot1.Main1]
+? Bot1.Graveyard = Mox Pearl
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Power Depot.Activate(Ability: Add {C})
+? Bot1.Mana = {G}{C}
+Bot1.Hand.Balduvian Bears.Cast
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Arcbound Worker.Power = 1
+Bot1.Battlefield.Balduvian Bears.Power = 2
+Bot1.Hand.Lightning Bolt.Colors = Red
