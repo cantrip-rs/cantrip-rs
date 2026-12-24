@@ -1,0 +1,74 @@
+# Hellkite Charger untaps "all attacking creatures": on turn 3 Raging Goblin attacks with it and untaps too, while Prodigal
+# Sorcerer, tapped for its own ability and not attacking, stays tapped. Both attackers attack again in the additional combat
+# phase: 20 - 1 (Sorcerer) - 6 - 6 = 7.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Raging Goblin
+Hellkite Charger
+Prodigal Sorcerer
+Mox Ruby
+Volcanic Island
+Volcanic Island
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Volcanic Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hellkite Charger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Volcanic Island.Play
+Bot1.Battlefield.Volcanic Island.Activate(Ability: Add {U})
+Bot1.Battlefield.Volcanic Island#2.Activate(Ability: Add {R})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hellkite Charger > Bot2; Raging Goblin > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Hellkite Charger.Tapped = false
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Bot1.Battlefield.Prodigal Sorcerer.Tapped = true
+[T7 Bot1.DeclareAttackers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+Bot1.Attack(Hellkite Charger > Bot2; Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 7
