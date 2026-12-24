@@ -1,0 +1,6 @@
+{
+  "name": "Moderation",
+  "manaCost": "{1}{W}{U}",
+  "type": "Enchantment",
+  "oracleText": "You can't cast more than one spell each turn.\nWhenever you cast a spell, draw a card."
+}
