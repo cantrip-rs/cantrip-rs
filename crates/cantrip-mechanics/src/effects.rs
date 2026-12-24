@@ -4223,6 +4223,13 @@ pub fn choose_to_discard_a_card_or_lose_life(
     Ok(())
 }
 
+/// "Each player sacrifices `N` land[s] of their choice" (CR 701.21a, 101.4): as `each_player_sacrifices_creatures`, for lands. Akki
+/// Blizzard-Herder and Hurloon Shaman print it, on dying. A player with fewer than `N` lands sacrifices them all.
+pub fn each_player_sacrifices_lands<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::each_player_sacrifices(g, item.object, u32::from(N), |q, id| q.chars(id).is(CardType::Land))?;
+    Ok(())
+}
+
 /// "Each player sacrifices `N` creature[s] of their choice" (CR 701.21a, 101.4): every player, the controller included, chooses
 /// in turn order from the active player knowing the earlier choices (CR 101.4b: each is told to every player as it is made, the
 /// core's `Event::Chose`), and the creatures chosen are sacrificed together; a player
