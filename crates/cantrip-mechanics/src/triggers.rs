@@ -4130,6 +4130,21 @@ pub fn deals_combat_damage_to_an_opponent(q: &dyn Query, source: ObjectId, event
     }
 }
 
+/// "Whenever a creature deals combat damage to one of your opponents" (CR 510.2, 603.2): one trigger for each creature, whichever
+/// player controls it, that deals combat damage above zero to a player who is an opponent of `me`'s controller (CR 120.8). The
+/// creature is the subject ("its controller", read as the trigger's subject), and the damaged player rides along in `data[0]`
+/// ("one of your opponents", read as "that opponent"). Gix, Yawgmoth Praetor and Edric, Spymaster of Trest print it.
+pub fn any_creature_deals_combat_damage_to_an_opponent_of_yours(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: from, target: Target::Player(p), amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && q.chars(*from).is(CardType::Creature) && q.state().opponents(me.controller).any(|o| o == *p) =>
+        {
+            Some(Fired { subject: Target::Object(*from), data: [u32::from(p.0), 0] })
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever this creature deals combat damage" (CR 510.2, 603.2c): damage dealt by `source` (damage of 0 is never dealt, CR 120.8)
 /// as combat damage, to anything. The creature's damage is one batch, so the ability is written `.once_per_batch()`: a creature that
 /// damages several creatures at once triggers it once, and a double striker once in each combat damage step. Dropkick Bomber's
