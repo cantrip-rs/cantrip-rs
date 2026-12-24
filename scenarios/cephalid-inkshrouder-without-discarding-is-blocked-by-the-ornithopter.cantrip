@@ -1,0 +1,44 @@
+# Cephalid Inkshrouder without its ability. Cast on turn 1 and attacks on turn 3 as a 2/1 with no discard. The Ornithopter (0/2) blocks: it takes 2 and dies,
+# and the 2/1 takes nothing, so Bot2 stays on 20.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Cephalid Inkshrouder
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Inkshrouder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cephalid Inkshrouder > Bot2)
+Bot2.Block(Ornithopter > Cephalid Inkshrouder)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
