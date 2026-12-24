@@ -1,0 +1,54 @@
+# Strax, Sontaran Nurse has vigilance and trample. On turn 3 it attacks and is not tapped; Memnite (1/1) and Ornithopter
+# (0/2) block. It deals 1 and 2 to them and tramples over for 2: two creatures were dealt damage, so two counters; the
+# damage to Bot2 gives none. On turn 5 the unblocked 7/7 deals 7 to Bot2 and gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Strax, Sontaran Nurse
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Strax, Sontaran Nurse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Strax, Sontaran Nurse > Bot2)
+? Bot1.Battlefield.Strax, Sontaran Nurse.Tapped = false
+Bot2.Block(Memnite > Strax, Sontaran Nurse; Ornithopter > Strax, Sontaran Nurse)
+Bot1.AssignDamage(Strax, Sontaran Nurse > Memnite: 1; Strax, Sontaran Nurse > Ornithopter: 2; Strax, Sontaran Nurse > Bot2: 2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Strax, Sontaran Nurse.Counters.PlusOnePlusOne = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Strax, Sontaran Nurse > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Strax, Sontaran Nurse.Counters.PlusOnePlusOne = 2
