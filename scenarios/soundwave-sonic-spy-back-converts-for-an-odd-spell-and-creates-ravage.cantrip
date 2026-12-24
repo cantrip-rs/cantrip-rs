@@ -1,0 +1,60 @@
+# Bot2 casting Shock leaves Soundwave, Superior Captain alone. Bot1 casts Shock, mana value 1: Soundwave is converted
+# and Bot1 creates Ravage, a legendary 3/3 black Robot artifact creature token with menace and deathtouch.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Soundwave, Sonic Spy
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Soundwave, Superior Captain.Transformed = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Soundwave, Sonic Spy.Transformed = (absent)
+Bot1.Battlefield.Ravage.Token = true
+Bot1.Battlefield.Ravage.Types = Artifact; Creature
+Bot1.Battlefield.Ravage.Subtypes = Robot
+Bot1.Battlefield.Ravage.Supertypes = Legendary
+Bot1.Battlefield.Ravage.Colors = Black
+Bot1.Battlefield.Ravage.Keywords = Deathtouch; Menace
+Bot1.Battlefield.Ravage.Power = 3
+Bot1.Battlefield.Ravage.Toughness = 3
+Bot1.Battlefield.Laserbeak = (absent)

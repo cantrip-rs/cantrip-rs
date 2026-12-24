@@ -1,0 +1,54 @@
+# Bot1 casts Shock and, with Soundwave's trigger on the stack, Lightning Strike, mana value 2. The later trigger
+# converts Soundwave and creates Laserbeak. The earlier one can't convert it any more, as it was converted since that
+# ability was put on the stack (CR 701.28f), and so creates no Ravage: the front face stays up.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Soundwave, Sonic Spy
+Shock
+Lightning Strike
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Stack.Count = 4
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Soundwave, Sonic Spy.Transformed = (absent)
+Bot1.Battlefield.Laserbeak.Power = 2
+Bot1.Battlefield.Ravage = (absent)

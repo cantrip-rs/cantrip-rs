@@ -1,0 +1,65 @@
+# Soundwave, Sonic Spy: "More Than Meets the Eye {2}{W}{U}{B}" (CR 702.162a). With 5 mana but no one of white, blue,
+# black (a turn for each) it can't be cast that way, nor on turn 1 with only 4 mana of the right colors; with exactly
+# {2}{W}{U}{B} it can, and the pool is empty. The spell is Soundwave, Superior Captain, with the front face's mana value
+# of 4 (CR 202.3b), and it enters with that face up. It is a legendary artifact and no creature.
+
+[Variant]
+Bot1: hand 7
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Soundwave, Sonic Spy
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets; Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T7 Bot1.Main1]
+! Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Soundwave, Superior Captain.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soundwave, Superior Captain.Transformed = true
+? Bot1.Battlefield.Soundwave, Superior Captain.ManaValue = 4
+? Bot1.Battlefield.Soundwave, Superior Captain.Types = Artifact
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Soundwave, Superior Captain.Types = Artifact
+Bot1.Battlefield.Soundwave, Superior Captain.Power = (absent)
+Bot1.Battlefield.Soundwave, Superior Captain.ManaValue = 4
+Bot1.Life = 20
+Bot2.Life = 20

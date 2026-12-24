@@ -1,0 +1,51 @@
+# Bot1 casts Memnite, mana value 0, which is even: Soundwave, Superior Captain is converted and Bot1 creates Laserbeak,
+# a legendary 2/2 blue Robot artifact creature token with flying and hexproof.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Soundwave, Sonic Spy
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soundwave, Sonic Spy.Cast(Ability: More Than Meets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Soundwave, Sonic Spy.Transformed = (absent)
+Bot1.Battlefield.Laserbeak.Token = true
+Bot1.Battlefield.Laserbeak.Types = Artifact; Creature
+Bot1.Battlefield.Laserbeak.Subtypes = Robot
+Bot1.Battlefield.Laserbeak.Supertypes = Legendary
+Bot1.Battlefield.Laserbeak.Colors = Blue
+Bot1.Battlefield.Laserbeak.Keywords = Flying; Hexproof
+Bot1.Battlefield.Laserbeak.Power = 2
+Bot1.Battlefield.Laserbeak.Toughness = 2
+Bot1.Battlefield.Ravage = (absent)
