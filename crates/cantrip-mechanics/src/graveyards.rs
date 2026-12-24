@@ -76,3 +76,13 @@ fn creature_cards<'a>(s: &'a GameState, chars: impl Fn(ObjectId) -> Chars + 'a) 
 pub fn top_creature_card(q: &dyn Query, player: PlayerId) -> Option<ObjectId> {
     q.state().graveyard_cards(player).filter(|&card| q.chars(card).is(CardType::Creature)).last()
 }
+
+/// "Target player exiles all [cards] from their graveyard": every card in the target player's graveyard that `wanted` accepts,
+/// exiled together. Tombfire ("all cards with flashback") and Mudhole ("all land cards") print it. The
+/// player is read only while the target is still legal (CR 608.2b): with none, nothing is exiled.
+pub fn target_player_exiles_all_from_graveyard(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&dyn Query, ObjectId) -> bool) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let cards: Vec<ObjectId> = g.state().graveyard_cards(player).filter(|&card| wanted(g, card)).collect();
+    g.exile_all(&cards);
+    Ok(())
+}
