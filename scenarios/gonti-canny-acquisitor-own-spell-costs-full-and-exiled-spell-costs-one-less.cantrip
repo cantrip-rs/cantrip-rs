@@ -1,0 +1,102 @@
+# Gonti, Canny Acquisitor: "Spells you cast but don't own cost {1} less" (CR 601.2f). Gleemox untap every turn, so a refusal counts
+# the untapped ones: each refusal is set up with exactly two untapped. Turn 5: Bot1 casts Gonti with five of its seven Gleemox, so
+# two stay untapped and its own Divination ({2}{U}) is refused; the owner check holds, since the reduction would make it two. Turn
+# 7: Gonti attacks and its damage exiles Bot2's Jace (top card of its library, face down). Turn 9: Bot1 casts Divination and Albino
+# Troll, leaving two untapped; the exiled Jace ({1}{U}{U} with the reduction, so three) is refused, since two is short. Turn 11:
+# with all seven Gleemox untapped, Bot1 casts the Jace from exile for three.
+
+[Bot1 Deck]
+Gleemox x7
+Gonti, Canny Acquisitor
+Divination
+Albino Troll
+Swamp x20
+
+[Bot2 Deck]
+Forest x10
+Jace, the Mind Sculptor
+Forest x21
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Gonti, Canny Acquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Hand.Divination.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Gonti, Canny Acquisitor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Albino Troll.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+! Bot1.Exile.Jace, the Mind Sculptor.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Exile.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
