@@ -1,0 +1,38 @@
+# Merfolk Observer's enters trigger targets its own controller, Bot1: Bot1 looks at the top card of Bot1's own library, which is
+# Lightning Bolt (after the turn-3 draw took a Forest). The Bolt stays on top and nothing moves (CR 701.20a, 115.1).
+
+[Bot1 Deck]
+Island
+Plains
+Merfolk Observer
+Forest
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Merfolk Observer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Looked = Lightning Bolt
+Bot1.Library.Top = Lightning Bolt
+Bot1.Library.Count = 2
