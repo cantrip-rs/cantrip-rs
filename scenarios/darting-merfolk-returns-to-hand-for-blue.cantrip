@@ -1,0 +1,36 @@
+# Darting Merfolk ({U}: Return this creature to its owner's hand; CR 602.1). The Merfolk costs {1}{U}, paid with a Mox Pearl and a
+# Mox Sapphire; with only Mox Jet untapped the return is refused, then the second Mox Sapphire's {U} returns it to Bot1's hand.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Darting Merfolk
+Mox Sapphire
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Darting Merfolk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Darting Merfolk.Power = 1
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Darting Merfolk.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Darting Merfolk.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[Expect]
+Bot1.Hand.Darting Merfolk.Power = 1
+Bot1.Battlefield.Darting Merfolk = (absent)
