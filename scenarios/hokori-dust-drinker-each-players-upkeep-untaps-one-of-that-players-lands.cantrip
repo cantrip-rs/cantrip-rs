@@ -1,0 +1,38 @@
+# Hokori, Dust Drinker: Bot2's Island is tapped for mana on turn 2 and stays tapped through Bot2's turn-4 untap step (the static
+# ban covers every land, whoever controls it). In Bot2's turn-4 upkeep Hokori's trigger makes Bot2, not Bot1, choose a land it
+# controls, and Bot2 untaps the Island. Bot1's tapped Plains are not offered and stay tapped.
+[Bot1 Deck]
+Hokori, Dust Drinker
+Sol Ring
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Hokori, Dust Drinker.Cast
+Bot1.Pass
+[T4 Bot2.Upkeep]
+? Bot2.Battlefield.Island.Tapped = true
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Bot1.Battlefield.Plains#1)
+Bot2.Choose(Island)
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Plains#1.Tapped = true
+Bot1.Battlefield.Plains#2.Tapped = true
