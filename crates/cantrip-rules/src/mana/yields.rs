@@ -44,11 +44,59 @@ impl Drop for ProduciblePath<'_> {
     }
 }
 
+/// What `permanent`, about to leave the battlefield or phase out, could produce on the board as it is (CR 608.2h, 106.7), for its
+/// last-known row (`LastKnown::producible`): `None`, and next to no work, where nothing could ask it once it has gone. What asks is
+/// a triggered ability about it whose text does (`TriggeredDef::asks_what_its_subject_could_produce`: Mana Web), one that
+/// - has triggered on it already, and waits or is on the stack, whatever has become of its source; or
+/// - may be about to: the permanent leaves during a mana ability (sacrificed for its cost), whose "tapped for mana" comes once it
+///   has resolved (CR 106.12a). Whatever could then have such an ability counts, even one that has lost it for now.
+///
+/// Within a judgment of what something could produce (`producible_path`) nothing is recorded: that copy of the game ends with it.
+pub(crate) fn producible_as_it_leaves(cx: &Cx, permanent: ObjectId) -> Option<(ColorSet, bool)> {
+    let s = cx.s();
+    let asks = |a: AbilityRef| matches!(cx.cards().ability(a), AbilityDef::Triggered(t) if t.asks_what_its_subject_could_produce());
+    let about = Target::Object(permanent);
+    let asked = s.stack.iter().any(|i| i.subject == about && i.kind != StackKind::Spell && asks(i.ability))
+        || s.triggers.iter().any(|t| t.subject == about && asks(t.ability))
+        || (cx.within_mana_ability() && could_ask(cx, asks));
+    if !asked || !cx.g.producible_path.borrow().is_empty() {
+        return None;
+    }
+    // It is asked by another ability than the one resolving or being paid for (CR 612.2).
+    let _others = cx.others_text();
+    Some(producible_types(cx, permanent))
+}
+
+/// Whether anything on the battlefield or in the command zone could have an ability that `asks`
+/// (`TriggeredDef::asks_what_its_subject_could_produce`), its own, a copy's or given: every way `settle::could_have` counts, but a
+/// static ability that gives others counts only where an object of the game has such an ability to give, since most give none.
+fn could_ask(cx: &Cx, asks: impl Fn(AbilityRef) -> bool) -> bool {
+    let (cards, s) = (cx.cards(), cx.s());
+    let table = &cards.asks_producible;
+    s.battlefield().iter().chain(s.zone(Zone::COMMAND)).any(|&id| {
+        let o = s.obj(id);
+        cards.texts(s, o).any(|c| table[c.0 as usize]) || o.copy.is_some_and(|c| c.extra_instances().any(&asks))
+    }) || s.effects.iter().any(|e| matches!(e.kind, EffectKind::AddAbility(a) if asks(a)))
+        || (layers::ability_granting_present(cards, s) && s.objects.iter().any(|o| table[o.card.0 as usize]))
+}
+
 pub(crate) fn producible_types(cx: &Cx, land: ObjectId) -> (ColorSet, bool) {
-    // One that has left is judged as it last existed (CR 608.2h): its abilities then, under its controller then.
-    let there = cx.is_on_battlefield(land);
-    let last_known = if there { None } else { cx.s().last_known(land).or_else(|| cx.s().phased_last_known(land)) };
-    if (!there && last_known.is_none()) || cx.g.producible_path.borrow().contains(&land) {
+    // One that has left has what was recorded as it left (CR 608.2h): the board has changed since.
+    let last_known = if cx.is_on_battlefield(land) {
+        None
+    } else {
+        let Some(last) = cx.s().last_known(land).or_else(|| cx.s().phased_last_known(land)) else { return (ColorSet::NONE, false) };
+        if let Some(types) = last.producible {
+            return types;
+        }
+        // Nothing foresaw the question (`producible_as_it_leaves`): found under verification. A real game goes on with the nearest
+        // there is, its abilities then on the board now.
+        if layers::verifying() {
+            panic!("{}: what it could produce (CR 106.7) is asked after it left, and was not recorded as it did (CR 608.2h)", last.name);
+        }
+        Some(last)
+    };
+    if cx.g.producible_path.borrow().contains(&land) {
         return (ColorSet::NONE, false);
     }
     cx.g.producible_path.borrow_mut().push(land);

@@ -1631,6 +1631,7 @@ impl Game {
                     modified: false,
                     suspected: false,
                     goaded: false,
+                    producible: None,
                     blocking: false,
                     blocked_creatures: Default::default(),
                     blocking_creatures: Default::default(),

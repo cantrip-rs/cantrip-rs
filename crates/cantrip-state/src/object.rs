@@ -3332,6 +3332,11 @@ pub struct LastKnown {
     /// Whether any player was goading it (CR 701.15a) as it left the battlefield or phased out (CR 608.2h): "whenever a goaded
     /// creature dies" asks this (CR 603.10a, `Query::was_goaded`).
     pub goaded: bool,
+    /// The types of mana it could produce (CR 106.7: the colors, and whether colorless) as it left the battlefield or phased out,
+    /// judged on the board just before the event that took it (CR 608.2h). Recorded only where an ability may still ask it
+    /// (`cantrip_rules`' `mana::yields::producible_as_it_leaves`), since nearly no game has one: None is "not recorded", never "no
+    /// mana", and `Query::producible_types` says what it then does.
+    pub producible: Option<(ColorSet, bool)>,
     /// It was a blocking creature (CR 509.1g) as it last was on the battlefield, even if every creature it blocked had left
     /// combat: `blocked_creatures` is empty then, so "whenever a blocking creature dies" asks this (`Query::was_blocking`).
     pub blocking: bool,

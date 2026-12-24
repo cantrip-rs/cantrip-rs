@@ -1591,6 +1591,9 @@ pub struct Then {
     board: Vec<(ObjectId, Chars, PlayerId, Option<ObjectId>)>,
     /// The battlefield then, in its order.
     battlefield: Vec<ObjectId>,
+    /// What each permanent leaving with a player who loses could produce then, where an ability may still ask it
+    /// (`LastKnown::producible`): taken by `BeforeLoss`, since the loss changes the board before they leave.
+    producible: Vec<(ObjectId, (ColorSet, bool))>,
 }
 
 /// How an object had acquired its abilities as a `Then` was taken: by the text it had, and each slot's where an effect could
@@ -1632,9 +1635,14 @@ impl Then {
         self.on_board(id).map(|(_, chars, controller, _)| (chars, *controller))
     }
 
+    /// What `id` could produce then, if it was taken (`BeforeLoss`).
+    pub(crate) fn producible(&self, id: ObjectId) -> Option<(ColorSet, bool)> {
+        self.producible.iter().find(|r| r.0 == id).map(|r| r.1)
+    }
+
     /// Nothing taken: the look-back pass judges the permanents as they are now.
     pub(crate) fn none() -> Then {
-        Then { taken: false, rules_given: false, rule_words: Vec::new(), trigger_effects: Vec::new(), objects: Vec::new(), acquired: Vec::new(), board: Vec::new(), battlefield: Vec::new() }
+        Then { taken: false, rules_given: false, rule_words: Vec::new(), trigger_effects: Vec::new(), objects: Vec::new(), acquired: Vec::new(), board: Vec::new(), battlefield: Vec::new(), producible: Vec::new() }
     }
 
     /// The whole battlefield as it is now, and which of its permanents could look back: called just before the events.
@@ -1675,7 +1683,7 @@ impl Then {
         } else {
             Vec::new()
         };
-        Then { taken: true, rules_given, rule_words, trigger_effects, objects, acquired, board, battlefield }
+        Then { taken: true, rules_given, rule_words, trigger_effects, objects, acquired, board, battlefield, producible: Vec::new() }
     }
 }
 
@@ -1974,8 +1982,13 @@ pub(crate) struct BeforeLoss {
 
 impl BeforeLoss {
     pub(crate) fn now(cx: &mut Cx, losses: &[(PlayerId, LossReason)]) -> BeforeLoss {
-        let (battlefield, then) = (cx.s().battlefield().to_vec(), Then::now(cx));
+        let (battlefield, mut then) = (cx.s().battlefield().to_vec(), Then::now(cx));
         let losers: Vec<PlayerId> = losses.iter().map(|&(p, _)| p).collect();
+        then.producible = battlefield
+            .iter()
+            .filter(|&&id| losers.contains(&cx.s().obj(id).owner))
+            .filter_map(|&id| crate::mana::yields::producible_as_it_leaves(cx, id).map(|types| (id, types)))
+            .collect();
         // Where they leave one player or none the game ends, and nobody's objects go anywhere (`ops::leave_game`).
         let goes_on = cx.s().apnap().filter(|p| !losers.contains(p)).count() > 1;
         let had = losers.iter().map(|&p| goes_on.then(|| had(cx, &then, p, &losers))).collect();

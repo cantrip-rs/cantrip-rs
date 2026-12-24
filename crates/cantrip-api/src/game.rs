@@ -411,8 +411,13 @@ pub trait Query {
     /// The mana types this permanent could produce now (CR 106.7), including replacement effects in every possible
     /// order and ignoring activation costs, tapped state and spending restrictions. The first result contains only
     /// colors; the second says whether it could produce colorless mana. An undefined recursive dependency produces
-    /// no mana (CR 106.5). One that has left the battlefield is judged as it last existed there (CR 608.2h: Mana Web). Exotic
-    /// Orchard and Squandered Resources ask this rules question.
+    /// no mana (CR 106.5). Exotic Orchard and Squandered Resources ask this rules question.
+    ///
+    /// One that has left the battlefield, or phased out, has the types it could produce as it last existed there, on the board just
+    /// before the event that took it (CR 608.2h): recorded as it left (`LastKnown::producible`) where an ability whose text asks
+    /// what "that land could produce" could still ask (`TriggeredDef::asks_what_its_subject_could_produce`: Mana Web). Asked of one
+    /// nothing was recorded for, the engine has missed a way to ask: under `CANTRIP_VERIFY` that panics, naming the permanent, and
+    /// in a real game, which never stops for it, its last-known abilities are judged on the board as it is now.
     /// Implemented by the rules host; a detached query used only for other questions cannot judge mana production.
     fn producible_types(&self, _permanent: ObjectId) -> (ColorSet, bool) {
         panic!("mana production requires a rules-host query")

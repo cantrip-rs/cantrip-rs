@@ -3576,8 +3576,11 @@ fn cease_together_as(cx: &mut Cx, objects: &[(Zone, ObjectId)], then: Option<&cr
     } else { Vec::new() };
     let rows: Vec<LastKnown> = objects
         .iter()
-        .map(|&(zone, id)| match then.and_then(|then| then.known(id)) {
-            Some((chars, controller)) => LastKnown { controller, ..departure_known_from(cx, id, chars) },
+        .map(|&(zone, id)| match then.and_then(|then| then.known(id).map(|(chars, controller)| (chars, controller, then.producible(id)))) {
+            Some((chars, controller, producible)) => {
+                let row = departure_known_from(cx, id, chars);
+                LastKnown { controller, producible: producible.or(row.producible), ..row }
+            }
             None if zone.is(ZoneKind::Battlefield) => departure_known_of(cx, id),
             None => last_known_of(cx, id),
         })
@@ -3642,6 +3645,7 @@ fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars) -> LastKnown {
     row.modified = modified;
     row.suspected = Query::is_suspected(cx, id);
     row.goaded = !Query::goaders(cx, id).is_empty();
+    row.producible = crate::mana::yields::producible_as_it_leaves(cx, id);
     row
 }
 
@@ -3723,6 +3727,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         modified: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.modified),
         suspected: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.suspected),
         goaded: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.goaded),
+        producible: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).and_then(|last| last.producible),
         blocking: cx.s().blockers.contains(&id),
         blocked_creatures,
         blocking_creatures,

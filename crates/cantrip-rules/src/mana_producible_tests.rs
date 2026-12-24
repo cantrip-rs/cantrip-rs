@@ -1500,3 +1500,74 @@ fn actual_random_bottom_order_preserves_rng_and_randomized_event_contract() {
         assert!(g.state.player(player).pool.is_empty(), "ordering does not itself add mana");
     }
 }
+
+fn a_land_is_tapped_for_mana(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::TappedForMana { permanent, .. } => Some(Fired { subject: Target::Object(permanent), data: [0; 2] }),
+        _ => None,
+    }
+}
+static WEB: CardDef = CardDef {
+    name: "Capability Mana Web", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(when(EventMask::TAPPED_FOR_MANA, a_land_is_tapped_for_mana), |_, _| Ok(()),
+        "Whenever a land is tapped for mana, tap all lands that could produce any type of mana that land could produce.")],
+    ..CardDef::BLANK
+};
+
+/// Three players, Mana Web's trigger about `subject` on the stack, its source gone.
+fn asked_about(put_all: impl FnOnce(&mut Game) -> ObjectId) -> (Game, ObjectId) {
+    let cards = Box::leak(Box::new(CardTable::new([&FILLER, &GREEN, &ORCHARD, &POOL, &WEB])));
+    let mut g = Game::new(cards, &Setup { decks: vec![vec![cards.id_of(&FILLER); 20]; 3], ..Default::default() });
+    let subject = put_all(&mut g);
+    let web = add_object(&mut g, &WEB, PlayerId(0), Zone::graveyard(PlayerId(0)));
+    let ability = g.chars(web).abilities().next().expect("its one ability");
+    let mut item = crate::actions::stack_item(StackKind::Triggered, web, ability, PlayerId(0), &[]);
+    item.subject = Target::Object(subject);
+    g.state.stack_push(item);
+    (g, subject)
+}
+
+const GREEN_ONLY: (ColorSet, bool) = (ColorSet::of(Color::Green), false);
+
+// CR 608.2h, 106.7: a permanent leaving with the one its output depends on is judged on the board before them both, and nothing is
+// recorded of one no ability asks about.
+#[test]
+fn a_departed_lands_types_are_those_of_the_board_before_the_event_that_took_it() {
+    for phased in [false, true] {
+        let mut green = ObjectId::NONE;
+        let (mut g, pool) = asked_about(|g| {
+            green = put(g, &GREEN, 1);
+            put(g, &POOL, 1)
+        });
+        in_frame(&mut g, cantrip_state::FrameKind::Settle, vec![], |cx| {
+            if phased {
+                crate::phasing::phase_out(cx, &[green, pool], None, false);
+            } else {
+                let grave = Zone::graveyard(PlayerId(1));
+                crate::ops::move_together(cx, &[crate::ops::Moving::to(green, grave), crate::ops::Moving::to(pool, grave)], ZoneReason::Destroy);
+            }
+        });
+        let row = |id| g.state.last_known(id).or_else(|| g.state.phased_last_known(id)).expect("it left").producible;
+        assert_eq!(row(pool), Some(GREEN_ONLY));
+        assert_eq!(row(green), None);
+        assert_eq!(g.producible_types(pool), GREEN_ONLY);
+    }
+}
+
+// CR 800.4a, 608.2h: a permanent leaving the game with its owner is judged on the board before the loss, which gives the land its
+// output depends on back to the player it is owned by.
+#[test]
+fn a_land_that_leaves_with_its_owner_is_judged_before_the_loss() {
+    let mut green = ObjectId::NONE;
+    let (mut g, pool) = asked_about(|g| {
+        green = put(g, &GREEN, 1);
+        put(g, &POOL, 2)
+    });
+    in_frame(&mut g, cantrip_state::FrameKind::Settle, vec![], |cx| {
+        cantrip_api::Game::add_effect(cx, pool, green, EffectKind::Control(PlayerId(2)), Duration::EndOfTurn);
+        assert_eq!(cx.producible_types(pool), GREEN_ONLY);
+        crate::ops::concede(cx, PlayerId(2));
+    });
+    assert_eq!(g.state.obj(green).controller, PlayerId(1));
+    assert_eq!(g.producible_types(pool), GREEN_ONLY);
+}

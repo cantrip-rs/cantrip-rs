@@ -1750,6 +1750,13 @@ impl TriggeredDef {
         self.listens.intersects(EventMask::LOOKS_BACK)
     }
 
+    /// Whether, as it resolves, it asks what the object that triggered it could produce (CR 106.7), as its text says ("any type of
+    /// mana that land could produce", Mana Web): that object may have left by then, and is judged as it last existed (CR 608.2h),
+    /// so what it could produce is recorded as it leaves (`LastKnown::producible`).
+    pub fn asks_what_its_subject_could_produce(&self) -> bool {
+        !self.mana_ability && self.text.contains("could produce")
+    }
+
     pub const BLANK: TriggeredDef = TriggeredDef {
         keyword_family: None,
         text: "",
@@ -5807,6 +5814,9 @@ pub struct CardTable {
     /// against actual objects in the game; triggered mana abilities are separate.
     pub mana_tap_observers: Vec<bool>,
     pub mana_tap_observers_elsewhere: Vec<bool>,
+    /// Which cards have, or list to give, an ability that asks what the object that triggered it could produce
+    /// (`TriggeredDef::asks_what_its_subject_could_produce`): read of the objects in the game, never to ask the table.
+    pub asks_producible: Vec<bool>,
     /// Per card: the fused split spell's target specs of a split card with fuse (CR 702.102b: the left half's, then the right
     /// half's), made once as the table is.
     pub fused_targets: Vec<Option<&'static [TargetSpec]>>,
@@ -6741,6 +6751,9 @@ impl CardTable {
                 if !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA)
                 && t.functions.0 & !crate::ability::ON_THE_BATTLEFIELD.0 != 0))
         }).collect();
+        let asks_producible: Vec<bool> = cards.iter().map(|c| {
+            c.abilities.iter().chain(c.delayed).any(|a| matches!(a, AbilityDef::Triggered(t) if t.asks_what_its_subject_could_produce()))
+        }).collect();
         let state_triggers: Vec<bool> = cards
             .iter()
             .map(|c| c.abilities.iter().chain(c.delayed).any(|a| matches!(a, AbilityDef::Triggered(t) if t.state.is_some())))
@@ -6846,6 +6859,7 @@ impl CardTable {
             activation_triggers_elsewhere,
             mana_tap_observers,
             mana_tap_observers_elsewhere,
+            asks_producible,
             fused_targets,
             awakened_targets,
             state_triggers,
@@ -6913,6 +6927,7 @@ impl CardTable {
                 table.mana_triggers[front] |= triggered(|t| t.mana_ability);
                 table.activation_triggers[front] |= triggered(|t| t.listens.intersects(EventMask::ABILITY_ACTIVATED));
                 table.mana_tap_observers[front] |= triggered(|t| !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA));
+                table.asks_producible[front] |= triggered(TriggeredDef::asks_what_its_subject_could_produce);
                 let ids = (table.find(left.name), table.find(right.name));
                 table.halves[front] = Some((ids.0.expect("a door is in the card table"), ids.1.expect("a door is in the card table")));
                 // Both doors are printed on the Room card (CR 607.1, 709.5).

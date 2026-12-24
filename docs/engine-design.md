@@ -4119,6 +4119,13 @@ journal, and is inherited by advice copies; no persistent capability cache can b
 Exotic Orchard filters opponents' lands before asking; Squandered Resources asks the same core operation of the land
 selected for its sacrifice cost. Controller identity and continuous effects remain the rules host's authority.
 
+A permanent that has left the battlefield or phased out has the types it could produce as it last existed there, judged on the board
+just before the event that took it (CR 608.2h) and kept in its last-known row (`LastKnown::producible`): what it made, and what the
+board has become since, say nothing of it. They are worked out only where something could still ask (`mana::yields::producible_as_it_leaves`):
+a triggered ability about that permanent whose text says "could produce" (`TriggeredDef::asks_what_its_subject_could_produce`, Mana
+Web) waits or is on the stack, or the permanent leaves during a mana ability while something in play could have such an ability.
+One asked about with nothing recorded panics under `CANTRIP_VERIFY`; a real game judges its last-known abilities on the present board.
+
 An activated stack ability that can add mana declares `.produces_mana()` (Deathrite Shaman's targeted land ability).
 This metadata does not make it a mana ability (CR 605.1a). The capability query chooses legal targets and effect
 answers, then runs the ordinary stack resolver on each advice copy; mana added there is recorded and remains in
