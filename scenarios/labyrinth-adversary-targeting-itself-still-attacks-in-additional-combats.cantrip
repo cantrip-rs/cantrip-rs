@@ -1,0 +1,107 @@
+# Labyrinth Adversary's trigger targets itself (the only creature Bot1 controls; Bot2 has none, so the target is chosen automatically).
+# "Can't block this turn" (CR 509.1b) must not stop its own attacks: Full Throttle (CR 500.8) gives two extra combats, and Labyrinth
+# attacks in each one. The payment is {1}{R} from the two Mox Rubies left over after Full Throttle, paid on the first attack only;
+# the two later attacks decline. Bot2 goes 20 -> 16 -> 12 -> 8 (4 trample each).
+
+[Bot1 Deck]
+Labyrinth Adversary
+Mox Ruby x3
+Sol Ring
+Full Throttle
+Mountain x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Labyrinth Adversary.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Full Throttle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Labyrinth Adversary > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.EndCombat]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Labyrinth Adversary.Tapped = false
+Bot1.Attack(Labyrinth Adversary > Bot2)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.EndCombat]
+? Bot2.Life = 12
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Labyrinth Adversary.Tapped = false
+Bot1.Attack(Labyrinth Adversary > Bot2)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Labyrinth Adversary.Tapped = true
