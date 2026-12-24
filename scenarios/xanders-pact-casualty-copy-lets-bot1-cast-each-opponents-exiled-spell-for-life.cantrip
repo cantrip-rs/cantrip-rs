@@ -1,0 +1,86 @@
+# Xander's Pact with casualty 2 (CR 702.153a): Bot1 sacrifices Grizzly Bears (power 2) as the Pact is cast. The copy resolves first:
+# Bot2 exiles Lightning Bolt and Bot3 exiles Ornithopter. The original then exiles Bot2's Island and Bot3's Forest, which are lands,
+# not spells, so they are no cards Bot1 may cast. Bot1 casts the Bolt at Bot2 for 1 life (its mana value) and the Ornithopter
+# for 0 life, with no mana: Bot1 is at 19, Bot2 takes 3 and is at 17, Bot3 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Xander's Pact
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island
+Island
+Island x5
+
+[Bot3 Deck]
+Forest x8
+Ornithopter
+Forest
+Forest
+Forest x5
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Xander's Pact.Cast
+Bot1.Modes(Casualty 2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17
+Bot3.Life = 20
+Bot1.Graveyard = Xander's Pact; Grizzly Bears
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter; Swamp
+Bot2.Graveyard = Lightning Bolt; Island
+Bot3.Graveyard = Forest
+Exile = Forest; Island
+Stack.Count = 0

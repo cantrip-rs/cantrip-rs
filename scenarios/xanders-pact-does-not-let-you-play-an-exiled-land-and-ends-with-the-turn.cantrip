@@ -1,0 +1,58 @@
+# Xander's Pact lets Bot1 cast SPELLS from among the exiled cards this turn (CR 305.9, 611.2a). On turn 1 Bot2 exiles an Island and Bot3
+# Lightning Bolt. Bot1 has played no land and may not play the Island. It leaves the Bolt, and on its next turn (turn 4), with the
+# {R} a Mox Ruby makes besides 20 life, casting the Bolt is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Xander's Pact
+Swamp
+Swamp
+Swamp x8
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest x7
+Lightning Bolt
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Xander's Pact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Island; Lightning Bolt
+! Bot1.Exile.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Turn = 4
+Exile = Island; Lightning Bolt
+Bot1.Life = 20
+Bot2.Life = 20
