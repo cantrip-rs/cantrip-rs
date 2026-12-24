@@ -1,0 +1,60 @@
+# Herald of Amity: "When this creature enters, exile the top eight cards of your library. You may cast an Aura spell from among them
+# without paying its mana cost. Then put the rest on the bottom of your library in a random order." Turn 1 the eight are Holy Strength,
+# Dead Weight and six Islands; the ninth card, a Forest, stays on top. Bot1 casts Holy Strength for nothing onto the Herald (3/4), and
+# Dead Weight is not cast, so no second offer appears. The seven others go to the bottom and nothing is left exiled. On turn 3 Bot1
+# draws the Forest (so it is playable, and only the eight-card count puts it there) and the Herald attacks with one Aura on the battlefield
+# and gets +1/+1 (4/5); on turn 4 that has ended (3/4).
+
+[Bot1 Deck]
+Herald of Amity
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Plains
+Plains
+Holy Strength
+Dead Weight
+Island x6
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Herald of Amity.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Holy Strength)
+Bot1.Target(Herald of Amity)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Herald of Amity)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of Amity.Power = 4
+? Bot1.Battlefield.Herald of Amity.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Herald of Amity.Keywords = Flying
+Bot1.Battlefield.Herald of Amity.Power = 3
+Bot1.Battlefield.Herald of Amity.Toughness = 4
+Exile.Count = 0
