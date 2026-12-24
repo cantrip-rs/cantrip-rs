@@ -1,0 +1,53 @@
+# Rob the Archives with casualty 1 on turn 3: Bot1 sacrifices Memnite (power 1, the lowest power that qualifies). The copy (CR 707.10) exiles
+# the top two cards (Ornithopter and an Island) and the original exiles the next two (Island, Island): four cards in all, 9 down to 5 in
+# the library. Bot1 plays the Ornithopter from exile for 0. Memnite is sacrificed as a cost, so it follows Rob the Archives in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Memnite
+Rob the Archives
+Island
+Ornithopter
+Island
+Island
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rob the Archives.Cast
+Bot1.Modes(Casualty 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter; Swamp
+Bot1.Graveyard = Rob the Archives; Memnite
+Bot1.Library.Count = 5

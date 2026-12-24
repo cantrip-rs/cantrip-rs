@@ -1,0 +1,46 @@
+# Rob the Archives cast without casualty on turn 3 (Mox Ruby and Mox Jet). It exiles the top two cards of the library: Ornithopter and an
+# Island. Bot1 plays the Ornithopter from exile (a 0-cost cast) the same turn; the Island stays exiled. Library 9 down to 7.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Rob the Archives
+Island
+Island
+Ornithopter
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rob the Archives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter; Swamp
+Bot1.Graveyard = Rob the Archives
+Bot1.Library.Count = 7

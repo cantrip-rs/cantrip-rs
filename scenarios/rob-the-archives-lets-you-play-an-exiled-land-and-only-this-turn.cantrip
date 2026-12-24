@@ -1,0 +1,49 @@
+# Rob the Archives: "You may play those cards this turn" (CR 305.1, 611.2a). It exiles Ornithopter and an Island on turn 3. Bot1 plays the
+# Island from exile as its land for the turn and leaves the Ornithopter. On turn 5 the permission is over: casting the Ornithopter
+# (cost {0}) from exile is refused, and it stays there.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Rob the Archives
+Mountain
+Mountain
+Ornithopter
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rob the Archives.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Island; Ornithopter
+Bot1.Exile.Island.Play
+! Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Turn = 5
+Exile = Ornithopter
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
