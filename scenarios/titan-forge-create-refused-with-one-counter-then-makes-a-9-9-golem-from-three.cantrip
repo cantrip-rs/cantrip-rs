@@ -1,0 +1,62 @@
+# Titan Forge: "{T}, Remove three charge counters from this artifact: Create a 9/9 colorless Golem artifact creature token." With one counter
+# on Forge (turn 5, Forge untapped) the Create is refused; after two more puts (turns 5 and 7) it has three, and on turn 9 Create makes one
+# 9/9 colorless Golem artifact creature token and removes all three counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Titan Forge
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Titan Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Titan Forge.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Titan Forge.Activate(Ability: Create; Cost: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Titan Forge.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Titan Forge.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+
+[T9 Bot1.Main1]
+Bot1.Battlefield.Titan Forge.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Golem Token.Power = 9
+Bot1.Battlefield.Golem Token.Toughness = 9
+Bot1.Battlefield.Golem Token.Types = Artifact; Creature
+Bot1.Battlefield.Golem Token.Colors = (absent)
+Bot1.Battlefield.Golem Token.Subtypes = Golem
+Bot1.Battlefield.Titan Forge.Counters.Charge = (absent)
+Bot1.Battlefield.Titan Forge.Tapped = true
+Bot2.Battlefield.Count = 0

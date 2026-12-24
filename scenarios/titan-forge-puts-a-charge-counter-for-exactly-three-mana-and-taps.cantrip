@@ -1,0 +1,39 @@
+# Titan Forge: "{3}, {T}: Put a charge counter on this artifact." Bot1 casts Forge on turn 1 with the three Moxen (exactly {3}), then on
+# turn 3 pays {3} with the same three Moxen and taps Forge: one charge counter, Forge tapped, all three Moxen tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Titan Forge
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Titan Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Titan Forge.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Titan Forge.Counters.Charge = 1
+Bot1.Battlefield.Titan Forge.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot2.Battlefield.Count = 0
