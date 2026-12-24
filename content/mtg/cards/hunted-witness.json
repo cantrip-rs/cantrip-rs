@@ -1,0 +1,8 @@
+{
+  "name": "Hunted Witness",
+  "manaCost": "{W}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a 1/1 white Soldier creature token with lifelink."
+}
