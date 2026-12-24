@@ -998,6 +998,19 @@ pub static SOUL_TETHER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "The number of differently named [`kind`] tokens you control": the size of a largest set of them with no name in common
+/// (CR 201.2a-b), so two Plants count once. A token made with no name given is named for its subtypes and "Token" (CR 111.4).
+/// Audience with Trostani counts creature tokens and Sandsteppe War Riders artifact tokens.
+pub fn differently_named_tokens_you_control(q: &dyn Query, player: PlayerId, kind: CardType) -> usize {
+    let names: Vec<Vec<&'static str>> = q
+        .permanents_of(player)
+        .into_iter()
+        .filter(|&id| q.obj(id).token && q.chars(id).is(kind))
+        .map(|id| crate::library::object_names(q, id))
+        .collect();
+    crate::select::largest_name_set(&names).len()
+}
+
 /// Creates `count` tokens of `def` under `controller` (CR 111.1), untapped: the card file lists `def` in its `EXTRA`. The
 /// tokens are created together (CR 101.4). Every card that makes a Soldier, a Servo or a Rebel calls it, as do those that
 /// make a token of their own.
