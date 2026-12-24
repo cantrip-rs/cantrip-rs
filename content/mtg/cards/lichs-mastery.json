@@ -1,0 +1,9 @@
+{
+  "name": "Lich's Mastery",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Legendary Enchantment",
+  "oracleText": "Hexproof\nYou can't lose the game.\nWhenever you gain life, draw that many cards.\nWhenever you lose life, for each 1 life you lost, exile a permanent you control or a card from your hand or graveyard.\nWhen Lich's Mastery leaves the battlefield, you lose the game.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

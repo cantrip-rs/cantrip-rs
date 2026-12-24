@@ -1,0 +1,43 @@
+# Lich's Mastery: "You can't lose the game" (CR 104.3b, 704.5b). Bot1 casts it on turn 1 off Black Lotus and three moxen, as in the
+# other Lich's Mastery scenarios. Its library holds one card, a Swamp, which the turn-1 draw takes. On turn 4 Bot1 draws from an
+# empty library: a player who attempts to draw from an empty library loses the game (CR 704.5b), but Lich's Mastery says it can't
+# lose, so Bot1 stays in the game and the result is still in progress.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Lich's Mastery
+Plains
+Mountain
+Swamp
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lich's Mastery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Lich's Mastery.Types = Enchantment
+? Bot1.Life = 20
+? Result = InProgress
+
+[Expect]
+Bot1.Life = 20
+Result = InProgress

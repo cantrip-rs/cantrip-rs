@@ -1,0 +1,55 @@
+# Lich's Mastery: "Whenever you lose life, for each 1 life you lost, exile a permanent you control or a card from your hand or
+# graveyard." Bot1 casts it on turn 1 (Black Lotus's three black, and three moxen for the rest). Bot2's
+# Lightning Bolt takes 3 life, one trigger: Bot1 chooses exactly three from its battlefield (Mox Ruby), its hand (an Island) and
+# its graveyard (Black Lotus), all exiled together. Bot1 stays at 17 and keeps Lich's Mastery, the moxen Jet and Sapphire, and
+# two Islands in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Lich's Mastery
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lich's Mastery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Choose(Mox Ruby; Island; Black Lotus)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Island; Island
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Lich's Mastery
+Result = InProgress

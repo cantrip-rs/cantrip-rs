@@ -1,0 +1,60 @@
+# Lich's Mastery: "When Lich's Mastery leaves the battlefield, you lose the game." Bot2's Lightning Bolt takes 3 life from Bot1, and
+# Bot1 chooses three cards to exile for it, Lich's Mastery itself among them. While Lich's Mastery is on the battlefield "you
+# can't lose the game" holds; once it has left, the leaves trigger makes Bot1 lose (CR 104.3e). Bot1 is Lost; the game goes on
+# between Bot2 and Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Lich's Mastery
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lich's Mastery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Choose(Lich's Mastery; Mox Jet; Island)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+? Bot1.Status = Lost
+? Bot1.Life = 17
+? Bot2.Life = 20
+? Result = InProgress
+
+[Expect]
+Bot1.Status = Lost
+Bot1.Life = 17
+Bot2.Life = 20
+Result = InProgress
