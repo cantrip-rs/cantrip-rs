@@ -1,0 +1,43 @@
+# Xantid Swarm {G} (CR 508.1, 611.2c, 514.2): "defending player can't cast spells this turn" lasts until the cleanup step, not just
+# the combat. Turn 3: Swarm attacks Bot2 and the trigger bans Bot2's casting. In Bot1's second main phase, after combat, Bot2 still
+# can't cast Reach Through Mists with its untapped Mox Sapphire ({U}); Bot2 stays at 20 (Swarm is blocked by nothing and is 0 power).
+
+[Bot1 Deck]
+Xantid Swarm
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Reach Through Mists
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Xantid Swarm.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Xantid Swarm > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+! Bot2.Hand.Reach Through Mists.Cast
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
