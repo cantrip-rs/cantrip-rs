@@ -1,17 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, lasting_rules, triggers};
 use cantrip_oracle as oracle;
 
 /// "Creatures your opponents control": the creatures the ability's controller does not control, read as attackers are
 /// declared (CR 611.2c), so a creature that changes hands or arrives later this turn is judged as it then is.
 fn creatures_your_opponents_control(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.controller(id) != asker.controller
-}
-
-/// "{1}{U}, {T}: Creatures your opponents control attack this turn if able." (CR 508.1d, 611.2c).
-fn must_attack(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_lasting_rule(item, 0, Target::None, Duration::EndOfTurn);
-    Ok(())
 }
 
 pub static CARD: CardDef = CardDef {
@@ -24,7 +18,7 @@ pub static CARD: CardDef = CardDef {
         ),
         ability(
             cost("{1}{U}").and(TAP),
-            must_attack,
+            lasting_rules::lasting_rule_this_turn,
             "{1}{U}, {T}: Creatures your opponents control attack this turn if able.",
         ),
     ],

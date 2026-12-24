@@ -3951,6 +3951,13 @@ pub fn this_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Res
     Ok(())
 }
 
+/// "This creature can't be blocked this combat" (CR 509.1b, 611.2a): an effect on the source creature that ends with this combat, so
+/// a second combat of the turn judges it anew. Yuan Shao's Infantry, Canal Courier and Ma Chao print it.
+pub fn this_cant_be_blocked_this_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::CantBeBlocked, Duration::EndOfCombat);
+    Ok(())
+}
+
 /// "Target creature you control gains protection from the color of your choice until end of turn" (CR 702.16, 611.2c): the color
 /// is chosen as this resolves, and nothing happens if the creature is no longer a legal target (CR 608.2b). Center Soul, Emerge
 /// Unscathed and Mother of Runes print it.

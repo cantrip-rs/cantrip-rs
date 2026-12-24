@@ -13,18 +13,12 @@ fn this_and_another_attack_different_players(q: &dyn Query, source: ObjectId, ev
     if attackers.iter().any(|a| a.target.player().is_some() && a.target != this) { Fired::PLAIN } else { None }
 }
 
-/// "This creature can't be blocked this combat" (CR 509.1b, 611.2a).
-fn cant_be_blocked_this_combat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_effect(item.object, item.object, EffectKind::CantBeBlocked, Duration::EndOfCombat);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, effects::become_monarch, "When this creature enters, you become the monarch."),
         triggered(
             when(EventMask::ATTACKERS_DECLARED, this_and_another_attack_different_players),
-            cant_be_blocked_this_combat,
+            effects::this_cant_be_blocked_this_combat,
             "Whenever this creature and another creature attack different players, this creature can't be blocked this combat.",
         ),
     ],
