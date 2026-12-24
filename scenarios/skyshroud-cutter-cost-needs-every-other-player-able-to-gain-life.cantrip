@@ -1,0 +1,37 @@
+# Grievous Wound: Bot3 can't gain life. "Have each other player gain 5 life" can't be paid then, though Bot2 could gain it (CR 118.3, 119.7), and
+# Bot2 gains nothing.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Mox Jet
+Grievous Wound
+Skyshroud Cutter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Grievous Wound.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 20
+! Bot1.Hand.Skyshroud Cutter.Cast(Ability: Have each other player gain 5 life; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Hand = Skyshroud Cutter; Plains; Plains
