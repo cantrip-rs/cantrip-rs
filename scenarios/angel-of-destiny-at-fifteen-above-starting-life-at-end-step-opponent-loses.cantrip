@@ -1,0 +1,42 @@
+# Angel of Destiny's end-step trigger, with "at least 15 life more than your starting life total": Bot1 starts at 31 (starting life
+# 20), its double-strike hits gain 4 (-> 35, exactly 15 above), and at the beginning of its end step Bot2, the one player the Angel
+# attacked this turn, loses the game (CR 603.4, 104.3). Bot1 wins.
+
+[Life]
+Bot1: 31
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Angel of Destiny
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Angel of Destiny)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Bot1.Life = 35
