@@ -1,0 +1,57 @@
+# When the player who detained a permanent leaves the game, it stays detained until their next turn would have begun
+# (CR 800.4m). Bot2, at 1 life, detains Bot1's Llanowar Elves on turn 2, and Bot3's Lightning Bolt takes Bot2 out on
+# turn 3. On turn 4 the Elves still can't tap for mana or attack, though the Ornithopter can. Bot2's turn 5 doesn't
+# begin, Bot3 has it, and the Elves are free.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Jet
+Lyev Decree
+Island x20
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Life]
+Bot2: 1
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Lyev Decree.Cast
+Bot2.Target(Bot1.Battlefield.Llanowar Elves)
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot1.Main1]
+? Bot2.Status = Lost
+! Bot1.Battlefield.Llanowar Elves.Activate
+! Bot1.Attack(Llanowar Elves > Bot3)
+Bot1.Attack(Ornithopter > Bot3)
+? Turn = 4
+[T5 Bot3.Upkeep]
+Bot3.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {G}
+? Step = Upkeep
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot3

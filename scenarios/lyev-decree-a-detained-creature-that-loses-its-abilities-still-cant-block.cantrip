@@ -1,0 +1,48 @@
+# Detain gives a permanent no ability to lose: Bot2's detained Memnite, made a Frog without abilities by Turn to Frog,
+# still can't block Bot1's Memnite. The Ornithopter beside it blocks.
+
+[Bot1 Deck]
+Plains
+Island
+Mox Jet
+Mox Sapphire
+Memnite
+Lyev Decree
+Turn to Frog
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lyev Decree.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Frog
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20

@@ -1,0 +1,50 @@
+# Detain is about the permanent, whoever controls it (the ruling on Lavinia of the Tenth): Bot1 detains Bot2's
+# Llanowar Elves and takes them with Act of Treason. Untapped and with haste, they still can't attack or tap for mana
+# for Bot1; its own Memnite attacks.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Memnite
+Black Lotus
+Lyev Decree
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lyev Decree.Cast
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+! Bot1.Battlefield.Llanowar Elves.Activate
+! Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
