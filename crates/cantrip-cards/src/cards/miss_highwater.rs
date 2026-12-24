@@ -21,17 +21,22 @@ fn deals_combat_damage_to_a_player_without_a_contract(q: &dyn Query, source: Obj
 
 /// "They may discard their hand. If they do, they draw seven cards and get a contract counter. For as long as they have a contract counter,
 /// when they lose the game, ..." (CR 118.12, 608.2c, 603.7): the choice is that player's, an empty hand discarded too. The last sentence is
-/// not part of "if they do", but only the counter makes it matter, so a player who declines leaves nothing waiting.
+/// not part of "if they do": whatever they chose, it applies if they have a contract counter now, from this or another resolution, and
+/// does nothing if they have none, its duration never beginning (CR 611.2b).
 fn offer_the_contract(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(them) = item.subject else { return Ok(()) };
-    if !g.state().in_game(them) || !effects::ask_may(g, them, item.object, Purpose::Ask(&SIGN))? {
+    if !g.state().in_game(them) {
         return Ok(());
     }
-    g.discard_hand(them);
-    g.draw(them, 7);
-    g.give_contract(them, 1);
-    let owed = AbilityRef::delayed(item.ability.card, 0);
-    g.delayed_trigger(DelayedWhen::WhenEvent, item.object, item.controller, owed, Target::Player(them));
+    if effects::ask_may(g, them, item.object, Purpose::Ask(&SIGN))? {
+        g.discard_hand(them);
+        g.draw(them, 7);
+        g.give_contract(them, 1);
+    }
+    if g.state().player(them).contract() > 0 {
+        let owed = AbilityRef::delayed(item.ability.card, 0);
+        g.delayed_trigger(DelayedWhen::WhenEvent, item.object, item.controller, owed, Target::Player(them));
+    }
     Ok(())
 }
 
