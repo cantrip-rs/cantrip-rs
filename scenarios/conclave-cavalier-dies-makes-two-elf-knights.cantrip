@@ -1,0 +1,59 @@
+# Conclave Cavalier (4/4) dies to Murder; its dies trigger makes exactly two 2/2 green and white Elf Knight tokens with vigilance (CR 603.6c, 111.1).
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Plains
+Conclave Cavalier
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Conclave Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Conclave Cavalier)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Conclave Cavalier; Black Lotus
+Bot1.Battlefield.Elf Knight Token#1.Token = true
+Bot1.Battlefield.Elf Knight Token#1.Power = 2
+Bot1.Battlefield.Elf Knight Token#1.Toughness = 2
+Bot1.Battlefield.Elf Knight Token#2.Token = true
+Bot1.Battlefield.Elf Knight Token#3 = (absent)
+Bot2.Graveyard = Murder; Black Lotus
+Bot1.Battlefield.Elf Knight Token#2.Power = 2
+Bot1.Battlefield.Elf Knight Token#2.Toughness = 2
+Bot1.Battlefield.Elf Knight Token#2.Colors = Green; White
+Bot1.Battlefield.Elf Knight Token#2.Subtypes = Elf; Knight
+Bot1.Battlefield.Elf Knight Token#2.Keywords = Vigilance
