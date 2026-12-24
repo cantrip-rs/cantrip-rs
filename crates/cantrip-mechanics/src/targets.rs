@@ -1901,6 +1901,14 @@ pub fn creature_card_in_your_graveyard_up_to_source_power(q: &dyn Query, asker: 
     u32::try_from(power_or_last_known(q, asker.source)).is_ok_and(|power| card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], power))
 }
 
+/// "Target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard" (CR 115.1, 202.3,
+/// 113.7a), the power read as `creature_card_in_your_graveyard_up_to_source_power` reads it. Dreadhorde Arcanist and Helmut Zemo,
+/// Mastermind print it.
+pub fn instant_or_sorcery_card_in_your_graveyard_up_to_source_power(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    u32::try_from(power_or_last_known(q, asker.source))
+        .is_ok_and(|power| card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Instant, CardType::Sorcery], power))
+}
+
 /// "Target creature or [subtype] card from your graveyard" (CR 115.1, 205.3g): a card in the asker's own graveyard that is a creature card or has this
 /// subtype. Seedship Broodtender prints it with Spacecraft, Broodheart Engine with Vehicle.
 pub fn creature_card_or_subtype_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, subtype: Subtype) -> bool {

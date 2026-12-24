@@ -1780,6 +1780,14 @@ pub const fn dies_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
     triggered(crate::triggers::THIS_DIES, gain_life_amount::<N>, text)
 }
 
+/// "You gain life equal to its power" (CR 119.3, 608.2h, 113.7a): the power the object had as the ability resolves, or as it
+/// last was on the battlefield when it has left; a power of 0 or less gains nothing (CR 107.1b). Sunscourge Champion's enters
+/// trigger and the death triggers of Willow Geist, Bottle Golems and Conclave Mentor print it.
+pub fn gain_life_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let life = crate::targets::power_or_last_known(g, item.object).max(0);
+    gain_life(g, item, life)
+}
+
 /// "Whenever this creature attacks, you gain N life" (CR 508.1m, 603.2, 119.3). Shopkeeper's Bane and Herald of Faith print
 /// two; Teacher's Pest and the Equipment and spell that grant it print one.
 pub const fn attacks_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
