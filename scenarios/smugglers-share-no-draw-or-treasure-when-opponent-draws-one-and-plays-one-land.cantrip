@@ -1,0 +1,41 @@
+# Smuggler's Share, two players: the opponent drew only its draw-step card this turn, and entered two artifacts (not lands) and one
+# land. It has one draw, so no card is drawn (CR 121.1), and only one land entered, so no Treasure (CR 111.10a), even though three
+# permanents entered under its control. Bot1 draws nothing and makes no Treasure at the T2 end step; Bot1's library stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Smuggler's Share
+Island x5
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Smuggler's Share.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Library.Count = 20
+Bot1.Battlefield.Treasure Token = (absent)
