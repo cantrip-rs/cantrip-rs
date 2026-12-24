@@ -1,0 +1,8 @@
+{
+  "name": "Burning-Tree Bloodscale",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Lizard Berserker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)\n{2}{R}: Target creature can't block this creature this turn.\n{2}{G}: Target creature blocks this creature this turn if able."
+}
