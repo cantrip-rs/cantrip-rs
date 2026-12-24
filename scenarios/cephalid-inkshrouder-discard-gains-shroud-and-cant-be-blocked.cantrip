@@ -1,0 +1,53 @@
+# Cephalid Inkshrouder (discard a card: gains shroud and can't be blocked this turn). Cast on turn 1 with Black
+# Lotus's blue and an Island. On turn 3 a card is discarded as the cost (Bot1 chooses an Island), so the 2/1 can't be
+# blocked and the Ornithopter's block is refused. The attack deals 2 (20 to 18). In turn 5 the effect is over:
+# Cephalid Inkshrouder attacks again and the Ornithopter blocks it, so Bot2 stays at 18.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Cephalid Inkshrouder
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Inkshrouder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cephalid Inkshrouder.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cephalid Inkshrouder > Bot2)
+! Bot2.Block(Ornithopter > Cephalid Inkshrouder)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Cephalid Inkshrouder > Bot2)
+Bot2.Block(Ornithopter > Cephalid Inkshrouder)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18

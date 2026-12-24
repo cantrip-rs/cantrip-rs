@@ -1,0 +1,56 @@
+# Cephalid Inkshrouder gains shroud on turn 3 (discard an Island). Bot2's Lightning Bolt can't target it, so the Bolt
+# cast is refused. The 2/1 attacks unblocked for 2 (20 to 18). In turn 5 the shroud is gone, and the Bolt kills the
+# Inkshrouder.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Cephalid Inkshrouder
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Inkshrouder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cephalid Inkshrouder.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Cephalid Inkshrouder)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cephalid Inkshrouder > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Cephalid Inkshrouder.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Cephalid Inkshrouder)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Cephalid Inkshrouder = (absent)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cephalid Inkshrouder = (absent)
