@@ -1,0 +1,55 @@
+# Chill Haunting with X = 1: {1}{B} paid by Mox Jet (B) and Forest (generic). Its additional cost exiles one creature card from Bot1's
+# graveyard (the Intruder milled by Wasteful Harvest, declined). The Intruder on the battlefield gets -1/-1: 0/1, and survives.
+# Bot1's library of 8 and graveyard of 7 (Lotus, Harvest, four milled Islands, Chill Haunting) are what the script checks.
+
+[Bot1 Deck]
+Black Lotus
+Wasteful Harvest
+Mox Sapphire
+Mox Jet
+Brinebarrow Intruder
+Chill Haunting
+Forest
+Brinebarrow Intruder
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brinebarrow Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wasteful Harvest.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Chill Haunting.Cast(Bot2; X: 1)
+Bot1.Hand.Chill Haunting.Cast(Bot1.Battlefield.Brinebarrow Intruder; X: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Brinebarrow Intruder.Power = 0
+Bot1.Battlefield.Brinebarrow Intruder.Toughness = 1
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 7
