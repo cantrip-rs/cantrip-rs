@@ -1,0 +1,60 @@
+# Creeping Dread: "each player discards a card" at your upkeep; each opponent who discarded a card that shares a card type with
+# the card you discarded loses 3 life. Players choose in turn order from Bot1 and discard together.
+# Bot1 draws on turn 1 and casts Creeping Dread: Black Lotus (BBB) and Swamp (B) pay {3}{B} exactly.
+# Bot2 and Bot3 each play a land on their turn, so they hold seven cards at their cleanup steps and discard nothing there.
+# Turn 4 upkeep, in turn order: Bot1 discards an Island (land); Bot2 discards an Island (land), which shares a type, so Bot2 loses 3
+# (20 to 17); Bot3 discards a Memnite (artifact creature), which shares no type with Bot1's Island, so Bot3 keeps 20.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Creeping Dread
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Creeping Dread.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Upkeep]
+Bot1.Choose(Island)
+Bot2.Choose(Island)
+Bot3.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot1.Graveyard.Count = 2
+? Bot2.Graveyard = Island
+? Bot3.Graveyard = Memnite
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20
+Stack.Count = 0

@@ -1,0 +1,80 @@
+# Creeping Dread: the controller with an empty hand discards nothing, so no card of the controller's shares a type with anything:
+# Bot2 and Bot3 each discard an Island and neither loses life.
+# Turn 1: Bot1 draws its fifth Memnite, then casts Creeping Dread with Black Lotus (BBB) and Swamp (B) and casts its five Memnites
+# (cost {0}), so its hand is empty.
+# Turns 2 and 3: Bot2 and Bot3 each draw an Island and play it, keeping seven cards for their cleanup steps.
+# Turn 4 upkeep: Bot1 discards nothing; Bot2 and Bot3 each discard an Island; nobody loses life.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Creeping Dread
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Creeping Dread.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Upkeep]
+Bot2.Choose(Island)
+Bot3.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 20
+? Bot3.Life = 20
+? Bot1.Graveyard.Count = 1
+? Bot2.Graveyard = Island
+? Bot3.Graveyard = Island
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
