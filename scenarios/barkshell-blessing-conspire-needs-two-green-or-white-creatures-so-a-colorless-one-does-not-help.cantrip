@@ -1,0 +1,54 @@
+# Barkshell Blessing {G/W} with one green creature, Grizzly Bears, and one colorless one, Memnite, on Bot1's battlefield: both creatures
+# tapped for conspire must share a color with the spell (CR 702.78a), so it cannot be paid (! Bot1.Modes(Conspire:)). Cast without it,
+# the spell gives Grizzly Bears +2/+2.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Barkshell Blessing
+Plains
+Plains
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Barkshell Blessing.Cast(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Modes(Conspire:)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Grizzly Bears; Memnite; Mox Emerald; Plains
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = Barkshell Blessing
+Bot1.Hand = Forest; Plains
+Bot2.Battlefield = Island

@@ -1,0 +1,54 @@
+# Barkshell Blessing {G/W} aimed at Bot2's Ornithopter (a creature Bot1 does not control) and conspire declined: the target is legal.
+# The Ornithopter is 0/2 printed, so it is 2/4 on turn 3 and back to 0/2 at turn 4, when Bot2's main phase begins.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Barkshell Blessing
+Plains
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Barkshell Blessing.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Grizzly Bears; Mox Emerald; Plains
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Barkshell Blessing
+Bot1.Mana =

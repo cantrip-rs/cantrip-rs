@@ -1,0 +1,56 @@
+# Barkshell Blessing {G/W} cast without conspire (CR 702.78a, "you may"): Bot1 aims it at its own Grizzly Bears and declines conspire, so no
+# creature is tapped. "Target creature gets +2/+2 until end of turn" (CR 611.2a): Grizzly Bears is 4/4 on turn 3 and back to 2/2 by
+# turn 4, when Bot2's main phase begins. The spell goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Barkshell Blessing
+Plains
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Barkshell Blessing.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Grizzly Bears; Mox Emerald; Plains
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Barkshell Blessing
+Bot1.Hand = Forest; Plains; Plains
+Bot2.Battlefield = Island
+Bot1.Life = 20
