@@ -2969,7 +2969,8 @@ play a land (CR 116.2a, 305.1) - and an offered action (`ActionOption`) names fo
   Chromatic Lantern's mana ability on a land, an Equipment's on the creature), with the ability.
 
 **Every open combination is its own option.** `castable_ways` (`Offer`) offers each card by each `Route` that lets it be
-cast from where it is - the rules for the hand; each play permission; each permanent's permission to cast from exile; the
+cast from where it is - the rules for the hand; each resolved "you may play lands and cast spells from that player's hand"
+(`EffectKind::PlayFromHandOf`, Sen Triplets, whose land plays `land_plays` offers too); each play permission; each permanent's permission to cast from exile; the
 card's own say-so or Yawgmoth's Will for the graveyard, retrace beside them; each way a permanent gives that is a permission
 (`GrantedWay::permission`: Lurrus, Serra Paragon); each rule for the top of the library (Bolas's Citadel's for life, Mystic
 Forge's, Case of the Locked Hothouse's) - and by each route, each face it allows (judged as that face, CR 601.3e), for the
@@ -4565,6 +4566,9 @@ object. `CantBeCast` (CR 101.2, 601.3e) is read by `static_rules::spell_bans` be
 asked of the spell as it would be cast, face and face-down form included: Ranger-Captain of Eos's and Hope of Ghirapur's
 "can't cast noncreature spells". `CantBePlayedAsLand` (CR 305.1) is read as a land play is offered (`static_rules::land_play_barred`),
 of the face that would be played, so a modal double-faced card is still cast: Pardic Miner's "can't play lands".
+`AtMostOneBlocks` (CR 509.1b) is about its whole set at once and so on no one object: as blocks are declared, `static_rules::combat_groups`
+makes one group of the eligible blockers its set takes in, at most one of which may block, beside the static group rules (Mirri,
+Weatherlight Duelist's "each opponent can't block with more than one creature this combat", one rule for each opponent).
 Two kinds are about cards rather than permanents. `CantBePlayed` (CR 101.2, 701.18b) forbids the player its words named (`about`;
 every player for none) every cast and land play of a card its set takes in, with priority or as an effect resolves, whatever
 permits it (`static_rules::play_forbidden`, asked by `permissions::cast_only_if_met` of every cast and by each land-play offer);

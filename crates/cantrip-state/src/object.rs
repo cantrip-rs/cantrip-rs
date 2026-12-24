@@ -2138,6 +2138,10 @@ pub enum EffectKind {
     /// object, which is only the source. A static ability with the same words (Drannith Magistrate) is a
     /// `CardDef::cast_rules` entry, which is told the zone, and whose it is, too.
     CantCastSpellsFrom(PlayerId, CastZones),
+    /// "[That player] can't activate abilities" (CR 101.2, 602.5): no activated ability of any object, mana abilities among
+    /// them. A special action is no activated ability (CR 116.2) and stays allowed. About the player, so it outlives its
+    /// `affected` object, which is only the source. Sen Triplets.
+    PlayerCantActivate(PlayerId),
     /// The creature can attack as though it didn't have defender (CR 702.3b, 609.4) for as long as the effect lasts.
     CanAttackDespiteDefender,
     /// A rule a resolving spell or ability gives an open set of objects (CR 611.2c) for as long as the effect lasts: the
@@ -2218,6 +2222,10 @@ pub enum EffectKind {
     /// land card is no spell (CR 305.9). About the player, and outlives its `affected` object, which is only the source
     /// (Forgotten Cellar's "when you unlock this door, you may cast spells from your graveyard this turn").
     CastFromGraveyard,
+    /// "You may play lands and cast spells from that player's hand" (CR 305.1, 601.3) for the effect's controller: every card
+    /// in the named player's hand while the effect lasts, one that arrives later among them, for its ordinary costs and at the
+    /// times the rules allow. About players, so it outlives its `affected` object, which is only the source. Sen Triplets.
+    PlayFromHandOf(PlayerId),
     /// A play rule the effect's controller has of their own until the effect ends (CR 611.2a, 305.1, 601.3, 401.2): an
     /// `AbilityDef::PlayRule` of the source card's `delayed` list, read as one a permanent they control prints. About the
     /// player, so it outlives its `affected` object, which is only the source, and no "loses all abilities" takes it.
@@ -2393,10 +2401,12 @@ impl EffectKind {
                 | EffectKind::LifeTotalCantChange(_)
                 | EffectKind::CantBecomeMonarch(_)
                 | EffectKind::CantCastSpellsFrom(..)
+                | EffectKind::PlayerCantActivate(_)
                 | EffectKind::ReplacementRule { .. }
                 | EffectKind::CreaturesAssignDamageByToughness
                 | EffectKind::PlayFromGraveyard
                 | EffectKind::CastFromGraveyard
+                | EffectKind::PlayFromHandOf(_)
                 | EffectKind::PlayerPlayRule(_)
                 | EffectKind::PlayerSpecialAction { .. }
                 | EffectKind::NextSpellCantBeCountered

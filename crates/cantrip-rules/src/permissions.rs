@@ -94,6 +94,20 @@ pub(crate) fn graveyard_play(cx: &Cx, player: PlayerId, spells: bool) -> Vec<Gra
         .collect()
 }
 
+/// The players whose hands an effect lets `player` play lands and cast spells from now (`EffectKind::PlayFromHandOf`: Sen
+/// Triplets), each with the `Grant` a play or cast by it is made by, as `graveyard_play`'s.
+pub(crate) fn hand_play(cx: &Cx, player: PlayerId) -> Vec<(PlayerId, Grant)> {
+    cx.s()
+        .effects
+        .iter()
+        .filter(|e| e.controller == player)
+        .filter_map(|e| match e.kind {
+            EffectKind::PlayFromHandOf(owner) => Some((owner, Grant { object: e.source, ability: AbilityRef::spell(cx.s().obj(e.source).card) })),
+            _ => None,
+        })
+        .collect()
+}
+
 /// The play rules that apply to `player` now (`CardDef::play_rules`), each with the permanent whose rule it is: those of the
 /// permanents they control, and with `command` of the emblems they have (CR 114.4), that have not lost their abilities (CR
 /// 613.1f). A rule under "as long as" (`PlayRule::While`) applies only while its condition holds for its permanent: a

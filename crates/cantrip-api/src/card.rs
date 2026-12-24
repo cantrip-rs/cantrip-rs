@@ -3017,6 +3017,11 @@ pub enum LastingRuleKind {
     /// "Can't block" (CR 509.1b): Falter's "creatures without flying", Aragorn, King of Gondor's "creatures", Headliner
     /// Scarlett's "creatures target player controls".
     CantBlock,
+    /// "[That player] can't block with more than one creature" (CR 509.1b): of the creatures the rule takes in, at most one may
+    /// be declared as a blocker in each declaration while the rule lasts, whatever it blocks. A restriction on the whole
+    /// declaration, as `CardDef::combat_groups` is of a static ability (`static_rules::combat_groups`). Mirri, Weatherlight
+    /// Duelist.
+    AtMostOneBlocks,
     /// "Can't be blocked" (CR 509.1b): no creature may block an attacker the rule takes in, one that entered after it was made
     /// among them (CR 611.2c). It is no ability, unlike `Keyword::CantBeBlocked`, and it is about a set, unlike
     /// `EffectKind::CantBeBlocked`. Veiling Oddity's "creatures can't be blocked this turn".

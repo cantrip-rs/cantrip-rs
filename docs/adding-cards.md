@@ -538,7 +538,8 @@ shapes have an example:
   `CardDef.spell_rules` (`fn(&dyn Query, &Asker, caster, spell) -> bool`, false forbids it, the spell read through the query
   as the face it would be cast as, on the stack under the caster: Gaddock Teeg's "noncreature spells with mana value 4 or greater can't be cast"); and a resolved spell's bar on a player casting from
   some zones is `EffectKind::CantCastSpellsFrom(player, CastZones)` (Avatar's Wrath: `CastZones::all_but_their(&[ZoneKind::Hand])`), both read by the core wherever a
-  cast is begun, during a resolution too (CR 101.2, 601.3); **as though it had flash** is
+  cast is begun, during a resolution too (CR 101.2, 601.3); "that player can't activate abilities" is
+  `EffectKind::PlayerCantActivate(player)` (Sen Triplets), mana abilities too and special actions not (CR 602.5, 116.2); **as though it had flash** is
   `EffectKind::CastAsThoughFlash(types)` for a resolved spell's effect and `CardDef.flash_rules` for a static ability
   ("You may cast Aura and Equipment spells as though they had flash", Sigarda's Aid; `fn(q, asker, spell, caster)`, the spell
   read through the query as it would be on the stack under the caster), and a card's own condition ("You may cast this spell as

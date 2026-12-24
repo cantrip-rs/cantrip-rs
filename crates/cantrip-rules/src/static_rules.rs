@@ -1221,11 +1221,13 @@ pub fn activation_barred(cx: &Cx, forbidders: &[ObjectId], activator: PlayerId, 
     if def.special_action {
         return false;
     }
-    // "Its activated abilities can't be activated", from a resolved effect on the object itself, and "power-up abilities can't be
-    // activated", from one on the game, in the extra turn it is about and no other (CR 602.5, 611.2).
+    // "Its activated abilities can't be activated", from a resolved effect on the object itself, "that player can't activate
+    // abilities", from one on the player (Sen Triplets), and "power-up abilities can't be activated", from one on the game, in the
+    // extra turn it is about and no other (CR 602.5, 611.2).
     let extra = cx.s().turn.extra;
     let barred = |e: &ContinuousEffect| match e.kind {
         EffectKind::CantActivateAbilities => e.affected == source,
+        EffectKind::PlayerCantActivate(player) => player == activator,
         EffectKind::CantActivatePowerUp => def.power_up && e.duration == Duration::EndOfExtraTurn(extra),
         _ => false,
     };
@@ -1929,7 +1931,8 @@ pub(crate) fn skips_step(cx: &Cx, player: PlayerId, step: Step) -> bool {
     })
 }
 
-/// Materialize complete-declaration restrictions from live static sources.
+/// Materialize complete-declaration restrictions from live static sources, and from the resolved rules that let at most one of
+/// a set block (`LastingRuleKind::AtMostOneBlocks`: Mirri, Weatherlight Duelist).
 pub fn combat_groups(cx: &Cx, role: CombatRole, eligible: &[ObjectId]) -> Vec<CombatGroup> {
     let mut groups: Vec<CombatGroup> = Vec::new();
     for t in sources(cx, &[RuleList::CombatGroups]) {
@@ -1945,6 +1948,19 @@ pub fn combat_groups(cx: &Cx, role: CombatRole, eligible: &[ObjectId]) -> Vec<Co
             // Two of the same restriction are one.
             let group = CombatGroup { subjects, members: eligible.to_vec(), at_least: rule.at_least, at_most: rule.at_most };
             if !groups.contains(&group) {
+                groups.push(group);
+            }
+        }
+    }
+    if role == CombatRole::Blocker {
+        for e in &cx.s().effects {
+            let EffectKind::LastingRule { card, index, .. } = e.kind else { continue };
+            if cx.cards().get(card).lasting_rules.get(index as usize).is_none_or(|r| r.rule != LastingRuleKind::AtMostOneBlocks) {
+                continue;
+            }
+            let set: Vec<ObjectId> = eligible.iter().copied().filter(|&id| lasting_rule_takes_in(cx, cx.cards(), e, id)).collect();
+            let group = CombatGroup { subjects: set.clone(), members: set, at_least: 0, at_most: 1 };
+            if !group.subjects.is_empty() && !groups.contains(&group) {
                 groups.push(group);
             }
         }

@@ -19,7 +19,7 @@ use crate::cast::payable::offer_begun;
 use crate::layers::{self, live};
 use crate::permissions::{
     Allows, alternatives_for, cast_barred, cast_only_if_met, each_play_rule_named, exile_casts_of, Given, grant_acquired,
-    granted_ways_of, graveyard_play, judging_cast, named_alternative, named_exile_cast, named_way, own_zone_casts,
+    granted_ways_of, graveyard_play, hand_play, judging_cast, named_alternative, named_exile_cast, named_way, own_zone_casts,
     pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of, usable_cost,
 };
 use crate::pay::offer::spell_measured_most;
@@ -186,6 +186,8 @@ struct Ways<'a> {
     when: When,
     /// What lets the player cast spells from their graveyard (Yawgmoth's Will), each its own permission: with priority.
     graveyard: Vec<Grant>,
+    /// What lets the player cast spells from another player's hand, with whose hand it is (Sen Triplets): with priority.
+    hands: Vec<(PlayerId, Grant)>,
     granted: std::cell::OnceCell<Vec<Given<GrantedWay>>>,
     exile_casts: std::cell::OnceCell<Vec<Given<ExileCast>>>,
     alternatives: std::cell::OnceCell<Vec<Given<SpellAlternative>>>,
@@ -200,11 +202,16 @@ impl<'a> Ways<'a> {
             When::Priority { .. } => graveyard_play(cx, player, true),
             When::Resolution { .. } => Vec::new(),
         };
+        let hands = match when {
+            When::Priority { .. } => hand_play(cx, player),
+            When::Resolution { .. } => Vec::new(),
+        };
         Ways {
             cx,
             player,
             when,
             graveyard,
+            hands,
             granted: std::cell::OnceCell::new(),
             exile_casts: std::cell::OnceCell::new(),
             alternatives: std::cell::OnceCell::new(),
@@ -531,6 +538,10 @@ impl<'a> Ways<'a> {
                 // from your graveyard by discarding a card in addition to paying its other costs" (Alien Symbiosis).
                 routes.extend(own_zone_casts(cx.cards(), cx.s(), &cx.g.log, card, player).iter().map(Route::exile_cast));
             }
+            // Another player's hand, by an effect that lets this player cast spells from it (Sen Triplets).
+            ZoneKind::Hand if !own => {
+                routes.extend(self.hands.iter().filter(|(owner, _)| *owner == zone.player).map(|&(_, by)| Route::permission(Some(by), PlayGrant::CAST)));
+            }
             ZoneKind::Exile => {
                 // A prepare spell's copy, by the prepared permanent's controller (CR 723.3).
                 if obj.card_copy
@@ -775,8 +786,9 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
 }
 
 /// The zones `player` may cast from other than a library (CR 601.3): any player's exile, for a card a permission lets them
-/// cast from there; their own hand and graveyard; and another player's graveyard when an explicit permission covers a
-/// card there (Havengul Lich, CR 601.3). A zone a rule forbids them to cast from (`barred`, CR 101.2) is not looked in.
+/// cast from there; their own hand and graveyard; another player's hand an effect lets them play from (Sen Triplets); and
+/// another player's graveyard when an explicit permission covers a card there (Havengul Lich, CR 601.3). A zone a rule forbids
+/// them to cast from (`barred`, CR 101.2) is not looked in.
 fn cast_zones<'a>(cx: &'a Cx, player: PlayerId, barred: static_rules::CastBarred) -> impl Iterator<Item = Zone> + 'a {
     let borrowed = (!cx.s().permissions.is_empty()).then(|| {
         cx.s().seats().filter(move |&owner| {
@@ -785,7 +797,10 @@ fn cast_zones<'a>(cx: &'a Cx, player: PlayerId, barred: static_rules::CastBarred
             })
         }).map(Zone::graveyard)
     }).into_iter().flatten();
-    [Zone::hand(player), Zone::graveyard(player), Zone::COMMAND].into_iter().chain(cx.s().seats().map(Zone::exile)).chain(borrowed)
+    let hands = cx.s().seats().filter(move |&owner| {
+        owner != player && cx.s().effects.iter().any(|e| e.controller == player && e.kind == EffectKind::PlayFromHandOf(owner))
+    }).map(Zone::hand);
+    [Zone::hand(player), Zone::graveyard(player), Zone::COMMAND].into_iter().chain(cx.s().seats().map(Zone::exile)).chain(borrowed).chain(hands)
         .filter(move |&zone| !barred.contains(zone))
 }
 
@@ -990,7 +1005,7 @@ fn by_named(q: &dyn Query, cards: &CardTable, player: PlayerId, card: ObjectId, 
     }
     s.effects
         .iter()
-        .any(|e| matches!(e.kind, EffectKind::PlayFromGraveyard | EffectKind::CastFromGraveyard) && e.source == g.object && e.controller == player)
+        .any(|e| matches!(e.kind, EffectKind::PlayFromGraveyard | EffectKind::CastFromGraveyard | EffectKind::PlayFromHandOf(_)) && e.source == g.object && e.controller == player)
         .then_some(By::Route(Route::permission(by, PlayGrant::CAST)))
 }
 
