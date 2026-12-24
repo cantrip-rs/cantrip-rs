@@ -1,0 +1,64 @@
+# Boxing Ring: "Activate only if you control a creature that fought this turn." Whatever made them fight counts, and
+# both creatures fought:
+# after Bot1's Plow Through, Bot1's Ring and Bot2's Ring can both be activated in Bot1's turn. Neither could be before
+# it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Ornithopter
+Boxing Ring
+Plow Through
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Phyrexian Walker
+Boxing Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boxing Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Boxing Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Boxing Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plow Through.Cast
+Bot1.Modes(fights)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+! Bot2.Battlefield.Boxing Ring.Activate
+Bot2.Pass
+Bot1.Battlefield.Boxing Ring.Activate
+Bot1.Pass
+Bot2.Battlefield.Boxing Ring.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot2.Battlefield.Treasure Token.Tapped = false

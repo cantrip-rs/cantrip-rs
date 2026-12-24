@@ -1,0 +1,6 @@
+{
+  "name": "Boxing Ring",
+  "manaCost": "{1}{G}",
+  "type": "Artifact",
+  "oracleText": "Whenever a creature you control enters, it fights up to one target creature you don't control with the same mana value.\n{T}: Create a Treasure token. Activate only if you control a creature that fought this turn."
+}
