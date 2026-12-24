@@ -1,0 +1,59 @@
+# Thalia and The Gitrog Monster (4/4 creature): "sacrifice a creature or land" lets its controller choose Thalia herself, a creature
+# that is neither a land nor an artifact. Bot1 has Forests, Islands, Mox artifacts, and Sol Ring to choose from as well, so the
+# choice must be Thalia to test that she is eligible. She is sacrificed before blockers or damage, so Bot2 takes no damage.
+
+[Bot1 Deck]
+Thalia and The Gitrog Monster
+Mox Pearl
+Mox Jet
+Sol Ring
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thalia and The Gitrog Monster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+Bot1.Attack(Thalia and The Gitrog Monster > Bot2)
+Bot1.Choose(Thalia and The Gitrog Monster)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Thalia and The Gitrog Monster
+Bot1.Battlefield.Count = 7

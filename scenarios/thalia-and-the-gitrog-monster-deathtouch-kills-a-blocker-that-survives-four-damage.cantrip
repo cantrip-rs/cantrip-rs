@@ -1,0 +1,72 @@
+# Thalia and The Gitrog Monster (4/4 first strike, deathtouch): Bot2's Wall of Faith (0/5 defender) is cast on turn 4, before Thalia,
+# and blocks Thalia on turn 7. Thalia's 4 damage would not kill a 5-toughness wall, so the wall dies only to deathtouch.
+# Bot1 sacrifices a Forest to the attack trigger first.
+
+[Bot1 Deck]
+Thalia and The Gitrog Monster
+Mox Pearl
+Mox Jet
+Sol Ring
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Wall of Faith
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Faith.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thalia and The Gitrog Monster.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Thalia and The Gitrog Monster > Bot2)
+Bot1.Choose(Forest)
+Bot2.Block(Wall of Faith > Thalia and The Gitrog Monster)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Forest
+Bot2.Graveyard = Wall of Faith
+Bot2.Graveyard.Count = 1
+Bot1.Life = 20
+Bot2.Life = 20

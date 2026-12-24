@@ -1,0 +1,61 @@
+# Thalia and The Gitrog Monster: "Creatures and nonbasic lands your opponents control enter tapped." Bot2's Llanowar Elves, cast on turn 4
+# after Thalia is out, enters tapped. Bot1's own Llanowar Elves, cast on turn 5, enters untapped.
+
+[Bot1 Deck]
+Thalia and The Gitrog Monster
+Mox Pearl
+Mox Jet
+Sol Ring
+Forest
+Forest
+Island
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thalia and The Gitrog Monster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Battlefield.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20
