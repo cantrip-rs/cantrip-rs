@@ -1,0 +1,52 @@
+# Greater Harvester ({2}{B}{B}{B}, 5/6): at the beginning of Bot1's upkeep, Bot1 sacrifices a permanent of their choice. Bot1 chooses Sol Ring.
+
+[Bot1 Deck]
+Greater Harvester
+Sol Ring
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Greater Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Choose(Sol Ring)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Sol Ring
+Bot1.Battlefield.Greater Harvester.Power = 5
+Bot1.Battlefield.Count = 4

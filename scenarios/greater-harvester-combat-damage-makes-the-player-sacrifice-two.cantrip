@@ -1,0 +1,60 @@
+# Greater Harvester: after it deals combat damage to Bot2, Bot2 sacrifices two permanents of Bot2's own choice. Bot2 has three Forests and
+# keeps one. Bot1 sacrifices Sol Ring at its upkeep first, then attacks with the 5/6.
+
+[Bot1 Deck]
+Greater Harvester
+Sol Ring
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Greater Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Choose(Sol Ring)
+[T7 Bot1.Main1]
+Bot1.Attack(Greater Harvester > Bot2)
+Bot2.Choose(Forest; Forest)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard = Sol Ring
