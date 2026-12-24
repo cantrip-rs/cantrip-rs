@@ -147,6 +147,8 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
                     cx.state_changed();
                 }
             }
+            // A way a resolved spell or ability gave for one card is used up by the play, as it is by a cast (CR 611.2a).
+            crate::permissions::use_up_lasting_way(cx, action.granted_by, player);
         }
         ActionKind::CastSpell => {
             crate::library_visibility::hold(cx);
