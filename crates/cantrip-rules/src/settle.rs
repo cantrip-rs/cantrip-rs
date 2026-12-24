@@ -849,6 +849,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         }
         let chosen = if most == modal.min && eligible.len() == modal.min as usize {
             eligible
+        } else if modal.at_random {
+            vec![eligible[cx.choose_at_random(eligible.len())]]
         } else {
             if left_the_game(cx, trigger.controller) {
                 return Ok(None);

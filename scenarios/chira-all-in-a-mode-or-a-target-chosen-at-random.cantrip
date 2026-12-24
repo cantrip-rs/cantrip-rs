@@ -1,0 +1,63 @@
+# Chira, All In: "Whenever you ... select one or more targets at random, choose one or more modes at random, ...". Bot1's Scab-Clan Giant
+# enters, its target chosen at random as its trigger is put on the stack (CR 603.3d), and Chira gets a counter; Cult of Skaro attacks,
+# its mode chosen at random then (CR 603.3c), and Chira gets another. Each die is one choice, not a die Bot1 rolls.
+
+[Bot1 Deck]
+Chira, All In
+Scab-Clan Giant
+Cult of Skaro
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Swamp
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Dice]
+1; 2
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chira, All In.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scab-Clan Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chira, All In.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Treasure Token.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cult of Skaro.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Cult of Skaro > Bot2)
+? Stack.Count = 2
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Chira, All In.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Treasure Token#2.Tapped = true

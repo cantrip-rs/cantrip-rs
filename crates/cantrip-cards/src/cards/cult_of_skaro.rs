@@ -1,10 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::random_of;
 use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_oracle as oracle;
-
-/// One of the four modes of Cult of Skaro's attack trigger: each takes the stack item and resolves it.
-type Mode = fn(&mut dyn Game, &StackItem) -> Result<(), Suspend>;
 
 /// "Thay - Put a +1/+1 counter on each artifact creature you control" (CR 122.1, 122.1a): every permanent the controller has that
 /// is an artifact and a creature gets one, read as the mode resolves. Cult of Skaro is itself an artifact creature and counts.
@@ -34,21 +30,15 @@ fn jast_each_opponent_loses_four(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
-/// "Choose one at random" (CR 700.2): the game's generator picks, so a `[Dice]` face of 1 to 4 gives Thay, Caan, Sec and Jast in
-/// order. The pick belongs to putting the ability on the stack (CR 603.3c, 700.2b), and `ModalDef` has no random choice, so it is
-/// made as the ability resolves: no mode has a target, and what differs is that players can't see the mode before they respond.
-fn choose_one_at_random(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let modes: [Mode; 4] = [
-        thay_put_a_counter_on_each_artifact_creature,
-        caan_draw_two_cards,
-        sec_create_a_menace_dalek,
-        jast_each_opponent_loses_four,
-    ];
-    if let Some(mode) = random_of(g, &modes) {
-        mode(g, item)?;
-    }
-    Ok(())
-}
+/// "Choose one at random" (CR 603.3c, 700.2b): the game picks the mode as the ability is put on the stack, so players respond
+/// knowing it and a copy has the same one (CR 707.10). A `[Dice]` face of 1 to 4 gives Thay, Caan, Sec and Jast in order.
+static MODES: ModalDef = modes(&[
+    mode(thay_put_a_counter_on_each_artifact_creature, "Thay \u{2014} Put a +1/+1 counter on each artifact creature you control."),
+    mode(caan_draw_two_cards, "Caan \u{2014} Draw two cards."),
+    mode(sec_create_a_menace_dalek, "Sec \u{2014} Create a 3/3 black Dalek artifact creature token with menace."),
+    mode(jast_each_opponent_loses_four, "Jast \u{2014} Each opponent loses 4 life."),
+])
+.chosen_at_random();
 
 /// A 3/3 black Dalek artifact creature token with menace (CR 111.4).
 pub static DALEK: CardDef = CardDef {
@@ -64,9 +54,9 @@ pub static DALEK: CardDef = CardDef {
 pub static EXTRA: &[&CardDef] = &[&DALEK];
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(
+    abilities: &[modal_triggered(
         triggers::THIS_ATTACKS,
-        choose_one_at_random,
+        &MODES,
         "Whenever Cult of Skaro attacks, choose one at random \u{2014}\n\u{2022} Thay \u{2014} Put a +1/+1 counter on each artifact creature you control.\n\u{2022} Caan \u{2014} Draw two cards.\n\u{2022} Sec \u{2014} Create a 3/3 black Dalek artifact creature token with menace.\n\u{2022} Jast \u{2014} Each opponent loses 4 life.",
     )],
     ..oracle::CULT_OF_SKARO

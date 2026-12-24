@@ -2427,6 +2427,10 @@ pub struct ModalDef {
     /// "Choose up to N {P} worth of modes" (CR 700.2i): the modes chosen may list N pawprint symbols together at most
     /// (`ModeDef::pawprints`), any number of modes, none too. 0 for a modal without pawprints, whose `min` and `max` count modes.
     pub pawprints: u8,
+    /// "Choose one at random" (CR 700.2b, 603.3c): the game picks one of the modes that may be chosen as the triggered ability is
+    /// put on the stack, each as likely as another (`Game::choose_at_random`), and asks no player. Only a triggered ability's
+    /// choice of exactly one (`ModalDef::chosen_at_random`).
+    pub at_random: bool,
 }
 
 impl ModalDef {
@@ -6427,6 +6431,17 @@ impl CardTable {
                 card.name
             );
             assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_))), "{}: a printed replacement effect is in its replacements", card.name);
+            // "Choose one at random" is built for a triggered ability's one mode (`ModalDef::at_random`).
+            let random = |m: Option<&ModalDef>| m.is_some_and(|m| m.at_random);
+            assert!(
+                !random(card.modal) && card.abilities.iter().chain(card.delayed).all(|a| match a {
+                    AbilityDef::Activated(a) => !random(a.modal),
+                    AbilityDef::Triggered(t) => t.modal.is_none_or(|m| !m.at_random || (m.min == 1 && m.max == 1 && m.up_to_if.is_none())),
+                    _ => true,
+                }),
+                "{}: only a triggered ability's one mode is chosen at random",
+                card.name
+            );
             // Nor the other two that are only ever given, which a card prints in `additional_triggers` and `granted_ways`
             // (`layers::given_possible` looks for them among what cards list to give).
             assert!(
