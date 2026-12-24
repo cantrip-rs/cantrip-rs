@@ -2315,6 +2315,13 @@ pub fn you_play_a_land(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired
     land_played_by(me.controller, event).and(Fired::PLAIN)
 }
 
+/// "Whenever you play a card" (CR 701.18b, 603.2): "to play a card means to play that card as a land or to cast that card as
+/// a spell, whichever is appropriate", so a land its controller played (`you_play_a_land`) or a spell they cast
+/// (`you_cast_a_spell`). Recycle and Null Profusion print it exactly.
+pub fn you_play_a_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    you_play_a_land(q, me, event).or_else(|| you_cast_a_spell(q, me, event))
+}
+
 /// "Whenever an opponent plays a land" (`land_played_by`; CR 102.2): played by an opponent of the ability's controller. The
 /// trigger is about the player who played it (`StackItem::subject`). Burgeoning, Dirtcowl Wurm and Hidden Stag print it.
 pub fn an_opponent_plays_a_land(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -4681,6 +4688,7 @@ pub const YOU_ATTACK: Trigger = when_asked(EventMask::ATTACKERS_DECLARED, you_at
 pub const INSTANT_OR_SORCERY_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_instant_or_sorcery);
 pub const YOU_CAST_A_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_a_spell);
 pub const YOU_PLAY_A_LAND: Trigger = when_asked(EventMask::LAND_PLAYED, you_play_a_land);
+pub const YOU_PLAY_A_CARD: Trigger = when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::LAND_PLAYED.0), you_play_a_card);
 pub const AN_OPPONENT_PLAYS_A_LAND: Trigger = when_asked(EventMask::LAND_PLAYED, an_opponent_plays_a_land);
 pub const A_PLAYER_PLAYS_A_LAND: Trigger = when_asked(EventMask::LAND_PLAYED, a_player_plays_a_land);
 

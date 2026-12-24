@@ -1191,6 +1191,12 @@ pub fn your_opponents_cant_win_the_game(_: &dyn Query, asker: &Asker, player: Pl
     player != asker.controller
 }
 
+/// "Skip your draw step" (CR 614.10, 504.1) as a `CardDef::skip_steps` entry: the controller's draw step is skipped in every turn
+/// (the step does not begin, so nothing triggers at it). Recycle, Null Profusion, Necropotence and Necrodominance print it exactly.
+pub fn skip_your_draw_step(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player == asker.controller
+}
+
 /// "Creatures you control can't have -1/-1 counters put on them" (CR 122.6, 101.2) as a `CardDef::counter_bans` entry: by damage
 /// from a source with wither or infect (CR 120.3d, which is still damage dealt), by an effect, or as the creature enters with
 /// them (persist's, CR 702.79a, 122.6), judged on the creature as it would have them and under the player it would be
