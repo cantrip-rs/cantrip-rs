@@ -1,0 +1,41 @@
+# Bot2 answers Vanguard Species with Heartless Act and removes both +1/+1 counters. Bot1 still says yes, but no counter can be
+# removed, so "if you do" fails (CR 608.2c): no search and no shuffle. The 1/1 deals 1 damage.
+
+[Bot1 Deck]
+Gleemox x3
+Purestrain Genestealer
+Forest x20
+
+[Bot2 Deck]
+Gleemox x2
+Heartless Act
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Purestrain Genestealer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Purestrain Genestealer > Bot2)
+Bot2.Hand.Heartless Act.Cast
+Bot2.Modes(Remove up to three counters)
+Bot2.Target(Bot1.Battlefield.Purestrain Genestealer)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.RemoveCounters(Purestrain Genestealer: 2)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Purestrain Genestealer.Counters.PlusOnePlusOne = (absent)

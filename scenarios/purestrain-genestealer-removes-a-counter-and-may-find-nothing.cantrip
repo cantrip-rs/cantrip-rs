@@ -1,0 +1,35 @@
+# Bot1 removes a counter, and may find no basic land card though Forests are there (CR 701.23b): the counter is gone and the
+# library is shuffled. Bot1 may not take two lands, nor Savannah, which is not basic.
+
+[Bot1 Deck]
+Gleemox x3
+Purestrain Genestealer
+Island x4
+Savannah
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Purestrain Genestealer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Attack(Purestrain Genestealer > Bot2)
+Bot1.Accept
+! Bot1.Search(Savannah)
+! Bot1.Search(Forest; Forest)
+Bot1.Search()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Purestrain Genestealer.Counters.PlusOnePlusOne = 1
