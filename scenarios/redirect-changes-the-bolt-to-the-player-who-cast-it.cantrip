@@ -1,0 +1,38 @@
+# Redirect (CR 115.7d): Bot2 casts Redirect on Bot1's Lightning Bolt, which targets Bot2, and changes its target to Bot1.
+# Bot2's Mox Sapphire and Island pay {U}{U}. The Bolt now deals its 3 to Bot1, from the 20 it starts at, and Bot2 is unhurt.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Redirect
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Redirect.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot2.Target(Bot1)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Redirect
