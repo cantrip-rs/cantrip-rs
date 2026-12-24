@@ -1,0 +1,80 @@
+# Haphazard Bombardment: "choose four nonenchantment permanents you don't control" (CR 608.2d). Bot2 has five Islands and Propaganda when Bot1
+# casts it on turn 11, so Bot1 cannot choose all five and chooses four. Only the four chosen get aim counters; the fifth Island is not aimed.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Sol Ring
+Mox Ruby
+Haphazard Bombardment
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Propaganda
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Propaganda.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Haphazard Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island#1; Island#2; Island#3; Island#4; Island#5)
+Bot1.Choose(Island#1; Island#2; Island#3; Island#4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Count = 5
+Bot2.Graveyard.Count = 1
