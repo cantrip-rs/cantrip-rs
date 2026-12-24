@@ -1,0 +1,11 @@
+{
+  "name": "Iceman and Firestar",
+  "manaCost": "{2}{U/R}{U/R}",
+  "type": "Legendary Creature — Mutant Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a blue spell, tap up to one target creature.\nWhenever you cast a red spell, you may discard a card. If you do, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,43 @@
+# Iceman and Firestar (3/3 flying; "Whenever you cast a blue spell, tap up to one target creature."; "Whenever you cast a red spell,
+# you may discard a card. If you do, draw a card."). Turn 1 Bot1 plays an Island, casts Black Lotus and taps it for blue to cast
+# Iceman ({2}{U/R}{U/R}). Bot2 casts Memnite on turn 2. On turn 3 Bot1 casts Wind Dancer (blue, {1}{U}) and targets Bot2's Memnite
+# with the trigger: the Memnite becomes tapped as the trigger resolves (CR 603.3, 701.26a).
+
+[Bot1 Deck]
+Black Lotus
+Iceman and Firestar
+Wind Dancer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Iceman and Firestar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Wind Dancer.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
