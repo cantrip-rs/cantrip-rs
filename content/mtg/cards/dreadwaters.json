@@ -1,0 +1,6 @@
+{
+  "name": "Dreadwaters",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player mills X cards, where X is the number of lands you control."
+}

@@ -1,0 +1,33 @@
+# Dreadwaters targeting its controller: Bot1 plays one Island and mills X = 1 from its own library of 13, which keeps 12.
+# Bot1's graveyard holds Black Lotus, the milled Island and Dreadwaters: three cards. Bot2 is untouched at 13 and 0.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Dreadwaters
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dreadwaters.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 3
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0
