@@ -1,0 +1,11 @@
+{
+  "name": "Skorpekh Destroyer",
+  "manaCost": "{2}{B}{B}",
+  "type": "Artifact Creature — Necron",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Deathtouch\nHyperphase Threshers — Whenever an artifact you control enters, this creature gains first strike until end of turn.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
