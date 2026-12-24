@@ -1,0 +1,32 @@
+# March of the Canonized ({X}{W}{W}): "When this enchantment enters, create X 1/1 white Vampire creature tokens with lifelink." Bot1 pays
+# X = 2 with four Mox Pearls (CR 107.3, 111.1). The enchantment's own cost is {2}{W}{W}; the two tokens arrive from the ETB trigger.
+
+[Bot1 Deck]
+Mox Pearl x4
+March of the Canonized x1
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.March of the Canonized.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Bot1.Battlefield.Vampire Token#1.Power = 1
+Bot1.Battlefield.Vampire Token#1.Toughness = 1
+Bot1.Battlefield.Vampire Token#1.Keywords = Lifelink
+Bot1.Battlefield.Vampire Token#2.Keywords = Lifelink
