@@ -1,14 +1,9 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{not_your_turn, targets};
 use cantrip_oracle as oracle;
 
 fn blue_card(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     q.chars(id).colors.has(q.words(asker.source).color(Color::Blue))
-}
-
-/// "If it's not your turn" (CR 118.9): the alternative cost is offered only during another player's turn.
-fn not_your_turn(q: &dyn Query, asker: &Asker) -> bool {
-    q.state().turn.active != asker.controller
 }
 
 /// Counter target noncreature spell. If it is countered this way, exile it instead of putting it into its owner's
