@@ -1,0 +1,60 @@
+# Wasp, Shrinking Savior {2}{U} 1/3 flying: "Whenever Wasp attacks, up to one other target creature gets -3/-0 until your next turn.
+# Then draw a card for each creature with power less than 0 on the battlefield." (CR 603.2, 611.2a, 121.1). Turn 1: Island, Mox
+# Sapphire and Mox Ruby pay for Wasp. Bot2's Savannah Lions (2 power) is the target: it goes to -1 and Bot1 draws one card for it
+# (hand 2 -> 3 on turn 3's draw, then 4; library 12 -> 11). Lions cannot block a flyer, so Bot2 takes 1 (life 19).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Wasp, Shrinking Savior
+Island x15
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wasp, Shrinking Savior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wasp, Shrinking Savior > Bot2)
+! Bot1.Target(Bot1.Battlefield.Wasp, Shrinking Savior)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = -1
+Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Wasp, Shrinking Savior.Keywords = Flying
