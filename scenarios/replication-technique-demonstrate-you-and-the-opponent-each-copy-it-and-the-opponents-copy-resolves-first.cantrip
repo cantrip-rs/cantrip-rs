@@ -1,0 +1,63 @@
+# Replication Technique ({4}{U}): "Demonstrate (When you cast this spell, you may copy it. If you do, choose an opponent to also
+# copy it. Players may choose new targets for their copies.) Create a token that's a copy of target permanent you control." (CR
+# 702.144a). Cast at Memnite, Bot1 copies it at Mox Sapphire, then Bot2 copies it at its own Island: "you" on Bot2's copy is Bot2
+# (CR 707.10), so Bot1's permanents are no targets for it, nor Bot2's for Bot1. Bot2's copy was made last and resolves first, then
+# Bot1's copy, then the spell. Five mana, one of them blue, pay for it exactly.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Replication Technique
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Replication Technique.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Replication Technique.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Replication Technique.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+! Bot2.Target(Bot1.Battlefield.Mox Pearl)
+Bot2.Target(Bot2.Battlefield.Island)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 3
+? Bot1.Battlefield.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Pearl; Mox Sapphire; Mox Sapphire; Memnite
+Bot2.Battlefield = Island; Ornithopter; Island
+Bot1.Graveyard = Replication Technique; Black Lotus
+Bot2.Graveyard =
+Stack.Count = 0

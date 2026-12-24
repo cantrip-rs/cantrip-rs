@@ -1,0 +1,41 @@
+# Demonstrate declined (CR 702.144a; ruling 2021-04-16: "If you cast the spell and choose not to copy it, no opponent will get to
+# copy it either."): only Replication Technique itself resolves, for one token copy of Mox Pearl; Bot2, with an Ornithopter to copy,
+# has nothing new.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Replication Technique
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Replication Technique.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Sapphire; Mox Pearl; Mox Pearl
+Bot2.Battlefield = Ornithopter
+Stack.Count = 0
