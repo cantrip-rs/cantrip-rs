@@ -1,0 +1,38 @@
+# Samut, Vizier of Naktamun: the draw needs the creature to have entered this turn. Samut is cast on turn 1 and first attacks on
+# turn 3, when it entered an earlier turn: 2 damage (20 -> 18), no draw. Hand: 4 Islands, +1 draw step, Island played = 4; library 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Samut, Vizier of Naktamun
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Samut, Vizier of Naktamun.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Samut, Vizier of Naktamun > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
