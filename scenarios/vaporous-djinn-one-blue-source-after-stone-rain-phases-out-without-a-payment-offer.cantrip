@@ -1,0 +1,74 @@
+# "At the beginning of your upkeep, this creature phases out unless you pay {U}{U}." Vaporous Djinn ({2}{U}{U}) is cast on turn 7 with
+# two Islands and two Plains (CR 601.2f). On turn 8 Bot2's Stone Rain destroys one of those Islands, so on turn 9 Bot1 has a single
+# blue source. {U}{U} cannot be paid (CR 118.3), so no payment is offered and the trigger resolves: the Djinn phases out (CR 702.26b).
+# A {U} cost would be payable and would ask the question instead.
+
+[Bot1 Deck]
+Vaporous Djinn
+Island x2
+Plains x20
+
+[Bot2 Deck]
+Stone Rain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Vaporous Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vaporous Djinn.Power = 3
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Island
+[T9 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.PhasedOut = Vaporous Djinn
+
+[Expect]
+Turn = 9
+ActivePlayer = Bot1
+Bot1.PhasedOut = Vaporous Djinn
