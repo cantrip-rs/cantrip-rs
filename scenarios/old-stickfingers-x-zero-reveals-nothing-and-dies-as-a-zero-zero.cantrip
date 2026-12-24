@@ -1,0 +1,39 @@
+# Old Stickfingers: with X = 0 ({B}{G}, paid by Mox Jet and Mox Emerald) nothing is revealed, so the library keeps all 25 cards.
+# With no creature cards in the graveyard the Stickfingers is 0/0 and dies as a state-based action. In the graveyard its
+# characteristic-defining ability still applies and it counts itself, but nothing is left on the battlefield to show that. Bot1's
+# turn-3 draw takes one Island, so the library is 24 and the hand holds three Islands.
+
+[Bot1 Deck]
+Old Stickfingers
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Island x3
+Lightning Bolt
+Grizzly Bears
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Old Stickfingers.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Old Stickfingers
+Bot1.Library.Count = 24
+Bot1.Hand = Island; Island; Island

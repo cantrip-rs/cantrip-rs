@@ -1,0 +1,42 @@
+# Old Stickfingers: the reveal stops at the Xth creature card. Cast for X = 1 ({1}{B}{G}, paid by Mox Jet, Mox Emerald and Mox Ruby),
+# the reveal passes Island and Lightning Bolt, takes Grizzly Bears and stops there, so Memnite is not revealed and stays in the
+# library. The Bears go to the graveyard, the Island and the Bolt go to the bottom (library 25 - 1 = 24), and the Stickfingers is a 1/1.
+# Bot1's turn-3 draw takes one more card, so the library is 23 and the hand holds three Islands.
+
+[Bot1 Deck]
+Old Stickfingers
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Island x3
+Lightning Bolt
+Grizzly Bears
+Island
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Old Stickfingers.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Old Stickfingers.Power = 1
+Bot1.Battlefield.Old Stickfingers.Toughness = 1
+Bot1.Library.Count = 23
+Bot1.Hand = Island; Island; Island

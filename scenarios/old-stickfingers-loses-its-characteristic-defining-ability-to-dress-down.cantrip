@@ -1,0 +1,46 @@
+# Old Stickfingers's power and toughness are set by a characteristic-defining ability (CR 604.3), so Dress Down, which makes
+# creatures lose all abilities, takes it away and the stars count as 0 (CR 208.2a). Cast for X = 1 it puts Grizzly Bears into the
+# graveyard and is 1/1; Giant Growth makes it 4/4, and after Dress Down it is 3/3.
+
+[Bot1 Deck]
+Old Stickfingers
+Mox Jet
+Mox Emerald
+Mox Ruby
+Black Lotus
+Giant Growth
+Dress Down
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Old Stickfingers.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Old Stickfingers)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Old Stickfingers.Power = 4
+? Bot1.Battlefield.Old Stickfingers.Toughness = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Old Stickfingers.Power = 3
+Bot1.Battlefield.Old Stickfingers.Toughness = 3
