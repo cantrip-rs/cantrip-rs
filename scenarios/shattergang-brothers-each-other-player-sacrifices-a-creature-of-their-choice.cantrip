@@ -1,0 +1,64 @@
+# Shattergang Brothers ({1}{B}{R}{G}, itself a 3/3 creature): "{2}{B}, Sacrifice a creature: Each other player sacrifices a creature."
+# Bot1 casts the Brothers on turn 1 with three Moxes and an Island. On turn 3 it pays {2}{B} from Mox Jet, Mox Ruby and Mox Emerald
+# and sacrifices the Brothers themselves (Bot1 chooses among its creatures: the Brothers, Memnite, Ornithopter). Bot2 controls Memnite,
+# Ornithopter and Birds of Paradise. Memnite and Ornithopter are artifact creatures; Birds of Paradise is not an artifact, so an
+# artifact-only filter would offer Bot2 no choice of Birds. Bot2 chooses Birds of Paradise (CR 701.21a, 101.4). Bot1's Memnite and
+# Ornithopter are not sacrificed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shattergang Brothers
+Memnite
+Ornithopter
+Island x6
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Birds of Paradise
+Forest x3
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shattergang Brothers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Shattergang Brothers.Activate(Ability: Sacrifice a creature)
+Bot1.Choose(Shattergang Brothers)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Choose(Birds of Paradise)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Shattergang Brothers
+Bot1.Battlefield = Memnite; Ornithopter; Mox Jet; Mox Ruby; Mox Emerald; Island
+Bot2.Graveyard = Birds of Paradise
+Bot2.Battlefield = Memnite; Ornithopter; Forest

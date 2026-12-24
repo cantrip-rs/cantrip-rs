@@ -1,0 +1,68 @@
+# Shattergang Brothers: "{2}{R}, Sacrifice an artifact: Each other player sacrifices an artifact." On turn 3 Bot1 pays {2}{R} from Mox
+# Ruby, Mox Jet and Mox Emerald and sacrifices Mox Ruby, one of its four artifacts, Memnite included, of its own
+# choice. Bot2 has an Ornithopter and a Memnite, both artifacts, and a Birds of Paradise, which is not an artifact: Bot2
+# chooses the Ornithopter (CR 701.21a, 101.4). On turn 5, with Mox Ruby gone and Mox Jet, Mox Emerald and Island untapped, the ability
+# is refused: no red mana can be paid, so {2}{R} is not offered.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shattergang Brothers
+Memnite
+Island x6
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Birds of Paradise
+Forest x3
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shattergang Brothers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Shattergang Brothers.Activate(Ability: Sacrifice an artifact)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Shattergang Brothers.Activate(Ability: Sacrifice an artifact; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Mox Ruby
+Bot1.Battlefield = Shattergang Brothers; Memnite; Mox Jet; Mox Emerald; Island
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Birds of Paradise; Memnite; Forest
