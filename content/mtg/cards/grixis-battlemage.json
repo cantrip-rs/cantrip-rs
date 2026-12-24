@@ -1,0 +1,8 @@
+{
+  "name": "Grixis Battlemage",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}, {T}: Draw a card, then discard a card.\n{R}, {T}: Target creature can't block this turn."
+}
