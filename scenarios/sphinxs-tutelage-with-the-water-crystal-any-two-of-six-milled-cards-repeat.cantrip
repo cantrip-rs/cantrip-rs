@@ -1,0 +1,50 @@
+# Sphinx's Tutelage with The Water Crystal ("they mill that many cards plus four instead", CR 614.1a): on Bot1's turn-3 draw Bot2 mills
+# six cards, and three of them are nonland: Grizzly Bears, Lightning Bolt and Llanowar Elves. The Bears and the Elves share green, so two
+# nonland cards that share a color were milled and the process repeats: Bot2 mills six more, all Islands, which ends it at twelve.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island
+The Water Crystal
+Sphinx's Tutelage
+Island x20
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island
+Lightning Bolt
+Island x2
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Water Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphinx's Tutelage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard.Count = 12

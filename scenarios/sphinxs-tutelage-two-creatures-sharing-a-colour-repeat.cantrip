@@ -1,0 +1,43 @@
+# Sphinx's Tutelage: on Bot1's turn-3 draw Bot2 mills Grizzly Bears and Llanowar Elves. Both are nonland and green, so the process repeats
+# and Bot2 mills two more (two Islands, which stops it). Bot2's graveyard holds four. Creatures count as nonland cards (CR 701.17a, 608.2c).
+
+[Bot1 Deck]
+Sphinx's Tutelage
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sphinx's Tutelage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 4
+
+[Expect]
+Bot2.Graveyard.Count = 4
