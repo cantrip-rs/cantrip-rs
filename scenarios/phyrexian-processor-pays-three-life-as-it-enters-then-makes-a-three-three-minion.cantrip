@@ -1,0 +1,52 @@
+# Phyrexian Processor: "As this artifact enters, pay any amount of life." and "{4}, {T}: Create an X/X black Phyrexian Minion creature
+# token, where X is the life paid as this artifact entered." (CR 614.1c, 118.1, 107.3). Bot1 casts the Processor on turn 1 off four
+# Moxes and pays 3 life as it enters (Number(3), then PayCost). On turn 3 the four Moxes pay {4}, and the Processor's {T} ability makes
+# a 3/3 black Phyrexian Minion token. Bot1 is at 17 life.
+
+[Bot1 Deck]
+Phyrexian Processor
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Processor.Cast
+Bot1.Number(3)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Phyrexian Processor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Battlefield.Phyrexian Minion Token.Power = 3
+Bot1.Battlefield.Phyrexian Minion Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Minion Token.Tapped = false
+Bot1.Battlefield.Phyrexian Processor.Tapped = true
+Bot1.Battlefield.Phyrexian Minion Token.Colors = Black
+Bot1.Battlefield.Phyrexian Minion Token.Types = Creature
+Bot1.Battlefield.Phyrexian Minion Token.Subtypes = Minion; Phyrexian
+Bot1.Battlefield.Phyrexian Minion Token.Keywords = (absent)
