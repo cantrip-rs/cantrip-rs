@@ -1,0 +1,93 @@
+# Mishra, Claimed by Gix with two opponents: each loses X, 2 for two attackers, and Bot1 gains X once. Bot1 has two Phyrexian
+# Dragon Engines, and only the attacking one can be melded: Bot1 is asked for none, and the untapped one stays. Both attacked
+# Bot2, and Bot1 has Mishra, Lost to Phyrexia attack Bot3 (CR 508.4). "Target opponent discards two cards" is Bot2, not Bot1;
+# "creatures you don't control get -1/-1" are both opponents' Memnites, which die, and not Bot1's. Bot3 takes the 9.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sol Ring
+Phyrexian Dragon Engine
+Memnite
+Mountain
+Mishra, Claimed by Gix
+Phyrexian Dragon Engine
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mishra, Claimed by Gix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Mishra, Claimed by Gix > Bot2; Phyrexian Dragon Engine#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Exile =
+? Bot1.Battlefield.Phyrexian Dragon Engine.Tapped = false
+Bot1.Modes(1; 5; 6)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Island#1; Island#2)
+? Bot2.Graveyard = Memnite; Island; Island
+? Bot3.Graveyard = Memnite
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 9
+Bot1.Battlefield.Memnite.Power = 1

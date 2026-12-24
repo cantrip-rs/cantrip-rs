@@ -1,0 +1,79 @@
+# Mishra, Claimed by Gix: "you attack" is Bot1 attacking, with whatever creature. On turn 5 the Dragon Engine attacks without
+# Mishra: X is 1, and Mishra is not attacking, so nothing melds. On turn 7 Mishra attacks without the Engine: X is 1 again and
+# nothing melds. On turn 9 both attack, and Bot2 exiles Mishra in response: the ability still resolves (CR 113.7a) and counts
+# the one creature still attacking (CR 608.2h), and with no Mishra attacking the Engine is not exiled. Bot2 loses 1 + 4 (double
+# strike), 1 + 3, and 1 + 4.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Phyrexian Dragon Engine
+Mountain
+Mountain
+Mishra, Claimed by Gix
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mishra, Claimed by Gix.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Phyrexian Dragon Engine > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+? Exile =
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T7 Bot1.Main1]
+Bot1.Attack(Mishra, Claimed by Gix > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Exile =
+[T7 Bot1.Main2]
+? Bot2.Life = 11
+[T9 Bot1.Main1]
+Bot1.Attack(Phyrexian Dragon Engine > Bot2; Mishra, Claimed by Gix > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Mishra, Claimed by Gix)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 25
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 6
+Exile = Mishra, Claimed by Gix
+Bot1.Battlefield.Phyrexian Dragon Engine.Tapped = true

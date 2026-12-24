@@ -25,11 +25,14 @@ fn rummage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// Melds with Mishra, Claimed by Gix into Mishra, Lost to Phyrexia (CR 713.1a): the content's `meld`, which Mishra's ability
+/// carries out.
 pub static CARD: CardDef = CardDef {
     abilities: &[
         unearth::ability(mana("{3}{R}{R}"), "Unearth {3}{R}{R}"),
         triggered(when(EventMask::ZONE_CHANGE, enters_from_your_graveyard), rummage, "When this creature enters from your graveyard, you may discard your hand. If you do, draw three cards."),
     ],
     delayed: &[unearth::EXILE],
+    meld: Some(Meld { with: "Mishra, Claimed by Gix", into: &super::mishra_claimed_by_gix::LOST_TO_PHYREXIA }),
     ..oracle::PHYREXIAN_DRAGON_ENGINE
 };

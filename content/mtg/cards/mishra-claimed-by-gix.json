@@ -1,0 +1,22 @@
+{
+  "name": "Mishra, Claimed by Gix",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Phyrexian Human Artificer",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Whenever you attack, each opponent loses X life and you gain X life, where X is the number of attacking creatures. If Mishra, Claimed by Gix and a creature named Phyrexian Dragon Engine are attacking, and you both own and control them, exile them, then meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking.",
+  "meld": {
+    "with": "Phyrexian Dragon Engine",
+    "into": {
+      "name": "Mishra, Lost to Phyrexia",
+      "colorIndicator": [
+        "Black",
+        "Red"
+      ],
+      "type": "Legendary Artifact Creature — Phyrexian Artificer",
+      "power": 9,
+      "toughness": 9,
+      "oracleText": "Whenever Mishra enters or attacks, choose three —\n• Target opponent discards two cards.\n• Mishra deals 3 damage to any target.\n• Destroy target artifact or planeswalker.\n• Creatures you control gain menace and trample until end of turn.\n• Creatures you don't control get -1/-1 until end of turn.\n• Create two tapped Powerstone tokens."
+    }
+  }
+}
