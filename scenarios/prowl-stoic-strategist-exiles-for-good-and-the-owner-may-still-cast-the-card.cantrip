@@ -1,0 +1,46 @@
+# Prowl exiles Bot2's tapped Memnite, and Bot2's Lightning Bolt destroys Prowl. Memnite stays in exile, as nothing says
+# it returns, and Bot2 may still cast it on turn 6; with Prowl gone Bot1 draws no card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Prowl, Stoic Strategist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prowl, Stoic Strategist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite)
+[T5 Bot1.Main1]
+Bot1.Attack(Prowl, Stoic Strategist)
+Bot1.Target(Memnite)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Prowl, Stoic Strategist)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Prowl, Stoic Strategist; Black Lotus
+? Exile = Memnite
+? Bot1.Hand.Count = 6
+[T6 Bot2.Main1]
+Bot2.Exile.Memnite.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Battlefield.Memnite.Power = 1
+Exile.Count = 0

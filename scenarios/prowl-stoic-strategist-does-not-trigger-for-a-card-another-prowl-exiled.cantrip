@@ -1,0 +1,48 @@
+# Each player controls a Prowl. Bot1's exiles Bot2's tapped Memnite, and Bot2 casts it from exile: "exiled with Prowl"
+# means this Prowl (CR 607.2a), so only Bot1 draws a card and converts one, and Bot2's Prowl stays as it is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Prowl, Stoic Strategist
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Prowl, Stoic Strategist
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prowl, Stoic Strategist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Prowl, Stoic Strategist.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite)
+[T5 Bot1.Main1]
+Bot1.Attack(Prowl, Stoic Strategist)
+Bot1.Target(Memnite)
+[T5 Bot1.Main2]
+? Exile = Memnite
+? Bot1.Hand.Count = 6
+[T6 Bot2.Main1]
+? Bot2.Hand.Count = 6
+Bot2.Exile.Memnite.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Prowl, Pursuit Vehicle.Transformed = true
+Bot2.Battlefield.Prowl, Stoic Strategist.Transformed = (absent)
+Exile.Count = 0
