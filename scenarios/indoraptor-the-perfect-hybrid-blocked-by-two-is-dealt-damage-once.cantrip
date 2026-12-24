@@ -1,0 +1,51 @@
+# Indoraptor, the Perfect Hybrid: {1}{B/G}{R} is refused with red mana and no black or green, and paid with green. No
+# opponent was dealt damage, so it enters as a 3/1. Menace (CR 702.111b): one Goblin token can't block it alone. Two do,
+# and their damage, dealt at once, is one enrage trigger. Bot2, with no nontoken creature, is asked nothing and dealt 3,
+# Indoraptor's last power.
+
+[Bot1 Deck]
+Gleemox x3
+Indoraptor, the Perfect Hybrid
+Gleemox
+Island x3
+Island x14
+
+[Bot2 Deck]
+Gleemox x2
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Indoraptor, the Perfect Hybrid.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Indoraptor, the Perfect Hybrid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Indoraptor, the Perfect Hybrid.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Indoraptor, the Perfect Hybrid.Power = 3
+[T5 Bot1.Main1]
+Bot1.Attack(Indoraptor, the Perfect Hybrid > Bot2)
+! Bot2.Block(Goblin Token#1 > Indoraptor, the Perfect Hybrid)
+Bot2.Block(Goblin Token#1 > Indoraptor, the Perfect Hybrid; Goblin Token#2 > Indoraptor, the Perfect Hybrid)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Graveyard = Indoraptor, the Perfect Hybrid

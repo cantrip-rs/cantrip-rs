@@ -1,0 +1,46 @@
+# A negative number of damage is none (CR 107.1b, 120.8): Befuddle makes Indoraptor, the Perfect Hybrid -1/1, Shock
+# deals it 2, and its enrage trigger deals Bot2, who has no creature to sacrifice, nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Indoraptor, the Perfect Hybrid
+Befuddle
+Shock
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Indoraptor, the Perfect Hybrid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Befuddle.Cast(Bot1.Battlefield.Indoraptor, the Perfect Hybrid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Indoraptor, the Perfect Hybrid.Power = -1
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Indoraptor, the Perfect Hybrid)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Indoraptor, the Perfect Hybrid; Shock; Befuddle
