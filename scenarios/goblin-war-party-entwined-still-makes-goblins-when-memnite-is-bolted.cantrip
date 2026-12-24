@@ -1,0 +1,70 @@
+# Goblin War Party entwined with a response: Bot2 answers by Lightning Bolting Bot1's Memnite. Neither mode has a target, so the
+# spell cannot fizzle; the Memnite dies, the Goblins are still made, and the pump reaches them: they are 2/2. This stands in for the
+# "first-mode target gone" case, which needs a target this card does not have.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Emerald
+Mox Pearl
+Mox Jet
+Memnite
+Black Lotus
+Goblin War Party
+Mountain x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin War Party.Cast
+Bot1.Modes(Entwine {2}{R})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Bot1.Graveyard.Count = 3
+? Bot1.Battlefield.Goblin Token#1.Power = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Goblin Token#1.Power = 2
+Bot1.Battlefield.Goblin Token#3.Power = 2
+Bot1.Battlefield.Goblin Token#4 = (absent)
+Bot1.Graveyard.Count = 3

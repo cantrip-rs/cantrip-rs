@@ -1,0 +1,56 @@
+# Goblin War Party: mode two alone on turn three. Creatures Bot1 controls get +1/+1 and gain haste until end of turn: its Memnite
+# (cast on turn one) becomes 2/2, and no Goblins are made.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Emerald
+Mox Pearl
+Mox Jet
+Memnite
+Black Lotus
+Goblin War Party
+Mountain x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+
+Bot1.Hand.Goblin War Party.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Battlefield.Goblin Token = (absent)
+Bot1.Hand.Count = 1

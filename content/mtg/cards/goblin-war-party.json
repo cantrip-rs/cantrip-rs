@@ -1,0 +1,6 @@
+{
+  "name": "Goblin War Party",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Create three 1/1 red Goblin creature tokens.\n• Creatures you control get +1/+1 and gain haste until end of turn.\nEntwine {2}{R} (Choose both if you pay the entwine cost.)"
+}
