@@ -1,0 +1,65 @@
+# Vectis Agents ({U}{B}: gets -2/-0 and can't be blocked this turn). Cast on turn 1 for {3}{U}{B} with Black Lotus's
+# blue, Mox Sapphire and Mox Jet. On turn 3 the {U}{B} is paid with Mox Sapphire's blue and Mox Jet's black. The
+# Agents are now 2/3 and the Ornithopter cannot block them, so the attack deals 2 (20 to 18). In turn 5 the effect is
+# over: Vectis Agents attacks again and the Ornithopter blocks it, so Bot2 stays at 18.
+
+[Bot1 Deck]
+Black Lotus
+Vectis Agents
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vectis Agents.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vectis Agents.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vectis Agents.Power = 2
+? Bot1.Battlefield.Vectis Agents.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vectis Agents > Bot2)
+! Bot2.Block(Ornithopter > Vectis Agents)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vectis Agents > Bot2)
+Bot2.Block(Ornithopter > Vectis Agents)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Vectis Agents.Power = 4
