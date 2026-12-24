@@ -1,0 +1,34 @@
+# Cyclonus, Cybertronian Fighter deals 5 combat damage to Bot2 and is converted, so after the combat phase comes another
+# beginning phase (CR 500.8): Cyclonus and the Mox Jet tapped for mana untap and Bot1 draws a second card this turn
+# before its second main phase.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Cyclonus, the Saboteur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Count = 4
+Bot1.Attack(Cyclonus, Cybertronian Fighter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Cyclonus, the Saboteur.Transformed = (absent)
+Bot1.Battlefield.Cyclonus, the Saboteur.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Hand.Count = 5

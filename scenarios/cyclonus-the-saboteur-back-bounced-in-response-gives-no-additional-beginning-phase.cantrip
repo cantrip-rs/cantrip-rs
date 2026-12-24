@@ -1,0 +1,39 @@
+# Bot2 returns Cyclonus to its owner's hand with Unsummon while the trigger of its combat damage waits. It isn't
+# converted, so there is no additional beginning phase ("If you do"): the Mox Jet stays tapped and Bot1 draws no card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Cyclonus, the Saboteur
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cyclonus, the Saboteur.Cast(Ability: More Than Meets)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Attack(Cyclonus, Cybertronian Fighter)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Cyclonus, Cybertronian Fighter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Cyclonus, the Saboteur = (absent)
