@@ -1,0 +1,8 @@
+{
+  "name": "Thopter Architect",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever an artifact you control enters, target creature gains flying until end of turn."
+}

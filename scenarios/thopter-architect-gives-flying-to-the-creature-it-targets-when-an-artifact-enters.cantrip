@@ -1,0 +1,61 @@
+# Thopter Architect (2/3, {3}{W}): "Whenever an artifact you control enters, target creature gains flying until end of turn" (CR 603.2,
+# 115.1, 611.2a). Turn 3: Black Lotus (white), Mox Pearl and two Plains pay for the Architect and a Savannah Lions. On turn 5 Sol Ring
+# enters under Bot1's control; Bot1 has two creatures, so the trigger asks for a target and Bot1 targets the Lions. The Lions gain flying
+# and attack for 2 (Bot2 from 20 to 18). The Architect itself does not gain flying.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Thopter Architect
+Savannah Lions
+Sol Ring
+Plains
+Plains x3
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thopter Architect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot1.Battlefield.Thopter Architect.Keywords = (absent)
+[T5 Bot1.Attackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot2.Life = 18
