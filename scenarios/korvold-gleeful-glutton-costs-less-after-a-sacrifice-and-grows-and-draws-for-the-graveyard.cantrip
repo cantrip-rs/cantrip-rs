@@ -1,0 +1,49 @@
+# Korvold, Gleeful Glutton (4/4 flying trample haste, {5}{B}{R}{G}): "this spell costs {1} less for each card type among permanents you've
+# sacrificed this turn" and "whenever Korvold deals combat damage to a player, put X +1/+1 counters on Korvold and draw X cards, where X is
+# the number of permanent types among cards in your graveyard" (CR 601.2f, 701.17, 510.2, 121.1). Bot1 sacrifices Black Lotus (artifact)
+# for black mana before casting Korvold, so the cost is {4}{B}{R}{G} = 7, paid by Black Lotus (3 black), Sapphire (blue, generic), Mox Jet
+# (black), Mox Ruby (red) and Mox Emerald (green). Korvold attacks at once: 4 damage (20 -> 16), then X = 1 (Black Lotus, an artifact card,
+# is the one permanent type in the graveyard): Korvold gets one counter, Bot1 draws one. Hand 1 + 1 = 2; library 13 -> 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Korvold, Gleeful Glutton
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Korvold, Gleeful Glutton.Cast
+Bot1.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Korvold, Gleeful Glutton > Bot2)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12
+Bot1.Battlefield.Korvold, Gleeful Glutton.Counters.PlusOnePlusOne = 1

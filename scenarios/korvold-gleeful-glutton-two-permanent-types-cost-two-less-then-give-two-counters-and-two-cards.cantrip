@@ -1,0 +1,38 @@
+# Korvold, Gleeful Glutton (4/4 flying, trample, haste, {5}{B}{R}{G}). Bot1 sacrifices Black Lotus (an artifact) and Crystal Vein (a
+# land) for mana: two card types among the permanents sacrificed this turn, so Korvold costs {3}{B}{R}{G} (CR 601.2f). Lotus gives
+# {B}{B}{B}, the Vein {C}{C}, Mox Ruby {R} and Mox Emerald {G}: seven mana, of which one is left. Korvold hits Bot2 for 4 (20 -> 16); an
+# artifact card and a land card are in Bot1's graveyard, so X is 2: two counters and two cards (library 13 -> 11).
+
+[Bot1 Deck]
+Black Lotus
+Crystal Vein
+Mox Ruby
+Mox Emerald
+Korvold, Gleeful Glutton
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crystal Vein.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Crystal Vein.Activate(Ability: #2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Graveyard.Count = 2
+Bot1.Hand.Korvold, Gleeful Glutton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Korvold, Gleeful Glutton > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Library.Count = 11
+Bot1.Battlefield.Korvold, Gleeful Glutton.Counters.PlusOnePlusOne = 2
