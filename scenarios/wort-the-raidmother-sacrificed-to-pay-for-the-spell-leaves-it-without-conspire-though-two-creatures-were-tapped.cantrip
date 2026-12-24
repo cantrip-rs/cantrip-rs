@@ -1,0 +1,50 @@
+# Wort, the Raidmother sacrificed to Fling: "that spell won't have conspire at the moment it becomes cast, so conspire won't
+# trigger, even if you tapped two creatures" (ruling 2017-03-14; CR 601.2i, 603.2). The Goblin Warriors are tapped, but only Fling
+# itself goes on the stack and deals Wort's 3 power to Bot2 once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wort, the Raidmother
+Mox Ruby
+Mox Pearl
+Fling
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wort, the Raidmother.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fling.Cast(Bot2)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Sacrifice)
+Bot1.Choose(Wort, the Raidmother)
+Bot1.Choose(Goblin Warrior Token#1; Goblin Warrior Token#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Goblin Warrior Token#1.Tapped = true
+Bot1.Battlefield.Goblin Warrior Token#2.Tapped = true
+Bot1.Battlefield.Count = 4
+Stack.Count = 0

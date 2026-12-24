@@ -1,0 +1,101 @@
+# Wort, the Raidmother ({4}{R/G}{R/G}): "When Wort enters, create two 1/1 red and green Goblin Warrior creature tokens. Each red or
+# green instant or sorcery spell you cast has conspire." (CR 702.78a, 604.1). Bot2's Shock on turn 2 is no spell of Bot1's: Bot2,
+# with two red Kobolds, is asked nothing. On turn 3 Opt is blue: asked nothing. The red Shock is conspired by the two tokens, and
+# its copy hits Bot1. On turn 5 the green Giant Growth on Wort is conspired by them again: Wort is 3+3+3. Crimson Kobolds, a red
+# creature spell, has no conspire.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wort, the Raidmother
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Shock
+Opt
+Crimson Kobolds
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Crimson Kobolds
+Crookshank Kobolds
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wort, the Raidmother.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.Goblin Warrior Token#1.Power = 1
+? Bot1.Battlefield.Goblin Warrior Token#1.Toughness = 1
+? Bot1.Battlefield.Goblin Warrior Token#2.Colors = Green; Red
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Crookshank Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+! Bot2.Modes
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Goblin Warrior Token#1; Goblin Warrior Token#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Hand.Crimson Kobolds.Cast
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Wort, the Raidmother)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Goblin Warrior Token#1; Goblin Warrior Token#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Wort, the Raidmother)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 18
+Bot1.Battlefield.Wort, the Raidmother.Power = 9
+Bot1.Battlefield.Wort, the Raidmother.Tapped = false
+Stack.Count = 0

@@ -1,0 +1,71 @@
+# Sleight of Mind changes "red" to "blue" in Wort, the Raidmother's text (CR 612.1): "Each blue or green instant or sorcery spell
+# you cast has conspire." Shock (red) is asked nothing any more, with two red Goblin Warriors to tap; Opt (blue) is conspired by two
+# blue Hedron Crabs, so Bot1 draws twice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wort, the Raidmother
+Sleight of Mind
+Hedron Crab
+Hedron Crab
+Black Lotus
+Mox Ruby
+Shock
+Opt
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wort, the Raidmother.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Wort, the Raidmother)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Hand.Hedron Crab.Cast
+Bot1.Hand.Hedron Crab.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Library.Count = 20
+Bot1.Hand.Opt.Cast
+Bot1.Modes(Conspire:)
+Bot1.Choose(Hedron Crab#1; Hedron Crab#2)
+? Stack.Count = 2
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 18
+Stack.Count = 0
