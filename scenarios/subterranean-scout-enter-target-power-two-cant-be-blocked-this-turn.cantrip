@@ -1,0 +1,53 @@
+# Subterranean Scout {1}{R} (CR 603.1, 509.1b): "When this creature enters, target creature with power 2 or less can't be blocked this
+# turn." Turn 1: Mox Ruby (R) and Mox Pearl (W) are cast, and Elite Vanguard (power exactly 2) is cast with Pearl's mana. Turn 3: Mox Ruby
+# and Mox Pearl pay {1}{R}, so Scout enters and its trigger targets Elite Vanguard (at the limit, qualifies). A player is refused as target.
+# Vanguard then attacks: Bot2's Memnite and Ornithopter are refused as blockers (the attacker can't be blocked), so Bot2 takes 2.
+
+[Bot1 Deck]
+Subterranean Scout
+Elite Vanguard
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Subterranean Scout.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+! Bot2.Block(Ornithopter > Elite Vanguard)
+! Bot2.Block(Memnite > Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Subterranean Scout.Tapped = false
