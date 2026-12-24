@@ -1,0 +1,8 @@
+{
+  "name": "Razorfin Abolisher",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{U}, {T}: Return target creature with a counter on it to its owner's hand."
+}

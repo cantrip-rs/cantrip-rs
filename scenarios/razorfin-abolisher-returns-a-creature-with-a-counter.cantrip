@@ -1,0 +1,56 @@
+# Razorfin Abolisher's ability targets a creature with a counter on it: on turn 7 an Ingenious Prodigy cast with X=1 gets a +1/+1
+# counter, and the Abolisher returns it to hand for {1}{U} and {T}.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Ingenious Prodigy
+Razorfin Abolisher
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Razorfin Abolisher.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ingenious Prodigy.Cast(X: 1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Razorfin Abolisher.Activate(Bot1.Battlefield.Ingenious Prodigy)
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Razorfin Abolisher
+Bot1.Hand.Count = 5
