@@ -141,7 +141,8 @@ fn answer(g: &RulesGame, asked: &Request, declines: bool) -> Option<Answer> {
         RequestKind::ChooseSubtype { choices, .. } => answers.extend(choices.iter().map(|&s| Answer::Subtype(s))),
         RequestKind::ChooseColors { count, .. } => answers.push(Answer::Colors(Color::ALL[..*count as usize].to_vec())),
         RequestKind::UnlessPays { options, .. } => answers.extend(options.iter().map(|o| Answer::Act(Action::of(o)))),
-        RequestKind::ChooseNumber { most, .. } => answers.extend((0..=*most).rev().map(Answer::Announce)),
+        // The most is always allowed, and "choose a number" has no bound to count down from (Squall, Gunblade Duelist).
+        RequestKind::ChooseNumber { most, .. } => answers.push(Answer::Announce(*most)),
         // Riot's counter, and its haste (CR 702.136a).
         RequestKind::ChooseModes { eligible, count, .. } => {
             let last = eligible.iter().rev().take(usize::from(*count)).rev();
