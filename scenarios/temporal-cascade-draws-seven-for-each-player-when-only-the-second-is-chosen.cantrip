@@ -1,0 +1,38 @@
+# The second mode alone: each player draws seven cards on top of the hand they have, and the graveyards stay.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Black Lotus
+Temporal Cascade
+Island x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Temporal Cascade.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 11
+Bot1.Graveyard = Temporal Cascade; Black Lotus; Black Lotus
+Bot2.Hand.Count = 14
+Bot2.Graveyard = Black Lotus
