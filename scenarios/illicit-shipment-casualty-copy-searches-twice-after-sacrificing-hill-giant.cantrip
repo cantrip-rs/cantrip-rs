@@ -1,0 +1,58 @@
+# Illicit Shipment with casualty 3 (CR 702.153a): Bot1 sacrifices Hill Giant (power 3) as the spell is cast on turn 3. The copy (CR
+# 707.10) resolves first and Bot1 finds Lightning Bolt; the original then finds Black Lotus. Both searches shuffle. The copy is no
+# card: only the original goes to the graveyard, and the Hill Giant is in the graveyard too.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Illicit Shipment
+Hill Giant
+Ornithopter
+Lightning Bolt
+Black Lotus
+Counterspell
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illicit Shipment.Cast
+Bot1.Modes(Casualty 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Black Lotus)
+
+[Expect]
+Bot1.Hand = Black Lotus; Lightning Bolt; Ornithopter
+Bot1.Graveyard = Illicit Shipment; Hill Giant
+Bot1.Library.Count = 2
+Stack.Count = 0

@@ -1,0 +1,51 @@
+# Illicit Shipment with casualty 3 and only Gray Ogre (power 2) on the battlefield: the Ogre is not a legal sacrifice, so casualty
+# is refused (! refusal). The spell resolves once without casualty: one search, Black Lotus to hand, and the Ogre stays.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Illicit Shipment
+Gray Ogre
+Ornithopter
+Lightning Bolt
+Black Lotus
+Counterspell
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illicit Shipment.Cast
+! Bot1.Modes(Casualty 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Black Lotus)
+
+[Expect]
+Bot1.Hand = Black Lotus; Ornithopter
+Bot1.Graveyard = Illicit Shipment
+Bot1.Battlefield = Gray Ogre; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Stack.Count = 0

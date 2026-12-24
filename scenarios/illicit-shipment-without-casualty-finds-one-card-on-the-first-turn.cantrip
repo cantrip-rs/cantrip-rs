@@ -1,0 +1,41 @@
+# Illicit Shipment without casualty (CR 701.23): on turn 1 Bot1 casts it with the Swamp and four Moxes, five mana for {3}{B}{B}.
+# Bot1 searches its library and finds Lightning Bolt: it goes to hand, the library is shuffled, and Black Lotus and Counterspell
+# and Shock stay in the library.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Illicit Shipment
+Ornithopter
+Lightning Bolt
+Black Lotus
+Counterspell
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illicit Shipment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt)
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Ornithopter
+Bot1.Library.Count = 3
+Bot1.Graveyard = Illicit Shipment
+Stack.Count = 0
