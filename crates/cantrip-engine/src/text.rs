@@ -366,7 +366,7 @@ mod tests {
         let (mut out, mut labelled, mut all, mut instructions) = (Vec::new(), 0, 0, 0);
         for def in &crate::cards().cards {
             let mut faces = vec![*def];
-            faces.extend(def.back.into_iter().chain(def.adventure).chain(def.omen).chain(def.prepare));
+            faces.extend(def.back.into_iter().chain(def.flip).chain(def.adventure).chain(def.omen).chain(def.prepare));
             if let Some((left, right)) = def.split {
                 faces.extend([left, right]);
             }
@@ -500,7 +500,7 @@ mod tests {
         let mut out = Vec::new();
         for def in &crate::cards().cards {
             let mut faces = vec![*def];
-            faces.extend(def.back.into_iter().chain(def.adventure).chain(def.omen).chain(def.prepare));
+            faces.extend(def.back.into_iter().chain(def.flip).chain(def.adventure).chain(def.omen).chain(def.prepare));
             if let Some((left, right)) = def.split {
                 faces.extend([left, right]);
             }

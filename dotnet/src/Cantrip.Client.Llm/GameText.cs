@@ -355,7 +355,7 @@ public static class GameText
             TokenCreatedEvent token =>
                 $"{Seat(client, token.Controller)} created a {token.Name} token.",
 
-            TransformedEvent changed => $"{changed.From} transformed into {changed.To}.",
+            TransformedEvent changed => $"{changed.From} became {changed.To}.",
 
             MonarchBecameEvent monarch => $"{Seat(client, monarch.Player)} became the monarch.",
 

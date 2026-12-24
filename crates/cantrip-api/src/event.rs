@@ -516,6 +516,9 @@ pub enum Event {
     /// `player` gave a gift (CR 702.174c) to `to`: an instant or sorcery spell they control whose gift cost was paid
     /// resolved, or the gift triggered ability of a permanent they control resolved.
     GaveGift { player: PlayerId, to: PlayerId, gift: Gift },
+    /// A permanent became flipped (CR 710.4, 110.5): a flip card's has its flipped half's characteristics now. One that enters
+    /// flipped (`Entering::flipped`) records none. No ability triggers on it.
+    Flipped { object: ObjectId },
     /// An Aura or Equipment stopped being attached to `from` (CR 701.3d): moved, unattached, or either one left.
     Unattached { attachment: ObjectId, from: ObjectId,
         /// `from` left the battlefield in this same event, equipped by `attachment` (CR 301.5a), which was an Equipment then:
@@ -1031,6 +1034,7 @@ impl Event {
             Event::PaidToAttack { attacker, tapped, .. } => attacker == object || tapped == object,
             Event::Blocks { blocker, attacker, .. } => blocker == object || attacker == object,
             Event::ClassLevel { object: o, .. }
+            | Event::Flipped { object: o }
             | Event::CountersPut { object: o, .. }
             | Event::CountersRemoved { object: o, .. }
             | Event::Transformed { object: o }
@@ -1217,6 +1221,8 @@ impl EventMask {
     pub const CHOSE: EventMask = EventMask(1 << 83);
     /// Day became night or night became day (CR 732.1a).
     pub const DAY_NIGHT_CHANGED: EventMask = EventMask(1 << 84);
+    /// A permanent became flipped (CR 710.4): recorded only, for the history and the clients.
+    pub const FLIPPED: EventMask = EventMask(1 << 91);
     /// A player clashed (CR 701.30).
     pub const CLASHED: EventMask = EventMask(1 << 85);
     /// A permanent became renowned (CR 702.112a).
@@ -1321,6 +1327,7 @@ impl EventMask {
             Event::Converted { .. } => EventMask::CONVERTED,
             Event::Mutated { .. } => EventMask::MUTATED,
             Event::Melded { .. } => EventMask::MELDED,
+            Event::Flipped { .. } => EventMask::FLIPPED,
             Event::Unattached { .. } => EventMask::UNATTACHED,
             Event::Attached { .. } => EventMask::ATTACHED,
             Event::Tapped { .. } => EventMask::TAPPED,

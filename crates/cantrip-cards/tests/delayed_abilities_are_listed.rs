@@ -49,7 +49,7 @@ fn literal_places(code: &str) -> Vec<usize> {
 /// The definitions a card's `CARD` brings: its faces and halves.
 fn faces(card: &'static CardDef, into: &mut Vec<&'static CardDef>) {
     into.push(card);
-    for face in [card.back, card.adventure, card.omen, card.bestow].into_iter().flatten() {
+    for face in [card.back, card.flip, card.adventure, card.omen, card.bestow].into_iter().flatten() {
         faces(face, into);
     }
     if let Some((left, right)) = card.split {

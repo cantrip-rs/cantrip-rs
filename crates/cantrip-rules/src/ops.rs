@@ -1760,7 +1760,7 @@ fn prepare_own_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     }
     // Most positions have no static ability that could take an entering permanent's abilities: then it has its own. Its
     // own static abilities count among them (a "loses all abilities" or land-type-setting ability it would have there).
-    let own = cx.cards().get(cx.cards().face(cx.s().obj(entering.object).card, entering.transformed));
+    let own = cx.cards().get(cx.cards().half_up(cx.cards().face(cx.s().obj(entering.object).card, entering.transformed), entering.flipped));
     let may_lose = layers::abilities_may_be_lost(cx.cards(), cx.s())
         || own.statics.iter().any(|s| s.loses_all || s.sets_land_subtypes)
         || entering.copy.is_some_and(|c| cx.card(c.card).statics.iter().any(|s| s.loses_all || s.sets_land_subtypes))
@@ -2244,14 +2244,15 @@ fn copy_over(cx: &Cx, entering: &Entering) -> bool {
 
 /// The definition `entering` would have as it enters: its face-down values where it was turned face down before it enters (CR
 /// 708.3), the card a copy effect over it copies, else the face it enters with (a double-faced token's own copy values are
-/// its faces', CR 707.8a).
+/// its faces', CR 707.8a) - and of a flip card's, the flipped half where it enters flipped (CR 710.2, `CardTable::half_up`).
 pub(crate) fn entering_card(cx: &Cx, entering: &Entering) -> CardId {
     let obj = cx.s().obj(entering.object);
-    match (turned_face_down(cx, obj), entering.copy) {
+    let card = match (turned_face_down(cx, obj), entering.copy) {
         (Some(values), _) => values,
         (None, Some(c)) if !obj.own_faces(&c) => c.card,
         _ => cx.cards().face(obj.card, entering.transformed),
-    }
+    };
+    cx.cards().half_up(card, entering.flipped)
 }
 
 /// The face-down values of an object turned face down before it enters the battlefield or is put on the stack (CR 708.3,
@@ -2351,6 +2352,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         attach,
         attach_player,
         transformed,
+        flipped,
         protector,
         riot_haste: haste,
         becomes,
@@ -2396,6 +2398,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     new.tapped = tapped;
     new.copy = copy;
     new.transformed = transformed;
+    new.flipped = flipped;
     new.attached_to = attach;
     new.attached_player = attach_player;
     new.marks.protector = protector;
@@ -2695,6 +2698,7 @@ pub(crate) fn may_differ_there(cx: &Cx, entering: &Entering) -> bool {
         || obj.copy.is_some()
         || obj.bestowed
         || entering.transformed != obj.transformed
+        || entering.flipped != obj.flipped
         || cx.s().effects.iter().any(|e| e.affected == id)
         || cx.cards().get(obj.card).is_room()
 }
@@ -3107,13 +3111,25 @@ pub fn put_onto_battlefield_as(
     if transformed && cx.cards().backs[cx.s().obj(id).card.0 as usize].is_none() {
         return Ok(id);
     }
+    put_one_onto_battlefield(cx, Entering { tapped, counters: entry_counters(with), transformed, ..Entering::new(id, controller) }, reason)
+}
+
+/// Puts one object onto the battlefield flipped (CR 710.2): "return it to the battlefield flipped" (Homura, Human Ascendant).
+/// Flipped is a status any permanent may have (CR 110.5, 110.5b), so a card that is no flip card enters too, as itself: what it
+/// may enter as a copy of can be one (CR 110.5c, 707.3), whose flipped half it then has.
+pub fn put_onto_battlefield_flipped(cx: &mut Cx, id: ObjectId, controller: PlayerId) -> R<ObjectId> {
+    put_one_onto_battlefield(cx, Entering { flipped: true, ..Entering::new(id, controller) }, ZoneReason::Other)
+}
+
+/// Puts the one object `entering` names onto the battlefield as it says it enters.
+fn put_one_onto_battlefield(cx: &mut Cx, mut entering: Entering, reason: ZoneReason) -> R<ObjectId> {
+    let (id, transformed) = (entering.object, entering.transformed);
     cx.one_event(|cx| {
         // It may have left with a player who left the game at one of its questions (CR 800.4a). Nor does one a static ability keeps
         // from entering (CR 101.2, 101.3), nor an instant or sorcery face (CR 304.4, 307.4).
         if !live(cx.s(), id) || crate::static_rules::cant_enter(cx, id) || instant_or_sorcery_entering(cx, id, transformed) {
             return Ok(id);
         }
-        let mut entering = Entering { tapped, counters: entry_counters(with), transformed, ..Entering::new(id, controller) };
         cx.working_out(|cx| prepare_entry(cx, &mut entering))?;
         // Turned over by its own daybound as it would enter (CR 702.145b), it is judged as that face (CR 304.4, 307.4).
         if entering.transformed && !transformed && instant_or_sorcery_entering(cx, id, true) {
@@ -3442,6 +3458,24 @@ fn turn_over_as_told(cx: &mut Cx, id: ObjectId, by: Option<&StackItem>, event: E
         return Ok(false);
     }
     turn_over_recording(cx, id, event)
+}
+
+/// Flips a permanent (CR 710.4: "Flipping a permanent is a one-way process. Once a permanent is flipped, it's impossible for it to
+/// become unflipped"): one that is flipped already stays so, and nothing happens. It is the same object - its counters, damage,
+/// attachments and the effects on it stay as they are - and its timestamp too, which only transforming and converting renew (CR
+/// 613.7g). From now on the layers start from the flipped half (CR 613.1, `CardTable::half_up`), so an essence that is no
+/// creature leaves combat (CR 506.4) and an Aura that can't enchant it falls off (CR 704.5m) as for any other change of
+/// characteristics.
+///
+/// Flipped is a status (CR 110.5), which any permanent can have (CR 110.5b-c): one that is no flip card, or is face down,
+/// keeps it with nothing to show for it until it is one with a flipped half to use. No copiable value either (CR 707.2).
+pub fn flip(cx: &mut Cx, id: ObjectId) {
+    if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) || cx.s().obj(id).flipped {
+        return;
+    }
+    cx.st().update_obj(id, |o| o.flipped = true);
+    note_statics(cx, id);
+    cx.emit(Event::Flipped { object: id });
 }
 
 /// CR 701.27g: "If an activated or triggered ability of a permanent that isn't a delayed triggered ability of that

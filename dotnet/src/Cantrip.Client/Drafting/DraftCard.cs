@@ -227,7 +227,8 @@ public sealed partial class DraftCard
             costs.Add(Symbols(view.ManaCost));
         }
 
-        if (view.OtherFace is { ManaCost.Length: > 0 } other && !other.CardTypes.Contains(CardTypeView.Land))
+        // A flip card's other half has the card's own mana cost (CR 710.1c) and is no second way to cast it.
+        if (view.OtherFace is { ManaCost.Length: > 0 } other && other.ManaCost != view.ManaCost && !other.CardTypes.Contains(CardTypeView.Land))
         {
             costs.Add(Symbols(other.ManaCost));
         }

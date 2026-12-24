@@ -827,6 +827,10 @@ impl StateDump {
                     if obj.transformed {
                         d.set(format!("{key}.Transformed"), true);
                     }
+                    // Flipped (CR 110.5, 710.4), a flip card or not.
+                    if obj.flipped {
+                        d.set(format!("{key}.Flipped"), true);
+                    }
                     // Its mana value (CR 202.3): a Room's unlocked doors' (CR 709.5), a transformed permanent's front face's
                     // (CR 202.3b), 0 for a copy of a back face or a face-down permanent.
                     d.set(format!("{key}.ManaValue"), game.mana_value(id));
@@ -1311,6 +1315,7 @@ const PLAYER_KEYS: &[&str] = &[
 
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.
 const PERMANENT_KEYS: &[&str] = &[
+    "Flipped",
     "Tapped", "Toxic", "Riot", "FaceDown", "FaceDownName", "Token", "Prototyped", "Transformed", "ManaValue", "X", "Doors", "Prepared", "AttachedTo", "Monstrous", "ChosenNames",
     "Solved", "Renowned", "Suspected", "RingBearer", "PairedWith", "Saddled", "Exerted", "GoadedBy", "MustAttack", "CantBeBlocked", "CantBlockAttacker", "BlockRestriction", "DoesntUntap", "LastingRules", "ChosenPlayer", "ChosenOption", "ChosenNumber", "ChosenObject",
     "ProtectionFromMulticolored",

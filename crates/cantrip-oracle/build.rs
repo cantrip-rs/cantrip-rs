@@ -175,6 +175,18 @@ fn main() {
                 emit(&mut out, &back_const, &back_fields);
             }
         }
+        // A flip card's flipped half (CR 710.1b) is a constant of its own too, which the card refers to. Its color and mana
+        // cost are the card's (CR 710.1c), so it takes them from it and may name none.
+        if let Some(flip) = card.get("flip").and_then(Value::as_object) {
+            assert!(!flip.contains_key("manaCost") && !flip.contains_key("colorIndicator"), "{source}: a flipped half has the card's own mana cost and colors (CR 710.1c)");
+            let flip_const = ident(&str_of(flip, "name"));
+            if names.insert(flip_const.clone()) {
+                let mut half = pick(card, &["manaCost", "colorIndicator"]);
+                half.extend(flip.clone());
+                let half_fields = face_fields(&half, true, source, &known).unwrap_or_else(|e| panic!("{source}: flipped half: {e}"));
+                emit(&mut out, &flip_const, &half_fields);
+            }
+        }
         // The meld card of a meld pair (CR 713.1) is a constant of its own, which both cards of the pair refer to. Each
         // card of the pair carries it, and the two copies must agree: a copy that differs would be silently unread.
         if let Some(into) = card.get("meld").and_then(|m| m.get("into")).and_then(Value::as_object) {
@@ -379,7 +391,7 @@ fn is_plain(card: &Card) -> bool {
     if card.get("part") == Some(&Value::Bool(true)) {
         return true;
     }
-    if ["backFace", "meld", "adventure", "omen", "prepare", "halves", "split", "prototype"].iter().any(|k| card.contains_key(*k)) {
+    if ["backFace", "flip", "meld", "adventure", "omen", "prepare", "halves", "split", "prototype"].iter().any(|k| card.contains_key(*k)) {
         return false;
     }
     without_reminder(&str_of(card, "oracleText")).split('\n').filter(|l| !l.trim().is_empty()).all(|line| {
@@ -581,6 +593,9 @@ fn face_fields(card: &Card, is_back: bool, source: &str, known: &HashSet<String>
             }
         }
     }
+    if !is_back && let Some(flip) = card.get("flip").and_then(Value::as_object) {
+        fields.push(format!("    flip: Some(&{}),", ident(&str_of(flip, "name"))));
+    }
     if !is_back && let Some(meld) = card.get("meld").and_then(Value::as_object) {
         let with = meld.get("with").and_then(Value::as_str).unwrap_or_else(|| panic!("{source}: meld names the card it melds with"));
         let into = meld.get("into").and_then(Value::as_object).unwrap_or_else(|| panic!("{source}: meld gives the meld card it melds into"));
@@ -716,7 +731,7 @@ fn color_identity(card: &Card) -> u32 {
             }
         }
     }
-    for key in ["backFace", "adventure", "omen", "prototype"] {
+    for key in ["backFace", "flip", "adventure", "omen", "prototype"] {
         if let Some(face) = card.get(key).and_then(Value::as_object) { colors |= color_identity(face); }
     }
     for face in card.get("halves").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_object) {

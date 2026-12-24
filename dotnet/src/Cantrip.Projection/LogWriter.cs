@@ -76,7 +76,8 @@ public static class LogWriter
 
             DamageMarkedEvent damage => $"{Card(damage.Object)} is dealt {damage.Amount} damage.",
 
-            TransformedEvent transformed => $"{Card(transformed.Object, transformed.From)} transforms into {Card(transformed.Object, transformed.To)}.",
+            // A double-faced permanent that transformed and a flip card that flipped (CR 701.27a, 710.4) both arrive here.
+            TransformedEvent transformed => $"{Card(transformed.Object, transformed.From)} becomes {Card(transformed.Object, transformed.To)}.",
 
             // Named after whoever controls it, which the view still carries. A permanent that has already left the
             // view has no controller to name, so it falls back to the passive form.
