@@ -46,7 +46,7 @@ pub fn card(name: &str) -> Option<CardId> {
 }
 
 /// Whether definition `i` of `table` is a card a deck may hold (CR 100.2a): a card's own definition, or a double-faced card's
-/// back face (the card, front face up: `fronts`). Never a token's or an emblem's (CR 201.4, 111.4), a dungeon (CR 309.2), a
+/// back face or a flip card's flipped half (the card, front face up: `fronts`). Never a token's or an emblem's (CR 201.4, 111.4), a dungeon (CR 309.2), a
 /// prototyped or a mutating face, each its card's own name after it (CR 719.3b, 702.140a), or a part printed on another
 /// card that is no card by itself (`CardTable::part_of`). The one reading of it: `decklist_card`'s, and what an AI world
 /// deals an unseen card as.
@@ -60,6 +60,7 @@ pub fn deck_card(table: &CardTable, i: usize) -> bool {
 /// (`cantrip_script::select`). A deck holds cards (CR 100.2a), so a name deals the card that has it:
 /// - a card's name, ignoring case;
 /// - either face's name for a double-faced card (CR 711.1), which deals the card, front face up;
+/// - either half's name for a flip card (CR 710.5 lets a player choose either), which deals the card;
 /// - either half's name for a split card, which has both names (CR 709.4a): the card, as its whole name does.
 ///
 /// Refused, with what it is and what to list instead: a name only a token or an emblem has (CR 201.4, 111.4); a dungeon
@@ -575,9 +576,10 @@ mod tests {
             assert_eq!(def.split.is_some(), has("halves"), "{front}: the halves");
             assert_eq!(def.meld.is_some(), has("meld"), "{front}: the meld pair");
             assert_eq!(table.backs[id.0 as usize].is_some(), has("backFace"), "{front}: the back face");
-            // Every other name it prints: a back face or a half deals it; a part that no card is named deals nothing.
+            assert_eq!(table.flips[id.0 as usize].is_some(), has("flip"), "{front}: the flipped half");
+            // Every other name it prints: a back face, a flipped half or a half deals it; a part that no card is named deals nothing.
             let half_names = card.get("halves").and_then(|h| h.as_array()).into_iter().flatten().filter_map(name_of);
-            for name in card.get("backFace").and_then(name_of).into_iter().chain(half_names) {
+            for name in card.get("backFace").and_then(name_of).into_iter().chain(card.get("flip").and_then(name_of)).chain(half_names) {
                 assert_eq!(decklist_card(table, &name), Ok(id), "{name} names {front}");
             }
             let inset = ["adventure", "omen", "prepare"].into_iter().filter_map(|k| card.get(k).and_then(name_of));

@@ -92,6 +92,19 @@ public sealed class CardOracleTests
     }
 
     [Fact]
+    public void A_flip_cards_other_face_is_its_flipped_half_in_the_cards_own_color()
+    {
+        ObjectView upright = Oracle("""
+            { "name": "Upright", "manaCost": "{1}{B}", "type": "Creature — Rat", "power": 1, "toughness": 1,
+              "flip": { "name": "Flipped", "type": "Legendary Enchantment", "oracleText": "Text." } }
+            """).Oracle(new CardId("Upright"))!;
+
+        Assert.Equal("Flipped", upright.OtherFace!.Name);
+        Assert.Equal([ColorView.Black], upright.OtherFace.Colors);
+        Assert.Equal(2, upright.OtherFace.ManaValue);
+    }
+
+    [Fact]
     public void The_other_face_the_halves_and_the_loyalty_go_with_the_card()
     {
         CardOracle oracle = Oracle(

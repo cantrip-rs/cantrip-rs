@@ -761,6 +761,8 @@ pub trait Query {
             Some(c) if obj.own_faces(&c) => (Copiable { card: self.chars(id).card, ..c }, false),
             Some(c) if self.cast_as_a_door(obj, &c) => (Copiable { card: obj.card, ..c }, false),
             Some(c) => (c, true),
+            // Flipped is a status, no copiable value (CR 110.5, 707.2): a flipped permanent's are the whole flip card's.
+            None if obj.flipped => (Copiable::of(self.card_table().unflipped(self.chars(id).card)), false),
             None => (Copiable::of(self.chars(id).card), false),
         };
         // A copy effect that didn't copy color left the colors beneath it (CR 707.9c): a copy of this copies the colors that
@@ -770,7 +772,10 @@ pub trait Query {
         // type the copy's own exception adds: left behind here, on each face by itself where they are its faces' (CR 707.8a).
         let values = match front.filter(|_| !copied).map(|front| self.card(front)) {
             Some(front) => settled_subtypes(values, &[front, front.back.unwrap_or(front)]),
-            None => settled_subtypes(values, &[self.card(values.card)]),
+            None => {
+                let card = self.card(values.card);
+                settled_subtypes(values, &[card, card.flip.unwrap_or(card)])
+            }
         };
         let values = values.from_faces(front, obj.transformed);
         if front.is_some() && copied { values.over_both_faces() } else { values }
@@ -1852,6 +1857,14 @@ pub trait Game: Query {
     /// "meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking" (Mishra, Claimed by Gix), whose controller has
     /// chosen what it attacks. Outside combat, or with nothing to attack (`Target::None`), it is only tapped.
     fn meld_attacking(&mut self, first: ObjectId, second: ObjectId, controller: PlayerId, defender: Target) -> Result<Option<ObjectId>, Suspend>;
+    /// Flips a permanent (CR 710.1b, 710.4): from now on it is flipped, and a flip card, or a copy of one, has its alternative
+    /// name, type line, rules text, power and toughness. It stays the same object, with its counters, its damage and what is
+    /// attached to it, and keeps its timestamp. Nothing if it isn't on the battlefield (CR 110.5d) or is flipped already: it never
+    /// becomes unflipped.
+    fn flip(&mut self, permanent: ObjectId);
+    /// Puts an object onto the battlefield flipped (CR 110.5b, 710.2): Homura, Human Ascendant's "return it to the battlefield
+    /// flipped". What is no flip card enters all the same, as itself.
+    fn put_onto_battlefield_flipped(&mut self, object: ObjectId, controller: PlayerId) -> Result<ObjectId, Suspend>;
     /// Transforms a permanent (CR 701.27a): the other face is up. It stays the same object (CR 712.15). Nothing if it is not
     /// a double-faced permanent on the battlefield (CR 701.27d). The face it turns over to applies its "as this transforms"
     /// ability as it does (CR 701.27i, `CardDef::as_transforms`), which may ask a question.

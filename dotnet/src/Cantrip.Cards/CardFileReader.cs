@@ -170,6 +170,7 @@ public static class CardFileReader
             ColorIndicator = colorIndicator,
             OracleText = Text(entry, "oracleText") ?? string.Empty,
             BackFace = Face(entry, "backFace", id, problems),
+            Flip = Flipped(Face(entry, "flip", id, problems), cost, colorIndicator),
             BackFacePlayableAsLand = entry.TryGetProperty("backFacePlayableAsLand", out JsonElement land) && land.ValueKind == JsonValueKind.True,
             Adventure = Face(entry, "adventure", id, problems),
             Omen = Face(entry, "omen", id, problems),
@@ -181,6 +182,18 @@ public static class CardFileReader
 
     private static CardDefinition? Face(JsonElement entry, string key, CardId id, List<string> problems) =>
         Property(entry, key) is { ValueKind: JsonValueKind.Object } face ? Build(face, id, problems) : null;
+
+    /// <summary>The flipped half of a flip card, with the card's own mana cost and color, which flipping keeps (CR 710.1c).</summary>
+    private static CardDefinition? Flipped(CardDefinition? half, ManaCost cost, List<ManaColor> colorIndicator)
+    {
+        if (half is not null)
+        {
+            half.ManaCost = cost;
+            half.ColorIndicator = colorIndicator;
+        }
+
+        return half;
+    }
 
     private static JsonElement? Property(JsonElement entry, string key)
     {

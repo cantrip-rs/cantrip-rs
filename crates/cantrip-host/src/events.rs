@@ -21,6 +21,7 @@
 //! | `CountersPut` (every kind, by its name)           | `CountersPutEvent`                                  |
 //! | `Transformed`, `Converted`                        | `TransformedEvent`                                  |
 //! | a new activated/triggered item on the stack       | `AbilityActivatedEvent`                             |
+//! | `Flipped` (of a flip card)                        | `TransformedEvent`                                  |
 //! | an ability item gone from the stack               | `AbilityResolvedEvent`                              |
 //! | a player's `lost`, the outcome                    | `PlayerLostEvent`, `GameEndedEvent`                 |
 //! | monarch, extra turns                              | `MonarchBecameEvent`, `ExtraTurnAddedEvent`         |
@@ -234,6 +235,15 @@ impl Tracker {
                 let up = game.state.obj(object).transformed;
                 let (from, to) = if up { (front, back) } else { (back, front) };
                 out.push(Proto::Transformed { object, from, to });
+            }
+            // A flip card's permanent is its flipped half from now on (CR 710.4): from one name to the other, as a transforming one. One
+            // with no flipped half to show, a face-down one's included (CR 708.2), changed in nothing a player sees.
+            Event::Flipped { object } => {
+                let half = game.cards.current(game.state.obj(object));
+                let whole = game.cards.unflipped(half);
+                if whole != half {
+                    out.push(Proto::Transformed { object, from: game.cards.get(whole).name.to_string(), to: game.cards.get(half).name.to_string() });
+                }
             }
             Event::DieRolled { player, sides, result, .. } => {
                 out.push(Proto::Die { player, sides: i32::from(sides), result: i32::from(result) });

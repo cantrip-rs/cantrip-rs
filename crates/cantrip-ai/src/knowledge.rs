@@ -303,7 +303,7 @@ impl Knowledge {
     }
 }
 
-/// A card by its front face: either face of a double-faced card names it.
+/// A card by its front face: either face of a double-faced card names it, and either half of a flip card.
 pub(crate) fn front(game: &Game, card: CardId) -> CardId {
     game.cards.fronts.get(card.0 as usize).copied().flatten().unwrap_or(card)
 }

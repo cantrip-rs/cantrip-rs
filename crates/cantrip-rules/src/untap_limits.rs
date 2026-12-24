@@ -4,21 +4,19 @@ use crate::{Cx, R};
 
 /// Only live source texts are visited, including copy/component links. An empty
 /// rule list never asks characteristics or allocates on behalf of this feature.
-fn rules<'a>(q: &'a dyn Query, cards: Option<&'a CardTable>, player: PlayerId) -> impl Iterator<Item = (Asker, &'static UntapLimit)> + 'a {
+fn rules<'a>(q: &'a dyn Query, player: PlayerId) -> impl Iterator<Item = (Asker, &'static UntapLimit)> + 'a {
     q.state().battlefield().iter().flat_map(move |&source| {
         let obj = q.state().obj(source);
-        // Validation has only Query; the ordinary untap walk uses its table and
-        // avoids computing characteristics in games with no limit sources.
-        let current = cards.map_or_else(|| q.chars(source).card, |cards| cards.current(obj));
+        let cards = q.card_table();
+        let current = cards.current(obj);
         let components = match obj.copy {
             Some(ref c) if c.merged != 0 && obj.marks.face_down_as.is_none() => q.state().merged_sources(c).len(),
             _ => 0,
         };
-        // A Room's unlocked doors follow its own card (`CardTable::texts`); validation, with no table, reads none, as
-        // `CardDef::door_unsupported` refuses a door with an untap limit.
-        let doors = cards.map_or([None, None], |cards| cards.unlocked_door_ids(obj, current));
+        // A Room's unlocked doors follow its own card (`CardTable::texts`).
+        let doors = cards.unlocked_door_ids(obj, current);
         let first = 1 + doors.iter().flatten().count();
-        CardTable::texts_with_doors(q.state(), obj, current, doors).enumerate().flat_map(move |(i, card)| {
+        cards.texts_of(q.state(), obj, current).enumerate().flat_map(move |(i, card)| {
             let by = (i >= first && i < first + components).then(|| {
                 let text = q.linked_card(card);
                 Linked { object: source, text, acquired: q.state().copy_acquired(source, text) }
@@ -37,7 +35,7 @@ fn rules<'a>(q: &'a dyn Query, cards: Option<&'a CardTable>, player: PlayerId) -
 /// choosing that animated land may preclude both another land and another creature.
 fn allowed(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     let mut result = Verdict { complete: true, addable: Bits::new(choice.candidates.len(), true) };
-    for (asker, rule) in rules(q, None, choice.chooser) {
+    for (asker, rule) in rules(q, choice.chooser) {
         let matches = |id| (rule.permanents)(q, &asker, id);
         let n = choice.selected.iter().filter(|&&id| matches(id)).count();
         result.complete &= n as u64 <= u64::from(rule.amount);
@@ -53,7 +51,7 @@ const LIMITS: &[Part] = &[cantrip_api::select::part(&(allowed as SelectFn), 0, "
 
 /// `untapping` cut to what the limits allow, as `player` chooses.
 pub(crate) fn restrict(cx: &mut Cx, player: PlayerId, untapping: &mut Vec<ObjectId>) -> R<()> {
-    let limits: Vec<_> = rules(cx, Some(cx.cards()), player).collect();
+    let limits: Vec<_> = rules(cx, player).collect();
     if limits.is_empty() { return Ok(()) }
     // Impossible untaps cannot consume a quota; a stun replacement, by contrast,
     // still replaces one of the chosen untaps and therefore consumes its slot.

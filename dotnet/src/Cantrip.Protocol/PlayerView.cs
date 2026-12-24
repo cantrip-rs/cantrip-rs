@@ -474,8 +474,8 @@ public sealed class ObjectView
     public int Band { get; set; }
 
     /// <summary>
-    /// For a double-faced card, the face that is not up, exactly as it is printed (CR 712.2); null for a card with one
-    /// face and for anything the viewer may not identify.
+    /// For a double-faced card, the face that is not up, exactly as it is printed (CR 712.2), and for a flip card the half
+    /// it is not using (CR 710.1); null for a card with one face and for anything the viewer may not identify.
     /// <para>
     /// Both faces of a double-faced card are printed on it and both are public, so a player may read the one facing
     /// away whenever they may read the card at all. The client holds a card up to be read; with only the face that is

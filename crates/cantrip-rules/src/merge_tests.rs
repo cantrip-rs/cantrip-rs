@@ -171,6 +171,29 @@ static WOLF_FRONT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A flip card: a 1/2 with reach, its flipped half a 4/6 with flying (CR 710.1).
+static FLIP: CardDef = CardDef {
+    name: "Mutate Test Monk",
+    cost: mana("{G}"),
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Elf]),
+    keywords: Keywords::of(&[Keyword::Reach]),
+    power: Some(1),
+    toughness: Some(2),
+    flip: Some(&FLIPPED),
+    ..CardDef::BLANK
+};
+static FLIPPED: CardDef = CardDef {
+    name: "Mutate Test Saint",
+    cost: mana("{G}"),
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Elf]),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    power: Some(4),
+    toughness: Some(6),
+    ..CardDef::BLANK
+};
+
 /// A double-faced card with a keyword of its own on each face: a 1/1 with reach, its back a 3/3 with flying.
 static MOTH_FRONT: CardDef = CardDef {
     name: "Mutate Test Larva",
@@ -337,7 +360,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 
 /// Your main phase with priority and an empty stack, every answer round-tripped through the game-log tree (`Game::verify`).
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &SOLDIER, &BEAST, &ELK, &CAT, &WOLF_FRONT, &MOTH_FRONT, &TUCK,&TUCK_BOTTOM, &VOID, &REST, &SQUELCHER, &KEEPER, &TOLL_TOAD, &TAXER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &SOLDIER, &BEAST, &ELK, &CAT, &WOLF_FRONT, &MOTH_FRONT, &FLIP, &TUCK,&TUCK_BOTTOM, &VOID, &REST, &SQUELCHER, &KEEPER, &TOLL_TOAD, &TAXER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -802,6 +825,41 @@ fn transforming_a_merged_permanent_turns_its_double_faced_component() {
     assert!(c.has(Keyword::Trample));
     let values = cantrip_api::Query::copiable_values(&g, pup);
     assert_eq!(values.faces(), None, "a copy of it is single-faced (CR 731.2i)");
+}
+
+/// CR 731.2h: "If a merged permanent contains a flip card, that component's alternative characteristics are used instead of its
+/// normal characteristics if the merged permanent is flipped", whichever component it is, and whether it flips before it
+/// merges or after. A copy of it is unflipped, and has the normal half (CR 110.5, 707.2).
+#[test]
+fn a_flipped_merged_permanent_uses_its_flip_cards_flipped_half() {
+    for (on_top, before) in [(false, false), (false, true), (true, false), (true, true)] {
+        let mut g = game();
+        let monk = put(&mut g, &FLIP, YOU, Zone::BATTLEFIELD);
+        let beast = put(&mut g, &BEAST, YOU, Zone::hand(YOU));
+        add(&mut g, Mana::G, 2);
+        if before {
+            crate::ops::flip(&mut cx(&mut g), monk);
+        }
+        cast_mutating(&mut g, beast, monk);
+        resolve_all(&mut g, on_top);
+        let up = |g: &Game, id: ObjectId| {
+            let c = g.chars(id);
+            assert!(c.has(Keyword::Trample), "the Beast's");
+            (c.name, c.power, c.has(Keyword::Reach), c.has(Keyword::Flying))
+        };
+        let top = |half: &CardDef| if on_top { (BEAST.name, Some(5)) } else { (half.name, half.power) };
+        if !before {
+            let (name, power) = top(&FLIP);
+            assert_eq!(up(&g, monk), (name, power, true, false));
+            crate::ops::flip(&mut cx(&mut g), monk);
+        }
+        let (name, power) = top(&FLIPPED);
+        assert_eq!(up(&g, monk), (name, power, false, true));
+        let values = cantrip_api::Query::copiable_values(&g, monk);
+        let copy = crate::ops::create_token_copies(&mut cx(&mut g), values, YOU, 1).expect("nothing is asked")[0];
+        let (name, power) = top(&FLIP);
+        assert_eq!(up(&g, copy), (name, power, true, false));
+    }
 }
 
 /// CR 731.2a, 731.2i, 707.8a: merged under, or over, a double-faced token with exceptions of its own and its back face up, the

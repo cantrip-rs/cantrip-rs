@@ -75,6 +75,12 @@ public sealed class CardDefinition
     /// </summary>
     public CardDefinition? BackFace;
 
+    /// <summary>
+    /// The flipped half of a flip card (CR 710.1a), printed upside down on the same face and written as a card of its own
+    /// under the same id, or null. It has the card's mana cost and colors (CR 710.1c), which the file does not repeat.
+    /// </summary>
+    public CardDefinition? Flip;
+
     /// <summary>A modal double-faced card whose land back face may be played (CR 712.9).</summary>
     public bool BackFacePlayableAsLand;
 

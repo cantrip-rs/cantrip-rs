@@ -62,6 +62,23 @@ public sealed class CardFileReaderTests
         Assert.Equal([ManaColor.White], card.BackFace.ColorIndicator);
     }
 
+    [Fact]
+    public void A_flip_card_has_its_flipped_half_with_its_own_cost()
+    {
+        CardDefinition card = CardFileReader.Load("""
+            {
+              "name": "Upright", "manaCost": "{1}{B}", "type": "Creature — Rat", "power": 1, "toughness": 1,
+              "flip": { "name": "Flipped", "type": "Legendary Enchantment", "oracleText": "Text." }
+            }
+            """);
+
+        Assert.NotNull(card.Flip);
+        Assert.Null(card.BackFace);
+        Assert.Equal(new CardId("Upright"), card.Flip!.Id);
+        Assert.Equal("Flipped", card.Flip.Name);
+        Assert.Equal(2, card.Flip.ManaCost.ManaValue);
+    }
+
     [Theory]
     [InlineData("""{ "manaCost": "{G}", "type": "Instant" }""")]
     [InlineData("""{ "name": "X", "manaCost": "{G", "type": "Instant" }""")]
