@@ -1,0 +1,120 @@
+//! CR 606.3, 611.2c: `EffectKind::LoyaltyTwice`, "you may activate the loyalty abilities of planeswalkers you control twice this
+//! turn rather than only once" (Urza Assembles the Titans), on test-only cards.
+use super::*;
+use crate::actions::priority_options;
+use crate::activate::activate;
+use crate::Game as RulesGame;
+use cantrip_state::{Frame, FrameKind};
+use std::sync::OnceLock;
+
+const YOU: PlayerId = PlayerId(0);
+const THEM: PlayerId = PlayerId(1);
+
+fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
+    Ok(())
+}
+
+static WALKER: CardDef = CardDef {
+    name: "Loyalty twice probe",
+    types: TypeSet::of(&[CardType::Planeswalker]),
+    abilities: &[ability(loyalty(1), nothing, "+1: Nothing.")],
+    ..CardDef::BLANK
+};
+
+fn board() -> RulesGame {
+    static TABLE: OnceLock<CardTable> = OnceLock::new();
+    let cards = TABLE.get_or_init(|| CardTable::new([&WALKER]));
+    let mut g = RulesGame::new(cards, &crate::Setup { decks: vec![vec![cards.id_of(&WALKER); 20]; 2], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    your_turn(&mut g, 1);
+    g
+}
+
+fn your_turn(g: &mut RulesGame, number: u32) {
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.number = number;
+        t.set_step(Step::PostcombatMain);
+    });
+    g.state.update_player(YOU, |p| p.turn_began = number);
+}
+
+fn walker(g: &mut RulesGame) -> ObjectId {
+    let id = g.state.push_obj(Obj::new(g.cards.id_of(&WALKER), YOU, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    crate::counters::put(&mut cx(g), id, CounterKind::Loyalty, 3, YOU, crate::counters::How::Effect);
+    id
+}
+
+fn cx(g: &mut RulesGame) -> Cx<'_> {
+    Cx { g, frame: 0, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
+}
+
+fn grant(g: &mut RulesGame, player: PlayerId, source: ObjectId) {
+    cantrip_api::Game::add_player_effect(&mut cx(g), player, source, EffectKind::LoyaltyTwice, Duration::EndOfTurn);
+}
+
+/// How many times in a row the walker's ability is offered and activated, each activation leaving the stack at once.
+fn activations(g: &mut RulesGame, walker: ObjectId) -> usize {
+    (0..5)
+        .take_while(|_| {
+            if !priority_options(&mut cx(g), YOU).into_iter().any(|o| o.source == Some(walker) && o.index == 0) {
+                return false;
+            }
+            let ability = g.chars(walker).abilities().next().expect("the ability");
+            activate(&mut cx(g), YOU, walker, ability, 0, &[], None, None, None).expect("an offered ability is activated");
+            while g.state.stack_pop().is_some() {}
+            true
+        })
+        .count()
+}
+
+#[test]
+fn once_without_the_effect_and_twice_with_it() {
+    let mut g = board();
+    let (first, second) = (walker(&mut g), walker(&mut g));
+    assert_eq!(activations(&mut g, first), 1);
+    grant(&mut g, YOU, first);
+    assert_eq!(activations(&mut g, first), 1, "one was used before the effect began");
+    assert_eq!(activations(&mut g, second), 2, "each planeswalker has two of its own");
+}
+
+#[test]
+fn two_such_effects_still_allow_only_two() {
+    let mut g = board();
+    let id = walker(&mut g);
+    grant(&mut g, YOU, id);
+    grant(&mut g, YOU, id);
+    assert_eq!(activations(&mut g, id), 2);
+}
+
+#[test]
+fn a_planeswalker_that_arrives_after_the_effect_began_has_two() {
+    let mut g = board();
+    let source = walker(&mut g);
+    grant(&mut g, YOU, source);
+    cx(&mut g).st().zone_remove(Zone::BATTLEFIELD, source);
+    let later = walker(&mut g);
+    assert_eq!(activations(&mut g, later), 2);
+}
+
+#[test]
+fn an_opponents_effect_allows_you_nothing() {
+    let mut g = board();
+    let id = walker(&mut g);
+    grant(&mut g, THEM, id);
+    assert_eq!(activations(&mut g, id), 1);
+}
+
+#[test]
+fn additional_activations_are_counted_on_top_of_the_two() {
+    let mut g = board();
+    let id = walker(&mut g);
+    grant(&mut g, YOU, id);
+    cantrip_api::Game::allow_extra_loyalty_activations(&mut cx(&mut g), id, 2);
+    assert_eq!(activations(&mut g, id), 4);
+}
