@@ -1,0 +1,11 @@
+{
+  "name": "Rapacious One",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nWhenever this creature deals combat damage to a player, create that many 0/1 colorless Eldrazi Spawn creature tokens. They have \"Sacrifice this token: Add {C}.\"",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,42 @@
+# Rapacious One: "Whenever this creature deals combat damage to a player, create that many 0/1 colorless Eldrazi Spawn creature tokens."
+# Bot1 casts Rapacious One on turn 1 with six Gleemoxen, one red and five of any colour: {5}{R} exactly, so the pool is empty after
+# the cast. On turn 3 it attacks Bot2, who has no creatures, and deals 5 combat damage: Bot2 goes to 15 and Bot1 gets five 0/1 Spawns.
+
+[Bot1 Deck]
+Gleemox x6
+Rapacious One
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Rapacious One.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rapacious One > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Count = 12
+Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token#5.Colors = (absent)
