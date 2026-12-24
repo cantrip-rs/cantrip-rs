@@ -1,0 +1,43 @@
+# Academy Raider: the same turn-3 hit as the first scenario, but the "you may discard a card" is declined. Nothing is discarded
+# and so nothing is drawn: "If you do" is whether the player chose to discard (CR 118.12, 701.9). Choosing no card
+# (`Bot1.Choose()`) is the decline, and Bot2 takes 1.
+# Hand: 4 after the turn-3 draw, unchanged by the declined trigger.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Academy Raider
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Academy Raider > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
