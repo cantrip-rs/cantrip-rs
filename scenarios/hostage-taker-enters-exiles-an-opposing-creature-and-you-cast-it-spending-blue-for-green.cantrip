@@ -1,0 +1,82 @@
+# Hostage Taker: "When this creature enters, exile another target creature or artifact until this creature leaves the battlefield.
+# You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell" (CR 610.3, 400.7).
+# Bot1 has no artifact or creature besides Hostage Taker, so the only target is Bot2's Grizzly Bears. Bot2 plays Forest on turn 2
+# and casts Grizzly Bears on turn 4 with two Forests. Bot1 casts Hostage Taker on turn 7 with its four lands (Island, Swamp, Island,
+# Swamp) and exiles Grizzly Bears; on turn 9 it casts the Bears from exile for {1}{G} with an Island and a Swamp: the green is
+# paid with Blue mana, and the generic with Black. Bot2 is left with two Forests and no creature.
+
+[Bot1 Deck]
+Island
+Swamp
+Island
+Swamp
+Swamp
+Swamp
+Swamp
+Hostage Taker
+Island x2
+Swamp x10
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hostage Taker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Forest; Forest
+Bot1.Battlefield.Hostage Taker.Power = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2

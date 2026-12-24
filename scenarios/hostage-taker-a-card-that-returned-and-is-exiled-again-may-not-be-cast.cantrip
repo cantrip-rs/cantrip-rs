@@ -1,0 +1,56 @@
+# Hostage Taker: "You may cast that card for as long as it remains exiled." Bot1 exiles Bot2's Memnite on turn 3. On turn 4
+# Bot2's Swords to Plowshares exiles Hostage Taker, and Memnite returns as a new object (CR 610.3, 400.7). On turn 5 Bot1 exiles
+# it once more, with its own Swords to Plowshares: the permission was about the card as it was exiled the first time, so the
+# cast is refused, though Memnite costs {0}.
+
+[Bot1 Deck]
+Gleemox x5
+Hostage Taker
+Swords to Plowshares
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Swords to Plowshares
+Plains x28
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hostage Taker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Hostage Taker)
+Bot2.Pass
+Bot1.Pass
+? Exile = Hostage Taker
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Hostage Taker; Memnite
+! Bot1.Exile.Memnite.Cast
+
+[Expect]
+Exile = Hostage Taker; Memnite

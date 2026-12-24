@@ -1,0 +1,66 @@
+# Hostage Taker: "Another target creature or artifact" (CR 115.1) and "until this creature leaves the battlefield" (CR 610.3). Bot2's
+# Sol Ring is an artifact that is not a creature, and it is the only legal artifact or creature other than Bot1's own Gleemox and
+# Hostage Taker itself. Bot1 refuses Hostage Taker as the target, then targets Sol Ring. Sol Ring is exiled and Bot1 may cast it.
+# On turn 4 Bot2 casts Swords to Plowshares on Hostage Taker; it leaves, Sol Ring returns to the battlefield, and Bot1 gains 2 life
+# (Swords gives its controller life equal to the creature's power, 2). Swords exiles Hostage Taker, so only Hostage Taker is in exile after Sol Ring returns.
+
+[Bot1 Deck]
+Gleemox x7
+Hostage Taker
+Swamp x20
+
+[Bot2 Deck]
+Sol Ring
+Swords to Plowshares
+Plains x28
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hostage Taker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Hostage Taker)
+Bot1.Target(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Hostage Taker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Exile = Hostage Taker
+
+[Expect]
+Exile = Hostage Taker
+Bot1.Life = 22
