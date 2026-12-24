@@ -1,0 +1,49 @@
+# Goblin Researcher attacks on turn 3 and Bot2 kills it with Lightning Bolt before damage. It is still a turn Bot1 attacked
+# with it, so Bot1 plays the exiled Island after combat.
+
+[Bot1 Deck]
+Goblin Researcher
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Researcher > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Goblin Researcher)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Exile.Island.Play
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Goblin Researcher
+Bot1.Battlefield.Island.Tapped = false
+Exile.Count = 0

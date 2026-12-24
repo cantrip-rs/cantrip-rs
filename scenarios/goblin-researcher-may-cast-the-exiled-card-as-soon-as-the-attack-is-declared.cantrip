@@ -1,0 +1,49 @@
+# Goblin Researcher: "During any turn you attacked with this creature, you may play that card." On turn 3 the exiled
+# Lightning Bolt is refused before combat; once the Researcher is declared as an attacker, Bot1 casts the Bolt in the
+# declare attackers step.
+
+[Bot1 Deck]
+Goblin Researcher
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Lightning Bolt
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Researcher > Bot2)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Exile.Count = 0
