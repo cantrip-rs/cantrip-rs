@@ -1,0 +1,32 @@
+# Mental Vapors makes the target player discard a card, then is encoded on a creature the caster controls (CR 701.9a, 702.99a).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Mental Vapors
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mental Vapors.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Exile = Mental Vapors
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 6
+Bot1.Graveyard.Count = 1
