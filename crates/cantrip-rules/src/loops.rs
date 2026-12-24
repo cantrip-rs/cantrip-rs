@@ -367,6 +367,7 @@ impl Hash for Name<'_> {
             o.entered_with = None;
             o.prepared_from = None;
             o.exiled = None;
+            o.copy = o.copy.map(|c| c.source_named().map_or(c, |_| c.naming_source(ObjectId::NONE)));
             o.marks.choices = o.marks.choices.without_objects();
             if let Some(phased) = &mut o.marks.phased { phased.last_known = 0; }
             // Combat relationships in an LKI row are immutable historical records. Their query notes a read of
@@ -514,6 +515,7 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
                 o.entered_with.map(|id| canon.id(id)),
                 o.prepared_from.map(|id| canon.id(id)),
                 o.exiled.map(|e| (canon.id(e.by), e.text, canon.acquired(e.acquired), e.from, e.until_leaves, e.encoded, e.controller_may_look)),
+                o.copy.and_then(|c| c.source_named()).map(|id| canon.id(id)),
                 o.marks.choices.objects_raw().map(|c| c.map(|c| canon.id(c))),
                 o.marks.choices.acquired_raw().map(|a| a.map(|a| canon.acquired(a))),
                 stamp,
@@ -528,6 +530,7 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
             o.entered_with = None;
             o.prepared_from = None;
             o.exiled = None;
+            o.copy = o.copy.map(|c| c.source_named().map_or(c, |_| c.naming_source(ObjectId::NONE)));
             o.marks.choices = o.marks.choices.without_objects();
             if let Some(phased) = &mut o.marks.phased { phased.last_known = 0; }
             if hashed {
@@ -770,6 +773,32 @@ mod tests {
         assert_ne!(position(holder, 0, second, true), shared, "one never lost");
         assert_ne!(position(holder, first, second, false), shared, "one its object does not have");
         assert_ne!(position(left, first, second, true), shared, "one another object gives");
+    }
+
+    /// CR 104.4b, 201.5a: the object a token's text names (`Copiable::source_named`) is told by where it is, not by its identity: a
+    /// source that leaves and comes back each round, with a new token each time, is the same position. Another source is another.
+    #[test]
+    fn the_source_a_tokens_text_names_is_told_by_where_it_is() {
+        let mut game = game();
+        let left = game.state.battlefield()[0];
+        game.state.stack_pop();
+        let card = game.state.obj(left).card;
+        let token = game.state.push_obj(Obj::new(card, PlayerId(0), Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, token);
+        let position = |game: &Game, source: ObjectId| {
+            let mut g = game.clone();
+            g.state.update_obj(token, |o| o.copy = Some(Copiable::of(card).naming_source(source)));
+            let canon = Canon::new(&g.state);
+            (fingerprint(&g.state, &canon), words(&g.state, &canon))
+        };
+        let here = position(&game, left);
+        assert_ne!(position(&game, token), here, "another permanent");
+        assert_ne!(position(&game, ObjectId::NONE), here, "none");
+        let twin = game.state.push_obj(game.state.obj(left).clone());
+        let mut again = game.clone();
+        again.state.zone_remove(Zone::BATTLEFIELD, left);
+        again.state.zone_insert(Zone::BATTLEFIELD, 0, twin);
+        assert_eq!(position(&again, twin), here, "the same card come back in its place");
     }
 
     /// What an ability exiled or chose is of the position with which ability it was (CR 607.5): one its object has no more finds
