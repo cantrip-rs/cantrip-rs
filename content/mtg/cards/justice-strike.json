@@ -1,0 +1,6 @@
+{
+  "name": "Justice Strike",
+  "manaCost": "{R}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature deals damage to itself equal to its power."
+}
