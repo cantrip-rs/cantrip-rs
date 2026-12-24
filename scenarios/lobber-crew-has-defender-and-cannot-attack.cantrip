@@ -1,0 +1,39 @@
+# Lobber Crew has defender (its Oracle text: it can't attack), so on turn 3 the attack with Lobber Crew is refused while the
+# Ornithopter, cast for no mana on turn 1 and so able to attack on turn 3, attacks Bot2 (CR 702.3b).
+
+[Bot1 Deck]
+Black Lotus x2
+Lobber Crew
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lobber Crew.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Lobber Crew > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Lobber Crew.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Lobber Crew.Tapped = false

@@ -1,0 +1,11 @@
+{
+  "name": "Lobber Crew",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\n{T}: This creature deals 1 damage to each opponent.\nWhenever you cast a multicolored spell, untap this creature.",
+  "keywords": [
+    "Defender"
+  ]
+}
