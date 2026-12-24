@@ -6133,6 +6133,25 @@ pub fn set_first_target_base_pt<const P: i32, const T: i32>(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "This creature has base power and toughness P/T until end of turn" (CR 613.4b, 611.2a): the ability's source gets a layer 7b
+/// setting effect until the cleanup step, so counters and +X/+X still apply on top. Risen Riptide and Stature, Young
+/// Avenger print it.
+pub fn this_base_pt_until_end_of_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::SetPt(P, T), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "This creature has base power and toughness P/T until end of turn and gains [keywords] until end of turn" (CR 613.1f, 613.4b,
+/// 611.2a): `this_base_pt_until_end_of_turn` and the abilities in `KEYWORDS` (`Keywords::of(..).0`), one sentence and so one
+/// instruction. Battlegate Mimic, Nightsky Mimic, Shorecrasher Mimic and Woodlurker Mimic print it.
+pub fn this_base_pt_and_gains_until_end_of_turn<const P: i32, const T: i32, const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.one_instruction(&mut |g| {
+        this_base_pt_until_end_of_turn::<P, T>(g, item)?;
+        g.add_effect(item.object, item.object, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+        Ok(())
+    })
+}
+
 /// "Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness P/T" (CR 205.1b,
 /// 613.1d, 613.4b, 611.2a): the first target, if still legal, gets the artifact and creature types added to what it is (a land stays
 /// a land) and a layer 7b setting effect, so counters and pumps count on top and a later setting effect overrides it by timestamp.
