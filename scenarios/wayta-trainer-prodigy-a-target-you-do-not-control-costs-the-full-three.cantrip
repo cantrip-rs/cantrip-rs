@@ -1,0 +1,77 @@
+# Wayta, Trainer Prodigy (1/5) has haste and attacks on turn 1. On turn 3 Bot1 has only {G}: with Bot2's Memnite as the
+# second target the ability costs {2}{G} and can't be paid. With two of Bot1's creatures it costs {G}; Bot2 returns the
+# second, Memnite, to hand in response and Wayta is dealt nothing (CR 701.14b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Wayta, Trainer Prodigy
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wayta, Trainer Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Wayta, Trainer Prodigy > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wayta, Trainer Prodigy.Activate(Mana: short)
+Bot1.Target(Bot1.Battlefield.Wayta, Trainer Prodigy)
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Mana = {G}
+? Turn = 3
+Bot1.Battlefield.Wayta, Trainer Prodigy.Activate(Mana: short)
+Bot1.Target(Bot1.Battlefield.Wayta, Trainer Prodigy)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield.Wayta, Trainer Prodigy.Damage = 0
+Bot1.Battlefield.Wayta, Trainer Prodigy.Tapped = true
+Bot2.Battlefield.Memnite.Damage = 0
