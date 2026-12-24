@@ -1,0 +1,44 @@
+# Sensational Spider-Man: "tap target creature defending player controls and put a stun counter on it. Then you may
+# remove up to three stun counters from among all permanents. Draw cards equal to the number of stun counters removed
+# this way." Removing is optional: Bot1 removes none, so no card is drawn (library 13 -> 12 on turn 3) and Savannah
+# Lions stays tapped with its stun counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sensational Spider-Man
+Island x17
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sensational Spider-Man.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sensational Spider-Man > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Counters.Stun = 1
+Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Library.Count = 12
+Bot2.Life = 17
