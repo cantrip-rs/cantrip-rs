@@ -1,0 +1,76 @@
+# "Defending player may pay {4}", in a game of three. Turn 4: the Serpent attacks Bot3, who can pay but doesn't; Bot2, with mana too, is
+# not asked. The Serpent can't be blocked. Turn 7: it attacks Bot2, who pays, so it is blocked: the rule of turn 4 is over.
+
+[Bot1 Deck]
+Shrouded Serpent
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Ruby
+Mox Jet
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Sol Ring
+Mox Ruby
+Mox Jet
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shrouded Serpent.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Sol Ring.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Shrouded Serpent > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Decline
+! Bot3.Block(Ornithopter > Shrouded Serpent)
+[T4 Bot1.Main2]
+? Bot3.Life = 16
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Shrouded Serpent > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+Bot2.Block(Ornithopter > Shrouded Serpent)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot3.Life = 16
