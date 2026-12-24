@@ -259,6 +259,18 @@ pub fn itself(_: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Char
     source == affected
 }
 
+/// "[This permanent] gets -X/-X, where X is your life total" (CR 613.4c, layer 7c, 604.1): a layer-7c modification the source applies
+/// to itself, with "your" the controller of the source as the layers are asked again (X follows life as it changes, CR 611.3a).
+/// Its printed P/T is the base that the subtraction reduces; a negative life total makes X 0 (CR 107.1b, as Death's Shadow's ruling
+/// has it), so it never grows past its printed P/T. The `StaticDef::apply` of
+/// `static_ability(Layer::PtModify, itself, ..)`. Death's Shadow and The Last Ride print it.
+pub fn minus_x_x_where_x_is_your_life_total(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let state = q.state();
+    let x = state.player(state.obj(source).controller).life.max(0);
+    chars.power = chars.power.map(|v| v - x);
+    chars.toughness = chars.toughness.map(|v| v - x);
+}
+
 /// How far a source's controller's life total is above the life total they started the game with (CR 103.4); negative below
 /// it. Elenda, Saint of Dusk and Righteous Valkyrie ask it for "at least N more than your starting life total".
 pub fn life_above_starting_life(q: &dyn LayerQuery, source: ObjectId) -> i32 {
