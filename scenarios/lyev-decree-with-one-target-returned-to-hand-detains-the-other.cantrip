@@ -1,0 +1,49 @@
+# One of Lyev Decree's two targets is gone as it resolves: Bot2 returns its Memnite to its hand with Unsummon in
+# response. The other target is still detained (CR 608.2b): on turn 4 the Llanowar Elves can neither tap for mana nor
+# attack, though the Ornithopter attacks, and Bot2 casts the Memnite again.
+
+[Bot1 Deck]
+Plains
+Plains
+Lyev Decree
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Ornithopter
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lyev Decree.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+? Bot1.Graveyard = Lyev Decree
+Bot2.Hand.Memnite.Cast
+! Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+? Turn = 4
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves; Memnite; Mox Sapphire; Ornithopter
+Bot2.Graveyard = Unsummon

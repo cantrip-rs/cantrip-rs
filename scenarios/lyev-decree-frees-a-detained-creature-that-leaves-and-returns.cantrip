@@ -1,0 +1,49 @@
+# A detained permanent that leaves the battlefield comes back as a new object, free (CR 400.7). Lyev Decree detains
+# Bot2's Memnite and Ornithopter; Bot2's Essence Flux exiles the Memnite and returns it, and it blocks Bot1's Savannah
+# Lions that turn, while the Ornithopter, still detained, can't.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Savannah Lions
+Lyev Decree
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Essence Flux
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lyev Decree.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Essence Flux.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Ornithopter > Savannah Lions)
+Bot2.Block(Memnite > Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Essence Flux

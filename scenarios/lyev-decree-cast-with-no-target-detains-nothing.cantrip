@@ -1,0 +1,39 @@
+# "Up to two" is never three and may be none: with three creatures of Bot2's to choose from, Lyev Decree refuses all
+# three and is cast with no target. It resolves and detains none, so the Llanowar Elves tap for mana on turn 4.
+
+[Bot1 Deck]
+Plains
+Plains
+Lyev Decree
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lyev Decree.Cast
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Target()
+[T4 Bot2.Main1]
+? Bot1.Graveyard = Lyev Decree
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Mana = {G}
+
+[Expect]
+Turn = 4
