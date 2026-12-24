@@ -1,0 +1,63 @@
+# Ghastly Discovery {2}{U} with one blue creature, Aegis Turtle, and one colorless one, Memnite, on Bot1's battlefield. Both creatures
+# tapped for conspire must share a color with the spell (CR 702.78a), so it cannot be paid (! Bot1.Modes(Conspire:)) and the spell is
+# cast without it. Bot1 draws two and discards one, once, and holds two Islands of the three. Neither creature is tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Memnite
+Aegis Turtle
+Island
+Ghastly Discovery
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghastly Discovery.Cast
+! Bot1.Modes(Conspire:)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 18
+Bot1.Graveyard = Ghastly Discovery; Island
+Bot1.Battlefield.Aegis Turtle.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Mana =
