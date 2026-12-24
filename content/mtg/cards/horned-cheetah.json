@@ -1,0 +1,8 @@
+{
+  "name": "Horned Cheetah",
+  "manaCost": "{2}{G}{W}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals damage, you gain that much life."
+}
