@@ -1,0 +1,40 @@
+# Liability: "that player" is the one whose graveyard the permanent is put into, its owner (CR 404.1). On turn 3 Bot1 takes Bot2's
+# Memnite with Act of Treason and kills it with Lightning Bolt: Bot2 loses 1 (20 to 19). Bot1 loses 1 only for its own second Black
+# Lotus (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Liability
+Black Lotus
+Mountain
+Act of Treason
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liability.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Liability; Memnite
+? Bot1.Life = 19
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Stack.Count = 0

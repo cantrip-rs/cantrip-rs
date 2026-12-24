@@ -1,0 +1,6 @@
+{
+  "name": "Liability",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a nontoken permanent is put into a player's graveyard from the battlefield, that player loses 1 life."
+}

@@ -1,0 +1,64 @@
+# Liability: "that player loses 1 life" is the OWNER of the permanent that went to a graveyard, not the controller of Liability.
+# Bot1 casts Liability on turn 1 with Black Lotus (BBB, exact); Liability is Bot1's.
+# Turn 2: Bot2 casts a Memnite (it costs {0}). Turn 3: Bot3 plays a Mountain and Lightning Bolts Bot2's Memnite.
+# The Memnite is a nontoken permanent put into Bot2's graveyard from the battlefield, so Bot2 (its owner) loses 1 life (20 to 19).
+# Bot1 and Bot3 keep 20.
+
+[Bot1 Deck]
+Black Lotus
+Liability
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liability.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 20
+Stack.Count = 0
