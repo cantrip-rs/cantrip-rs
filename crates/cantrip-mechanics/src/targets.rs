@@ -455,6 +455,14 @@ pub fn creature_you_control_other_than_that_creature(q: &dyn Query, asker: &Aske
 /// Tap and Coordinated Clobbering print it.
 pub const UNTAPPED_CREATURE_YOU_CONTROL: TargetSpec = target(untapped_creature_you_control_filter);
 
+fn untapped_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.obj(id).tapped)
+}
+
+/// "Target untapped creature" (CR 115.1, 608.2b): any player's, untapped when chosen and, legality being checked again on
+/// resolution, still untapped then. Traitor's Roar, Backlash and Asphyxiate print it.
+pub const UNTAPPED_CREATURE: TargetSpec = target(untapped_creature_filter);
+
 /// "Target creature you own": a creature on the battlefield whose owner is the caster, whoever controls it (CR 108.3, 115.1).
 /// The Eagles Are Coming! and Northampton Farm print it.
 pub fn creature_you_own_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1411,6 +1419,15 @@ fn artifact_or_creature_an_opponent_controls_filter(q: &dyn Query, asker: &Asker
 /// "Target artifact or creature an opponent controls" (CR 115.1). Dusk Rose Reliquary, Mechanozoa, Ice Flan, Annex Sentry and
 /// Berg Strider print it.
 pub const ARTIFACT_OR_CREATURE_AN_OPPONENT_CONTROLS: TargetSpec = target(artifact_or_creature_an_opponent_controls_filter);
+
+fn artifact_or_creature_you_dont_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_or_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
+}
+
+/// "Target artifact or creature you don't control" (CR 115.1, 109.5): any other player's, a teammate's included. Transforming
+/// Flourish and Shrewd Negotiation print it.
+pub const ARTIFACT_OR_CREATURE_YOU_DONT_CONTROL: TargetSpec = target(artifact_or_creature_you_dont_control_filter);
+
 /// The filter of `ARTIFACT_OR_CREATURE`, for a slot that is "up to one" of them.
 pub fn artifact_or_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && {

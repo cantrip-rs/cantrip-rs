@@ -2959,6 +2959,16 @@ pub fn you_cast_or_copy_instant_or_sorcery(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever you copy a spell" (CR 707.10, 603.2): a copy of a spell put on the stack under this ability's controller, once for
+/// each copy. A copy of a card or of a permanent is no spell on the stack, and a spell cast is not a copy. Its `listens` mask is
+/// `COPIED`. The Twelfth Doctor and Parnesse, the Subtle Brush print it.
+pub fn you_copy_a_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Copied { copy, player, .. } if player == me.controller && q.state().stack.iter().any(|i| i.kind == StackKind::Spell && i.object == copy) => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "When this permanent enters or dies" (CR 603.2, 603.6a, 603.10a): one triggered ability with two conditions, either its own
 /// entering the battlefield or its own death, looked back on as it last existed on the battlefield. Lys Alana Informant and
 /// Thawbringer print it. The `listens` mask is `ZONE_CHANGE`.

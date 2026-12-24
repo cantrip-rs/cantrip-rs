@@ -2322,12 +2322,21 @@ pub fn mill_then_return_a_card_to_the_battlefield_tapped(g: &mut dyn Game, item:
 
 /// "Return [`rule`] from your graveyard to the battlefield" (CR 400.7, 608.2d): `return_a_card_from_your_graveyard`, the card put
 /// onto the battlefield untapped under the controller of the spell or ability instead of into their hand. Concoct follows a
-/// surveil with it and Dim Oubliette a mill, each for a creature card.
+/// surveil with it, and `you_mill_then_return_a_creature_card_to_the_battlefield` a mill, each for a creature card.
 pub fn return_a_card_from_your_graveyard_to_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
     put_a_card_from_your_graveyard_onto_the_battlefield(g, item, rule, false)
 }
 
-/// The choice and the move of the two functions above: one card `rule` allows, from the graveyard as it stands, tapped or not.
+/// "Mill `N` cards, then return a creature card from your graveyard to the battlefield" (CR 701.17a, 608.2c, 608.2d): the mill is
+/// complete first, so a creature card it put into your graveyard can be the one returned. The card is chosen on resolution, not
+/// targeted, whenever there is one, and enters untapped under your control. Dim Oubliette (three), Incarnation Technique and Sauron,
+/// Lord of the Rings (five) print it.
+pub fn you_mill_then_return_a_creature_card_to_the_battlefield<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.mill(item.controller, N);
+    return_a_card_from_your_graveyard_to_the_battlefield(g, item, crate::select::creature_cards(crate::select::as_many_as_can(1)))
+}
+
+/// The choice and the move of the functions above that return a card to the battlefield: one card `rule` allows, from the graveyard as it stands, tapped or not.
 fn put_a_card_from_your_graveyard_onto_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection, tapped: bool) -> Result<(), Suspend> {
     let you = item.controller;
     let graveyard = g.state().graveyard_cards(you).collect();
