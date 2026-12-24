@@ -1,0 +1,8 @@
+{
+  "name": "Orcish Settlers",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Orc",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{X}{X}{R}, {T}, Sacrifice this creature: Destroy X target lands."
+}
