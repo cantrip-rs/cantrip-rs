@@ -1,0 +1,47 @@
+# Conversion Chamber: "{2}, {T}, Remove a charge counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token."
+# Turn 3 exiles Black Lotus and puts the one charge counter on. On turn 5 two Swamps pay {2} and the Chamber taps and removes that counter:
+# exactly one 3/3 Golem comes to Bot1, and no charge counter is left on the Chamber.
+
+[Bot1 Deck]
+Black Lotus
+Conversion Chamber
+Swamp
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Conversion Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Conversion Chamber.Activate(Ability: Exile; Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Conversion Chamber.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Conversion Chamber.Tapped = true
+Bot1.Battlefield.Conversion Chamber.Counters.Charge = (absent)
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Golem Token.Types = Artifact; Creature
+Exile = Black Lotus
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Phyrexian Golem Token.Colors = (absent)
+Bot1.Battlefield.Phyrexian Golem Token.Subtypes = Golem; Phyrexian

@@ -1,0 +1,6 @@
+{
+  "name": "Conversion Chamber",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: Exile target artifact card from a graveyard. Put a charge counter on this artifact.\n{2}, {T}, Remove a charge counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token."
+}
