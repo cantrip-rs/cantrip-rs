@@ -1,0 +1,59 @@
+# Phyrexian War Beast: when two Lightning Bolts kill it (3 + 3 damage against 4 toughness), Bot1 chooses one of its two Swamps to
+# sacrifice (CR 603.2, 701.21a); the Mox Jet is not a land and stays. The creature then deals 1 damage to Bot1 (CR 120.3).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Phyrexian War Beast
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Phyrexian War Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian War Beast)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian War Beast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Swamp)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Swamp; Phyrexian War Beast
+Bot1.Battlefield.Count = 2
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Battlefield.Count = 2

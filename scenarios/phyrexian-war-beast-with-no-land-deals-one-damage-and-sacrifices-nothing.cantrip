@@ -1,0 +1,55 @@
+# Phyrexian War Beast: with no land under its controller's control, the sacrifice has nothing to take, but the creature still deals
+# 1 damage to its controller (CR 701.21a, 120.3). Bot1's three Mox Jets are not lands and stay on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Phyrexian War Beast
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Phyrexian War Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian War Beast)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian War Beast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Phyrexian War Beast
+Bot1.Battlefield.Count = 3
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Battlefield.Count = 2
