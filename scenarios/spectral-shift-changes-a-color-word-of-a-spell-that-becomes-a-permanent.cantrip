@@ -1,0 +1,61 @@
+# The second mode alone, on a spell: Bot2's White Knight on the stack has its "protection from black" changed to red,
+# and the creature it becomes keeps the change (CR 400.7a, 612.2). Bot1's Lightning Bolt can't target it; its black
+# Disfigure can, and kills it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Spectral Shift
+Lightning Bolt
+Disfigure
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+White Knight
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spectral Shift.Cast
+Bot1.Modes(Cast without)
+! Bot1.Modes(1; 2)
+Bot1.Modes(2)
+Bot1.Target(Stack.White Knight)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(White Knight)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(White Knight)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = White Knight
+Bot1.Hand = Lightning Bolt; Island
