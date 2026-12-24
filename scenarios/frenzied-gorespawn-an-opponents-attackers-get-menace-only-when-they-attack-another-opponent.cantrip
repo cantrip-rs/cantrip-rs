@@ -1,6 +1,7 @@
 # Frenzied Gorespawn: "Whenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn"
 # also covers creatures Bot1 does not control. On turn 5 Bot2's goaded Llanowar Elves attacks Bot3, an opponent of Bot1: it gains
 # menace. Bot2's Memnite attacks Bot1 and its Ornithopter attacks Bot3's Liliana, which is not a player: neither gains menace.
+# Bot3 has an Ornithopter too, because the entering goad needs a target for each opponent (CR 601.2c).
 
 [Bot1 Deck]
 Swamp
@@ -18,6 +19,7 @@ Forest x20
 [Bot3 Deck]
 Black Lotus
 Liliana of the Veil
+Ornithopter
 Forest x20
 
 [Actions]
@@ -33,6 +35,7 @@ Bot2.Hand.Ornithopter.Cast
 Bot3.Hand.Black Lotus.Cast
 Bot3.Battlefield.Black Lotus.Activate(Color: Black)
 Bot3.Hand.Liliana of the Veil.Cast
+Bot3.Hand.Ornithopter.Cast
 [T4 Bot1.Main1]
 Bot1.Hand.Mountain.Play
 Bot1.Battlefield.Black Lotus.Activate(Color: Black)
@@ -43,6 +46,7 @@ Bot1.Pass
 Bot2.Pass
 Bot3.Pass
 Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
 Bot1.Pass
 Bot2.Pass
 Bot3.Pass
