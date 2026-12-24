@@ -1,0 +1,8 @@
+{
+  "name": "Valeron Wardens",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Monk",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)\nWhenever a creature you control becomes renowned, draw a card."
+}

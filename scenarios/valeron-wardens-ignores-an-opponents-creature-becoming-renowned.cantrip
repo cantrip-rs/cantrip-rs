@@ -1,0 +1,51 @@
+# "A creature you control": on turn 4 Bot2's Topan Freeblade becomes renowned. Bot1's Valeron Wardens draws nothing, and
+# Bot2's own Wardens draws Bot2 a card.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Valeron Wardens
+Forest x17
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Valeron Wardens
+Topan Freeblade
+Mox Pearl
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Valeron Wardens.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Valeron Wardens.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Topan Freeblade.Cast
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 4
+Bot2.Attack(Topan Freeblade > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Topan Freeblade.Renowned = true
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 5
