@@ -1,0 +1,69 @@
+# Bot1's Tax Collector arrests Bot2's Memnite. On turn 4 Bot2's Clone enters as a copy of the Collector, and the copy's own
+# trigger is Bot2's choice of Tax or Arrest (CR 707.2). With Tax it is Bot1's spells that cost {1} more until Bot2's next
+# turn: Bot2's own Ornithopter still costs nothing. On turn 5, with Bot1's other sources tapped in the upkeep, Bot1's
+# Ornithopter can't be cast until an Island pays {1} for it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Tax Collector
+Ornithopter
+Island
+Island x24
+
+[Bot2 Deck]
+Island
+Black Lotus
+Clone
+Memnite
+Ornithopter
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tax Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Arrest)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Tax Collector)
+Bot2.Modes(Tax)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+? Turn = 4
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Ornithopter.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Mana =
+? Turn = 5
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Tax Collector.Power = 2
+Bot2.Battlefield.Ornithopter.Power = 0

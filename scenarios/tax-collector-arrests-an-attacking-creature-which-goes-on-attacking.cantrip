@@ -1,0 +1,78 @@
+# On turn 3 Tax Collector chooses Tax, and on turn 4 Bot2's Ornithopter costs {1} while the ability of its Dragon
+# Hatchling still costs only {R}. The Hatchling and the Memnite attack; Bot2 pumps the Hatchling, and with that
+# ability on the stack Bot1 returns the Collector with Essence Flux and chooses Arrest: its own creature and Bot2's Mox
+# are refused, the Hatchling is detained. The ability resolves all the same and the Hatchling goes on attacking (CR
+# 506.4a): 1 and 1 damage. After combat it can't be pumped again until Bot1's turn 5.
+
+[Bot1 Deck]
+Plains
+Island
+Mox Pearl
+Tax Collector
+Essence Flux
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Dragon Hatchling
+Memnite
+Ornithopter
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tax Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tax)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ornithopter.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Dragon Hatchling > Bot1; Memnite > Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Dragon Hatchling.Activate
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Essence Flux.Cast(Bot1.Battlefield.Tax Collector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Arrest)
+! Bot1.Target(Bot1.Battlefield.Tax Collector)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Dragon Hatchling)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+Bot2.Hand.Mountain.Play
+! Bot2.Battlefield.Dragon Hatchling.Activate
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Dragon Hatchling.Activate
+? Step = Upkeep
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dragon Hatchling.Power = 1
+
+[Expect]
+Turn = 5
