@@ -1,0 +1,44 @@
+# Neheb, Dreadhorde Champion: "you may discard any number of cards. If you do, draw that many cards and add that much {R}." (CR 608.2d,
+# 701.9.) Neheb attacks Bot2 on turn 3 for 5 and Bot1 chooses no cards: nothing is discarded, nothing is drawn, no red mana is added.
+
+[Bot1 Deck]
+Gleemox x4
+Neheb, Dreadhorde Champion
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Neheb, Dreadhorde Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neheb, Dreadhorde Champion > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 0
+Bot1.Mana =
