@@ -1,0 +1,44 @@
+# Campaign of Vengeance: "defending player" of a creature attacking a planeswalker is that planeswalker's controller (CR 508.5). On turn
+# 4 Ornithopter (0/2) attacks Bot3's Jace, the Mind Sculptor: Bot3 loses 1 (20 to 19) and Bot1 gains 1 (20 to 21); Bot2 loses nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Campaign of Vengeance
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Campaign of Vengeance.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Jace, the Mind Sculptor.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Ornithopter > Jace, the Mind Sculptor)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot3.Life = 19
+Stack.Count = 0

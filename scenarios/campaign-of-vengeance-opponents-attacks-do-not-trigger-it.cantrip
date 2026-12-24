@@ -1,0 +1,39 @@
+# Campaign of Vengeance triggers only on creatures its controller controls (CR 603.2): Bot2's Ornithopter attacks Bot1 on turn five,
+# and neither Bot1 nor Bot2 changes life (Bot1 20, Bot2 20). The Ornithopter deals no damage, so the only life change that could
+# appear is the Campaign's.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Campaign of Vengeance
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Campaign of Vengeance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T7 Bot1.Main1]
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
