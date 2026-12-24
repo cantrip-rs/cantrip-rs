@@ -1,0 +1,84 @@
+# Argoth, Sanctum of Nature: "This land enters tapped unless you control a legendary green creature." Bot1 controls Isamaru,
+# Hound of Konda, legendary but white, and Grizzly Bears, green but not legendary, and Bot2 none that count: it enters tapped.
+# "{2}{G}{G}, {T}: Create a 2/2 green Bear creature token, then mill three cards. Activate only as a sorcery." On turn 3 four
+# mana with one green do not pay for it. With the mana ready it is refused after attackers on turn 3, in Bot2's main phase on
+# turn 6, and on turn 7 with Ornithopter on the stack (CR 602.5d). Then it resolves: a Bear, and three cards milled, for no life
+# without Titania. On turn 5 the land is tapped for {G}.
+
+[Bot1 Deck]
+Argoth, Sanctum of Nature
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Grizzly Bears
+Isamaru, Hound of Konda
+Forest
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Argoth, Sanctum of Nature.Play
+? Bot1.Battlefield.Argoth, Sanctum of Nature.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Argoth, Sanctum of Nature.Activate(Ability: Create; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Argoth, Sanctum of Nature.Activate(Ability: Create)
+? Turn = 3
+? Step = Attackers
+[T5 Bot1.Main1]
+Bot1.Battlefield.Argoth, Sanctum of Nature.Activate(Ability: Add)
+? Bot1.Mana = {G}
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Argoth, Sanctum of Nature.Activate(Ability: Create)
+? Turn = 6
+? Step = Main1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Argoth, Sanctum of Nature.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Argoth, Sanctum of Nature.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+? Turn = 7
+? Step = Main1
+
+[Expect]
+Bot1.Battlefield.Argoth, Sanctum of Nature.Tapped = true
+Bot1.Battlefield.Bear Token.Power = 2
+Bot1.Battlefield.Bear Token.Toughness = 2
+Bot1.Battlefield.Bear Token.Colors = Green
+Bot1.Graveyard = Forest; Forest; Forest
+Bot1.Life = 20
