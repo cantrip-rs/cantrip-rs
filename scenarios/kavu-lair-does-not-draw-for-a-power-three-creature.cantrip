@@ -1,0 +1,34 @@
+# Kavu Lair with Albino Troll (3/3, one short of the power-4 limit) cast by Bot1 on turn 3: the Troll enters, but its power is 3,
+# so no trigger goes on the stack and Bot1's hand is only what it was.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Kavu Lair
+Albino Troll
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Lair.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Albino Troll.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Albino Troll.Power = 3
+Bot1.Hand.Count = 3
