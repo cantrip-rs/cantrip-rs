@@ -1,0 +1,70 @@
+# Ashad, the Lone Cyberman: "Whenever you sacrifice another creature, put a +1/+1 counter on Ashad" (CR 701.21a, 111.1). A Goblin
+# token sacrificed to Viscera Seer is another creature: Ashad's ability goes on the stack above the scry ability, and Ashad is
+# 4/4. Ashad sacrificed to the Seer is not "another": only the scry ability is on the stack.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Ashad, the Lone Cyberman
+Viscera Seer
+Dragon Fodder
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashad, the Lone Cyberman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Goblin Token)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashad, the Lone Cyberman.Power = 4
+? Bot1.Battlefield.Ashad, the Lone Cyberman.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+? Stack.Count = 0
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Ashad, the Lone Cyberman)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Goblin Token; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Viscera Seer
+Bot1.Graveyard = Ashad, the Lone Cyberman; Dragon Fodder

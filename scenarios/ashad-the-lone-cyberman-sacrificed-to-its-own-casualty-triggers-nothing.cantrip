@@ -1,0 +1,50 @@
+# Ashad, the Lone Cyberman is Bot1's only creature of power 2 or more, and Bot1 sacrifices it for the casualty it gave Ornithopter. Its own
+# sacrifice is not "another creature", so its ability does not trigger. With Ashad gone the spell no longer has casualty by the time
+# it becomes cast (CR 611.3a, 601.2i, 702.153b), so nothing copies it either: only the spell is on the stack, and one Ornithopter enters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Ashad, the Lone Cyberman
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashad, the Lone Cyberman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Modes(Casualty 2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ashad, the Lone Cyberman
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter
+Stack.Count = 0
+Bot1.Life = 20

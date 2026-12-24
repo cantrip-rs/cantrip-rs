@@ -1,0 +1,58 @@
+# Ashad, the Lone Cyberman: "Whenever you sacrifice another creature, put a +1/+1 counter on Ashad." Black Lotus is an artifact, not a
+# creature, so Bot1 sacrificing it for mana (CR 701.21a) puts no counter on Ashad: Ashad stays 3/3. Black Lotus is cast on turn 1 and
+# sacrificed on turn 5. The sacrifice is not of Ashad itself and not of a creature, which is the case the trigger's guard must reject.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Ashad, the Lone Cyberman
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashad, the Lone Cyberman.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Ashad, the Lone Cyberman; Forest; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Ashad, the Lone Cyberman.Power = 3
+Bot1.Battlefield.Ashad, the Lone Cyberman.Toughness = 3
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 20
+Stack.Count = 0

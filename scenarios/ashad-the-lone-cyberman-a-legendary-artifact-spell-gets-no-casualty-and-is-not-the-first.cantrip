@@ -1,0 +1,52 @@
+# Ashad, the Lone Cyberman gives casualty 2 to the first NONLEGENDARY artifact spell you cast each turn (CR 702.153a, 205.4a). On
+# turn 3 Bot1 casts Mox Amber, a legendary artifact: it is asked nothing (`! Bot1.Modes`), though Ashad (power 3) could be
+# sacrificed. Mox Amber resolves, and Ornithopter is then the first nonlegendary artifact spell of the turn: it is asked, and
+# Bot1 declines.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Ashad, the Lone Cyberman
+Mox Amber
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashad, the Lone Cyberman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Amber.Cast
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Modes(Cast without casualty)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Ashad, the Lone Cyberman; Mox Amber; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter

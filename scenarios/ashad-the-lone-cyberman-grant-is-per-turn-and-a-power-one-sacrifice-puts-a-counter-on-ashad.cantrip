@@ -1,0 +1,75 @@
+# Ashad, the Lone Cyberman gives casualty 2 to the first nonlegendary artifact spell each turn. Memnite (an artifact) is cast on turn 1;
+# Ornithopter on turn 5 is the first artifact of that turn, so it is offered casualty 2 (positive). The grant is per turn, so Memnite
+# from turn 1 does not block it. Memnite (power 1) cannot be the sacrifice (`! Bot1.Choose(Memnite)`), so Bot1 sacrifices Gray Ogre
+# (power 2). Ashad gets a +1/+1 counter for sacrificing another creature (4/4), and the copy is a token (CR 707.10f): two Ornithopters.
+
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Memnite
+Ashad, the Lone Cyberman
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashad, the Lone Cyberman.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Modes(Casualty 2)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Ashad, the Lone Cyberman; Memnite; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter; Ornithopter
+Bot1.Battlefield.Ashad, the Lone Cyberman.Power = 4
+Bot1.Battlefield.Ashad, the Lone Cyberman.Toughness = 4
+Bot1.Graveyard = Gray Ogre
+Bot1.Life = 20
+Stack.Count = 0
