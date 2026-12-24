@@ -1,0 +1,40 @@
+# Taunt (CR 508.1d, 611.2c): the requirement is about all creatures Bot2 controls during its next turn, so it takes in Raging Goblin, cast
+# on turn 4 after Taunt resolved, as well as Memnite. An attack without either is refused; both deal 1 (20 -> 18). On turn 6 Taunt is over
+# and Bot2 may attack with nothing.
+
+[Bot1 Deck]
+Island
+Taunt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Raging Goblin
+Mountain x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Taunt.Cast(Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Memnite > Bot1; Alone: yes)
+! Bot2.Attack(Raging Goblin > Bot1; Alone: yes)
+Bot2.Attack(Memnite > Bot1; Raging Goblin > Bot1)
+[T6 Bot2.DeclareAttackers]
+? Bot1.Life = 18
+Bot2.Attack()
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = Taunt
