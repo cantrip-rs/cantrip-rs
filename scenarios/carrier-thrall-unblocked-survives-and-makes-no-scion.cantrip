@@ -1,0 +1,32 @@
+# Carrier Thrall's dies trigger (CR 700.4) needs the Thrall to die: it attacks on turn 3 into an empty board, deals 2 damage to Bot2 and
+# survives with its one toughness intact. No Scion is made and Bot2 goes to 18.
+
+[Bot1 Deck]
+Gleemox x6
+Carrier Thrall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Carrier Thrall.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Carrier Thrall > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Carrier Thrall.Power = 2
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Battlefield.Count = 3
