@@ -1,0 +1,56 @@
+# Roar of the Kha entwined with a response: Bot2 answers by Lightning Bolting Bot1's Memnite. Neither mode has a target, so
+# nothing fizzles; the Memnite dies to the Bolt, and both modes resolve with no creature to pump or untap. This stands in for
+# the "first-mode target gone" case, which needs a target this card does not have.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Jet
+Memnite
+Roar of the Kha
+Plains
+Plains x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roar of the Kha.Cast
+Bot1.Modes(Entwine {1}{W})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Plains; Plains; Mox Pearl; Mox Jet
+Bot1.Graveyard.Count = 2
+Bot2.Life = 20
