@@ -1,0 +1,54 @@
+# Arena Rector: "When this creature dies, you may exile it. If you do, search your library for a planeswalker card, put it onto the
+# battlefield, then shuffle." Same turns as Academy Rector: four Moxes cast it on turn 1, Murder kills it on turn 3. Bot1 accepts and
+# Tamiyo, Field Researcher enters from the library.
+
+[Bot1 Deck]
+Arena Rector
+Murder
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Tamiyo, Field Researcher
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arena Rector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Arena Rector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Tamiyo, Field Researcher)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Swamp; Tamiyo, Field Researcher
+Exile.Count = 1
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot1.Battlefield.Tamiyo, Field Researcher.Tapped = false
+Bot1.Revealed = (absent)
