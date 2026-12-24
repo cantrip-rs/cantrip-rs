@@ -1,0 +1,42 @@
+# Nuisance Engine: "{2}, {T}: Create a 0/1 colorless Pest artifact creature token." (CR 111.1, 602.2). Bot1 casts the Engine for {3} with
+# three Moxen on turn 1, then on turn 3 pays {2} from two Moxen: exactly one Pest token, a 0/1 colorless artifact creature, comes to Bot1,
+# the Engine is tapped (its {T} cost, CR 602.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Nuisance Engine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nuisance Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nuisance Engine.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Nuisance Engine.Tapped = true
+Bot1.Battlefield.Pest Token.Power = 0
+Bot1.Battlefield.Pest Token.Toughness = 1
+Bot1.Battlefield.Pest Token.Types = Artifact; Creature
+Bot1.Battlefield.Pest Token.Colors = (absent)
+Bot1.Battlefield.Pest Token.Subtypes = Pest
+Bot2.Battlefield.Count = 0
