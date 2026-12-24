@@ -1,0 +1,47 @@
+# Kavu Lair: "Whenever a creature with power 4 or greater enters, its controller draws a card." Bot2's Alpine Grizzly (4/2) triggers it,
+# and Bot1 exiles the Grizzly with Swords to Plowshares before the ability resolves. The player who last controlled it draws
+# (CR 608.2h): Bot2, not Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Kavu Lair
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Lair.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile = Alpine Grizzly
+? Bot2.Hand.Count = 6
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 3

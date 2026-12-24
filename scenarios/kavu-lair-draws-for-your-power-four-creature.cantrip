@@ -1,0 +1,44 @@
+# Kavu Lair cast on turn 1 with Black Lotus, then Alpine Grizzly (4/2, the power-4 edge) cast by Bot1 on turn 5 with three Forests.
+# The Grizzly enters under Bot1's control, so Bot1 draws from Kavu Lair's trigger, then draws in its turn-7 draw step.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Kavu Lair
+Alpine Grizzly
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Lair.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Life = 20
+Bot1.Hand.Count = 5
