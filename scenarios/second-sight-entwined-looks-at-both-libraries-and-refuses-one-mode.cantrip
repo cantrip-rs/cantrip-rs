@@ -1,0 +1,62 @@
+# Entwine {U} (CR 702.42a): on turn 3 Bot1 pays {2}{U}{U} with a Black Lotus (three blue) and Mox Sapphire, and must choose both
+# modes, so one alone is refused. Both tops of five are put back in an order Bot1 chooses: Bot2's first, then Bot1's.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Island
+Second Sight
+Black Lotus
+Island
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Llanowar Elves
+Savannah Lions
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Llanowar Elves
+Savannah Lions
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Second Sight.Cast
+Bot1.Modes(Entwine {U})
+! Bot1.Modes(2)
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Forest; Swamp; Mountain; Plains; Llanowar Elves
+Bot1.Arrange(Llanowar Elves; Plains; Mountain; Swamp; Forest)
+Bot1.Arrange(Forest; Swamp; Mountain; Plains; Llanowar Elves)
+
+[Expect]
+Turn = 3
+Bot2.Library = Llanowar Elves; Plains; Mountain; Swamp; Forest; Savannah Lions
+Bot1.Library = Forest; Swamp; Mountain; Plains; Llanowar Elves; Savannah Lions
