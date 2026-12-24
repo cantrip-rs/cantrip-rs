@@ -1,0 +1,62 @@
+# Serra Avatar: "When Serra Avatar is put into a graveyard from anywhere, shuffle it into its owner's library." Bot2's Murder (Black
+# Lotus for BBB) destroys the 20/20 on turn 2, so it goes to the graveyard and the trigger puts it back into Bot1's library: the
+# library grows from 13 to 14, and only the Black Lotus is in Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Mox Jet
+Mox Emerald
+Serra Avatar
+Plains
+Plains x13
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Swamp
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serra Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Serra Avatar)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 14
+Bot1.Battlefield.Serra Avatar = (absent)
