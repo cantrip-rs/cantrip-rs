@@ -1,0 +1,31 @@
+# Blocking a 0-power creature: the Beetle takes no damage, so at end of combat its trigger removes one counter and it survives
+# as a 1/1 (CR 509.1, 603.7c). The trigger also fires when it blocks, not only when it attacks.
+[Bot1 Deck]
+Mox Pearl
+Clockwork Beetle
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Beetle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Clockwork Beetle > Phyrexian Walker)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Clockwork Beetle.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Clockwork Beetle.Power = 1
+? Bot1.Battlefield.Clockwork Beetle.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Clockwork Beetle.Counters.PlusOnePlusOne = 1
+Bot1.Life = 20
