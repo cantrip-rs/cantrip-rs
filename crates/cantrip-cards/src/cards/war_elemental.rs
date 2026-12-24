@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_ENTERS;
+use cantrip_mechanics::{history::damage_dealt_to_opponents_this_turn, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "Whenever an opponent is dealt damage" (CR 120.2, 603.2c): any damage, combat or not, from any source, whoever controls it, to
@@ -13,8 +13,7 @@ fn to_an_opponent(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
 /// opponent who has left the game was one (CR 102.2).
 fn sacrifice_this_unless_an_opponent_was_dealt_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let dealt = g.history().damage_dealt().any(|d| matches!(d.target, Target::Player(p) if g.state().opponents_ever(you).any(|o| o == p)));
-    if !dealt {
+    if damage_dealt_to_opponents_this_turn(g.history(), g.state(), you) == 0 {
         g.sacrifice(you, &[item.object]);
     }
     Ok(())

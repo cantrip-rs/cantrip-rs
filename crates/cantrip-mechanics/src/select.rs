@@ -102,6 +102,10 @@ fn another_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |id| id != choice.source && q.chars(id).is(CardType::Creature))
 }
 
+fn nontoken_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |id| q.chars(id).is(CardType::Creature) && !q.obj(id).token)
+}
+
 fn another_permanent(_: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |id| id != choice.source)
 }
@@ -460,6 +464,9 @@ pub const ANOTHER_CREATURE_OR_ENCHANTMENT: Part = part(&(another_creature_or_enc
 /// "Another creature": a creature permanent other than the object whose text asks (`Choice::source`). Bolg of the North and
 /// Sephiroth, Fabled SOLDIER sacrifice one.
 pub const ANOTHER_CREATURE: Part = part(&(another_creature as SelectFn), 0, "");
+
+/// "A nontoken creature" (CR 111.1, 205.2a): a creature as its layers make it, that is a card and not a token.
+pub const NONTOKEN_CREATURE: Part = part(&(nontoken_creature as SelectFn), 0, "");
 
 /// "Another permanent": any permanent other than the object whose text asks (`Choice::source`), among the permanents the caller
 /// lists; a new object that object became is another (CR 400.7). Korvold, Fae-Cursed King and Oath of Lim-Dûl sacrifice one.
@@ -920,6 +927,13 @@ pub const fn another_creature_permanents(count: Count) -> Selection {
 /// `as_many_as_can` that many.
 pub const fn another_permanents(count: Count) -> Selection {
     Selection::of(count, &[ANOTHER_PERMANENT]).called("other permanent")
+}
+
+/// `count` of "a nontoken creature" (CR 111.1, 701.21a), chosen as an effect resolves from the permanents of the player who chooses:
+/// up to one where a player may sacrifice one, or does "unless they sacrifice" one. Fandaniel, Telophoroi Ascian and Indoraptor, the
+/// Perfect Hybrid print it.
+pub const fn nontoken_creature_permanents(count: Count) -> Selection {
+    Selection::of(count, &[NONTOKEN_CREATURE]).called("nontoken creature")
 }
 
 /// `count` of "a creature you control" (CR 608.2d), chosen as an effect resolves from the creatures their controller has: the
