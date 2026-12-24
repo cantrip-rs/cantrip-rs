@@ -1,0 +1,48 @@
+# Mystic Decree: "islandwalk" holds the land type word Island, which Magical Hack changes to Forest (CR 612.2). Grayscaled Gharial then keeps its islandwalk and
+# Rime Dryad loses its snow forestwalk, for an ability that refers to a landwalk refers to its snow form too (Merfolk Assassin's ruling). Flying is lost as before.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mystic Decree
+Magical Hack
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Rime Dryad
+Grayscaled Gharial
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mystic Decree.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Rime Dryad.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grayscaled Gharial.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Rime Dryad.Keywords = SnowForestwalk
+? Bot2.Battlefield.Grayscaled Gharial.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Mystic Decree)
+Bot1.Modes(Island)
+Bot1.Modes(Forest)
+
+[Expect]
+Bot2.Battlefield.Rime Dryad.Keywords = (absent)
+Bot2.Battlefield.Grayscaled Gharial.Keywords = Islandwalk
+Bot1.Battlefield.Ornithopter.Keywords = (absent)
