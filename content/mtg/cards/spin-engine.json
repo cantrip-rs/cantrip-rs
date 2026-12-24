@@ -1,0 +1,8 @@
+{
+  "name": "Spin Engine",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{R}: Target creature can't block this creature this turn."
+}
