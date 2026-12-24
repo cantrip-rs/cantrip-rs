@@ -1,0 +1,11 @@
+{
+  "name": "Bottle Golems",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature dies, you gain life equal to its power.",
+  "keywords": [
+    "Trample"
+  ]
+}

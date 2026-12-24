@@ -1,0 +1,50 @@
+# Bottle Golems (3/3 trample, {4}) is refused with only two sources (Mana: short), then cast for exactly {4} from Forest, Forest and Sol Ring. Bot2's Lightning Bolt kills it: "when this creature dies, you gain life equal to its power" gains Bot1 3 (20 -> 23).
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Bottle Golems
+Forest x17
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Bottle Golems.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bottle Golems.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bottle Golems)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Graveyard.Bottle Golems.Power = 3
