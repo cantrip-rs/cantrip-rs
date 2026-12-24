@@ -1,0 +1,98 @@
+# Mine Excavation {1}{W} with conspire paid (CR 702.78a): Bot1 taps Savannah Lions and Ajani's Pridemate, both white. Each player's Gleeful
+# Sabotage has put the other's Mox in its graveyard. The spell is aimed at Bot1's Mox Jet, and the copy's new target is Bot2's Mox Ruby
+# (CR 707.10c). The copy resolves first and returns the Ruby to Bot2's hand, then the original returns the Jet to Bot1's.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Plains
+Savannah Lions
+Ajani's Pridemate
+Mine Excavation
+Gleeful Sabotage
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Gleeful Sabotage
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gleeful Sabotage.Cast(Mox Jet)
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gleeful Sabotage.Cast(Mox Ruby)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mine Excavation.Cast(Mox Jet)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Savannah Lions; Ajani's Pridemate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Ruby)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Graveyard = Gleeful Sabotage
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Ajani's Pridemate; Forest; Mox Emerald; Mox Pearl; Plains; Savannah Lions
+Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Ajani's Pridemate.Tapped = true
+Bot1.Graveyard = Mine Excavation; Gleeful Sabotage
+Bot1.Hand = Mox Jet
+Bot2.Graveyard = Gleeful Sabotage
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Mox Ruby
