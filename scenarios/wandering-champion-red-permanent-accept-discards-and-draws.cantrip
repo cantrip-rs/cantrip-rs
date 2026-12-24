@@ -1,0 +1,50 @@
+# Wandering Champion (3/1, {1}{W}): "if you control a blue or red permanent" (CR 603.4). Lightning Elemental (red, {3}{R}, paid with Black Lotus
+# red and Mox Ruby on turn 1) is the red permanent. On turn 3 the Champion hits Bot2 for 3
+# (20 -> 17); Bot1 discards an Island and draws one. Hand: 1 after turn 1, +1 draw step, Island played = 1, discard and draw = 1; library 14 -> 13 -> 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lightning Elemental
+Mox Pearl
+Wandering Champion
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wandering Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wandering Champion > Bot2)
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 12
