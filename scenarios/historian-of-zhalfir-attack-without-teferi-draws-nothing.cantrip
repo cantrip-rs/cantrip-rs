@@ -1,0 +1,42 @@
+# Historian of Zhalfir {2}{U}{U} 3/3: "Whenever this creature attacks, if you control a Teferi planeswalker, draw a card." (CR 603.4).
+# Turn 1: Island, Mox Sapphire and Mox Pearl are played and tapped for nothing (no spell). Turn 3: Plains is played and Historian is cast
+# with Island, Sapphire, Pearl and Plains. Turn 5: it attacks with no Teferi in play, so the intervening if is false and no card is drawn
+# (hand 4, library 11). Bot2 takes 3 (life 17).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Historian of Zhalfir
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Historian of Zhalfir.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Historian of Zhalfir > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
+Bot2.Life = 17
