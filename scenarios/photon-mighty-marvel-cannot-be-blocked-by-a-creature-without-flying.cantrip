@@ -1,0 +1,51 @@
+# Photon's flying (CR 702.9b): Bot2's Llanowar Elves has no flying or reach, so it cannot block Photon. The block is refused, and
+# Photon's unblocked combat damage (2) to Bot2 adds two red mana, lasting to the end of turn (CR 120.3, 106.1, 500.5).
+
+[Bot1 Deck]
+Gleemox x4
+Photon, Mighty Marvel
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Photon, Mighty Marvel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Photon, Mighty Marvel > Bot2)
+! Bot2.Block(Llanowar Elves > Photon, Mighty Marvel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Mana = {R}{R} lasting {R}{R}
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Llanowar Elves.Tapped = false

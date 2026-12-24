@@ -1,0 +1,46 @@
+# Photon, Mighty Marvel: "Whenever Photon deals combat damage to a player, add that much mana of any one color. Until end of turn,
+# you don't lose this mana as steps and phases end." (CR 120.3, 106.1, 500.5). Photon is cast on turn 1 and attacks Bot2 on turn 3
+# (flying, unblocked): 2 combat damage, so two red mana, kept to the end of turn.
+
+[Bot1 Deck]
+Gleemox x4
+Photon, Mighty Marvel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Photon, Mighty Marvel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Photon, Mighty Marvel > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Mana = {R}{R} lasting {R}{R}
+[T3 Bot1.End]
+? Bot1.Mana = {R}{R} lasting {R}{R}
+[T4 Bot2.Upkeep]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot1.Mana =
