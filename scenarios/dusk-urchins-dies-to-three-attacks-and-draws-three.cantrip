@@ -1,0 +1,46 @@
+# Dusk Urchins: each attack puts another -1/-1 counter on it; with three counters its toughness is 0 and it dies before damage, drawing a card for each counter (Bot2 20 -> 17 -> 15; Bot1 hand 4 after casting, plus three turn draws and three death draws = 10).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Dusk Urchins
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dusk Urchins.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dusk Urchins > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Dusk Urchins > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Dusk Urchins > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Dusk Urchins = (absent)
+Bot1.Hand.Count = 10
