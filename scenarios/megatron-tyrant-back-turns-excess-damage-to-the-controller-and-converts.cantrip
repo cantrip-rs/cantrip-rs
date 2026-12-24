@@ -1,0 +1,62 @@
+# Megatron, Destructive Force attacks and Bot1 sacrifices Darksteel Ingot, mana value 3: of the 3 damage to Bot2's
+# Grizzly Bears 1 is excess and is dealt to Bot2 instead (CR 120.4a), and Megatron is converted to the 7/5 front face,
+# which deals 7 combat damage: 12 life is left.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Megatron, Tyrant
+Darksteel Ingot
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Megatron, Tyrant.Cast(Ability: More Than Meets)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darksteel Ingot.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Megatron, Destructive Force)
+Bot1.Choose(Darksteel Ingot)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+[T3 Bot1.DeclareBlockers]
+? Bot2.Life = 19
+? Bot1.Battlefield.Megatron, Tyrant.Transformed = (absent)
+[T3 Bot1.Main2]
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 12
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Darksteel Ingot

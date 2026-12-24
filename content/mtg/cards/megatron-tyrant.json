@@ -1,0 +1,20 @@
+{
+  "name": "Megatron, Tyrant",
+  "manaCost": "{3}{R}{W}{B}",
+  "type": "Legendary Artifact Creature — Robot",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "More Than Meets the Eye {1}{R}{W}{B} (You may cast this card converted for {1}{R}{W}{B}.)\nYour opponents can't cast spells during combat.\nAt the beginning of each of your postcombat main phases, you may convert Megatron. If you do, add {C} for each 1 life your opponents have lost this turn.",
+  "backFace": {
+    "name": "Megatron, Destructive Force",
+    "colorIndicator": [
+      "Black",
+      "Red",
+      "White"
+    ],
+    "type": "Legendary Artifact — Vehicle",
+    "power": 4,
+    "toughness": 5,
+    "oracleText": "Living metal (During your turn, this Vehicle is also a creature.)\nWhenever Megatron attacks, you may sacrifice another artifact. When you do, Megatron deals damage equal to the sacrificed artifact's mana value to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to that creature's controller and you convert Megatron."
+  }
+}

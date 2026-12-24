@@ -1,0 +1,71 @@
+# Megatron, Destructive Force has deathtouch and lifelink from Basilisk Collar. 1 damage from it is lethal (CR 702.2b,
+# 120.4a), so of the 3 for Darksteel Ingot 1 is dealt to Bot2's Fanatic of Rhonas, which dies, and 2 to Bot2. Bot1 gains 3,
+# and 7 more for the combat damage of Megatron converted.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Megatron, Tyrant
+Darksteel Ingot
+Mox Emerald
+Basilisk Collar
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Fanatic of Rhonas
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Megatron, Tyrant.Cast(Ability: More Than Meets)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darksteel Ingot.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Basilisk Collar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Fanatic of Rhonas.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip; Megatron, Destructive Force)
+Bot1.Attack(Megatron, Destructive Force)
+Bot1.Choose(Darksteel Ingot)
+Bot1.Target(Fanatic of Rhonas)
+[T3 Bot1.DeclareBlockers]
+? Bot2.Life = 18
+? Bot1.Life = 23
+? Bot2.Graveyard = Fanatic of Rhonas
+[T3 Bot1.Main2]
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 30
+Bot1.Battlefield.Megatron, Tyrant.Power = 7

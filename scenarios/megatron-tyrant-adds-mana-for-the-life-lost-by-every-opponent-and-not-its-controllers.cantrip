@@ -1,0 +1,54 @@
+# Three players: Bot1 deals 2 to Bot2, 3 to Bot3 and 2 to itself. Megatron converted at the postcombat main phase adds
+# {C} for each life its controller's opponents have lost this turn: 5, not 7.
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Megatron, Tyrant
+Shock
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Megatron, Tyrant.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+[T1 Bot1.Main2]
+Bot1.Accept
+? Bot1.Mana = {C}{C}{C}{C}{C}
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 17
+Bot1.Battlefield.Megatron, Destructive Force.Transformed = true
