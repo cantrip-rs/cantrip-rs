@@ -10,9 +10,7 @@ use cantrip_oracle as oracle;
 fn quiet(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     g.add_effect(item.object, creature, EffectKind::LoseAllAbilities, Duration::Indefinite);
-    g.add_counters(creature, CounterKind::Flying, 1);
-    g.add_counters(creature, CounterKind::FirstStrike, 1);
-    g.add_counters(creature, CounterKind::Lifelink, 1);
+    g.add_counters_together(&[(creature, CounterKind::Flying, 1), (creature, CounterKind::FirstStrike, 1), (creature, CounterKind::Lifelink, 1)]);
     Ok(())
 }
 

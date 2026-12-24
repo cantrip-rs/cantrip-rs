@@ -6,10 +6,9 @@ use cantrip_oracle as oracle;
 /// on this enchantment." (CR 207.2c, 122.6) An ability whose target has become illegal does nothing at all, the plan
 /// counter included (CR 608.2b); the counter goes only on the enchantment that triggered, if it is still there (CR 400.7).
 fn counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(creature) = targets::object(g, item, 0) {
-        g.add_counters(creature, CounterKind::PlusOne, 1);
-    }
-    g.add_counters(item.object, CounterKind::Plan, 1);
+    let mut counters = vec![(item.object, CounterKind::Plan, 1)];
+    counters.extend(targets::object(g, item, 0).map(|creature| (creature, CounterKind::PlusOne, 1)));
+    g.add_counters_together(&counters);
     Ok(())
 }
 
