@@ -1,0 +1,39 @@
+# Mishra, Artificer Prodigy: "a card with the same name as that spell" is one card (CR 701.23a): with two Ornithopters in the library
+# and Bot1 casting one, Bot1 may take only one of them; taking two is refused. The library is shuffled (Shuffles 1), and the other
+# Ornithopter stays in it (Library 21).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mishra, Artificer Prodigy
+Ornithopter
+Plains
+Island
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mishra, Artificer Prodigy.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Ornithopter; Ornithopter)
+Bot1.Search(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 21
+Bot1.Shuffles = 1

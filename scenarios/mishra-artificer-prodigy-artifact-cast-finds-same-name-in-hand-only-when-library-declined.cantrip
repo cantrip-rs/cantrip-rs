@@ -1,0 +1,35 @@
+# Mishra, Artificer Prodigy: Bot1 casts an Ornithopter with a second Ornithopter in hand and declines to search the library. The
+# hand's Ornithopter is the card with the same name and enters the battlefield; the library is not searched, so nothing is shuffled
+# (Shuffles 0), and the library's cards stay where they are.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mishra, Artificer Prodigy
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mishra, Artificer Prodigy.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 19
+Bot1.Shuffles = 0
