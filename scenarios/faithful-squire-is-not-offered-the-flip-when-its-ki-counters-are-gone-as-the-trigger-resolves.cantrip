@@ -1,0 +1,68 @@
+# Faithful Squire has two ki counters as Bot2's end step begins, so its trigger goes on the stack. Bot2 answers by sacrificing Vampire
+# Hexmage to remove all its counters. The "if" is asked again as the trigger resolves (CR 603.4): with no ki counters the flip is not offered.
+
+[Bot1 Deck]
+Black Lotus x2
+Faithful Squire
+Reach Through Mists x3
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Vampire Hexmage
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Faithful Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faithful Squire.Counters.Ki = 2
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Faithful Squire)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Faithful Squire.Counters.Ki = (absent)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Faithful Squire.Flipped = (absent)
+Bot1.Battlefield.Faithful Squire.Power = 2
+Bot2.Graveyard = Vampire Hexmage; Black Lotus
