@@ -1,0 +1,41 @@
+# Embargo: "At the beginning of your upkeep, you lose 2 life." Bot1 pays {3}{U} on turn one from Mox Sapphire, Mox Ruby, Mox Pearl and
+# an Island. Bot1 loses 2 at its turn-four upkeep (20 to 18) and again at turn seven (18 to 16); Bot2's upkeep on turn five costs
+# Bot2 nothing (CR 119.3).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Embargo
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Embargo.Cast
+[T4 Bot1.Main1]
+? Bot1.Life = 18
+[T5 Bot2.Main1]
+? Bot2.Life = 20
+[T7 Bot1.Main1]
+? Bot1.Life = 16
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0

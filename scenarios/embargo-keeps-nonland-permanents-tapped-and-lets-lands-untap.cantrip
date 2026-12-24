@@ -1,0 +1,42 @@
+# Embargo: "Nonland permanents don't untap during their controllers' untap steps." Bot1's Mox Sapphire, tapped for Embargo on turn one,
+# stays tapped at turn four, as does its Ornithopter after it attacks on turn four. Its Island, also tapped on turn one, untaps
+# in the turn-four untap step (lands are exempt, CR 502.3).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Embargo
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Embargo.Cast
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Attack(Ornithopter > Bot2)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Life = 16
