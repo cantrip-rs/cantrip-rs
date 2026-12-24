@@ -1,0 +1,45 @@
+# Crescendo of War puts a strife counter on itself at each player's upkeep and at no other step (CR 503.1, 603.2, 122.1).
+[Bot1 Deck]
+Crescendo of War
+Black Lotus
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crescendo of War.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = (absent)
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 2
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crescendo of War.Counters.Strife = 4
+[Expect]
+Bot1.Battlefield.Crescendo of War.Counters.Strife = 4
