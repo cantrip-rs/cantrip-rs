@@ -1132,6 +1132,12 @@ pub fn permanents_with_subtype_you_control(q: &dyn Query, player: PlayerId, subt
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).has_subtype(subtype)).count()
 }
 
+/// "The number of creatures with defender [player] controls" (CR 109.4, 702.3): every permanent they control that is a creature
+/// and has defender, both read through the layers. The count of Axebane Guardian, Blight Pile and Overgrown Battlement.
+pub fn creatures_with_defender_you_control(q: &dyn Query, player: PlayerId) -> usize {
+    q.permanents_of(player).into_iter().map(|id| q.chars(id)).filter(|c| c.is(CardType::Creature) && c.keywords.has(Keyword::Defender)).count()
+}
+
 /// "Mounts and Vehicles [player] controls" (CR 205.3, 109.4): every permanent of either subtype they control, read through the
 /// layers, each once - a creature that is somehow both a Mount and a Vehicle counts only once (Road Rage's ruling). The count of
 /// Road Rage and, less the Vehicle itself, of Spire Mechcycle's exhaust ability. Both subtypes are read through `source`'s words (CR 612).

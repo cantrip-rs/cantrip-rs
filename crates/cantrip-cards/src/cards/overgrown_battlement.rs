@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::creatures_with_defender_you_control;
 use cantrip_oracle as oracle;
 
 /// "{T}: Add {G} for each creature you control with defender." (CR 106.4, 605.3b): a mana ability, so the creatures are
@@ -6,9 +7,7 @@ use cantrip_oracle as oracle;
 /// among them while it has it); an opponent's do not count, and none adds nothing. Defender itself is a core keyword
 /// (content JSON, CR 702.3).
 fn add_green_for_each_defender(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    let defenders = g.permanents_of(asker.controller).into_iter()
-        .filter(|&id| { let chars = g.chars(id); chars.is(CardType::Creature) && chars.has(Keyword::Defender) })
-        .count();
+    let defenders = creatures_with_defender_you_control(g, asker.controller);
     if defenders > 0 {
         g.add_mana(asker.controller, Mana::G, defenders as u32);
     }
