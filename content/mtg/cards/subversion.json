@@ -1,0 +1,6 @@
+{
+  "name": "Subversion",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, each opponent loses 1 life. You gain life equal to the life lost this way."
+}
