@@ -1,0 +1,72 @@
+# Tidal Force's trigger runs in every upkeep. On turn 2, Bot2's upkeep, Bot1 targets its own Mox Jet, tapped for Tidal Force, and
+# chooses Untap: the Mox untaps in an opponent's upkeep. On turn 3, Bot1's own upkeep, it targets Bot2's Ornithopter and chooses to do nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Tidal Force
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tidal Force.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Upkeep]
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 0
+? Bot1.Battlefield.Mox Jet.Tapped = false
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false

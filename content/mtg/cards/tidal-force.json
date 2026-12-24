@@ -1,0 +1,8 @@
+{
+  "name": "Tidal Force",
+  "manaCost": "{5}{U}{U}{U}",
+  "type": "Creature — Elemental",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "At the beginning of each upkeep, you may tap or untap target permanent."
+}
