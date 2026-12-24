@@ -1,0 +1,52 @@
+# Sphinx Ambassador hits Bot2: Bot1 searches Bot2's library for a card and finds Grizzly Bears; Bot2 names Lightning Bolt, a name
+# Grizzly Bears does not have, so Bot1 may put it onto the battlefield under Bot1's control. Bot2's library is shuffled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Sphinx Ambassador
+Island
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x9
+Grizzly Bears
+Island x8
+Lightning Bolt
+Island
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx Ambassador.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Attack(Sphinx Ambassador > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot2.Name(Lightning Bolt)
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 15
+Bot2.Shuffles = 1
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Library.Count = 18
+Bot1.Revealed = (absent)
