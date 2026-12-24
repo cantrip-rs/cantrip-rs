@@ -1,0 +1,44 @@
+# "The amount of life you gained this turn" is per turn: Defiling Daemogoth hits on turns 3 and 5, gaining 1 each time, so the turn-5 drain is 1 (not 2). Bot2 goes 20 -> 14 (turn 3) -> 9 -> 8 (turn 5); Bot1 ends at 22.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sol Ring
+Defiling Daemogoth
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Defiling Daemogoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Defiling Daemogoth)
+[T3 Bot1.Main2]
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Defiling Daemogoth)
+[T5 Bot1.Main2]
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 8
