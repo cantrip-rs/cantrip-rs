@@ -144,7 +144,7 @@ fn creature_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Targ
 }
 
 /// "Other target creature" after an earlier target of the same spell or ability (CR 115.1, 115.3): a creature, but not one already
-/// chosen for it. The Super Hero Civil War (III) and Mabel's Mettle print it.
+/// chosen for it. The Super Hero Civil War (III), Mabel's Mettle and Fate Transfer print it.
 pub const CREATURE_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(creature_other_than_those_chosen_filter);
 
 /// "Target Wall creature" (CR 115.1, 205.3m): any controller's Wall creature on the battlefield.

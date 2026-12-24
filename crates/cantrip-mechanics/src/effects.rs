@@ -1007,6 +1007,15 @@ pub fn turn_first_target_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "Target [player] skips all combat phases of their next turn" (CR 500.11, 614.10): of the next turn that player begins, however
+/// many combat phases it would have; a target no longer legal skips nothing (CR 608.2b). False Peace and Empty City Ruse print it.
+pub fn target_player_skips_combat_phases_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.skip_combat_phases_of_next_turn(item, player);
+    }
+    Ok(())
+}
+
 /// "Put a +1/+1 counter on [this permanent]" (CR 122.1), the ability's source: none once it has left the battlefield, as a
 /// new object it is another (CR 400.7). The whole effect of a trigger or ability of Essence Channeler, Ajani Resolute's
 /// Ajani's Pridemate token, Leonardo, Cutting Edge, Blood Hustler, Cryptic Trilobite, Gau, Feral Youth, Hired Claw, Ivora,
