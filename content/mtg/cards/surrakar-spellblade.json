@@ -1,0 +1,8 @@
+{
+  "name": "Surrakar Spellblade",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Surrakar",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an instant or sorcery spell, you may put a charge counter on this creature.\nWhenever this creature deals combat damage to a player, you may draw X cards, where X is the number of charge counters on it."
+}

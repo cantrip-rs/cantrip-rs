@@ -1,0 +1,52 @@
+# Surrakar Spellblade (2/1, {1}{U}{U}): casting an instant with it on the battlefield lets you put a charge counter on it (accepted on each
+# Giant Growth cast, turn 1 and turn 3), so it has two counters. On turn 3 it is 5 power (2 + 3) and hits Bot2 for 5 (20 -> 15); the combat
+# damage trigger lets Bot1 draw X = 2 cards. Hand: 3 after turn 1, +1 draw step, Island played, second Giant Growth = 2, +2 from the hit = 4;
+# library 13 -> 12 -> 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Surrakar Spellblade
+Giant Growth
+Giant Growth
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Surrakar Spellblade.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Surrakar Spellblade)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Surrakar Spellblade)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surrakar Spellblade > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Surrakar Spellblade.Counters.Charge = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10

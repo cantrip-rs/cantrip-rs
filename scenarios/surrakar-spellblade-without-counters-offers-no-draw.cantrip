@@ -1,0 +1,39 @@
+# Surrakar Spellblade (2/1). Memnite is a creature spell, so no charge counter is offered for it; Giant Growth is an instant, and its
+# offer is declined. On turn 3 the Spellblade hits Bot2 for 2 (20 -> 18) with no charge counter: X is 0, no card could be drawn and no
+# draw is offered. Library 13, turn-3 draw 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Surrakar Spellblade
+Memnite
+Giant Growth
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Surrakar Spellblade.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+! Bot1.Accept
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Surrakar Spellblade)
+Bot1.Decline
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surrakar Spellblade > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 12
