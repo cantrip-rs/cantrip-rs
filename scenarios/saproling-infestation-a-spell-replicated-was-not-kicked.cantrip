@@ -1,0 +1,41 @@
+# Lose Focus cast with its replicate cost paid was not kicked: replicate is no kicker (CR 702.56a, 702.33d). Bot1 counters its own
+# Ornithopter with it, and Bot1's Saproling Infestation does not trigger.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Saproling Infestation
+Lose Focus
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Saproling Infestation.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Lose Focus.Cast(Stack.Ornithopter; Kicked: 1)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Lose Focus; Ornithopter
+Bot1.Battlefield.Saproling Token = (absent)
