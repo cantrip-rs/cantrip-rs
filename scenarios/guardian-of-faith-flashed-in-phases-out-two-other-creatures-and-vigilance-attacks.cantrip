@@ -1,0 +1,77 @@
+# Guardian of Faith (flash, vigilance; 3/2 for {1}{W}{W}). "When this creature enters, any number of other target creatures you
+# control phase out." Bot1 has Eager Cadet (turn 1) and Savannah Lions (turn 3). On turn 6, in Bot2's main phase, Bot1 flashes in
+# Guardian with three Plains (CR 702.8a) and chooses both other creatures as the targets; this creature is never one of them, and
+# Bot2 has no creature to choose. Eager Cadet and Savannah Lions phase out (CR 702.26b) and phase in during Bot1's untap step of
+# turn 7 (CR 502.1). On turn 7 Guardian attacks alone (vigilance, CR 702.20b): 3 damage, 20 to 17, and it stays untapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Eager Cadet
+Savannah Lions
+Guardian of Faith
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Guardian of Faith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Eager Cadet; Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut.Count = 2
+? Bot1.Battlefield.Guardian of Faith.Power = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.PhasedOut.Count = 0
+Bot1.Attack(Guardian of Faith > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Turn = 7
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Guardian of Faith.Tapped = false
+Bot1.Battlefield.Savannah Lions.Power = 2
