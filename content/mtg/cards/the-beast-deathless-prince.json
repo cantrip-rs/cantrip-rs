@@ -1,0 +1,8 @@
+{
+  "name": "The Beast, Deathless Prince",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "When you cast this spell, gain control of target creature until end of turn. Untap it. It gains menace and haste until end of turn.\nThe Beast enters tapped with six stun counters on it. (If it would become untapped, remove a stun counter from it instead.)\nWhenever a creature deals combat damage to its owner, untap The Beast and draw a card."
+}

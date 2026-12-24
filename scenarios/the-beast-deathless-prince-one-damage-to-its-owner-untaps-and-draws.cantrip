@@ -1,0 +1,95 @@
+# The Beast, Deathless Prince (cast on turn 4 with four Moxen): its cast trigger gains control of Bot2's Llanowar Elves, the only creature
+# in play, untaps it, and gives it menace and haste. The Elves is a 1/1, so its combat damage to Bot2, its owner, is exactly one
+# (Bot2 20 -> 19). That one damage is enough: the Beast's trigger resolves, untapping The Beast removes a stun counter (six -> five,
+# still tapped), and Bot1 draws one card (library 9 -> 8). A threshold above one would leave the Beast with six counters and no draw.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Jet
+The Beast, Deathless Prince
+Swamp x13
+
+[Bot2 Deck]
+Black Lotus
+Llanowar Elves
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.The Beast, Deathless Prince.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.The Beast, Deathless Prince.Tapped = true
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 6
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot1.Library.Count = 8
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 5
+? Bot1.Battlefield.The Beast, Deathless Prince.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 20
+Bot1.Library.Count = 8
+Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 5

@@ -1,0 +1,104 @@
+# The Beast, Deathless Prince: "untap that creature". Bot2's Raging Goblin (1/1 haste) attacks Bot3 on turn 2 (20 -> 19) and stays tapped,
+# as Bot2's next untap step is on turn 5. On turn 4 the cast trigger gives Bot1 control of the Goblin and untaps it, so it can attack
+# Bot2, its owner (20 -> 19): the Beast loses a stun counter instead of untapping (six -> five) and Bot1 draws a card (library 9 -> 8).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Jet
+The Beast, Deathless Prince
+Swamp x13
+
+[Bot2 Deck]
+Black Lotus
+Raging Goblin
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot3.Life = 19
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.The Beast, Deathless Prince.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Bot1.Battlefield.The Beast, Deathless Prince.Tapped = true
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 6
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot1.Library.Count = 8
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 5
+? Bot1.Battlefield.The Beast, Deathless Prince.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Library.Count = 8
+Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 5
