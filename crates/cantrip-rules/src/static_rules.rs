@@ -1054,7 +1054,8 @@ pub fn stations_by_toughness(cx: &Cx, creature: ObjectId) -> bool {
 
 /// What `creature` assigns as combat damage (CR 510.1a): its power, or its toughness if it has the ability to
 /// (`Keyword::AssignsDamageByToughness`, printed or granted, as the layers left it), a static ability of a permanent says so
-/// (`CardDef::damage_by_toughness`), or an effect about its controller does (`EffectKind::CreaturesAssignDamageByToughness`).
+/// (`CardDef::damage_by_toughness`), or an effect about its controller (`EffectKind::CreaturesAssignDamageByToughness`) or about
+/// itself (`LastingRuleKind::AssignsDamageByToughness`) does.
 /// An "as though its power were positive" rule (CR 609.4) uses negative power's magnitude only when assigning by power;
 /// every other procedure still reads its actual negative power (CR 107.1b).
 pub fn combat_damage_of(cx: &Cx, creature: ObjectId) -> u32 {
@@ -1062,7 +1063,8 @@ pub fn combat_damage_of(cx: &Cx, creature: ObjectId) -> u32 {
     let by_toughness = c.has(Keyword::AssignsDamageByToughness) || sources(cx, &[RuleList::DamageByToughness]).any(|t| {
         t.def.damage_by_toughness.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::DamageByToughness, k), creature))
     }) || (c.toughness.unwrap_or(0) > c.power.unwrap_or(0)
-        && cx.s().effects.iter().any(|e| e.kind == EffectKind::CreaturesAssignDamageByToughness && e.controller == cx.s().obj(creature).controller));
+        && cx.s().effects.iter().any(|e| e.kind == EffectKind::CreaturesAssignDamageByToughness && e.controller == cx.s().obj(creature).controller))
+        || lasting_rules_on(cx, cx.cards(), creature, LastingRuleKind::AssignsDamageByToughness).next().is_some();
     if by_toughness {
         return c.toughness.unwrap_or(0).max(0) as u32;
     }

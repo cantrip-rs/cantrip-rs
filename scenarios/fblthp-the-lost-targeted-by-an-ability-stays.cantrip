@@ -38,4 +38,4 @@ Bot2.Pass
 
 [Expect]
 Bot1.Battlefield = Fblthp, the Lost; Plagon, Lord of the Beach
-Bot1.Battlefield.Fblthp, the Lost.Keywords = AssignsDamageByToughness
+Stack.Count = 0

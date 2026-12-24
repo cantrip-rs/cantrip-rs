@@ -1,5 +1,5 @@
 # Plagon, Lord of the Beach: "{W/U}: target creature you control assigns combat damage equal to its toughness rather than its power
-# this turn." Mox Pearl pays the hybrid cost; the Ornithopter gains the AssignsDamageByToughness keyword until end of turn (CR 611.2a).
+# this turn." Mox Pearl pays the hybrid cost; the attacking 0/2 Ornithopter deals 2, and has gained no ability (CR 510.1a, 611.2a).
 
 [Bot1 Deck]
 Plagon, Lord of the Beach
@@ -35,10 +35,15 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Pass
 Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Plagon, Lord of the Beach.Activate(Bot1.Battlefield.Ornithopter)
 Bot1.Pass
 Bot2.Pass
+[T3 Bot1.Main2]
 
 [Expect]
-Bot1.Battlefield.Ornithopter.Keywords = AssignsDamageByToughness; Flying
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Keywords = Flying

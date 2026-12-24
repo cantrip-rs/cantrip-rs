@@ -2281,8 +2281,8 @@ pub enum Keyword {
     /// abilities" takes it from a creature, and one granted later is kept. It changes the damage assigned and nothing else:
     /// everything that reads power, a fight included, reads its real power (Streetwise Negotiator's ruling). Where it is no
     /// ability of the creature - "each creature you control assigns", "equipped creature assigns" - it is that permanent's
-    /// `CardDef::damage_by_toughness`, or a player's `EffectKind::CreaturesAssignDamageByToughness`; `static_rules::combat_damage_of`
-    /// reads all three.
+    /// `CardDef::damage_by_toughness`, a player's `EffectKind::CreaturesAssignDamageByToughness`, or a resolved rule about the
+    /// creature, `LastingRuleKind::AssignsDamageByToughness`; `static_rules::combat_damage_of` reads all four.
     AssignsDamageByToughness = 60,
     /// Suspend (CR 702.62a): a card has it by the suspend it prints (`CardDef::suspend`, which holds its number and cost, for
     /// the static ability that exiles it from the hand), or gains it - Delay's "if it doesn't have suspend, it gains suspend",

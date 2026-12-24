@@ -34,9 +34,15 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Pass
 Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Plagon, Lord of the Beach.Activate(Bot1.Battlefield.Ornithopter)
 Bot1.Pass
 Bot2.Pass
+[T3 Bot1.Main2]
+
 [Expect]
-Bot1.Battlefield.Ornithopter.Keywords = AssignsDamageByToughness; Flying
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Keywords = Flying

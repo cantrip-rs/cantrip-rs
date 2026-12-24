@@ -3077,6 +3077,11 @@ pub enum LastingRuleKind {
     /// ability, Lure). A rule of the game about an open set, so it reaches a creature that arrives, untaps or becomes one after
     /// the effect began (CR 611.2c). Dangerous (Armed // Dangerous) and Lead (Destined // Lead).
     MustBlockTheOneNamed,
+    /// "Assigns combat damage equal to its toughness rather than its power" (CR 510.1a, 611.2a): read as combat damage is assigned.
+    /// It is no ability, unlike `Keyword::AssignsDamageByToughness`, so the creature keeps it when it loses all abilities, and it is
+    /// about the objects the rule takes in, unlike `EffectKind::CreaturesAssignDamageByToughness`, which is about a player's. Plagon,
+    /// Lord of the Beach's "target creature you control assigns ... this turn".
+    AssignsDamageByToughness,
     /// "Doesn't untap during [its controller's] untap step" (CR 502.3), as `EffectKind::DoesntUntap` reads it: in the untap
     /// step of the player who controls the permanent, and with `Duration::DuringNextUntapStepOf`, only in that player's.
     /// Exhaustion, Mana Vapors.
