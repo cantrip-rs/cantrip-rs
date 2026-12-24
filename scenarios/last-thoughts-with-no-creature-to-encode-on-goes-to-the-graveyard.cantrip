@@ -1,0 +1,27 @@
+# With no creature the caster controls, there is nothing to encode on: Last Thoughts draws and goes to the graveyard (CR 702.99a).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Last Thoughts
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Last Thoughts.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 2
+Stack.Count = 0
