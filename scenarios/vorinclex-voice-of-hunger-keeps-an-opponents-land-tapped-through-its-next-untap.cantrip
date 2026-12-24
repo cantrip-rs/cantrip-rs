@@ -1,0 +1,51 @@
+# Vorinclex, Voice of Hunger: "Whenever an opponent taps a land for mana, that land doesn't untap during its controller's next untap
+# step." Bot1 builds to Vorinclex as in its sibling scenario. Bot2 taps its Forest for mana on turn 10; that Forest is still tapped in
+# Bot2's turn-12 main phase, while Bot1's own Forest untaps normally on turn 11 (CR 502.3, 611.2a).
+
+[Bot1 Deck]
+Vorinclex, Voice of Hunger
+Black Lotus
+Forest x5
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.Vorinclex, Voice of Hunger.Cast
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Forest#1.Tapped = false
+[T12 Bot2.Main1]
+? Bot2.Battlefield.Forest.Tapped = true
+Bot2.Hand.Forest.Play
+
+[Expect]
+Bot2.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Vorinclex, Voice of Hunger.Power = 7

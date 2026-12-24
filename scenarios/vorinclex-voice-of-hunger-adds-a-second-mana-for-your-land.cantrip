@@ -1,0 +1,51 @@
+# Vorinclex, Voice of Hunger (7/6 trample; "Whenever you tap a land for mana, add one mana of any type that land produced."): Bot1
+# builds to eight mana by turn 9 (Black Lotus for three, five Forests) and casts Vorinclex. On turn 11 a sixth Forest tapped for mana
+# makes two green, enough for Grizzly Bears ({1}{G}) that one Forest could not pay alone (CR 106.12, 605.1b). Bot1's Forests untap
+# normally on turn 11 (their own untap step, not frozen).
+
+[Bot1 Deck]
+Vorinclex, Voice of Hunger
+Black Lotus
+Forest x5
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.Vorinclex, Voice of Hunger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vorinclex, Voice of Hunger.Power = 7
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Vorinclex, Voice of Hunger.Power = 7

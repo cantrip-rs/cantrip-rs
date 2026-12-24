@@ -1,0 +1,46 @@
+# Vorinclex, Voice of Hunger (7/6 trample). Bot1 reaches eight mana by turn 9 (Black Lotus and five Forests) and casts Vorinclex. On turn 11
+# it attacks; Bot2 chump-blocks with its 1/1 Memnite. Trample assigns 1 lethal damage to the Memnite and 6 to Bot2: 20 -> 14 (CR 702.19b).
+
+[Bot1 Deck]
+Vorinclex, Voice of Hunger
+Black Lotus
+Forest x5
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.Vorinclex, Voice of Hunger.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Attack(Vorinclex, Voice of Hunger > Bot2)
+Bot2.Block(Memnite > Vorinclex, Voice of Hunger)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
