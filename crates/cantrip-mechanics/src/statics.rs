@@ -951,7 +951,7 @@ pub fn plus_per_artifact_you_control<const P: i32, const T: i32>(view: &dyn Laye
 }
 
 /// "This creature gets +P/+T for each Aura attached to it" (CR 613.4c, layer 7c): the Auras attached to the source as the earlier
-/// layers left them, whoever controls them. Rabid Wombat (+2/+2) and Gatherer of Graces (+1/+1) print it.
+/// layers left them, whoever controls them. Rabid Wombat and Evershrike (+2/+2) and Gatherer of Graces (+1/+1) print it.
 pub fn plus_per_aura_attached<const P: i32, const T: i32>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let aura = q.words(source).subtype(Subtype::Aura);
     let n = q.state().battlefield().iter().filter(|&&id| q.state().obj(id).attached_to == Some(source) && q.chars(id).has_subtype(aura)).count() as i32;
