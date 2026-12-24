@@ -1,0 +1,67 @@
+# Artificial Evolution changes Vampire to Goblin in Bloodlord of Vaasgoth's text (CR 612.2). Each turn Bloodlord deals
+# Bot2 3 combat damage first. Turn 3: Raging Goblin gains bloodthirst 3 and enters as a 4/4. Turn 5: Tarfire, a Goblin
+# spell that is no creature, triggers nothing. Turn 7: neither does Pulse Tracker, a Vampire.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Bloodlord of Vaasgoth
+Artificial Evolution
+Raging Goblin
+Tarfire
+Pulse Tracker
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodlord of Vaasgoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Bloodlord of Vaasgoth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Attack(Bloodlord of Vaasgoth > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Attack(Bloodlord of Vaasgoth > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tarfire.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Bloodlord of Vaasgoth > Bot2)
+[T7 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Pulse Tracker.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 9
+Bot1.Battlefield.Pulse Tracker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Raging Goblin.Power = 4

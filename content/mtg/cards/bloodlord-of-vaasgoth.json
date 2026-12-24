@@ -1,0 +1,11 @@
+{
+  "name": "Bloodlord of Vaasgoth",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bloodthirst 3 (If an opponent was dealt damage this turn, this creature enters with three +1/+1 counters on it.)\nFlying\nWhenever you cast a Vampire creature spell, it gains bloodthirst 3.",
+  "keywords": [
+    "Flying"
+  ]
+}

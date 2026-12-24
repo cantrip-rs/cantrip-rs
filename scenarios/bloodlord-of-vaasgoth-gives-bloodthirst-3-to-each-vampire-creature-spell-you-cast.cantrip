@@ -1,0 +1,67 @@
+# "Whenever you cast a Vampire creature spell, it gains bloodthirst 3": the permanent the spell becomes has it (CR
+# 400.7a). Bot2's own Pulse Tracker triggers nothing. Turn 3: after Shock dealt 2 damage to Bot2, Bot1's Pulse Tracker
+# enters with three +1/+1 counters. Turn 5: Memnite, no Vampire, triggers nothing, though Bot2 was dealt combat damage.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Bloodlord of Vaasgoth
+Pulse Tracker
+Shock
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Pulse Tracker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodlord of Vaasgoth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodlord of Vaasgoth.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Bloodlord of Vaasgoth.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pulse Tracker.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Pulse Tracker.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Pulse Tracker
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pulse Tracker.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Pulse Tracker.Power = 4
+[T5 Bot1.Main1]
+Bot1.Attack(Bloodlord of Vaasgoth > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bloodlord of Vaasgoth.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Pulse Tracker.Toughness = 4
+Bot2.Battlefield.Pulse Tracker.Counters.PlusOnePlusOne = (absent)
