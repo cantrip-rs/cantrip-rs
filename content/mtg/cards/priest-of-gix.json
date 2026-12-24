@@ -1,0 +1,8 @@
+{
+  "name": "Priest of Gix",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian Human Cleric Minion",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, add {B}{B}{B}."
+}
