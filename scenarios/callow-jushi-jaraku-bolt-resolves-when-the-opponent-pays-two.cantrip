@@ -1,0 +1,72 @@
+# Same flip as the declining scenario, but on turn 4 Bot2 pays {2} to Jaraku's counter-unless-pays ability, so the Lightning Bolt
+# is not countered and resolves: its 3 damage marks Jaraku (3/4), which survives with one ki counter left.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Callow Jushi
+Wandering Ones
+Will-o'-the-Wisp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callow Jushi.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Jaraku the Interloper.Flipped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jaraku the Interloper)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Jaraku the Interloper.Activate(Lightning Bolt)
+Bot1.Pass
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaraku the Interloper.Damage = 3
+? Bot1.Battlefield.Jaraku the Interloper.Counters.Ki = 1
+
+[Expect]
+Bot1.Battlefield.Jaraku the Interloper.Flipped = true
+Bot1.Battlefield.Jaraku the Interloper.Counters.Ki = 1
+Bot2.Graveyard = Lightning Bolt

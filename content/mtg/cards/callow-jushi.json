@@ -1,0 +1,15 @@
+{
+  "name": "Callow Jushi",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\nAt the beginning of the end step, if there are two or more ki counters on this creature, you may flip it.",
+  "flip": {
+    "name": "Jaraku the Interloper",
+    "type": "Legendary Creature — Spirit",
+    "power": 3,
+    "toughness": 4,
+    "oracleText": "Remove a ki counter from Jaraku: Counter target spell unless its controller pays {2}."
+  }
+}
