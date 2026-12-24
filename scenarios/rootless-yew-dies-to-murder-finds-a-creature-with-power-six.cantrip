@@ -1,0 +1,51 @@
+# Rootless Yew: "power or toughness 6 or greater" is either stat. Craw Wurm (6/4) has power 6 and no toughness of 6, so it is the
+# "power" half of the rule and goes to Bot1's hand. Same turns as the other Yew scenario.
+
+[Bot1 Deck]
+Rootless Yew
+Black Lotus
+Murder
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Grizzly Bears
+Wall of Stone
+Craw Wurm
+Forest x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rootless Yew.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Rootless Yew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Craw Wurm)
+
+[Expect]
+Bot1.Hand = Craw Wurm
+Bot1.Library.Count = 6
+Bot1.Shuffles = 1
+Bot1.Revealed = Craw Wurm
