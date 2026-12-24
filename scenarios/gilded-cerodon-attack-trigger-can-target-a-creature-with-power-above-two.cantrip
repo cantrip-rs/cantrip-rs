@@ -1,0 +1,58 @@
+# Gilded Cerodon {4}{R} (CR 603.4, 509.1b): "target creature can't block this turn" has no power limit. Turn 1: Abraded Bluffs (a Desert) is
+# played, then Black Lotus (red), Mox Ruby and Mox Pearl pay for Gilded. Turn 3: Ruby, Pearl, Bluffs and a Mountain pay for Juggernaut (power 5).
+# Abraded Bluffs' enter trigger deals 1 to Bot2 (20 -> 19). Gilded attacks and its attack trigger targets Juggernaut, a legal target.
+# Bot2 has no creatures, so Gilded deals 4 (19 -> 15).
+
+[Bot1 Deck]
+Gilded Cerodon
+Black Lotus
+Mox Ruby
+Mox Pearl
+Abraded Bluffs
+Juggernaut
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Abraded Bluffs.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Cerodon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Abraded Bluffs.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Juggernaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gilded Cerodon > Bot2)
+Bot1.Target(Bot1.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Gilded Cerodon.Tapped = true

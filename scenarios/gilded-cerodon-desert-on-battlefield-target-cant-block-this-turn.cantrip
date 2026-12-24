@@ -1,0 +1,59 @@
+# Gilded Cerodon {4}{R} (CR 603.4): "Whenever this creature attacks, if you control a Desert or there is a Desert card in your
+# graveyard, target creature can't block this turn." Cast on turn 1 with Black Lotus (3, red), Mox Ruby (R), Mox Pearl (W): 5 mana.
+# Abraded Bluffs (a Desert, enters tapped, pings Bot2 for 1) is played on turn 1, so on turn 3 Bot1 controls a Desert and the attack
+# trigger is on. Bot2's Ornithopter is the target and is refused as a blocker; Cerodon is unblocked for 4: Bot2 goes 19 -> 15.
+
+[Bot1 Deck]
+Gilded Cerodon
+Black Lotus
+Mox Ruby
+Mox Pearl
+Abraded Bluffs
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Abraded Bluffs.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gilded Cerodon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 19
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gilded Cerodon > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Gilded Cerodon)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Gilded Cerodon.Tapped = true
