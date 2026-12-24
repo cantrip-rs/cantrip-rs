@@ -1,0 +1,80 @@
+# Wort, the Raidmother and Burn Trail's own conspire: "If a spell gains a second instance of conspire from Wort's ability, you may
+# choose to pay for one, both, or none of those abilities. Each conspire ability triggers only if you tap two creatures specifically
+# for that ability." (ruling 2017-03-14, CR 702.78b). The first Burn Trail pays one: one copy. The second pays both, with the two
+# Goblin Warriors and two Kobolds: two copies. Bot2 is dealt 3 five times.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wort, the Raidmother
+Crimson Kobolds
+Crookshank Kobolds
+Mox Ruby
+Burn Trail
+Black Lotus
+Black Lotus
+Burn Trail
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wort, the Raidmother.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burn Trail.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Goblin Warrior Token#1; Goblin Warrior Token#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Battlefield.Crimson Kobolds.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burn Trail.Cast(Bot2)
+Bot1.Modes(Conspire:)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Goblin Warrior Token#1; Goblin Warrior Token#2)
+Bot1.Choose(Crimson Kobolds; Crookshank Kobolds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 3
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 5
+Bot1.Life = 20
+Bot1.Battlefield.Crimson Kobolds.Tapped = true
+Bot1.Battlefield.Wort, the Raidmother.Tapped = false
+Stack.Count = 0
