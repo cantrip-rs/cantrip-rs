@@ -1,0 +1,81 @@
+# Shrieking Affliction's "if that player has one or fewer cards in hand" is checked again as the ability resolves (CR 603.4).
+# Bot2 holds exactly one card (Ancestral Recall) when its turn-5 upkeep begins, so the trigger goes on the stack. Bot2 casts
+# Ancestral Recall in response, targeting itself: it draws three, holds three cards, and the trigger resolves without any loss.
+
+[Bot1 Deck]
+Mox Jet
+Shrieking Affliction
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ancestral Recall
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shrieking Affliction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.Upkeep]
+? Stack.Count = 1
+? Bot2.Hand.Count = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 3
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 20
+[T6 Bot3.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
