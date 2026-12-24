@@ -1848,7 +1848,8 @@ pub fn shuffle_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
 /// "Put target card from a graveyard on the bottom of its owner's library" (CR 400.3): the first target goes there as the
 /// ability resolves, if it is still the card that was targeted (CR 608.2b); the library it joins is its owner's, whatever
 /// graveyard it was in. Paradox Shaper (a card from your graveyard) and Sundering Archaic (from a graveyard) print it, Blade of
-/// the Swarm the same of "target exiled card with warp", from exile, and Hide // Seek of an artifact or enchantment.
+/// the Swarm the same of "target exiled card with warp", from exile, Hide // Seek of an artifact or enchantment, and Nantuko
+/// Tracer as a "you may".
 pub fn put_first_target_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(card) = crate::targets::object(g, item, 0) {
         g.put_into_library(&[card], LibraryPlace::Bottom);
@@ -1923,6 +1924,18 @@ pub fn return_a_card_from_your_graveyard(g: &mut dyn Game, item: &StackItem, rul
     let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     let chosen = crate::choose::select(g, you, item.object, Purpose::PutIntoHand, graveyard, rule)?;
     g.return_to_hand(&chosen);
+    Ok(())
+}
+
+/// "You may put a [kind of] card from your graveyard on top of your library" (CR 608.2d): `return_a_card_from_your_graveyard`, the
+/// card put on top of the library instead of into the hand. It is not a target, and the choice is made from the whole graveyard as
+/// it stands, so a card milled by the sentence before may be chosen. Glowspore Shaman (a land card) and Halo-Charged Skaab (an
+/// instant, sorcery, or battle card) print it after a mill.
+pub fn put_a_card_from_your_graveyard_on_top(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    let you = item.controller;
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
+    let chosen = crate::choose::select(g, you, item.object, Purpose::PutOnTop, graveyard, rule)?;
+    g.put_into_library(&chosen, LibraryPlace::Top);
     Ok(())
 }
 

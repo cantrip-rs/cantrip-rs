@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
 /// "Whenever you cast an instant or sorcery spell with a single target" (CR 115.1): the spell has exactly one target, as it
@@ -9,9 +10,8 @@ fn you_cast_an_instant_or_sorcery_with_a_single_target(q: &dyn Query, source: Ob
     if *player != q.controller(source) || !(chars.is(CardType::Instant) || chars.is(CardType::Sorcery)) {
         return None;
     }
-    let state = q.state();
-    let item = state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == *spell).or_else(|| state.left_stack(*spell))?;
-    if !cantrip_mechanics::targets::has_a_single_target(q, item) {
+    let item = targets::spell_or_last_known(q, *spell)?;
+    if !targets::has_a_single_target(q, item) {
         return None;
     }
     Fired::about(Target::Object(*spell))

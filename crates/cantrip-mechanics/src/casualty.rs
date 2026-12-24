@@ -91,6 +91,5 @@ pub const fn trigger_with(text: &'static str, copy: Effect) -> AbilityDef {
 /// The X announced for the spell whose casualty trigger this is (CR 107.3a): the spell's, on the stack or as it last was
 /// there once it has left (CR 608.2h), as the copy copies it (CR 707.10).
 pub fn x(q: &dyn Query, item: &StackItem) -> u32 {
-    let s = q.state();
-    s.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == item.object).or_else(|| s.left_stack(item.object)).map_or(0, |spell| spell.x)
+    crate::targets::spell_or_last_known(q, item.object).map_or(0, |spell| spell.x)
 }

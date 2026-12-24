@@ -779,6 +779,14 @@ pub fn mana_value_is_x_or_less(q: &dyn Query, id: ObjectId) -> bool {
     q.announced_x().is_none_or(|x| q.mana_value(id) <= x)
 }
 
+/// The stack item of a spell an ability asks about: on the stack, or as it last was there once it has left it (CR 608.2h).
+/// Its X, its targets and how it was paid for are read from it, so a spell countered before the ability resolves still
+/// answers. Casualty (`casualty::x`), Old Stickfingers and Geometer's Arthropod read an X from it, Spinerock Tyrant the targets.
+pub fn spell_or_last_known(q: &dyn Query, spell: ObjectId) -> Option<&StackItem> {
+    let state = q.state();
+    state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == spell).or_else(|| state.left_stack(spell))
+}
+
 /// "A spell that targets only a single [thing]" (CR 115.1, 601.2c): the spell's stack item (on the stack, or as it last was when
 /// it has left it, CR 608.2h) and the one object that every target it was announced with is, however many times it is chosen. A
 /// player or a second object among the targets, or no target at all, disqualifies it (`None`); an optional target not chosen,
@@ -787,7 +795,7 @@ pub fn mana_value_is_x_or_less(q: &dyn Query, id: ObjectId) -> bool {
 /// Pyrohammer, Precursor Golem and the other "targets only a single ..." cards print it.
 pub fn spell_targeting_only_one_object<'a>(q: &'a dyn Query, spell: ObjectId) -> Option<(&'a StackItem, ObjectId)> {
     let state = q.state();
-    let item = state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == spell).or_else(|| state.left_stack(spell))?;
+    let item = spell_or_last_known(q, spell)?;
     let mut chosen = state.targets(item).iter().filter(|&&target| target != Target::None);
     let first = chosen.next()?.object()?;
     if chosen.any(|t| t.object() != Some(first)) {
@@ -1850,6 +1858,21 @@ fn artifact_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> b
 
 pub const ARTIFACT_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_card_in_your_graveyard);
 
+/// "Target artifact or creature card from your graveyard" (CR 115.1, 404.1): a card of either type. Restoration Gearsmith,
+/// Interceptor Mechan and Dukhara Scavenger print it.
+pub const ARTIFACT_OR_CREATURE_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_or_creature_card_in_your_graveyard);
+
+fn artifact_or_creature_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Artifact, CardType::Creature])
+}
+
+/// "Target instant card from your graveyard" (CR 115.1, 404.1): Torrential Gearhulk and Scrivener print it.
+pub const INSTANT_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(instant_card_in_your_graveyard);
+
+fn instant_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Instant])
+}
+
 fn enchantment_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_your_graveyard(q, asker, t, &[CardType::Enchantment])
 }
@@ -1914,6 +1937,14 @@ pub fn subtype_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, s
     let words = q.words(asker.source);
     card_in_your_graveyard(q, asker, t, &[])
         && matches!(t, Target::Object(id) if subtypes.iter().any(|&s| q.chars(id).has_subtype(words.subtype(s))))
+}
+
+/// "Target artifact card with mana value 1 or less from your graveyard" (CR 115.1, 202.3): Auriok Salvagers and Leonin Squire
+/// print it.
+pub const ARTIFACT_CARD_WITH_MANA_VALUE_1_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_card_with_mana_value_1_or_less_in_your_graveyard);
+
+fn artifact_card_with_mana_value_1_or_less_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Artifact], 1)
 }
 
 fn creature_card_with_mana_value_3_or_less_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
