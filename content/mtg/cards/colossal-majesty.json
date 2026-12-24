@@ -1,0 +1,6 @@
+{
+  "name": "Colossal Majesty",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card."
+}
