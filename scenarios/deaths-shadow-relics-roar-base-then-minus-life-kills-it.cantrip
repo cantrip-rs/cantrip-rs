@@ -1,0 +1,35 @@
+# Death's Shadow at 6 life is 7/7 (-X/-X in layer 7c, CR 613.4c). On turn 3 Relic's Roar sets its base P/T to 4/3 in layer 7b (CR 613.4b); the
+# -6/-6 still applies after that, so it is -2/-3 and dies. If the -X/-X ran before 7b, the Shadow would be a 4/3 and survive.
+
+[Life]
+Bot1: 6
+
+[Bot1 Deck]
+Swamp
+Death's Shadow
+Relic's Roar
+Island
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Death's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Death's Shadow.Power = 7
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Relic's Roar.Cast(Bot1.Battlefield.Death's Shadow)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 6
+Bot1.Battlefield.Death's Shadow = (absent)
