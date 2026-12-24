@@ -1,0 +1,38 @@
+# Attacking unblocked puts a -1/-1 counter on it at end of combat, after damage (CR 603.7c, 122.1a): the 6/6 hits for 6 first.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Wicker Warcrawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wicker Warcrawler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wicker Warcrawler.Power = 6
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wicker Warcrawler > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Wicker Warcrawler.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Wicker Warcrawler.Power = 5
+? Bot1.Battlefield.Wicker Warcrawler.Toughness = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wicker Warcrawler > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Wicker Warcrawler.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Wicker Warcrawler.Power = 4
+Bot2.Life = 9
