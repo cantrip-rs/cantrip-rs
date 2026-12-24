@@ -1,0 +1,45 @@
+# Gelectrode: "{T}: This creature deals 1 damage to any target." Gelectrode pings Bot2 on turn 3, then Bot1 casts Shock (an instant)
+# at Bot2. The trigger goes on the stack above Shock; accepting "you may untap this creature" untaps Gelectrode as it resolves
+# (CR 603.3, 608.2d). Bot2 takes 1 from the ping and 2 from Shock.
+
+[Bot1 Deck]
+Black Lotus x2
+Gelectrode
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gelectrode.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gelectrode.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Gelectrode.Tapped = false
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Gelectrode.Tapped = false
