@@ -20,10 +20,9 @@ fn copy_for_each_defending_creature(g: &mut dyn Game, item: &StackItem) -> Resul
 }
 
 pub static CARD: CardDef = CardDef {
-    // "Can't be blocked by more than one creature" (CR 509.1b), with the requirement below: if able, exactly one blocks it.
-    keywords: Keywords::of(&[Keyword::CantBeBlockedByMoreThanOne]),
-    // "Must be blocked by exactly one creature if able" (CR 509.1c): any creature able to block it must, if one can.
-    must_be_blocked: &[combat::this_must_be_blocked_if_able],
+    // "Must be blocked by exactly one creature if able" (CR 509.1c): a requirement alone, so where one creature can't block it by
+    // itself (menace), several may or none (the ruling).
+    must_be_blocked_by_exactly_one: &[combat::this_must_be_blocked_if_able],
     abilities: &[triggered(
         THIS_ATTACKS,
         copy_for_each_defending_creature,

@@ -176,7 +176,7 @@ fn a_creature_that_blocks_if_able_blocks_any_attacker() {
     let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
     let (a1, a2, x, y) = (ids[0], ids[1], ids[2], ids[3]);
     let ask = declare(&mut g, &[x], &[a1, a2]);
-    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: None }]);
+    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: None, exactly_one: false }]);
     assert_eq!(rules(&ask).most, 1);
     assert!(!legal(&g, &ask, &[]));
     assert!(!legal(&g, &ask, &[(y, a1)]));
@@ -209,7 +209,7 @@ fn a_creature_that_must_block_one_attacker_blocks_that_one() {
         g.state.effect_push(ContinuousEffect { source: a1, controller: P0, timestamp, affected: x, kind: EffectKind::MustBlockAttacker(a1), duration: Duration::EndOfCombat, words: Words::NONE });
         let ask = declare(&mut g, &[], &[a1, a2]);
         if case == "untapped" {
-            assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: Some(a1) }]);
+            assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: Some(x), attacker: Some(a1), exactly_one: false }]);
             assert!(!legal(&g, &ask, &[]) && !legal(&g, &ask, &[(x, a2)]) && !legal(&g, &ask, &[(y, a1)]));
             assert!(legal(&g, &ask, &[(x, a1)]) && legal(&g, &ask, &[(x, a1), (y, a2)]) && legal(&g, &ask, &[(x, a1), (y, a1)]));
         } else {
@@ -356,7 +356,7 @@ fn an_attacker_that_must_be_blocked_is_blocked_by_any_creature() {
     let (mut g, ids) = game(&[(&BAIT, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
     let (bait, other, x, y) = (ids[0], ids[1], ids[2], ids[3]);
     let ask = declare(&mut g, &[], &[bait, other]);
-    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: None, attacker: Some(bait) }]);
+    assert_eq!(rules(&ask).required, vec![RequiredBlock { blocker: None, attacker: Some(bait), exactly_one: false }]);
     assert_eq!(rules(&ask).most, 1);
     assert!(!legal(&g, &ask, &[]));
     assert!(!legal(&g, &ask, &[(x, other), (y, other)]));
@@ -442,7 +442,7 @@ fn a_resolved_rule_that_creatures_block_the_one_named_takes_in_a_creature_that_a
         let ask = declare(&mut g, &[], &[named, other]);
         assert_eq!(rules(&ask).required.len(), 2 * effects);
         for blocker in [x, late] {
-            let required = RequiredBlock { blocker: Some(blocker), attacker: Some(named) };
+            let required = RequiredBlock { blocker: Some(blocker), attacker: Some(named), exactly_one: false };
             assert_eq!(rules(&ask).required.iter().filter(|&&r| r == required).count(), effects);
         }
         assert!(!legal(&g, &ask, &[]) && !legal(&g, &ask, &[(x, named)]) && !legal(&g, &ask, &[(x, named), (late, other)]));

@@ -2015,7 +2015,7 @@ pub(crate) fn block_reassignment_allowed(cx: &Cx, ending: &[(ObjectId, ObjectId)
     for &(b,_) in &graph { if !blockers.contains(&b) { blockers.push(b); } }
     let rules = BlockRequirements {
         groups: crate::static_rules::combat_groups(cx,CombatRole::Blocker,&blockers),
-        required: graph.iter().map(|&(b,a)| RequiredBlock {blocker:Some(b),attacker:Some(a)}).collect(),
+        required: graph.iter().map(|&(b,a)| RequiredBlock {blocker:Some(b),attacker:Some(a), exactly_one: false}).collect(),
         bands: cx.s().attackers.iter().filter(|a| a.band != 0).map(|a| (a.id,a.band)).collect(),
         limits: changed_attackers.iter().copied().map(|a| (a,count_u32(cx.chars(a).minimum_blockers()),u32::try_from(maximum_blockers(cx,a,&sources)).unwrap_or(u32::MAX))).collect(),
         capacities: blockers.iter().copied().map(|b| (b,if changed_blockers.contains(&b) {block_capacity(cx,b,&sources)} else {u32::MAX})).collect(),
@@ -2297,17 +2297,17 @@ fn block_rules(cx: &Cx, attackers: &[ObjectId], allowed: &[(ObjectId, ObjectId)]
     // One requirement for each effect (CR 509.1c counts requirements): two "blocks this turn if able" on a creature are two.
     for e in &cx.s().effects {
         if e.kind == EffectKind::MustBlock && allowed.iter().any(|p| p.0 == e.affected) {
-            required.push(RequiredBlock { blocker: Some(e.affected), attacker: None });
+            required.push(RequiredBlock { blocker: Some(e.affected), attacker: None, exactly_one: false });
         }
         // Provoke's "blocks this creature if able": the one block, where the restrictions allow it (CR 509.1c).
         if let EffectKind::MustBlockAttacker(attacker) = e.kind
             && allowed.contains(&(e.affected, attacker))
         {
-            required.push(RequiredBlock { blocker: Some(e.affected), attacker: Some(attacker) });
+            required.push(RequiredBlock { blocker: Some(e.affected), attacker: Some(attacker), exactly_one: false });
         }
         // "Blocks each attacking creature if able": one requirement for each attacker it may block (CR 509.1c).
         if e.kind == EffectKind::MustBlockEach {
-            required.extend(allowed.iter().filter(|p| p.0 == e.affected).map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a) }));
+            required.extend(allowed.iter().filter(|p| p.0 == e.affected).map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a), exactly_one: false }));
         }
     }
     let mut rules = block_limits(cx, attackers, allowed, rule_sources);
@@ -2429,7 +2429,7 @@ fn blocks_named(
     // The restrictions on the whole declaration hold for the blocks the piles make too (CR 509.1b: Caverns of Despair's
     // "no more than two creatures can block each combat").
     rules.groups = crate::static_rules::combat_groups(cx, CombatRole::Blocker, &eligible);
-    rules.required = able.iter().map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a) }).collect();
+    rules.required = able.iter().map(|&(b, a)| RequiredBlock { blocker: Some(b), attacker: Some(a), exactly_one: false }).collect();
     most_obeyed(&mut rules, &able);
     if rules.most == count_u32(rules.required.len()) {
         return Ok(rules.suggested);

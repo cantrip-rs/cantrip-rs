@@ -4616,7 +4616,9 @@ blocked if able", obeyed once however many block it). Lure's "all creatures able
 `CardDef::block_requirements` entry (`BlockRequirement`), asked of each block the restrictions allow with the permanent as its
 source (`static_rules::block_requirements`, only while a permanent with one is on the battlefield with its abilities); "this creature
 must be blocked if able" is a `CardDef::must_be_blocked` entry (`MustBeBlocked`), asked of each attacker some block is allowed for,
-true making one requirement with no blocker (Raphael, Ninja Destroyer); "target
+true making one requirement with no blocker (Raphael, Ninja Destroyer); "must be blocked by exactly one creature if able" is a
+`CardDef::must_be_blocked_by_exactly_one` entry, asked alike, whose requirement (`RequiredBlock::exactly_one`) a second blocker
+leaves unobeyed again and which restricts nothing (Nacatl War-Pride: with menace, two may block it or none); "target
 creature blocks this turn if able" is a resolved effect, `EffectKind::MustBlock` (an effect, not an ability: a creature that
 loses its abilities still must), one requirement per effect of a creature that may block something; provoke's "blocks this creature
 this combat if able" is `EffectKind::MustBlockAttacker(attacker)` with `Duration::EndOfCombat`, one requirement naming the blocker and
@@ -4639,9 +4641,10 @@ that costs something. `turn::block_rules` puts the requirements, each attacker's
 blockers (`limits`), the costs and the bands in the question, and `BlockRequirements::solve` (`crates/cantrip-state/src/blocks.rs`)
 finds the most of them any declaration that breaks no restriction obeys by a cut search over the blocks of the attackers a
 requirement can be obeyed through, with one such declaration (`suggested`). A branch is bounded by what the creatures still
-to come could obey and by what the attackers' room for blockers lets them obey, whichever is less, and the search ends once a
-declaration reaches the bound - so Lured attackers that can't be blocked by more than one creature each stay quick at any
-size hand play builds.
+to come could obey and by what the attackers' room for blockers lets them obey, whichever is less, with the attackers that must
+be blocked those creatures can be matched to; the search ends once a declaration reaches the bound - so Lured attackers that
+can't be blocked by more than one creature each, and attackers that must be blocked and outnumber the blockers, stay quick at
+any size hand play builds.
 
 One validator judges every declaration: `BlockRequirements::judge` gives a `BlockVerdict` - `complete` (it may be declared as it
 is), `issue` (why not: the creature, the words, the other creature, the CR rule, for a caption), `cost` and, when asked,

@@ -1442,24 +1442,26 @@ pub fn attack_rules_allow_any(q: &dyn Query, cards: &CardTable, creature: Object
 /// able to block it. A board with no such permanent, nearly every board, makes none.
 pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<RequiredBlock> {
     let rules: Vec<RuleText> =
-        sources(cx, &[RuleList::BlockRequirements, RuleList::MustBeBlocked]).collect();
+        sources(cx, &[RuleList::BlockRequirements, RuleList::MustBeBlocked, RuleList::MustBeBlockedByExactlyOne]).collect();
     let mut required = Vec::new();
     for t in &rules {
         // Each read in its own text (`StaticAsker`), though its rules are given only their source.
         let _own_text = cx.others_text();
         for &(blocker, attacker) in allowed {
             if t.def.block_requirements.iter().any(|rule| rule(cx, t.id, blocker, attacker)) {
-                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker) });
+                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker), exactly_one: false });
             }
         }
         // "Must be blocked if able" (`CardDef::must_be_blocked`): one requirement on an attacker some block is allowed for,
-        // however many creatures may block it.
+        // however many creatures may block it; and "by exactly one creature if able" (`must_be_blocked_by_exactly_one`) alike.
         let mut asked: Vec<ObjectId> = Vec::new();
         for &(_, attacker) in allowed {
             if !asked.contains(&attacker) {
                 asked.push(attacker);
-                if t.def.must_be_blocked.iter().any(|rule| rule(cx, t.id, attacker)) {
-                    required.push(RequiredBlock { blocker: None, attacker: Some(attacker) });
+                for (rules, exactly_one) in [(t.def.must_be_blocked, false), (t.def.must_be_blocked_by_exactly_one, true)] {
+                    if rules.iter().any(|rule| rule(cx, t.id, attacker)) {
+                        required.push(RequiredBlock { blocker: None, attacker: Some(attacker), exactly_one });
+                    }
                 }
             }
         }
@@ -1471,7 +1473,7 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
         if !asked.contains(&attacker) {
             asked.push(attacker);
             for _ in lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::MustBeBlocked) {
-                required.push(RequiredBlock { blocker: None, attacker: Some(attacker) });
+                required.push(RequiredBlock { blocker: None, attacker: Some(attacker), exactly_one: false });
             }
         }
     }
@@ -1484,7 +1486,7 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
         let asker = lasting_asker(cx, e, RuleList::LastingRules, card, usize::from(index));
         for &(blocker, attacker) in allowed {
             if attacker == named && (rule.applies)(&reads, &asker, Target::Object(named), blocker) {
-                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker) });
+                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker), exactly_one: false });
             }
         }
     }

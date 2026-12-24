@@ -1248,6 +1248,7 @@ static RULES: CardDef = CardDef {
     blocker_limits: &[|q, source, _| hear(q, source, "blocker limit", None)],
     block_requirements: &[|q, source, _, _| hear(q, source, "block requirement", false)],
     must_be_blocked: &[|q, source, _| hear(q, source, "must be blocked", false)],
+    must_be_blocked_by_exactly_one: &[|q, source, _| hear(q, source, "must be blocked by exactly one", false)],
     block_costs: &[|q, me, _, _| hear(q, me.source, "block cost", None)],
     attack_rules: &[|q, me, _, _| hear(q, me.source, "attack", true)],
     attack_requirements: &[|q, me, _| hear(q, me.source, "attack requirement", false)],

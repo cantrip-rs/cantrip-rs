@@ -4721,6 +4721,11 @@ pub struct CardDef {
     pub block_requirements: &'static [BlockRequirement],
     /// Its static abilities that require an attacker to be blocked (CR 509.1c), while it is on the battlefield.
     pub must_be_blocked: &'static [MustBeBlocked],
+    /// Its static abilities that require an attacker to be blocked by exactly one creature (CR 509.1c), while it is on the
+    /// battlefield: asked as `must_be_blocked` is, each one requirement obeyed only while exactly one creature blocks that
+    /// attacker. No restriction: where it can't be obeyed, or obeying it costs other requirements more, any number may block it.
+    /// Nacatl War-Pride.
+    pub must_be_blocked_by_exactly_one: &'static [MustBeBlocked],
     /// Its static abilities that make blocking cost something (CR 509.1d), while it is on the battlefield. An {X} its text
     /// defines is `ManaCost::defined_x`, as for `attack_costs`.
     pub block_costs: &'static [BlockCostRule],
@@ -5107,6 +5112,7 @@ impl CardDef {
         block_capacities: &[],
         block_requirements: &[],
         must_be_blocked: &[],
+        must_be_blocked_by_exactly_one: &[],
         block_costs: &[],
         attack_rules: &[],
         attack_requirements: &[],
@@ -5582,6 +5588,7 @@ rule_lists! {
         BlockRequirements => |d| d.block_requirements.len(),
         AttackRequirements => |d| d.attack_requirements.len(),
         MustBeBlocked => |d| d.must_be_blocked.len(),
+        MustBeBlockedByExactlyOne => |d| d.must_be_blocked_by_exactly_one.len(),
         SkipSteps => |d| d.skip_steps.len(),
         CombatGroups => |d| d.combat_groups.len(),
         ActivationAllowances => |d| d.activation_allowances.len(),
