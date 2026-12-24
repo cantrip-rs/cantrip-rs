@@ -1,0 +1,46 @@
+# Isperia's Skywatch {5}{U}: its enters trigger needs a creature an opponent controls. Bot2 has only lands, so the trigger has no
+# legal target: it is removed from the stack and no target is asked (`! Bot1.Target`). Bot2 keeps its Forest, and Isperia's
+# Skywatch is on the battlefield with power 3.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Isperia's Skywatch
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Isperia's Skywatch.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Isperia's Skywatch.Power = 3
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Forest
