@@ -1,0 +1,50 @@
+# Basalt Golem: "can't be blocked by artifact creatures" (CR 509.1b). Bot2's Phyrexian Walker is an artifact creature (0/3), so
+# it cannot block the Golem on turn 5. The refusal is shown with the Golem on the battlefield; the unblocked Golem deals its
+# 2 damage to Bot2 (20 down to 18).
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Basalt Golem
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Basalt Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Basalt Golem > Bot2)
+! Bot2.Block(Phyrexian Walker > Basalt Golem)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield = Basalt Golem; Mox Jet; Sol Ring; Swamp
