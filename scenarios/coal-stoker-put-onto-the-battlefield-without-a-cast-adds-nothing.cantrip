@@ -1,0 +1,34 @@
+# Coal Stoker's intervening "if" is false when it was not cast from a hand (CR 603.4, 603.6a): Reanimate returns it from Bot1's
+# graveyard to the battlefield without a cast, so the enters trigger does not happen and no mana is added. Thoughtseize (on
+# Bot1 itself, as Yixlid Jailer's scenario does) puts Coal Stoker into the graveyard first.
+
+[Bot1 Deck]
+Swamp
+Thoughtseize
+Reanimate
+Coal Stoker
+Gleemox x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Coal Stoker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Thoughtseize; Coal Stoker
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Coal Stoker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Coal Stoker.Power = 3
+Bot1.Battlefield.Count = 3

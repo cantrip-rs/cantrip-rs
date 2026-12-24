@@ -1,0 +1,33 @@
+# Coal Stoker: "When this creature enters, if you cast it from your hand, add {R}{R}{R}." (CR 603.4, 601.2a, 106.4). Bot1 casts
+# it from hand for {3}{R} with four Gleemox; the intervening "if" is true on triggering and on resolution, so RRR is added.
+
+[Bot1 Deck]
+Gleemox x4
+Coal Stoker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Coal Stoker.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Bot1.Battlefield.Coal Stoker.Power = 3
+Bot1.Mana = {R}{R}{R}
