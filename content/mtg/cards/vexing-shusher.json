@@ -1,0 +1,11 @@
+{
+  "name": "Vexing Shusher",
+  "manaCost": "{R/G}{R/G}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This spell can't be countered.\n{R/G}: Target spell can't be countered.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
