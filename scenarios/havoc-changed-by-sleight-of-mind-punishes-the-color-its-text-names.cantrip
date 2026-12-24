@@ -1,0 +1,47 @@
+# Havoc: "white" is a word of its text, which Sleight of Mind changes to "blue" (CR 612.2). Bot2's Holy Day, a white spell, then costs
+# it nothing; Bot3's Merfolk of the Pearl Trident, a blue one, costs Bot3 2 life (20 to 18).
+
+[Bot1 Deck]
+Havoc
+Mox Jet
+Mountain
+Mox Sapphire
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Holy Day
+Plains
+Island x20
+
+[Bot3 Deck]
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Havoc.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Havoc)
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Holy Day.Cast
+[T3 Bot3.Main1]
+? Bot2.Graveyard = Holy Day
+Bot3.Hand.Island.Play
+Bot3.Battlefield.Island.Activate
+Bot3.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 18
+Stack.Count = 0

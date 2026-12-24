@@ -1,0 +1,44 @@
+# Havoc: "an opponent" - Bot1's own Holy Day on its turn 4 does not trigger it: Bot1 and both opponents stay at 20 (CR 603.2).
+# Bot1 cast Havoc on turn 1 with Mountain and Mox Jet.
+
+[Bot1 Deck]
+Havoc
+Mox Jet
+Mountain
+Holy Day
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Havoc.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Holy Day.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
