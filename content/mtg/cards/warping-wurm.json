@@ -1,0 +1,11 @@
+{
+  "name": "Warping Wurm",
+  "manaCost": "{2}{G}{U}",
+  "type": "Creature — Wurm",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Phasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nAt the beginning of your upkeep, this creature phases out unless you pay {2}{G}{U}.\nWhenever this creature phases in, put a +1/+1 counter on it.",
+  "keywords": [
+    "Phasing"
+  ]
+}
