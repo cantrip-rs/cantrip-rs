@@ -1,0 +1,6 @@
+{
+  "name": "Darkest Hour",
+  "manaCost": "{B}",
+  "type": "Enchantment",
+  "oracleText": "All creatures are black."
+}
