@@ -1,0 +1,8 @@
+{
+  "name": "Lavinia of the Tenth",
+  "manaCost": "{3}{W}{U}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Protection from red\nWhen Lavinia enters, detain each nonland permanent your opponents control with mana value 4 or less. (Until your next turn, those permanents can't attack or block and their activated abilities can't be activated.)"
+}

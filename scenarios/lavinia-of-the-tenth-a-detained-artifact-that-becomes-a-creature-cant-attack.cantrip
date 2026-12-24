@@ -1,0 +1,57 @@
+# A noncreature permanent that is detained and then becomes a creature can't attack (the ruling). Lavinia of the Tenth
+# detains Bot2's Mox Ruby on turn 3; on turn 4 Ensoul Artifact makes it a 5/5, and it can't attack though Bot2's Air
+# Elemental (mana value 5) can. After Bot1's next turn it attacks.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Lavinia of the Tenth
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Mox Jet
+Mox Ruby
+Air Elemental
+Ensoul Artifact
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Air Elemental.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lavinia of the Tenth.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ensoul Artifact.Cast(Bot2.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mox Ruby.Power = 5
+! Bot2.Attack(Mox Ruby > Bot1)
+Bot2.Attack(Air Elemental > Bot1)
+? Turn = 4
+[T6 Bot2.Main1]
+Bot2.Attack(Mox Ruby > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 11
