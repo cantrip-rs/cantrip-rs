@@ -1,0 +1,48 @@
+# Wolfcaller's Howl ({3}{G}), three players: nothing at Bot2's upkeep or Bot3's; at Bot1's upkeep Bot2 and Bot3 hold more than four cards each, so X is
+# two, whatever the size of the hands. Two 2/2 green Wolves.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Wolfcaller's Howl
+Forest x15
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Wolfcaller's Howl.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot3.Upkeep]
+? Stack.Count = 0
+[T4 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Wolf Token#2.Token = true
+Bot1.Battlefield.Wolf Token#2.Power = 2
+Bot1.Battlefield.Wolf Token#2.Toughness = 2
+Bot1.Battlefield.Wolf Token#2.Colors = Green
