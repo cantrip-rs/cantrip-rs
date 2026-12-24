@@ -1,0 +1,54 @@
+# Black Panther, Claws of Bast (3/3 lifelink): "a creature you control attacks alone" includes the Panther itself. Turn 5 it attacks
+# alone: one counter (4/4), 4 damage to Bot2 (17 -> 13), and lifelink gains Bot1 4 (20 -> 24). Savannah Lions, which has its
+# counter from turn 3, stays home and keeps exactly that one counter.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Black Panther, Claws of Bast
+Plains
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Black Panther, Claws of Bast.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Black Panther, Claws of Bast > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 13
+Bot1.Battlefield.Black Panther, Claws of Bast.Power = 4
+Bot1.Battlefield.Black Panther, Claws of Bast.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1

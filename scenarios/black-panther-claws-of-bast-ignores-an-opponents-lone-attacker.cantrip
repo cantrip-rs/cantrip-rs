@@ -1,0 +1,47 @@
+# Black Panther, Claws of Bast: "a creature you control". Turn 4 Bot2's Llanowar Elves attacks alone at Bot1 with the Panther on
+# the battlefield: the Panther gets no counter, and Bot1 takes 1 (20 -> 19) as Bot1 does not block.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Black Panther, Claws of Bast
+Plains
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Black Panther, Claws of Bast.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Black Panther, Claws of Bast.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)
