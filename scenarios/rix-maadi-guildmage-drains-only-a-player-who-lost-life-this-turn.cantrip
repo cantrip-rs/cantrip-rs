@@ -1,0 +1,78 @@
+# Rix Maadi Guildmage in a game of three: "Target player who lost life this turn loses 1 life" (CR 115.1). With no life lost yet there is
+# no target. City of Brass costs Bot1 1 life and Lightning Bolt costs Bot3 3: those two may be targeted, Bot1 itself among them, and Bot2,
+# at 20, may not. On Bot1's next turn no one has lost life, and the ability has no target again.
+
+[Bot1 Deck]
+Rix Maadi Guildmage
+City of Brass
+Mox Jet
+Mox Ruby
+Black Lotus
+Black Lotus
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.City of Brass.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rix Maadi Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{R}{R}{R}
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target player who lost life)
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 17
+Bot1.Battlefield.City of Brass.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 19
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target player who lost life; Bot2)
+Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target player who lost life; Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 16
+Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target player who lost life; Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+? Bot1.Mana = {B}{R}
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Rix Maadi Guildmage.Activate(Ability: Target player who lost life)
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Life = 20
+Bot3.Life = 16
