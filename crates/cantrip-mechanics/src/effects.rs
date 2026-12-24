@@ -1203,6 +1203,16 @@ pub fn first_target_cant_attack_or_block_this_turn(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Target creature can't attack this turn" (CR 508.1c, 611.2a): the resolving object's first target, if it is still legal (CR
+/// 608.2b), can't attack until end of turn - an effect on the creature, not an ability it gains. A creature already declared as
+/// an attacker stays in the combat (CR 506.4a). Netter en-Dal and Martyred Rusalka print it.
+pub fn first_target_cant_attack_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_effect(item.object, creature, EffectKind::CantAttack, Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
 /// "Flip a coin. If you lose the flip, sacrifice this [permanent]" (CR 705.1, 701.21a). Planar Chaos and Volatile Rig print it.
 pub fn flip_or_sacrifice_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let won = g.flip_coin(item.controller);

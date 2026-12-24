@@ -10,3 +10,26 @@ use cantrip_api::*;
 pub fn the_object_named(_: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
     about == Target::Object(id)
 }
+
+/// "Creatures [that player] controls" (CR 611.2c), asked as the rule is read: whoever controls them now, so a creature that
+/// comes under the named player's control later in the turn is taken in and one that leaves it is let go. For a rule of the game,
+/// which changes no characteristics or control. Headliner Scarlett ("can't block") and Instigator ("attack if able") print it.
+pub fn creatures_that_player_controls(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && about.player() == Some(q.controller(id))
+}
+
+/// The card's first `lasting_rules` entry about the first target, a player, until the turn ends (CR 611.2a). Nothing if the target
+/// is no longer legal (CR 608.2b). Instigator ("creatures target player controls attack this turn if able") and Pardic Miner
+/// ("target player can't play lands this turn") print it.
+pub fn about_target_player_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.add_lasting_rule(item, 0, Target::Player(player), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// "Noncreature spells" (CR 112.1, 205.2) as the set of a `LastingRuleKind::CantBeCast`: judged of the spell as it would be cast, so
+/// a face-down spell, a creature spell (CR 708.4), is none. Hope of Ghirapur and Ranger-Captain of Eos print it.
+pub fn noncreature_spells(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
+    !q.chars(id).is(CardType::Creature)
+}

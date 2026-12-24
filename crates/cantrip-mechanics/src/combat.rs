@@ -54,6 +54,17 @@ pub fn except_by_haste(q: &dyn Query, on: ObjectId, blocker: ObjectId, attacker:
 /// The `LastingBlockRule` of `except_by_haste`.
 pub const EXCEPT_BY_HASTE: LastingBlockRule = LastingBlockRule { text: "Can't be blocked except by creatures with haste", allows: except_by_haste };
 
+/// "[This creature] can't be blocked this turn except by creatures with defender" (CR 509.1b, 702.3a): the like of
+/// `except_by_haste`, for defender. Sabertooth Alley Cat ("creatures without defender can't block this creature this turn") and
+/// Tin Street Dodger print it.
+pub fn except_by_defender(q: &dyn Query, on: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
+    on != attacker || q.chars(blocker).has(Keyword::Defender)
+}
+
+/// The `LastingBlockRule` of `except_by_defender`.
+pub const EXCEPT_BY_DEFENDER: LastingBlockRule =
+    LastingBlockRule { text: "Can't be blocked except by creatures with defender", allows: except_by_defender };
+
 /// "This creature can't be blocked this turn [by/except by ...]" as an ability's effect (not `effects::this_cant_be_blocked_this_turn`, which
 /// is unblockable outright): a resolved effect on this creature, not an
 /// ability it gains (CR 113.1a, 611.2c), so it lasts the turn whatever abilities the creature loses afterwards (CR 613.1f) and ends
@@ -62,6 +73,16 @@ pub const EXCEPT_BY_HASTE: LastingBlockRule = LastingBlockRule { text: "Can't be
 /// Verdant Outrider print it.
 pub fn this_gets_its_block_rule_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_effect(item.object, item.object, EffectKind::BlockRestriction { card: item.ability.card, index: 0 }, Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "Target creature can't be blocked this turn [by/except by ...]" (CR 509.1b, 611.2c): the same effect on the first target; the card
+/// lists the `LastingBlockRule` first in its `lasting_block_rules`. Nothing if the target is no longer legal (CR 608.2b).
+/// Firefright Mage and Ghirapur Guide print it.
+pub fn target_creature_gets_its_block_rule_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_effect(item.object, creature, EffectKind::BlockRestriction { card: item.ability.card, index: 0 }, Duration::EndOfTurn);
+    }
     Ok(())
 }
 
@@ -373,6 +394,13 @@ pub fn during_opponents_turn_before_attackers(q: &dyn Query, asker: &Asker) -> b
     q.state().opponents(asker.controller).any(|p| p == q.state().turn.active) && before_attackers_are_declared(q, asker)
 }
 
+/// "Activate only during your turn, before attackers are declared" (CR 506.8a, 506.8d, 602.5b): the active player is the
+/// controller and `before_attackers_are_declared`. Hua Tuo, Honored Physician, Shu Farmer, Temple Elder and Xiahou Dun, the
+/// One-Eyed print it.
+pub fn during_your_turn_before_attackers(q: &dyn Query, asker: &Asker) -> bool {
+    crate::your_turn(q, asker) && before_attackers_are_declared(q, asker)
+}
+
 /// "Whenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planeswalkers you
 /// control" as the intervening "if" (CR 603.4) of a trigger on the declaration (`Event::AttackersDeclared`): of the creatures
 /// that opponent declared (CR 508.1), those attacking this ability's controller or a planeswalker they control. Asked as the
@@ -433,6 +461,53 @@ pub const MUST_ATTACK_THIS_TURN: LastingRule = LastingRule {
     rule: LastingRuleKind::MustAttack,
     applies: crate::lasting_rules::the_object_named,
 };
+
+/// "Target creature attacks this turn if able" (CR 508.1d, 611.2c) as a whole effect: a requirement on the one creature
+/// targeted, the card's `lasting_rules` entry being `MUST_ATTACK_THIS_TURN` with the card's own text. Nothing if the
+/// target is no longer legal (CR 608.2b). Rage Nimbus, Heckling Fiends, Shipwreck Singer, Imp's Taunt and Into the Fray print it.
+pub fn target_creature_attacks_this_turn_if_able(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_lasting_rule(item, 0, Target::Object(creature), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// "That creature must be blocked this turn if able" (CR 509.1c, 611.2c): one requirement on the creature the rule names, obeyed
+/// by any creature that blocks it. The card's `lasting_rules` entry, started by `target_creature_must_be_blocked_this_turn` or
+/// `this_must_be_blocked_this_turn`. Goldenhide Ox, Loathsome Catoblepas and Satyr Piper print it.
+pub const MUST_BE_BLOCKED_THIS_TURN: LastingRule = LastingRule {
+    text: "That creature must be blocked this turn if able.",
+    rule: LastingRuleKind::MustBeBlocked,
+    applies: crate::lasting_rules::the_object_named,
+};
+
+/// "Target creature must be blocked this turn if able" (CR 509.1c, 611.2c): `MUST_BE_BLOCKED_THIS_TURN`, the card's first
+/// `lasting_rules` entry, about the first target. Nothing if it is no longer legal (CR 608.2b). Satyr Piper and Goldenhide Ox
+/// print it.
+pub fn target_creature_must_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_lasting_rule(item, 0, Target::Object(creature), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// "This creature must be blocked this turn if able" (CR 509.1c, 611.2c): `MUST_BE_BLOCKED_THIS_TURN`, the card's first
+/// `lasting_rules` entry, about the ability's own source. Loathsome Catoblepas prints it.
+pub fn this_must_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_lasting_rule(item, 0, Target::Object(item.object), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "Target creature can't block this creature this turn" (CR 509.1b, 611.2c): an effect on the first target that names the
+/// ability's source as the one attacker it can't block; it may block any other, and any other creature may block this one. The
+/// source as the object it was when the ability was activated (CR 400.7). Nothing if the target is no longer legal (CR 608.2b).
+/// Duct Crawler, Kozilek's Pathfinder, Screeching Griffin, Shrewd Hatchling and Spin Engine print it.
+pub fn target_creature_cant_block_this_creature_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(blocker) = crate::targets::object(g, item, 0) {
+        g.add_effect(item.object, blocker, EffectKind::CantBlockAttacker(item.object), Duration::EndOfTurn);
+    }
+    Ok(())
+}
 
 /// The delayed body of `DESTROY_IT_IF_IT_DIDNT_ATTACK` (CR 701.8): destroy the creature unless it attacked this turn. Arcum's
 /// Whistle words its clause differently and declares this body with its own text.

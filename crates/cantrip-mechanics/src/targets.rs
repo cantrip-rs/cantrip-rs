@@ -1638,6 +1638,27 @@ pub const UP_TO_TWO_CARDS_FROM_A_SINGLE_GRAVEYARD: &[TargetSpec] = &[
     ANOTHER_CARD_IN_THE_SAME_GRAVEYARD.optional().labelled("Second card to exile, from the same graveyard"),
 ];
 
+fn in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let first = choice.selected.first().map(|&c| q.obj(c).zone);
+    Verdict {
+        complete: choice.selected.iter().all(|&c| Some(q.obj(c).zone) == first),
+        addable: Bits::of(choice.candidates.len(), |i| first.is_none_or(|z| q.obj(choice.candidates[i]).zone == z)),
+    }
+}
+
+fn largest_in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Vec<ObjectId> {
+    choice
+        .candidates
+        .iter()
+        .map(|&a| choice.candidates.iter().copied().filter(|&b| q.obj(b).zone == q.obj(a).zone).collect::<Vec<_>>())
+        .max_by_key(Vec::len)
+        .unwrap_or_default()
+}
+
+/// "[Cards] from a single graveyard" (CR 404.1, 115.1c) as a slot's `together` rule: every card chosen lies in the same
+/// player's graveyard. Digsite Conservator (up to four) and Lochmere Serpent (five) print it.
+pub const IN_A_SINGLE_GRAVEYARD: Part = select::set_part(&(in_one_graveyard as SelectFn), &(largest_in_one_graveyard as cantrip_api::select::LargestFn), 0, "in a single graveyard");
+
 /// "Target card from a graveyard". Emperor of Bones, Ghost Vacuum, Keen-Eyed Curator and Lion Sash print it.
 pub const CARD_IN_A_GRAVEYARD: TargetSpec = target(card_in_a_graveyard_filter);
 /// "Target card from an opponent's graveyard" (CR 115.1, 404.1): a card in the graveyard of a player other than the ability's

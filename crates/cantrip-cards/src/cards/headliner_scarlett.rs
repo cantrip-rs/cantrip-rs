@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library::exile_top_face_down_may_look_and_play, targets, triggers::THIS_ENTERS};
+use cantrip_mechanics::{lasting_rules, library::exile_top_face_down_may_look_and_play, targets, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// Creatures target player controls can't block this turn (CR 509.1b): a rule about the player until the turn ends, so it
@@ -13,10 +13,6 @@ fn cant_block(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Creatures [that player] controls" (CR 611.2c), asked as the rule is read: whoever controls them now.
-fn creatures_they_control(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature) && about.player() == Some(q.controller(id))
-}
 /// Exile the top card of your library face down. You may look at and play that card this turn.
 fn exile_top_and_play(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
@@ -30,6 +26,6 @@ pub static CARD: CardDef = CardDef {
             .targets(&[targets::PLAYER]),
         triggered(cantrip_mechanics::triggers::YOUR_UPKEEP, exile_top_and_play, "At the beginning of your upkeep, exile the top card of your library face down. You may look at and play that card this turn."),
     ],
-    lasting_rules: &[LastingRule { text: "Creatures target player controls can't block this turn.", rule: LastingRuleKind::CantBlock, applies: creatures_they_control }],
+    lasting_rules: &[LastingRule { text: "Creatures target player controls can't block this turn.", rule: LastingRuleKind::CantBlock, applies: lasting_rules::creatures_that_player_controls }],
     ..oracle::HEADLINER_SCARLETT
 };
