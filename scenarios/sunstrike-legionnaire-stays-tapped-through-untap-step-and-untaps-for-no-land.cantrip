@@ -1,0 +1,53 @@
+# Sunstrike Legionnaire: "This creature doesn't untap during your untap step" (static, CR 502.3). On turn 3 Bot1 casts Ornithopter, a
+# creature it controls, which untaps the Legionnaire ("Whenever another creature enters"), and then the Legionnaire taps Bot1's own
+# Ornithopter. On turn 5 Bot1's untap step leaves the Legionnaire tapped (no creature entered since), while the Ornithopter untaps. Bot1's
+# Plains entering on turn 5 is a land and does not untap the Legionnaire either.
+
+[Bot1 Deck]
+Black Lotus
+Sunstrike Legionnaire
+Ornithopter
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sunstrike Legionnaire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Sunstrike Legionnaire.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Sunstrike Legionnaire.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Sunstrike Legionnaire.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sunstrike Legionnaire.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Sunstrike Legionnaire.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false
