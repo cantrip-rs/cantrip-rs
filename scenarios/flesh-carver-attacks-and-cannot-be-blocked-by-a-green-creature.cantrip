@@ -1,0 +1,46 @@
+# Flesh Carver (2/2, {2}{B}) has intimidate (CR 702.13): it can be blocked only by artifact creatures and by creatures that share a colour
+# with it. Bot2's Grizzly Bears is green and not an artifact, so the block is refused. Bot1 attacks on turn 3 and Bot2 takes 2.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Plains
+Flesh Carver
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flesh Carver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flesh Carver > Bot2)
+! Bot2.Block(Grizzly Bears > Flesh Carver)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Flesh Carver.Tapped = true
