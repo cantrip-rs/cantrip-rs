@@ -1,0 +1,85 @@
+# Champion an Elemental (CR 702.72a): the enters ability asks and then lets its controller choose among the other Elementals
+# they control. Memnite is no Elemental, Bot2's Akoum Hellhound is not Bot1's, and the Exemplar is not "another": each is
+# refused. When Bot2's Swords to Plowshares exiles the Exemplar, Flamekin Brawler comes back as a new object (CR 400.7),
+# without the +1/+0 it had been given that turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Flamekin Brawler
+Spark Elemental
+Supreme Exemplar
+Mox Ruby
+Memnite
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Mox Ruby
+Akoum Hellhound
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Akoum Hellhound.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spark Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flamekin Brawler.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flamekin Brawler.Power = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Supreme Exemplar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Akoum Hellhound)
+! Bot1.Choose(Supreme Exemplar)
+Bot1.Choose(Flamekin Brawler)
+? Exile = Flamekin Brawler
+? Bot1.Battlefield.Spark Elemental.Power = 3
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Supreme Exemplar)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Turn = 3
+Exile = Supreme Exemplar
+Bot1.Battlefield.Flamekin Brawler.Power = 0
+Bot1.Life = 30

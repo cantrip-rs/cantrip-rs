@@ -1,0 +1,61 @@
+# The type champion names is a word of the card's text (CR 612.2). Artificial Evolution makes the Supreme Exemplar spell read
+# Goblin for Elemental, and the permanent it becomes keeps the change (CR 400.7a): of Raging Goblin and Flamekin Brawler
+# only the Goblin can be exiled, so accepting takes it without a choice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Raging Goblin
+Flamekin Brawler
+Supreme Exemplar
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Supreme Exemplar.Cast
+Bot1.Hand.Artificial Evolution.Cast(Supreme Exemplar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Raging Goblin)
+? Turn = 3
+
+[Expect]
+Turn = 3
+Exile = Raging Goblin
+Bot1.Battlefield.Supreme Exemplar.Subtypes = Goblin
+Bot1.Battlefield.Flamekin Brawler.Power = 0
