@@ -1,0 +1,8 @@
+{
+  "name": "Daxos of Meletis",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Daxos can't be blocked by creatures with power 3 or greater.\nWhenever Daxos deals combat damage to a player, exile the top card of that player's library. You gain life equal to that card's mana value. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell."
+}

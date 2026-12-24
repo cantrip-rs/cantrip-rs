@@ -1,0 +1,57 @@
+# Daxos of Meletis: "Until end of turn, you may cast that card" (CR 611.2b). Daxos hits Bot2 on turn 5 and exiles Jace, the Mind Sculptor
+# (mana value 4). Bot1 does not cast it that turn. On turn 7 the cast is refused: the permission ended at the end of turn 5. The allowed
+# version (casting Jace on the same turn with four black mana) is shown in daxos-of-meletis-damage-exiles-jace-gains-four-and-you-cast-it-spending-any-color.
+# Jace stays exiled, and Bot1 keeps the four life it gained.
+
+[Bot1 Deck]
+Gleemox x7
+Daxos of Meletis
+Swamp x20
+
+[Bot2 Deck]
+Forest x9
+Jace, the Mind Sculptor
+Forest x22
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Daxos of Meletis.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Daxos of Meletis > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Bot1.Life = 24
+[T7 Bot1.Main1]
+! Bot1.Exile.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 18
+Exile.Count = 1

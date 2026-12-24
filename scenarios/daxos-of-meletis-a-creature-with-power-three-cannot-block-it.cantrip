@@ -1,0 +1,65 @@
+# Daxos of Meletis: "Daxos can't be blocked by creatures with power 3 or greater" (CR 509.1b). Bot2 casts Albino Troll, a 3/3, on turn 4
+# with two Forests. On turn 5 the Troll may not block Daxos: the attempted block is refused, Bot2 declares no blockers, and Daxos hits
+# for 2. The exiled top card is a Forest (mana value 0), so Bot1 gains no life and the Forest stays in exile.
+
+[Bot1 Deck]
+Gleemox x7
+Daxos of Meletis
+Swamp x20
+
+[Bot2 Deck]
+Forest x2
+Albino Troll
+Forest x17
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Daxos of Meletis.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Albino Troll.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Daxos of Meletis > Bot2)
+! Bot2.Block(Albino Troll > Daxos of Meletis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Exile.Count = 1
