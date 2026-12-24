@@ -1,0 +1,56 @@
+# Rampaging Geoderm: "target attacking creature gets +1/+1 until end of turn. If it's attacking a battle, put a +1/+1 counter on it
+# instead." Turn 3: Memnite attacks Invasion of Ixalan and gets a counter and no +1/+1; Ornithopter, which stayed home, is refused.
+# Turn 5: Geoderm attacks Bot2 and gets +1/+1, so it tramples over a blocking Memnite for 3. Turn 6: only the counter is left.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rampaging Geoderm
+Invasion of Ixalan
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasion of Ixalan.Cast
+Bot1.Hand.Rampaging Geoderm.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot1.Battlefield.Invasion of Ixalan; Rampaging Geoderm > Bot2)
+! Bot1.Target(Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Rampaging Geoderm.Power = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Rampaging Geoderm > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rampaging Geoderm.Power = 4
+? Bot1.Battlefield.Rampaging Geoderm.Toughness = 4
+Bot2.Block(Memnite > Rampaging Geoderm)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Rampaging Geoderm.Power = 3
+Bot1.Battlefield.Rampaging Geoderm.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
