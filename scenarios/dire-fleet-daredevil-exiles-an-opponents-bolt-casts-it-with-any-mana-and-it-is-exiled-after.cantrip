@@ -1,0 +1,54 @@
+# Dire Fleet Daredevil: "When this creature enters, exile target instant or sorcery card from an opponent's graveyard. You may cast
+# it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead."
+# Bot2 casts Lightning Bolt at Bot1 on turn 2 (Bot1 at 17). On turn 3 Bot1 casts Dire Fleet Daredevil with Mountain and Plains. Its
+# trigger exiles Bot2's Bolt. Bot1 pays the {R} of the Bolt with white mana from Mox Pearl (mana of any type) and the Bolt hits Bot2 (17).
+# Being cast is not the end: the Bolt would go to a graveyard, so it is exiled instead.
+
+[Bot1 Deck]
+Mox Pearl
+Mountain
+Dire Fleet Daredevil
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dire Fleet Daredevil.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt
+Bot2.Life = 17
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Dire Fleet Daredevil.Power = 2

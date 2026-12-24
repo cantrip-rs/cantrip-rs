@@ -1,0 +1,51 @@
+# Dire Fleet Daredevil: "First strike" (CR 702.7b). Dire Fleet (2/1) attacks on turn 5 and Bot2's Memnite (1/1) blocks. First-strike
+# damage kills Memnite before it deals damage, so Dire Fleet survives with power 2. Without first strike both would die.
+# Dire Fleet's enters trigger has no legal target here (Bot2's graveyard is empty), so nothing is exiled. Bot2 discards a Forest at its
+# turn-4 cleanup (hand of eight), so after Memnite dies Bot2's graveyard holds two cards.
+
+[Bot1 Deck]
+Gleemox x7
+Dire Fleet Daredevil
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Dire Fleet Daredevil.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dire Fleet Daredevil > Bot2)
+Bot2.Block(Memnite > Dire Fleet Daredevil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Life = 20
+Bot1.Battlefield.Dire Fleet Daredevil.Power = 2
