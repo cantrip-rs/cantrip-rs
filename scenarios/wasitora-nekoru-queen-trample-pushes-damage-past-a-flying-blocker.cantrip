@@ -1,0 +1,62 @@
+# Wasitora, Nekoru Queen (flying, trample): Bot2's Ornithopter (0/2 flying, free) blocks. Wasitora deals 2 lethal damage to it and the other
+# 3 trample through to Bot2. The Ornithopter then dies, so Bot2 has no creature to sacrifice and Bot1 makes a Cat Dragon token.
+
+[Bot1 Deck]
+Wasitora, Nekoru Queen
+Sol Ring
+Swamp
+Mountain
+Forest
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wasitora, Nekoru Queen.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Wasitora, Nekoru Queen > Bot2)
+Bot2.Block(Ornithopter > Wasitora, Nekoru Queen)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Cat Dragon Token.Power = 3
