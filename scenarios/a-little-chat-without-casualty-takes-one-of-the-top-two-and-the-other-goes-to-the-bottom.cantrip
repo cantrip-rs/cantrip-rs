@@ -1,0 +1,40 @@
+# A Little Chat without casualty (CR 701.20e): Bot1 looks at Black Lotus and Lightning Bolt (the top two after the turn-3 draw),
+# takes the Bolt into hand and puts the Lotus on the bottom. Taking both is refused ("one of them").
+
+[Bot1 Deck]
+Island
+A Little Chat
+Island
+Island
+Island
+Island
+Island
+Island
+Black Lotus
+Lightning Bolt
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.A Little Chat.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Black Lotus; Lightning Bolt |)
+Bot1.Arrange(Lightning Bolt | Black Lotus)
+
+[Expect]
+Bot1.Graveyard = A Little Chat
+Bot1.Hand = Island; Island; Island; Island; Island; Lightning Bolt
+Bot1.Library = Island; Island; Black Lotus

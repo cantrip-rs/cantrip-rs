@@ -1,0 +1,6 @@
+{
+  "name": "A Little Chat",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell.)\nLook at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library."
+}
