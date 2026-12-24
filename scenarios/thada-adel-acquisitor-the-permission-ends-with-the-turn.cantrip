@@ -1,0 +1,29 @@
+# "Until end of turn, you may play that card" (CR 514.2): Bot1 leaves Memnite in exile on turn 3, and may not cast it on turn 5.
+
+[Bot1 Deck]
+Gleemox x3
+Thada Adel, Acquisitor
+Island x20
+
+[Bot2 Deck]
+Mountain x9
+Memnite
+Mountain x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Thada Adel, Acquisitor.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Attack(Thada Adel, Acquisitor > Bot2)
+Bot1.Search(Memnite)
+[T5 Bot1.Main1]
+! Bot1.Exile.Memnite.Cast
+
+[Expect]
+Exile = Memnite
+Turn = 5
