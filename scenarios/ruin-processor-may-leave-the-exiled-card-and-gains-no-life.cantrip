@@ -1,0 +1,52 @@
+# Ruin Processor: "you may put a card an opponent owns from exile into that player's graveyard. If you do, you gain 5 life."
+# Bot1 puts none there, so Bot2's Ornithopter stays in exile and Bot1 stays at 21.
+
+[Bot1 Deck]
+Memnite
+Swords to Plowshares
+Swords to Plowshares
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Ruin Processor
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Ornithopter
+? Bot1.Life = 21
+
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ruin Processor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ruin Processor.Power = 7
+Bot2.Graveyard.Count = 0
+Exile = Memnite; Ornithopter
+Bot1.Life = 21
