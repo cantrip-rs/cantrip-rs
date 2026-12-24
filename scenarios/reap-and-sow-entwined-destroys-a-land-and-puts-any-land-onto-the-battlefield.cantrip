@@ -1,0 +1,48 @@
+# Entwine {1}{G} (CR 702.42a): {3}{G} and {1}{G} are the six mana Bot1 has. Bot2's Island is destroyed, then Bot1
+# searches for a land card: any land, so the Tundra, which enters untapped and makes {W} at once.
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Black Lotus
+Reap and Sow
+Plains x3
+Plains
+Tundra
+Plains x10
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Reap and Sow.Cast
+Bot1.Modes(Entwine {1}{G})
+Bot1.Modes(1; 2)
+! Bot1.Target(Mox Emerald)
+Bot1.Target(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Tundra)
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Island
+Bot1.Battlefield = Mox Emerald; Sol Ring; Tundra
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

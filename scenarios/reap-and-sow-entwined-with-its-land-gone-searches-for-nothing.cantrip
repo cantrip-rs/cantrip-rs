@@ -1,0 +1,49 @@
+# Entwined, Reap and Sow has one target; Bot2 sacrifices that Polluted Delta in response, so every target is illegal and
+# the spell doesn't resolve (CR 608.2b): Bot1 doesn't search either.
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Black Lotus
+Reap and Sow
+Plains x3
+Plains x12
+
+[Bot2 Deck]
+Polluted Delta
+Forest x6
+Swamp
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Polluted Delta.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Reap and Sow.Cast
+Bot1.Modes(Entwine {1}{G})
+Bot1.Modes(1; 2)
+Bot1.Target(Polluted Delta)
+Bot1.Pass
+Bot2.Battlefield.Polluted Delta.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Search()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Reap and Sow; Black Lotus
+Bot1.Battlefield = Mox Emerald; Sol Ring
+Bot1.Searches = 0
+Bot2.Graveyard = Polluted Delta
