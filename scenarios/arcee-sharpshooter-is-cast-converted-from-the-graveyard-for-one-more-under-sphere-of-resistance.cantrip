@@ -1,0 +1,46 @@
+# More Than Meets the Eye works from any zone the card may be cast from (CR 702.162a). Emry milled Arcee and lets Bot1
+# cast it from the graveyard. With Sphere of Resistance the {R}{W} is {1}{R}{W} (CR 601.2f): all three mana are
+# spent. The spell's mana value is 3 still.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Island
+Emry, Lurker of the Loch
+Sphere of Resistance
+Arcee, Sharpshooter
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Emry, Lurker of the Loch.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Emry, Lurker of the Loch.Activate(Bot1.Graveyard.Arcee, Sharpshooter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Arcee, Sharpshooter.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Arcee, Acrobatic Coupe.ManaValue = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Arcee, Acrobatic Coupe.Transformed = true
+Bot1.Battlefield.Arcee, Acrobatic Coupe.ManaValue = 3
+Bot1.Graveyard.Count = 3

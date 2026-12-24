@@ -1,0 +1,47 @@
+# Bot2's Sculpting Steel enters as a copy of Arcee, Acrobatic Coupe: a Vehicle with living metal, a 2/2 creature on Bot2's
+# turn, with mana value 0, as it copies a back face (CR 202.3b). Bot2's Shock targets it, so it gets a +1/+1 counter and
+# survives, but it is no double-faced card and can't convert (CR 701.28d): it is Acrobatic Coupe still. Bot1's Arcee stays.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Arcee, Sharpshooter
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Sculpting Steel
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcee, Sharpshooter.Cast(Ability: More Than Meets)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sculpting Steel.Cast
+Bot2.Accept
+Bot2.Target(Arcee, Acrobatic Coupe)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Arcee, Acrobatic Coupe)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Arcee, Acrobatic Coupe.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Arcee, Acrobatic Coupe.Power = 3
+Bot2.Battlefield.Arcee, Acrobatic Coupe.ManaValue = 0
+Bot2.Battlefield.Arcee, Acrobatic Coupe.Types = Artifact; Creature
+Bot1.Battlefield.Arcee, Acrobatic Coupe.Transformed = true
+Bot1.Battlefield.Arcee, Acrobatic Coupe.Types = Artifact

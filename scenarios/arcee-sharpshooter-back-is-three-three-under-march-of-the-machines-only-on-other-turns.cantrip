@@ -1,0 +1,42 @@
+# March of the Machines makes each noncreature artifact a creature with power and toughness equal to its mana value. On
+# Bot1's turn living metal makes Arcee, Acrobatic Coupe a creature first (CR 702.161a, 613.8a), so it is its printed 2/2;
+# on Bot2's turn it is a noncreature artifact and becomes a 3/3, its front face's mana value (CR 202.3b).
+
+[Bot1 Deck]
+Black Lotus
+Island
+March of the Machines
+Mountain
+Plains
+Arcee, Sharpshooter
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.March of the Machines.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Arcee, Sharpshooter.Cast(Ability: More Than Meets)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Arcee, Acrobatic Coupe.Power = 2
+? Bot1.Battlefield.Arcee, Acrobatic Coupe.Toughness = 2
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Arcee, Acrobatic Coupe.Types = Artifact; Creature
+? Bot1.Battlefield.Arcee, Acrobatic Coupe.Power = 3
+? Bot1.Battlefield.Arcee, Acrobatic Coupe.Toughness = 3
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Arcee, Acrobatic Coupe.Power = 2
+Bot1.Battlefield.Arcee, Acrobatic Coupe.Toughness = 2
