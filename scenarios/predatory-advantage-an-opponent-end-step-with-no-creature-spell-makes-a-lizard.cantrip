@@ -1,0 +1,46 @@
+# Predatory Advantage: at the beginning of an opponent's end step, if that player cast no creature spell this turn, its controller
+# gets a 2/2 green Lizard. Bot1 casts Predatory Advantage on turn 1 from five Gleemox (red, green and three blue). Bot2 casts nothing
+# on turn 2, so at the beginning of Bot2's end step Bot1 gets one Lizard.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Predatory Advantage
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Predatory Advantage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Lizard Token.Power = 2
+? Bot1.Battlefield.Lizard Token.Toughness = 2
+? Bot1.Battlefield.Lizard Token.Colors = Green
+? Bot1.Battlefield.Lizard Token.Tapped = false
+? Bot1.Battlefield.Lizard Token.Subtypes = Lizard
+? Bot1.Battlefield.Count = 7
+? Bot2.Battlefield.Count = 1
