@@ -1,0 +1,81 @@
+# Flawless Forgery with casualty 3 on turn 5: Bot1 sacrifices Hill Giant (power 3). The original targets Bot2's Lightning Bolt in Bot2's
+# graveyard (cast at Bot1 on turn 2); the copy (CR 707.10) chooses Bot2's Shock (cast at Bot1 on turn 4) instead. The copy resolves first:
+# Shock is exiled and copied, and Bot1 casts the copy free at Bot2 for 2. The original then exiles Lightning Bolt, copies it and casts the
+# copy free at Bot2 for 3. Bot2 ends at 15, Bot1 at 15 (Bolt 3 and Shock 2); both cards stay in exile (CR 707.10a, 704.5e).
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Hill Giant
+Flawless Forgery
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Shock
+Forest
+Forest
+Forest
+Forest
+Forest
+Mountain
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flawless Forgery.Cast(Bot2.Graveyard.Lightning Bolt)
+Bot1.Modes(Casualty 3)
+Bot1.Target(Bot2.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 15
+Bot1.Graveyard = Flawless Forgery; Hill Giant
+Bot2.Graveyard =
+Exile = Lightning Bolt; Shock
+Stack.Count = 0

@@ -1,0 +1,65 @@
+# Flawless Forgery's casualty 3 is outside the reach of a power-2 creature: Bot1's only creature is Gray Ogre (2/2), so casualty is not
+# offered and "Bot1.Modes(Casualty 3)" is refused. The Forgery is cast without it, exiles Bot2's Lightning Bolt, and the copy is declined.
+# Gray Ogre stays on the battlefield, and Bot1 took the Bolt's 3 damage on turn 2 (no Shock this time): Bot1 at 17, Bot2 at 20.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Flawless Forgery
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Shock
+Forest
+Forest
+Forest
+Forest
+Forest
+Mountain
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flawless Forgery.Cast(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Modes(Casualty 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard = Flawless Forgery
+Bot2.Graveyard =
+Exile = Lightning Bolt
+Bot1.Battlefield.Gray Ogre.Power = 2
+Stack.Count = 0
