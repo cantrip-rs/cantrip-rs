@@ -1,0 +1,8 @@
+{
+  "name": "Fiend Binder",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, tap target creature defending player controls."
+}
