@@ -1,0 +1,50 @@
+# Dark Prophecy counts only creatures its controller controls: "a creature you control dies". Bot2 casts an Ornithopter on turn 2,
+# and on turn 4 Bot1 Lightning Bolts it. Bot2's creature dies and Bot1 neither draws nor loses life (life 20, hand 6 then 5).
+
+[Bot1 Deck]
+Black Lotus
+Dark Prophecy
+Ornithopter
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Prophecy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 20
+Bot1.Hand.Count = 5
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0

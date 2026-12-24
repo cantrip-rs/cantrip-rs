@@ -1,0 +1,6 @@
+{
+  "name": "Dark Prophecy",
+  "manaCost": "{B}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control dies, you draw a card and you lose 1 life."
+}
