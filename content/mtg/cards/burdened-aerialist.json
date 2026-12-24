@@ -1,0 +1,8 @@
+{
+  "name": "Burdened Aerialist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhenever you sacrifice a token, this creature gains flying until end of turn."
+}
