@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// from before the Class was level 2 included. Several losses at one time are one first time (`Trigger::for_the_first_time`).
 fn you_lose_life_for_the_first_time_each_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::LifeChange { player, delta } if *delta < 0 && *player == me.controller && q.history().life_lost(me.controller) == 0 => Fired::PLAIN,
+        Event::LifeChange { player, delta, .. } if *delta < 0 && *player == me.controller && q.history().life_lost(me.controller) == 0 => Fired::PLAIN,
         _ => None,
     }
 }
