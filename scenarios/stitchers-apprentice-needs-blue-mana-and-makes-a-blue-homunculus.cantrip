@@ -1,0 +1,47 @@
+# Stitcher's Apprentice: "{1}{U}, {T}: Create a 2/2 blue Homunculus creature token, then sacrifice a creature." With {B}{B} the activation
+# is refused for want of blue mana alone; with
+# Mox Sapphire's {U} added it is paid, and one {B} is left over. Bot1 sacrifices the
+# Apprentice and keeps the token, whose characteristics are those the card names (CR 111.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Stitcher's Apprentice
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stitcher's Apprentice.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Stitcher's Apprentice.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Stitcher's Apprentice.Activate
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stitcher's Apprentice)
+
+[Expect]
+Bot1.Battlefield = Homunculus Token; Mox Jet; Mox Sapphire; Swamp
+Bot1.Battlefield.Homunculus Token.Power = 2
+Bot1.Battlefield.Homunculus Token.Toughness = 2
+Bot1.Battlefield.Homunculus Token.Colors = Blue
+Bot1.Battlefield.Homunculus Token.Types = Creature
+Bot1.Battlefield.Homunculus Token.Subtypes = Homunculus
+Bot1.Battlefield.Homunculus Token.Keywords = (absent)
