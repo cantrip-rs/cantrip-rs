@@ -1,0 +1,34 @@
+# Niblis of Frost (3/3 flying, prowess) cast on turn 1 from Black Lotus and an Island ({2}{U}{U}). On turn 3 Bot2's Memnite (no flying)
+# is refused as the blocker, so the 3 damage goes through: Bot2 goes 20 -> 17 (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Niblis of Frost
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Niblis of Frost.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Niblis of Frost > Bot2)
+! Bot2.Block(Memnite > Niblis of Frost)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

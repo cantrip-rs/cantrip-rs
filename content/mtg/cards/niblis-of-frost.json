@@ -1,0 +1,11 @@
+{
+  "name": "Niblis of Frost",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhenever you cast an instant or sorcery spell, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Flying"
+  ]
+}

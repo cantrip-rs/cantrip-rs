@@ -1,0 +1,52 @@
+# Niblis of Frost (3/3 flying, prowess; "Whenever you cast an instant or sorcery spell, tap target creature an opponent controls.
+# That creature doesn't untap during its controller's next untap step."). Turn 1 Bot1 plays an Island, casts Black Lotus and taps it
+# for blue to cast Niblis ({2}{U}{U}). Bot2 casts Memnite on turn 2. On turn 3 Bot1 casts Ancestral Recall (instant, {U}): prowess
+# makes Niblis 4/4 until end of turn and the trigger taps Bot2's Memnite (its only creature). The Memnite stays tapped through Bot2's
+# turn-4 untap step and untaps in its turn-6 untap step (CR 502.3, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Niblis of Frost
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Niblis of Frost.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Niblis of Frost.Power = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
