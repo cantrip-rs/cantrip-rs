@@ -1,0 +1,8 @@
+{
+  "name": "Ashling, the Extinguisher",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Elemental Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Ashling deals combat damage to a player, choose target creature that player controls. The player sacrifices that creature."
+}

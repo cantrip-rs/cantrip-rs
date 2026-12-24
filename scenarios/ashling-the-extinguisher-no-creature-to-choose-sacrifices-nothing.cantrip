@@ -1,0 +1,35 @@
+# Ashling's trigger needs a target creature the damaged player controls (CR 603.3d). Bot2 has none: Ashling still hits for 4
+# (20 down to 16), and the trigger leaves the stack with no target, so nothing is sacrificed. Bot2 has no permanent at all.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Ashling, the Extinguisher
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ashling, the Extinguisher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Ashling, the Extinguisher > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Count = 0
