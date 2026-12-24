@@ -1,0 +1,51 @@
+# Phyrexian Unlife keeps Bot1 in the game at -1 life. The life total sets Serra Avatar's power and toughness, so the negative number is used
+# (CR 107.1b): -1/-1, and with Brute Force 2/2.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Serra Avatar
+Phyrexian Unlife
+Brute Force
+Lightning Bolt
+Mox Pearl
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Unlife.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Avatar.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Serra Avatar)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Avatar.Power = 5
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = -1
+Bot1.Battlefield.Serra Avatar.Power = 2
+Bot1.Battlefield.Serra Avatar.Toughness = 2
