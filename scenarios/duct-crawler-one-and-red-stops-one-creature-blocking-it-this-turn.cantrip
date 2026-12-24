@@ -1,0 +1,52 @@
+# Duct Crawler, "{1}{R}: Target creature can't block this creature this turn." In turn 3 blue and black mana can't
+# pay {1}{R} and the activation is refused; with a Mox Ruby's red it is paid, which leaves the black. The Ornithopter it targeted can't block
+# the Crawler but blocks Memnite, and the Phyrexian Walker blocks the Crawler. In turn 5 the effect is over and the
+# Ornithopter blocks the Crawler.
+
+[Bot1 Deck]
+Black Lotus
+Duct Crawler
+Memnite
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Duct Crawler.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Duct Crawler.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Duct Crawler.Activate(Bot2.Battlefield.Ornithopter; Spend: U, R)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Duct Crawler; Memnite > Bot2)
+! Bot2.Block(Ornithopter > Duct Crawler)
+Bot2.Block(Ornithopter > Memnite; Phyrexian Walker > Duct Crawler)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Duct Crawler > Bot2)
+Bot2.Block(Ornithopter > Duct Crawler)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
