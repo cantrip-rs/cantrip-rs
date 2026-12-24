@@ -1,0 +1,39 @@
+# Psychic Drain with X = 3 targeting its controller: Bot1 mills three from its own library of 13 (keeps 10) and gains 3 life (20 to 23).
+# Bot1's graveyard holds Black Lotus, the three milled cards and Psychic Drain: five cards. Bot2 is untouched at 13 and 0.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mox Jet
+Psychic Drain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychic Drain.Cast(Bot1; X: 3)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 5
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0
