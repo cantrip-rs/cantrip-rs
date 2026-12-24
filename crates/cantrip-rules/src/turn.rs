@@ -1006,21 +1006,22 @@ fn apply_turn_skip(cx: &mut Cx, skip: TurnSkip) -> R<()> {
 /// A permanent whose ability untaps permanents during other players' untap steps, with its controller and that definition of it.
 type UntapsInOthers = crate::static_rules::RuleText;
 
-/// What `active` has untap in their untap step (`untap_step`), and the other players' permanents that untap something then.
+/// What `active` has untap in their untap step (`untap_step`), and the permanents with a rule that untaps other players' permanents then.
 fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsInOthers>)> {
     let mut untapping = Vec::new();
-    // The permanents of the other players with an ability that untaps permanents during this untap step: a table lookup
-    // per permanent, and nothing more in a game without one.
+    // The permanents with an ability that untaps permanents during this untap step, the active player's too (an Aura of theirs
+    // on another player's land, Urban Burgeoning; what the rule is true of is asked only of the other players' permanents, in
+    // `untap_all`): a table lookup per permanent, and nothing more in a game without one.
     let mut others: Vec<UntapsInOthers> = Vec::new();
     for id in cx.s().battlefield().to_vec() {
         let obj = cx.s().obj(id);
-        if obj.controller != active {
-            // A merged permanent has its other components' rules too (CR 702.140e).
-            for (card, by) in cx.cards().texts_linked(cx.s(), id) {
-                if !cx.card(card).untap_in_others_untap_steps.is_empty() {
-                    others.push(crate::static_rules::RuleText::of(cx, id, card, by));
-                }
+        // A merged permanent has its other components' rules too (CR 702.140e).
+        for (card, by) in cx.cards().texts_linked(cx.s(), id) {
+            if !cx.card(card).untap_in_others_untap_steps.is_empty() {
+                others.push(crate::static_rules::RuleText::of(cx, id, card, by));
             }
+        }
+        if obj.controller != active {
             continue;
         }
         if !obj.tapped
@@ -1048,7 +1049,7 @@ fn untapping_now(cx: &mut Cx, active: PlayerId) -> R<(Vec<ObjectId>, Vec<UntapsI
 /// another permanent's `CardDef::untap_bans`, or a resolved effect's, `static_rules::untap_step_skips`); and an effect that
 /// replaces the untap of one that would untap does what it says instead - a stun counter's (CR 122.1d), Freyalise's Winds'
 /// (CR 614.1a) - in the untap step's own untap (`ops::untap_together_in`). With them, the other players' permanents that a static ability of
-/// a permanent another player controls untaps "during each other player's untap step" (`CardDef::untap_in_others_untap_steps`).
+/// a permanent untaps "during each other player's untap step" (`CardDef::untap_in_others_untap_steps`).
 fn untap_all(cx: &mut Cx, active: PlayerId) -> R<()> {
     // CR 502.3: the active player determines which permanents will untap, then they untap together. A permanent whose
     // card says "you may choose not to untap this ... during your untap step" is the active player's to keep tapped:

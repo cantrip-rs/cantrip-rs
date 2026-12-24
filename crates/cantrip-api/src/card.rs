@@ -4767,8 +4767,9 @@ pub struct CardDef {
     /// untap step untaps their permanents, whether it untaps. Old Man of the Sea, Rubinia Soulsinger, Seasinger print it.
     pub may_not_untap: bool,
     /// "Untap [this permanent / all permanents you control of a kind] during each other player's untap step" (CR 502.3,
-    /// 611.3a): while it is on the battlefield with its abilities, in each untap step of a player other than its
-    /// controller, the tapped permanents not controlled by the active player that a rule is true of untap, at the same
+    /// 611.3a): while it is on the battlefield with its abilities, in each untap step the tapped
+    /// permanents not controlled by the active player that a rule is true of untap (the "other" of "each other player's" is
+    /// other than that permanent's controller, whoever controls the rule's source: Urban Burgeoning on another's land), at the same
     /// time as the active player's, and with no choice (ruling). "Doesn't untap during its controller's untap step" and
     /// "you may choose not to untap" speak of that player's own untap step, so they don't stop it; a stun counter still
     /// replaces the untap (CR 122.1d). "This": Bender's Waterskin, Victory Chimes, Endbringer, Thousand Moons Infantry;
