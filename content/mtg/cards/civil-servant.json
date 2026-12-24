@@ -1,0 +1,8 @@
+{
+  "name": "Civil Servant",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Cat Citizen",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, you may tap another untapped Citizen you control. If you do, this creature gets +1/+0 and gains lifelink until end of turn."
+}
