@@ -1,0 +1,46 @@
+# Mill seven cards, with Black Lotus sacrificed first so the graveyard holds nine cards at the next end step (CR 603.7): the
+# trigger then makes Bot1 choose seven of them to exile (CR 608.2d). Bot1 chooses Black Lotus and six Grizzly Bears, leaving
+# one Grizzly Bears and False Memories in the graveyard. Black Lotus is cast on turn 1 and sacrificed for blue on turn 4.
+
+[Bot1 Deck]
+False Memories
+Black Lotus
+Island x2
+Grizzly Bears x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.False Memories.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 9
+Bot1.Choose(Black Lotus; Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears)
+[T5 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = False Memories; Grizzly Bears

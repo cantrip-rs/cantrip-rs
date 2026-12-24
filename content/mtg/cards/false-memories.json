@@ -1,0 +1,6 @@
+{
+  "name": "False Memories",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Mill seven cards. At the beginning of the next end step, exile seven cards from your graveyard."
+}
