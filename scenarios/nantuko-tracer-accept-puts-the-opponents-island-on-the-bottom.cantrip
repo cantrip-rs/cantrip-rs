@@ -1,0 +1,43 @@
+# Nantuko Tracer: "any graveyard" and the owner's library. The only card in any graveyard is Bot2's discarded Island, the lone legal
+# target. Bot1 accepts the may, and the Island goes to the bottom of Bot2's library (Bot2 library 17 = 16 + the Island, graveyard empty).
+
+[Bot1 Deck]
+Forest
+Island
+Nantuko Tracer
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Black Lotus
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nantuko Tracer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Grizzly Bears; Ornithopter; Black Lotus; Mountain
+Bot1.Battlefield.Nantuko Tracer.Power = 2
+Bot1.Battlefield.Nantuko Tracer.Toughness = 1
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 17

@@ -1,0 +1,42 @@
+# Nantuko Tracer: Bot1 declines the may: Bot2 keeps its discarded Island in its graveyard (library 16, graveyard 1).
+
+[Bot1 Deck]
+Forest
+Island
+Nantuko Tracer
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Black Lotus
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nantuko Tracer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Grizzly Bears; Ornithopter; Black Lotus; Mountain
+Bot1.Battlefield.Nantuko Tracer.Power = 2
+Bot1.Battlefield.Nantuko Tracer.Toughness = 1
+Bot2.Graveyard.Count = 1
+Bot2.Library.Count = 16

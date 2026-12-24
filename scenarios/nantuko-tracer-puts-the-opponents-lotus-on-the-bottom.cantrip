@@ -1,0 +1,55 @@
+# Nantuko Tracer: "you may put target card from a graveyard on the bottom of its owner's library". Bot1's own Lotus Petal and Bot2's
+# Black Lotus, each sacrificed for mana, are both legal targets. Bot1 targets the Lotus and accepts, so it goes under Bot2's library:
+# Bot2 draws an Island on turn 4, not the Lotus. Bot1's Petal stays where it is.
+
+[Bot1 Deck]
+Forest
+Island
+Nantuko Tracer
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Lotus Petal
+Mountain
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Island x6
+Grizzly Bears
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: W)
+Bot1.Hand.Nantuko Tracer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Black Lotus)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand = Grizzly Bears; Island; Island; Island; Island; Island; Island
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Lotus Petal
+Bot1.Battlefield.Nantuko Tracer.Power = 2
