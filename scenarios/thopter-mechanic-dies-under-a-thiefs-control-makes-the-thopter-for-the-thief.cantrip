@@ -1,0 +1,56 @@
+# Bot2 takes Thopter Mechanic with Control Magic on turn 2. Bot1 burns the stolen 2/1 on turn 3 with its own Lightning Bolt. The Thopter goes to Bot2,
+# the controller it had as it died (CR 603.10a); Bot1 gets none.
+
+[Bot1 Deck]
+Thopter Mechanic
+Mox Sapphire
+Mountain
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Control Magic
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thopter Mechanic.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Control Magic.Cast(Target: Thopter Mechanic)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Thopter Mechanic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Thopter Mechanic; Lightning Bolt
+Bot2.Graveyard = Control Magic
+Bot1.Battlefield.Thopter Token = (absent)
+Bot2.Battlefield.Thopter Token.Token = true
+Bot2.Battlefield.Thopter Token.Power = 1
+Bot2.Battlefield.Thopter Token#2 = (absent)
+Stack.Count = 0

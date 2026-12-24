@@ -1,0 +1,49 @@
+# Thopter Mechanic {1}{U}: a 2/1. On turn 3 Bot1 draws its turn's first card in the draw step, then Divination draws two more. The second card
+# drawn that turn is the one that triggers "Whenever you draw your second card each turn": a +1/+1 counter, so it is a 3/2.
+
+[Bot1 Deck]
+Thopter Mechanic
+Island
+Divination
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thopter Mechanic.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Thopter Mechanic.Power = 3
+Bot1.Battlefield.Thopter Mechanic.Toughness = 2
+Bot1.Battlefield.Thopter Token = (absent)
+Stack.Count = 0
