@@ -1,0 +1,39 @@
+# Keldon Warcaller's attack trigger puts a lore counter on target Saga you control (CR 122.1): Song of Freyalise goes from
+# its second lore counter to its third, so chapter III triggers (CR 715.2b), before blockers are declared (2018-04-27 ruling).
+# Chapter III puts a +1/+1 counter on each creature Bot1 controls, Keldon included, and then the Saga is sacrificed (CR 715.4).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Song of Freyalise
+Keldon Warcaller
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Keldon Warcaller.Cast
+Bot1.Hand.Song of Freyalise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Keldon Warcaller > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Keldon Warcaller.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Song of Freyalise = (absent)
+
+[Expect]
+Bot1.Battlefield.Keldon Warcaller.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Keldon Warcaller.Power = 3
+Bot2.Life = 17

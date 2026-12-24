@@ -1,0 +1,8 @@
+{
+  "name": "Keldon Warcaller",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, put a lore counter on target Saga you control."
+}
