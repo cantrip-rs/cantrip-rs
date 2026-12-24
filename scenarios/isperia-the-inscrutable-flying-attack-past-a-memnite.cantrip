@@ -1,0 +1,39 @@
+# Flying (CR 702.9b): Bot2's Memnite may not block Isperia. Bot1 names Island, which is in Bot2's hand, and may find no creature
+# card with flying though one is there (CR 701.23b); it still shuffles.
+
+[Bot1 Deck]
+Gleemox x5
+Isperia the Inscrutable
+Island x3
+Augury Raven
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Isperia the Inscrutable.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Isperia the Inscrutable > Bot2)
+! Bot2.Block(Memnite > Isperia the Inscrutable)
+Bot1.Name(Island)
+Bot1.Search()
+
+[Expect]
+Bot2.Life = 17
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
