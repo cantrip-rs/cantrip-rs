@@ -159,9 +159,39 @@ static TAKER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// How much life the opponent of the player it enters under has lost, for "enters with ... counters" to read as it enters.
+fn life_lost(q: &dyn Query, entering: &Entering) -> u32 {
+    let state = q.state();
+    state.opponents(entering.controller).map(|p| u32::try_from(20 - state.player(p).life).unwrap_or(0)).sum()
+}
+
+/// "This permanent enters with X +1/+1 counters on it", X the life lost: an ability of its own, as bloodthirst is (CR 702.54b).
+const THIRST: AbilityDef = AbilityDef::EntersWith(EntersWithDef { counter: CounterKind::PlusOne, count: life_lost, text: "Thirst X" });
+
+/// A creature printing two instances of it (CR 702.54c).
+static THIRSTY: CardDef = CardDef { name: "Entry Order Thirsty", abilities: &[THIRST, THIRST], ..BEAR };
+
+/// A land that prints it and "This land enters tapped."
+static THIRSTY_TAPLAND: CardDef = CardDef { name: "Entry Order Thirsty Tapland", abilities: &[THIRST], ..TAPLAND };
+
+/// "Target creature spell gains thirst X", from its `delayed` list.
+static THIRST_GIVER: CardDef = CardDef { name: "Entry Order Thirst Giver", delayed: &[THIRST], ..RIOT_GIVER };
+
+/// "Creatures lose all abilities" (CR 613.1f).
+static SILENCER: CardDef = CardDef {
+    name: "Entry Order Silencer",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    statics: &[loses_all_abilities(a_creature, "Creatures lose all abilities.")],
+    ..CardDef::BLANK
+};
+
+fn a_creature(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, c: &Chars) -> bool {
+    c.is(CardType::Creature)
+}
+
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &TAPLAND, &UNTAPPER, &RIOT_TAPLAND, &BEAR, &RIOT_GIVER, &COPIER, &ARTIFICER, &ARTIFACT_WATCHER, &TAKER])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &TAPLAND, &UNTAPPER, &RIOT_TAPLAND, &BEAR, &RIOT_GIVER, &COPIER, &ARTIFICER, &ARTIFACT_WATCHER, &TAKER, &THIRSTY, &THIRSTY_TAPLAND, &THIRST_GIVER, &SILENCER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -593,4 +623,109 @@ fn its_own_replacement_is_offered_in_the_line_that_says_how_it_enters() {
     assert!(!says("Landfall — Whenever a land you control enters, you gain 1 life."));
     assert!(!says("When this creature enters, draw a card."));
     assert!(!says("Flying (This creature can't be blocked except by creatures with flying or reach.)"));
+}
+
+/// "Enters with ... counters" held as an ability (`AbilityDef::EntersWith`: bloodthirst) applies once for each instance, printed or
+/// gained by the spell (CR 702.54c, 400.7a), and nothing is asked: in any order they add the same. With nothing to count, none
+/// applies. A permanent that already entered gets nothing for what is counted later.
+#[test]
+fn each_enters_with_ability_printed_or_gained_adds_its_own_counters_unasked() {
+    for (lost, card, gains, counters) in
+        [(0, &THIRSTY, true, 0), (2, &THIRSTY, false, 4), (2, &THIRSTY, true, 6), (3, &BEAR, true, 3), (3, &BEAR, false, 0)]
+    {
+        let mut g = game();
+        g.state.update_player(THEM, |p| p.life = 20 - lost);
+        let card = put(&mut g, card, YOU, Zone::hand(YOU));
+        let giver = put(&mut g, &THIRST_GIVER, YOU, Zone::hand(YOU));
+        let spell = cast_free(&mut g, card, None);
+        if gains {
+            cast_free(&mut g, giver, None);
+        }
+        assert_eq!(resolve_until(&mut g, spell, |_| None), 0, "nothing is asked");
+        let new = g.state.obj(spell).became.expect("it entered");
+        assert_eq!(g.state.obj(new).counters(CounterKind::PlusOne), counters, "{lost} lost, gained one: {gains}");
+        g.state.update_player(THEM, |p| p.life = 10);
+        g.run();
+        assert_eq!(g.state.obj(new).counters(CounterKind::PlusOne), counters, "counted as it entered");
+    }
+}
+
+/// A copy of the spell has the abilities its card prints (CR 707.2), and its token enters with them, not with one an effect gave
+/// the original.
+#[test]
+fn the_token_a_copy_becomes_enters_with_the_printed_abilities_counters() {
+    let mut g = game();
+    g.state.update_player(THEM, |p| p.life = 19);
+    let card = put(&mut g, &THIRSTY, YOU, Zone::hand(YOU));
+    let giver = put(&mut g, &THIRST_GIVER, YOU, Zone::hand(YOU));
+    let copier = put(&mut g, &COPIER, YOU, Zone::hand(YOU));
+    let spell = cast_free(&mut g, card, None);
+    cast_free(&mut g, copier, Some(spell));
+    cast_free(&mut g, giver, Some(spell));
+    assert_eq!(resolve_until(&mut g, spell, |_| None), 0);
+    let new = g.state.obj(spell).became.expect("it entered");
+    assert_eq!(g.state.obj(new).counters(CounterKind::PlusOne), 3, "its two and the one it gained");
+    let token = g.state.battlefield().iter().copied().find(|&o| g.state.obj(o).token).expect("the copy is a token");
+    assert_eq!(g.state.obj(token).counters(CounterKind::PlusOne), 2, "its two");
+}
+
+/// It is ordered with the others that modify how the permanent enters (CR 616.1), offered in its own words, and both apply
+/// whichever is first - and not offered, so that nothing is asked, while it would give no counter.
+#[test]
+fn an_enters_with_ability_is_ordered_with_another_replacement_only_while_it_gives_counters() {
+    for (lost, first) in [(0, 0), (2, 0), (2, 1)] {
+        let mut g = game();
+        g.state.update_player(THEM, |p| p.life = 20 - lost);
+        let land = put(&mut g, &THIRSTY_TAPLAND, YOU, Zone::hand(YOU));
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let option = match &r.kind {
+            RequestKind::Priority { options } => options.iter().find(|o| o.source == Some(land)).cloned(),
+            _ => None,
+        }
+        .expect("the land play is offered");
+        g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+        let mut asked = 0;
+        loop {
+            g.run();
+            let Some(r) = g.pending().cloned() else { break };
+            let RequestKind::ChooseReplacement { sources, hints, .. } = &r.kind else { break };
+            assert_eq!(sources, &vec![land, land], "both are the land's own");
+            assert_eq!(hints, &["This land enters tapped.", "Thirst X"]);
+            asked += 1;
+            g.answer(r.id, r.player, Answer::Index(first)).expect("a legal answer");
+        }
+        assert_eq!(asked, i32::from(lost > 0));
+        let new = g.state.obj(land).became.expect("the land entered");
+        assert!(g.state.obj(new).tapped);
+        assert_eq!(g.state.obj(new).counters(CounterKind::PlusOne), lost);
+    }
+}
+
+/// A permanent that would have no abilities there enters without them (CR 614.12): one put onto the battlefield face down (CR 708.2a),
+/// and a creature entering where creatures lose all abilities (CR 613.1f). An ability its spell gained after that loss began is
+/// kept, as the two apply in timestamp order (CR 613.7).
+#[test]
+fn a_permanent_that_would_have_lost_its_enters_with_ability_gets_no_counters() {
+    let mut g = game();
+    g.state.update_player(THEM, |p| p.life = 18);
+    let card = put(&mut g, &THIRSTY, YOU, Zone::hand(YOU));
+    let mut c = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    let new = crate::ops::put_onto_battlefield_face_down(&mut c, card, YOU, FaceDown::Manifested, false).expect("nothing is asked").expect("it entered");
+    assert_eq!(c.s().obj(new).counters(CounterKind::PlusOne), 0);
+
+    for (gains, counters) in [(false, 0), (true, 2)] {
+        let mut g = game();
+        g.state.update_player(THEM, |p| p.life = 18);
+        put(&mut g, &SILENCER, THEM, Zone::BATTLEFIELD);
+        let card = put(&mut g, &THIRSTY, YOU, Zone::hand(YOU));
+        let giver = put(&mut g, &THIRST_GIVER, YOU, Zone::hand(YOU));
+        let spell = cast_free(&mut g, card, None);
+        if gains {
+            cast_free(&mut g, giver, None);
+        }
+        assert_eq!(resolve_until(&mut g, spell, |_| None), 0);
+        let new = g.state.obj(spell).became.expect("it entered");
+        assert_eq!(g.state.obj(new).counters(CounterKind::PlusOne), counters);
+    }
 }

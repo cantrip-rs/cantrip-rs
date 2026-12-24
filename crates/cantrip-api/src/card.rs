@@ -2099,6 +2099,12 @@ pub enum AbilityDef {
     /// "loses all abilities" takes it (CR 613.7): what an effect says "gains" in quotation marks (Geth, Thane of Contracts). An
     /// effect that says so itself and gives no ability (unearth's, CR 702.84a) marks the permanent (`Game::exile_on_leave`).
     ExileOnLeave(ExileOnLeaveDef),
+    /// "This permanent enters with ... counters on it" as an ability of its own, held in the ordinary ability slots (CR 614.1c):
+    /// a static ability that is a replacement effect of how the permanent enters. Unlike `CardDef::enters`, which is of the
+    /// text it is printed in, it can be given as well as printed: bloodthirst (CR 702.54a), which Bloodlord of Vaasgoth gives a
+    /// spell. Each instance the permanent would have on the battlefield (CR 614.12) applies separately (CR 702.54c), ordered with the
+    /// others that modify how it enters (CR 616.1, `ops::entry_replacements`).
+    EntersWith(EntersWithDef),
     /// A static ability an effect or another static ability gives an object that makes triggered abilities trigger an additional
     /// time (CR 603.2d, 613.1f): "Equipped creature has 'If a creature dying causes a triggered ability of this creature or an
     /// emblem you own to trigger, that ability triggers an additional time.'" It is one of a card's `delayed` list
@@ -2138,6 +2144,16 @@ pub struct AbsorbDef {
 /// `AbilityDef::ExileOnLeave`: a replacement effect with nothing to it but its text.
 #[derive(Clone, Copy)]
 pub struct ExileOnLeaveDef {
+    pub text: &'static str,
+}
+
+/// "This permanent enters with ... counters on it" (CR 614.1c), one instance: which counters, and how many as it enters. It
+/// applies only while that is more than none: "if an opponent was dealt damage this turn" is false where `count` is 0.
+#[derive(Clone, Copy)]
+pub struct EntersWithDef {
+    pub counter: CounterKind,
+    /// Asked of the entry as the replacements applied so far have left it: "you" is `Entering::controller` (CR 614.12).
+    pub count: fn(&dyn Query, &Entering) -> u32,
     pub text: &'static str,
 }
 
@@ -2192,6 +2208,7 @@ impl AbilityDef {
             AbilityDef::BandsWithOthers(bands) => bands.text,
             AbilityDef::Absorb(absorb) => absorb.text,
             AbilityDef::ExileOnLeave(leave) => leave.text,
+            AbilityDef::EntersWith(with) => with.text,
             AbilityDef::TriggersAgain(again) => again.text,
             AbilityDef::GrantedWay(way) => way.text,
         }
@@ -3502,6 +3519,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::BandsWithOthers(bands) => bands.text,
         AbilityDef::Absorb(absorb) => absorb.text,
         AbilityDef::ExileOnLeave(leave) => leave.text,
+        AbilityDef::EntersWith(with) => with.text,
         AbilityDef::TriggersAgain(again) => again.text,
         AbilityDef::GrantedWay(way) => way.text,
     }
@@ -5792,6 +5810,9 @@ pub struct CardTable {
     pub grants_absorb: Vec<bool>,
     /// Which cards list `AbilityDef::ExileOnLeave` to give, as `grants_absorb` does.
     pub grants_exile_on_leave: Vec<bool>,
+    /// Which cards list an "enters with ... counters" to give (`AbilityDef::EntersWith` in `delayed`): what an entering permanent was
+    /// given is looked for only when one might have been.
+    pub grants_enters_with: Vec<bool>,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
@@ -6679,6 +6700,7 @@ impl CardTable {
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
+        let grants_enters_with: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::EntersWith(_)))).collect();
         let grants_absorb: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_)))).collect();
         let grants_exile_on_leave: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_)))).collect();
         let replaces: Vec<bool> =
@@ -6885,6 +6907,7 @@ impl CardTable {
             any_granted_ways,
             grants_absorb,
             grants_exile_on_leave,
+            grants_enters_with,
             trigger_on_stack,
             resolved,
             replaces,
@@ -7425,7 +7448,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
         }
     }
 
@@ -7444,7 +7467,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
         }
     }
 

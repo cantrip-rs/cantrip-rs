@@ -75,6 +75,10 @@ pub(crate) enum Origin {
     /// offered while it would have more instances than have applied, and ordered with the others that modify how it enters
     /// (CR 616.1).
     Riot,
+    /// An "enters with ... counters" ability the entering permanent would have, printed or given (CR 614.1c, `AbilityDef::EntersWith`:
+    /// bloodthirst, CR 702.54a), the candidate's index telling its instances apart (CR 702.54c): offered while it would have it
+    /// and get counters by it, and ordered with the others that modify how it enters (CR 616.1).
+    EntersWith(AbilityRef),
     /// "It enters with ... counters on it if it's a ..." of the effect putting the entering permanent onto the battlefield
     /// (CR 614.1c, `Entering::counters_if`): of the permanent itself, offered while it would be one of what it names, and
     /// ordered with the others that modify how it enters (CR 616.1).
@@ -941,6 +945,20 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             }
         }
     }
+    // Each "enters with ... counters" ability it would have there with those applied so far (CR 614.12, 616.1f), printed or given:
+    // one it would have lost is not among its abilities.
+    if let (Some(e), Proposal::ZoneChange(z)) = (entry, proposal)
+        && z.object == e.object
+        && z.to.is(ZoneKind::Battlefield)
+        && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+    {
+        let under = Entering { controller: z.controller, tapped: z.tapped, ..*e };
+        found.extend(
+            crate::ops::enters_with(cx, &w.chars, &under, |a, i| applied.contains(&(e.object, i, Origin::EntersWith(a))))
+                .into_iter()
+                .map(|(ability, index, ..)| Candidate { source: e.object, index, origin: Origin::EntersWith(ability) }),
+        );
+    }
     // The counters the effect putting it onto the battlefield gives it if it's one of what that effect names (CR 614.1c,
     // `Entering::counters_if`), ordered with the rest (CR 616.1): offered while, as it would exist with those applied so far
     // (CR 614.12, 616.1f), it would get some - a copy effect it enters with already over it (CR 616.1c). Not an ability of
@@ -1174,6 +1192,7 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
         Origin::PlayedTapped => PLAYED_TAPPED_HINT,
         Origin::Enters(card) => enters_hint(cx.cards().get(card)),
         Origin::Riot => RIOT_HINT,
+        Origin::EntersWith(ability) => cx.cards().ability(ability).text(),
         Origin::CountersIf => COUNTERS_IF_HINT,
         Origin::Intrinsic => cx.entering.map_or("", |w| intrinsic_hint(cx.card(crate::ops::entering_card(cx, &w.entering)))),
         Origin::Stun => STUN_HINT,
@@ -1402,6 +1421,11 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
         Origin::CountersIf => {
             let counters = entry.counters_if.take()?;
             crate::ops::add_counters(&mut entry, &counters.counters(&cx.entering?.chars));
+        }
+        Origin::EntersWith(ability) => {
+            let under = Entering { controller: z.controller, tapped: z.tapped, ..entry };
+            let (_, _, counter, count) = crate::ops::enters_with(cx, &cx.entering?.chars, &under, |a, i| (a, i) != (ability, c.index)).pop()?;
+            crate::ops::apply_enters_with(&mut entry, counter, count);
         }
         Origin::Riot => {
             let mut counter = entry;
@@ -1780,7 +1804,8 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
         if found.is_empty() {
             return None;
         }
-        let pick = if found.len() > 1 && !found.iter().all(|c| prevents_all(cx, c)) {
+        // Several "enters with ... counters" abilities alone each add their own, in any order the same (CR 702.54c): not asked either.
+        let pick = if found.len() > 1 && !found.iter().all(|c| prevents_all(cx, c)) && !found.iter().all(|c| matches!(c.origin, Origin::EntersWith(_))) {
             let Some(pick) = choose(cx, proposal, &found) else {
                 if still_happens(cx, proposal) { continue } else { return None }
             };
@@ -1861,6 +1886,21 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     e.controller = z.controller;
                     e.tapped = z.tapped;
                     crate::ops::apply_riot(cx, e);
+                    cx.entering = Some(crate::ops::as_it_would_exist(cx, e));
+                }
+            }
+            // One of its "enters with ... counters" abilities (CR 614.1c, 702.54a), under the player it now enters under. It is
+            // judged again as it would exist with them (CR 614.12).
+            Origin::EntersWith(ability) => {
+                if let (Some(e), Proposal::ZoneChange(z)) = (entry.as_deref_mut(), &mut *proposal)
+                    && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+                {
+                    e.controller = z.controller;
+                    e.tapped = z.tapped;
+                    let gives = crate::ops::enters_with(cx, &w.chars, e, |a, i| (a, i) != (ability, chosen.index)).pop();
+                    if let Some((_, _, counter, count)) = gives {
+                        crate::ops::apply_enters_with(e, counter, count);
+                    }
                     cx.entering = Some(crate::ops::as_it_would_exist(cx, e));
                 }
             }

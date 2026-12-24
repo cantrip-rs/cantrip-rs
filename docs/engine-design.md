@@ -3426,6 +3426,13 @@ applies (`ops::apply_riot`), labelled by the intrinsic card's options: a +1/+1 c
 ability forbids it, which is haste (the ruling); haste is an indefinite effect from its arrival (`Entering::riot_haste`), kept after the grant is gone. A card prints
 it as `"Riot"` in its content file's `keywords`.
 
+An "enters with ... counters" that is an ability of its own (`AbilityDef::EntersWith`: bloodthirst, CR 702.54) is held in the
+ordinary ability slots, so it is printed in `abilities`, given from a card's `delayed` list with `EffectKind::AddAbility` (Bloodlord
+of Vaasgoth, to a spell: CR 400.7a) or by a static ability, copied and lost as any ability is. Each instance the permanent would have
+on the battlefield is a replacement of its own (`replace::Origin::EntersWith`, CR 702.54c), ordered with the others as riot is and
+offered only while it would give a counter; several alone are not asked about, as their order changes nothing.
+`cantrip_mechanics::bloodthirst` builds bloodthirst N and X.
+
 A static ability may say an activated or triggered ability can't be countered (CR 101.2, 701.6a,
 `CardDef::uncounterable_abilities`): `resolve::counter_at` leaves such an ability on the stack
 (`static_rules::ability_cant_be_countered`), as it leaves a spell that can't be countered.

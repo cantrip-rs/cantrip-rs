@@ -331,6 +331,7 @@ fn has_an_enters_rule(def: &CardDef) -> bool {
     def.enters.is_some()
         || def.enters_as_copy.is_some()
         || def.riot
+        || def.abilities.iter().any(|a| matches!(a, AbilityDef::EntersWith(_)))
         || def.is_room()
         || crate::counters::intrinsic_possible(def)
         || def.types.has(CardType::Battle)

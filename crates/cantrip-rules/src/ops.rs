@@ -1948,6 +1948,43 @@ fn riot_instances(cx: &mut Cx, entering: &Entering) -> u16 {
     if would.lost { 0 } else { would.chars.riot }
 }
 
+/// Whether an "enters with ... counters" ability (`AbilityDef::EntersWith`: bloodthirst) could apply to the permanent `entering`
+/// would be (CR 614.12), now or once the other replacements that modify how it enters have applied (CR 616.1f): its text prints
+/// one (its face's, or the copy's it enters as), or a copy effect's exception, an "it's a ...", a static ability or an effect it had
+/// as a permanent spell (CR 400.7a) could give it one. The guard that keeps every other entry free of the judging.
+fn enters_with_may_apply(cx: &Cx, entering: &Entering) -> bool {
+    let is_one = |a: &AbilityDef| matches!(a, AbilityDef::EntersWith(_));
+    let def = cx.cards().get(entering_card(cx, entering));
+    def.abilities.iter().any(is_one)
+        || def.delayed.iter().any(is_one)
+        || entering.copy.is_some_and(|c| c.extra_instances().any(|a| is_one(cx.cards().ability(a))))
+        || entering.becomes.is_some_and(|b| cx.cards().get(b.card).delayed.iter().any(is_one))
+        || layers::enters_with_given_possible(cx.cards(), cx.s())
+}
+
+/// The next "enters with ... counters" ability to apply to `entering`, which would exist as `would` (CR 614.12, 616.1f), of those that
+/// `applied` says have not: which instance of which ability (CR 702.54c: "each applies separately"), and how many of which
+/// counters it gives. One that gives none - bloodthirst, no opponent having been dealt damage this turn - does not apply.
+pub(crate) fn enters_with(cx: &Cx, would: &Chars, entering: &Entering, applied: impl Fn(AbilityRef, u8) -> bool) -> Vec<(AbilityRef, u8, CounterKind, u32)> {
+    let mut found = Vec::new();
+    for (nth, ability) in would.abilities().enumerate() {
+        let AbilityDef::EntersWith(def) = cx.cards().ability(ability) else { continue };
+        let instance = would.instance(nth);
+        if !applied(ability, instance) {
+            let count = (def.count)(cx, entering);
+            if count > 0 {
+                found.push((ability, instance, def.counter, count));
+            }
+        }
+    }
+    found
+}
+
+/// `count` more `counter`s for `entering` to enter with, which one `enters_with` ability gives it (CR 122.6).
+pub(crate) fn apply_enters_with(entering: &mut Entering, counter: CounterKind, count: u32) {
+    entering.counters[counter as usize] += count as i32;
+}
+
 /// One instance of riot applied to `entering` (CR 702.136a): "You may have this permanent enter with an additional +1/+1
 /// counter on it. If you don't, it gains haste" - a replacement effect (CR 614.1c) whose choice is made as it applies, before
 /// it enters (CR 614.12a), by the player it enters under. Each instance is a replacement of its own, chosen separately
@@ -2064,12 +2101,16 @@ fn keep_chosen(cx: &Cx, entering: &Entering) -> Choices {
 /// Each instance of riot it would have is one of them (CR 702.136b, `apply_riot`), offered while it would have more
 /// instances than have applied.
 ///
+/// So is each "enters with ... counters" ability it would have, printed or given (`AbilityDef::EntersWith`, `enters_with`:
+/// bloodthirst, CR 702.54c).
+///
 /// The counters it enters with because of what it is - a planeswalker's loyalty, a battle's defense, a Saga's lore counter - are
 /// one of them too (CR 306.5b, 310.4b, 715.3a, `intrinsic_counters`), asked about only where their place among the others can
 /// make a difference (`replace::intrinsic_order_matters`).
 ///
-/// Where nothing could apply but one kind - its own, its riot, its intrinsic counters or the others - there is nothing to order:
-/// they are applied as they are, and nothing is judged but riot's instances and those counters.
+/// Where nothing could apply but one kind - its own, its riot, its "enters with" abilities, its intrinsic counters or the others -
+/// there is nothing to order: they are applied as they are, and nothing is judged but riot's instances, those abilities and those
+/// counters.
 fn entry_replacements(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange) -> ZoneChange {
     let own = entering.own.is_some();
     let intrinsic = intrinsic_may_apply(cx, entering);
@@ -2081,12 +2122,13 @@ fn entry_replacements(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange
         return change;
     }
     let riot = riot_may_apply(cx, entering);
+    let with = enters_with_may_apply(cx, entering);
     // A copy's own replacements that function from every zone are its, not its card's (`judged_entering`).
     let copy_replaces = copy_over(cx, entering) && cx.cards().replaces[entering_card(cx, entering).0 as usize];
     let others = copy_replaces || crate::replace::zone_change_possible(cx, &proposed);
     // The counters the effect putting it there gives it for what it is (`Entering::counters_if`) are judged on it as it would
     // exist as they apply, ordered with the rest (CR 614.12, 616.1): never the shortcut.
-    if entering.counters_if.is_none() && [own, riot, intrinsic, others].into_iter().filter(|&kind| kind).count() <= 1 {
+    if entering.counters_if.is_none() && [own, riot, with, intrinsic, others].into_iter().filter(|&kind| kind).count() <= 1 {
         let mut proposed = proposed;
         apply_own_entering(cx, entering, proposed.controller, proposed.tapped);
         proposed.controller = entering.controller;
@@ -2101,6 +2143,17 @@ fn entry_replacements(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange
             while riot_instances(cx, entering) > applied {
                 apply_riot(cx, entering);
                 applied += 1;
+            }
+        }
+        // Its "enters with ... counters" abilities alone, in the same way.
+        if with {
+            let mut applied = Vec::new();
+            loop {
+                let would = as_it_would_exist(cx, entering).chars;
+                let next = enters_with(cx, &would, entering, |a, i| applied.contains(&(a, i))).first().copied();
+                let Some((ability, instance, counter, count)) = next else { break };
+                apply_enters_with(entering, counter, count);
+                applied.push((ability, instance));
             }
         }
         if intrinsic {
