@@ -1,0 +1,56 @@
+# Thickest in the Thicket with no creature of Bot1's: Bot2's Llanowar Elves (1/1) is the only creature, so the enters trigger
+# targets it and it becomes 2/2. Bot1 controls no creature at its end step, so it does not draw; its hand keeps the four cards
+# Forest, Island, Plains, Plains.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Forest
+Forest
+Thickest in the Thicket
+Island
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thickest in the Thicket.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot1.Hand.Count = 4
