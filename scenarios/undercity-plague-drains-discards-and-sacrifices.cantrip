@@ -1,0 +1,38 @@
+# Undercity Plague: target player loses 1 life, discards a card, then sacrifices a permanent of their choice; then encoded on a creature the caster controls (CR 119.3, 701.9a, 701.21a).
+# Bot2 has only one permanent (its Island), so the sacrifice is forced.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Llanowar Elves
+Undercity Plague
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Undercity Plague.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 6
+Exile = Undercity Plague
