@@ -1,0 +1,57 @@
+# "That spell or ability's controller" is read as Lava Runner's trigger resolves (CR 608.2h). Bot2's Lightning Bolt targets
+# it; in response Bot1's Sudden Substitution trades Memnite for the Bolt, so Bot1 controls the Bolt and sacrifices its
+# Mountain, while Bot2 keeps its own.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lava Runner
+Memnite
+Mountain
+Sudden Substitution
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lava Runner.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lava Runner)
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Sudden Substitution.Cast
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Mountain; Sudden Substitution
+Bot2.Battlefield = Memnite; Mountain
