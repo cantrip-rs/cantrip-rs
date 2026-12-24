@@ -1,0 +1,71 @@
+# Electryte triggers only on combat damage to the defending player. On turn 3 it attacks Bot2's Liliana of the Veil (loyalty
+# 3) and Liliana dies: no trigger, so the Ancient Crab that blocks a Memnite has only that Memnite's 1. On turn 5 the Crab
+# blocks Electryte itself while the other Memnite connects: no trigger either, the Crab has Electryte's 3 and not 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Memnite
+Memnite
+Electryte
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Ancient Crab
+Liliana of the Veil
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Electryte.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Electryte > Bot2.Battlefield.Liliana of the Veil; Memnite#1 > Bot2)
+Bot2.Block(Ancient Crab > Memnite#1)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Liliana of the Veil; Black Lotus; Black Lotus
+? Bot2.Battlefield.Ancient Crab.Damage = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Electryte > Bot2; Memnite > Bot2)
+Bot2.Block(Ancient Crab > Electryte)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Ancient Crab.Damage = 3
+
+[Expect]
+Bot2.Life = 19
