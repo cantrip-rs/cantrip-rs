@@ -748,6 +748,18 @@ pub const fn forest_cards(count: Count) -> Selection {
 /// "A Forest card", which may be left unfound (CR 701.23b): Nature's Lore, Three Visits and Wood Elves search for it.
 pub const FOREST_CARD: Selection = forest_cards(up_to(1));
 
+const PLAINS: Part = subtype_card(Subtype::Plains);
+
+/// `count` Plains cards (CR 205.3i, 305.6): land cards with the subtype Plains, basic or not, the type read through the words of the
+/// text of the card that asks (CR 612.2). Boreas Charger searches for as many as a difference in lands.
+pub const fn plains_cards(count: Count) -> Selection {
+    Selection::of(count, &[PLAINS]).called("Plains")
+}
+
+/// "A Plains card", which may be left unfound (CR 701.23b): Flagstones of Trokair, Claim Jumper,
+/// Cartographer's Hawk and Deep Gnome Terramancer search for it.
+pub const PLAINS_CARD: Selection = plains_cards(up_to(1));
+
 /// "An Equipment card", which may be left unfound (CR 701.23b): Cloud, Midgar Mercenary and Honored Knight-Captain search for it.
 pub const EQUIPMENT_CARD: Selection = Selection::of(up_to(1), &[EQUIPMENT]).called("Equipment");
 
@@ -823,6 +835,10 @@ pub const fn instant_or_sorcery_cards(count: Count) -> Selection {
 pub const fn artifact_cards(count: Count) -> Selection {
     Selection::of(count, &[ARTIFACT]).called("artifact")
 }
+
+/// "An enchantment card", which may be left unfound (CR 701.23b): Zur the Enchanter (with mana value 3 or less) and Academy Rector
+/// search for it.
+pub const ENCHANTMENT_CARD: Selection = Selection::of(up_to(1), &[ENCHANTMENT]).called("enchantment");
 
 #[cfg(test)]
 mod name_set_tests {
