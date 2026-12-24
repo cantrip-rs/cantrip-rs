@@ -1,0 +1,37 @@
+# Celestial Convergence enters with seven omen counters (CR 614.1c, 122.6). Nobody's life total changes, so both players are at 20
+# when the seventh counter comes off in turn 15's upkeep. Two players tied for highest life total make the game a draw (CR 104.4c).
+
+[Bot1 Deck]
+Celestial Convergence
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Celestial Convergence.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 7
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 6
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Celestial Convergence.Counters.Omen = 1
+? Result = InProgress
+[T15 Bot1.Upkeep]
+
+[Expect]
+Result = Draw
+DrawReason = Effect
+Turn = 15
+Step = Upkeep
+Bot1.Life = 20
+Bot2.Life = 20
