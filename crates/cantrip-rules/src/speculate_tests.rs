@@ -248,7 +248,7 @@ fn chance_is_tried_every_way_and_takes_nothing_from_the_games_generator() {
     let roll = cast(&mut g, &ROLL_DESTROY, THEM, &[Target::Object(mine)]);
     let mut gained = Vec::new();
     let n = outcomes(&g, roll, |o| gained.push(o.records.iter().find_map(|r| match r.event {
-        Event::LifeChange { player, delta } if player == THEM => Some(delta),
+        Event::LifeChange { player, delta, .. } if player == THEM => Some(delta),
         _ => None,
     })));
     assert_eq!(n, 6, "each face of the die");

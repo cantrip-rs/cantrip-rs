@@ -6,7 +6,7 @@ use std::sync::OnceLock;
 
 fn opponent_lost_one(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     match *event {
-        Event::LifeChange { player, delta: -1 } if player != asker.controller => Fired::about(Target::Player(player)),
+        Event::LifeChange { player, delta: -1, .. } if player != asker.controller => Fired::about(Target::Player(player)),
         _ => None,
     }
 }

@@ -521,7 +521,7 @@ fn move_together_entering_moves(
     }
     if let Some((proposals, _, _)) = &mixed {
         with.life.extend(proposals.iter().filter_map(|p| match *p {
-            Proposal::LifeChange(l) if l.amount != 0 => Some((l.player, l.amount)),
+            Proposal::LifeChange(l) if l.amount != 0 => Some((l.player, l.amount, l.paid)),
             _ => None,
         }));
     }
@@ -5418,7 +5418,7 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: Pl
 /// The results of one damage event, prepared and not yet applied (`DamageBatch::prepare_results`, CR 120.4c): the changes
 /// of life, and the counters.
 struct DamageResults {
-    changes: Vec<(PlayerId, i32)>,
+    changes: Vec<(PlayerId, i32, bool)>,
     counters: counters::Batch,
 }
 
@@ -5990,8 +5990,8 @@ struct Alongside<'a> {
     dealt: &'a [Event],
     /// The changes of life whose replacements are still to be worked out, with the moves' (`replace::mixed_life_and_zone`).
     changes: Vec<LifePart<'a>>,
-    /// Those worked out.
-    life: Vec<(PlayerId, i32)>,
+    /// Those worked out, each with whether it is life paid.
+    life: Vec<(PlayerId, i32, bool)>,
     tokens: Vec<TokenEntry>,
     counters: Vec<counters::Batch>,
     /// The counters removed, each with who removes them.
@@ -6141,8 +6141,9 @@ fn as_one<T>(cx: &mut Cx, parts: &[(Option<&Doing>, Together)], theirs: impl Fn(
 /// its own and announced as its own change, so "whenever a player loses life" triggers for each (CR 603.2c). A caller whose
 /// results are one loss for each player merges them first (`lose_life_together`); damage's are one loss for each player and
 /// one lifelink gain for each source (CR 119.9-10, 702.15e). Replacements run in APNAP order, each player's results in the
-/// order given, before any original life update, including when a replacement changes a result's sign.
-fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32)> {
+/// order given, before any original life update, including when a replacement changes a result's sign. Each is given back with
+/// whether it is life paid (CR 119.4).
+fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32, bool)> {
     let mut prepared = Vec::with_capacity(changes.len());
     if changes.is_empty() {
         return prepared;
@@ -6156,11 +6157,11 @@ fn prepare_life_changes(cx: &mut Cx, changes: &[LifePart]) -> Vec<(PlayerId, i32
 }
 
 /// `prepare_life_changes` for the changes of `player`'s life among `changes`.
-fn prepare_life_changes_of(cx: &mut Cx, player: PlayerId, changes: &[LifePart], prepared: &mut Vec<(PlayerId, i32)>) {
+fn prepare_life_changes_of(cx: &mut Cx, player: PlayerId, changes: &[LifePart], prepared: &mut Vec<(PlayerId, i32, bool)>) {
     for &LifePart { amount, paid, by, .. } in changes.iter().filter(|c| c.player == player) {
         let delta = doing(cx, by, |cx| prepare_life_change(cx, player, amount, paid));
         if delta != 0 {
-            prepared.push((player, delta));
+            prepared.push((player, delta, paid));
         }
     }
 }
@@ -6169,11 +6170,11 @@ fn prepare_life_changes_of(cx: &mut Cx, player: PlayerId, changes: &[LifePart], 
 /// them causes (CR 120.3a): judged as `prepare_life_change` judges one change - a gain the player can't have, a loss they
 /// can't have or a life total that can't change is no result, before the effects and of what they leave (CR 119.7-8) - but
 /// replaced together, as results of one event (`replace::damage_life_results`, CR 616.1). What is left of each, in order,
-/// is added to `changes`.
-fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], changes: &mut Vec<(PlayerId, i32)>) {
+/// is added to `changes`; none of it is life paid.
+fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], changes: &mut Vec<(PlayerId, i32, bool)>) {
     let allowed = |cx: &Cx, amount: i32| amount != 0 && cx.s().in_game(player) && !blocked(cx, player, amount) && !life_total_cant_change(cx.s(), player);
     if !replace::possible(cx, None) {
-        changes.extend(results.iter().map(|&(amount, _)| amount as i32).filter(|&amount| allowed(cx, amount)).map(|amount| (player, amount)));
+        changes.extend(results.iter().map(|&(amount, _)| amount as i32).filter(|&amount| allowed(cx, amount)).map(|amount| (player, amount, false)));
         return;
     }
     let mut proposals: Vec<Proposal> = results.iter().filter_map(|&(amount, damage)| {
@@ -6182,28 +6183,28 @@ fn prepare_damage_life(cx: &mut Cx, player: PlayerId, results: &[(i64, bool)], c
     }).collect();
     replace::damage_life_results(cx, &mut proposals);
     changes.extend(proposals.into_iter().filter_map(|p| match p {
-        Proposal::LifeChange(l) if l.amount != 0 && cx.s().in_game(player) && !blocked(cx, player, l.amount) => Some((player, l.amount)),
+        Proposal::LifeChange(l) if l.amount != 0 && cx.s().in_game(player) && !blocked(cx, player, l.amount) => Some((player, l.amount, false)),
         _ => None,
     }));
 }
 
 /// A concession at a later change's question may remove a player or change a prohibition. Judge every final prohibition
 /// before applying any original result, including the counter results of damage (CR 101.2, 120.4c-d).
-fn retain_life_changes(cx: &Cx, changes: &mut Vec<(PlayerId, i32)>) {
-    changes.retain(|&(player, delta)| cx.s().in_game(player) && !life_total_cant_change(cx.s(), player) && !blocked(cx, player, delta));
+fn retain_life_changes(cx: &Cx, changes: &mut Vec<(PlayerId, i32, bool)>) {
+    changes.retain(|&(player, delta, _)| cx.s().in_game(player) && !life_total_cant_change(cx.s(), player) && !blocked(cx, player, delta));
 }
 
 /// Apply prepared, allowed life results through the journal, returning the life actually lost and leaving their
 /// announcements with the caller. Damage announces them with its other results, an explicit loss instruction on its own
 /// (CR 603.2c). No replacement or prohibition is judged against a partially applied simultaneous event.
-fn apply_life_changes(cx: &mut Cx, changes: Vec<(PlayerId, i32)>, events: &mut Vec<Event>) -> i32 {
+fn apply_life_changes(cx: &mut Cx, changes: Vec<(PlayerId, i32, bool)>, events: &mut Vec<Event>) -> i32 {
     let mut total = 0i64;
-    for (player, delta) in changes {
+    for (player, delta, paid) in changes {
         cx.st().update_player(player, |p| p.life += delta);
         if delta < 0 {
             total -= i64::from(delta);
         }
-        events.push(Event::LifeChange { player, delta });
+        events.push(Event::LifeChange { player, delta, paid });
     }
     total as i32
 }
@@ -6241,7 +6242,7 @@ fn change_life_as(cx: &mut Cx, player: PlayerId, delta: impl Into<i64>, paid: bo
         cx.st().update_player(player, |p| p.life += delta);
         // CR 702.179d: an opponent losing life during the turn of a player with speed triggers its inherent ability
         // (`designations::inherent_triggers`).
-        cx.emit(Event::LifeChange { player, delta });
+        cx.emit(Event::LifeChange { player, delta, paid });
     });
 }
 
