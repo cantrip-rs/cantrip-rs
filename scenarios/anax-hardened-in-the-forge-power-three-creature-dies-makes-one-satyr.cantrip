@@ -1,0 +1,56 @@
+# Anax, Hardened in the Forge (printed toughness 3, power = devotion to red) is cast on turn 1 with Black Lotus (RRR). Hallowed Spiritkeeper,
+# a nontoken 3/2, dies to Lightning Bolt on turn 4. Its power is 3, below the power-4 threshold, so Anax makes one 1/1 Satyr, not two (CR 603.10a, 608.2h).
+[Bot1 Deck]
+Black Lotus
+Anax, Hardened in the Forge
+Mox Pearl
+Plains
+Plains
+Hallowed Spiritkeeper
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anax, Hardened in the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Hallowed Spiritkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hallowed Spiritkeeper)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Hallowed Spiritkeeper; Black Lotus
+Bot1.Battlefield.Anax, Hardened in the Forge.Toughness = 3
+Bot1.Battlefield.Satyr Token.Token = true
+Bot1.Battlefield.Satyr Token.Power = 1
+Bot1.Battlefield.Satyr Token#2 = (absent)
+Bot2.Graveyard = Lightning Bolt

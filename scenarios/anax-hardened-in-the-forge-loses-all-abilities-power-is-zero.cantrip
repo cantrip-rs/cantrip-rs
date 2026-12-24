@@ -1,0 +1,47 @@
+# Anax, Hardened in the Forge is cast on turn 1 with Black Lotus (RRR). On turn 3 Bot1 plays an Island and casts Frozen in Ice on Anax
+# (cost {2}{U}, paid by Mox Pearl, Plains and Island). Frozen in Ice removes all of Anax's abilities, so the characteristic-defining
+# power (devotion to red) no longer applies and Anax's power is the loses-all-abilities value 0 (CR 604.3, 613.1f, layer 7b).
+[Bot1 Deck]
+Black Lotus
+Anax, Hardened in the Forge
+Mox Pearl
+Plains
+Island
+Frozen in Ice
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anax, Hardened in the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Anax, Hardened in the Forge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Frozen in Ice = (absent)
+Bot1.Battlefield.Anax, Hardened in the Forge.Power = 0
+Bot1.Battlefield.Anax, Hardened in the Forge.Toughness = 3

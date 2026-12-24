@@ -1,0 +1,32 @@
+# Ball Lightning's {R}{R}{R} raises Bot1's devotion to red from 2 to 5 (CR 700.5). At the end step it is sacrificed with power 6,
+# which is 4 or greater: two Satyrs instead of one, and Anax's power is 2 again.
+
+[Bot1 Deck]
+Black Lotus
+Anax, Hardened in the Forge
+Black Lotus
+Ball Lightning
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anax, Hardened in the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Anax, Hardened in the Forge.Power = 5
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Anax, Hardened in the Forge; Satyr Token; Satyr Token
+Bot1.Battlefield.Anax, Hardened in the Forge.Power = 2
