@@ -1,0 +1,44 @@
+# The first mode alone, for {5}{G}{G}: both modes are refused, a noncreature card can't be found, nor a third creature
+# card. The two found are revealed and stay in Bot1's hand.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Tooth and Nail
+Island x3
+Island
+Hill Giant
+Craw Wurm
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tooth and Nail.Cast
+Bot1.Modes(Cast without)
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Hill Giant; Craw Wurm; Grizzly Bears)
+Bot1.Search(Hill Giant; Craw Wurm)
+? Bot1.Revealed = Hill Giant; Craw Wurm
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Emerald
+Bot1.Hand = Island; Island; Island; Hill Giant; Craw Wurm

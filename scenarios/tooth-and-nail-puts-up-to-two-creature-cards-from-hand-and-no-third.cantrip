@@ -1,0 +1,39 @@
+# The second mode alone: "up to two creature cards from your hand". Three are refused, two go onto the battlefield, the
+# third stays in Bot1's hand and nothing is searched for.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Tooth and Nail
+Hill Giant
+Craw Wurm
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tooth and Nail.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant; Craw Wurm; Grizzly Bears)
+Bot1.Choose(Hill Giant; Craw Wurm)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Emerald; Hill Giant; Craw Wurm
+Bot1.Hand = Grizzly Bears
+Bot1.Searches = 0
