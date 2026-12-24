@@ -1,0 +1,29 @@
+# Mausoleum Turnkey with two opponents and no creature card in Bot1's graveyard, only Black Lotus: the ability has no legal target for any
+# opponent to choose, so it is removed from the stack (CR 603.3d), and Bot1 is not asked which opponent chooses.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mausoleum Turnkey
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mausoleum Turnkey.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mausoleum Turnkey; Mox Sapphire
+Bot1.Graveyard = Black Lotus

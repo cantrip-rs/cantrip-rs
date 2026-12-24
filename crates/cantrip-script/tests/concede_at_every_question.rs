@@ -128,6 +128,7 @@ scenarios! {
     a_new_target: "deflecting-swat-turns-the-right-spell-after-one-under-it-leaves-the-stack-with-its-controller",
     one_target_changed: "spellskite-changes-the-right-spells-target-after-one-under-it-leaves-with-its-controller",
     targets_an_opponent_chooses: "preachers-target-is-of-another-opponents-choice-when-the-one-choosing-it-concedes",
+    a_triggers_target_an_opponent_chooses: "mausoleum-turnkeys-target-is-of-another-opponents-choice-when-the-one-choosing-it-concedes",
     the_only_target_left: "bolt-bend-sends-a-spell-to-the-only-player-left-when-the-other-concedes-as-the-target-is-chosen",
     a_cast_and_its_x: "cruelclaws-heist-the-cast-of-a-card-whose-owner-concedes-as-x-is-announced-is-taken-back",
     a_casts_payment: "a-player-who-concedes-as-a-creature-sacrificed-to-plumb-the-forbidden-is-replaced-has-cast-nothing",
