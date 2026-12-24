@@ -1,0 +1,33 @@
+# Leyline of Singularity in the opening hand, declined (CR 103.6a): it stays in hand, so nothing is made legendary. Bot1 casts Ornithopter on turn 1
+# and it has no supertypes; Bot2's Llanowar Elves has none either.
+
+[Bot1 Deck]
+Leyline of Singularity
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Supertypes = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Supertypes = (absent)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Supertypes = (absent)
+Bot2.Battlefield.Llanowar Elves.Supertypes = (absent)

@@ -1,0 +1,37 @@
+# Leyline of Singularity: "If this card is in your opening hand, you may begin the game with it on the battlefield" (CR 103.6a), and
+# "All nonland permanents are legendary" (layer 4). Bot1 accepts; its Ornithopter and the Leyline are legendary, its Island is only Basic.
+# Bot2's Llanowar Elves, cast on turn 2, is legendary too.
+
+[Bot1 Deck]
+Leyline of Singularity
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Supertypes = Legendary
+? Bot1.Battlefield.Leyline of Singularity.Supertypes = Legendary
+? Bot1.Battlefield.Island.Supertypes = Basic
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Supertypes = Legendary
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Supertypes = Legendary
+Bot2.Battlefield.Llanowar Elves.Supertypes = Legendary
+Bot1.Battlefield.Island.Supertypes = Basic
