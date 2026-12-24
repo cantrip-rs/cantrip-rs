@@ -1,0 +1,6 @@
+{
+  "name": "Sigil of the Empty Throne",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast an enchantment spell, create a 4/4 white Angel creature token with flying."
+}
