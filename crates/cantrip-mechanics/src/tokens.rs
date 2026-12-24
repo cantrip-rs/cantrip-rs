@@ -1665,8 +1665,8 @@ pub fn create_eldrazi_scions<const COUNT: u32>(g: &mut dyn Game, item: &StackIte
     Ok(())
 }
 
-/// The 1/1 colorless Eldrazi Scion creature token with "Sacrifice this token: Add {C}." (CR 111.4, 605.1a). Spawning Bed and
-/// Eldrazi Confluence make it.
+/// The 1/1 colorless Eldrazi Scion creature token with "Sacrifice this token: Add {C}." (CR 111.4, 605.1a). Spawning Bed,
+/// Eldrazi Confluence and Carrier Thrall make it.
 pub static ELDRAZI_SCION: CardDef = CardDef {
     colors: Some(ColorSet::NONE),
     types: TypeSet::of(&[CardType::Creature]),

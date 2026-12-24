@@ -6346,6 +6346,19 @@ pub fn may_cast_first_target_this_turn_then_exile(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be
+/// spent to cast that spell. If that spell would be put into a graveyard, exile it instead." The permission is for the card
+/// exiled, a new object (CR 400.7), for its own costs and timing; the replacement follows the spell it makes (CR 614.1a), and
+/// applies only to its move to the graveyard. Nothing happens once the target is gone (CR 608.2b); a card the exile did not move
+/// (a replacement sent it elsewhere) is not castable from where it went. Nita, Forum Conciliator and Dire Fleet Daredevil print it.
+pub fn exile_first_target_and_may_cast_it_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let exiled = g.exile(card);
+    g.end_sentence();
+    g.allow_play(exiled, item.controller, PlayGrant { expiry: Expiry::EndOfTurn, any_type: true, exile_instead: ExileInstead::Spell, ..PlayGrant::CAST });
+    Ok(())
+}
+
 /// "You may cast [the target card]" as the ability resolves, whatever the timing restrictions of its types (CR 608.2g): the
 /// first target is cast if its controller says yes, asked about that card by name, and it can be cast; the way is chosen for a card that has several (CR 716.3,
 /// 721.3), and a cast that cannot be paid for is given up (CR 734.1). `instead` is the cost paid in place of its own (`None`:
@@ -6541,6 +6554,21 @@ pub fn damage_for_cards_in_hand(q: &dyn Query, player: PlayerId) -> u32 {
 /// Add N colorless mana (CR 106.4). Su-Chi, Konstrari Charm and Ugin, Eye of the Storms use this effect.
 pub fn add_colorless<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_mana(item.controller, Mana::C, N);
+    Ok(())
+}
+
+/// Add N mana of the kind `M` (`Mana::R as u8`) (CR 106.4): "Add {R}", "Add {R}{R}{R}". Akki Rockspeaker, Chandra, Torch of Defiance,
+/// Coal Stoker, Famished Foragers, Priest of Gix, Priest of Urabrask and Burn, Burn, Tree and Fern print it.
+pub fn add_mana_of_kind<const M: u8, const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_mana(item.controller, Mana::ALL[M as usize], N);
+    Ok(())
+}
+
+/// Add one mana of the kind `A`, then one of the kind `B` (CR 106.4): "Add {R}{G}", "Add {B}{R}" (`Mana::R as u8`, `Mana::G as u8`).
+/// Burning-Tree Emissary and Flamecache Gecko print it.
+pub fn add_one_each_of_two_kinds<const A: u8, const B: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_mana(item.controller, Mana::ALL[A as usize], 1);
+    g.add_mana(item.controller, Mana::ALL[B as usize], 1);
     Ok(())
 }
 

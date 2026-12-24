@@ -3,14 +3,6 @@ use cantrip_mechanics::targets;
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
-/// "Another target creature or planeswalker."
-fn another_creature_or_planeswalker(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if id != asker.source && targets::permanent(q, id) && {
-        let c = q.chars(id);
-        c.is(CardType::Creature) || c.is(CardType::Planeswalker)
-    })
-}
-
 /// Mode 0: counter the target, then its controller draws a card. The draw is a separate instruction (CR 701.5) and
 /// still happens when the spell can't be countered; the controller is read before the counter.
 fn counter_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -32,7 +24,7 @@ static MODAL: ModalDef = modes(&[
     mode(counter_and_draw, "Counter target spell, activated ability, or triggered ability. Its controller draws a card.")
         .targets(&[targets::SPELL_OR_ABILITY]),
     mode(destroy_and_draw, "Destroy another target creature or planeswalker. Its controller draws a card.")
-        .targets(&[target(another_creature_or_planeswalker)]),
+        .targets(&[targets::ANOTHER_CREATURE_OR_PLANESWALKER]),
 ])
 .choose(0, 1);
 
