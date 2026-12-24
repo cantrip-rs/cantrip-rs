@@ -1,0 +1,8 @@
+{
+  "name": "Bola Warrior",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Spellshaper Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, {T}, Discard a card: Target creature can't block this turn."
+}
