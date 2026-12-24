@@ -448,6 +448,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts Auras attached to it, and the synthetic boards hold no attachments; its scenarios show +2/+2 for an Aura on it, and nothing for an Aura on another creature of its controller",
     ),
     (
+        "Gleam of Authority",
+        "its effect counts the +1/+1 counters on its controller's other creatures, and the synthetic boards put no counters on any object; its scenarios show the count, the enchanted creature's own counters and a noncreature's left out, and the enchanted creature of an opponent",
+    ),
+    (
         "Locus of Enlightenment",
         "its effect gives the activated abilities of the cards used to craft it, a link no synthetic state makes; it writes abilities only",
     ),
