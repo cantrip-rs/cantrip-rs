@@ -1,0 +1,60 @@
+# Mine Excavation can target an enchantment card: Gleeful Sabotage first destroys Bot1's own Ajani's Welcome, so it is an enchantment
+# card in Bot1's graveyard. Mine Excavation (declined conspire) returns it to its owner's hand, Bot1's. Ajani's Welcome's trigger needs
+# a creature to enter, so nothing else happens. Bot1 keeps a Forest in hand and holds Ajani's Welcome again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Ajani's Welcome
+Gleeful Sabotage
+Forest
+Mine Excavation
+Forest x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gleeful Sabotage.Cast(Ajani's Welcome)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mine Excavation.Cast(Ajani's Welcome)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Ajani's Welcome; Forest
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl
+Bot1.Mana =

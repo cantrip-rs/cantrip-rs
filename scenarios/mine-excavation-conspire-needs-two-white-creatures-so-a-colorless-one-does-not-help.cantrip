@@ -1,0 +1,68 @@
+# Mine Excavation {1}{W} with one white creature, Savannah Lions, and one colorless one, Memnite, on Bot1's battlefield: both creatures
+# tapped for conspire must share a color with the spell (CR 702.78a), so it cannot be paid (! Bot1.Modes(Conspire:)). Cast without it,
+# the spell returns Bot2's Mox Ruby, destroyed by Gleeful Sabotage, to Bot2's hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Savannah Lions
+Gleeful Sabotage
+Memnite
+Mine Excavation
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gleeful Sabotage.Cast(Mox Ruby)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mine Excavation.Cast(Mox Ruby)
+! Bot1.Modes(Conspire:)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Memnite; Mox Emerald; Mox Jet; Mox Pearl; Savannah Lions
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Graveyard.Count = 0
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Mox Ruby
+Bot1.Mana =
