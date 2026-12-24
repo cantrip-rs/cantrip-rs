@@ -1,0 +1,55 @@
+# Biotransference: "The same is true for ... creature cards you own that aren't on the battlefield" (CR 611.3a). Elvish Mystic in Bot1's
+# graveyard is an artifact card, so Reconstruction may return it, though not Faithless Looting beside it. On turn 7 Metalworker may
+# reveal Elvish Mystic and Grizzly Bears from Bot1's hand as artifact cards, for four colorless, but not Lightning Bolt. Bot1 loses 1
+# life each for Black Lotus and Metalworker, the artifact spells it cast after Biotransference (20 to 18).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Biotransference
+Faithless Looting
+Elvish Mystic
+Grizzly Bears
+Savannah Lions
+Reconstruction
+Metalworker
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Elvish Mystic; Savannah Lions)
+[T1 Bot1.Main2]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Biotransference.Cast
+[T4 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Reconstruction.Cast(Bot1.Graveyard.Faithless Looting)
+Bot1.Hand.Reconstruction.Cast(Bot1.Graveyard.Elvish Mystic)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Metalworker.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Metalworker.Activate
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Elvish Mystic; Grizzly Bears)
+
+[Expect]
+Turn = 7
+Bot1.Mana = {C}{C}{C}{C}
+Bot1.Life = 18
+Stack.Count = 0

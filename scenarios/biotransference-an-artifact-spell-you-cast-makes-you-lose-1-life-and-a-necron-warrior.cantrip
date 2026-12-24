@@ -1,0 +1,48 @@
+# Biotransference: "Whenever you cast an artifact spell" is any artifact spell, creature or not. Black Lotus is an artifact spell that
+# is not a creature: casting the second Black Lotus on turn 4 makes Bot1 lose 1 life (20 to 19) and create a Necron Warrior token.
+# Turn 1: Bot1 casts the first Black Lotus (before Biotransference, so no trigger), then Biotransference with its mana and Swamp.
+# Turn 4: Bot1 casts the second Black Lotus: the trigger resolves, Bot1 loses 1 life and gets a Necron Warrior.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Biotransference
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Biotransference.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Battlefield.Necron Warrior Token.Power = 2
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Stack.Count = 0
