@@ -1,0 +1,44 @@
+# Merfolk Wayfinder's enters trigger reveals Lightning Bolt, Grizzly Bears and Mountain, none an Island: nothing goes to hand, and the three go
+# to the bottom in the order Bot1 arranges, so the Swamp under them is the top card (CR 701.20a, 401.4, 608.2c).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Plains
+Merfolk Wayfinder
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+Mountain
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Merfolk Wayfinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Grizzly Bears; Lightning Bolt)
+
+[Expect]
+Result = InProgress
+Bot1.Revealed = Lightning Bolt; Grizzly Bears; Mountain
+Bot1.Hand = Forest; Forest; Forest; Forest
+Bot1.Library.Top = Swamp
+Bot1.Library.Count = 4
