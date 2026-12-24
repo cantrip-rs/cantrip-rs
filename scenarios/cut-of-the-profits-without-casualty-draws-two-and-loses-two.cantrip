@@ -1,0 +1,39 @@
+# Cut of the Profits with X = 2 and no casualty: costs {2}{B}{B} = four mana (Mox Jet and Swamp for BB, Mox Pearl and Mox Ruby for the rest).
+# Cut draws two on turn 1 (Counterspell, Ornithopter) and loses two life (20 to 18). Bot1's turn-3 draw step adds an Island, so the library ends at 9 (CR 121.1, 119.3).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Cut of the Profits
+Lightning Bolt
+Counterspell
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cut of the Profits.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Counterspell; Island; Lightning Bolt; Ornithopter
+Bot1.Library.Count = 9
+Bot1.Life = 18
+Bot1.Graveyard = Cut of the Profits

@@ -1,0 +1,46 @@
+# Cut of the Profits with X = 1 and only Gray Ogre (power 2) as a creature: casualty 3 needs power 3 or greater, so the casualty is refused
+# (! line). The spell resolves once without casualty: Bot1 draws one card (Counterspell) and loses one life (20 to 19), the Ogre stays.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gray Ogre
+Cut of the Profits
+Lightning Bolt
+Counterspell
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cut of the Profits.Cast(X: 1)
+! Bot1.Modes(Casualty 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gray Ogre; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Graveyard = Cut of the Profits
+Bot1.Hand = Counterspell; Lightning Bolt
+Bot1.Life = 19

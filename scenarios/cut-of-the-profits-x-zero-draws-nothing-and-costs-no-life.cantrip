@@ -1,0 +1,32 @@
+# Cut of the Profits with X = 0 (the lower boundary): the cost is {B}{B} only, paid by Mox Jet and Swamp. X of 0 draws no card and loses
+# no life (CR 107.3, 121.1). Bot1 keeps its opening Lightning Bolt, the library stays at 12, and life stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Cut of the Profits
+Lightning Bolt
+Counterspell
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cut of the Profits.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Library.Count = 12
+Bot1.Life = 20
+Bot1.Graveyard = Cut of the Profits
