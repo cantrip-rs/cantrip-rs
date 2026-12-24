@@ -1,0 +1,36 @@
+# Deathknell Berserker dies as the printed 2/2: "if its power was 3 or greater" is false, so the ability doesn't trigger at all (CR
+# 603.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Deathknell Berserker
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deathknell Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deathknell Berserker)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Deathknell Berserker
+Bot1.Battlefield = Mox Jet; Mox Pearl

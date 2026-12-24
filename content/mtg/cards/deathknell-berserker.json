@@ -1,0 +1,8 @@
+{
+  "name": "Deathknell Berserker",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Elf Berserker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, if its power was 3 or greater, create a 2/2 black Zombie Berserker creature token."
+}

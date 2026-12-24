@@ -1,0 +1,48 @@
+# In response to Murder, Giant Growth makes Deathknell Berserker 5/5. The effect lasts as it dies, so its power was 5 (CR 603.10a),
+# and the ability makes the token although the card in the graveyard has power 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Deathknell Berserker
+Mox Emerald
+Giant Growth
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deathknell Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Deathknell Berserker)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Deathknell Berserker)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Deathknell Berserker; Giant Growth
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Emerald; Zombie Berserker Token
