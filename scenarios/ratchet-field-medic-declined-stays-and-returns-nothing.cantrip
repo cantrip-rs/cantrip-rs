@@ -1,0 +1,27 @@
+# Ratchet's lifelink gains Bot1 2 life and Bot1 declines to convert it: Ratchet keeps its front face up and Black Lotus
+# stays in the graveyard ("When you do", CR 603.12).
+
+[Bot1 Deck]
+Black Lotus
+Ratchet, Field Medic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ratchet, Field Medic.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ratchet, Field Medic)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Ratchet, Field Medic.Transformed = (absent)
