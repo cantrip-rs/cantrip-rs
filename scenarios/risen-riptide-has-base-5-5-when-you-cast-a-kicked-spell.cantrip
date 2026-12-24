@@ -1,0 +1,55 @@
+# Risen Riptide (0/5, {2}{U}): "Whenever you cast a kicked spell, this creature has base power and toughness 5/5 until end of turn"
+# (CR 603.2, 611.2a, 613.4b). Turn 3: Sol Ring (cast with an Island, then tapped for two) and a second Island pay for the Riptide.
+# Turn 5: Burst Lightning kicked ({R}{4}) is cast; the cast trigger resolves before the spell (CR 603.3b), so the Riptide is 5/5
+# while Burst Lightning deals 4 to Bot2 (kicked). On turn 7 the base returns to 0/5.
+
+[Bot1 Deck]
+Island
+Island
+Sol Ring
+Risen Riptide
+Burst Lightning
+Mountain
+Island
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Risen Riptide.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Risen Riptide.Power = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Risen Riptide.Power = 5
+? Bot1.Battlefield.Risen Riptide.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Risen Riptide.Power = 0
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot2.Life = 16
+Bot1.Battlefield.Risen Riptide.Power = 0
