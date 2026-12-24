@@ -1,0 +1,32 @@
+# Ultra Magnus attacks and Bot1 puts no card onto the battlefield though it holds Memnite: nothing converts Ultra Magnus
+# at end of combat ("If you do", CR 608.2c). It is the 7/7 front face still.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ultra Magnus, Tactician
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ultra Magnus, Tactician.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ultra Magnus, Tactician)
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ultra Magnus, Tactician.Transformed = (absent)
+Bot1.Battlefield.Ultra Magnus, Tactician.Power = 7
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Life = 13

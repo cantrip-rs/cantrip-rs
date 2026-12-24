@@ -1,0 +1,40 @@
+# Ultra Magnus attacks and Bot1 puts Memnite from its hand onto the battlefield tapped and attacking (CR 508.4): Grizzly
+# Bears, no artifact, and Smuggler's Copter, no creature, can't be chosen. 7 and 1 damage are dealt. It is still the 7/7
+# front face as damage is dealt and is converted at end of combat (CR 603.7a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ultra Magnus, Tactician
+Memnite
+Grizzly Bears
+Smuggler's Copter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ultra Magnus, Tactician.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ultra Magnus, Tactician)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Smuggler's Copter)
+Bot1.Choose(Memnite)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Ultra Magnus, Tactician.Power = 7
+? Combat.Attackers.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ultra Magnus, Armored Carrier.Transformed = true
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Hand = Grizzly Bears; Smuggler's Copter; Island
+Bot2.Life = 12

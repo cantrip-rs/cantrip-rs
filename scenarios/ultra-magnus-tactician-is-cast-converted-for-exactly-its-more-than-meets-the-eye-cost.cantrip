@@ -1,0 +1,70 @@
+# Ultra Magnus, Tactician: "More Than Meets the Eye {2}{R}{G}{W}" (CR 702.162a). With 5 mana but no one of red, green,
+# white (a turn for each) it can't be cast that way, nor on turn 1 with only 4 mana of the right colors; with exactly
+# {2}{R}{G}{W} it can, and the pool is empty. The spell is Ultra Magnus, Armored Carrier, with the front face's mana
+# value of 7 (CR 202.3b), and it enters with that face up. On its caster's turn living metal makes it a 4/7 artifact
+# creature, on Bot2's turn it is an artifact and no creature (CR 702.161a).
+
+[Variant]
+Bot1: hand 7
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Ultra Magnus, Tactician
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ultra Magnus, Tactician.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Ultra Magnus, Tactician.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Ultra Magnus, Tactician.Cast(Ability: More Than Meets; Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T7 Bot1.Main1]
+! Bot1.Hand.Ultra Magnus, Tactician.Cast(Ability: More Than Meets; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ultra Magnus, Tactician.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Ultra Magnus, Armored Carrier.ManaValue = 7
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ultra Magnus, Armored Carrier.Transformed = true
+? Bot1.Battlefield.Ultra Magnus, Armored Carrier.ManaValue = 7
+? Bot1.Battlefield.Ultra Magnus, Armored Carrier.Subtypes = Vehicle
+? Bot1.Battlefield.Ultra Magnus, Armored Carrier.Types = Artifact; Creature
+? Bot1.Battlefield.Ultra Magnus, Armored Carrier.Power = 4
+? Bot1.Battlefield.Ultra Magnus, Armored Carrier.Toughness = 7
+? Bot1.Battlefield.Ultra Magnus, Armored Carrier.Keywords = Haste
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ultra Magnus, Armored Carrier.Types = Artifact
+Bot1.Battlefield.Ultra Magnus, Armored Carrier.Power = (absent)
+Bot1.Battlefield.Ultra Magnus, Armored Carrier.ManaValue = 7
+Bot1.Life = 20
+Bot2.Life = 20
