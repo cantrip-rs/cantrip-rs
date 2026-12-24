@@ -1,0 +1,11 @@
+{
+  "name": "Niv-Mizzet, Dracogenius",
+  "manaCost": "{2}{U}{U}{R}{R}",
+  "type": "Legendary Creature — Dragon Wizard",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever Niv-Mizzet deals damage to a player, you may draw a card.\n{U}{R}: Niv-Mizzet deals 1 damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}
