@@ -1,0 +1,6 @@
+{
+  "name": "Incubation Sac",
+  "manaCost": "{G}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three oil counters on it.\n{4}, {T}, Remove an oil counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only as a sorcery."
+}
