@@ -1,0 +1,68 @@
+# Scuttling Butler (4/1): two Kitchen Finks ({G/W} hybrid, two colors each) make two multicolored permanents, the Butler's trigger
+# qualifies on turn 5 (CR 603.4, "two or more" met exactly), and the Butler attacks with double strike (CR 702.4): 4 first-strike
+# damage and 4 regular damage, Bot2 from 20 to 16 on turn 3 (single Finks, no double strike) and then to 8 on turn 5.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Emerald
+Kitchen Finks
+Kitchen Finks
+Scuttling Butler
+Island x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Scuttling Butler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitchen Finks.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Scuttling Butler > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitchen Finks.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Scuttling Butler > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot2.Life = 8
