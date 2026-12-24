@@ -1,0 +1,52 @@
+# Harmonic Convergence (CR 101.4, 401.4): Bot1's Glorious Anthem and Pacifism, and Bot2's Honor of the Pure, all go at once. Bot1 owns two and
+# puts the Anthem above Pacifism; Bot2 owns one and has nothing to order. Memnite, which Pacifism enchanted, stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Plains
+Pacifism
+Glorious Anthem
+Forest
+Harmonic Convergence
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Honor of the Pure
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Honor of the Pure.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmonic Convergence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Glorious Anthem; Pacifism)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Glorious Anthem
+Bot2.Library.Top = Honor of the Pure
+Bot1.Battlefield = Plains; Mox Pearl; Mox Emerald; Forest
+Bot2.Battlefield = Memnite
