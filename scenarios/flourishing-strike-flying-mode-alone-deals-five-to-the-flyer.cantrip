@@ -1,0 +1,55 @@
+# Flourishing Strike, first mode alone (CR 700.2): {1}{G} from two Forests on turn 3 deals 5 damage to Bot2's Hover Barrier, a 0/6
+# with flying, which survives with 5 damage. Memnite has no flying and is refused as the target.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Flourishing Strike
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Hover Barrier
+Mox Pearl
+Ornithopter
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hover Barrier.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Flourishing Strike.Cast
+Bot1.Modes(1)
+! Bot1.Target(Memnite)
+Bot1.Target(Hover Barrier)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Hover Barrier.Damage = 5
+Bot1.Battlefield.Memnite.Power = 1
