@@ -1,0 +1,52 @@
+# Mysterio's Mirage ({2}{U}): "At the beginning of your end step, if you discarded a card this turn". On turn 2 Bot2's Duress makes Bot1 discard:
+# nothing at Bot2's end step, and nothing at Bot1's on turn 3, when the discard is last turn's and Bot1's Duress makes Bot2 discard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mysterio's Mirage
+Duress
+Disenchant
+Forest x14
+
+[Bot2 Deck]
+Mox Jet
+Duress
+Disenchant
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mysterio's Mirage.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Disenchant)
+? Bot1.Graveyard = Disenchant
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Disenchant)
+? Bot2.Graveyard = Disenchant; Duress
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Illusion Villain Token = (absent)
