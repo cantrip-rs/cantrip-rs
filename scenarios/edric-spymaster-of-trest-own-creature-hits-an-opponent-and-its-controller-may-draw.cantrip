@@ -1,0 +1,67 @@
+# Edric, Spymaster of Trest is Bot1's and is cast on turn 1 with three Moxen (Emerald for G, Sapphire for U, Jet for the generic 1).
+# On turn 4 Edric attacks Bot2 and connects (Bot2 20 -> 18). Bot2 is an opponent of Edric's controller, so the trigger fires; the
+# creature's controller is Bot1, so Bot1 is the one asked. Bot1 accepts and draws one card (library 8 -> 7). Bot3 is untouched.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Edric, Spymaster of Trest
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Edric, Spymaster of Trest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Edric, Spymaster of Trest.Power = 2
+[T2 Bot2.Main1]
+[T4 Bot1.Main1]
+Bot1.Attack(Edric, Spymaster of Trest > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+? Bot2.Life = 18
+? Bot1.Library.Count = 7
+? Bot3.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Library.Count = 7
+Bot1.Battlefield = Edric, Spymaster of Trest; Mox Emerald; Mox Sapphire; Mox Jet
