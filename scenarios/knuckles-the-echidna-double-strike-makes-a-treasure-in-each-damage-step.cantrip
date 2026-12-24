@@ -1,0 +1,64 @@
+# Knuckles the Echidna (double strike, haste) attacks alone on turn 7. It deals combat damage in the first-strike and in the regular
+# damage step (CR 510.4), so "one or more creatures you control deal combat damage to a player" fires once in each step (CR 603.2c):
+# two Treasure tokens. Bot2: 20 - 2 - 2 = 16. Bot1 has four Mountains and the two Treasures, so seven permanents.
+
+[Bot1 Deck]
+Knuckles the Echidna
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Knuckles the Echidna.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Knuckles the Echidna > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Turn = 7
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Knuckles the Echidna.Tapped = true
