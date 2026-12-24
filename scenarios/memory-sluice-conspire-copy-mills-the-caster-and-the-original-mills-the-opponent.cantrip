@@ -1,0 +1,72 @@
+# Memory Sluice {U/B} with conspire paid (CR 702.78a): Bot1 taps Coral Merfolk and Aegis Turtle, which are blue like the hybrid spell,
+# and aims the spell at Bot2. The copy resolves first and mills Bot1 itself, after Bot1 picks Bot1 as the copy's new target (CR 707.10c).
+# Both players mill four Islands or Forests, and Memory Sluice ends in Bot1's graveyard, so Bot1's graveyard holds four Forests and the spell.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Island
+Coral Merfolk
+Aegis Turtle
+Mox Pearl
+Forest
+Memory Sluice
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memory Sluice.Cast(Bot2)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Coral Merfolk; Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Library.Count = 16
+? Bot2.Library.Count = 12
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Coral Merfolk.Tapped = true
+Bot1.Battlefield.Aegis Turtle.Tapped = true
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 16
+Bot2.Graveyard.Count = 4
+Bot2.Library.Count = 8
+Bot1.Mana =
