@@ -1,0 +1,6 @@
+{
+  "name": "Wish",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "You may play a card you own from outside the game this turn."
+}

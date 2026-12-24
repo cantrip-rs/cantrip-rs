@@ -1,0 +1,49 @@
+# Wish (CR 400.11, 611.2a): the card to play is chosen as it is played, from outside the game, and never goes to hand. Bot1 has
+# played a Mountain, so the Forest outside the game can't be played this turn (CR 305.2). Lightning Bolt is cast from there for the
+# Mountain's {R}. The one card has now been played, so Shock is refused though Mox Ruby could pay for it.
+# Bot2, who did not cast Wish, can't answer the Bolt with the Pact of Negation outside the game, which costs {0}.
+
+[Bot1 Deck]
+Wish
+Black Lotus
+Mox Ruby
+Mountain
+Mountain
+Island x20
+
+[Bot1 Sideboard]
+Lightning Bolt
+Shock
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Bot2 Sideboard]
+Pact of Negation
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wish.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Sideboard.Count = 3
+Bot1.Hand.Mountain.Play
+! Bot1.Sideboard.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Sideboard.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+! Bot2.Sideboard.Pact of Negation.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Sideboard.Shock.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Sideboard = Shock; Forest
+Bot1.Graveyard = Lightning Bolt; Wish; Black Lotus
+Bot1.Hand.Count = 3
+Stack.Count = 0
