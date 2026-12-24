@@ -1,0 +1,87 @@
+# Sandsteppe War Riders, 4/4 trample: "At the beginning of combat on your turn, bolster X, where X is the number of
+# differently named artifact tokens you control" (CR 201.2a-b). On turn 5 Bot1 has two Treasure tokens and a Food token:
+# X is 2. The Moxen and Sol Ring are artifacts but not tokens, and the Clue token is Bot2's. Gilded Goose (0/2) has the
+# least toughness and gets two counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Strike It Rich
+Gilded Goose
+Black Lotus
+Mox Jet
+Strike It Rich
+Sandsteppe War Riders
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Thraben Inspector
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sandsteppe War Riders.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sandsteppe War Riders.Keywords = Trample
+? Bot1.Battlefield.Treasure Token#2.Tapped = false
+? Bot1.Battlefield.Food Token.Tapped = false
+? Bot2.Battlefield.Clue Token.Tapped = false
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Gilded Goose.Power = 2
+Bot1.Battlefield.Gilded Goose.Toughness = 4
+Bot1.Battlefield.Gilded Goose.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Sandsteppe War Riders.Power = 4
+Bot1.Battlefield.Sandsteppe War Riders.Toughness = 4
+Bot1.Battlefield.Sandsteppe War Riders.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Thraben Inspector.Power = 1
+Bot2.Battlefield.Thraben Inspector.Toughness = 2
+Bot2.Battlefield.Thraben Inspector.Counters.PlusOnePlusOne = (absent)
+Turn = 5

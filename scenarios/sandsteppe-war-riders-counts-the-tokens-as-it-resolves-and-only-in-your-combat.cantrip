@@ -1,0 +1,84 @@
+# On turn 1 Bot1 has artifacts but no token: X is 0 and no counter is put. X is counted as the ability resolves (CR
+# 608.2h): on turn 3 Bot1 sacrifices its only artifact token, a Treasure, with the trigger on the stack, and X is 0
+# again. Nothing triggers in Bot2's combat on turn 4, and on turn 5, with a new Treasure, Memnite, the creature with the
+# least toughness, gets one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Strike It Rich
+Sandsteppe War Riders
+Memnite
+Island
+Island
+Strike It Rich
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sandsteppe War Riders.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Sandsteppe War Riders.Power = 4
+? Bot1.Battlefield.Sandsteppe War Riders.Toughness = 4
+? Bot1.Battlefield.Sandsteppe War Riders.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.BeginCombat]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Sandsteppe War Riders.Power = 4
+Bot1.Battlefield.Sandsteppe War Riders.Toughness = 4
+Bot1.Battlefield.Sandsteppe War Riders.Counters.PlusOnePlusOne = (absent)
+Turn = 5
