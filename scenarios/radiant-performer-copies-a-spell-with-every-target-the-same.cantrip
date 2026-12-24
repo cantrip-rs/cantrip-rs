@@ -1,0 +1,49 @@
+# Kolaghan's Command has two targets, both of them Bot2: it targets only a single player. Of the others only Bot1 fits both
+# "target player" and "any target", so there is one copy, and Bot1 discards a card and takes 2, as Bot2 does.
+
+[Bot1 Deck]
+Black Lotus x3
+Kolaghan's Command
+Radiant Performer
+Island
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kolaghan's Command.Cast
+Bot1.Modes(2; 4)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Hand.Radiant Performer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Radiant Performer; Kolaghan's Command
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Radiant Performer
