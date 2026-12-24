@@ -1,0 +1,27 @@
+# Firefright Mage has no haste, so its {1}{R}, {T} ability is refused on the turn it enters: the Mage stays untapped
+# and nothing is discarded. One Mox Ruby pays for the Mage ({R}); the other two {R} stay in the pool, enough for
+# {1}{R}.
+
+[Bot1 Deck]
+Mox Ruby x3
+Firefright Mage
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Firefright Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+! Bot1.Battlefield.Firefright Mage.Activate(Ability: {1}{R}, {T}, Discard a card; Bot1.Battlefield.Firefright Mage; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Firefright Mage.Tapped = false
