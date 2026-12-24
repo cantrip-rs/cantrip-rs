@@ -1,0 +1,8 @@
+{
+  "name": "Kozilek's Pathfinder",
+  "manaCost": "{6}",
+  "type": "Creature — Eldrazi",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "{C}: Target creature can't block this creature this turn. ({C} represents colorless mana.)"
+}
