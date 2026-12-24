@@ -1,0 +1,6 @@
+{
+  "name": "Mighty Emergence",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control with power 5 or greater enters, you may put two +1/+1 counters on it."
+}
