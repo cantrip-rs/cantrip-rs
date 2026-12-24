@@ -1,0 +1,42 @@
+# Upwelling: "Players don't lose unspent mana as steps and phases end" (CR 500.5). Bot1 casts it with six green from two
+# Black Lotuses, paying four and keeping {G}{G}; that green stays through combat and into Bot2's turn. Bot2's Mountain red
+# stays too, through its combat and into Bot1's next turn: the rule reads every player, not only the controller.
+
+[Bot1 Deck]
+Upwelling
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}
+Bot1.Hand.Upwelling.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {G}{G}
+[T1 Bot1.BeginCombat]
+? Bot1.Mana = {G}{G}
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Mana = {R}
+[T2 Bot2.BeginCombat]
+? Bot2.Mana = {R}
+? Bot1.Mana = {G}{G}
+[T3 Bot1.Main1]
+? Bot1.Mana = {G}{G}
+? Bot2.Mana = {R}
+
+[Expect]
+Bot1.Mana = {G}{G}
+Bot2.Mana = {R}
+Bot1.Battlefield = Upwelling
