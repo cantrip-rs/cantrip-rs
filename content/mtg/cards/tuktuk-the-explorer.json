@@ -1,0 +1,11 @@
+{
+  "name": "Tuktuk the Explorer",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nWhen Tuktuk the Explorer dies, create Tuktuk the Returned, a legendary 5/5 colorless Goblin Golem artifact creature token.",
+  "keywords": [
+    "Haste"
+  ]
+}

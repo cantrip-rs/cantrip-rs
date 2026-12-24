@@ -1,0 +1,53 @@
+# The legend rule looks at the whole name (CR 704.5j): a second Tuktuk the Explorer stays beside Tuktuk the Returned. When that one
+# dies too, Bot1 controls two legendary permanents named Tuktuk the Returned and keeps only one of them.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tuktuk the Explorer
+Tuktuk the Explorer
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk the Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tuktuk the Explorer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk the Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Tuktuk the Returned; Tuktuk the Explorer
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tuktuk the Explorer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Tuktuk the Returned)
+
+[Expect]
+Bot1.Battlefield = Tuktuk the Returned
+Bot1.Battlefield.Tuktuk the Returned.Power = 5
