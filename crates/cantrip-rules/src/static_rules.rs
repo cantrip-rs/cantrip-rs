@@ -1396,6 +1396,12 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
             EffectKind::LastingRule { card, index, about: Target::Player(player), .. } => match cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) {
                 Some(LastingRuleKind::CantAttackYou) => (player, false, false),
                 Some(LastingRuleKind::CantAttackYouOrPlaneswalkers) => (player, true, false),
+                // "You or permanents you control", planeswalkers and battles. "During their next turn" is not yet: the duration becomes
+                // `EndOfTurn` as that turn begins (CR 611.2a).
+                Some(LastingRuleKind::CantAttackYouOrPermanentsYouControl) => {
+                    if matches!(e.duration, Duration::EndOfNextTurnOf(_)) { continue }
+                    (player, true, true)
+                }
                 _ => continue,
             },
             _ => continue,

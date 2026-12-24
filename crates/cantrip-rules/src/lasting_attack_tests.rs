@@ -34,6 +34,17 @@ static OPEN_WALKERS: CardDef = CardDef {
     }],
     ..CardDef::BLANK
 };
+// Willie Lumpkin's rule: the player and every permanent they control, during the next turn of the player it is about.
+static OPEN_PERMANENTS: CardDef = CardDef {
+    name: "Lasting Attack Open Set Permanents",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    lasting_rules: &[LastingRule {
+        text: "That player can't attack you or permanents you control during their next turn.",
+        rule: LastingRuleKind::CantAttackYouOrPermanentsYouControl,
+        applies: every_creature,
+    }],
+    ..CardDef::BLANK
+};
 // Summon: Yojimbo's rule: attacking the player costs {2} for each creature.
 static TOLL: CardDef = CardDef {
     name: "Lasting Attack Toll",
@@ -52,7 +63,7 @@ fn one_to_attack_you(_: &dyn Query, asker: &Asker, _: ObjectId, target: Target) 
 static STATIC_TOLL: CardDef =
     CardDef { name: "Lasting Attack Static Toll", types: TypeSet::of(&[CardType::Enchantment]), attack_costs: &[one_to_attack_you], ..CardDef::BLANK };
 fn game() -> Game {
-    let cards = Box::leak(Box::new(CardTable::new([&BEAR, &WALKER, &BATTLE, &OPEN, &OPEN_WALKERS, &TOLL, &STATIC_TOLL])));
+    let cards = Box::leak(Box::new(CardTable::new([&BEAR, &WALKER, &BATTLE, &OPEN, &OPEN_WALKERS, &OPEN_PERMANENTS, &TOLL, &STATIC_TOLL])));
     let mut g = Game::new(cards, &Setup { decks: vec![Vec::new(); 3], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -216,6 +227,38 @@ fn open_set_with_planeswalkers_bars_the_player_and_their_current_planeswalkers_o
     assert_eq!(barred(&g, &[bear], &targets), vec![(bear, targets[0]), (bear, targets[2])]);
     assert!(!crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[2]]));
     assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[3]]));
+    assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[4]]));
+}
+
+#[test]
+fn open_set_with_permanents_bars_battles_too_and_waits_for_the_next_turn_it_names() {
+    let mut g = game();
+    let source = put(&mut g, &OPEN_PERMANENTS, P0);
+    let bear = put(&mut g, &BEAR, P1);
+    let walker = put(&mut g, &WALKER, P0);
+    let battle = put(&mut g, &BATTLE, P0);
+    let theirs = put(&mut g, &BATTLE, P2);
+    let timestamp = g.state.timestamp();
+    let card = g.cards.id_of(&OPEN_PERMANENTS);
+    let effect = ContinuousEffect {
+        source,
+        controller: P0,
+        timestamp,
+        affected: source,
+        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(P0) },
+        duration: Duration::EndOfNextTurnOf(P1),
+        words: Words::NONE,
+    };
+    let at = g.state.effects.len();
+    g.state.effect_push(effect);
+    let targets = [Target::Player(P0), Target::Player(P2), Target::Object(walker), Target::Object(battle), Target::Object(theirs)];
+    // CR 611.2a: "during their next turn" has not begun.
+    assert!(barred(&g, &[bear], &targets).is_empty());
+    assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[0]]));
+    // As that turn begins the duration is "until end of turn".
+    g.state.effect_set(at, ContinuousEffect { duration: Duration::EndOfTurn, ..effect });
+    assert_eq!(barred(&g, &[bear], &targets), vec![(bear, targets[0]), (bear, targets[2]), (bear, targets[3])]);
+    assert!(!crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[3]]));
     assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[4]]));
 }
 
