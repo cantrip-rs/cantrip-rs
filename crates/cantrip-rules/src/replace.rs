@@ -2517,6 +2517,9 @@ pub(crate) struct UnderWay {
     /// A permanent left the battlefield in it: what was exiled or phased out until it left comes back once all of the event,
     /// the rest of it included, has happened (CR 610.3, 610.4).
     left_battlefield: bool,
+    /// The permanents whose own destruction in it something replaced. What an effect does instead of another part of the event
+    /// destroys none of them again: destroyed in two ways at the same time is destroyed once (umbra armor's 2024-06-07 ruling).
+    spared: Vec<ObjectId>,
 }
 
 /// Carries out an event: `f` works out every part of it, its replacement and prevention effects applied, makes it happen and
@@ -2534,7 +2537,7 @@ pub(crate) fn event<T>(cx: &mut Cx, f: impl FnOnce(&mut Cx) -> T) -> T {
     let outer = cx.g.afterward.replace(UnderWay::default());
     let happened = f(cx);
     let done = std::mem::replace(&mut cx.g.afterward, outer).unwrap_or_default();
-    rest_of(cx, done.rest);
+    rest_of(cx, done.rest, &done.spared);
     if done.left_battlefield {
         crate::ops::return_until_left(cx);
     }
@@ -2555,12 +2558,19 @@ pub(crate) fn left_battlefield(cx: &mut Cx) {
     }
 }
 
+/// Something replaced the destruction of `permanent` in the event under way (`UnderWay::spared`).
+pub(crate) fn spared(cx: &mut Cx, permanent: ObjectId) {
+    if let Some(event) = &mut cx.g.afterward {
+        event.spared.push(permanent);
+    }
+}
+
 /// What an effect that has just applied to an event of `kind` does besides reshaping it, done when the kind of event has it
 /// done (`ReplacementKind::more_done`).
 fn more_to_do(cx: &mut Cx, kind: ReplacementKind, rest: Afterward) {
     match kind.more_done() {
         Some(MoreDone::AfterTheEvent) => after_the_event(cx, rest),
-        Some(MoreDone::AsItApplies) | None => carry_out(cx, vec![rest]),
+        Some(MoreDone::AsItApplies) | None => carry_out(cx, vec![rest], &[]),
     }
 }
 
@@ -2575,7 +2585,7 @@ fn after_the_event(cx: &mut Cx, mut rest: Afterward) {
         }
         None => {
             debug_assert!(false, "an effect with more to do applied to an event no `replace::event` carries out");
-            rest_of(cx, vec![rest]);
+            rest_of(cx, vec![rest], &[]);
         }
     }
 }
@@ -2591,8 +2601,9 @@ fn counters_left(cx: &Cx, object: ObjectId, kind: CounterKind) -> u32 {
 }
 
 /// Does what is left to do of an event that has happened: what the replacement effects on it do instead, the rest of the
-/// modified event (CR 614.6), and then what the prevention effects on it do, "immediately afterward" (CR 615.5).
-fn rest_of(cx: &mut Cx, rest: Vec<Afterward>) {
+/// modified event (CR 614.6), and then what the prevention effects on it do, "immediately afterward" (CR 615.5). Only the first is
+/// of the event itself, and so destroys none of `spared`.
+fn rest_of(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
     if rest.is_empty() {
         return;
     }
@@ -2601,8 +2612,8 @@ fn rest_of(cx: &mut Cx, rest: Vec<Afterward>) {
     cx.instruction(|cx| cx.own_text(false, |cx| {
         let (instead, prevented): (Vec<_>, Vec<_>) = rest.into_iter()
             .partition(|r| matches!(r, Afterward::Granted { .. } | Afterward::Printed { key: (_, _, Origin::Printed), .. }));
-        carry_out(cx, instead);
-        carry_out(cx, prevented);
+        carry_out(cx, instead, spared);
+        carry_out(cx, prevented, &[]);
     }), |_| true);
     // The event is over with it: what it changed with no event is judged now (CR 603.8), as the event's own changes were when
     // it was announced.
@@ -2611,8 +2622,9 @@ fn rest_of(cx: &mut Cx, rest: Vec<Afterward>) {
 
 /// Runs the `then` of each effect of `rest`, those of the active player's effects first, then each other player's in turn order
 /// (CR 101.4, 121.2c), in the order they first applied; and then has everything they returned, and the counters the core
-/// takes off for what it carries out itself, happen as one event (`ops::together`).
-fn carry_out(cx: &mut Cx, mut rest: Vec<Afterward>) {
+/// takes off for what it carries out itself, happen as one event (`ops::together`), but for the destruction of what is `spared`
+/// (`UnderWay::spared`).
+fn carry_out(cx: &mut Cx, mut rest: Vec<Afterward>, spared: &[ObjectId]) {
     rest.sort_by_key(|r| match r {
         Afterward::CountersRemoved { .. } => None,
         Afterward::Printed { asker, .. } => cx.s().apnap().position(|p| p == asker.controller),
@@ -2651,7 +2663,9 @@ fn carry_out(cx: &mut Cx, mut rest: Vec<Afterward>) {
             }
         });
     }
-    let parts: Vec<(Option<&Doing>, Together)> = done.iter().flat_map(|(by, with)| with.iter().map(move |&part| (by.as_ref(), part))).collect();
+    let parts: Vec<(Option<&Doing>, Together)> = done.iter().flat_map(|(by, with)| with.iter().map(move |&part| (by.as_ref(), part)))
+        .filter(|(_, part)| !matches!(part, Together::Destroy { permanent } if spared.contains(permanent)))
+        .collect();
     let source = match parts.first() {
         Some((Some(by), _)) => by.source,
         Some((None, Together::RemoveCounters { from, .. })) => *from,

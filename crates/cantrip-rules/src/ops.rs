@@ -586,6 +586,10 @@ fn move_together_entering_moves(
         if entry.is_some() && (change.regenerated || change.shielded || change.replaced) {
             cx.record(Event::EntryAttemptFailed { entering: m.id });
         }
+        // Destroyed in another way by the same event, it is still saved.
+        if proposed.destruction() && (change.regenerated || change.shielded || change.replaced) {
+            replace::spared(cx, m.id);
+        }
         // A regeneration shield replaced the destruction (CR 701.19a, 614.8): it never happens (CR 614.6), and the permanent
         // is regenerated instead, once every move is worked out.
         if change.regenerated {

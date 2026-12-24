@@ -11,7 +11,9 @@
 //! nothing, and an indestructible permanent is not destroyed at all (CR 702.12b), so there it does nothing.
 //!
 //! The Aura is then destroyed (`Together::Destroy`) as any permanent is: an indestructible one stays, and the enchanted
-//! permanent was saved all the same (CR 614.6).
+//! permanent was saved all the same (CR 614.6). Where the same event destroys the Aura itself too, it is destroyed "in two
+//! different ways at the same time, but the result is the same as destroying it once" (the ruling): what replaces its
+//! destruction there - its own shield counter, a regeneration shield - saves it from both.
 
 use cantrip_api::*;
 
