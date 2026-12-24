@@ -1,0 +1,40 @@
+# Surge Mare's {1}{U} "+2/-2" is refused with one land (CR 602.2b, 601.2g). No Mox here: Black Lotus (blue, three mana) casts Surge Mare
+# on turn 1 and one blue is left, emptied at the end of the phase. On turn 3 the only land is the one played that turn, so the ability is
+# offered but unpayable and refused with Mana: short. Surge Mare is still 0 power, so it deals no combat damage (CR 120.8) and its
+# "deals damage to an opponent" trigger does not happen: Bot2 stays at 20 and Bot1 is not offered a draw. Hand: 7 - Lotus - Surge = 5
+# Islands; the turn-3 draw makes 6 and the Island played makes 5.
+
+[Bot1 Deck]
+Black Lotus
+Surge Mare
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Surge Mare.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Surge Mare.Activate(Mana: short)
+? Bot1.Battlefield.Surge Mare.Power = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Surge Mare > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 5

@@ -1,0 +1,55 @@
+# Surge Mare (0/5): "deals damage to an opponent" is any damage, not only combat damage (CR 120.2b). Warstorm Surge, cast on turn 1 for
+# {5}{R} (Black Lotus, Mox Ruby, Mox Pearl, Island), makes an entering creature deal damage equal to its power. On turn 5 the Mare enters
+# for two Islands, and with that ability on the stack {1}{U} (Mox Jet, Island) makes the Mare 2/3. The Mare deals 2 to Bot2 (20 -> 18), and
+# Bot1 draws and discards: hand 1 (the Mare) after turn 1, two draws and two Islands played, the Mare cast 0, draw 1, discard 0.
+# Library 13, turn-3 draw 12, turn-5 draw 11, this draw 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Warstorm Surge
+Surge Mare
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Warstorm Surge.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Surge Mare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Surge Mare.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Surge Mare.Power = 2
+? Bot2.Life = 20
+Bot1.Accept
+? Bot2.Life = 18
+? Bot1.Library.Count = 10
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 10
+Bot1.Graveyard = Island; Black Lotus
