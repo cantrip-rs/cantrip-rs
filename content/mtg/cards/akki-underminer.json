@@ -1,0 +1,8 @@
+{
+  "name": "Akki Underminer",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin Rogue Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, that player sacrifices a permanent of their choice."
+}

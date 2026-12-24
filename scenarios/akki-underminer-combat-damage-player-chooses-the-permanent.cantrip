@@ -1,0 +1,43 @@
+# Akki Underminer (1/1): "that player sacrifices a permanent of their choice" (CR 701.21a). Cast on turn 3 with Black Lotus (RRR) and
+# Mox Ruby (R), attacking on turn 5 into Bot2, which has a Phyrexian Walker and a Mox Ruby, and no blocker. Bot2 takes 1 (20 down to 19),
+# then chooses to sacrifice the Mox Ruby (a noncreature permanent) and keeps the Walker.
+# Bot2 discards its Forest to hand size at the end of turn 2 (the default answer), so the Forest is in its graveyard too.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Akki Underminer
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Akki Underminer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Akki Underminer > Bot2)
+Bot2.Choose(Mox Ruby)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Graveyard = Mox Ruby; Forest

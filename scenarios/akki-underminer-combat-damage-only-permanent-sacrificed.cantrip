@@ -1,0 +1,39 @@
+# Akki Underminer: the damaged player sacrifices their only permanent without a choice (CR 701.21a). Bot2 has just a Phyrexian Walker, so it
+# is sacrificed and Bot2 is not asked. Bot2 takes 1 (20 down to 19).
+# Bot2 discards its Forest to hand size at the end of turn 2 (the default answer), so the Forest is in its graveyard too.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Akki Underminer
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Akki Underminer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Akki Underminer > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Phyrexian Walker; Forest
