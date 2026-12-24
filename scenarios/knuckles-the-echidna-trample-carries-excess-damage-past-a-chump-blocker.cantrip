@@ -1,0 +1,70 @@
+# Knuckles the Echidna (2/4, double strike, trample) attacks on turn 7; Bot2's Llanowar Elves (1/1) chump-blocks. First-strike damage:
+# 1 is assigned to the Elves (lethal, CR 510.1c) and the other 1 tramples to Bot2. Regular damage: the blocker is gone, so all 2 damage
+# tramples over (CR 702.19d). Bot2: 20 - 1 - 2 = 17. Two combat-damage steps still make two Treasures for Bot1.
+
+[Bot1 Deck]
+Knuckles the Echidna
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Knuckles the Echidna.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Knuckles the Echidna > Bot2)
+Bot2.Block(Llanowar Elves > Knuckles the Echidna)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Turn = 7
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield = Forest

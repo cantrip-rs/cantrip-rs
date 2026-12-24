@@ -1,0 +1,13 @@
+{
+  "name": "Knuckles the Echidna",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Echidna Warrior",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Double strike, trample, haste\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nTreasure Hunter — At the beginning of your upkeep, if you control thirty or more artifacts, you win the game.",
+  "keywords": [
+    "DoubleStrike",
+    "Trample",
+    "Haste"
+  ]
+}
