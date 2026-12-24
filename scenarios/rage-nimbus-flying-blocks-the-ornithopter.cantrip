@@ -1,0 +1,40 @@
+# Rage Nimbus (5/3 defender with flying): Bot2's Ornithopter (0/2 flying) attacks Bot1 on turn 4 and Bot1's Rage Nimbus blocks it. Only a
+# flying creature can block a flyer, so the block is allowed only while Rage Nimbus has flying. The Ornithopter has no power; Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby x3
+Rage Nimbus
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Rage Nimbus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Rage Nimbus > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Rage Nimbus.Tapped = false

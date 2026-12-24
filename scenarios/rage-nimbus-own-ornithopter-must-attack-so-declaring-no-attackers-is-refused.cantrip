@@ -1,0 +1,44 @@
+# Rage Nimbus, a 5/3 defender with flying: "{1}{R}: Target creature attacks this turn if able." Turn 1: Bot1 casts three Mox Rubies,
+# Rage Nimbus ({2}{R}) and an Ornithopter (cost 0). Turn 3: Bot1 pays {1}{R} to make its own Ornithopter attack this turn. Declaring
+# no attackers is refused (CR 508.1d), and the Ornithopter then attacks (Bot2 takes no damage: the Ornithopter has no power).
+# Rage Nimbus is a defender, so it can't attack; that declaration is refused too.
+
+[Bot1 Deck]
+Mox Ruby x3
+Rage Nimbus
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Rage Nimbus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Rage Nimbus.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+! Bot1.Attack(Rage Nimbus > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Rage Nimbus.Tapped = false

@@ -1,0 +1,12 @@
+{
+  "name": "Rage Nimbus",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Defender, flying\n{1}{R}: Target creature attacks this turn if able.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}
