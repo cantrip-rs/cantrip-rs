@@ -1,0 +1,63 @@
+# Phyrexian Obliterator (trample): Bot1 attacks with its Obliterator, Bot2 blocks with Grizzly Bears. Trample assigns 2 (lethal) to the Bears
+# and 3 to Bot2, so Bot2 goes to 17. The Bears deal 2 back to the Obliterator, so Bot2 sacrifices that many: its two Forests (all it has).
+
+[Bot1 Deck]
+Phyrexian Obliterator
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Phyrexian Obliterator.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Phyrexian Obliterator > Bot2)
+Bot2.Block(Grizzly Bears > Phyrexian Obliterator)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Phyrexian Obliterator.Power = 5

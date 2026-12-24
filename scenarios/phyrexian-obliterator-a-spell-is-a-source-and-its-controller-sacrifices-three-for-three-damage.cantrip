@@ -1,0 +1,44 @@
+# Phyrexian Obliterator: "a source" may be a spell. Bot2's Lightning Bolt deals 3 damage to it (CR 120.3e), so Bot2 sacrifices exactly three
+# of its four permanents, of its own choice and lands included (CR 701.21a). The Obliterator survives.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Phyrexian Obliterator
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Obliterator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Obliterator)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Memnite; Mountain)
+! Bot2.Choose(Memnite; Mountain; Ornithopter; Phyrexian Walker)
+Bot2.Choose(Memnite; Mountain; Phyrexian Walker)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Phyrexian Obliterator.Damage = 3
