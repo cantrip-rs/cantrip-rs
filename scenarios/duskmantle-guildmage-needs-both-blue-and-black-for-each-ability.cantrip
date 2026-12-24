@@ -1,0 +1,48 @@
+# Duskmantle Guildmage: with four blue mana and no black, or four black and no blue, neither {1}{U}{B} nor {2}{U}{B} can be paid.
+
+[Bot1 Deck]
+Duskmantle Guildmage
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Duskmantle Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}{U}{U}
+! Bot1.Battlefield.Duskmantle Guildmage.Activate(Ability: Whenever a card; Mana: short)
+! Bot1.Battlefield.Duskmantle Guildmage.Activate(Ability: Target player mills; Target: Bot2; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}{B}{B}{B}
+! Bot1.Battlefield.Duskmantle Guildmage.Activate(Ability: Whenever a card; Mana: short)
+! Bot1.Battlefield.Duskmantle Guildmage.Activate(Ability: Target player mills; Target: Bot2; Mana: short)
+
+[Expect]
+Turn = 3
+Bot2.Life = 20

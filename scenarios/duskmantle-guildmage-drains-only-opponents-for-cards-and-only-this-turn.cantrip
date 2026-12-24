@@ -1,0 +1,100 @@
+# Duskmantle Guildmage in a game of three. After its first ability has resolved, Bot2's Lightning Bolt goes to Bot2's graveyard from the
+# stack and Bot2 loses 1; the Goblin token it kills is no card (CR 111.7) and costs Bot2 nothing. Bot1 then mills itself for two: its own
+# cards make no one lose life. On the next turn the ability has run out (CR 603.7b), and Bot2's Black Lotus drains nothing.
+
+[Bot1 Deck]
+Duskmantle Guildmage
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Lightning Bolt
+Black Lotus
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Duskmantle Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Duskmantle Guildmage.Activate(Ability: Whenever a card)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Duskmantle Guildmage.Activate(Ability: Target player mills; Target: Bot1)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Graveyard.Count = 5
+[T5 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 20
