@@ -1,5 +1,5 @@
 # An Aura modifies a creature only if the creature's controller controls it (CR 700.9). Bot2 enchants Bot1's Arna Kennerüd with
-# Holy Strength (+1/+2), and on turn 3 Arna attacks unmodified: nothing triggers, and Bot2 goes from 100 (a [Life] line) to 95. On
+# Holy Strength (+1/+2), discarding a card for her ward, and on turn 3 Arna attacks unmodified: nothing triggers, and Bot2 goes from 100 (a [Life] line) to 95. On
 # turn 5 Bot1's Bonesplitter (+2/+0) is attached to Arna, so it is modified, and "each nontoken permanent attached to it" is
 # copied whoever controls it: Bot1 gets a Holy Strength token and a Bonesplitter token. Power 4 + 2 x 1 + 2 x 2 = 10: Bot2 is at
 # 85, Bot1 at 35 (lifelink).
@@ -40,6 +40,8 @@ Bot2.Pass
 Bot2.Hand.Mox Pearl.Cast
 Bot2.Battlefield.Mox Pearl.Activate
 Bot2.Hand.Holy Strength.Cast(Bot1.Battlefield.Arna Kennerüd, Skycaptain)
+Bot2.Accept
+Bot2.Choose(Island)
 Bot2.Pass
 Bot1.Pass
 [T3 Bot1.DeclareAttackers]
