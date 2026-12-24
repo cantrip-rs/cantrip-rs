@@ -3,6 +3,17 @@
 
 use cantrip_api::*;
 
+/// "With a mana ability" (CR 605.1a, 605.1b): `chars` has an activated or a triggered mana ability, printed or gained, a basic land type's
+/// own included (CR 305.6). Read off the characteristics given, so a continuous effect may ask it of what the earlier layers made (CR
+/// 613.1f). Moonsilver Key searches for an artifact card with one; Raggadragga, Goreguts Boss cares about creatures with one.
+pub fn has_a_mana_ability(cards: &CardTable, chars: &Chars) -> bool {
+    chars.abilities().any(|a| match cards.ability(a) {
+        AbilityDef::Activated(d) => d.is_mana_ability(),
+        AbilityDef::Triggered(t) => t.mana_ability,
+        _ => false,
+    })
+}
+
 /// "any color that a land an opponent controls could produce" (CR 106.7, 800.4a): capabilities through the current
 /// layers and replacement effects, irrespective of costs or tapped state; only lands of opponents still in the game. Exotic Orchard and Fellwar Stone print it.
 /// Colorless is deliberately absent from the colors returned by the rules query (CR 106.1b).
