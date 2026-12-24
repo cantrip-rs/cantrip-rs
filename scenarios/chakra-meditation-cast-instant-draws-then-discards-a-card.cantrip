@@ -1,0 +1,46 @@
+# Chakra Meditation on the battlefield (turn 1, paid with three Moxen). Turn 3: Bot1 draws Swamp, casts Lightning Bolt, and
+# the cast trigger draws a card. With no Lesson cards in the graveyard, Bot1 then discards a card: Swamp is chosen. Hand
+# before the trigger: Island, Forest, Swamp, so two cards remain. Graveyard: Lightning Bolt and Swamp.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Chakra Meditation
+Lightning Bolt
+Island
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chakra Meditation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield = Mountain; Mox Sapphire; Mox Jet; Mox Pearl; Chakra Meditation
