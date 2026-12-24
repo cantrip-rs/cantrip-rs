@@ -1,0 +1,43 @@
+# Braids's Frightful Return read ahead choosing chapter I with three players: Bot1 sacrifices its Memnite, and each opponent,
+# Bot2 and Bot3, discards a card of their own choice (CR 701.9b). Bot1 discards nothing.
+# With three players Bot1 draws on turn 1, the Plains (CR 103.8c).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Braids's Frightful Return
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Bot3 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Braids's Frightful Return.Cast
+Bot1.Number(1)
+Bot1.Choose(Memnite)
+Bot2.Choose(Forest)
+Bot3.Choose(Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Hand = Island; Island; Plains
+Bot2.Graveyard = Forest
+Bot3.Graveyard = Island

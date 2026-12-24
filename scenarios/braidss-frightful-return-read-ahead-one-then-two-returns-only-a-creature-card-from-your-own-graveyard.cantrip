@@ -1,0 +1,46 @@
+# Braids's Frightful Return, chapters I and II. Turn 1: Bot1 sacrifices its Ornithopter to chapter I and Bot2 discards Border
+# Guard. Turn 2: Bot2's Shock kills Bot1's Memnite. Turn 3, chapter II, "target creature card from your graveyard": Black Lotus
+# is no creature card and Border Guard is in Bot2's graveyard, so neither can be the target. Bot1 returns Memnite; the
+# Ornithopter stays.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Memnite
+Braids's Frightful Return
+Island
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Border Guard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Braids's Frightful Return.Cast
+Bot1.Number(1)
+Bot1.Choose(Ornithopter)
+Bot2.Choose(Border Guard)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Border Guard)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Plains; Memnite
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Graveyard = Shock; Border Guard

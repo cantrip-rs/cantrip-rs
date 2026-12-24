@@ -1,0 +1,51 @@
+# Braids's Frightful Return read ahead choosing chapter III with three players: the target opponent, Bot2, could sacrifice its
+# Ornithopter or its Memnite and chooses not to. It loses 2 life and Bot1 draws a card (CR 118.12). Bot3, not the target, loses
+# nothing. Bot1 holds three cards, the draws of turns 1 (CR 103.8c) and 4, and the one drawn now.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Braids's Frightful Return
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain
+Satyr's Cunning
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Satyr's Cunning.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Braids's Frightful Return.Cast
+Bot1.Number(3)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot2.Decline
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 20
+Bot2.Battlefield = Mountain; Satyr Token; Ornithopter; Memnite
+Bot1.Hand.Count = 6

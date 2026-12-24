@@ -1,0 +1,49 @@
+# Braids's Frightful Return read ahead choosing chapter III: "a nonland, nontoken permanent of their choice". Bot2 controls a
+# Mountain, a Satyr token, an Ornithopter and a Memnite. It chooses to sacrifice; the Mountain (a land) and the Satyr (a token)
+# can't be chosen, and it sacrifices the Memnite. Bot2 loses no life and Bot1 draws nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Braids's Frightful Return
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain
+Satyr's Cunning
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Satyr's Cunning.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Braids's Frightful Return.Cast
+Bot1.Number(3)
+Bot2.Accept
+! Bot2.Choose(Mountain)
+! Bot2.Choose(Satyr Token)
+Bot2.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Satyr's Cunning
+Bot2.Battlefield = Mountain; Satyr Token; Ornithopter
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Braids's Frightful Return
