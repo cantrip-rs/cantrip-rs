@@ -9,14 +9,6 @@ fn robot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Target artifact creature you control" (CR 115.1).
-fn artifact_creature_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::permanent(q, id) && q.controller(id) == asker.controller && {
-        let c = q.chars(id);
-        c.is(CardType::Artifact) && c.is(CardType::Creature)
-    })
-}
-
 /// "Gets +3/+0 and gains first strike and vigilance until end of turn": one instruction (CR 608.2c). Nothing happens if it is no
 /// longer a legal target (CR 608.2b).
 fn boost(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -37,7 +29,7 @@ pub static CARD: CardDef = CardDef {
             boost,
             "At the beginning of combat on your turn, target artifact creature you control gets +3/+0 and gains first strike and vigilance until end of turn.",
         )
-        .targets(&[target(artifact_creature_you_control)]),
+        .targets(&[targets::ARTIFACT_CREATURE_YOU_CONTROL]),
     ],
     ..oracle::BAXTER_STOCKMAN
 };
