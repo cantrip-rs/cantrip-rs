@@ -1,0 +1,118 @@
+# The Beast, Deathless Prince is Bot1's (cast on turn 4 with four Moxen), with its cast trigger stealing Bot2's Hill Giant until end of
+# turn. The stolen Hill Giant has menace, and it attacks Bot3, which is not its owner. Bot3 has two Grizzly Bears (cast
+# on turn 3 with Black Lotus and Forest), so it could block with both but not with one: the single block is refused (menace, CR
+# 702.111b), then Bot3 declares no blockers and takes 3 (20 -> 17). Bot3 does not own Hill Giant, so the Beast's damage trigger does not fire: The Beast stays tapped with
+# all six stun counters, and Bot1 draws nothing (library stays at 9).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Jet
+The Beast, Deathless Prince
+Swamp x13
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.The Beast, Deathless Prince.Cast
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 6
+Bot1.Attack(Hill Giant > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Block(Grizzly Bears#1 > Hill Giant)
+Bot3.Block(Count: 0)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 17
+? Bot2.Life = 20
+? Bot1.Library.Count = 9
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 6
+? Bot1.Battlefield.The Beast, Deathless Prince.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 17
+Bot1.Library.Count = 9
+Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 6

@@ -1,0 +1,127 @@
+# The Beast, Deathless Prince is Bot1's, cast on turn 4 with four Moxen (Ruby for R, three Jets for B and generic). Its cast trigger
+# asks for a target: a Mox is refused (not a creature), and Bot2's Hill Giant is chosen (Bot3's Grizzly Bears is the other legal
+# creature, so the choice is real). The trigger resolves first: Bot1 gains control of Hill Giant until end of turn, untaps it, and
+# it gains menace and haste. Then The Beast resolves and enters tapped with six stun counters. Hill Giant attacks Bot2, its owner,
+# and connects (Bot2 20 -> 17). Its owner is the damaged player, so the Beast's trigger resolves: untapping The Beast removes a
+# stun counter instead (six -> five, still tapped), and Bot1, The Beast's controller, draws one card (library 9 -> 8). On turn 5
+# Hill Giant is Bot2's again and attacks Bot1: control ended at cleanup.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Jet
+The Beast, Deathless Prince
+Swamp x13
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.The Beast, Deathless Prince.Cast
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.The Beast, Deathless Prince.Tapped = true
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 6
+? Bot1.Mana =
+Bot1.Attack(Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot1.Library.Count = 8
+? Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 5
+? Bot1.Battlefield.The Beast, Deathless Prince.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot3.Life = 20
+Bot1.Library.Count = 8
+Bot2.Library.Count = 14
+Bot1.Battlefield.The Beast, Deathless Prince.Counters.Stun = 5
