@@ -1,0 +1,8 @@
+{
+  "name": "Trygon Prime",
+  "manaCost": "{2}{G}{U}",
+  "type": "Creature — Tyranid",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Subterranean Assault — Whenever this creature attacks, put a +1/+1 counter on it and a +1/+1 counter on up to one other target attacking creature. That creature can't be blocked this turn."
+}

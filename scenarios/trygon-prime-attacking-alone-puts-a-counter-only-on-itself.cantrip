@@ -1,0 +1,34 @@
+# With no other attacking creature, "up to one other target" chooses nothing: only Trygon Prime gets its counter (CR 115.1d),
+# and the unblockable clause has no creature to apply to. Unblocked, it deals its 5 power.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Trygon Prime
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trygon Prime.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Trygon Prime > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Trygon Prime.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Trygon Prime.Power = 5
+
+[Expect]
+Bot1.Battlefield.Trygon Prime.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Trygon Prime.Power = 5
+Bot2.Life = 15
