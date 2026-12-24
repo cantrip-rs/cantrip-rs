@@ -1,0 +1,11 @@
+{
+  "name": "Willie Lumpkin, Postman",
+  "manaCost": "{W}{U}",
+  "type": "Legendary Creature — Human Citizen",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Willie Lumpkin can't be blocked.\nWhenever Willie Lumpkin deals combat damage to an opponent, you draw a card and that player may draw a card. If they do, that player can't attack you or permanents you control during their next turn.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}

@@ -1,0 +1,64 @@
+# Three players. Willie Lumpkin, Postman hits Bot2 on turn 4 and Bot2 accepts the draw. "You or permanents you control": on turn 5
+# Bot2's Memnite can attack neither Bot1, nor Bot1's planeswalker Karn, Scion of Urza, nor Invasion of Gobakhan, the battle Bot1
+# controls and Bot3 protects (CR 310.8b would let Bot2 attack it). Bot2 can still attack Bot3 (20 -> 19). Only "that player" is
+# held back: on turn 6 Bot3's Memnite attacks Bot1 (20 -> 19). Bot3's hand is all Islands, so the Siege exiles nothing from it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Willie Lumpkin, Postman
+Black Lotus
+Mox Jet
+Karn, Scion of Urza
+Invasion of Gobakhan
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Willie Lumpkin, Postman.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Karn, Scion of Urza.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Gobakhan.Cast
+Bot1.ChoosePlayer(Bot3)
+Bot1.Target(Bot3)
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Willie Lumpkin, Postman > Bot2)
+Bot2.Accept
+? Bot2.Life = 19
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+! Bot2.Attack(Memnite > Bot1.Battlefield.Karn, Scion of Urza)
+! Bot2.Attack(Memnite > Bot1.Battlefield.Invasion of Gobakhan)
+Bot2.Attack(Memnite > Bot3)
+Bot3.Block(Count: 0)
+[T5 Bot2.Main2]
+? Bot3.Life = 19
+[T6 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite > Bot1)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot3.Life = 19
