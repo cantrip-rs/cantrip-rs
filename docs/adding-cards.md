@@ -535,7 +535,8 @@ the optional cost `cantrip_mechanics::flash_cost::OPTIONAL_COST` (`OptionalCost:
 asked at sorcery speed (it may be paid anyway) and owed without asking when the spell could not be cast otherwise (CR 601.2b, 601.2f); the extra cost may be a behold as well (Molten Exhale: `OptionalCost { flash: true, ..behold::optional(behold::dragon, "Dragon") }`); a static lifting a loyalty ability's timing is `CardDef.instant_activation`
   (The Wandering Emperor), and a resolved spell's "you may activate loyalty abilities of [Jace] planeswalkers you control
   ... any time you could cast an instant" is `EffectKind::InstantLoyalty(Some(Subtype::Jace))` (Jace's Machinations; `None`
-  for every planeswalker), which changes only the timing (CR 606.3). The board is searched for these only when something is cast or activated.
+  for every planeswalker), which changes only the timing (CR 606.3); "twice this turn rather than only once" is `EffectKind::LoyaltyTwice` (Urza
+  Assembles the Titans), about the player, and two of them still allow two. The board is searched for these only when something is cast or activated.
 - **Mana**: `PlayGrant.any_type` / `CastTerms.any_type` (mana of any type pays, {C} included, CR 609.4b);
   `PlayGrant.any_color` / `CastTerms.any_color` ("as though it were mana of any color", which pays no {C}: read which the
   card says). A static ability that says so is `CardDef.spend_any_mana`, a function of the payment (`SpendingAsked`): "to cast

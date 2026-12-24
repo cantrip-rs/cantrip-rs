@@ -18,6 +18,8 @@ mod x_rules;
 #[cfg(test)]
 mod computed_x_tests;
 #[cfg(test)]
+mod loyalty_twice_tests;
+#[cfg(test)]
 mod ability_acquisition_identity_tests;
 #[cfg(test)]
 mod expend_tests;

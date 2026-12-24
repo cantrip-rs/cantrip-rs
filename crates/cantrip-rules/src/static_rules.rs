@@ -1169,6 +1169,12 @@ pub fn instant_loyalty(cx: &Cx, player: PlayerId, planeswalker: ObjectId) -> boo
     })
 }
 
+/// Whether an effect lets `player` activate the loyalty abilities of each permanent they control twice this turn rather than
+/// only once (`EffectKind::LoyaltyTwice`, CR 606.3, 611.2c). However many such effects there are, it is twice.
+pub fn loyalty_twice(cx: &Cx, player: PlayerId) -> bool {
+    cx.s().effects.iter().any(|e| e.controller == player && matches!(e.kind, EffectKind::LoyaltyTwice))
+}
+
 /// The permanents whose cards forbid activating abilities (CR 602.5): found from the board, not the card table, and empty
 /// (so unallocated) in nearly every game. Asked once per question, then `activation_barred` per ability.
 pub fn activation_forbidders(cx: &Cx) -> Vec<ObjectId> {

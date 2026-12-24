@@ -1047,6 +1047,13 @@ impl<'a> Projector<'a> {
                 ));
             }
         }
+        // "You may activate the loyalty abilities of planeswalkers you control twice this turn rather than only once" (CR 606.3):
+        // about the player too, and once however many there are, for they do not add up.
+        if let Some(e) = s.effects.iter().find(|e| e.controller == p && matches!(e.kind, EffectKind::LoyaltyTwice)) {
+            let (cap, they) = if p == self.viewer { ("You", "you") } else { ("They", "they") };
+            let when = if e.duration == Duration::EndOfTurn { "this turn" } else { "each turn" };
+            summary.pending_effects.push(format!("{cap} may activate the loyalty abilities of planeswalkers {they} control twice {when} rather than only once."));
+        }
         // "Your opponents can't cast spells from anywhere other than their hands" until a turn (CR 101.2, 611.2c): a restriction
         // on the player, on no object, so the player it stops is told where they may still cast from.
         for e in s.effects.iter() {

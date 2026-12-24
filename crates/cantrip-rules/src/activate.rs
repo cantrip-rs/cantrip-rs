@@ -450,12 +450,13 @@ pub(crate) fn activation_available<'a>(cx: &Cx, player: PlayerId, id: ObjectId, 
 }
 
 /// Whether a loyalty ability of `id` may be activated now (CR 606.3): none has been this turn, or effects have allowed
-/// more than have been. Counted in the history, where the activations and the allowances are both recorded.
+/// more than have been: twice rather than once for its controller's permanents (`static_rules::loyalty_twice`), and the
+/// additional times allowed this permanent. Those and the activations are counted in the history, where both are recorded.
 fn loyalty_available(cx: &Cx, id: ObjectId) -> bool {
     if cx.s().obj(id).loyalty_turn != cx.s().turn.number {
         return true;
     }
-    let (mut allowed, mut used) = (1usize, 0usize);
+    let (mut allowed, mut used) = (if crate::static_rules::loyalty_twice(cx, cx.s().obj(id).controller) { 2 } else { 1 }, 0usize);
     for r in cx.history().select(EventQuery::kind(EventMask::ABILITY_ACTIVATED).object(id).this_turn()) {
         if let Event::AbilityActivated { ability, .. } = r.event {
             if ability.index == EXTRA_LOYALTY_ALLOWED {

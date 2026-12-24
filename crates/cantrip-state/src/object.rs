@@ -2030,6 +2030,12 @@ pub enum EffectKind {
     /// the player and reach a planeswalker that does not exist yet, and only the core checks timing. The other cards that
     /// grant this (Teferi, Master of Time; The Wandering Emperor; the Teferi emblems) are statics: `CardDef.instant_activation`.
     InstantLoyalty(Option<Subtype>),
+    /// "You may activate the loyalty abilities of planeswalkers you control twice this turn rather than only once" (CR 606.3,
+    /// 611.2c; Urza Assembles the Titans): the effect's controller may activate loyalty abilities of each permanent they control
+    /// twice a turn. Twice is the whole number, so two such effects still allow only two. A rule about the player, so it reaches
+    /// planeswalkers that arrive later and outlives its `affected` object, which is only the source. What an effect allows one
+    /// permanent "an additional time" (`Game::allow_extra_loyalty_activations`) is counted on top.
+    LoyaltyTwice,
     /// The effect's controller has this maximum hand size, `None` for none (CR 402.2), for as long as it lasts: Spirit Water
     /// Revival's "no maximum hand size for the rest of the game" (`Duration::Indefinite`). It is ordered by its timestamp with
     /// the permanents' `PlayRule::MaximumHandSize` (CR 613.11). About the player, so it outlives its `affected` object, which
@@ -2300,6 +2306,7 @@ impl EffectKind {
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::InstantLoyalty(_)
+                | EffectKind::LoyaltyTwice
                 | EffectKind::MaximumHandSize(_)
                 | EffectKind::ExtraLandPlays(_)
                 | EffectKind::CantGainLife(_)
