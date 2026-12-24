@@ -1,0 +1,44 @@
+# Chocobo Knights: Urdnan (a 2/2 with a +1/+1 counter) attacks alone while Chocobo Knights stays home, and the attack trigger still gives Urdnan double strike, so it deals 4 (Bot2 20 -> 16).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Mox Pearl
+Urdnan, Dromoka Warrior
+Chocobo Knights
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Urdnan, Dromoka Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chocobo Knights.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Urdnan, Dromoka Warrior > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Chocobo Knights.Counters.PlusOnePlusOne = (absent)
