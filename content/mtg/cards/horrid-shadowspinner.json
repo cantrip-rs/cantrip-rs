@@ -1,0 +1,11 @@
+{
+  "name": "Horrid Shadowspinner",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Horror",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\nWhenever this creature attacks, you may draw cards equal to its power. If you do, discard that many cards.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
