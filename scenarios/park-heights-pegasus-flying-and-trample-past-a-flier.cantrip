@@ -1,0 +1,51 @@
+# Park Heights Pegasus (2/1 flying trample, {G}{W}): Bot2's Memnite has no flying and cannot block it, but Cloud Sprite (flying) can. The
+# Cloud Sprite's 1 toughness absorbs 1 of the Pegasus's 2 damage and trample sends the other 1 to Bot2 (20 -> 19). No creature entered on
+# turn 3, so the Pegasus draws nothing. Hand: 4 Islands after turn 1, +1 draw step, Island played = 4; library 13 -> 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Park Heights Pegasus
+Island x17
+
+[Bot2 Deck]
+Memnite
+Cloud Sprite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Park Heights Pegasus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cloud Sprite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Park Heights Pegasus > Bot2)
+! Bot2.Block(Memnite > Park Heights Pegasus)
+Bot2.Block(Cloud Sprite > Park Heights Pegasus)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12

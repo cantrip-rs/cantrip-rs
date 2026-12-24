@@ -1,0 +1,12 @@
+{
+  "name": "Park Heights Pegasus",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Pegasus",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying, trample\nWhenever this creature deals combat damage to a player, draw a card if you had two or more creatures enter the battlefield under your control this turn.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
