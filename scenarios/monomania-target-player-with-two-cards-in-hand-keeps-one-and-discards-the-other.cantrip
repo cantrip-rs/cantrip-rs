@@ -1,0 +1,44 @@
+# Monomania targeting its caster: Bot1 has exactly two cards in hand at resolution (Lightning Bolt and the Forest), so it must still choose one
+# and discard the other (CR 701.9a). A two-card hand is not "one card or fewer", so nothing is skipped. Black Lotus (Color: Black), Mox Jet,
+# Mox Emerald and Mox Sapphire pay {3}{B}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Monomania
+Lightning Bolt
+Forest
+Swamp x20
+[Bot2 Deck]
+Island x7
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monomania.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Lightning Bolt)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Lightning Bolt
+Bot1.Graveyard = Monomania; Forest; Black Lotus
