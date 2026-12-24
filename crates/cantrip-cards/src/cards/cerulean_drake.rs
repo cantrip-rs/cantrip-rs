@@ -12,5 +12,7 @@ fn spell_that_targets_you(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(SACRIFICE_THIS, effects::counter_first_target, "Sacrifice this creature: Counter target spell that targets you.")
         .targets(&[target(spell_that_targets_you)])],
+    // "Protection from red" (CR 702.16a): printed, so its color word is a word of its text (CR 612.2).
+    protection: ColorSet::of(Color::Red),
     ..oracle::CERULEAN_DRAKE
 };
