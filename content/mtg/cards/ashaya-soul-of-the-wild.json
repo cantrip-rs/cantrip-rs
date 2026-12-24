@@ -1,0 +1,8 @@
+{
+  "name": "Ashaya, Soul of the Wild",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Elemental",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Ashaya's power and toughness are each equal to the number of lands you control.\nNontoken creatures you control are Forest lands in addition to their other types. (They're still affected by summoning sickness.)"
+}
