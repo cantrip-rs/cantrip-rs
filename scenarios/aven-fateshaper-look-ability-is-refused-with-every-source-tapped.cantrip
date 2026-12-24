@@ -1,0 +1,58 @@
+# Aven Fateshaper: with every one of its seven sources tapped on turn 3 (they paid for the creature), "{4}{U}: Look at the top four cards..."
+# cannot be paid, so the activation is refused and nothing is put on the stack or looked at.
+
+[Bot1 Deck]
+Aven Fateshaper
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aven Fateshaper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Swamp; Plains; Mountain; Island)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Aven Fateshaper.Activate(Cost: short)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library = Swamp; Plains; Mountain; Island; Island
+Bot1.Battlefield.Aven Fateshaper.Power = 4
