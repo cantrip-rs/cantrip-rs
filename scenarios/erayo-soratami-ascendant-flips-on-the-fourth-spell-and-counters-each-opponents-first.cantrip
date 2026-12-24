@@ -1,0 +1,88 @@
+# "Whenever the fourth spell of a turn is cast, flip Erayo" counts every spell of the turn, those before Erayo was on the battlefield
+# too (CR 603.2): two Moxen's, Erayo itself and Memnite. Erayo's Essence is a legendary enchantment, blue with mana value 2 (CR
+# 710.1b-c), without flying or Erayo's trigger. Three players: it counters the first spell each opponent casts each turn, Bot2's
+# Ornithopter and Bot3's Mox on their turns and Shock on Bot1's, and neither their second nor any of Bot1's.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Erayo, Soratami Ascendant
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Mox Ruby x2
+Shock x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Erayo, Soratami Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Erayo, Soratami Ascendant.Keywords = Flying
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Erayo's Essence.Flipped = true
+? Stack.Count = 1
+? Bot1.Battlefield.Erayo's Essence.Types = Enchantment
+? Bot1.Battlefield.Erayo's Essence.Supertypes = Legendary
+? Bot1.Battlefield.Erayo's Essence.Colors = Blue
+? Bot1.Battlefield.Erayo's Essence.ManaValue = 2
+? Bot1.Battlefield.Erayo's Essence.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Graveyard = Ornithopter
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Graveyard = Mox Ruby
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Mox Ruby.Tapped = false
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Shock.Cast(Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+? Bot3.Graveyard = Shock; Mox Ruby
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite#2.Power = 1

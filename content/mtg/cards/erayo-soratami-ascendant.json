@@ -1,0 +1,16 @@
+{
+  "name": "Erayo, Soratami Ascendant",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Moonfolk Monk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever the fourth spell of a turn is cast, flip Erayo.",
+  "keywords": [
+    "Flying"
+  ],
+  "flip": {
+    "name": "Erayo's Essence",
+    "type": "Legendary Enchantment",
+    "oracleText": "Whenever an opponent casts their first spell each turn, counter that spell."
+  }
+}

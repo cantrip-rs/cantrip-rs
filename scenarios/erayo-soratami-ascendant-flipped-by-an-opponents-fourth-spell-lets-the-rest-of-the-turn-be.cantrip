@@ -1,0 +1,58 @@
+# The fourth spell of the turn may be anyone's: on Bot2's turn 2, their fourth flips Bot1's Erayo, Soratami Ascendant, and the three
+# before it don't. The spell itself resolves, and so does Bot2's fifth: their first spell that turn was cast before there was an
+# Essence, and no later one is their first (CR 603.2). Nothing more flips. On turn 4 their first is countered again.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Erayo, Soratami Ascendant
+Island x20
+
+[Bot2 Deck]
+Memnite x7
+Island
+Memnite x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Erayo, Soratami Ascendant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Erayo, Soratami Ascendant.Flipped = (absent)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Erayo's Essence.Flipped = true
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Bot2.Graveyard.Count = 0
+? Bot2.Battlefield.Count = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+
+[Expect]
+Bot2.Battlefield.Count = 5
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Erayo's Essence.Flipped = true
