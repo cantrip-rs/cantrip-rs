@@ -1,0 +1,28 @@
+# Gadwick, the Wizened ({X}{U}{U}{U}; "When Gadwick enters, draw X cards."): Bot1 plays an Island on turn 1 and casts Gadwick with
+# X = 1 (four mana: the Island's blue and Black Lotus's three). Gadwick enters and its trigger draws one card: the opening hand of
+# seven, less the Island, the Lotus and Gadwick, is four cards, so the hand is five.
+
+[Bot1 Deck]
+Black Lotus
+Gadwick, the Wizened
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gadwick, the Wizened.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gadwick, the Wizened.Tapped = false
+Bot1.Hand.Count = 5

@@ -1,0 +1,43 @@
+# Gadwick, the Wizened: "Whenever you cast a blue spell, tap target nonland permanent an opponent controls." Turn 1 Bot1 plays an
+# Island and casts Gadwick with X = 1 (Black Lotus for blue). Bot2 casts Memnite on turn 2. On turn 3 Bot1 casts Wind Dancer (blue,
+# {1}{U}); the trigger's only legal target is Bot2's Memnite (lands are not targets), which becomes tapped as it resolves (CR 603.3).
+
+[Bot1 Deck]
+Black Lotus
+Gadwick, the Wizened
+Wind Dancer
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gadwick, the Wizened.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Wind Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
