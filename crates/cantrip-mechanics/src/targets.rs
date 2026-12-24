@@ -796,6 +796,14 @@ pub const CREATURE_OF_AN_OPPONENTS_CHOICE_THEY_CONTROL: TargetSpec = target(crea
 pub const UP_TO_ONE_CREATURE_OF_EACH_OPPONENT: TargetSpec =
     target(creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
 
+/// "... that player controls" in a slot after a "target player" one (CR 115.1, 601.2c): a permanent on the battlefield controlled by the
+/// player the ability's first slot chose, and not merely by some player. Judged against that choice again as the ability resolves
+/// (CR 608.2b), even if the player has become an illegal target since. A slot's filter adds the kind of permanent. Yosei, the Morning
+/// Star and Cloak and Dagger, Entwined print it.
+pub fn controlled_by_the_first_target_player(q: &dyn Query, id: ObjectId) -> bool {
+    permanent(q, id) && q.chosen_targets().first() == Some(&Target::Player(q.controller(id)))
+}
+
 /// "With mana value X" in a target filter (CR 107.3a, 202.3): `id`'s mana value is the X announced for the spell or ability
 /// whose target is judged (`Query::announced_x`): its own X, as it is announced, as it is judged again on resolution
 /// (CR 608.2b) and as its targets change (CR 115.7), never another activation's of the same source (CR 107.3k). Before X
