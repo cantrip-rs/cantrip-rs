@@ -1,0 +1,57 @@
+# Glaze Fiend (0/1 flying, {1}{B}): +2/+2 until end of turn when another artifact you control enters. Its own entry does not pump it and
+# Bot2's Mox Emerald does not either; Bot1's Darksteel Relic on turn 3 makes it 2/3 until end of turn, and it is 0/1 on turn 5.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Glaze Fiend
+Darksteel Relic
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Glaze Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Glaze Fiend.Power = 0
+? Bot1.Battlefield.Glaze Fiend.Toughness = 1
+? Bot1.Battlefield.Glaze Fiend.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Glaze Fiend.Power = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Glaze Fiend.Power = 2
+? Bot1.Battlefield.Glaze Fiend.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Glaze Fiend.Power = 0
+Bot1.Battlefield.Glaze Fiend.Toughness = 1
+Bot1.Battlefield.Glaze Fiend.Keywords = Flying
