@@ -1,0 +1,62 @@
+# With flash, Mysterious Stranger is cast in Bot2's end step. Bot1's graveyard has Lightning Bolt and Bot2's Lightning Bolt and
+# Zuko's Offense, a sorcery. One card of each is the target, so Bot1 can't name both of Bot2's, or only its own. The fixed die picks
+# the second card exiled, Zuko's Offense, and Bot1 casts the copy at Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Mountain
+Mysterious Stranger
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Zuko's Offense
+Forest x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Zuko's Offense.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mysterious Stranger.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt; Bot2.Graveyard.Zuko's Offense)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt; Bot2.Graveyard.Zuko's Offense)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15
+Exile = Lightning Bolt; Zuko's Offense
+Bot2.Graveyard = Lightning Bolt
