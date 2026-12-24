@@ -1,0 +1,43 @@
+# Skywing Aven's discard-a-card return is paid by its stolen controller Bot2, who discards the Island from its hand. The Aven returns to
+# its owner Bot1's hand, not Bot2's (CR 108.3, 602.2b, 701.9). Bot1 casts it on turn 1 with three Moxen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Skywing Aven
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skywing Aven.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Skywing Aven)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Skywing Aven.Activate
+Bot2.Choose(Island)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Skywing Aven.Power = 2
+Bot1.Battlefield.Skywing Aven = (absent)
+Bot2.Battlefield.Skywing Aven = (absent)
