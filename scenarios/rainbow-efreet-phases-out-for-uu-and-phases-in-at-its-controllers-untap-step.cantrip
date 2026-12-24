@@ -1,0 +1,81 @@
+# {U}{U}: This creature phases out. Rainbow Efreet is cast on turn 7 with four Islands ({3}{U}). With every Island tapped that
+# turn, the {U}{U} ability is refused (Mana: short). On turn 9 the Efreet attacks over Bot2's Savannah Lions, which cannot block
+# a flyer (refused), so 3 damage goes through (20 to 17). Then in the second main phase Bot1 pays {U}{U} from two Islands
+# (CR 602.2b) and the Efreet phases out (CR 702.26b). It is treated as not existing through Bot2's turn 10 and phases in before
+# Bot1 untaps during turn 11 (CR 502.1, 702.26b).
+
+[Bot1 Deck]
+Rainbow Efreet
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Rainbow Efreet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Island; Island; Island; Rainbow Efreet
+! Bot1.Battlefield.Rainbow Efreet.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Rainbow Efreet > Bot2)
+! Bot2.Block(Savannah Lions > Rainbow Efreet)
+[Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Rainbow Efreet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Rainbow Efreet
+[T10 Bot2.Main1]
+? Bot1.PhasedOut = Rainbow Efreet
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+? Bot1.PhasedOut.Count = 0
+
+[Expect]
+Turn = 11
+ActivePlayer = Bot1
+Bot1.PhasedOut.Count = 0
