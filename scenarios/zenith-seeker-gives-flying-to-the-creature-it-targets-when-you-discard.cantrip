@@ -1,0 +1,72 @@
+# Zenith Seeker (2/2 flying, {3}{U}): "Whenever you cycle or discard a card, target creature gains flying until end of turn"
+# (CR 603.2, 611.2a, 702.29d). Turn 3: Black Lotus (blue) and an Island pay for the Seeker. Turn 5: Faithless Looting makes Bot1
+# discard two cards, one trigger each; each trigger targets Bot2's Savannah Lions (not flying), and the Lions lose flying at cleanup.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Zenith Seeker
+Faithless Looting
+Mountain
+Mountain
+Island
+Island
+Island
+Mountain
+Island x30
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zenith Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zenith Seeker.Keywords = Flying
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Mountain)
+Bot1.Target(Savannah Lions)
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Keywords = Flying
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Savannah Lions.Toughness = 1
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)
