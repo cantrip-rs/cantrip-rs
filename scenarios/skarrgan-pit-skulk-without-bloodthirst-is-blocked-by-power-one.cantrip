@@ -1,0 +1,42 @@
+# Only an opponent's damage counts (CR 702.54a): Bot1 was dealt 2 by its own Shock, and Skarrgan Pit-Skulk enters as a
+# 1/1. Ornithopter, 0/2, can't block it; Memnite, whose power 1 is not less than the Skulk's, can.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Shock
+Skarrgan Pit-Skulk
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skarrgan Pit-Skulk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skarrgan Pit-Skulk.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Skarrgan Pit-Skulk.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Skarrgan Pit-Skulk > Bot2)
+! Bot2.Block(Ornithopter > Skarrgan Pit-Skulk)
+Bot2.Block(Memnite > Skarrgan Pit-Skulk)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Skarrgan Pit-Skulk; Shock
+Bot2.Graveyard = Memnite

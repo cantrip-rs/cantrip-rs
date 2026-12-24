@@ -1,0 +1,8 @@
+{
+  "name": "Skarrgan Pit-Skulk",
+  "manaCost": "{G}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)\nCreatures with power less than this creature's power can't block it."
+}

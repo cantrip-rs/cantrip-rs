@@ -1,0 +1,48 @@
+# Bloodthirst counts damage from any source (CR 702.54a): Bot2's own Ancient Tomb deals it 2 damage in response, and
+# Skarrgan Pit-Skulk enters as a 2/2. Creatures with power less than its own can't block it (CR 509.1b): Memnite, 1/1,
+# can't, and Grizzly Bears, 2/2, can.
+
+[Bot1 Deck]
+Mox Emerald
+Island
+Skarrgan Pit-Skulk
+Island x14
+
+[Bot2 Deck]
+Ancient Tomb
+Gleemox x2
+Memnite
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ancient Tomb.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skarrgan Pit-Skulk.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Bot2.Life = 20
+Bot2.Battlefield.Ancient Tomb.Activate
+? Bot2.Life = 18
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Skarrgan Pit-Skulk.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Skarrgan Pit-Skulk > Bot2)
+! Bot2.Block(Memnite > Skarrgan Pit-Skulk)
+Bot2.Block(Grizzly Bears > Skarrgan Pit-Skulk)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Skarrgan Pit-Skulk
+Bot2.Graveyard = Grizzly Bears
