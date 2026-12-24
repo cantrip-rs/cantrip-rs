@@ -1,0 +1,65 @@
+# Abuna's Chant entwined (CR 702.42a): {3}{W} plus {2}, the whole pool of six. One mode alone is refused. Both modes happen in order (CR
+# 702.42b): Bot1 gains 5 life, and Yoked Ox (0/4) gets a shield of 5. Bot2's first Lightning Bolt is prevented whole (CR 615.7) and leaves 2
+# of the shield, so 1 of the second Bolt's 3 damage is dealt: 5 of 6 are prevented, and the Ox survives with 1 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Yoked Ox
+Plains
+Abuna's Chant
+Plains
+Island x25
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Abuna's Chant.Cast
+Bot1.Modes(Entwine {2})
+! Bot1.Modes(1)
+Bot1.Modes(1; 2)
+Bot1.Target(Yoked Ox)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Yoked Ox)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 25
+Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

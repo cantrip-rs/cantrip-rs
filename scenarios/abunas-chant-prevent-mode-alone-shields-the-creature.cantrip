@@ -1,0 +1,48 @@
+# Abuna's Chant, second mode alone (CR 700.2, 615.7): on turn 2, in response to Bot2's Lightning Bolt aimed at Bot1's Memnite, Bot1 pays {3}{W}
+# with Mox Pearl and Black Lotus (both untouched on turn 1). The shield of 5 resolves first, so the Bolt's 3 is prevented in full and Memnite
+# survives (2 of the shield remain). Bot1 gains no life: its mode was not chosen.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Memnite
+Plains
+Abuna's Chant
+Plains
+Island x25
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x25
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Abuna's Chant.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Lightning Bolt
+Prevented = 3 Lightning Bolt > Memnite by Abuna's Chant
