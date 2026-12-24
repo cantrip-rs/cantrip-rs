@@ -1,0 +1,53 @@
+# Skarrgan Firebird, bloodthirst 3 (CR 702.54a) and flying: cast after Shock dealt 2 damage to Bot2, it enters as a 6/6,
+# and on turn 3 Bot2's Grizzly Bears can't block it, while Bot2's Ornithopter, which flies, may.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Shock
+Skarrgan Firebird
+Island x14
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skarrgan Firebird.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skarrgan Firebird.Counters.PlusOnePlusOne = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Skarrgan Firebird > Bot2)
+! Bot2.Block(Grizzly Bears > Skarrgan Firebird)
+Bot2.Block(Ornithopter > Skarrgan Firebird)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Skarrgan Firebird.Power = 6
+Bot1.Battlefield.Skarrgan Firebird.Toughness = 6
