@@ -2182,6 +2182,11 @@ pub enum EffectKind {
     /// apart as it is paid. It is for one spell: the first spell whose payment could not have been made without it uses it up.
     /// About the player, so it reaches spells cast later and outlives its `affected` object, which is only the source.
     ManaCostRuleForOneSpell { card: CardId, index: u8 },
+    /// "[This player] skips their next [untap step / combat phase]" (CR 500.11, 614.10): a replacement effect of the next one
+    /// that would begin, this turn's included, used up by the one it skips. Two of them skip two (CR 614.10a), and one that
+    /// something else already skips leaves it waiting. About the player, so it outlives its `affected` object, which is only
+    /// the source.
+    SkipNext { player: PlayerId, part: SkippedPart },
     /// "[This player] skips their next turn" (CR 500.11, 614.10): a replacement effect of the beginning of that player's
     /// next turn, used up by the turn it skips. "Skips their next N turns" is N of them, each waiting for the first turn
     /// the ones before it have not skipped (CR 614.10a). About the player, so it outlives its `affected` object, which is
@@ -2314,6 +2319,7 @@ impl EffectKind {
                 | EffectKind::PlayerSpecialAction { .. }
                 | EffectKind::NextSpellCantBeCountered
                 | EffectKind::ManaCostRuleForOneSpell { .. }
+                | EffectKind::SkipNext { .. }
                 | EffectKind::SkipNextTurn(_)
                 | EffectKind::ControlNext { window: ControlWindow::Turn { .. } | ControlWindow::CombatPhase, .. }
                 | EffectKind::ControlsPlayer(_)
@@ -2354,6 +2360,15 @@ pub enum Shield {
     /// once that event has been dealt; later damage is dealt normally. Damage it prevents none of (damage that can't be
     /// prevented, CR 615.12; damage another effect has prevented in full first, CR 616.1f) does not use it up (CR 609.7b).
     NextTime,
+}
+
+/// The part of a turn a player is made to skip the next one of (`EffectKind::SkipNext`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum SkippedPart {
+    /// "Skip your next untap step": the whole step, phasing and the day/night check with it (CR 502).
+    UntapStep,
+    /// "Skips their next combat phase": one combat phase, of the ordinary one and any additional ones the next to begin.
+    CombatPhase,
 }
 
 /// What a waiting player-control effect (`EffectKind::ControlNext`) controls the player for, once it begins (CR 724.1).

@@ -661,6 +661,11 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         // The first step of a combat phase that is not skipped begins it (CR 507.1, 724.1b): the player is controlled during it
         // from here, its beginning-of-combat triggers included. A control made once it has begun waits for the next one.
         if turn.step().phase() == Phase::Combat && !turn.combat_began {
+            // CR 500.11, 614.10: skipped, the phase never begins, and the game goes on to the phase after it.
+            if skips_next(cx, active, SkippedPart::CombatPhase) {
+                cx.st().update_turn(|t| t.combat_ending = true);
+                return Ok(Flow::Done);
+            }
             cx.st().update_turn(|t| t.combat_began = true);
             take_controlled_combat(cx, active);
         }
@@ -670,7 +675,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         Step::Untap => {
             if turn.phase_additional {
                 // Another beginning phase has the same skip rules and step deadlines, without beginning another turn.
-                if crate::static_rules::skips_step(cx, active, Step::Untap) { return Ok(Flow::Done); }
+                if skips_untap_step(cx, active) { return Ok(Flow::Done); }
                 crate::settle::expire_step_deadlines(cx, Step::Untap);
                 crate::phasing::untap_step(cx, active);
                 crate::day_night::check_untap_step(cx)?;
@@ -734,7 +739,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             cx.record(Event::TurnBegan { player: active, extra: turn.extra != 0, untapped_lands });
             // The turn begins even when its first step is skipped (CR 500.11, 614.10a).
             // Turn-bound durations ended above; skipped untap-step deadlines, phasing, day/night, exert and untaps wait.
-            if crate::static_rules::skips_step(cx, active, Step::Untap) {
+            if skips_untap_step(cx, active) {
                 return Ok(Flow::Done);
             }
             crate::settle::expire_step_deadlines(cx, Step::Untap);
@@ -810,6 +815,21 @@ fn take_controlled_combat(cx: &mut Cx, player: PlayerId) {
     let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller(PlayerId(i as u8))).collect();
     take_controlled(cx, player, |w| w == ControlWindow::CombatPhase, Duration::EndOfCombat);
     ops::record_player_control(cx, &controllers);
+}
+
+/// Whether the player skips the untap step about to begin (CR 500.11, 614.10): by a static ability, which leaves an effect
+/// that would skip their next one waiting (CR 614.10a), or by the oldest such effect, used up by it.
+fn skips_untap_step(cx: &mut Cx, player: PlayerId) -> bool {
+    crate::static_rules::skips_step(cx, player, Step::Untap) || skips_next(cx, player, SkippedPart::UntapStep)
+}
+
+/// Whether an effect has the player skip the `part` of a turn about to begin (`EffectKind::SkipNext`, CR 614.10): the oldest
+/// one does, and is used up; the others wait for the next (CR 614.10a).
+fn skips_next(cx: &mut Cx, player: PlayerId, part: SkippedPart) -> bool {
+    let Some(at) = cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNext { player, part }) else { return false };
+    let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
+    cx.st().effects_keep(&keep);
+    true
 }
 
 /// Uses up every effect waiting to control `player` for a window `of` accepts, each whose controller is still in the game

@@ -1,0 +1,112 @@
+//! "[Player] skips their next combat phase" and "skips their next untap step" (CR 500.11, 614.10): each effect skips one, the
+//! next that would begin and is not skipped already (CR 614.10a), never one that has begun. Over test
+//! cards.
+
+use crate::{Game, Setup};
+use cantrip_api::*;
+
+const P0: PlayerId = PlayerId(0);
+const P1: PlayerId = PlayerId(1);
+
+static FILLER: CardDef = CardDef { name: "Skip Next Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
+static BEAR: CardDef = CardDef { name: "Skip Next Test Bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+
+/// "At the beginning of `STEP` of turn `TURN`", the first such step of it.
+fn begins<const TURN: u32, const STEP: u8>(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    let turn = q.state().turn;
+    match event {
+        Event::StepBegan { step } if *step as u8 == STEP && turn.number == TURN => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+fn the_second_player_skips_their_next_combat_phase(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.skip_next(item, P1, SkippedPart::CombatPhase);
+    Ok(())
+}
+
+static LATE_SKIP: CardDef = CardDef {
+    name: "Skip Next Test Late Skip",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(when(EventMask::STEP_BEGAN, begins::<2, { Step::BeginCombat as u8 }>), the_second_player_skips_their_next_combat_phase, "Skip.")],
+    ..CardDef::BLANK
+};
+
+/// Runs the game, passing and declaring nothing, until `stop` is true of the game as a question is asked.
+fn until(g: &mut Game, stop: impl Fn(&Game) -> bool) {
+    for _ in 0..600 {
+        g.run();
+        if stop(g) {
+            return;
+        }
+        let request = g.pending().cloned().expect("a question");
+        let answer = match &request.kind {
+            RequestKind::Priority { .. } => Answer::Pass,
+            RequestKind::DeclareAttackers { .. } => Answer::Attack(Vec::new()),
+            RequestKind::DeclareBlockers { .. } => Answer::Block(Vec::new()),
+            RequestKind::DiscardToHandSize { count, hand } => Answer::Cards(hand.iter().copied().take(*count as usize).collect()),
+            other => panic!("unexpected question {other:?}"),
+        };
+        g.answer(request.id, request.player, answer).unwrap();
+    }
+    panic!("the game never came there");
+}
+
+/// Until the first question of `step` in turn `number`.
+fn until_step(g: &mut Game, number: u32, step: Step) {
+    until(g, |g| g.state.turn.number == number && g.state.turn.step() == step);
+}
+
+/// A game of two about to begin with P0's turn 1, `held` on the battlefield under P1's control.
+fn game(held: &'static CardDef) -> (Game, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP])));
+    let deck = vec![table.id_of(&FILLER); 40];
+    let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
+    g.verify = true;
+    let id = g.state.push_obj(Obj::new(table.id_of(held), P1, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    (g, id)
+}
+
+fn skip_next(g: &mut Game, player: PlayerId, part: SkippedPart) {
+    let source = g.state.zone(Zone::BATTLEFIELD)[0];
+    let timestamp = g.state.timestamp();
+    let kind = EffectKind::SkipNext { player, part };
+    g.state.effect_push(ContinuousEffect { source, controller: P0, timestamp, affected: source, kind, duration: Duration::Indefinite, words: Words::NONE });
+}
+
+/// The turns a step was begun in, by the event log.
+fn turns_with(g: &Game, wanted: Step) -> Vec<u32> {
+    g.log.iter().filter(|r| matches!(r.event, Event::StepBegan { step } if step == wanted)).map(|r| r.turn).collect()
+}
+
+#[test]
+fn two_skips_of_the_next_combat_phase_skip_two_of_that_player() {
+    let (mut g, _) = game(&BEAR);
+    skip_next(&mut g, P1, SkippedPart::CombatPhase);
+    skip_next(&mut g, P1, SkippedPart::CombatPhase);
+    until_step(&mut g, 6, Step::PostcombatMain);
+    for step in [Step::BeginCombat, Step::EndOfCombat] {
+        assert_eq!(turns_with(&g, step), vec![1, 3, 5, 6], "P1's turns 2 and 4 have no combat phase");
+    }
+    assert!(g.state.effects.is_empty(), "both are used up");
+}
+
+#[test]
+fn a_combat_phase_that_has_begun_is_not_the_next_one() {
+    let (mut g, _) = game(&LATE_SKIP);
+    until_step(&mut g, 4, Step::PostcombatMain);
+    assert_eq!(turns_with(&g, Step::EndOfCombat), vec![1, 2, 3]);
+}
+
+#[test]
+fn a_skip_of_the_next_untap_step_skips_one_of_that_player() {
+    let (mut g, bear) = game(&BEAR);
+    skip_next(&mut g, P1, SkippedPart::UntapStep);
+    g.state.update_obj(bear, |o| o.tapped = true);
+    until_step(&mut g, 3, Step::PrecombatMain);
+    assert!(g.state.obj(bear).tapped, "the untap step of turn 2 was skipped");
+    assert!(g.state.effects.is_empty(), "and the skip is used up");
+    until_step(&mut g, 4, Step::Upkeep);
+    assert!(!g.state.obj(bear).tapped);
+}

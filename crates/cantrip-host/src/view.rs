@@ -821,6 +821,15 @@ impl<'a> Projector<'a> {
             let lands = if extra_lands == 1 { "an additional land".to_string() } else { format!("{extra_lands} additional lands") };
             summary.pending_effects.push(format!("{who} may play {lands} this turn."));
         }
+        // "Skips their next untap step", "skips their next combat phase" (CR 500.11, 614.10): one effect for each still to skip.
+        for (part, name) in [(SkippedPart::UntapStep, "untap step"), (SkippedPart::CombatPhase, "combat phase")] {
+            let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNext { player: p, part }).count();
+            if skips > 0 {
+                let (who, whose) = if p == self.viewer { ("You", "your") } else { ("They", "their") };
+                let parts = if skips == 1 { name.to_string() } else { format!("{skips} {name}s") };
+                summary.pending_effects.push(format!("{who} skip {whose} next {parts}."));
+            }
+        }
         // "Target opponent skips their next X turns" (CR 500.11, 614.10): one effect for each turn still to skip, about the
         // player and on no object.
         let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNextTurn(p)).count();
