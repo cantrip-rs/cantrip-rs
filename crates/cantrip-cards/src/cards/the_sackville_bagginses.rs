@@ -15,13 +15,6 @@ fn sacrifice_for_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     effects::draw_cards_and_create_treasures::<1, 1>(g, item)
 }
 
-/// "Whenever you sacrifice a token" (CR 701.21a): a token of yours moved from the battlefield by a sacrifice, judged as it
-/// was when it left.
-fn you_sacrifice_a_token(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let sacrificed = triggers::sacrificed_by(q, me.controller, event)?;
-    if q.obj(sacrificed).token { Fired::PLAIN } else { None }
-}
-
 /// "Target opponent loses 1 life." (CR 119.3.) A target that is gone loses nothing (CR 608.2b).
 fn opponent_loses_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(opponent) = targets::player(g, item, 0) {
@@ -33,7 +26,7 @@ fn opponent_loses_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::THIS_ENTERS, sacrifice_for_a_card, "When The Sackville-Bagginses enter, you may sacrifice another creature or artifact. If you do, draw a card and create a Treasure token."),
-        triggered(when_asked(EventMask::ZONE_CHANGE, you_sacrifice_a_token), opponent_loses_a_life, "Whenever you sacrifice a token, target opponent loses 1 life.")
+        triggered(triggers::YOU_SACRIFICE_A_TOKEN, opponent_loses_a_life, "Whenever you sacrifice a token, target opponent loses 1 life.")
             .targets(&[targets::OPPONENT]),
     ],
     ..oracle::THE_SACKVILLE_BAGGINSES

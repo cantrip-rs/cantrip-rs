@@ -1029,6 +1029,16 @@ pub fn you_sacrifice_a_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Op
 
 pub const YOU_SACRIFICE_A_PERMANENT: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_a_permanent);
 
+/// "Whenever you sacrifice a token" (CR 701.21a, 603.10a): a token of yours that a sacrifice moved from the battlefield, read as it
+/// was when it left, so a Treasure sacrificed as a cost counts. One trigger for each token, however many are sacrificed together
+/// (CR 603.2c). Burdened Aerialist and The Sackville-Bagginses print it.
+pub fn you_sacrifice_a_token(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let sacrificed = sacrificed_by(q, me.controller, event)?;
+    if q.obj(sacrificed).token { Fired::PLAIN } else { None }
+}
+
+pub const YOU_SACRIFICE_A_TOKEN: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_a_token);
+
 /// "Whenever you sacrifice another permanent" (CR 701.21a, 603.10a): `you_sacrifice_a_permanent` without the source itself, which
 /// sacrificed alongside others still sees them. Pirate Peddlers and Vito, Fanatic of Aclazotz print it.
 pub fn you_sacrifice_another_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
