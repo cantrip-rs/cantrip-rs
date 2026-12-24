@@ -1,0 +1,88 @@
+# Wayta, Trainer Prodigy: on turn 4 two Fungusaurs of Bot1's each block a Memnite and are dealt 1 at the same time. Each
+# one's trigger happens an additional time: four abilities, and each Fungusaur gets two +1/+1 counters. Bot2's own
+# Fungusaur, dealt 1 by Wayta's block, triggers once.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Wayta, Trainer Prodigy
+Black Lotus
+Fungusaur
+Fungusaur
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Memnite
+Fungusaur
+Black Lotus
+Mox Emerald
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wayta, Trainer Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fungusaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Fungusaur.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fungusaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Fungusaur > Bot1)
+Bot1.Block(Fungusaur#1 > Memnite#1; Fungusaur#2 > Memnite#2; Wayta, Trainer Prodigy > Fungusaur)
+Bot1.Triggers(Fungusaur; Fungusaur; Fungusaur; Fungusaur)
+? Stack.Count = 5
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Fungusaur#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Fungusaur#2.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Fungusaur.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Memnite; Memnite; Black Lotus
