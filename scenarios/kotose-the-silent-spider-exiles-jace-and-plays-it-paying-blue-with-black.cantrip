@@ -1,0 +1,61 @@
+# Kotose, the Silent Spider: "For as long as you control Kotose, you may play one of the exiled cards, and you may spend mana as
+# though it were mana of any color to cast it." (CR 609.4b). Bot2 discards one of its two copies of Jace, the Mind Sculptor on
+# turn 2. Bot1 targets it on turn 3, and the search takes the other from Bot2's hand, so both are exiled. On turn 5 Bot1 casts
+# one Jace ({2}{U}{U}) with four black mana: the blue pips are paid with black, which only the any-color permission allows. The
+# other Jace, exiled with it, is refused from then on.
+
+[Bot1 Deck]
+Gleemox x7
+Kotose, the Silent Spider
+Swamp x20
+
+[Bot2 Deck]
+Jace, the Mind Sculptor
+Jace, the Mind Sculptor
+Forest x28
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Cleanup]
+Bot2.Discard(Jace, the Mind Sculptor)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kotose, the Silent Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot2.Hand.Jace, the Mind Sculptor)
+? Exile.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Exile.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Jace, the Mind Sculptor.Cast
+? Exile.Count = 1
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Kotose, the Silent Spider.Power = 4

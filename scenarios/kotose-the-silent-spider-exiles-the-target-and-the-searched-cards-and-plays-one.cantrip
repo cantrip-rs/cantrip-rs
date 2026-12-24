@@ -1,0 +1,71 @@
+# Kotose, the Silent Spider: "When Kotose enters, exile target card other than a basic land card from an opponent's graveyard.
+# Search that player's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then
+# that player shuffles. For as long as you control Kotose, you may play one of the exiled cards." Bot2 discards an Ornithopter
+# on its turns 2 and 4 and an Island on its turns 6 and 8, so two Ornithopters and two Islands sit in its graveyard, and three
+# Ornithopters are in its hand. Bot1 targets one Ornithopter in the graveyard, then takes one more from Bot2's hand; the other
+# two stay there. Bot1 casts one of the two exiled cards; the other is then refused, though it costs {0}.
+
+[Bot1 Deck]
+Kotose, the Silent Spider
+Island
+Swamp
+Swamp
+Island
+Swamp
+Island
+Swamp x10
+Island x5
+
+[Bot2 Deck]
+Ornithopter x5
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Cleanup]
+Bot2.Discard(Island)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Cleanup]
+Bot2.Discard(Island)
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kotose, the Silent Spider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot2.Hand.Ornithopter)
+? Exile.Count = 2
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Exile.Count = 1
+Bot2.Graveyard = Island; Island; Ornithopter
+Bot2.Shuffles = 1
+Bot1.Battlefield.Kotose, the Silent Spider.Power = 4

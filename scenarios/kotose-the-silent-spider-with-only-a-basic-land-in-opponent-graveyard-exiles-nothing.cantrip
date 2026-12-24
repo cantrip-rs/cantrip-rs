@@ -1,0 +1,63 @@
+# Kotose, the Silent Spider {3}{U}{B}: "When Kotose enters, exile target card other than a basic land card from an opponent's graveyard."
+# Bot2's graveyard holds only basic Islands (discarded on its turns 2, 4, 6 and 8), and a basic land card is not a legal target. So
+# Kotose's trigger has no target and is not put on the stack: nothing is exiled, nothing is searched, Bot2 does not shuffle, and
+# nothing is granted to play.
+
+[Bot1 Deck]
+Kotose, the Silent Spider
+Island
+Swamp
+Swamp
+Island
+Swamp
+Island
+Swamp x10
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Cleanup]
+Bot2.Discard(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Cleanup]
+Bot2.Discard(Island)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Cleanup]
+Bot2.Discard(Island)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Cleanup]
+Bot2.Discard(Island)
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kotose, the Silent Spider.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Island; Island; Island; Island
+Bot2.Shuffles = 0
+Bot1.Battlefield.Kotose, the Silent Spider.Power = 4
