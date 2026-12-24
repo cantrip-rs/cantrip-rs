@@ -1,0 +1,55 @@
+# Shuri, the Black Panther: "draw a card if you control three or more artifacts" is a condition of the resolving ability (CR
+# 608.2c). Turn 1 Bot1 casts three Moxes (artifacts) and then Shuri on the two of them that make green and white. On turn 3 Shuri
+# attacks alone with three artifacts in play: one card is drawn, and with fewer than six nothing is pumped. Shuri's lifelink returns
+# its two damage: Bot1 goes to 22 and Bot2 to 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Shuri, the Black Panther
+Sol Ring
+Ornithopter
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shuri, the Black Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shuri, the Black Panther > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Shuri, the Black Panther.Power = 2
