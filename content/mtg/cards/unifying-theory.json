@@ -1,0 +1,6 @@
+{
+  "name": "Unifying Theory",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player casts a spell, that player may pay {2}. If the player does, they draw a card."
+}
