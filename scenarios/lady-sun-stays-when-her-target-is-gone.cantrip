@@ -1,0 +1,38 @@
+# Lady Sun returns Bot2's Memnite on turn 3, and Bot2 kills that Memnite with Shock in response: the only target is illegal, so the
+# whole ability doesn't resolve and Lady Sun stays on the battlefield, tapped (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Lady Sun
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lady Sun.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lady Sun.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Shock
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Lady Sun
+Bot1.Battlefield.Lady Sun.Tapped = true
