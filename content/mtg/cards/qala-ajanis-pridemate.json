@@ -1,0 +1,8 @@
+{
+  "name": "Qala, Ajani's Pridemate",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Cat Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever Qala attacks, other attacking creatures you control get +X/+0 until end of turn, where X is the number of counters on Qala.\nWhenever you gain life, put a +1/+1 counter on Qala.\n{3}{W}: You gain 1 life."
+}
