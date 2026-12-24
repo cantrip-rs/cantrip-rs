@@ -1,0 +1,49 @@
+# Each "up to one target creature" is chosen on its own (CR 115.3), so one creature may be both, and a restriction wins over a
+# requirement (CR 509.1b, 509.1c). In turn 3 Bot1 names Memnite twice: it can't block Boros Battleshaper, Phyrexian Walker may, and
+# Bot2 may also block with nothing, which lets 5 damage through. In turn 5 Bot1 names Memnite alone, for the second part of the ability only:
+# Bot2 has the Walker block.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x2
+Boros Battleshaper
+Island x16
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boros Battleshaper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Memnite)
+Bot1.Target(Memnite)
+Bot1.Attack(Boros Battleshaper > Bot2)
+? Turn = 3
+! Bot2.Block(Memnite > Boros Battleshaper)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.BeginCombat]
+Bot1.Target()
+Bot1.Target(Memnite)
+Bot1.Attack(Boros Battleshaper > Bot2)
+? Turn = 5
+! Bot2.Block(Memnite > Boros Battleshaper)
+Bot2.Block(Phyrexian Walker > Boros Battleshaper)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker
+Bot2.Life = 15

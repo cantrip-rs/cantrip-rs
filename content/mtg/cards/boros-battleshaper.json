@@ -1,0 +1,8 @@
+{
+  "name": "Boros Battleshaper",
+  "manaCost": "{5}{R}{W}",
+  "type": "Creature — Minotaur Soldier",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "At the beginning of each combat, up to one target creature attacks or blocks this combat if able and up to one target creature can't attack or block this combat."
+}
