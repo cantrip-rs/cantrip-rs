@@ -1,0 +1,29 @@
+# Ranger-Captain of Eos's enters trigger: Bot1 accepts the search. Sol Ring (mana value 1, no creature) and Grizzly
+# Bears (mana value 2) are refused; Elvish Mystic, a creature card with mana value 1, goes to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Ranger-Captain of Eos
+Island x5
+Sol Ring
+Grizzly Bears
+Elvish Mystic
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ranger-Captain of Eos.Cast
+Bot1.Accept
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Elvish Mystic)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Island; Elvish Mystic
+Bot1.Library.Count = 10
