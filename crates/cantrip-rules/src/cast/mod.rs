@@ -209,7 +209,7 @@ pub(crate) fn cast(
     // 721.3b).
     let inset = whole.inset_face(way);
     let granted = by.way;
-    // Cast as its back face (CR 712.6a) or transformed (CR 712.8a, 702.146a), it is that face and nothing else on the stack.
+    // Cast as its back face (CR 712.6a) or transformed or converted (CR 712.8a, 702.146a, 702.162a), it is that face and nothing else on the stack.
     let back = back_face_of(whole, way);
     // Cast bestowed (CR 702.103b), it is an Aura spell and nothing else on the stack.
     let bestow = if way == WAY_BESTOW { whole.bestow } else { None };

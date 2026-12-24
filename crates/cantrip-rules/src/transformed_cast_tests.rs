@@ -1,6 +1,6 @@
 //! A card cast transformed as an effect resolves (CR 608.2g, 712.8a) is judged as its back face alone, a "cast this spell
 //! only ..." restriction of that face among it (CR 601.3), over test cards: no printed double-faced card in the engine has
-//! a back face with such a restriction. So is one cast for its own disturb (CR 702.146a).
+//! a back face with such a restriction. So is one cast for its own disturb (CR 702.146a) or More Than Meets the Eye (CR 702.162a).
 
 use crate::actions::{priority_options, stack_item};
 use crate::cast::ways::could_cast_transformed_during_resolution;
@@ -323,4 +323,99 @@ fn a_disturbed_spell_is_its_back_face_on_the_stack() {
     assert!(game.state.obj(spell).transformed);
     let q: &dyn Query = &game;
     assert_eq!((q.chars(spell).name, q.chars(spell).power, q.mana_value(spell)), (HEAVY_BACK.name, Some(6), 4));
+}
+
+/// The cards cast converted for their own More Than Meets the Eye cost, {0} here (CR 702.162a): a creature of mana value 4 with an
+/// artifact that is no creature behind it, and one whose back face may be cast only at more than 10 life.
+static MEETS_THE_EYE: &[WayDef] = &[cantrip_api::way(Cost::mana(ManaCost::ZERO), ZoneKind::Hand, "More Than Meets the Eye {0}").kind(WayKind::MoreThanMeetsTheEye)];
+static CAR: CardDef = CardDef { name: "Converted Cast Test Car", has_cost: false, types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
+static ROBOT: CardDef = CardDef { name: "Converted Cast Test Robot", ways: MEETS_THE_EYE, back: Some(&CAR), ..HEAVY_FRONT };
+static LIMITED: CardDef = CardDef { name: "Converted Cast Test Racer", ways: MEETS_THE_EYE, ..FRONT };
+
+fn creature_spell(q: &dyn Query, _: &Asker, card: ObjectId) -> bool {
+    q.chars(card).is(CardType::Creature)
+}
+fn noncreature_spell(q: &dyn Query, _: &Asker, card: ObjectId) -> bool {
+    !q.chars(card).is(CardType::Creature)
+}
+/// "You may cast creature spells from the top of your library" and "you may cast noncreature spells" from there.
+static CREATURES: CardDef = CardDef { name: "Converted Cast Test Horde", types: TypeSet::of(&[CardType::Enchantment]), play_rules: &[PlayRule::LibraryTopSpells(creature_spell, None)], ..CardDef::BLANK };
+static NONCREATURES: CardDef = CardDef { name: "Converted Cast Test Library", types: TypeSet::of(&[CardType::Enchantment]), play_rules: &[PlayRule::LibraryTopSpells(noncreature_spell, None)], ..CardDef::BLANK };
+
+/// Your card `def` in `zone` in your main phase, with `other` on the battlefield under `whose` control.
+fn convert_game(def: &'static CardDef, zone: Zone, other: Option<(&'static CardDef, PlayerId)>) -> (Game, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&ROBOT, &CAR, &LIMITED, &BACK, &WARDEN, &CREATURES, &NONCREATURES])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let mut put = |def: &'static CardDef, owner: PlayerId, zone: Zone| {
+        let id = game.state.push_obj(Obj::new(table.id_of(def), owner, zone));
+        game.state.zone_push(zone, id);
+        id
+    };
+    let card = put(def, YOU, zone);
+    if let Some((def, whose)) = other {
+        put(def, whose, Zone::BATTLEFIELD);
+    }
+    game.state.see_statics();
+    game.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    game.state.add_mana(YOU, Mana::C, 4, card, None, Default::default(), false);
+    game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Priority));
+    (game, card)
+}
+
+/// The ways `card` is offered to be cast with priority: 0 for its mana cost, 1 converted.
+fn casts_offered(game: &mut Game, card: ObjectId) -> Vec<u8> {
+    let mut ways: Vec<u8> =
+        priority_options(&mut cx(game), YOU).iter().filter(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)).map(|o| o.index).collect();
+    ways.sort_unstable();
+    ways
+}
+
+/// CR 702.162a: an alternative cost, from the hand and not by itself from another zone, which it gives no permission to cast from.
+#[test]
+fn more_than_meets_the_eye_is_a_cost_and_no_permission() {
+    let (mut game, card) = convert_game(&ROBOT, Zone::hand(YOU), None);
+    assert_eq!(casts_offered(&mut game, card), [0, 1]);
+    for zone in [Zone::graveyard(YOU), Zone::exile(YOU), Zone::library(YOU)] {
+        let (mut game, card) = convert_game(&ROBOT, zone, None);
+        assert_eq!(casts_offered(&mut game, card), [], "{zone:?}");
+    }
+}
+
+/// CR 712.8c, 601.3e: a permission to cast creature spells casts the creature the front face is and not the artifact behind it; one to
+/// cast noncreature spells casts the card converted alone.
+#[test]
+fn a_permission_is_judged_by_the_back_face_of_a_card_cast_converted() {
+    let (mut game, card) = convert_game(&ROBOT, Zone::library(YOU), Some((&CREATURES, YOU)));
+    assert_eq!(casts_offered(&mut game, card), [0]);
+    let (mut game, card) = convert_game(&ROBOT, Zone::library(YOU), Some((&NONCREATURES, YOU)));
+    assert_eq!(casts_offered(&mut game, card), [1]);
+}
+
+/// CR 712.8c-d, 202.3b: the back face's restriction holds for the card cast converted alone, and a ban on mana value 3 or greater reads
+/// the front face's 4 for both.
+#[test]
+fn a_converted_cast_is_judged_by_its_back_face_with_the_front_faces_mana_value() {
+    let (mut game, card) = convert_game(&LIMITED, Zone::hand(YOU), None);
+    assert_eq!(casts_offered(&mut game, card), [0, 1]);
+    game.state.update_player(YOU, |p| p.life = 5);
+    assert_eq!(casts_offered(&mut game, card), [0]);
+    let (mut game, card) = convert_game(&ROBOT, Zone::hand(YOU), Some((&WARDEN, PlayerId(1))));
+    assert_eq!(casts_offered(&mut game, card), []);
+}
+
+/// CR 712.8a, 202.3b: on the stack the spell is its back face, with the front face's mana value.
+#[test]
+fn a_spell_cast_converted_is_its_back_face_on_the_stack() {
+    let (mut game, card) = convert_game(&ROBOT, Zone::hand(YOU), None);
+    let cx_ = &mut cx(&mut game);
+    let (terms, by) = crate::cast::ways::Way::named(&*cx_, cx_.cards(), YOU, card, 1, None, None).expect("the way").made_by(&*cx_, cx_.cards());
+    assert!(crate::cast::cast(cx_, YOU, card, 1, &[], terms, by, false).is_ok(), "nothing is asked");
+    let spell = game.state.stack.last().expect("the spell").object;
+    assert!(game.state.obj(spell).transformed);
+    let q: &dyn Query = &game;
+    assert_eq!((q.chars(spell).name, q.chars(spell).types, q.mana_value(spell)), (CAR.name, CAR.types, 4));
 }

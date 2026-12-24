@@ -205,3 +205,62 @@ fn an_ability_that_asks_stops_the_run_before_the_transformation_completes() {
     assert_eq!(ops::transform(&mut cx, asker, None), Err(Stop::Suspend));
     assert_eq!(transformed_events(&cx, asker), 0);
 }
+
+fn converted_events(cx: &Cx, id: ObjectId) -> usize {
+    cx.g.log.iter().filter(|r| r.event == Event::Converted { object: id }).count()
+}
+
+/// CR 701.28a, 701.27i: converting turns the permanent over as transforming does - the "as this transforms" ability of the face now up
+/// applies and its timestamp is new (CR 613.7g) - but it converted and did not transform (CR 701.28b).
+#[test]
+fn converting_turns_it_over_and_records_a_conversion() {
+    let mut game = game();
+    let soldier = put(&mut game, &FRONT, Zone::BATTLEFIELD);
+    let before = game.state.obj(soldier).timestamp;
+    let mut cx = cx(&mut game);
+    assert_eq!(ops::convert(&mut cx, soldier), Ok(true));
+    assert!(cx.s().obj(soldier).transformed && cx.s().obj(soldier).timestamp > before);
+    assert_eq!(emblems(&cx), [("Transform Test Back Emblem", YOU)]);
+    assert_eq!((converted_events(&cx, soldier), transformed_events(&cx, soldier)), (1, 0));
+}
+
+/// CR 701.27g, 701.28f: "if the permanent has already transformed or converted, an instruction to do either is ignored", in both orders,
+/// and "if you do" is told so.
+#[test]
+fn either_of_the_two_since_the_ability_stops_the_other() {
+    for convert_first in [true, false] {
+        let mut game = game();
+        let soldier = put(&mut game, &FRONT, Zone::BATTLEFIELD);
+        let ability = AbilityRef { card: game.cards.id_of(&FRONT), index: 0 };
+        let mut item = crate::actions::stack_item(StackKind::Triggered, soldier, ability, YOU, &[]);
+        item.since = game.log.len() as u32;
+        game.state.stack_push(item);
+        let serial = game.state.stack.last().expect("the ability").serial;
+        game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Resolve { serial }));
+        let mut cx = Cx { frame: 0, ..cx(&mut game) };
+        if convert_first {
+            assert_eq!(ops::convert(&mut cx, soldier), Ok(true));
+            ops::transform(&mut cx, soldier, None).unwrap();
+        } else {
+            ops::transform(&mut cx, soldier, None).unwrap();
+            assert_eq!(ops::convert(&mut cx, soldier), Ok(false));
+        }
+        assert_eq!(ops::convert(&mut cx, soldier), Ok(false));
+        assert!(cx.s().obj(soldier).transformed);
+        assert_eq!(converted_events(&cx, soldier) + transformed_events(&cx, soldier), 1);
+    }
+}
+
+/// CR 701.28g, 702.145b: a daybound permanent can't transform, so it can't convert; and one that is no double-faced card can do
+/// neither (CR 701.28d).
+#[test]
+fn what_cannot_transform_cannot_convert() {
+    for def in [&DAY_FRONT, &HUMBLER] {
+        let mut game = game();
+        let permanent = put(&mut game, def, Zone::BATTLEFIELD);
+        let mut cx = cx(&mut game);
+        assert_eq!(ops::convert(&mut cx, permanent), Ok(false), "{}", def.name);
+        assert!(!cx.s().obj(permanent).transformed);
+        assert_eq!(converted_events(&cx, permanent), 0);
+    }
+}

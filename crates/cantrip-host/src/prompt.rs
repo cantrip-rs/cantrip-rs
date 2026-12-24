@@ -303,13 +303,14 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
             let granted_face = (o.granted_by.is_some() || o.paid_by.is_some())
                 .then(|| cast_face_of(game, src, o.index))
                 .filter(|&face| !std::ptr::eq(face, def));
-            // Cast transformed by its own disturb (CR 702.146a, 712.8a), it is its back face, for the cost the way names.
-            let disturb = o.index.checked_sub(1).and_then(|n| def.ways.get(n as usize)).filter(|w| w.kind == WayKind::Disturb);
-            let disturbed = disturb.map(|_| cast_face_of(game, src, o.index));
-            if let Some(face) = granted_face.or(inset).or(disturbed) {
+            // Cast transformed or converted by a way of its own (CR 702.146a, 702.162a, 712.8a), it is its back face, for the
+            // cost the way names.
+            let turned = o.index.checked_sub(1).and_then(|n| def.ways.get(n as usize)).filter(|w| w.kind.casts_back_face());
+            let turned_face = turned.map(|_| cast_face_of(game, src, o.index));
+            if let Some(face) = granted_face.or(inset).or(turned_face) {
                 m.spell_name = face.name.to_string();
             }
-            if let Some(way) = disturb {
+            if let Some(way) = turned {
                 m.cost_text = way.cost.mana.to_string();
             }
             if let Some(face) = inset {
@@ -377,7 +378,7 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
             m.tapped_after_mana = way.is_some_and(|c| c.parts.iter().any(|p| p.rule.does.chooses_permanents() && p.rule.does.tapped));
             // What it costs as data, for the client's own look: the least total, the parts of the cost it is cast for (an
             // alternative cost another object gives, a granted way, its own way) and of its additional cost (CR 601.2f).
-            let parts: Vec<Cost> = alternative.map(|(paid, _)| paid).or(way).into_iter().chain(disturbed.unwrap_or(def).additional_cost).collect();
+            let parts: Vec<Cost> = alternative.map(|(paid, _)| paid).or(way).into_iter().chain(turned_face.unwrap_or(def).additional_cost).collect();
             let least = if costs.for_life.is_some() { ManaCost::ZERO } else { least_total(&costs.each).unwrap_or(total) };
             m.cost = cost_view(&least, &parts);
             // Paid in life rather than its mana cost (CR 118.9, 119.4: Inside Information, Bolas's Citadel): the life is the

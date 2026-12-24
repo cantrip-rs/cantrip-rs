@@ -1463,7 +1463,12 @@ own, which its pending trigger and stack item carry; the resolving item's source
 stops it. An ability of another object and a spell are not stopped, and a permanent that left and came back is a new
 object the instruction never finds (CR 400.7). Aang, at the Crossroads's delayed ability (its 2025-10-02 ruling), the
 activated transforms of the Incubator token, Ulvenwald Oddity, Aang, Swift Savior, Norman Osborn and Temple of the
-Dead, and Dowsing Device's and Cecil, Dark Knight's triggered ones are what it governs. Nothing in content converts (CR 701.28), so no convert event is recorded.
+Dead, and Dowsing Device's and Cecil, Dark Knight's triggered ones are what it governs.
+
+An instruction to convert (CR 701.28) is `ops::convert` (`Game::convert`), which answers whether it did. It is the same
+procedure (`turn_over_as_told`, `turn_over_recording`) with the same limits - either action since the ability was put onto
+the stack stops the other (701.27g, 701.28f), and a permanent that can't transform can't convert (701.28g) - and records
+`Event::Converted` instead. The event shares `EventMask::TRANSFORMED`, since "transforms into" triggers on both (701.27f).
 
 "As this [permanent] transforms (into [this face]), ..." is `CardDef::as_transforms` (`AsTransforms`, CR 701.27i: an ability
 the permanent would have after it transforms "is applied while that permanent is transforming ..., not afterward"). It is

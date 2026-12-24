@@ -1824,6 +1824,11 @@ pub trait Game: Query {
     /// nothing if the permanent has transformed since the ability was put on the stack, or since a delayed ability was
     /// created (CR 701.27g, `StackItem::since`).
     fn transform_by(&mut self, permanent: ObjectId, item: &StackItem) -> Result<(), Suspend>;
+    /// Converts a permanent (CR 701.28a): the other face is up, by the rules `transform` follows, but it converted and did not
+    /// transform (CR 701.28b, `Event::Converted`). As the resolving ability of the permanent itself, it does nothing if the
+    /// permanent has converted or transformed since the ability was put on the stack, or since a delayed ability was created
+    /// (CR 701.28f). Whether it converted: "convert it. If you do, ..." asks it.
+    fn convert(&mut self, permanent: ObjectId) -> Result<bool, Suspend>;
     /// Creates `count` tokens that are copies of a permanent (CR 707.2, 111.1), all at once, under `controller`.
     fn create_token_copies(&mut self, of: ObjectId, controller: PlayerId, count: u32) -> Result<Vec<ObjectId>, Suspend>;
     /// Creates `count` tokens that are copies of these copiable values (CR 707.2, 111.1), the exceptions the effect

@@ -497,6 +497,9 @@ pub enum Event {
     PlayerCountersPut { player: PlayerId, kind: PlayerCounter, amount: u32, total: u32, by: PlayerId },
     /// A permanent transformed (CR 701.27a): its other face is up now.
     Transformed { object: ObjectId },
+    /// A permanent converted (CR 701.28a): its other face is up now. What "transforms into" a face triggers on it too (CR
+    /// 701.27f), so it shares transforming's bit (`EventMask::CONVERTED`).
+    Converted { object: ObjectId },
     /// `player` gave a gift (CR 702.174c) to `to`: an instant or sorcery spell they control whose gift cost was paid
     /// resolved, or the gift triggered ability of a permanent they control resolved.
     GaveGift { player: PlayerId, to: PlayerId, gift: Gift },
@@ -1015,7 +1018,8 @@ impl Event {
             Event::ClassLevel { object: o, .. }
             | Event::CountersPut { object: o, .. }
             | Event::CountersRemoved { object: o, .. }
-            | Event::Transformed { object: o } => o == object,
+            | Event::Transformed { object: o }
+            | Event::Converted { object: o } => o == object,
             Event::Tapped { permanent, .. }
             | Event::Untapped { permanent }
             | Event::Exerted { permanent, .. }
@@ -1198,6 +1202,9 @@ impl EventMask {
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
     /// A permanent phased in (CR 702.26c): what "when [it] phases in" triggers on.
     pub const PHASED_IN: EventMask = EventMask(1 << 88);
+    /// A permanent converted (CR 701.28a), sharing transforming's bit: "transforms into" listens for both (CR 701.27f), and what
+    /// listens for one alone tells them apart by the event.
+    pub const CONVERTED: EventMask = EventMask::TRANSFORMED;
 
     /// An event's kind as the history files it: every event has one. `of` is what triggers listen for, which leaves
     /// out the records no ability triggers on.
@@ -1285,6 +1292,7 @@ impl EventMask {
             Event::CountersPut { .. } | Event::CountersRemoved { .. } => EventMask::COUNTERS,
             Event::PlayerCountersPut { .. } => EventMask::PLAYER_COUNTERS,
             Event::Transformed { .. } => EventMask::TRANSFORMED,
+            Event::Converted { .. } => EventMask::CONVERTED,
             Event::Mutated { .. } => EventMask::MUTATED,
             Event::Melded { .. } => EventMask::MELDED,
             Event::Unattached { .. } => EventMask::UNATTACHED,
