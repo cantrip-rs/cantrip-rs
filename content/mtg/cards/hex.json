@@ -1,0 +1,6 @@
+{
+  "name": "Hex",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy six target creatures."
+}
