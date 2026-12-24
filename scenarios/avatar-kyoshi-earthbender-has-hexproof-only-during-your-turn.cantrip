@@ -1,0 +1,60 @@
+# "During your turn, Avatar Kyoshi has hexproof." On turn 3, Bot1's turn, Bot2's Swords to Plowshares cannot target Kyoshi. On turn 4,
+# Bot2's turn, Kyoshi has no hexproof and Bot2 exiles it with Swords (it is Bot2's spell, so the Swords goes to Bot2's graveyard).
+
+[Bot1 Deck]
+Avatar Kyoshi, Earthbender
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Forest
+Forest
+Island x15
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Avatar Kyoshi, Earthbender.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Avatar Kyoshi, Earthbender.Keywords = Hexproof
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Avatar Kyoshi, Earthbender)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Avatar Kyoshi, Earthbender.Keywords = (absent)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Avatar Kyoshi, Earthbender)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Avatar Kyoshi, Earthbender
+Bot2.Graveyard = Swords to Plowshares

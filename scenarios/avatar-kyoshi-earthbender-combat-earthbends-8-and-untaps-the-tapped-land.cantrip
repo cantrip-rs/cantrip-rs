@@ -1,0 +1,66 @@
+# "At the beginning of combat on your turn, earthbend 8, then untap that land." Bot1 casts Avatar Kyoshi on turn 3 for eight mana
+# (Black Lotus, two Forests, Mox Pearl, Mox Sapphire, Sol Ring). On turn 5 Bot1 taps Forest#2 for mana in its precombat main phase,
+# so it is tapped at the beginning of combat. The trigger targets Forest#2: it becomes a 0/0 haste land creature with eight +1/+1
+# counters (8/8) and is then untapped, so it attacks beside Kyoshi (6) for 14 total: Bot2 goes from 20 to 6.
+
+[Bot1 Deck]
+Avatar Kyoshi, Earthbender
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Forest
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Avatar Kyoshi, Earthbender.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Avatar Kyoshi, Earthbender.Power = 6
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Battlefield.Forest#2.Tapped = true
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Forest#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest#2.Power = 8
+Bot1.Attack(Avatar Kyoshi, Earthbender; Forest#2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Battlefield.Forest#2.Types = Land; Creature
+Bot1.Battlefield.Forest#2.Power = 8
+Bot1.Battlefield.Forest#2.Toughness = 8
+Bot1.Battlefield.Forest#2.Counters.PlusOnePlusOne = 8
+Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Battlefield.Avatar Kyoshi, Earthbender.Tapped = true
