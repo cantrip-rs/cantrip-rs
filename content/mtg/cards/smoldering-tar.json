@@ -1,0 +1,6 @@
+{
+  "name": "Smoldering Tar",
+  "manaCost": "{2}{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, target player loses 1 life.\nSacrifice this enchantment: It deals 4 damage to target creature. Activate only as a sorcery."
+}
