@@ -1,0 +1,8 @@
+{
+  "name": "Chocobo Knights",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you attack, creatures you control with counters on them gain double strike until end of turn."
+}
