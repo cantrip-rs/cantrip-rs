@@ -1,0 +1,50 @@
+# Runic Repetition (CR 115.1): its target is an exiled card with flashback you own. Bot1's exiled Lightning Bolt (cast on turn 1,
+# then exiled from its graveyard by Tormod's Crypt) has no flashback, so Runic Repetition is refused naming it; the Bolt stays exiled
+# and Bot1 has the three mana (Island and two Moxen) to pay for Runic Repetition, so the refusal is about the target.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Mox Sapphire
+Mox Sapphire
+Island
+Tormod's Crypt
+Runic Repetition
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Hand.Runic Repetition.Cast(Bot1.Exile.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt; Tormod's Crypt
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Hand.Count = 2
