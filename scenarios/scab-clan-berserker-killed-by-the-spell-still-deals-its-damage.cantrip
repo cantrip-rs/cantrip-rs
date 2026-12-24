@@ -1,0 +1,52 @@
+# The renowned Berserker's trigger resolves before the spell that caused it. On turn 2 Bot2 casts Lightning Bolt at the 3/3
+# Berserker (2 damage to Bot2), and with that trigger on the stack a second Bolt, whose own trigger also resolves first. The
+# second Bolt kills the Berserker, and the first trigger still deals its 2: the Berserker was renowned as it last was on the
+# battlefield (CR 603.4, 608.2h, 113.7a).
+
+[Bot1 Deck]
+Black Lotus
+Scab-Clan Berserker
+Mountain x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scab-Clan Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Scab-Clan Berserker > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Life = 18
+Bot2.Hand.Lightning Bolt.Cast(Scab-Clan Berserker)
+? Stack.Count = 2
+Bot2.Hand.Lightning Bolt.Cast(Scab-Clan Berserker)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Scab-Clan Berserker; Black Lotus
+? Bot2.Life = 16
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 14

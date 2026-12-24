@@ -1,0 +1,48 @@
+# "If this creature is renowned" is asked as the spell is cast (CR 603.4). On turn 1 Scab-Clan Berserker does not attack, so
+# on turn 2 Bot2's Mox Jet triggers nothing. On turn 3 the Berserker deals combat damage; with its renown trigger on the stack
+# it is not renowned yet, so Bot2's Lightning Bolt at Bot1 triggers nothing either. Once it is renowned, Bot2's Mox Ruby on
+# turn 4 costs Bot2 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Scab-Clan Berserker
+Mountain x18
+
+[Bot2 Deck]
+Mountain
+Mox Jet
+Lightning Bolt
+Mox Ruby
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scab-Clan Berserker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Attack(Scab-Clan Berserker > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+[T3 Bot1.Main2]
+? Bot1.Life = 17
+? Bot2.Life = 18
+? Bot1.Battlefield.Scab-Clan Berserker.Renowned = true
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot2.Life = 16
