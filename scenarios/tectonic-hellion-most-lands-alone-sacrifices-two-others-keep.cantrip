@@ -1,0 +1,55 @@
+# Tectonic Hellion (8/5 haste, {5}{R}{R}): on turn 3 Bot1 has two Mountains and Bot2 one Forest, so Bot1 alone controls the most
+# lands. Its attack trigger makes Bot1 sacrifice its two Mountains and Bot2 sacrifice nothing (Bot2's one Forest is not the most).
+# Bot1 pays for the Hellion with Black Lotus, which is sacrificed as it is activated. The Hellion's 8 combat damage reaches Bot2.
+
+[Bot1 Deck]
+Tectonic Hellion
+Mountain
+Mountain
+Sol Ring
+Black Lotus
+Mox Jet
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Tectonic Hellion.Cast
+Bot1.Attack(Tectonic Hellion > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield = Mox Jet; Mox Ruby; Sol Ring; Tectonic Hellion
+Bot2.Battlefield = Forest
+Bot1.Graveyard.Count = 3

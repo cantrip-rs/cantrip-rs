@@ -1,0 +1,81 @@
+# Tectonic Hellion in a three-player game. On turn 7 Bot1 and Bot3 each control two lands and are tied for the most; Bot2 controls one
+# Forest and is not among them, so it sacrifices nothing. Bot1 and Bot3 each sacrifice both of their lands. Bot2 takes the Hellion's 8.
+
+[Bot1 Deck]
+Tectonic Hellion
+Mountain
+Mountain
+Sol Ring
+Black Lotus
+Mox Jet
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Tectonic Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Tectonic Hellion > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot3.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Ruby; Sol Ring; Tectonic Hellion
+Bot2.Battlefield = Forest
+Bot3.Battlefield.Count = 0
