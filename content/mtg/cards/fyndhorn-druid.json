@@ -1,0 +1,8 @@
+{
+  "name": "Fyndhorn Druid",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, if it was blocked this turn, you gain 4 life."
+}

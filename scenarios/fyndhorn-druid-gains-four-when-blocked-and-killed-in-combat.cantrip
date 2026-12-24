@@ -1,0 +1,77 @@
+# Fyndhorn Druid is blocked by Goblin Piker on turn 7 and both die in combat damage; "it was blocked this turn" holds after combat, so
+# its controller gains 4 life (CR 603.4, 509.1h, 119.3). Bot1 goes from 20 to 24; Bot2 takes no damage.
+
+[Bot1 Deck]
+Forest
+Forest
+Fyndhorn Druid
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Goblin Piker
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fyndhorn Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Fyndhorn Druid > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Goblin Piker > Fyndhorn Druid)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Graveyard = Fyndhorn Druid
+Bot2.Graveyard = Goblin Piker
