@@ -3002,10 +3002,17 @@ pub fn put_onto_battlefield_as(
 /// copy of a card, or two cards that are no pair stay where they are (CR 701.42b-c), as do the two where a static ability
 /// keeps the permanent from entering (CR 101.2). The melded permanent, if they melded.
 pub fn meld(cx: &mut Cx, first: ObjectId, second: ObjectId, controller: PlayerId) -> R<Option<ObjectId>> {
-    cx.one_event(|cx| meld_as_one_event(cx, first, second, controller))
+    cx.one_event(|cx| meld_as_one_event(cx, first, second, controller, None))
 }
 
-fn meld_as_one_event(cx: &mut Cx, first: ObjectId, second: ObjectId, controller: PlayerId) -> R<Option<ObjectId>> {
+/// `meld`, the melded permanent entering tapped and attacking `defender` (CR 508.4, 110.5b): "It enters tapped and
+/// attacking" (Mishra, Claimed by Gix). Outside combat, or with nothing to attack (`Target::None`), it is only tapped.
+pub fn meld_attacking(cx: &mut Cx, first: ObjectId, second: ObjectId, controller: PlayerId, defender: Target) -> R<Option<ObjectId>> {
+    cx.one_event(|cx| meld_as_one_event(cx, first, second, controller, Some(defender)))
+}
+
+/// `attacking`: what the melded permanent enters tapped and attacking, if it enters so.
+fn meld_as_one_event(cx: &mut Cx, first: ObjectId, second: ObjectId, controller: PlayerId, attacking: Option<Target>) -> R<Option<ObjectId>> {
     if first == second || !live(cx.s(), first) || !live(cx.s(), second) {
         return Ok(None);
     }
@@ -3017,9 +3024,9 @@ fn meld_as_one_event(cx: &mut Cx, first: ObjectId, second: ObjectId, controller:
     if crate::static_rules::cant_enter(cx, first) {
         return Ok(None);
     }
-    let mut entering = Entering { copy: Some(Copiable::of(into)), melded: Some(second), ..Entering::new(first, controller) };
+    let mut entering = Entering { copy: Some(Copiable::of(into)), melded: Some(second), tapped: attacking.is_some(), ..Entering::new(first, controller) };
     cx.working_out(|cx| prepare_entry(cx, &mut entering))?;
-    let entered = move_together(cx, &[Moving { entering: Some(entering), ..Moving::to(first, Zone::BATTLEFIELD) }], ZoneReason::Other);
+    let entered = move_together(cx, &[Moving { entering: Some(entering), attacking, ..Moving::to(first, Zone::BATTLEFIELD) }], ZoneReason::Other);
     Ok(entered.first().copied().filter(|&id| cx.s().obj(id).zone.is(ZoneKind::Battlefield) && cx.s().merge_of(id).is_some()))
 }
 

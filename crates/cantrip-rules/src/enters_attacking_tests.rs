@@ -173,3 +173,46 @@ fn a_departed_arriving_attacker_retains_its_defender_but_the_new_object_does_not
     assert_eq!(game.defending_player(made), Some(THEM), "the original incarnation retains the combat relationship");
     assert_eq!(game.defending_player(exiled), None, "a new zone incarnation has never attacked");
 }
+
+static HALF: CardDef = CardDef { name: "Attacking Entry Test Half", meld: Some(Meld { with: "Attacking Entry Test Other Half", into: &WHOLE }), ..FOOTMAN };
+static OTHER_HALF: CardDef = CardDef { name: "Attacking Entry Test Other Half", meld: Some(Meld { with: "Attacking Entry Test Half", into: &WHOLE }), ..FOOTMAN };
+static WHOLE: CardDef = CardDef { name: "Attacking Entry Test Whole", power: Some(9), toughness: Some(9), ..FOOTMAN };
+
+/// The two halves in exile in player 0's declare attackers step.
+fn halves() -> (Game, ObjectId, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FOOTMAN, &HALF, &OTHER_HALF])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(); 2], ..Default::default() });
+    game.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::DeclareAttackers);
+        t.attacked = true;
+    });
+    let first = put(&mut game, table, &HALF, Zone::exile(YOU), YOU);
+    let second = put(&mut game, table, &OTHER_HALF, Zone::exile(YOU), YOU);
+    (game, first, second)
+}
+
+/// CR 701.42a, 508.4: "meld them into [this]. It enters tapped and attacking": one permanent, attacking what was chosen, and
+/// never declared as an attacker.
+#[test]
+fn a_permanent_melded_attacking_enters_tapped_and_attacking_undeclared() {
+    let (mut game, first, second) = halves();
+    let whole = ops::meld_attacking(&mut cx(&mut game), first, second, YOU, Target::Player(THEM)).unwrap().expect("they meld");
+    assert_eq!(game.chars(whole).name, "Attacking Entry Test Whole");
+    assert!(game.state.obj(whole).tapped);
+    let attacked: Vec<(ObjectId, Target)> = game.state.attackers.iter().map(|a| (a.id, a.target)).collect();
+    assert_eq!(attacked, vec![(whole, Target::Player(THEM))]);
+    assert!(!game.history().all().iter().any(|r| matches!(r.event, Event::Attacks { .. })), "no attack was declared");
+}
+
+/// CR 508.4: with nothing it can attack it is only tapped, and a meld that says nothing of attacking is neither.
+#[test]
+fn a_permanent_melded_with_nothing_to_attack_is_tapped_and_a_plain_meld_is_untapped() {
+    let (mut game, first, second) = halves();
+    let whole = ops::meld_attacking(&mut cx(&mut game), first, second, YOU, Target::None).unwrap().expect("they meld");
+    assert!(game.state.obj(whole).tapped && game.state.attackers.is_empty());
+    let (mut game, first, second) = halves();
+    let whole = ops::meld(&mut cx(&mut game), first, second, YOU).unwrap().expect("they meld");
+    assert!(!game.state.obj(whole).tapped && game.state.attackers.is_empty());
+}

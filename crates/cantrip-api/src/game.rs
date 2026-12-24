@@ -1763,6 +1763,10 @@ pub trait Game: Query {
     /// can't be melded - a token, a copy of a card, two cards that are no pair - stay where they are (CR 701.42b-c). The
     /// melded permanent, if they melded.
     fn meld(&mut self, first: ObjectId, second: ObjectId, controller: PlayerId) -> Result<Option<ObjectId>, Suspend>;
+    /// `meld`, the melded permanent entering tapped and attacking `defender` (CR 508.4, 110.5b), never declared as an attacker:
+    /// "meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking" (Mishra, Claimed by Gix), whose controller has
+    /// chosen what it attacks. Outside combat, or with nothing to attack (`Target::None`), it is only tapped.
+    fn meld_attacking(&mut self, first: ObjectId, second: ObjectId, controller: PlayerId, defender: Target) -> Result<Option<ObjectId>, Suspend>;
     /// Transforms a permanent (CR 701.27a): the other face is up. It stays the same object (CR 712.15). Nothing if it is not
     /// a double-faced permanent on the battlefield (CR 701.27d). The face it turns over to applies its "as this transforms"
     /// ability as it does (CR 701.27i, `CardDef::as_transforms`), which may ask a question.

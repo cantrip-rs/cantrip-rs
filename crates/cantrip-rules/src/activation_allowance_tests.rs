@@ -1,7 +1,8 @@
 //! CR 602.5b-c, 702.142a-b, 702.193a: an `ActivationAllowance` lets a class of activated abilities be activated more times
 //! than its keyword's limit. Birgi, God of Storytelling's "Creatures you control can boast twice during each of your turns
 //! rather than once" and Wonder Man, Hollywood Hero's "Each power-up ability of permanents you control can be activated an
-//! additional time", on test-only cards.
+//! additional time", on test-only cards; and CR 606.3: Urza, Planeswalker's "You may activate the loyalty abilities of Urza twice
+//! each turn rather than only once", for all the loyalty abilities of a permanent together.
 use super::*;
 use crate::actions::priority_options;
 use crate::Game as RulesGame;
@@ -68,9 +69,18 @@ static WONDER: CardDef = CardDef {
     activation_allowances: &[ActivationAllowance { abilities: LimitedAbilities::PowerUp, times: ActivationTimes::Additional(1), applies: yours }],
     ..CardDef::BLANK
 };
+/// "You may activate the loyalty abilities of [this] twice each turn rather than only once": as Urza, Planeswalker has it.
+static WALKER: CardDef = CardDef {
+    name: "Loyalty allowance probe",
+    types: TypeSet::of(&[CardType::Planeswalker]),
+    abilities: &[ability(loyalty(1), nothing, "+1: Nothing."), ability(loyalty(0), nothing, "0: Nothing.")],
+    activation_allowances: &[ActivationAllowance { abilities: LimitedAbilities::Loyalty, times: ActivationTimes::RatherThanOnce(2), applies: |_, me, permanent| permanent == me.source }],
+    ..CardDef::BLANK
+};
+static PLAIN_WALKER: CardDef = CardDef { name: "Plain walker probe", activation_allowances: &[], ..WALKER };
 fn board(active: PlayerId) -> RulesGame {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    let cards = TABLE.get_or_init(|| CardTable::new([&BIRGI, &BOASTER, &TWO_BOASTS, &ONCE_EACH_TURN, &POWER_UP, &POWER_UP_CREATURE, &WONDER]));
+    let cards = TABLE.get_or_init(|| CardTable::new([&BIRGI, &BOASTER, &TWO_BOASTS, &ONCE_EACH_TURN, &POWER_UP, &POWER_UP_CREATURE, &WONDER, &WALKER, &PLAIN_WALKER]));
     let deck = vec![cards.id_of(&POWER_UP); 20];
     let mut g = RulesGame::new(cards, &crate::Setup { decks: vec![deck; 2], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -274,4 +284,46 @@ fn an_allowance_reaches_only_its_own_class() {
     put(&mut g, &BIRGI, YOU);
     let powered = put(&mut g, &POWER_UP_CREATURE, YOU);
     assert_eq!(boasts(&mut g, YOU, powered), 1, "a boast allowance is not one for power-up (CR 702.193a)");
+}
+
+/// Activates the `index`th loyalty ability of `walker` if it is offered (whether it was), and takes it off the stack so that the
+/// next may be activated.
+fn uses(g: &mut RulesGame, walker: ObjectId, index: u8) -> bool {
+    let used = activate_nth(g, YOU, walker, index);
+    while g.state.stack_pop().is_some() {}
+    used
+}
+fn walker(g: &mut RulesGame, def: &'static CardDef) -> ObjectId {
+    let id = put(g, def, YOU);
+    crate::counters::put(&mut cx(g), id, CounterKind::Loyalty, 5, YOU, crate::counters::How::Effect);
+    id
+}
+
+#[test]
+fn loyalty_abilities_are_activated_twice_a_turn_the_same_one_or_two_and_not_a_third_time() {
+    for (first, second) in [(0, 0), (0, 1)] {
+        let mut g = board(YOU);
+        let walker = walker(&mut g, &WALKER);
+        assert!(uses(&mut g, walker, first));
+        assert!(uses(&mut g, walker, second), "twice each turn");
+        assert!(!uses(&mut g, walker, 0) && !uses(&mut g, walker, 1), "never a third time, whichever it is");
+    }
+}
+
+#[test]
+fn another_planeswalkers_loyalty_abilities_are_activated_once() {
+    let mut g = board(YOU);
+    walker(&mut g, &WALKER);
+    let plain = walker(&mut g, &PLAIN_WALKER);
+    assert!(uses(&mut g, plain, 0));
+    assert!(!uses(&mut g, plain, 1), "\"the loyalty abilities of [this]\"");
+}
+
+#[test]
+fn an_additional_loyalty_activation_adds_to_twice() {
+    let mut g = board(YOU);
+    let first = walker(&mut g, &WALKER);
+    cx(&mut g).allow_extra_loyalty_activations(first, 1);
+    assert!(uses(&mut g, first, 0) && uses(&mut g, first, 0) && uses(&mut g, first, 0), "twice, and once more");
+    assert!(!uses(&mut g, first, 0));
 }

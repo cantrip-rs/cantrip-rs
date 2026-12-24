@@ -452,6 +452,7 @@ pub(crate) fn activation_available<'a>(cx: &Cx, player: PlayerId, id: ObjectId, 
 /// Whether a loyalty ability of `id` may be activated now (CR 606.3): none has been this turn, or effects have allowed
 /// more than have been. Counted in the history, where the activations and the allowances are both recorded.
 fn loyalty_available(cx: &Cx, id: ObjectId) -> bool {
+    let mut additional = 0usize;
     if cx.s().obj(id).loyalty_turn != cx.s().turn.number {
         return true;
     }
@@ -460,12 +461,15 @@ fn loyalty_available(cx: &Cx, id: ObjectId) -> bool {
         if let Event::AbilityActivated { ability, .. } = r.event {
             if ability.index == EXTRA_LOYALTY_ALLOWED {
                 allowed += 1;
+                additional += 1;
             } else if matches!(cx.cards().ability(ability), AbilityDef::Activated(d) if d.cost.is_loyalty()) {
                 used += 1;
             }
         }
     }
-    used < allowed
+    // What a static ability allows (`LimitedAbilities::Loyalty`: "twice each turn rather than only once") is asked of the
+    // battlefield, and only once the others are used up; the additional times of resolved abilities are added to it.
+    used < allowed || used < static_rules::loyalty_activations_allowed(cx, id) as usize + additional
 }
 
 /// The words of the text the `index`th ability of `source` (numbered as its options are) is (CR 612.1): the granting text's

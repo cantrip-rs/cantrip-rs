@@ -4267,6 +4267,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::meld(self, first, second, controller).map_err(|_| Suspend)
     }
 
+    fn meld_attacking(&mut self, first: ObjectId, second: ObjectId, controller: PlayerId, defender: Target) -> Result<Option<ObjectId>, Suspend> {
+        ops::meld_attacking(self, first, second, controller, defender).map_err(|_| Suspend)
+    }
+
     fn transform(&mut self, permanent: ObjectId) -> Result<(), Suspend> {
         ops::transform(self, permanent, None).map_err(|_| Suspend)
     }

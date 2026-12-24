@@ -106,9 +106,20 @@ fn source_texts<'a>(
 /// once, or the most any "rather than once" allows, plus every "additional time" (`ActivationTimes`). Only permanents on the
 /// battlefield that have not lost their abilities are asked (CR 613.1f).
 pub fn activations_allowed(cx: &Cx, id: ObjectId, ability: &ActivatedDef) -> u32 {
+    allowed_by_allowances(cx, id, |class| class.includes(ability))
+}
+
+/// How many times the loyalty abilities of the permanent `id` may be activated each turn, all together (CR 606.3), as the
+/// permanents with an `ActivationAllowance` for `LimitedAbilities::Loyalty` say.
+pub fn loyalty_activations_allowed(cx: &Cx, id: ObjectId) -> u32 {
+    allowed_by_allowances(cx, id, |class| class == LimitedAbilities::Loyalty)
+}
+
+/// `activations_allowed` for the allowances whose class `speaks_of` picks.
+fn allowed_by_allowances(cx: &Cx, id: ObjectId, speaks_of: impl Fn(LimitedAbilities) -> bool) -> u32 {
     let (mut allowed, mut additional) = (1, 0);
-    for t in sources_where(cx, &[RuleList::ActivationAllowances], |d| d.activation_allowances.iter().any(|a| a.abilities.includes(ability))) {
-        let applies = |(k, a): &(usize, &ActivationAllowance)| a.abilities.includes(ability) && (a.applies)(cx, &t.asker(cx, RuleList::ActivationAllowances, *k), id);
+    for t in sources_where(cx, &[RuleList::ActivationAllowances], |d| d.activation_allowances.iter().any(|a| speaks_of(a.abilities))) {
+        let applies = |(k, a): &(usize, &ActivationAllowance)| speaks_of(a.abilities) && (a.applies)(cx, &t.asker(cx, RuleList::ActivationAllowances, *k), id);
         for (_, allowance) in t.def.activation_allowances.iter().enumerate().filter(applies) {
             match allowance.times {
                 ActivationTimes::Additional(n) => additional += u32::from(n),

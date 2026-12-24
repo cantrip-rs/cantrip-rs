@@ -3976,11 +3976,13 @@ pub type ActivateAsThoughHasteRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
 /// The class of activated abilities an `ActivationAllowance` speaks of, as the rules name them (CR 702.142b, 702.193a), each
 /// with the limit its keyword gives it: a power-up ability's "activate only once", a boast ability's "activate only once each
-/// turn". Told by the flag its keyword's shared mechanics set (`ActivatedDef::power_up`, `ActivatedDef::boast`).
+/// turn". Told by the flag its keyword's shared mechanics set (`ActivatedDef::power_up`, `ActivatedDef::boast`). The loyalty
+/// abilities of a permanent are one class too, with one limit for them all: one of them once each turn (CR 606.3).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LimitedAbilities {
     PowerUp,
     Boast,
+    Loyalty,
 }
 
 impl LimitedAbilities {
@@ -3989,10 +3991,13 @@ impl LimitedAbilities {
         match self {
             LimitedAbilities::PowerUp => ability.power_up,
             LimitedAbilities::Boast => ability.boast,
+            LimitedAbilities::Loyalty => ability.is_loyalty_ability(),
         }
     }
 
-    /// Whether `ability` is of a class an `ActivationAllowance` can speak of: the only abilities whose limit is asked of them.
+    /// Whether `ability` is of a class an `ActivationAllowance` can speak of whose limit is each ability's own ("activate only
+    /// once", "only once each turn"): the only abilities whose limit is asked of them. The limit of loyalty abilities is their
+    /// permanent's (CR 606.3), asked where that is judged.
     pub const fn any_includes(ability: &ActivatedDef) -> bool {
         ability.power_up || ability.boast
     }
@@ -4016,7 +4021,9 @@ pub enum ActivationTimes {
 /// Hollywood Hero: "Each power-up ability of permanents you control can be activated an additional time"; Birgi, God of
 /// Storytelling: "Creatures you control can boast twice during each of your turns rather than once". The count it is held
 /// to is the limit's own (CR 602.5b-c): the activations of that ability of that object, whoever controlled it, so one that
-/// boasted under another player's control has used one of them, and a copy or a new object has used none.
+/// boasted under another player's control has used one of them, and a copy or a new object has used none. For loyalty
+/// abilities (Urza, Planeswalker: "You may activate the loyalty abilities of Urza twice each turn rather than only once") it
+/// is the permanent's loyalty abilities together, the same one twice or two of them (CR 606.3).
 #[derive(Clone, Copy, Debug)]
 pub struct ActivationAllowance {
     pub abilities: LimitedAbilities,
