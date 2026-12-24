@@ -1,0 +1,6 @@
+{
+  "name": "Insight",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a green spell, you draw a card."
+}
