@@ -1,0 +1,51 @@
+# Pardic Miner, "Sacrifice this creature: Target player can't play lands this turn." Bot1 targets Bot2 in Bot2's
+# upkeep. In turn 2 Bot2's Island is refused, but Bot2 casts Memnite and Rampant Growth, which still puts a Forest
+# onto the battlefield (CR 305.4). Bot1 plays its own land in turn 3, and in turn 4 Bot2 plays its Island.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Pardic Miner
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Rampant Growth
+Memnite
+Island x3
+Island
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pardic Miner.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Pardic Miner.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Pardic Miner
+[T2 Bot2.Main1]
+! Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Search(Forest)
+! Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Memnite; Mox Emerald; Mox Sapphire; Forest; Island
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mountain
