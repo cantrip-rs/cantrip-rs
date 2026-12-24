@@ -1,0 +1,8 @@
+{
+  "name": "Smelt-Ward Minotaur",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell, target creature an opponent controls can't block this turn."
+}
