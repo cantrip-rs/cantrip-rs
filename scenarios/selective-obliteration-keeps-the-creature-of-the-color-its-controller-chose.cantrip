@@ -1,0 +1,50 @@
+# Selective Obliteration: Bot1 chooses Green (first, the active player), Bot2 chooses Blue. Bot1's Llanowar Elves is green and exactly
+# the color its controller chose, so it stays; the colorless Moxen and Sol Ring stay too. Same mana as the Blue-choice scenario
+# (CR 105.2, 406.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Llanowar Elves
+Sol Ring
+Selective Obliteration
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Selective Obliteration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot2.Colors(Blue)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Llanowar Elves; Sol Ring
+Exile.Count = 0
+Bot1.Graveyard = Selective Obliteration; Black Lotus
+Bot1.Hand = Island
+Bot2.Battlefield.Count = 0
