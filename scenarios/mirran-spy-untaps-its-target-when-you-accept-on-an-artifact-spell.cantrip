@@ -1,0 +1,41 @@
+# Mirran Spy (1/3 flying; "Whenever you cast an artifact spell, you may untap target creature."): Turn 1 Bot1 plays an Island,
+# casts Black Lotus and taps it for blue to cast the Spy ({2}{U}). On turn 3 the Spy attacks Bot2 (unblocked, 19 life) and is tapped;
+# Bot1 then casts Memnite ({0}, an artifact spell). The trigger's only legal target is the tapped Spy itself, and accepting
+# "you may untap" untaps it as the trigger resolves (CR 603.3, 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mirran Spy
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirran Spy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Mirran Spy > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Mirran Spy.Tapped = true
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirran Spy.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Mirran Spy.Tapped = false
+Bot2.Life = 19
