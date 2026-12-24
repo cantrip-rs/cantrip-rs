@@ -1,0 +1,67 @@
+# Lightning Coils: "if this artifact has five or more charge counters on it". Jefferies Tube puts two on it on turns 3
+# and 5: at four counters the turn-7 upkeep would do nothing, but Savannah Lions dying on turn 5 adds a fifth, exactly
+# enough. On turn 7 all five come off and five Elementals enter (CR 603.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Jefferies Tube
+Lightning Coils
+Savannah Lions
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jefferies Tube.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Coils.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Jefferies Tube.Activate(Bot1.Battlefield.Lightning Coils; Ability: Put two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Coils.Counters.Charge = 5
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Count = 11
+Bot1.Battlefield.Elemental Token#5.Power = 3
+Bot1.Battlefield.Lightning Coils.Counters.Charge = (absent)
