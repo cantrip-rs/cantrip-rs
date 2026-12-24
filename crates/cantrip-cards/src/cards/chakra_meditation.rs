@@ -19,7 +19,7 @@ fn draw_then_discard_unless_three_lessons(g: &mut dyn Game, item: &StackItem) ->
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(triggers::THIS_ENTERS, effects::return_first_target_to_hand, "When this enchantment enters, return up to one target instant or sorcery card from your graveyard to your hand.")
-            .targets(&[targets::INSTANT_OR_SORCERY_IN_YOUR_GRAVEYARD]),
+            .targets(&[targets::INSTANT_OR_SORCERY_IN_YOUR_GRAVEYARD.optional()]),
         triggered(
             when_asked(EventMask::SPELL_CAST, triggers::you_cast_instant_or_sorcery),
             draw_then_discard_unless_three_lessons,
