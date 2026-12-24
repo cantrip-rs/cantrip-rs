@@ -1,0 +1,59 @@
+# Drinker of Sorrow: its combat damage goes to a blocking Grizzly Bears, not to a player. The trigger still fires ("deals combat damage",
+# not "to a player"), and Bot1 sacrifices a permanent: the Drinker itself, the only one Bot1 chooses. Bears die (2 toughness vs 5).
+
+[Bot1 Deck]
+Drinker of Sorrow
+Sol Ring
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Drinker of Sorrow.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Drinker of Sorrow > Bot2)
+Bot2.Block(Grizzly Bears > Drinker of Sorrow)
+Bot1.Choose(Drinker of Sorrow)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Drinker of Sorrow
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Bot1.Life = 20

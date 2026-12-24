@@ -1,0 +1,28 @@
+# Drinker of Sorrow: "This creature can't block" (CR 509.1b). Bot2's Memnite attacks, the untapped Drinker is refused as a blocker, and
+# Bot1 takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Drinker of Sorrow
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Drinker of Sorrow.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Drinker of Sorrow > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Drinker of Sorrow
