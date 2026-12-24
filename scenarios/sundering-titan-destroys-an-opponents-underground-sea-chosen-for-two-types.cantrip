@@ -1,0 +1,49 @@
+# Sundering Titan chooses among all lands on the battlefield, whoever controls them. On turn 3 Bot1 has two Islands and Bot2 an
+# Underground Sea (Island Swamp). For Plains, Mountain and Forest there is no land, so nothing is asked (CR 608.2d). For Island
+# exactly one of the three lands that have the type is chosen: neither none nor two. Bot1 chooses Bot2's Underground Sea for
+# Island and again for Swamp, so that land alone is destroyed and both Islands stay (ruling of 2004-12-01).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sundering Titan
+Island
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Underground Sea
+Mountain x23
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Underground Sea.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sundering Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Island; Island#2)
+Bot1.Choose(Underground Sea)
+Bot1.Choose(Underground Sea)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Underground Sea
+Bot1.Battlefield = Island; Island; Sundering Titan
