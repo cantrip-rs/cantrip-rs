@@ -1,0 +1,49 @@
+# Rassilon, the War President exiles Crimson Kobolds on turn 3 and an Island on turn 5: "You may play that card for as long as it
+# remains exiled" (CR 611.2b). On turn 5 the Kobolds, a creature spell cast from exile, have no conspire and the Island is played
+# from exile. Bot1 has lost 2 life twice, Bot2 none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Rassilon, the War President
+Swamp
+Swamp
+Swamp
+Crimson Kobolds
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rassilon, the War President.Cast
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+? Exile = Crimson Kobolds
+[T5 Bot1.Main1]
+? Bot1.Life = 16
+? Exile = Crimson Kobolds; Island
+Bot1.Exile.Island.Play
+Bot1.Exile.Crimson Kobolds.Cast
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Rassilon, the War President; Island; Crimson Kobolds
+Bot1.Life = 16
+Bot2.Life = 20
+Exile.Count = 0
+Stack.Count = 0
