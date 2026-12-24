@@ -1,0 +1,46 @@
+# Ratchet's lifelink gains Bot1 2 life. Bot1 converts it, and the reflexive ability can target Mind Stone (mana value 2)
+# in Bot1's graveyard but not Darksteel Ingot (3), Faithless Looting (no artifact) or Bot2's Black Lotus. Mind Stone
+# returns to the battlefield tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ratchet, Field Medic
+Faithless Looting
+Mind Stone
+Darksteel Ingot
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ratchet, Field Medic.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Mind Stone; Darksteel Ingot)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Attack(Ratchet, Field Medic)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target(Darksteel Ingot)
+! Bot1.Target(Faithless Looting)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Mind Stone)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Mind Stone.Tapped = true
+Bot1.Battlefield.Ratchet, Rescue Racer.Transformed = true
+Bot1.Graveyard = Faithless Looting; Darksteel Ingot; Black Lotus

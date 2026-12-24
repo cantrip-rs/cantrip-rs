@@ -1,0 +1,53 @@
+# Ratchet, Field Medic: "More Than Meets the Eye {1}{W}" (CR 702.162a). With 2 mana but no white it can't be cast that
+# way, nor on turn 1 with only 1 mana of the right colors; with exactly {1}{W} it can, and the pool is empty. The spell
+# is Ratchet, Rescue Racer, with the front face's mana value of 3 (CR 202.3b), and it enters with that face up. On its
+# caster's turn living metal makes it a 1/4 artifact creature, on Bot2's turn it is an artifact and no creature (CR
+# 702.161a).
+
+[Variant]
+Bot1: hand 4
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Ratchet, Field Medic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ratchet, Field Medic.Cast(Ability: More Than Meets; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Ratchet, Field Medic.Cast(Ability: More Than Meets; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ratchet, Field Medic.Cast(Ability: More Than Meets)
+? Bot1.Mana =
+? Stack.Ratchet, Rescue Racer.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ratchet, Rescue Racer.Transformed = true
+? Bot1.Battlefield.Ratchet, Rescue Racer.ManaValue = 3
+? Bot1.Battlefield.Ratchet, Rescue Racer.Subtypes = Vehicle
+? Bot1.Battlefield.Ratchet, Rescue Racer.Types = Artifact; Creature
+? Bot1.Battlefield.Ratchet, Rescue Racer.Power = 1
+? Bot1.Battlefield.Ratchet, Rescue Racer.Toughness = 4
+? Bot1.Battlefield.Ratchet, Rescue Racer.Keywords = Lifelink
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ratchet, Rescue Racer.Types = Artifact
+Bot1.Battlefield.Ratchet, Rescue Racer.Power = (absent)
+Bot1.Battlefield.Ratchet, Rescue Racer.ManaValue = 3
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,72 @@
+# Bot2 sacrificing its Black Lotus and Bot1 its Clue token leave Ratchet, Rescue Racer as it is: the one is an
+# opponent's, the other a token. Bot1's own Black Lotus put into the graveyard converts it. Healing Salve then converts
+# it back and returns the Lotus tapped, and a Memnite killed by Shock the same turn doesn't trigger the ability again
+# ("only once each turn").
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Ratchet, Field Medic
+Thraben Inspector
+Black Lotus
+Healing Salve
+Memnite
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ratchet, Field Medic.Cast(Ability: More Than Meets)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ratchet, Rescue Racer.Transformed = true
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ratchet, Field Medic.Transformed = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ratchet, Rescue Racer.Transformed = true
+? Bot1.Battlefield.Black Lotus.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Ratchet, Rescue Racer.Transformed = true
+Bot1.Battlefield.Memnite = (absent)
