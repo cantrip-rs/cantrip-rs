@@ -1,0 +1,51 @@
+# Flourishing Strike, second mode alone (CR 700.2): {1}{G} from two Forests on turn 3 gives Bot1's Memnite +3/+3 until end of turn,
+# making it 4/4. Bot2's Storm Crow, which the first mode could have hit, is untouched.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Flourishing Strike
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Storm Crow
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Flourishing Strike.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot2.Battlefield.Storm Crow.Power = 1

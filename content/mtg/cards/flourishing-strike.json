@@ -1,0 +1,6 @@
+{
+  "name": "Flourishing Strike",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Flourishing Strike deals 5 damage to target creature with flying.\n• Target creature gets +3/+3 until end of turn.\nEntwine {2}{G} (Choose both if you pay the entwine cost.)"
+}
