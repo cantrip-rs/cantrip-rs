@@ -1,0 +1,11 @@
+{
+  "name": "Anya, Merciless Angel",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAnya gets +3/+3 for each opponent whose life total is less than half their starting life total.\nAs long as an opponent's life total is less than half their starting life total, Anya has indestructible.",
+  "keywords": [
+    "Flying"
+  ]
+}

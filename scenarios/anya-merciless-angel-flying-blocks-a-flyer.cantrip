@@ -1,0 +1,52 @@
+# Anya (4/4 flyer) blocks Bot2's Ornithopter (flyer, 0 power). Only flying lets Anya block a flyer, so the block is legal. Anya takes no damage; both players stay at 20 and nothing is on the stack.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Sol Ring
+Mountain
+Anya, Merciless Angel
+Forest x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Anya, Merciless Angel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Anya, Merciless Angel > Ornithopter)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Anya, Merciless Angel.Power = 4
