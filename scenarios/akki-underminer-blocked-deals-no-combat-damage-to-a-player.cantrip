@@ -1,0 +1,40 @@
+# Akki Underminer: the trigger needs combat damage to a player (CR 510.2). Turn 5, Akki attacks Bot2, and Bot2's Phyrexian Walker (0/3)
+# blocks it, so Akki deals its 1 damage to the Walker and none to Bot2: Bot2 stays at 20 and sacrifices nothing.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Akki Underminer
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Akki Underminer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Akki Underminer > Bot2)
+Bot2.Block(Phyrexian Walker > Akki Underminer)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Mox Ruby; Phyrexian Walker
