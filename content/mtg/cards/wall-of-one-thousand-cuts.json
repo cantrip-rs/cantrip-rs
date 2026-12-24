@@ -1,0 +1,12 @@
+{
+  "name": "Wall of One Thousand Cuts",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Wall",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Defender, flying\n{W}: This creature can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}
