@@ -1,0 +1,35 @@
+# Empty City Ruse (CR 115.1, 500.11): "target opponent", so Bot1 can't aim it at itself. Bot1 casts it at Bot2 on turn 3. On turn 4 Bot2's
+# Memnite can't attack, the first main phase being followed by the second; on turn 6 there is a combat again and it does (20 -> 19).
+
+[Bot1 Deck]
+Plains
+Empty City Ruse
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Empty City Ruse.Cast(Bot1)
+Bot1.Hand.Empty City Ruse.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.SkipsCombat = next turn
+[T4 Bot2.Main1]
+? Bot2.SkipsCombat = this turn
+Bot2.Pass
+Bot1.Pass
+? Step = Main2
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Empty City Ruse
