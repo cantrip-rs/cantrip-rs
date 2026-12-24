@@ -1662,6 +1662,14 @@ pub fn exile_top_play_until_end_of_next_turn(g: &mut dyn Game, player: PlayerId,
     exile_top_may_play(g, player, count, player, grant)
 }
 
+/// "Search your library for a land card, put it onto the battlefield, then shuffle" as a resolving spell's or ability's whole
+/// effect (CR 701.23, 701.24): its controller searches for any land card, it enters untapped, then they shuffle. Crop Rotation,
+/// Knight of the Reliquary and Reap and Sow print it.
+pub fn search_for_a_land_onto_the_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_battlefield(g, item.controller, item.object, crate::select::LAND_CARD, false)?;
+    Ok(())
+}
+
 /// "Search your library for a land card, put it onto the battlefield tapped, then shuffle" as a resolving ability's whole
 /// effect (CR 701.23, 701.24): the ability's controller searches for any land card, it enters tapped, then they shuffle.
 /// Elvish Reclaimer and Wight of the Reliquary print it.

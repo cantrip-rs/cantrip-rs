@@ -5606,6 +5606,13 @@ pub fn exile_each_opponents_graveyard(g: &mut dyn Game, controller: PlayerId) {
     g.exile_all(&cards);
 }
 
+/// "Exile each opponent's graveyard" or "exile all opponents' graveyards" as a resolving spell's or ability's whole effect:
+/// `exile_each_opponents_graveyard` for its controller. Soul-Guide Lantern and Kaya's Guile print it.
+pub fn exile_all_opponents_graveyards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_each_opponents_graveyard(g, item.controller);
+    Ok(())
+}
+
 /// "For each [permanent] exiled this way, its controller draws a card" (CR 608.2h, 121.2c), after `exiled`, what
 /// `Game::exile_all` of `permanents` returned: in turn order each player draws for those they last controlled that did reach
 /// exile, tokens too. King Solomon's Frogs and Martyr's Cry print it.

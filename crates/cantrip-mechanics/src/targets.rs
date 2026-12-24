@@ -638,6 +638,17 @@ pub fn noncreature_artifact_you_control(q: &dyn Query, asker: &Asker, t: Target)
     })
 }
 
+/// "Target artifact creature you control" (CR 115.1): a permanent that is an artifact and a creature, controlled by the ability's
+/// controller, as the layers have it. Baxter Stockman, Weldfast Engineer and Aethershield Artificer print it.
+pub fn artifact_creature_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if permanent(q, id) && q.controller(id) == asker.controller && {
+        let chars = q.chars(id);
+        chars.is(CardType::Artifact) && chars.is(CardType::Creature)
+    })
+}
+
+pub const ARTIFACT_CREATURE_YOU_CONTROL: TargetSpec = target(artifact_creature_you_control);
+
 pub const ACTIVATED_OR_TRIGGERED_ABILITY: TargetSpec = target(activated_or_triggered_ability_filter);
 
 /// "Target activated or triggered ability you control" (CR 115.1): an ability on the stack (a mana ability never is, CR
