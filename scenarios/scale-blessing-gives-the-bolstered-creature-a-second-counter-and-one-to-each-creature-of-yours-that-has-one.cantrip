@@ -1,0 +1,88 @@
+# Scale Blessing, {3}{W} instant: "Bolster 1, then put a +1/+1 counter on each creature you control with a +1/+1 counter
+# on it." Crimson Kobolds got three counters from Cached Defenses on turn 1 (3/4), and Bot2's Memnite three on turn 2.
+# On turn 5 Bot1's Memnite (1/1) has the least toughness: it is bolstered, and then, having a counter, gets another (CR
+# 608.2c). The Kobolds get a fourth; Ornithopter, with none, gets none, and nor does Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Cached Defenses
+Crimson Kobolds
+Ornithopter
+Mox Pearl
+Sol Ring
+Mox Ruby
+Memnite
+Scale Blessing
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Cached Defenses
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cached Defenses.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Kobolds.Power = 3
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 4
+? Bot1.Battlefield.Crimson Kobolds.Counters.PlusOnePlusOne = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Cached Defenses.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Scale Blessing.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Crimson Kobolds.Power = 4
+Bot1.Battlefield.Crimson Kobolds.Toughness = 5
+Bot1.Battlefield.Crimson Kobolds.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 4
+Bot2.Battlefield.Memnite.Toughness = 4
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Turn = 5

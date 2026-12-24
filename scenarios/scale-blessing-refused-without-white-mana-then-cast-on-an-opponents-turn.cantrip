@@ -1,0 +1,68 @@
+# Scale Blessing costs {3}{W} and is an instant. On turn 1 {U}{B}{R}{G} can't pay for it; in Bot2's turn 4 {W} and three
+# more do, exactly. Memnite and Crimson Kobolds are tied for the least toughness, Bot1 chooses the Kobolds, and only
+# they end with counters, two of them.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Memnite
+Scale Blessing
+Crimson Kobolds
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Scale Blessing.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scale Blessing.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Crimson Kobolds)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Crimson Kobolds.Power = 2
+Bot1.Battlefield.Crimson Kobolds.Toughness = 3
+Bot1.Battlefield.Crimson Kobolds.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Turn = 5

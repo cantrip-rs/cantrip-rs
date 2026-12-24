@@ -1030,8 +1030,8 @@ pub fn creatures_you_control_with_plus_one_counters(q: &dyn Query, player: Playe
 }
 
 /// "Put a +1/+1 counter on each creature you control that has a +1/+1 counter on it": the creatures `item`'s controller controls
-/// as it resolves with one on them (CR 608.2h), all at once (CR 608.2, 101.4: one event). Edgar, Moonlit Sovereign and Slurrk,
-/// All-Ingesting print it.
+/// as it resolves with one on them (CR 608.2h), all at once (CR 608.2, 101.4: one event). Edgar, Moonlit Sovereign, Scale Blessing
+/// and Slurrk, All-Ingesting print it.
 pub fn plus_one_counter_on_each_creature_you_control_with_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures = creatures_you_control_with_plus_one_counters(g, item.controller);
     counters_on_each(g, &creatures, CounterKind::PlusOne, 1);
