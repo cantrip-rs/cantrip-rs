@@ -55,6 +55,7 @@ fn if_would_draw_card_during_then(
                     card: rule_card,
                     index: 0,
                     about: Target::Player(asker.controller),
+                    value: 0,
                 },
                 Duration::UntilNextTurnOf(asker.controller),
             );

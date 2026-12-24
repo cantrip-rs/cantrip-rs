@@ -1662,11 +1662,12 @@ impl Game {
     /// Whether a resolved rule about an open set applies to `id` now (CR 611.2c): the same callback as the rules ask,
     /// through the words captured when the effect began. Projections and diagnostic dumps must not ask it through the
     /// source's later text. Island Sanctuary's attack exception and Falter's blocking restriction use this interface. A rule
-    /// about spells (`LastingRuleKind::about_spells`) takes in only a spell on the stack, the only object the rules ask it of.
+    /// about spells (`LastingRuleKind::about_spells`) takes in only a spell on the stack, the only object the rules ask it of;
+    /// one about what a player may cast or play (`LastingRuleKind::about_plays`) takes in none.
     pub fn lasting_rule_applies(&self, effect: &ContinuousEffect, id: ObjectId) -> bool {
-        let EffectKind::LastingRule { card, index, about } = effect.kind else { return false };
+        let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return false };
         self.cards.get(card).lasting_rules.get(index as usize).is_some_and(|rule| {
-            if rule.rule.about_spells() && !self.state.obj(id).zone.is(ZoneKind::Stack) {
+            if rule.rule.about_plays() || (rule.rule.about_spells() && !self.state.obj(id).zone.is(ZoneKind::Stack)) {
                 return false;
             }
             let reads = cast::as_cast::WithWords::effect(self, effect);

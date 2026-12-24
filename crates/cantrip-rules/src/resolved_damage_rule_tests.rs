@@ -115,7 +115,7 @@ fn hit(modifier: &'static CardDef) -> (u32, u32, i32) {
     let rules = cx.cards().id_of(&RULES);
     instruction(&mut cx, |g| {
         for index in 0..2 {
-            g.add_player_effect(YOU, source, EffectKind::LastingRule { card: rules, index, about: Target::Object(named) }, Duration::EndOfTurn);
+            g.add_player_effect(YOU, source, EffectKind::LastingRule { card: rules, index, about: Target::Object(named), value: 0 }, Duration::EndOfTurn);
         }
     });
     cx.end_sentence();

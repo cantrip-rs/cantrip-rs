@@ -2956,7 +2956,8 @@ pub type OpenSet = fn(&dyn Query, &Asker, Target, ObjectId) -> bool;
 /// What a `LastingRule` says of each permanent it applies to: the rules read of one object (`EffectKind`'s `CantBlock` and
 /// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Blocks if able" (whichever attacker) joins it
 /// with the first printed card that says one of a set. Two are about cards outside the battlefield
-/// rather than permanents: "can't be played" and "revealed in a hand".
+/// rather than permanents: "can't be played" and "revealed in a hand". Two are about what a player may do (`about_plays`):
+/// "can't cast spells" of a kind and "can't play lands".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
@@ -3027,6 +3028,18 @@ pub enum LastingRuleKind {
     /// to the cards in `Zone::hand` of that player (CR 109.5, 400.3), so a card another player's hand holds is not barred to
     /// someone an effect lets play it.
     CantBePlayed,
+    /// "[That player] can't cast [spells]" (CR 101.2, 601.3e): the player the rule's words named (its `about`,
+    /// `Target::Player`; every player for `Target::None`) may not cast a spell the set takes in, from wherever it is and by
+    /// whatever lets them. The set is judged of the spell as it would be cast - the face, half or face-down spell proposed (CR
+    /// 601.3e, 712.8, 708.4) - as a static ability's `CardDef::spell_rules` are, and beside them (`static_rules::spell_bans`):
+    /// `CantBePlayed` judges the card where it is instead. Playing a land is no cast. No ability, so it outlives its source
+    /// (CR 611.2a). Ranger-Captain of Eos, Hope of Ghirapur: "can't cast noncreature spells".
+    CantBeCast,
+    /// "[That player] can't play lands" (CR 101.2, 305.1): the player the rule's words named (its `about`; every player for
+    /// `Target::None`) may not play a land card, or a modal double-faced card as its land face (CR 712.9), that the set takes
+    /// in, from wherever it is and by whatever lets them. Only the land play: the other face is still cast, and an effect that
+    /// puts a land onto the battlefield still does (CR 305.4). Pardic Miner.
+    CantBePlayedAsLand,
     /// "Plays with [that card] revealed in their hand" (CR 701.20a, 701.18c): a card in a hand that the set takes in is public
     /// while the rule lasts, as a hand a static ability reveals is (`PlayRule::HandRevealed`), one card of it rather than all:
     /// `hand_visibility` shows it to every seat and records it, and the moves into and out of the hand say it was public. Only
@@ -3071,6 +3084,12 @@ impl LastingRuleKind {
     /// elsewhere, whatever its set's words say of them (`CantBeCountered`).
     pub const fn about_spells(self) -> bool {
         matches!(self, LastingRuleKind::CantBeCountered)
+    }
+
+    /// Whether the rule is about what a player may do (CR 101.2), its set asked only of the spell or land a player would cast
+    /// or play: it says nothing of any object, so it is shown beside its player alone.
+    pub const fn about_plays(self) -> bool {
+        matches!(self, LastingRuleKind::CantBeCast | LastingRuleKind::CantBePlayedAsLand)
     }
 }
 

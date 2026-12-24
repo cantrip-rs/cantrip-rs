@@ -1948,6 +1948,12 @@ pub enum EffectKind {
     /// nothing, and may block another or none. An attacker named is the object it is: one that left combat and came back is a
     /// new object it never names (CR 400.7). An effect, not an ability, as `MustBlock` is.
     MustBlockAttacker(ObjectId),
+    /// "Can't block [this creature] this turn" (CR 509.1b): the affected creature may not block this attacker, and only that
+    /// one, in each declaration of blockers while the effect lasts; it may block any other, and others may block that one. The
+    /// attacker named is the object it is, as `MustBlockAttacker`'s: one that left the battlefield and came back is a new
+    /// object it never names (CR 400.7). An effect, not an ability, so it holds whatever abilities either has lost since (CR
+    /// 113.1a, 611.2c, 613.1f). Duct Crawler, Shrewd Hatchling.
+    CantBlockAttacker(ObjectId),
     /// "Blocks each attacking creature this turn if able" (CR 509.1c, Blaze of Glory): a requirement for each attacker it may
     /// block, in each declaration of blockers while the effect lasts - a creature that can block more than one obeys more of
     /// them the more it blocks, and must obey as many as it can. An effect, not an ability, as `MustBlock` is.
@@ -2076,8 +2082,10 @@ pub enum EffectKind {
     /// Falter's "creatures without flying can't block this turn", Goblin Diplomats' "each creature attacks this turn if
     /// able", Exhaustion's "creatures and lands target opponent controls don't untap during their next untap step". `about`
     /// is what its words named as it resolved, which the set is asked with: the player or object ("target opponent"), or
-    /// `Target::None`. About no object, so it outlives its `affected` object, which is only the source.
-    LastingRule { card: CardId, index: u8, about: Target },
+    /// `Target::None`; `value` the number they fixed as it resolved, 0 where they fixed none, which the set reads as
+    /// `Query::replacement_value` (Droning Bureaucrats' "each creature with mana value X", CR 107.3m). About no object, so it
+    /// outlives its `affected` object, which is only the source.
+    LastingRule { card: CardId, index: u8, about: Target, value: u32 },
     /// A replacement of the declaration of blockers (CR 614.1a, 509.1) a resolving spell or ability made, for as long as the
     /// effect lasts: the `index`th of the `blockers_instead` of `card`, the card whose spell or ability made it, carries out
     /// what each defending player does instead of declaring blockers, in each declare blockers step while it lasts.
@@ -2333,7 +2341,9 @@ impl EffectKind {
     /// every other effect.
     pub const fn replacement_value(self) -> u32 {
         match self {
-            EffectKind::Replacement { value, .. } | EffectKind::ReplacementRule { value, .. } | EffectKind::SpellCostChange { value, .. } => value,
+            EffectKind::Replacement { value, .. } | EffectKind::ReplacementRule { value, .. } | EffectKind::SpellCostChange { value, .. } | EffectKind::LastingRule { value, .. } => {
+                value
+            }
             _ => 0,
         }
     }

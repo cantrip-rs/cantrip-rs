@@ -153,7 +153,7 @@ fn lasting_rules_keep_empty_and_changed_creation_text_while_membership_stays_liv
         let card = cx.s().obj(source).card;
         for index in 0..3 {
             cantrip_api::Game::add_player_effect(&mut cx, YOU, source,
-                EffectKind::LastingRule { card, index, about: Target::Player(YOU) }, Duration::EndOfTurn);
+                EffectKind::LastingRule { card, index, about: Target::Player(YOU), value: 0 }, Duration::EndOfTurn);
         }
         change(&mut cx, source, if changed_before { Color::Blue } else { Color::Red }, Color::Green);
         let (matching, other) = if changed_before { (blue, red) } else { (red, blue) };

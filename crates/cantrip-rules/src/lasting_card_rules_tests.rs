@@ -2,7 +2,9 @@
 //! "[that player] can't play [that card]" (CR 101.2, 601.3, 305.1, 701.18b), which forbids the player its words named to cast
 //! the card or play it as a land, with priority and as an effect resolves, whatever allows it - and no other player; and
 //! "plays with [that card] revealed in their hand" (CR 701.20a), which makes the card public while it is in a hand, as a hand
-//! a static ability reveals is (`hand_visibility`). Firestorm Phoenix's, over test cards.
+//! a static ability reveals is (`hand_visibility`). Firestorm Phoenix's, over test cards. Beside them, the rules about what a
+//! player may do (`LastingRuleKind::about_plays`): "can't cast [spells]", judged of the spell as it would be cast, and "can't
+//! play lands", judged of the face that would be played.
 
 use crate::actions::{priority_options, stack_item};
 use crate::cast::ways::{cast_ways_as, cast_ways_during_resolution};
@@ -20,6 +22,18 @@ fn that_card(_: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
 
 const CANT_BE_PLAYED: u8 = 0;
 const REVEALED: u8 = 1;
+const NO_NONCREATURE_SPELLS: u8 = 2;
+const NO_LANDS: u8 = 3;
+
+/// "Noncreature spells" (CR 111.1): the spell the card would be as it is cast.
+fn not_a_creature(q: &dyn Query, _: &Asker, _: Target, spell: ObjectId) -> bool {
+    !q.chars(spell).is(CardType::Creature)
+}
+
+/// "Lands": every one.
+fn every_land(_: &dyn Query, _: &Asker, _: Target, _: ObjectId) -> bool {
+    true
+}
 
 static RULES: CardDef = CardDef {
     name: "Lasting Card Rule Test Rules",
@@ -27,6 +41,8 @@ static RULES: CardDef = CardDef {
     lasting_rules: &[
         LastingRule { text: "That player can't play that card.", rule: LastingRuleKind::CantBePlayed, applies: that_card },
         LastingRule { text: "That card is revealed in its owner's hand.", rule: LastingRuleKind::RevealedInHand, applies: that_card },
+        LastingRule { text: "That player can't cast noncreature spells.", rule: LastingRuleKind::CantBeCast, applies: not_a_creature },
+        LastingRule { text: "That player can't play lands.", rule: LastingRuleKind::CantBePlayedAsLand, applies: every_land },
     ],
     ..CardDef::BLANK
 };
@@ -45,6 +61,18 @@ static BEAR: CardDef = CardDef {
     ..CardDef::BLANK
 };
 static LAND: CardDef = CardDef { name: "Lasting Card Rule Test Land", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
+static SORCERY: CardDef = CardDef { name: "Lasting Card Rule Test Sorcery", types: TypeSet::of(&[CardType::Sorcery]), spell: spell(&[], nothing), ..CardDef::BLANK };
+/// An artifact with morph: a noncreature spell cast face up, a creature spell cast face down (CR 708.4).
+static HIDDEN: CardDef = CardDef {
+    name: "Lasting Card Rule Test Hidden",
+    types: TypeSet::of(&[CardType::Artifact]),
+    spell: spell(&[], nothing),
+    ways: &[face_down_way(WayKind::Morph, Cost::mana(mana("{1}")), "Morph {1}")],
+    ..CardDef::BLANK
+};
+/// A modal double-faced card: a creature, and a land on its back (CR 712.9).
+static MODAL: CardDef = CardDef { name: "Lasting Card Rule Test Modal", back: Some(&MODAL_LAND), back_land: true, ..BEAR };
+static MODAL_LAND: CardDef = CardDef { name: "Lasting Card Rule Test Modal Land", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 /// "You may play a land from your graveyard", a way a permanent gives.
 static PARAGON: CardDef = CardDef {
     name: "Lasting Card Rule Test Paragon",
@@ -55,7 +83,7 @@ static PARAGON: CardDef = CardDef {
 
 /// Your main phase, you holding priority with two bears and two lands in your hand and nothing else anywhere.
 fn game() -> (Game, [ObjectId; 4]) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&RULES, &BEAR, &LAND, &PARAGON])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&RULES, &BEAR, &LAND, &PARAGON, &SORCERY, &HIDDEN, &MODAL, &MODAL_LAND])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let cards = [put(&mut game, &BEAR, Zone::hand(YOU)), put(&mut game, &BEAR, Zone::hand(YOU)), put(&mut game, &LAND, Zone::hand(YOU)), put(&mut game, &LAND, Zone::hand(YOU))];
     game.state.update_turn(|t| {
@@ -78,7 +106,7 @@ fn put(game: &mut Game, def: &'static CardDef, zone: Zone) -> ObjectId {
 /// The `index`th rule of `RULES` about `card`, its words naming `about` ("that player", or no one).
 fn rule(game: &mut Game, index: u8, card: ObjectId, about: Target) {
     let timestamp = game.state.timestamp();
-    let kind = EffectKind::LastingRule { card: game.cards.id_of(&RULES), index, about };
+    let kind = EffectKind::LastingRule { card: game.cards.id_of(&RULES), index, about, value: 0 };
     game.state.effect_push(ContinuousEffect { source: card, controller: YOU, timestamp, affected: card, kind, duration: Duration::UntilNextTurnOf(YOU), words: Words::NONE });
 }
 
@@ -189,4 +217,45 @@ fn a_card_revealed_in_a_hand_is_public_alone() {
     };
     assert_eq!(left_public(&game, bear), Some(true));
     assert_eq!(left_public(&game, other_bear), Some(false));
+}
+
+/// CR 101.2, 601.3e: "can't cast noncreature spells" binds the player named, with priority and as an effect resolves, and asks
+/// what the spell would be: a creature spell is still cast, and so is an artifact card face down, a creature spell there (CR
+/// 708.4). Playing a land is no cast. It takes in no object, so nothing is shown as under it.
+#[test]
+fn spells_a_player_cant_cast_are_judged_as_they_would_be_cast() {
+    let (mut game, [bear, _, land, _]) = game();
+    let sorcery = put(&mut game, &SORCERY, Zone::hand(YOU));
+    let hidden = put(&mut game, &HIDDEN, Zone::hand(YOU));
+    rule(&mut game, NO_NONCREATURE_SPELLS, bear, Target::Player(THEM));
+    assert!(offered(&mut game, ActionKind::CastSpell, sorcery), "the rule binds them, not you");
+    rule(&mut game, NO_NONCREATURE_SPELLS, bear, Target::Player(YOU));
+    assert!(!offered(&mut game, ActionKind::CastSpell, sorcery));
+    assert!(offered(&mut game, ActionKind::CastSpell, bear), "a creature spell is cast");
+    assert!(offered(&mut game, ActionKind::PlayLand, land), "a land is played, not cast");
+    let effect = game.state.effects.last().expect("the rule").clone();
+    assert!(!game.lasting_rule_applies(&effect, sorcery) && !game.lasting_rule_applies(&effect, bear));
+    let mut cx = resolving(&mut game);
+    assert!(cast_ways_during_resolution(&mut cx, sorcery, YOU, false).is_empty(), "nor cast by an effect");
+    assert_eq!(cast_ways_as(&mut cx, hidden, CastTerms::default()).len(), 1, "face down alone");
+}
+
+/// CR 101.2, 305.1, 712.9: "can't play lands" binds the player named, whatever lets the land be played: from the hand, by a
+/// way a permanent gives, and as an effect resolves. A modal double-faced card isn't played as its land, but is still cast.
+#[test]
+fn a_player_who_cant_play_lands_still_casts_a_card_with_a_land_on_its_back() {
+    for (about, barred) in [(Target::Player(YOU), true), (Target::None, true), (Target::Player(THEM), false)] {
+        let (mut game, [bear, _, land, _]) = game();
+        put(&mut game, &PARAGON, Zone::BATTLEFIELD);
+        let buried = put(&mut game, &LAND, Zone::graveyard(YOU));
+        let modal = put(&mut game, &MODAL, Zone::hand(YOU));
+        assert!(offered(&mut game, ActionKind::PlayLand, modal), "its back is a land");
+        rule(&mut game, NO_LANDS, bear, about);
+        for land in [land, buried, modal] {
+            assert_eq!(offered(&mut game, ActionKind::PlayLand, land), !barred, "{about:?}");
+        }
+        assert!(offered(&mut game, ActionKind::CastSpell, modal), "the front is cast");
+        let cx = resolving(&mut game);
+        assert_eq!(could_play_land_during_resolution(&cx, land), !barred, "{about:?}");
+    }
 }

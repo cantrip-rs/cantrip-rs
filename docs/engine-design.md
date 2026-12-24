@@ -4450,7 +4450,9 @@ abilities (CR 613.1f) leaves it and the source's losing its own ends it. "Can't 
 gained, `Keyword::CantBeBlocked`; another permanent's (Cryptic Coat; Wrecking Ball Arm's "by creatures with power 2 or
 less"), that permanent's `CardDef::block_rules`; a resolved "it can't be blocked this turn" (Escape Tunnel, Manifold Key,
 Creeping Tar Pit), `EffectKind::CantBeBlocked`, an effect on the creature that `turn::can_block` reads (CR 611.2c), as
-`EffectKind::CantBlock` is; and a resolved "can't be blocked this turn except by ..." (Gingerbrute's "except by creatures with
+`EffectKind::CantBlock` is; a resolved "target creature can't block this creature this turn" (Duct Crawler, Shrewd Hatchling),
+`EffectKind::CantBlockAttacker(attacker)`, an effect on the blocker that names the one attacker it may not block, as the object
+it is; and a resolved "can't be blocked this turn except by ..." (Gingerbrute's "except by creatures with
 haste"), `EffectKind::BlockRestriction { card, index }`, which names the `index`th of the `CardDef::lasting_block_rules` of the
 card that made it - a `BlockRule` asked of each possible block, with the effect's `affected` object as its source, while the
 effect lasts, as `EffectKind::SpellCostChange` names a `lasting_cost_changes` entry. It is read beside the
@@ -4527,7 +4529,9 @@ of a permanent each time that rule is read, so Falter's "creatures without flyin
 enters later and frees one that gains flying. It is the one system for such rules: Aragorn, King of Gondor's "creatures can't
 block this turn" and Headliner Scarlett's "creatures target player controls can't block this turn" are lasting rules too.
 `about` is what the words named as it resolved ("target opponent", for Exhaustion's "creatures and lands target opponent
-controls don't untap during their next untap step"; "target player", for Headliner Scarlett), handed to `applies`. It is read
+controls don't untap during their next untap step"; "target player", for Headliner Scarlett), handed to `applies`. A number the
+words fixed (`Game::add_lasting_rule_with_value`: Droning Bureaucrats' "mana value X") is the effect's `value`, which `applies`
+reads as `Query::replacement_value`. It is read
 beside each per-object effect (`static_rules::lasting_rules_on`: `turn::attack_rules`, `cant_block`, `untap_step`), from the effects and not from any object's abilities, so neither the source's nor the permanent's losing
 abilities ends it, and it outlives its source. `LastingRule` also captures its creation-time `Words`, read through `WithWords` by both `lasting_rules_on` and
 `lasting_rules_barring_attacks`. The objects' characteristics remain live; only the rule's words are fixed.
@@ -4537,6 +4541,11 @@ abilities ends it, and it outlives its source. `LastingRule` also captures its c
 `AttackingDoesntCauseTap` (CR 508.1f) is read as a declaration taps its attackers, of each of them before any is tapped, beside
 vigilance (CR 702.20b) but no ability: Johan's "attacking doesn't cause creatures you control to tap this combat if Johan is
 untapped", whose set asks whether Johan is still the untapped permanent it was.
+Two kinds are about what the player named may do (`LastingRuleKind::about_plays`), and so are shown beside that player and on no
+object. `CantBeCast` (CR 101.2, 601.3e) is read by `static_rules::spell_bans` beside the static `CardDef::spell_rules`, its set
+asked of the spell as it would be cast, face and face-down form included: Ranger-Captain of Eos's and Hope of Ghirapur's
+"can't cast noncreature spells". `CantBePlayedAsLand` (CR 305.1) is read as a land play is offered (`static_rules::land_play_barred`),
+of the face that would be played, so a modal double-faced card is still cast: Pardic Miner's "can't play lands".
 Two kinds are about cards rather than permanents. `CantBePlayed` (CR 101.2, 701.18b) forbids the player its words named (`about`;
 every player for none) every cast and land play of a card its set takes in, with priority or as an effect resolves, whatever
 permits it (`static_rules::play_forbidden`, asked by `permissions::cast_only_if_met` of every cast and by each land-play offer);

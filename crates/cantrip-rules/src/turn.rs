@@ -1606,7 +1606,8 @@ fn declare_bands(cx: &mut Cx, active: PlayerId, attacks: &[(ObjectId, Target)]) 
 const BAND: Part = cantrip_api::select::part(&(crate::banding::selection as SelectFn), 0, "");
 
 /// Whether `blocker` may block `attacker` (CR 509.1b): a creature that can't block (decayed's too, CR 702.147a), one that
-/// can't be blocked (an ability, or a resolved effect: `EffectKind::CantBeBlocked`), a resolved restriction on the pair
+/// can't be blocked (an ability, or a resolved effect: `EffectKind::CantBeBlocked`), one a resolved effect says can't
+/// block this very attacker (`EffectKind::CantBlockAttacker`), a resolved restriction on the pair
 /// (`EffectKind::BlockRestriction`), one that can block only creatures with flying, flying (CR 702.9b), shadow (CR 702.28b),
 /// horsemanship (CR 702.31b), fear (CR 702.36b), intimidate (CR 702.13b), skulk (CR 702.118b), landwalk (CR 702.14c),
 /// protection (CR 702.16f). Menace (CR 702.111b) is about the
@@ -1623,6 +1624,10 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
     if cx.s().effects.iter().any(|e| e.affected == attacker && e.kind == EffectKind::CantBeBlocked)
         || crate::static_rules::lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::CantBeBlocked).next().is_some()
     {
+        return false;
+    }
+    // "It can't block this creature this turn" (CR 509.1b): an effect on the blocker that names this one attacker.
+    if cx.s().effects.iter().any(|e| e.affected == blocker && e.kind == EffectKind::CantBlockAttacker(attacker)) {
         return false;
     }
     // Each rule is read in its own text, though the ability resolving is one of its source's.
@@ -1755,7 +1760,7 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
         })
     });
     let lasting = cx.s().effects.iter().filter_map(|effect| {
-        let EffectKind::LastingRule { card, index, about } = effect.kind else { return None };
+        let EffectKind::LastingRule { card, index, about, .. } = effect.kind else { return None };
         let rule = cx.card(card).lasting_rules.get(index as usize)?;
         let LastingRuleKind::AdditionalBlocks(amount) = rule.rule else { return None };
         let reads = cast::as_cast::WithWords::effect(cx, effect);

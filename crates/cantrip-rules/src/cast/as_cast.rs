@@ -382,7 +382,8 @@ pub(crate) struct WithWords<'a> {
 
 impl<'a> WithWords<'a> {
     /// `q` read as the lasting effect `e`'s functions read it: its source's text through the words it was made with, and
-    /// the recipient a redirection effect names and the number it fixed (`EffectKind::Replacement`'s `into` and `value`).
+    /// the recipient a redirection effect names and the number it fixed (`EffectKind::Replacement`'s `into` and `value`),
+    /// or the number a resolved rule's words fixed (`EffectKind::LastingRule`'s `value`).
     pub(crate) fn effect(q: &'a dyn Query, e: &ContinuousEffect) -> WithWords<'a> {
         let into = match e.kind {
             EffectKind::Replacement { into, .. } => into,

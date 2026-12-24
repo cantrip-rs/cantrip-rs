@@ -881,6 +881,19 @@ impl StateDump {
                     if s.effects.iter().any(|e| e.affected == id && e.kind == EffectKind::CantBeBlocked) {
                         d.set(format!("{key}.CantBeBlocked"), true);
                     }
+                    // The creatures a resolved effect says it can't block (CR 509.1b), while it lasts: an effect, not a keyword.
+                    let mut unblocked: Vec<&str> = s
+                        .effects
+                        .iter()
+                        .filter_map(|e| match e.kind {
+                            EffectKind::CantBlockAttacker(attacker) if e.affected == id => Some(game.name(attacker)),
+                            _ => None,
+                        })
+                        .collect();
+                    if !unblocked.is_empty() {
+                        unblocked.sort_unstable();
+                        d.set(format!("{key}.CantBlockAttacker"), unblocked.join("; "));
+                    }
                     // Each resolved restriction on blocking it (CR 509.1b, 611.2c), while it lasts, in its card's words: an effect, not a
                     // keyword.
                     let mut restrictions: Vec<String> = s

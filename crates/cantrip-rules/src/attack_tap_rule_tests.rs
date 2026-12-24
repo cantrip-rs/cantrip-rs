@@ -83,7 +83,7 @@ fn a_resolved_rule_keeps_the_creatures_it_takes_in_untapped_as_they_attack() {
     let bear = put(&mut g, &BEAR);
     let golem = put(&mut g, &GOLEM);
     let card = g.cards.id_of(&RULE);
-    effect(&mut g, golem, golem, EffectKind::LastingRule { card, index: 0, about: Target::None });
+    effect(&mut g, golem, golem, EffectKind::LastingRule { card, index: 0, about: Target::None, value: 0 });
     effect(&mut g, golem, bear, EffectKind::LoseAllAbilities);
     assert_eq!(attack_with_everything(&mut g), vec![bear, golem]);
     assert!(!g.state.obj(bear).tapped, "the rule is no ability, so losing them all keeps it");

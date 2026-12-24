@@ -936,13 +936,13 @@ impl<'a> Projector<'a> {
         // several players (Memory Vessel's "they can't play cards from their hand") is said once, for the first of them; one
         // made twice about the same player (Summon: Yojimbo's chapters II and III, whose costs add up) is said twice.
         for (i, e) in s.effects.iter().enumerate().filter(|(_, e)| e.controller == p) {
-            if let EffectKind::LastingRule { card, index, about } = e.kind
+            if let EffectKind::LastingRule { card, index, about, .. } = e.kind
                 && let Some(rule) = game.cards.get(card).lasting_rules.get(index as usize)
                 && s.effects
                     .iter()
                     .take(i)
                     .find_map(|o| match o.kind {
-                        EffectKind::LastingRule { card: c, index: n, about: first }
+                        EffectKind::LastingRule { card: c, index: n, about: first, .. }
                             if o.source == e.source && o.controller == p && c == card && n == index => Some(first),
                         _ => None,
                     })
@@ -1650,7 +1650,10 @@ impl<'a> Projector<'a> {
             EffectKind::LastingRule { about: Target::Object(named), .. } if rule.rule == LastingRuleKind::MustBlockTheOneNamed => {
                 format!("All creatures able to block {}{} do so.", self.game.name(named), self.effect_until_text(e))
             }
-            EffectKind::LastingRule { card, .. } => crate::text::changed_text(rule.text, self.game.cards.get(card), self.game.cards, e.words),
+            // The X its words fixed as it resolved is said as the number it is (CR 107.3m).
+            EffectKind::LastingRule { card, value, .. } => {
+                crate::text::changed_text(rule.text, self.game.cards.get(card), self.game.cards, e.words).replace(" X ", &format!(" {value} "))
+            }
             _ => rule.text.to_string(),
         }
     }
@@ -2038,6 +2041,12 @@ impl<'a> Projector<'a> {
                         view.granted_abilities.push(AbilityTextView { text: format!("Blocks {}{until} if able.", game.name(attacker)), spent: false });
                         continue;
                     }
+                    // A restriction on blocking one creature (CR 509.1b): "Can't block Duct Crawler this turn."
+                    EffectKind::CantBlockAttacker(attacker) => {
+                        let until = self.effect_until_text(e);
+                        view.granted_abilities.push(AbilityTextView { text: format!("Can't block {}{until}.", game.name(attacker)), spent: false });
+                        continue;
+                    }
                     // A requirement to block every attacker (CR 509.1c): "Blocks each attacking creature this turn if able."
                     EffectKind::MustBlockEach => {
                         let until = self.until_text(e.duration);
@@ -2350,7 +2359,7 @@ mod tests {
         };
         let source = put(&SOURCE); let island = put(&ISLAND); let swamp = put(&SWAMP);
         for (affected, kind, words) in [
-            (source, EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)) }, Words::NONE.changed(Word::Subtype(Subtype::Island), Word::Subtype(Subtype::Swamp))),
+            (source, EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)), value: 0 }, Words::NONE.changed(Word::Subtype(Subtype::Island), Word::Subtype(Subtype::Swamp))),
             (island, EffectKind::BlockRestriction { card: cards.id_of(&SOURCE), index: 0 }, Words::NONE.changed(Word::Subtype(Subtype::Wall), Word::Subtype(Subtype::Elf))),
             (source, EffectKind::ChangeText { from: Word::Subtype(Subtype::Island), to: Word::Subtype(Subtype::Forest) }, Words::NONE),
         ] {
@@ -2414,7 +2423,7 @@ mod tests {
         game.state.zone_push(Zone::STACK, spell);
         for index in 0..2 {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index, about: Target::None };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index, about: Target::None, value: 0 };
             game.state.effect_push(ContinuousEffect { source: spell, controller: PlayerId(0), timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
         }
         let names = vec!["A".to_string(), "B".to_string()];
@@ -2456,7 +2465,7 @@ mod tests {
         let named = put(&LURED, PlayerId(0));
         let blocker = put(&BLOCKER, PlayerId(1));
         let timestamp = game.state.timestamp();
-        let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Object(named) };
+        let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Object(named), value: 0 };
         game.state.effect_push(ContinuousEffect { source: named, controller: PlayerId(0), timestamp, affected: named, kind, duration: Duration::EndOfTurn, words: Words::NONE });
         let names = vec!["A".to_string(), "B".to_string()];
         let faces = HashSet::new();
@@ -2492,7 +2501,7 @@ mod tests {
         game.state.zone_push(Zone::hand(PlayerId(0)), card);
         for p in [PlayerId(0), PlayerId(1)] {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p) };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p), value: 0 };
             game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
         }
         let names = vec!["A".to_string(), "B".to_string()];
@@ -2508,7 +2517,7 @@ mod tests {
         // Made again for each player (a second resolution): two effects, said twice.
         for p in [PlayerId(0), PlayerId(1)] {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p) };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p), value: 0 };
             game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
         }
         let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
@@ -2540,7 +2549,7 @@ mod tests {
         game.state.zone_push(Zone::graveyard(PlayerId(0)), source);
         for _ in 0..2 {
             let timestamp = game.state.timestamp();
-            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)) };
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)), value: 0 };
             game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
         }
         let names = vec!["A".to_string(), "B".to_string()];

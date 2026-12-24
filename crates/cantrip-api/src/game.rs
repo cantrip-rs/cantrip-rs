@@ -861,8 +861,9 @@ pub trait Query {
 
     /// The number the lasting replacement effect whose function is being asked fixed as it was made
     /// (`EffectKind::Replacement`'s `value`, CR 608.2h): the X of Aladdin's Lamp's "look at the top X cards of your
-    /// library", each of its effects its own. Answered for its `applies` and `apply` and, through `Game`, its `then`; 0
-    /// outside such an effect's functions.
+    /// library", each of its effects its own. Answered for its `applies` and `apply` and, through `Game`, its `then`; and for
+    /// the set of a resolved rule (`EffectKind::LastingRule`'s `value`: Droning Bureaucrats' "mana value X"); 0 outside such
+    /// an effect's functions.
     fn replacement_value(&self) -> u32 {
         0
     }
@@ -2093,9 +2094,14 @@ pub trait Game: Query {
     /// (Exhaustion), or `Target::None`. Controlled by `item`'s controller (CR 109.5). Falter, Goblin Diplomats, Exhaustion,
     /// Mana Vapors.
     fn add_lasting_rule(&mut self, item: &StackItem, index: u8, about: Target, duration: Duration) {
+        self.add_lasting_rule_with_value(item, index, about, 0, duration);
+    }
+    /// `add_lasting_rule`, for a rule whose words name a number fixed as it resolves (CR 608.2h, 107.3m): its set reads `value`
+    /// as `Query::replacement_value`, whatever X is of its source later. Droning Bureaucrats' "each creature with mana value X".
+    fn add_lasting_rule_with_value(&mut self, item: &StackItem, index: u8, about: Target, value: u32, duration: Duration) {
         // A set has no one controller whose untap step it could wait for.
         debug_assert!(duration != Duration::DuringItsControllersNextUntapStep, "a rule about a set lasts until a named player's untap step");
-        let kind = EffectKind::LastingRule { card: item.ability.card, index, about };
+        let kind = EffectKind::LastingRule { card: item.ability.card, index, about, value };
         self.add_player_effect(item.controller, item.object, kind, duration);
     }
     /// "This turn, instead of declaring blockers, ..." (CR 614.1a, 509.1), made by the resolving spell or ability `item`: the
