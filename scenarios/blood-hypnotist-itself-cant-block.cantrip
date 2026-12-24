@@ -1,0 +1,57 @@
+# Blood Hypnotist: "This creature can't block." (CR 509.1b). Bot2's Memnite attacks on Bot2's turn; Blood Hypnotist is refused as its
+# blocker, while Voldaren Epicure#1 can still block it (CR 509.1a).
+
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Voldaren Epicure
+Voldaren Epicure
+Blood Hypnotist
+Mountain
+Mountain
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Voldaren Epicure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Voldaren Epicure.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blood Hypnotist.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+! Bot1.Block(Blood Hypnotist > Memnite)
+Bot1.Block(Voldaren Epicure#1 > Memnite)
+
+[Expect]
+Bot1.Life = 20
