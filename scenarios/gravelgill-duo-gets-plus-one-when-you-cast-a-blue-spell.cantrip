@@ -1,0 +1,47 @@
+# Gravelgill Duo (2/1, {2}{U/B}): "Whenever you cast a blue spell, this creature gets +1/+1 until end of turn." Turn 5: the Duo is cast
+# with Island, Swamp and Forest. Turn 7: Coral Eel ({1}{U}, blue) is cast with Island and Forest; the Duo is 3/2 until end of turn.
+
+[Bot1 Deck]
+Island
+Swamp
+Gravelgill Duo
+Coral Eel
+Forest
+Island
+Swamp
+Forest x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gravelgill Duo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravelgill Duo.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Coral Eel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravelgill Duo.Power = 3
+? Bot1.Battlefield.Gravelgill Duo.Toughness = 2
+? Bot1.Battlefield.Gravelgill Duo.Keywords = (absent)
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Gravelgill Duo.Power = 3
