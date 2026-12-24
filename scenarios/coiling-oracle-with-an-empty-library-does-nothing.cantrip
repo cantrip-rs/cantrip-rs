@@ -1,0 +1,31 @@
+# Coiling Oracle's enters trigger with an empty library: there is no top card to reveal (CR 701.20a), so the trigger does nothing,
+# and Bot1's hand gains and loses nothing from it. The seven-card deck is all in hand or play, so the library is empty at the start.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Coiling Oracle
+Plains
+Island
+Mountain
+Swamp
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Coiling Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Battlefield = Coiling Oracle; Mox Emerald; Mox Sapphire
+Bot1.Hand = Island; Mountain; Plains; Swamp
+Bot1.Library.Count = 0
