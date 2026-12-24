@@ -1347,16 +1347,23 @@ fn owner_it_cant_attack(q: &dyn Query, creature: ObjectId) -> Option<Target> {
 
 /// Attacks forbidden by resolved rules (CR 508.1c, 611.2c): Chronomantic Escape's open set is asked
 /// as attackers are declared; Promise of Loyalty names individual objects. Neither grants an ability,
-/// and both outlive their source. The named player is fixed on resolution; their planeswalkers, if the
-/// wording includes them, are read under their current controller and types. Battles are not included.
+/// and both outlive their source. The named player is fixed on resolution; their planeswalkers, or every permanent of theirs,
+/// battles too, if the wording includes them, are read under their current controller and types.
 pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures: &[ObjectId], targets: &[Target]) -> Vec<(ObjectId, Target)> {
     let mut barred = Vec::new();
     for e in &q.state().effects {
+        let mut permanents = false;
         let (player, planeswalkers) = match e.kind {
             EffectKind::CantAttackPlayer { player, planeswalkers } => (player, planeswalkers),
             EffectKind::LastingRule { card, index, about: Target::Player(player) } => match cards.get(card).lasting_rules.get(index as usize).map(|r| r.rule) {
                 Some(LastingRuleKind::CantAttackYou) => (player, false),
                 Some(LastingRuleKind::CantAttackYouOrPlaneswalkers) => (player, true),
+                // "During their next turn" is not yet: the duration becomes `EndOfTurn` as that turn begins (CR 611.2a).
+                Some(LastingRuleKind::CantAttackYouOrPermanentsYouControl) => {
+                    if matches!(e.duration, Duration::EndOfNextTurnOf(_)) { continue }
+                    permanents = true;
+                    (player, true)
+                }
                 _ => continue,
             },
             _ => continue,
@@ -1374,7 +1381,7 @@ pub fn lasting_rules_barring_attacks(q: &dyn Query, cards: &CardTable, creatures
             for &at in targets {
                 let protected = match at {
                     Target::Player(p) => p == player,
-                    Target::Object(id) => planeswalkers && q.controller(id) == player && q.chars(id).is(CardType::Planeswalker),
+                    Target::Object(id) => q.controller(id) == player && (permanents || planeswalkers && q.chars(id).is(CardType::Planeswalker)),
                     _ => false,
                 };
                 if protected && !barred.contains(&(creature, at)) { barred.push((creature, at)); }

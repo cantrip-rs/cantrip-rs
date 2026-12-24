@@ -3003,6 +3003,13 @@ pub enum LastingRuleKind {
     /// too, read under their current controller and types as attackers are declared. Battles stay attackable. Sandswirl
     /// Wanderglyph's "they can't attack you or planeswalkers you control this turn".
     CantAttackYouOrPlaneswalkers,
+    /// "Can't attack you or permanents you control" (CR 508.1c): `CantAttackYou` and every permanent that player controls that can be
+    /// attacked, a planeswalker or a battle (CR 508.1b), read under its current controller as attackers are declared. A battle the
+    /// player protects but doesn't control stays attackable. With `Duration::EndOfNextTurnOf` the rule holds only once that turn has
+    /// begun ("during their next turn"), not in what is left of the turn it was made in or a turn between, as `DoesntUntap` with
+    /// `Duration::DuringNextUntapStepOf` waits for its untap step. Willie Lumpkin, Postman's "that player can't attack you or
+    /// permanents you control during their next turn".
+    CantAttackYouOrPermanentsYouControl,
     /// "Can't attack you unless their controller pays [this] for each of those creatures" (CR 508.1d, 508.1h, 611.2c): a
     /// resolved rule about an open set that makes each creature it takes in, as attackers are declared, cost this much to
     /// declare as an attacker of the player the effect's words named (its "you", the rule's `about`) - that player alone,
