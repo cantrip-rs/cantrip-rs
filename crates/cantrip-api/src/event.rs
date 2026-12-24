@@ -648,6 +648,10 @@ pub enum Event {
     /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
     /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
     Proliferated { player: PlayerId },
+    /// `creature` fought `other` (CR 701.14a), recorded as the fight begins to deal its damage: one for each of the two, in one
+    /// batch, so an ability about one creature sees its own and a "one or more" ability both together (CR 603.2c). A creature
+    /// that fights itself fought once (CR 701.14c), and an instruction to fight that did nothing (CR 701.14b) is not recorded.
+    Fought { creature: ObjectId, other: ObjectId },
     /// `player` bent (CR 701.67c, 701.65b, 701.66b, 702.189b): paid a waterbend cost, however it was paid; exiled one or more
     /// objects as an airbend; earthbent, once the earthbend's actions are done even if some were impossible; or had a
     /// firebending ability resolve. Recorded as each is done, for "whenever you waterbend, earthbend, firebend, or airbend" and
@@ -1008,6 +1012,7 @@ impl Event {
             Event::ManaSpent { source, on, .. } => source == object || on == object,
             Event::SpentOnX { on, .. } => on == object,
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
+            Event::Fought { creature, other } => creature == object || other == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
             Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
@@ -1149,6 +1154,8 @@ impl EventMask {
     /// Counters were put on a player (CR 122.6, `Event::PlayerCountersPut`): a bit of its own, apart from the counters put
     /// on and taken off objects, so the abilities listening for those are not asked about a player's.
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
+    /// A creature fought (CR 701.14a).
+    pub const FOUGHT: EventMask = EventMask(1 << 89);
     /// A choice made as a spell or ability resolved (CR 101.4b, `Event::Chose`): recorded only, for what the players know.
     pub const CHOSE: EventMask = EventMask(1 << 83);
     /// Day became night or night became day (CR 732.1a).
@@ -1283,6 +1290,7 @@ impl EventMask {
             Event::Explored { .. } => EventMask::EXPLORED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
+            Event::Fought { .. } => EventMask::FOUGHT,
             Event::Bent { .. } => EventMask::BENT,
             Event::Foraged { .. } => EventMask::FORAGED,
             Event::CollectedEvidence { .. } => EventMask::COLLECTED_EVIDENCE,

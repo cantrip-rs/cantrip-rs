@@ -125,6 +125,9 @@ abilities: &[
   `EventMask::DAY_NIGHT_CHANGED` (`Event::DayNightChanged { now }`): told once a change, after the permanents it turns over, and
   never as the game first becomes day or night (CR 732.1a). An effect makes the change with `Game::become_day`/`become_night`; "if
   it's neither day nor night, it becomes day as this enters" is `enters: Some(day_night::becomes_day_as_enters)`.
+  "Whenever a creature you control fights" listens to `EventMask::FOUGHT` (`fight::creature_you_control_fights`): `Game::fight` records
+  `Event::Fought { creature, other }` for each of the two together before their damage (CR 701.14a), and nothing when no fight happens
+  (CR 701.14b).
   "Whenever ... activate(s) an ability" listens to `EventMask::ABILITY_ACTIVATED` and reads the event with
   `triggers::activation` (the object, the activating player, the `ActivatedDef`: `is_loyalty_ability()`,
   `is_mana_ability()`, `from`); only abilities that use the stack are activations a trigger sees - a mana ability's is
