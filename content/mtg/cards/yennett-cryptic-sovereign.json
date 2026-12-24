@@ -1,0 +1,13 @@
+{
+  "name": "Yennett, Cryptic Sovereign",
+  "manaCost": "{2}{W}{U}{B}",
+  "type": "Legendary Creature — Sphinx",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying, vigilance, menace\nWhenever Yennett attacks, reveal the top card of your library. You may cast it without paying its mana cost if its mana value is odd. If you don't cast it, draw a card.",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Menace"
+  ]
+}

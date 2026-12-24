@@ -1,0 +1,64 @@
+# Yennett, Cryptic Sovereign has flying, vigilance and menace (its JSON keywords). Under CR 702.9b a creature with flying can be blocked
+# only by fliers and reach creatures, so Bot2's two Memnites, ground creatures without reach, may not block it together, although
+# two blockers satisfy menace (CR 702.111b). One Ornithopter, a flier, may not block it alone (menace). Both refused blocks are
+# expected ('!'). Vigilance (CR 702.20b): Yennett does not tap to attack. The attack's trigger reveals the 9th card, Grizzly Bears
+# (even), which is drawn: hand 4. Yennett's 3 damage takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Yennett, Cryptic Sovereign
+Plains
+Memnite
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yennett, Cryptic Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yennett, Cryptic Sovereign > Bot2)
+!Bot2.Block(Memnite > Yennett, Cryptic Sovereign; Memnite#2 > Yennett, Cryptic Sovereign)
+!Bot2.Block(Ornithopter > Yennett, Cryptic Sovereign)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Yennett, Cryptic Sovereign.Tapped = false

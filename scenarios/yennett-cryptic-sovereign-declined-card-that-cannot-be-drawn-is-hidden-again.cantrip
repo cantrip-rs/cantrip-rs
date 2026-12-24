@@ -1,0 +1,53 @@
+# Yennett, Cryptic Sovereign: the top card is revealed while Bot1 is asked about it (CR 701.20a), so Bot2 sees Chromatic
+# Lantern. Bot1 declines, and Spirit of the Labyrinth lets nobody draw a second card in a turn: the Lantern stays on top
+# of the library, and Bot2 does not see it any more.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Yennett, Cryptic Sovereign
+Plains
+Spirit of the Labyrinth
+Island
+Chromatic Lantern
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yennett, Cryptic Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yennett, Cryptic Sovereign > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Chromatic Lantern
+Bot1.Decline
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 1
+Bot2.Life = 17
