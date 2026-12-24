@@ -1,0 +1,42 @@
+# Shadowmage Infiltrator (1/3, fear) with no creature on Bot2's side: it attacks on turn 3 and deals 1 to Bot2 (19), then "you may
+# draw a card" is accepted (CR 510.2, 603.2, 121.1). Hand: 4 after the turn-1 casts (Plains, Swamp, Mountain) and the turn-3 draw
+# (Island), then 5 after the draw.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Shadowmage Infiltrator
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shadowmage Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Shadowmage Infiltrator > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
