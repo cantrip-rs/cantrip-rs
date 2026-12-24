@@ -1,0 +1,11 @@
+{
+  "name": "Morkrut Behemoth",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie Giant",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "As an additional cost to cast this spell, sacrifice a creature or pay {1}{B}.\nMenace (This creature can't be blocked except by two or more creatures.)",
+  "keywords": [
+    "Menace"
+  ]
+}
