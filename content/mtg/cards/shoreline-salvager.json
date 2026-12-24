@@ -1,0 +1,8 @@
+{
+  "name": "Shoreline Salvager",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Surrakar",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to a player, if you control an Island, you may draw a card."
+}

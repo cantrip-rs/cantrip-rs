@@ -1,0 +1,48 @@
+# Shoreline Salvager (3/3, {3}{B}) with no Island under Bot1's control: the intervening "if you control an Island" is false at the
+# trigger (CR 603.4), so the trigger does nothing: no prompt, no draw. Turn 1: the four moxen pay for the Salvager and a Plains is
+# played, so the Salvager deals 3 to Bot2 (17) and the hand is 2 after the turn-3 draw (Plains, Island).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Shoreline Salvager
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shoreline Salvager.Cast
+Bot1.Hand.Plains.Play
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Shoreline Salvager > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 0
