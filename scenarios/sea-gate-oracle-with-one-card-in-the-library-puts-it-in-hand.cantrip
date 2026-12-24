@@ -1,0 +1,33 @@
+# Sea Gate Oracle with a library of one card (Lightning Bolt): it looks at the one card it has, which goes to hand with no other card
+# to put on the bottom and no question asked (CR 609.3, 401.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Sea Gate Oracle
+Island
+Island
+Island
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sea Gate Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Hand = Island; Island; Island; Lightning Bolt
+Bot1.Library.Count = 0
