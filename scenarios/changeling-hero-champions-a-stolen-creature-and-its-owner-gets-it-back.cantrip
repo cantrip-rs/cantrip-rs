@@ -1,0 +1,64 @@
+# "Return the exiled card to the battlefield under its owner's control" (CR 702.72a). Bot1 takes Bot2's Memnite with Control Magic
+# and exiles it to champion Changeling Hero. When the Hero leaves, Memnite returns to Bot2, not to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ornithopter
+Control Magic
+Changeling Hero
+Island x14
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Swords to Plowshares
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Control Magic.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Changeling Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Memnite)
+? Exile = Memnite
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Changeling Hero)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Turn = 3
+Exile = Changeling Hero
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite = (absent)

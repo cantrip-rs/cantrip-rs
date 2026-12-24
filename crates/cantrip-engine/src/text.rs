@@ -402,6 +402,7 @@ mod tests {
         const DECIDED: &[&str] = &[
             "Black Market Connections | \u{2022} Hire a Mercenary | label",
             "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
+            "Changeling Hero | Champion a creature | rules text",
             "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",
             "Davros, Dalek Creator | At the beginning of your end step, create a 3/3 black Dalek artifact creature token with menace if an opponent lost 3 or more life this turn. Then each opponent who lost 3 or more life this turn faces a villainous choice | rules text",
             "Dread Presence | Whenever a Swamp you control enters, choose one | rules text",
