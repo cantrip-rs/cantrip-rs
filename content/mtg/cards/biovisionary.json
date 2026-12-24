@@ -1,0 +1,8 @@
+{
+  "name": "Biovisionary",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of the end step, if you control four or more creatures named Biovisionary, you win the game."
+}

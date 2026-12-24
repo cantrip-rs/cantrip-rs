@@ -1,0 +1,54 @@
+# Biovisionary says "the end step", not "your end step" (CR 513.1a). With Leyline of Anticipation from the opening hand Bot1 casts
+# its fourth Biovisionary during Bot2's turn 8 and wins as that turn's end step begins.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Black Lotus
+Black Lotus
+Biovisionary
+Biovisionary
+Tropical Island
+Black Lotus
+Biovisionary
+Black Lotus
+Biovisionary
+Island x15
+
+[Bot2 Deck]
+Swamp x24
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Tropical Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Biovisionary.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {U})
+Bot1.Hand.Biovisionary.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T7 Bot1.End]
+? Bot1.Hand.Count = 1
+? Result = InProgress
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {U})
+Bot1.Hand.Biovisionary.Cast
+[T8 Bot2.End]
+
+[Expect]
+Turn = 8
+Result = Bot1 won

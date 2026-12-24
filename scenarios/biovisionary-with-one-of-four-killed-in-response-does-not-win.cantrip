@@ -1,0 +1,69 @@
+# Biovisionary's "if you control four or more creatures named Biovisionary" is checked as the end step begins and again as the
+# ability resolves (CR 603.4). On turn 5 Bot1 controls four, so each of the four triggers. Bot2 kills one with Terror in response:
+# with three left none of the abilities does anything, and the game goes on.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Biovisionary
+Biovisionary
+Biovisionary
+Tropical Island
+Black Lotus
+Biovisionary
+Island x15
+
+[Bot2 Deck]
+Swamp
+Swamp
+Terror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Biovisionary.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {U})
+Bot1.Hand.Biovisionary.Cast
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Tropical Island.Activate(Ability: Add {U})
+Bot1.Hand.Biovisionary.Cast
+[T5 Bot1.End]
+Bot1.Pass
+? Stack.Count = 4
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Biovisionary)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 4
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Count = 4
+
+[Expect]
+Turn = 6
+Result = InProgress

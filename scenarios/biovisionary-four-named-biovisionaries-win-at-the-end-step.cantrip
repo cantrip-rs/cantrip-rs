@@ -1,0 +1,84 @@
+# Biovisionary: "At the beginning of the end step, if you control four or more creatures named Biovisionary, you win the game."
+# Bot1 casts one Biovisionary (three mana) on each of turns 5, 7, 9 and 11. At turn 9's end step it controls three, so the game goes
+# on; on turn 11 it controls four when the end step begins (the intervening "if", CR 603.4), so Bot1 wins at that end step.
+
+[Bot1 Deck]
+Forest
+Island
+Forest
+Biovisionary
+Biovisionary
+Biovisionary
+Biovisionary
+Forest x10
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.End]
+? Result = InProgress
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Biovisionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.End]
+
+[Expect]
+Result = Bot1 won
