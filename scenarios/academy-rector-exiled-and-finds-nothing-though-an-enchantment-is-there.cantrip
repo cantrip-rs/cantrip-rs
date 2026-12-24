@@ -1,0 +1,39 @@
+# Bot1 exiles the Rector and may find no enchantment card though Ghostly Prison is there (CR 701.23b); an Island is refused. The
+# library is shuffled and nothing was revealed.
+
+[Bot1 Deck]
+Gleemox x4
+Academy Rector
+Murder
+Island x3
+Ghostly Prison
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Academy Rector.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Academy Rector)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search()
+
+[Expect]
+Exile = Academy Rector
+Bot1.Battlefield.Count = 4
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
