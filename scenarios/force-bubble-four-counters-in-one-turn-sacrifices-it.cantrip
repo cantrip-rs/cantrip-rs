@@ -1,0 +1,55 @@
+# Two Shocks in one turn put four depletion counters on Force Bubble (CR 614.1a), so the state trigger sacrifices it at exactly four
+# (CR 603.8). Five would be needed for a sacrifice rule set at five. Bot1 stays at 20 life because every point is replaced.
+
+[Bot1 Deck]
+Mox Pearl x4
+Force Bubble
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby x2
+Shock x2
+Mountain x3
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Force Bubble.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Force Bubble.Counters.Depletion = 4
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Force Bubble = (absent)

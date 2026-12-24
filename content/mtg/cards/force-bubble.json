@@ -1,0 +1,6 @@
+{
+  "name": "Force Bubble",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "If damage would be dealt to you, put that many depletion counters on this enchantment instead.\nWhen there are four or more depletion counters on this enchantment, sacrifice it.\nAt the beginning of each end step, remove all depletion counters from this enchantment."
+}
