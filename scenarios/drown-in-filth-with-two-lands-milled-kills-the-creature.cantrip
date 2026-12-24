@@ -1,0 +1,41 @@
+# Drown in Filth where two of the four milled cards are Islands: two lands are in the graveyard, so the 1/2 Brinebarrow Intruder gets
+# -2/-2, becomes -1/0 and is put into the graveyard as a state-based action. Bot1's graveyard holds two Islands, two Bolts, the
+# Intruder and Drown in Filth (six); its library keeps 9.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Brinebarrow Intruder
+Drown in Filth
+Forest x3
+Island x2
+Lightning Bolt x2
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brinebarrow Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Drown in Filth.Cast(Bot1.Battlefield.Brinebarrow Intruder)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Brinebarrow Intruder = (absent)
+Bot1.Library.Count = 9
+Bot1.Graveyard.Count = 6
