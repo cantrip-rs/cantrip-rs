@@ -53,7 +53,8 @@ pub fn was_kicked(q: &dyn Query, asker: &Asker) -> bool {
 /// Whether `spell`, any spell on the stack, was kicked (CR 702.33d): "whenever a player kicks a spell". The core counts every optional
 /// cost given as `CardDef::kicker` or `non_mana` in `Obj::kicked` - buyback's, offspring's, squad's, replicate's and "you may
 /// waterbend" too - and none of those is a kicker, so the face the spell was cast as (a copy's, for a copy that was cast) must print
-/// one. A card asking of itself knows what its cost is and reads `kicked` alone. Saproling Infestation prints it.
+/// one. A card asking of itself knows what its cost is and reads `kicked` alone. Saproling Infestation, Merfolk Falconer and
+/// Risen Riptide print it.
 pub fn spell_was_kicked(q: &dyn Query, spell: ObjectId) -> bool {
     let obj = q.obj(spell);
     obj.kicked > 0 && q.card(q.card_table().current(obj)).text.lines().any(|line| line.starts_with("Kicker") || line.starts_with("Multikicker"))
