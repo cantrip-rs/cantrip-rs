@@ -1,0 +1,29 @@
+# Elvish Mariner (3/2): "tap up to X target nonland permanents" is "up to", so Bot1 may choose no target for the scry trigger. On
+# turn 3 Mariner attacks with Bot2 holding only an Island, so the scry 1 (X = 1) is answered with no target chosen; Bot2 takes 3
+# (20 to 17) and nothing else changes (CR 603.3d, 115.1, 701.22).
+
+[Bot1 Deck]
+Black Lotus
+Elvish Mariner
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Elvish Mariner.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Elvish Mariner > Bot2)
+Bot1.Arrange( | Island)
+Bot1.Target()
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Elvish Mariner.Tapped = true

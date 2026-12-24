@@ -1,0 +1,37 @@
+# Elvish Mariner (3/2): the attack trigger scries 1 (X = 1 card looked at) and taps "up to X target nonland permanents". Bot2 has two
+# nonland permanents (Memnite and Black Lotus). Choosing both is refused; the trigger may choose none. Bot2 takes 3 (20 -> 17)
+# (CR 115.1, 601.2c, 603.3d).
+
+[Bot1 Deck]
+Black Lotus
+Elvish Mariner
+Island x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Elvish Mariner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Elvish Mariner > Bot2)
+Bot1.Arrange( | Island)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Black Lotus)
+Bot1.Target()
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
