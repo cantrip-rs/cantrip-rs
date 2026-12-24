@@ -1,0 +1,48 @@
+# Afiya Grove's state trigger (CR 603.8): "When this enchantment has no +1/+1 counters on it, sacrifice it." Bot1 moves its three counters
+# onto the Ornithopter one upkeep at a time (turns 5, 7, 9). The third move leaves the Grove with none, and it is sacrificed: it is in
+# Bot1's graveyard, and the Ornithopter has all three counters (3/5).
+
+[Bot1 Deck]
+Forest
+Forest
+Ornithopter
+Afiya Grove
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Afiya Grove.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Ornithopter.Toughness = 5
+Stack.Count = 0

@@ -1,0 +1,45 @@
+# Afiya Grove ({1}{G}): enters with three +1/+1 counters, and at each of Bot1's upkeeps moves one of them onto a target creature (CR 122.1).
+# Bot1's Ornithopter (0/2, cast for no mana) takes a counter on turn 5 and another on turn 7: 1/3, then 2/4. The Grove keeps 1 counter.
+
+[Bot1 Deck]
+Forest
+Forest
+Ornithopter
+Afiya Grove
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Afiya Grove.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Afiya Grove.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Afiya Grove.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Afiya Grove.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Stack.Count = 0
