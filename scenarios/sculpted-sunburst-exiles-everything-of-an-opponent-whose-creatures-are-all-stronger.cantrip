@@ -1,0 +1,44 @@
+# Sculpted Sunburst (CR 608.2c): Bot1 chooses Memnite (power 1) over its own Savannah Lions (power 2). Bot2's only creature, a Savannah Lions,
+# has greater power, so Bot2 may choose none; both Lions, chosen by no player, are exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Sculpted Sunburst
+Memnite
+Plains
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sculpted Sunburst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Exile = Savannah Lions; Savannah Lions
+Bot2.Battlefield = Mox Pearl
+Bot1.Battlefield = Memnite; Plains; Mox Pearl; Mox Jet
