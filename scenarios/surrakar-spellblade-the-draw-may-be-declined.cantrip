@@ -1,0 +1,30 @@
+# Surrakar Spellblade (2/1) has one charge counter from Giant Growth on turn 1. On turn 3 it hits Bot2 for 2 (20 -> 18) and Bot1
+# declines the draw: library 13, turn-3 draw 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Surrakar Spellblade
+Giant Growth
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Surrakar Spellblade.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Surrakar Spellblade)
+Bot1.Accept
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surrakar Spellblade > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Surrakar Spellblade.Counters.Charge = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 12

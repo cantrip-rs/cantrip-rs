@@ -1,0 +1,43 @@
+# Surrakar Spellblade (2/1) has one charge counter from Giant Growth on turn 1. On turn 3 it hits Bot2 for 2 (20 -> 18), and Bot2's
+# Lightning Bolt kills it with the draw ability on the stack. The ability uses the counters it had when it was last on the battlefield
+# (CR 608.2h): Bot1 may draw one card. Library 13, turn-3 draw 12, this draw 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Surrakar Spellblade
+Giant Growth
+Island x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Surrakar Spellblade.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Surrakar Spellblade)
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surrakar Spellblade > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Surrakar Spellblade)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard.Count = 3
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 11

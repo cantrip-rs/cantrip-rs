@@ -1,0 +1,46 @@
+# Surrakar Spellblade (2/1, {1}{U}{U}): "whenever you cast an instant or sorcery spell, you may put a charge counter on this creature"
+# and "whenever this creature deals combat damage to a player, you may draw X cards, where X is the number of charge counters on it"
+# (CR 510.2, 121.1). Bot1 casts Surrakar on turn 1 with Black Lotus (blue), then casts Giant Growth (an instant) on it with Mox Emerald
+# and puts a charge counter on it. On turn 3 Surrakar hits Bot2 for 2 (20 -> 18); Bot1 accepts and draws X = 1. Hand: 3 Islands + draw
+# step 1 = 4, Island played 3, +1 = 4; library 13 -> 12 -> 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Surrakar Spellblade
+Giant Growth
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Surrakar Spellblade.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Surrakar Spellblade)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surrakar Spellblade > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
