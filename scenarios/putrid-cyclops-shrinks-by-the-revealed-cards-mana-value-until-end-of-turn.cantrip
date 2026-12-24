@@ -1,0 +1,37 @@
+# Putrid Cyclops: "When this creature enters, scry 1, then reveal the top card of your library. This creature gets -X/-X
+# until end of turn, where X is that card's mana value." Bot1 keeps Grizzly Bears (mana value 2) on top, so the 3/3 is 1/1
+# for the turn and 3/3 again on turn 2. The Bears stay on top of the library.
+
+[Bot1 Deck]
+Black Lotus
+Putrid Cyclops
+Island x5
+Grizzly Bears
+Serra Angel
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Putrid Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | )
+? Bot1.Battlefield.Putrid Cyclops.Power = 1
+? Bot1.Battlefield.Putrid Cyclops.Toughness = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Putrid Cyclops.Power = 3
+Bot1.Battlefield.Putrid Cyclops.Toughness = 3
+Bot1.Revealed = Grizzly Bears
+Bot1.Library.Top = Grizzly Bears
+Bot1.Library.Count = 7
