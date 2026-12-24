@@ -1,0 +1,55 @@
+# Goblin Locksmith {1}{R} (CR 603.1, 509.1b): when it attacks, creatures with defender can't block this turn. Bot2's Wall of Runes (0/4,
+# defender) is refused. Bot2's Ornithopter (no defender) may still block, takes the 2 damage and dies, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Goblin Locksmith
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Wall of Runes
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Locksmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Runes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Arrange(Island | )
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Locksmith > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Wall of Runes > Goblin Locksmith)
+Bot2.Block(Ornithopter > Goblin Locksmith)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
