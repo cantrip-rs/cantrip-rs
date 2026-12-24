@@ -7,7 +7,7 @@
 use cantrip_api::*;
 
 /// The trigger conditions of an Oracle text: each line, quoted ability and parenthesised reminder, cut into sentences, that
-/// starts with "when", "whenever" or "at" (after an ability word's dash).
+/// starts with "when", "whenever" or "at" (after an ability word's dash or an activated ability's cost).
 fn oracle_conditions(text: &str) -> Vec<String> {
     let text = text.to_ascii_lowercase().replace('\u{2014}', "-");
     text.split(['\n', '(', ')', '"', '\u{201c}', '\u{201d}'])
@@ -16,6 +16,8 @@ fn oracle_conditions(text: &str) -> Vec<String> {
             let s = s.trim();
             // A delayed ability's trigger condition may follow its instruction ("Sacrifice it when you lose control of this creature").
             let s = s.find(" when you lose control").map_or(s, |at| &s[at + 1..]);
+            // So may one an activated ability sets up ("{1}{U}{B}: Whenever a card is put into an opponent's graveyard from anywhere this turn").
+            let s = s.find(": when").map_or(s, |at| &s[at + 2..]);
             match s.find(" - ") {
                 Some(at) if s[..at].split(' ').count() <= 3 => s[at + 3..].trim().to_string(),
                 _ => s.to_string(),
