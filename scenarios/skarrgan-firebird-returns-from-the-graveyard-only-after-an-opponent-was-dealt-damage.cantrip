@@ -1,0 +1,64 @@
+# "{R}{R}{R}: Return this card from your graveyard to your hand. Activate only if an opponent was dealt damage this
+# turn" (CR 602.5b). Turn 3: refused before any damage, and after Bot1 Shocks itself; legal once Shock has dealt damage
+# to Bot2, for exactly {R}{R}{R}. Turn 5: cast with no damage dealt this turn, the Firebird is a 3/3.
+
+[Bot1 Deck]
+Gleemox x4
+Entomb
+Shock x2
+Skarrgan Firebird
+Gleemox x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Skarrgan Firebird)
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Skarrgan Firebird.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+! Bot1.Graveyard.Skarrgan Firebird.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Skarrgan Firebird.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Skarrgan Firebird
+? Bot1.Graveyard = Shock; Shock; Entomb
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Skarrgan Firebird.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skarrgan Firebird.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Skarrgan Firebird.Power = 3
+Bot1.Battlefield.Skarrgan Firebird.Toughness = 3

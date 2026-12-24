@@ -1,0 +1,55 @@
+# Skarrgan Firebird's {R}{R}{R} is refused with two red and three blue mana, in a turn in which an opponent was dealt
+# damage. Bot2, dealt 1 damage by Scorching Spear, then leaves the game: the damage is still found (CR 800.4i), and with
+# a third red mana the card returns to Bot1's hand.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Entomb
+Scorching Spear
+Gleemox
+Memnite
+Skarrgan Firebird
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Skarrgan Firebird)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Skarrgan Firebird.Activate(Mana: short)
+Bot2.Concede
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Skarrgan Firebird.Activate
+? Bot1.Mana = {U}{U}{U}
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand = Skarrgan Firebird
+Bot1.Graveyard = Black Lotus; Scorching Spear; Entomb
+Bot3.Life = 20
