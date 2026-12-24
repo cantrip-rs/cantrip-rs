@@ -1,0 +1,31 @@
+# Priest of Gix: "When this creature enters, add {B}{B}{B}." (CR 603.6a, 106.4). Bot1 casts the Priest on turn 1 with three Gleemox
+# tapped for black. The enters trigger resolves in the main phase and leaves {B}{B}{B} in the pool, and nothing else is added.
+
+[Bot1 Deck]
+Gleemox x6
+Priest of Gix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Priest of Gix.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {B}{B}{B}
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Mana = {B}{B}{B}
