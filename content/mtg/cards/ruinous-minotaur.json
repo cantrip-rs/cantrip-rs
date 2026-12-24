@@ -1,0 +1,8 @@
+{
+  "name": "Ruinous Minotaur",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals damage to an opponent, sacrifice a land."
+}

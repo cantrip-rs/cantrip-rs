@@ -1,0 +1,33 @@
+# Ruinous Minotaur (5/2): "whenever this creature deals damage to an opponent, sacrifice a land" (CR 603.2, 701.21a). Cast on turn 3 with
+# Black Lotus (RRR), attacking on turn 5 into Bot2, which has no blocker. Bot2 takes 5 (20 down to 15), then Bot1 chooses which of its two
+# lands to sacrifice: the Island, keeping the Mountain.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Ruinous Minotaur
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Ruinous Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Ruinous Minotaur > Bot2)
+Bot1.Choose(Island)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Mountain; Ruinous Minotaur
+Bot1.Graveyard = Island; Black Lotus
