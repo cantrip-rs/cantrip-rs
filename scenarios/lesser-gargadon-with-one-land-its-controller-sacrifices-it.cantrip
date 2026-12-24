@@ -1,0 +1,42 @@
+# Lesser Gargadon: "Whenever this creature attacks or blocks, sacrifice a land" (CR 508.1, 603.2, 701.21a). Bot1's only land is the
+# Mountain it plays on turn 1; Mox Ruby, Mox Jet and Mox Pearl are not lands. Bot1 casts Lesser Gargadon on turn 3 with the four
+# mana sources, then attacks on turn 5. Its only land is sacrificed without a choice, and the three Moxes stay.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Lesser Gargadon
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lesser Gargadon.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Lesser Gargadon > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Mountain
+Bot1.Battlefield.Count = 4
+Bot2.Life = 14
