@@ -1,0 +1,33 @@
+# Mind Sculpt targets an opponent, so Bot1 cannot cast it at itself: the cast is refused while Mox Sapphire and Mox Jet are still
+# untapped (positive control: the same cast at Bot2 then succeeds and mills seven). Bot2's library of 13 loses seven and keeps six.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mind Sculpt
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mind Sculpt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mind Sculpt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Library.Count = 6
+Bot2.Graveyard.Count = 7
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 1
