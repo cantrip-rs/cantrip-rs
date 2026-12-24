@@ -1,0 +1,13 @@
+{
+  "name": "Korvold, Gleeful Glutton",
+  "manaCost": "{5}{B}{R}{G}",
+  "type": "Legendary Creature — Dragon Noble",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This spell costs {1} less to cast for each card type among permanents you've sacrificed this turn.\nFlying, trample, haste\nWhenever Korvold deals combat damage to a player, put X +1/+1 counters on Korvold and draw X cards, where X is the number of permanent types among cards in your graveyard.",
+  "keywords": [
+    "Flying",
+    "Trample",
+    "Haste"
+  ]
+}

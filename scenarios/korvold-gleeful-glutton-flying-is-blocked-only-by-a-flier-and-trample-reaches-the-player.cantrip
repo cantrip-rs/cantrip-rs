@@ -1,0 +1,65 @@
+# Korvold, Gleeful Glutton (4/4 flying trample haste): Bot1 casts Korvold on turn 1 for seven mana, one less for the sacrificed Black
+# Lotus. On turn 3 Bot2's Memnite cannot block it (flying, CR 702.9b), and Bot2's Cloud Sprite (1/1 flier) blocks. Trample (CR 702.19b)
+# sends 4 - 1 = 3 to Bot2 (20 -> 17). Korvold then gets X = 1 counter and draws 1 (Black Lotus is the one permanent card, of one type, in
+# the graveyard). Hand: Island + turn-3 draw = 2, Island played = 1, Korvold draw = 2; library 13 -> 12 -> 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Korvold, Gleeful Glutton
+Island x14
+
+[Bot2 Deck]
+Memnite
+Cloud Sprite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Korvold, Gleeful Glutton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Cloud Sprite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Korvold, Gleeful Glutton > Bot2)
+! Bot2.Block(Memnite > Korvold, Gleeful Glutton)
+Bot2.Block(Cloud Sprite > Korvold, Gleeful Glutton)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11
+Bot1.Battlefield.Korvold, Gleeful Glutton.Counters.PlusOnePlusOne = 1
