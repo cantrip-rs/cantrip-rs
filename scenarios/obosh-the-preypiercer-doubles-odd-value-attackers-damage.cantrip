@@ -1,0 +1,96 @@
+# Obosh, the Preypiercer (mana value 5, odd; 3/5). "If a source you control with an odd mana value would deal damage to a permanent
+# or player, it deals double that damage to that permanent or player instead." Savannah Lions (mana value 1, odd) is cast on turn 1
+# and attacks alone on turn 3 before Obosh is out: 2 damage, 20 to 18 (no doubling). Obosh is cast on turn 9 with five lands. On
+# turn 11 Obosh and Lions attack together: Obosh's 3 is doubled to 6 and Lions' 2 is doubled to 4, so 18 to 8. The Companion
+# condition (odd mana values and lands in the starting deck) is read only before the game and is not tested here.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Mountain
+Mountain
+Mountain
+Mountain
+Obosh, the Preypiercer
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Obosh, the Preypiercer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Attack(Obosh, the Preypiercer > Bot2; Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 8
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Turn = 11
+Bot1.Battlefield.Obosh, the Preypiercer.Power = 3
