@@ -1,0 +1,8 @@
+{
+  "name": "Famished Foragers",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Vampire",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, if an opponent lost life this turn, add {R}{R}{R}.\n{2}{R}, Discard a card: Draw a card."
+}
