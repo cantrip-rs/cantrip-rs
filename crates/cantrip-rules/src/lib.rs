@@ -1704,7 +1704,9 @@ impl Game {
                 return false;
             }
             let reads = cast::as_cast::WithWords::effect(self, effect);
-            (rule.applies)(&reads, &static_rules::lasting_asker(self, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
+            // One about a player's next turn takes in nothing before that turn begins.
+            !matches!(effect.duration, Duration::DuringNextTurnOf(_))
+                && (rule.applies)(&reads, &static_rules::lasting_asker(self, effect, RuleList::LastingRules, card, usize::from(index)), about, id)
         })
     }
 

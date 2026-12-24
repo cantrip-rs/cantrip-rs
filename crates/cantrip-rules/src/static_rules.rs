@@ -1749,7 +1749,8 @@ pub fn phase_in_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -
 /// The rules about an open set of objects that resolved spells and abilities made (CR 611.2c, `EffectKind::LastingRule`) that
 /// say `rule` of the object `id` now (a permanent, or a card for a rule about cards): one for each such effect whose set takes in `id` as it is now, asked as the effect's
 /// source and controller with what its words named (`OpenSet`). A rule of the game, not an ability of `id` or of the source,
-/// so it holds whatever abilities either has lost (CR 613.1f), and it outlives the source (CR 611.2a).
+/// so it holds whatever abilities either has lost (CR 613.1f), and it outlives the source (CR 611.2a). One about a player's next
+/// turn says nothing until that turn begins (`Duration::DuringNextTurnOf`).
 pub fn lasting_rules_on<'a>(
     q: &'a dyn Query,
     cards: &'static CardTable,
@@ -1763,7 +1764,9 @@ pub fn lasting_rules_on<'a>(
             .get(index as usize)
             .is_some_and(|r| {
                 let reads = WithWords::effect(q, &e);
-                r.rule == rule && (r.applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, id)
+                r.rule == rule
+                    && !matches!(e.duration, Duration::DuringNextTurnOf(_))
+                    && (r.applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, id)
             }),
         _ => false,
     })
