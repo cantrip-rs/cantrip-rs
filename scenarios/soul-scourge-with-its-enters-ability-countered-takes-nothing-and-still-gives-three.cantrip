@@ -1,0 +1,47 @@
+# Stifle counters Soul Scourge's enters ability, so Bot2 loses nothing. Bot2 was that ability's target all the same, and the leaves ability
+# doesn't ask whether life was lost: when the Scourge dies Bot2 gains 3 (20 -> 23; CR 607.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Soul Scourge
+Stifle
+Lightning Bolt
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soul Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Soul Scourge)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Soul Scourge)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 23
