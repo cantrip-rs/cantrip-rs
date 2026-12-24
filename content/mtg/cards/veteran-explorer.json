@@ -1,0 +1,8 @@
+{
+  "name": "Veteran Explorer",
+  "manaCost": "{G}",
+  "type": "Creature — Human Soldier Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle."
+}

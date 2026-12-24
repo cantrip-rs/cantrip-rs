@@ -1,0 +1,55 @@
+# Veteran Explorer: "each player may search ... up to two basic land cards". Bot1 (active) declines and so searches nothing and
+# shuffles nothing; Bot2 accepts and finds one Plains (the search is "up to two", and only one is taken). Bot2 alone shuffles.
+# Explorer and Memnite die in combat on turn 3, as in the scenario that accepts.
+
+[Bot1 Deck]
+Forest
+Veteran Explorer
+Forest
+Forest
+Tundra
+Island
+Island
+Forest x3
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island
+Plains
+Plains
+Plains
+Island x2
+Plains x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Veteran Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Veteran Explorer > Bot2)
+Bot2.Block(Memnite > Veteran Explorer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Accept
+Bot2.Search(Plains)
+
+[Expect]
+Bot1.Graveyard = Veteran Explorer
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Forest
+Bot2.Battlefield = Island; Plains
+Bot1.Shuffles = 0
+Bot2.Shuffles = 1

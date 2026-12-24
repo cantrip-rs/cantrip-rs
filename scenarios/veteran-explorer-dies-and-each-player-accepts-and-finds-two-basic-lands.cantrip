@@ -1,0 +1,64 @@
+# Veteran Explorer: "When this creature dies, each player may search their library for up to two basic land cards, put them onto
+# the battlefield, then shuffle." Bot1's Explorer (1/1) attacks Bot2 on turn 3 and is blocked by Bot2's Memnite (1/1): both die.
+# Bot1 (the active player) is asked first and accepts, finding two Forests; the Tundra in Bot1's library is not a basic land
+# card and is refused. Bot2 accepts and finds two Plains. Both players shuffle.
+
+[Bot1 Deck]
+Forest
+Veteran Explorer
+Forest
+Forest
+Island
+Island
+Island
+Forest x3
+Tundra
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island
+Plains
+Plains
+Plains
+Island x2
+Plains x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Veteran Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Veteran Explorer > Bot2)
+Bot2.Block(Memnite > Veteran Explorer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Tundra)
+! Bot1.Search(Island; Island; Island)
+Bot1.Search(Forest; Forest)
+Bot2.Accept
+Bot2.Search(Plains; Plains)
+
+[Expect]
+Bot1.Graveyard = Veteran Explorer
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Forest; Forest; Forest
+Bot2.Battlefield = Island; Plains; Plains
+Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Battlefield.Forest#3.Tapped = false
+Bot1.Shuffles = 1
+Bot2.Battlefield.Plains#1.Tapped = false
+Bot2.Battlefield.Plains#2.Tapped = false
+Bot2.Shuffles = 1
