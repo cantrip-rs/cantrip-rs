@@ -1,0 +1,50 @@
+# Blocking puts a +1/+1 counter on it (CR 603.2). Removing a counter makes it unblockable this turn (CR 602.1a, 509.1b); with no
+# counter left the same attack can be blocked again the next time (CR 122.1).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Spincrusher
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spincrusher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Spincrusher > Phyrexian Walker)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Spincrusher.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Spincrusher.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Spincrusher.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spincrusher.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Spincrusher > Bot2)
+! Bot2.Block(Phyrexian Walker > Spincrusher)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Spincrusher.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Spincrusher > Bot2)
+Bot2.Block(Phyrexian Walker > Spincrusher)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Spincrusher.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 20

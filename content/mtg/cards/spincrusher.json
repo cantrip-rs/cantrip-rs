@@ -1,0 +1,8 @@
+{
+  "name": "Spincrusher",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Whenever this creature blocks, put a +1/+1 counter on it.\nRemove a +1/+1 counter from this creature: This creature can't be blocked this turn."
+}
