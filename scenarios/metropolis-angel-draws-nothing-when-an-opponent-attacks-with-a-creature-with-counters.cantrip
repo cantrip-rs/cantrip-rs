@@ -1,0 +1,43 @@
+# Metropolis Angel: "Whenever you attack with one or more creatures with counters on them, draw a card." Bot2 attacks Bot1 with Rigo,
+# Streetwise Mentor, which has a shield counter: the attacking player is not Metropolis Angel's controller, so nothing triggers. Rigo's
+# power is 2, so its own ability does not trigger either. Bot1's library: 13 -> 12 (turn 3); Bot2's: 13 -> 12 (turn 2) -> 11 (turn 4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Metropolis Angel
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Rigo, Streetwise Mentor
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Metropolis Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Rigo, Streetwise Mentor.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Rigo, Streetwise Mentor > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Library.Count = 12
+Bot2.Library.Count = 11
+Bot2.Battlefield.Rigo, Streetwise Mentor.Counters.Shield = 1
