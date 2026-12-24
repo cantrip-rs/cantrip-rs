@@ -5488,6 +5488,8 @@ mod keyword_family_tests;
 
 #[cfg(test)]
 mod combat_group_tests;
+#[cfg(test)]
+mod another_players_hand_tests;
 
 #[cfg(test)]
 mod combat_delayed_tests;

@@ -7,7 +7,7 @@ use crate::cast::as_cast::QueryAsFace;
 use crate::cast::ways::outside_reached;
 use crate::layers::{self, live};
 use crate::permissions::{
-    exile_casts_of, Given, granted_ways_of, land_rules, LandRules, own_zone_casts, permission_stands, usable_cost,
+    exile_casts_of, Given, granted_ways_of, hand_play, land_rules, LandRules, own_zone_casts, permission_stands, usable_cost,
 };
 
 /// The land plays `player` may make now (CR 305.1, 305.2), each by what lets the land be played from where it is: the rules
@@ -58,6 +58,12 @@ pub(crate) fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOpti
     }
     for &id in cx.s().zone(Zone::hand(player)) {
         offer(id, None, options);
+    }
+    // From another player's hand, by an effect that lets this player (Sen Triplets).
+    for (owner, by) in hand_play(cx, player) {
+        for &id in cx.s().zone(Zone::hand(owner)) {
+            offer(id, Some(by), options);
+        }
     }
     for &by in &graveyard {
         for &id in cx.s().zone(Zone::graveyard(player)) {

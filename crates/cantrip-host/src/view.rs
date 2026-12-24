@@ -1093,6 +1093,13 @@ impl<'a> Projector<'a> {
                     format!("{} life total can't change", if p == self.viewer { "Your" } else { "Their" })
                 }
                 EffectKind::CantBecomeMonarch(q) if q == p => format!("{you} can't become the monarch"),
+                // "That player can't activate abilities" (CR 602.5) and "you may play lands and cast spells from that player's hand"
+                // (CR 601.3): Sen Triplets.
+                EffectKind::PlayerCantActivate(q) if q == p => format!("{you} can't activate abilities"),
+                EffectKind::PlayFromHandOf(q) if e.controller == p => {
+                    let whose = if q == self.viewer { "your".to_string() } else { format!("{}'s", self.names[q.0 as usize]) };
+                    format!("{you} may play lands and cast spells from {whose} hand")
+                }
                 // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no
                 // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
                 EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),

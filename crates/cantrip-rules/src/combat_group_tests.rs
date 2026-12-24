@@ -18,9 +18,19 @@ static ALONE: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Creature]),
     ..CardDef::BLANK
 };
+/// "That player can't block with more than one creature this combat" (Mirri, Weatherlight Duelist).
+static ONE_BLOCKER: CardDef = CardDef {
+    name: "Combat one blocker fixture",
+    lasting_rules: &[LastingRule {
+        text: "That player can't block with more than one creature this combat.",
+        rule: LastingRuleKind::AtMostOneBlocks,
+        applies: |q, _, about, id| about == Target::Player(q.controller(id)),
+    }],
+    ..CardDef::BLANK
+};
 static BEAR: CardDef = CardDef { name: "Combat group bear", types: TypeSet::of(&[CardType::Creature]), ..CardDef::BLANK };
 fn game() -> Game {
-    let t = Box::leak(Box::new(CardTable::new([&CAP, &ALONE, &BEAR])));
+    let t = Box::leak(Box::new(CardTable::new([&CAP, &ALONE, &ONE_BLOCKER, &BEAR])));
     Game::new(t, &Setup { decks: vec![vec![], vec![]], ..Default::default() })
 }
 fn put(g: &mut Game, d: &'static CardDef, p: PlayerId) -> ObjectId {
@@ -74,4 +84,22 @@ fn a_restriction_about_one_creature_binds_only_that_subject_and_counts_every_mem
     assert_eq!(v, [CombatGroup { subjects: vec![alone], members: ids.to_vec(), at_least: 0, at_most: 1 }]);
     assert!(static_rules::combat_groups(&cx(&mut g), CombatRole::Attacker, &[own]).is_empty(), "no subject can attack");
     assert!(static_rules::combat_groups(&cx(&mut g), CombatRole::Blocker, &ids).is_empty());
+}
+
+/// CR 509.1b, 611.2c: the resolved rule lets at most one creature of the player it names block, one that arrived after it was
+/// made counted; it limits no attack and no other player's blocks, and ends with its duration.
+#[test]
+fn a_resolved_rule_lets_at_most_one_creature_of_a_player_block() {
+    let mut g = game();
+    let source = put(&mut g, &ONE_BLOCKER, A);
+    let mine = put(&mut g, &BEAR, A);
+    let theirs = put(&mut g, &BEAR, B);
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&ONE_BLOCKER), index: 0, about: Target::Player(B), value: 0 };
+    cx(&mut g).add_effect(source, source, kind, Duration::EndOfCombat);
+    let later = put(&mut g, &BEAR, B);
+    let ids = [mine, theirs, later];
+    let v = static_rules::combat_groups(&cx(&mut g), CombatRole::Blocker, &ids);
+    assert_eq!(v, [CombatGroup { subjects: vec![theirs, later], members: vec![theirs, later], at_least: 0, at_most: 1 }]);
+    assert!(static_rules::combat_groups(&cx(&mut g), CombatRole::Attacker, &ids).is_empty());
+    assert!(static_rules::combat_groups(&cx(&mut g), CombatRole::Blocker, &[mine]).is_empty());
 }
