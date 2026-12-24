@@ -1,0 +1,41 @@
+# Dark Suspicions with a negative X: "that player loses X life, where X is the number of cards in that player's hand minus the number
+# of cards in your hand." Bot2 plays an Island and four zero-cost Moxen on turn two, so its hand is 3 by turn five while Bot1 holds 6
+# (5 after its turn-one draw, plus its turn-four draw). X is negative and Bot2 loses nothing at turn five. Bot2 loses 2 at its
+# turn-two upkeep (7 cards against Bot1's 5), from 20 to 18; Bot3 loses 2 at its turn-three upkeep the same way.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Dark Suspicions
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Suspicions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T5 Bot2.Main1]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 18
+Stack.Count = 0
