@@ -1,0 +1,42 @@
+# Sleight of Mind changes "black" to "white" in Spectral Bears' text (CR 612.1). Bot2 controls Savannah Lions, a white nontoken creature, so
+# the ability doesn't trigger and the Bears untaps on turn 5.
+
+[Bot1 Deck]
+Spectral Bears
+Mox Emerald
+Forest
+Mox Sapphire
+Sleight of Mind
+Forest x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spectral Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Spectral Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spectral Bears > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Spectral Bears.Tapped = false
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
