@@ -1,0 +1,6 @@
+{
+  "name": "Seed the Land",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a land enters, its controller creates a 1/1 green Snake creature token."
+}
