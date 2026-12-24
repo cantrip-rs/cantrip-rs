@@ -1,0 +1,64 @@
+# Kiyomaro, First to Stand with seven cards in hand dealing exactly 1 combat damage: Bot2 holds two Shieldmate's Blessings (CR 615.7),
+# each preventing 3 of the 7 damage Kiyomaro would deal to Bot2, so 1 damage is dealt (CR 615.6). That damage is dealt, so the trigger
+# fires (CR 120.8), and the hand is still seven, so Bot1 gains 7 (20 -> 27). Bot2 takes 1 (20 -> 19). Bot1 plays four cards and draws on
+# turns 3, 5, 7 and 9, so its hand is seven on turn 9.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Kiyomaro, First to Stand
+Plains x16
+
+[Bot2 Deck]
+Shieldmate's Blessing x2
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kiyomaro, First to Stand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 7
+? Bot1.Battlefield.Kiyomaro, First to Stand.Power = 7
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kiyomaro, First to Stand)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Shieldmate's Blessing.Cast(Bot2)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Shieldmate's Blessing.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 19
+Bot1.Battlefield.Kiyomaro, First to Stand.Power = 7

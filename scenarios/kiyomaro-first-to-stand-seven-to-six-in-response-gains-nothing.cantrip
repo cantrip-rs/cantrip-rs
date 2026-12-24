@@ -1,0 +1,54 @@
+# Kiyomaro, First to Stand: the damage trigger is put on the stack with seven cards in hand, Bot1 casts Lightning Bolt in response so its
+# hand drops to six before the trigger resolves, and the resolution check ("seven or more") fails, so Bot1 gains nothing (CR 603.4). Bot1
+# plays four cards and a Mountain, and draws on turns 3 to 11, so on turn 11 its hand is seven and Kiyomaro is a 7/7 that deals 7 to Bot2
+# (20 -> 13) before the Bolt deals 3 more (13 -> 10).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Kiyomaro, First to Stand
+Lightning Bolt
+Mountain
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kiyomaro, First to Stand.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+? Bot1.Hand.Count = 7
+? Bot1.Battlefield.Kiyomaro, First to Stand.Power = 7
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Kiyomaro, First to Stand)
+[T11 Bot1.CombatDamage]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 10
+Bot1.Battlefield.Kiyomaro, First to Stand.Power = 6

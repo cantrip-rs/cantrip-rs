@@ -1,0 +1,37 @@
+# Kiyomaro, First to Stand: "Whenever Kiyomaro deals damage, if you have seven or more cards in hand, you gain 7 life." Bot1 keeps every
+# card it draws (draws on turns 3, 5, 7 and 9), so on turn 9 its hand is seven and Kiyomaro is a 7/7 that deals 7 to Bot2
+# (20 -> 13) and gains Bot1 7 (20 -> 27). Bot1 is at 20 with no lifegain on the way, so the 27 is the trigger alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Kiyomaro, First to Stand
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kiyomaro, First to Stand.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kiyomaro, First to Stand)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 13
