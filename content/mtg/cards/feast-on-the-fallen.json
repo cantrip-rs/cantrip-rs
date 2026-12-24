@@ -1,0 +1,6 @@
+{
+  "name": "Feast on the Fallen",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each upkeep, if an opponent lost life last turn, put a +1/+1 counter on target creature you control."
+}
