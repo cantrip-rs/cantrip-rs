@@ -1,0 +1,11 @@
+{
+  "name": "Wasp, Shrinking Savior",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Hero",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever Wasp attacks, up to one other target creature gets -3/-0 until your next turn. Then draw a card for each creature with power less than 0 on the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
