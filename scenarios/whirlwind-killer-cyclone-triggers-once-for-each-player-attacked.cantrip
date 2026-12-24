@@ -1,0 +1,57 @@
+# "Whenever one or more creatures you control that entered this turn attack a player, target creature that player controls can't block this
+# turn", in a game of three. Whirlwind and Raging Goblin attack Bot2 and Fanatical Firebrand attacks Bot3, all new this turn: two triggers,
+# not three, each with a target its own attacked player controls. The other creature of each player can still block.
+
+[Bot1 Deck]
+Whirlwind, Killer Cyclone
+Black Lotus
+Mox Ruby
+Raging Goblin
+Fanatical Firebrand
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Whirlwind, Killer Cyclone.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Whirlwind, Killer Cyclone > Bot2; Raging Goblin > Bot2; Fanatical Firebrand > Bot3)
+! Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+? Stack.Count = 2
+! Bot2.Block(Ornithopter > Raging Goblin)
+Bot2.Block(Memnite > Raging Goblin)
+! Bot3.Block(Ornithopter > Fanatical Firebrand)
+Bot3.Block(Phyrexian Walker > Fanatical Firebrand)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
