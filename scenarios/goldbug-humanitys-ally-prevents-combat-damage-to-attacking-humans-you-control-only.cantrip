@@ -1,0 +1,75 @@
+# Bot1 attacks with Elite Vanguard, a Human, and Savannah Lions, a Cat; Grizzly Bears block each. The Vanguard takes no
+# combat damage and the Lions die. Shock, no combat damage, then kills the Vanguard, which is still attacking. On turn 4
+# Bot2's attacking Elite Vanguard is blocked by Goldbug and dies: Bot2 controls that one.
+
+[Variant]
+Bot1: hand 8
+Bot2: hand 8
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Pearl
+Elite Vanguard
+Savannah Lions
+Goldbug, Humanity's Ally
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Grizzly Bears
+Grizzly Bears
+Elite Vanguard
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goldbug, Humanity's Ally.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Elite Vanguard; Savannah Lions)
+Bot2.Block(Grizzly Bears#1 > Elite Vanguard; Grizzly Bears#2 > Savannah Lions)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Elite Vanguard.Damage = 0
+? Bot1.Graveyard = Savannah Lions
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Elite Vanguard)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Elite Vanguard = (absent)
+Bot2.Attack(Elite Vanguard)
+Bot1.Block(Goldbug, Humanity's Ally > Elite Vanguard)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Goldbug, Humanity's Ally.Damage = 2
+Bot2.Battlefield.Elite Vanguard = (absent)
+Bot1.Life = 20
+Bot2.Life = 20

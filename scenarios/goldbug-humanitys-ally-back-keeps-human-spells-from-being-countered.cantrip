@@ -1,0 +1,55 @@
+# With Goldbug, Scrappy Scout under Bot1's control Counterspell doesn't counter Elite Vanguard, a Human spell (CR
+# 101.2), and does counter Savannah Lions, no Human.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Elite Vanguard
+Savannah Lions
+Goldbug, Humanity's Ally
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goldbug, Humanity's Ally.Cast(Ability: More Than Meets)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Elite Vanguard)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Savannah Lions)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Counterspell; Counterspell
