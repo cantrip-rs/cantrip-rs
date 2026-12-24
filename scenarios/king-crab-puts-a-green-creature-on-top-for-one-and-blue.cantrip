@@ -1,0 +1,56 @@
+# King Crab ({4}{U}{U}, 4/5; {1}{U}, {T}: Put target green creature on top of its owner's library): cast on turn 3 for six mana from Black Lotus (3),
+# Mox Sapphire, Mox Pearl and an Island. On turn 5 the Crab's ability, paid by an Island and a Forest, puts the green Elvish Mystic on top, and Mystic
+# is gone from the battlefield at once (CR 400.3, 602.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+King Crab
+Forest
+Elvish Mystic
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.King Crab.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.King Crab.Activate(Bot1.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Elvish Mystic = (absent)
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic = (absent)
+Bot1.Battlefield.King Crab.Power = 4
