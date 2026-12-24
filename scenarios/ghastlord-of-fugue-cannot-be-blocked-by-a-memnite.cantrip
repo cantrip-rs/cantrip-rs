@@ -1,0 +1,41 @@
+# Ghastlord of Fugue (4/4, can't be blocked) is cast on turn 1 with two Black Lotuses and attacks Bot2 on turn 3. Bot2's Memnite
+# is refused as a blocker, since Ghastlord can't be blocked (CR 509.1b). Its 4 combat damage reaches Bot2, which reveals its hand;
+# Bot1 chooses one Island and Bot2 exiles it (CR 701.13). Bot2 keeps 6 cards at 16 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ghastlord of Fugue
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghastlord of Fugue.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ghastlord of Fugue > Bot2)
+! Bot2.Block(Memnite > Ghastlord of Fugue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 0
+Exile = Island

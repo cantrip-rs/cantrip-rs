@@ -1,0 +1,62 @@
+# Combustible Gearhulk has first strike: on turn 7 it attacks, Bot2's Grizzly Bears blocks, and the Gearhulk's 6 first-strike damage kills
+# the Bears before they deal damage, so the Gearhulk has no damage on it after combat. Bot2 accepted the draw on turn 5.
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Combustible Gearhulk
+Mountain
+Mountain
+Grizzly Bears
+Hill Giant
+Mountain
+Mountain
+Mountain x10
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Combustible Gearhulk.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Combustible Gearhulk > Bot2)
+Bot2.Block(Grizzly Bears > Combustible Gearhulk)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Combustible Gearhulk.Damage = 0
+[Expect]
+Bot2.Life = 20

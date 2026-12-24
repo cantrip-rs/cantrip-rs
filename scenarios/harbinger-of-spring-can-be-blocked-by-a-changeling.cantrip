@@ -1,0 +1,56 @@
+# Harbinger of Spring: "Protection from non-Spirit creatures" (CR 702.16f). Three Tree Mascot has changeling, so it is every creature
+# type (CR 702.73a), a Spirit too: it blocks the Harbinger and its 2 damage kills it. Memnite, a Construct, is refused as the blocker.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Harbinger of Spring
+Forest x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Three Tree Mascot
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harbinger of Spring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Three Tree Mascot.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Harbinger of Spring > Bot2)
+! Bot2.Block(Memnite > Harbinger of Spring)
+Bot2.Block(Three Tree Mascot > Harbinger of Spring)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard = Harbinger of Spring; Black Lotus
+Bot2.Graveyard = Three Tree Mascot

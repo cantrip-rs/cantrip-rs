@@ -1,0 +1,8 @@
+{
+  "name": "Soul of Eternity",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Avatar",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Soul of Eternity's power and toughness are each equal to your life total.\nEncore {7}{W}{W} ({7}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)"
+}

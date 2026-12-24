@@ -1,0 +1,11 @@
+{
+  "name": "Sage of the Inward Eye",
+  "manaCost": "{2}{U}{R}{W}",
+  "type": "Creature — Djinn Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, creatures you control gain lifelink until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

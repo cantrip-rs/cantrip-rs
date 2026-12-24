@@ -1,0 +1,63 @@
+# Jon Irenicus, Shattered One: "It's goaded for the rest of the game and it gains 'This creature can't be sacrificed.'" Bot1 gives Grizzly
+# Bears to Bot2 on turn 7. On turn 9, Bot1's next turn, the goad has not ended, and Diabolic Edict makes Bot2 sacrifice a creature: the
+# Bears can't be sacrificed, so Llanowar Elves is. On turn 10 the Bears may still not stay home.
+
+[Bot1 Deck]
+Forest
+Forest
+Island
+Swamp
+Grizzly Bears
+Jon Irenicus, Shattered One
+Diabolic Edict
+Plains x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jon Irenicus, Shattered One.Cast
+[T7 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T8 Bot2.Main2]
+? Bot1.Life = 16
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Diabolic Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves; Island; Island
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+[T10 Bot2.Main1]
+! Bot2.Attack()
+Bot2.Attack(Grizzly Bears > Bot1)
+[T10 Bot2.Main2]
+? Bot1.Life = 12

@@ -1,0 +1,38 @@
+# Goblin Vandal attacks unblocked on turn 3 and Bot1 declines to pay {R}: the target Ornithopter survives and Goblin Vandal's one
+# combat damage gets through, so Bot2 goes to 19 (CR 118.12: a declined "may pay" does nothing).
+
+[Bot1 Deck]
+Mountain
+Goblin Vandal
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Vandal.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Vandal > Bot2)
+Bot2.Block()
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Life = 19

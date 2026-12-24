@@ -40,6 +40,15 @@ pub fn each_kind_of_counter_on_each_target(g: &mut dyn Game, item: &StackItem) -
     Ok(())
 }
 
+/// "Double the number of +1/+1 counters on target [creature]" (CR 701.10e, 608.2b): as many more on the first target as it has as
+/// this resolves, none for one with none, and nothing if the target is no longer legal. Ornery Tumblewagg and Tanazir
+/// Quandrix print it.
+pub fn plus_one_counters_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    counters(g, &[creature], CounterKind::PlusOne);
+    Ok(())
+}
+
 /// Double the number of `kind` counters on each creature `player` controls.
 pub fn counters_on_creatures_you_control(g: &mut dyn Game, player: PlayerId, kind: CounterKind) {
     let creatures: Vec<ObjectId> =

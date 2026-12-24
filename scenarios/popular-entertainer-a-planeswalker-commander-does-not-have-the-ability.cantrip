@@ -1,0 +1,49 @@
+# Popular Entertainer: "commander creatures" (CR 903.3, 109.2). Bot1's commander is the planeswalker Daretti, Scrap Savant, on the
+# battlefield: when Bot1's Memnite hits Bot2 on turn 3, nothing triggers.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Daretti, Scrap Savant
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mountain
+Memnite
+Popular Entertainer
+Mountain x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Daretti, Scrap Savant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Popular Entertainer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 39
+Bot1.Battlefield.Daretti, Scrap Savant.Counters.Loyalty = 3
+Bot2.Battlefield.Ornithopter.GoadedBy = (absent)

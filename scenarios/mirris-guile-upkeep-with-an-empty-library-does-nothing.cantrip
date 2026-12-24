@@ -1,0 +1,26 @@
+# Mirri's Guile: Bot1's deck is seven cards, so its library is empty on turn 3. Bot1 may still say yes to looking, but
+# there is no card to look at or to put back.
+
+[Bot1 Deck]
+Mirri's Guile
+Forest x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mirri's Guile.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Battlefield = Forest; Mirri's Guile

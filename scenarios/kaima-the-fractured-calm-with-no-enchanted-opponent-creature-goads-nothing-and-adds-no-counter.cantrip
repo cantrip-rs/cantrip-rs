@@ -1,0 +1,70 @@
+# Kaima, the Fractured Calm: "goad each creature your opponents control that's enchanted by an Aura you control" (CR 701.15a, 303.4b): with
+# no such creature there is nothing to goad, and "for each creature goaded this way" adds no counter (CR 122.1). Turn 1: Bot1 plays a
+# Forest; turn 2: Bot2 casts Llanowar Elves; turn 3: Bot1 casts nothing. Turn 4: Bot2 casts a second Elves; turn 6: Bot2 plays a Forest.
+# Turn 7: Bot1 casts Kaima; at Bot1's end step neither Elves is goaded and Kaima has no counter.
+[Bot1 Deck]
+Forest
+Mountain
+Forest
+Mountain
+Rancor
+Rancor
+Kaima, the Fractured Calm
+Mountain
+Plains x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Rancor
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Kaima, the Fractured Calm.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Llanowar Elves#1.GoadedBy = (absent)
+? Bot2.Battlefield.Llanowar Elves#2.GoadedBy = (absent)
+? Bot1.Battlefield.Kaima, the Fractured Calm.Counters.PlusOnePlusOne = (absent)

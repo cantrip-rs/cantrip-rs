@@ -1,0 +1,52 @@
+# Craig Boone, Novac Guard: Bot2 returns him to hand with Unsummon while his attack trigger is on the stack. No quest counter can
+# be put on him, so "when you do" does not trigger (CR 603.12): the stack is empty after it, no target is asked for, and
+# Ornithopter lives. Memnite's 1 is all Bot2 takes.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Craig Boone, Novac Guard
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island
+Unsummon
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Craig Boone, Novac Guard.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Craig Boone, Novac Guard > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Craig Boone, Novac Guard)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield = Island; Memnite; Ornithopter

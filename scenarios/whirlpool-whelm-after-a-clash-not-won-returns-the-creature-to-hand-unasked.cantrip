@@ -1,0 +1,35 @@
+# Both reveal a land, so nobody wins: Memnite returns to its owner's hand and Bot1 is not asked about the library.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Whirlpool Whelm
+Island x5
+Plains x2
+
+[Bot2 Deck]
+Memnite
+Island x7
+Swamp x2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whirlpool Whelm.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Decline
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library = Swamp; Swamp
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Memnite
+Bot2.Battlefield.Count = 0

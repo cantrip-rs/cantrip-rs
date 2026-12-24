@@ -1,0 +1,8 @@
+{
+  "name": "General Marhault Elsdragon",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Elf Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever a creature you control becomes blocked, it gets +3/+3 until end of turn for each creature blocking it."
+}

@@ -1,0 +1,62 @@
+# Bot1 has Memnite and Ornithopter and Cry of Contrition's haunt targets Memnite. In response Bot1 returns Memnite to
+# its hand: the target is illegal (CR 608.2b) and the card stays in the graveyard. Memnite cast again and killed
+# triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Cry of Contrition
+Memnite
+Ornithopter
+Ancestral Recall
+Unsummon
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cry of Contrition.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot2.Hand.Count = 5

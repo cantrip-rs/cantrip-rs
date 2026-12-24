@@ -1,0 +1,33 @@
+# Sokenzan Renegade: "more cards in hand than each other player". In a three-player game Bot2 and Bot3 both hold seven cards
+# at Bot1's upkeep and Bot1 four: no one player has the most, and nothing triggers.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Sokenzan Renegade
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sokenzan Renegade.Cast
+[T4 Bot1.Upkeep]
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+? Stack.Count = 0
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Sokenzan Renegade.Power = 3

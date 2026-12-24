@@ -502,6 +502,12 @@ pub fn creatures_of_color<const C: u8>(q: &dyn LayerQuery, source: ObjectId, _: 
     so_far.is(CardType::Creature) && so_far.colors.has(q.words(source).color(Color::ALL[C as usize]))
 }
 
+/// "Other [color] creatures you control" (CR 613.1f): `creatures_of_color` under the source's controller's control, without the
+/// source itself. Wilt-Leaf Liege (green, white) and Balefire Liege (red, white) use it as `StaticDef::affects`.
+pub fn other_creatures_of_color_you_control<const C: u8>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    other_creatures_you_control(q, source, affected, so_far) && creatures_of_color::<C>(q, source, affected, so_far)
+}
+
 /// "All [subtype]s" (CR 613.1f): every permanent, under either controller, that is the subtype `SUBTYPE` (a `Subtype` as `u16`,
 /// `lands::sub`) as the earlier layers made it, the type read through the words of the source's text (CR 612.2). Living Lands
 /// (Forests) and Kormus Bell (Swamps) print it.
@@ -687,6 +693,12 @@ pub fn have_reach(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// creature and Sphere Grid's creatures with +1/+1 counters have them.
 pub fn have_reach_and_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Reach).with(Keyword::Trample);
+}
+
+/// "... has reach and vigilance" (CR 702.17, 702.20, layer 6) as a static ability's `StaticDef::apply`: both in the one
+/// function, so a card that gives the pair does not write it out. Lion Umbra prints it.
+pub fn have_reach_and_vigilance(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Reach).with(Keyword::Vigilance);
 }
 
 /// "... has first strike" (CR 702.7, layer 6) as a static ability's `StaticDef::apply`. Razorkin Needlehead and Skilled
@@ -1217,6 +1229,12 @@ pub fn artifact_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// Evening prints it.
 pub fn enchantment_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.types = chars.types.with(CardType::Enchantment);
+}
+
+/// "... is a land in addition to its other types" (CR 205.1b, 613.1d, layer 4): `creature_too` for land, which gives it no land
+/// type and so no mana ability (CR 305.6). Toph, the First Metalbender and Awakened Skyclave print it.
+pub fn land_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.types = chars.types.with(CardType::Land);
 }
 
 /// Set power and toughness each to the affected permanent's mana value (CR 613.4b, 202.3).

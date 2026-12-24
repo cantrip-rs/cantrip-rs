@@ -1,0 +1,71 @@
+# Jon Irenicus, Shattered One: "At the beginning of your end step, target opponent gains control of up to one target creature you control.
+# Put two +1/+1 counters on it and tap it. It's goaded for the rest of the game and it gains "This creature can't be sacrificed."" (CR
+# 115.1, 611.2a, 701.15a, 701.21a, 613.1f). Turn 3: Bot1 casts Grizzly Bears. Turn 7: Bot1 casts Jon. At Bot1's end step Bot1 gives
+# Grizzly Bears to Bot2: it is 4/4 under Bot2's control with two counters, tapped, goaded by Bot1 and with the sacrifice ban. Jon, a
+# creature Bot1 still controls, stays.
+[Bot1 Deck]
+Forest
+Forest
+Island
+Swamp
+Grizzly Bears
+Jon Irenicus, Shattered One
+Plains x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jon Irenicus, Shattered One.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.End]
+Bot1.Target(Bot2)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+? Bot2.Battlefield.Grizzly Bears.Keywords = CantBeSacrificed
+? Bot1.Battlefield.Jon Irenicus, Shattered One.Power = 3
+? Bot1.Battlefield.Jon Irenicus, Shattered One.Counters.PlusOnePlusOne = (absent)

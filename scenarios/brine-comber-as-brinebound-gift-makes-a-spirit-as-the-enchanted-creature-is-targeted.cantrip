@@ -1,0 +1,78 @@
+# Brine Comber cast with disturb is Brinebound Gift: a Spirit as it enters, and one as Bot2's Pacifism, an Aura spell,
+# targets the enchanted Memnite. Holy Strength on another creature makes none, nor does Disenchant on the Gift, which is
+# exiled instead.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Entomb
+Holy Strength
+Brine Comber
+Disenchant x20
+
+[Bot2 Deck]
+Gleemox x2
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Brine Comber)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Brine Comber.Cast(Memnite; Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brinebound Gift.AttachedTo = Memnite
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token#2 = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Spirit Token#2.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Spirit Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Brinebound Gift)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Token#2.Token = true
+Bot1.Battlefield.Spirit Token#3 = (absent)
+Exile = Brine Comber

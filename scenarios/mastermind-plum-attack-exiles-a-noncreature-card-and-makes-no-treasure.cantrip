@@ -1,0 +1,46 @@
+# Mastermind Plum: "If an artifact card was exiled this way, create a Treasure token." Bot2 casts Lightning Bolt at Bot1 on turn 2, so
+# the Bolt is a noncreature, nonartifact card in Bot2's graveyard. Black Lotus in Bot1's graveyard is the other legal target. Bot1
+# takes the Bolt: it is exiled and no Treasure is made. Bot1 takes 3 from the Bolt (20 -> 17); the unblocked Plum deals 2 (20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Mastermind Plum
+Swamp x30
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mastermind Plum.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mastermind Plum > Bot2)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token = (absent)
+
+[Expect]
+Exile = Lightning Bolt
+Exile.Count = 1
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Life = 17
+Bot2.Life = 18

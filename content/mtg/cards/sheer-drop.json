@@ -1,0 +1,6 @@
+{
+  "name": "Sheer Drop",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target tapped creature.\nAwaken 3—{5}{W} (If you cast this spell for {5}{W}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)"
+}

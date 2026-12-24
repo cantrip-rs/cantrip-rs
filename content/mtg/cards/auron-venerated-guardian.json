@@ -1,0 +1,11 @@
+{
+  "name": "Auron, Venerated Guardian",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Human Spirit Samurai",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Vigilance\nShooting Star — Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

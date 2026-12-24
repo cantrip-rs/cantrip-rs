@@ -1,0 +1,60 @@
+# Ghostly Castigator (3/4 flying) is killed on turn 3 by two Lightning Bolts (3 + 3 damage, Gleemox#1 and #2 make red), and its replacement
+# exiles it instead of letting it go to the graveyard (CR 614.1a). Bot1 declines the ETB shuffle on turn 1. The Expect checks the exile
+# under the front name.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Lightning Bolt
+Lightning Bolt
+Covetous Castaway
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Covetous Castaway)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Covetous Castaway.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Entomb; Bot1.Graveyard.Black Lotus)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ghostly Castigator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ghostly Castigator)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Covetous Castaway

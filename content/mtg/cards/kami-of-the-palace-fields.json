@@ -1,0 +1,12 @@
+{
+  "name": "Kami of the Palace Fields",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying, first strike\nSoulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)",
+  "keywords": [
+    "Flying",
+    "FirstStrike"
+  ]
+}

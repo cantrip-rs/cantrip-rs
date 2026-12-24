@@ -1,0 +1,6 @@
+{
+  "name": "Task Mage Assembly",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "When there are no creatures on the battlefield, sacrifice this enchantment.\n{2}: This enchantment deals 1 damage to target creature. Any player may activate this ability but only as a sorcery."
+}

@@ -1262,7 +1262,9 @@ the same card's ability given at two different times - two effects, two timestam
 place, the earlier one's never read again once its effect has ended. Reaching it takes three such choices on one permanent
 that stays the same object: a name chosen as it entered (Anointed Peacekeeper) and as abilities of it resolved (Petrified
 Hamlet's, Medomai's Prophecy's), or Zenos yae Galvus's creature and Shinryu's opponent with a third such ability granted
-to it - a copy effect does not make it enter or its enters abilities trigger again. No printed card reaches it.
+to it - a copy effect does not make it enter or its enters abilities trigger again. An ability that keeps every name it
+chooses (Day of the Moon) holds three to a place, six different ones in all: a Saga chosen for more than six times has
+its chapters repeated by lore counters taken off and put back. No printed card reaches it alone.
 
 **Scenarios.** None: no printed card reaches it.
 

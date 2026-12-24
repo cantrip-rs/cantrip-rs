@@ -1,0 +1,86 @@
+# Dynaheir, Invoker Adept: Crystal Quarry's "{5}, {T}: Add {W}{U}{B}{R}{G}" costs five mana but is a mana ability (CR 605.1a),
+# so it is not copied: one of each colour is added. Walking Ballista's "{4}: Put a +1/+1 counter on this creature" is next: it
+# is copied, and the 1/1 is 3/3. The second time it is not copied: 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mountain
+Crystal Quarry
+Dynaheir, Invoker Adept
+Walking Ballista
+Plains x24
+
+[Bot2 Deck]
+Island x25
+
+[Variant]
+Bot1: hand 12; maximum 14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crystal Quarry.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dynaheir, Invoker Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dynaheir, Invoker Adept.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Crystal Quarry.Activate(Ability: #2)
+? Stack.Count = 0
+? Bot1.Mana = {W}{U}{B}{R}{R}{G}
+Bot1.Battlefield.Walking Ballista.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Power = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Walking Ballista.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Power = 4

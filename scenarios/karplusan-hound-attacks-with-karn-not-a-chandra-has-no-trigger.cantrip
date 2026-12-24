@@ -1,0 +1,43 @@
+# "If you control a Chandra planeswalker": Karn, Scion of Urza is a planeswalker but not a Chandra, so the intervening "if" is not met. Hound
+# deals only its 3 combat damage: Bot2 goes from 20 to 17 (CR 603.4, 205.3j, 120.3).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Karplusan Hound
+Mox Ruby
+Mox Jet
+Karn, Scion of Urza
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Karplusan Hound.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Karn, Scion of Urza.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 5
+Bot1.Attack(Karplusan Hound)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 5

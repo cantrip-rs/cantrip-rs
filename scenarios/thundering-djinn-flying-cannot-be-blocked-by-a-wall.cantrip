@@ -1,0 +1,39 @@
+# Flying: Wall of Stone has no reach, so Bot2 cannot declare it as a blocker for Thundering Djinn; the refusal is checked. Bot1 draws one card on
+# turn 5, so the Djinn's attack trigger deals 1 to Bot2 (CR 120.3), and its 3 combat damage gets through: Bot2 goes from 20 to 16 (CR 702.9b).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Thundering Djinn
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thundering Djinn.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Thundering Djinn > Bot2)
+Bot1.Target(Bot2)
+! Bot2.Block(Wall of Stone > Thundering Djinn)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

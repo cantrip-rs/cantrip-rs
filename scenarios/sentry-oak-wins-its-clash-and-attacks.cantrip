@@ -1,0 +1,57 @@
+# Sentry Oak's beginning-of-combat trigger asks whether to clash. Bot1 says yes and reveals Grizzly Bears (mana value 2) against Bot2's Island (0).
+# Bot1 wins, so the Oak gets +2/+0 and loses defender, and it attacks for 5.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sentry Oak
+Plains
+Plains
+Grizzly Bears
+[Bot2 Deck]
+Island x9
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sentry Oak.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+? Bot1.Sees.Bot2.LibraryTop = Island
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sentry Oak > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Sentry Oak.Power = 5
+Bot1.Battlefield.Sentry Oak.Toughness = 5

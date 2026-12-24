@@ -95,3 +95,42 @@ fn the_effect_outlives_the_source_it_is_about() {
     damage(&mut cx, source, Target::Object(creature), 3, false);
     assert_eq!((cx.s().player(YOU).life, cx.s().obj(creature).damage), (17, 0));
 }
+
+fn to_named(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.target = q.redirected_to();
+    }
+}
+
+static YOJIMBO: CardDef = CardDef {
+    name: "Recipient replacement yojimbo probe",
+    types: TypeSet::of(&[CardType::Artifact]),
+    granted_replacements: &[granted_replacement(ReplacementKind::Damage, from_chosen, to_named, "deals that damage to the named creature instead").once()],
+    ..CardDef::BLANK
+};
+
+/// "The next time a source of your choice would deal damage this turn, that damage is dealt to [a creature] instead" names no
+/// recipient the damage was to have, and still outlives the source it was made about (CR 609.7a, 614.9).
+#[test]
+fn an_effect_that_names_only_the_new_recipient_outlives_the_source_too() {
+    let cards = Box::leak(Box::new(CardTable::new([&SOURCE, &CREATURE, &YOJIMBO])));
+    let mut game = RulesGame::new(cards, &crate::Setup { decks: vec![Vec::new(); 2], ..Default::default() });
+    let mut put = |def: &'static CardDef, owner: PlayerId| {
+        let id = game.state.push_obj(Obj::new(cards.id_of(def), owner, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        id
+    };
+    let (source, creature, probe) = (put(&SOURCE, THEM), put(&CREATURE, YOU), put(&YOJIMBO, YOU));
+    game.state.effect_push(ContinuousEffect {
+        source: probe, affected: source, controller: YOU,
+        kind: EffectKind::Replacement { card: cards.id_of(&YOJIMBO), index: 0, to: Target::None, into: Target::Object(creature), value: 0 },
+        duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE,
+    });
+    game.state.update_turn(|t| t.number = 1);
+    let mut cx = cx(&mut game);
+    assert_eq!(exile_all(&mut cx, &[source]).len(), 1);
+    assert!(cx.s().effects.iter().all(|e| e.kind.outlives_affected()), "it is not ended with the source");
+    damage(&mut cx, source, Target::Player(YOU), 3, false);
+    assert_eq!((cx.s().player(YOU).life, cx.s().obj(creature).damage), (20, 3));
+    assert!(!waiting(&cx), "used up");
+}

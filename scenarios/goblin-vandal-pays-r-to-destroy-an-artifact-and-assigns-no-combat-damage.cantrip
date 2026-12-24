@@ -1,0 +1,42 @@
+# Goblin Vandal attacks unblocked on turn 3 (CR 508.1, 509.1h). Its trigger targets Bot2's Ornithopter, not Bot1's own Ornithopter (not a
+# defending player's artifact, refused). Bot1 pays {R} from its untapped Mountain; the Ornithopter is destroyed and the Vandal assigns no
+# combat damage, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Goblin Vandal
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Vandal.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Vandal > Bot2)
+Bot2.Block()
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.PayCost
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Power = 0

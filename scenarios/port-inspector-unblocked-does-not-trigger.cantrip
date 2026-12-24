@@ -1,0 +1,26 @@
+# Port Inspector attacks and is not blocked: no look at a hand, and Bot2 takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Port Inspector
+Island x24
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Port Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Port Inspector > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Looked = (absent)
+? Bot2.Life = 19

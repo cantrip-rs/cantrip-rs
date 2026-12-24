@@ -1,0 +1,41 @@
+# The end-step return is not one-time: Viashino Sandscout returned at Bot1's first end step is cast again on T3 and goes back to
+# hand at T3's end step as well, having been in play for no combat at all (the trigger does not need it to attack).
+
+[Bot1 Deck]
+Mox Ruby
+Viashino Sandscout
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Viashino Sandscout.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mountain
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Viashino Sandscout.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Sandscout.Power = 2
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Mountain
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mountain
+Bot1.Hand.Viashino Sandscout.Power = 2
+Bot2.Life = 20

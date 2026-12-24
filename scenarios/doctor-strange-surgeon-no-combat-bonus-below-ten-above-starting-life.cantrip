@@ -1,0 +1,41 @@
+# Doctor Strange is on Bot1's battlefield from turn 1. At the beginning of turn 4's combat Bot1 is at 20: 0 above its starting total of 20, short of
+# the 10 the trigger needs, so its intervening-if fails and Doctor Strange stays 2/5 with lifelink only.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Doctor Strange, Surgeon
+Plains x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Doctor Strange, Surgeon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+? Stack.Count = 0
+? Bot1.Battlefield.Doctor Strange, Surgeon.Power = 2
+? Bot1.Battlefield.Doctor Strange, Surgeon.Keywords = Lifelink
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

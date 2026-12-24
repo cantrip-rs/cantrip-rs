@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx of Foresight",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "You may reveal this card from your opening hand. If you do, scry 3 at the beginning of your first upkeep.\nFlying\nAt the beginning of your upkeep, scry 1.",
+  "keywords": [
+    "Flying"
+  ]
+}

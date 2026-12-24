@@ -1,0 +1,54 @@
+# Martyr's Cause: with its target illegal as it resolves the ability does nothing (CR 608.2b), and no source is chosen.
+# With Bot2's Shock on the stack aimed at Bot1, Bot1 sacrifices Memnite targeting its Ornithopter and in response
+# sacrifices the Ornithopter targeting itself: that one resolves first and is about Shock; the other has lost its target.
+# With no creature left a third can't be paid for (CR 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Martyr's Cause
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Martyr's Cause.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Martyr's Cause.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Memnite)
+Bot1.Battlefield.Martyr's Cause.Activate(Bot1)
+! Bot1.Battlefield.Martyr's Cause.Activate(Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Ornithopter; Memnite
+Prevented = 2 Shock > Bot1 by Martyr's Cause

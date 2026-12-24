@@ -1,0 +1,45 @@
+# Errant, Street Artist's ability targets Lightning Bolt that Bot1 cast itself: a spell that was cast is not a copy, so the target
+# is refused (CR 115.1, 707.10) and the Artist stays untapped. Bolt then resolves at Bot2 once, 20 to 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Errant, Street Artist
+Lightning Bolt
+Fork
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Errant, Street Artist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Errant, Street Artist.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Errant, Street Artist.Tapped = false

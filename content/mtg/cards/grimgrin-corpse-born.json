@@ -1,0 +1,8 @@
+{
+  "name": "Grimgrin, Corpse-Born",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — Zombie Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Grimgrin enters tapped and doesn't untap during your untap step.\nSacrifice another creature: Untap Grimgrin and put a +1/+1 counter on it.\nWhenever Grimgrin attacks, destroy target creature defending player controls, then put a +1/+1 counter on Grimgrin."
+}

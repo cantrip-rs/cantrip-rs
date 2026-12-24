@@ -1,0 +1,8 @@
+{
+  "name": "Rot-Tide Gargantua",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Zombie Kraken",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a creature, each opponent sacrifices a creature of their choice."
+}

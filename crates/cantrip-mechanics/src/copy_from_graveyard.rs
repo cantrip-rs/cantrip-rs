@@ -1,6 +1,6 @@
-//! The ability eternalize (CR 702.129a) and embalm (CR 702.128a) share: "[Cost], Exile this card from your graveyard: Create
-//! a token that's a copy of it, except ... Activate only as a sorcery." The two differ only in the exceptions, which the
-//! caller's `make_token` makes.
+//! The ability eternalize (CR 702.129a), embalm (CR 702.128a) and encore (CR 702.141a) share: "[Cost], Exile this card from your
+//! graveyard: Create a token that's a copy of it ... Activate only as a sorcery." They differ in how many tokens there are and in
+//! what follows, which the caller's `make_token` does.
 
 use cantrip_api::*;
 

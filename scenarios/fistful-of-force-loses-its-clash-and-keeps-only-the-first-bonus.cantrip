@@ -1,0 +1,43 @@
+# Bot1 reveals Plains (mana value 0) against Bot2's Shock (1) and loses, so Memnite keeps only the first +2/+2: a 3/3 with no trample.
+
+[Bot1 Deck]
+Mox Emerald
+Memnite
+Fistful of Force
+Forest
+Island
+Island
+Plains
+Plains
+Grizzly Bears
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fistful of Force.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Plains
+? Bot1.Sees.Bot2.LibraryTop = Shock
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Fistful of Force
+Bot1.Library = Plains; Grizzly Bears

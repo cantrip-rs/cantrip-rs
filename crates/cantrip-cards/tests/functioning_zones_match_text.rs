@@ -31,6 +31,12 @@ fn starts_with_recover(text: &str) -> bool {
     text.starts_with("recover {") || text.starts_with("recover-")
 }
 
+/// Haunt as an instant or sorcery prints it (the text lowercased, its reminder text kept: the keyword alone doesn't say which
+/// form it is): "haunt (when this spell card is put into a graveyard after resolving, ...)".
+fn starts_with_a_spells_haunt(text: &str) -> bool {
+    text.starts_with("haunt (when this spell card")
+}
+
 /// The zones the words of a triggered ability say it functions in (CR 113.6), for a card named `name`: the union over its
 /// trigger conditions (CR 113.6k: "when you cast this spell and whenever this creature attacks" has two, functioning in
 /// different zones), each of which functions
@@ -48,6 +54,10 @@ fn starts_with_recover(text: &str) -> bool {
 ///   ability that functions on the battlefield);
 /// - otherwise on the battlefield (CR 113.6).
 fn said_zones(text: &str, name: &str) -> ZoneKinds {
+    // Haunt on an instant or sorcery triggers on the card's own move from the stack into a graveyard (CR 702.55a, 113.6k).
+    if starts_with_a_spells_haunt(&text.to_ascii_lowercase()) {
+        return IN_A_GRAVEYARD;
+    }
     let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
     let name = name.to_ascii_lowercase();
     if starts_with_cast_keyword(&text) {
@@ -115,6 +125,13 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
     if condition.contains("this card becomes plotted") {
         return ZoneKinds::of(&[ZoneKind::Exile]);
     }
+    // "Triggered abilities of cards with haunt that refer to the haunted creature can trigger in the exile zone" (CR 702.55c).
+    if condition.contains("the creature this card haunts dies") {
+        return ZoneKinds::of(&[ZoneKind::Exile]);
+    }
+    if condition.contains("this creature enters or the creature it haunts dies") {
+        return ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Exile]);
+    }
     // The zones the condition itself puts its own object into (CR 113.6m's exception).
     let mut put_into = ZoneKinds::NONE;
     for (verb, zone) in [
@@ -146,6 +163,18 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
             zones = zones.with(zone);
         }
     }
+    // "If [this] is in your graveyard", by whatever words name it, "or on the battlefield" being the battlefield besides (CR
+    // 113.6b, Firemane Angel).
+    if !put_into.contains(ZoneKind::Graveyard)
+        && let Some((before, after)) = text.split_once(" is in your graveyard")
+        && let subject = before.rsplit("if ").next().unwrap_or_default()
+        && itself(subject, subject.len(), name)
+    {
+        zones = zones.with(ZoneKind::Graveyard);
+        if after.starts_with(" or on the battlefield") {
+            zones = zones.with(ZoneKind::Battlefield);
+        }
+    }
     if zones == ZoneKinds::NONE { ON_THE_BATTLEFIELD } else { zones }
 }
 
@@ -168,6 +197,9 @@ fn the_reader_reads_the_printed_forms() {
         ("Whenever another card is put into a graveyard from anywhere, exile it.", "Planar Void", ON_THE_BATTLEFIELD),
         ("Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.", "Vengevine", IN_A_GRAVEYARD),
         ("At the beginning of your upkeep, if this card is in your graveyard, you may pay 1 life. If you do, return it to your hand.", "Master of Death", IN_A_GRAVEYARD),
+        ("At the beginning of your upkeep, if Firemane Angel is in your graveyard or on the battlefield, you may gain 1 life.", "Firemane Angel", ZoneKinds(IN_A_GRAVEYARD.0 | ON_THE_BATTLEFIELD.0)),
+        ("At the beginning of your upkeep, if Firemane Angel is in your graveyard, you may gain 1 life.", "Firemane Angel", IN_A_GRAVEYARD),
+        ("At the beginning of your upkeep, if your commander is in your graveyard or on the battlefield, you gain 1 life.", "Test", ON_THE_BATTLEFIELD),
         // CR 113.6m's exception: the condition puts the card into the graveyard, so it functions where it triggers from.
         ("When this creature dies, return this card from your graveyard to the battlefield.", "Test", ON_THE_BATTLEFIELD),
         ("When Test dies, return this card from your graveyard to your hand.", "Test", ON_THE_BATTLEFIELD),
@@ -197,6 +229,12 @@ fn the_reader_reads_the_printed_forms() {
         // Recover functions in a graveyard by CR 702.59a, its cost in mana or not.
         ("Recover {2}{U}", "Controvert", IN_A_GRAVEYARD),
         ("Recover\u{2014}Pay half your life, rounded up.", "Garza's Assassin", IN_A_GRAVEYARD),
+        // Haunt (CR 702.55): a creature's triggers as it dies, a spell's in the graveyard it was put into, and what refers to
+        // the haunted creature in exile.
+        ("Haunt (When this creature dies, exile it haunting target creature.)", "Blind Hunter", ON_THE_BATTLEFIELD),
+        ("Haunt (When this spell card is put into a graveyard after resolving, exile it haunting target creature.)", "Cry of Contrition", IN_A_GRAVEYARD),
+        ("When the creature this card haunts dies, target player discards a card.", "Cry of Contrition", ZoneKinds::of(&[ZoneKind::Exile])),
+        ("When this creature enters or the creature it haunts dies, destroy target enchantment.", "Absolver Thrull", ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Exile])),
         // What a card with suspend prints beside it: a suspended card is in exile (CR 702.62b).
         ("Whenever an opponent casts a spell, if this card is suspended, remove a time counter from it.", "Deep-Sea Kraken", ZoneKinds::of(&[ZoneKind::Exile])),
         ("Whenever a time counter is removed from this card while it's exiled, draw a card.", "Aeon Chronicler", ZoneKinds::of(&[ZoneKind::Exile])),
@@ -377,6 +415,10 @@ fn functioning_zones_are_what_the_words_say() {
         }
         // Recover's trigger is in reminder text only, which is no ability: the keyword says it (CR 702.59a).
         if card.text.to_ascii_lowercase().replace('\u{2014}', "-").lines().any(starts_with_recover) {
+            oracle = oracle.union(IN_A_GRAVEYARD);
+        }
+        // So is haunt's on an instant or sorcery (CR 702.55a).
+        if card.text.to_ascii_lowercase().lines().any(starts_with_a_spells_haunt) {
             oracle = oracle.union(IN_A_GRAVEYARD);
         }
         stack += usize::from(oracle.contains(ZoneKind::Stack));

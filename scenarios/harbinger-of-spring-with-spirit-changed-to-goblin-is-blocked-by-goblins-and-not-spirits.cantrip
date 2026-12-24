@@ -1,0 +1,64 @@
+# Artificial Evolution makes Harbinger of Spring's ability "Protection from non-Goblin creatures" (CR 612.2): Wandering Ones, a Spirit,
+# can't block it any more and Raging Goblin can, and kills it.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Black Lotus
+Harbinger of Spring
+Memnite
+Artificial Evolution
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Wandering Ones
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harbinger of Spring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Harbinger of Spring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Harbinger of Spring.ProtectionFromCreaturesWithout = Goblin
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Harbinger of Spring > Bot2)
+! Bot2.Block(Wandering Ones > Harbinger of Spring)
+Bot2.Block(Raging Goblin > Harbinger of Spring)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Memnite; Mox Sapphire; Sol Ring
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Wandering Ones
+Bot2.Life = 20

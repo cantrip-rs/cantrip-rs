@@ -1,0 +1,6 @@
+{
+  "name": "Ill-Gotten Inheritance",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, this enchantment deals 1 damage to each opponent and you gain 1 life.\n{5}{B}, Sacrifice this enchantment: It deals 4 damage to target opponent and you gain 4 life."
+}

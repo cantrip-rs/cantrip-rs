@@ -1,0 +1,45 @@
+# Malakir Familiar is on Bot1's battlefield from turn 1. Bot2 plays an Island on turn 2 and casts nothing: no life gain, so the Familiar
+# stays 2/1 and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Malakir Familiar
+Soul Warden
+Swamp x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Malakir Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Malakir Familiar.Power = 2
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

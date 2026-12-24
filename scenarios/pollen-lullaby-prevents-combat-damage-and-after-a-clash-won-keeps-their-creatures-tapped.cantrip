@@ -1,0 +1,66 @@
+# Raging Goblin attacks and Pollen Lullaby prevents its damage (CR 615.1). Bot1 wins the clash, so Bot2's creatures don't untap in
+# Bot2's next untap step (CR 502.3): on turn 6 the Goblin stays tapped while the Mox untaps, and on turn 8 it untaps. Memnite, cast after
+# Pollen Lullaby resolved, is under the rule too; Bot1's own Memnite and Bot2's Mox are not. {R}{U} can't pay {1}{W}; {R}{W} pays it exactly.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Memnite
+Pollen Lullaby
+Island x3
+Grizzly Bears
+Plains x5
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Memnite
+Island x6
+Shock
+Swamp x5
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pollen Lullaby.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pollen Lullaby.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot1.Decline
+? Bot2.Battlefield.Raging Goblin.LastingRules = Creatures that player controls don't untap during the player's next untap step.
+? Bot2.Battlefield.Mox Ruby.LastingRules = (absent)
+? Bot1.Battlefield.Memnite.LastingRules = (absent)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.LastingRules = Creatures that player controls don't untap during the player's next untap step.
+[T6 Bot2.Upkeep]
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+? Bot2.Battlefield.Mox Ruby.Tapped = false
+? Bot2.Battlefield.Raging Goblin.LastingRules = (absent)
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot2.Battlefield.Raging Goblin.Tapped = false
+Bot1.Life = 20
+Bot1.Graveyard = Pollen Lullaby

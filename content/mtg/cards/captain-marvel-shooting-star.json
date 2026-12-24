@@ -1,0 +1,11 @@
+{
+  "name": "Captain Marvel, Shooting Star",
+  "manaCost": "{5}{W}{W}",
+  "type": "Legendary Creature — Human Kree Hero",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nWhenever Captain Marvel enters or attacks, exile up to one target creature. That creature's controller gains life equal to its power.\nWhenever a creature other than Captain Marvel is exiled from the battlefield, you gain life equal to its power.",
+  "keywords": [
+    "Flying"
+  ]
+}

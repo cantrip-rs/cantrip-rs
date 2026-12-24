@@ -1,0 +1,56 @@
+# Spider Umbra on Savannah Lions has a shield counter, moved there by Nesting Grounds. Pest Control destroys both: umbra armor saves the
+# Lions, and the Aura, destroyed "in two different ways at the same time, but the result is the same as destroying it once" (the
+# ruling), is saved by the one counter, which is removed (CR 122.1c).
+
+[Bot1 Deck]
+Captain America, Super-Soldier
+Nesting Grounds
+Savannah Lions
+Spider Umbra
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Plains x20
+[Bot2 Deck]
+Mox Pearl
+Pest Control
+Swamp
+Swamp x20
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Captain America, Super-Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spider Umbra.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Captain America, Super-Soldier)
+Bot1.Target(Spider Umbra)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spider Umbra.Counters.Shield = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Pest Control.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Spider Umbra.Counters.Shield = (absent)

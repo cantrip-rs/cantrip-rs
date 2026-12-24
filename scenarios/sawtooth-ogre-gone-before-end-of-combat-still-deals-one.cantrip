@@ -1,0 +1,45 @@
+# Sawtooth Ogre (3/3) is blocked by Wall of Stone. After its trigger has resolved Bot2 returns the Ogre to hand with Unsummon, so
+# it deals no combat damage. The delayed trigger still deals its 1 damage to the Wall at end of combat, from the Ogre as it last
+# was (CR 603.7c, 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Sawtooth Ogre
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Unsummon
+Island
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sawtooth Ogre.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Sawtooth Ogre > Bot2)
+Bot2.Block(Wall of Stone > Sawtooth Ogre)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Sawtooth Ogre)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wall of Stone.Damage = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 1

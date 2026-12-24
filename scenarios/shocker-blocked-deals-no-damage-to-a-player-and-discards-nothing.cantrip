@@ -1,0 +1,32 @@
+# Shocker (1/1) attacks Bot2 on turn 3 and Bot2's Memnite (1/1) blocks it. Shocker deals no damage to a player (no trample),
+# so its trigger does not fire and Bot2 keeps all 7 cards and its 20 life (CR 510.1, 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Shocker
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shocker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Shocker > Bot2)
+Bot2.Block(Memnite > Shocker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite

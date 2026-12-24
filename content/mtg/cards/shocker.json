@@ -1,0 +1,8 @@
+{
+  "name": "Shocker",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals damage to a player, that player discards all the cards in their hand, then draws that many cards."
+}

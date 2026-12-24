@@ -1,0 +1,8 @@
+{
+  "name": "Dawnhart Geist",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit Warlock",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an enchantment spell, you gain 2 life."
+}

@@ -1,0 +1,34 @@
+# Vengeful Ancestor: "Whenever this creature enters or attacks, goad target creature" (CR 701.15a, 115.1). On turn 3 Bot1 casts it and its
+# enters trigger targets Vengeful Ancestor itself (Bot2's Grizzly Bears is the other creature offered), so Bot1 goads its own creature.
+# The Ancestor stays goaded by Bot1 until Bot1's next turn (turn 5), which the GoadedBy checks show on turns 4 and 5.
+[Bot1 Deck]
+Black Lotus
+Vengeful Ancestor
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vengeful Ancestor.Cast
+Bot1.Target(Vengeful Ancestor)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Vengeful Ancestor.GoadedBy = Bot1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Vengeful Ancestor.GoadedBy = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

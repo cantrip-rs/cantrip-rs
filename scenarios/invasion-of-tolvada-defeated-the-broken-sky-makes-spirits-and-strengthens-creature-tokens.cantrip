@@ -1,0 +1,72 @@
+# Invasion of Tolvada returns the Black Lotus that paid for it. Defeated by Ball Lightning it is cast as The Broken Sky: at
+# Bot1's end step a 1/1 white and black Spirit with flying is made (CR 111.4), and Bot1's creature tokens get +1/+0 and
+# lifelink (CR 613.1f, 613.4c). The nontoken Memnite stays 1/1, and Bot2's Knight token gets nothing. On turn 5 the Spirit
+# hits for 2 and Bot1 gains 2.
+
+[Bot1 Deck]
+Invasion of Tolvada
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Pearl
+Memnite
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Hopeful Vigil
+Plains
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Tolvada.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Black Lotus.Tapped = false
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hopeful Vigil.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Tolvada)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Spirit Token.Power = 2
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Battlefield.Spirit Token.Keywords = Flying; Lifelink
+? Bot1.Battlefield.Spirit Token.Colors = Black; White
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Knight Token.Power = 2
+? Bot2.Battlefield.Knight Token.Keywords = Vigilance
+[T5 Bot1.Main1]
+Bot1.Attack(Spirit Token > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Keywords = (absent)

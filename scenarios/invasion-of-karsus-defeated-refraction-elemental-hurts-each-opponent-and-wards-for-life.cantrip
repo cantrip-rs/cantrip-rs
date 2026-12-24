@@ -1,0 +1,80 @@
+# Three players. Defeated by Ball Lightning, Invasion of Karsus is cast as Refraction Elemental, 4/4: each spell Bot1 casts
+# has it deal 2 damage to each opponent (CR 603.2), a spell Bot2 casts does not. Ward for 2 life (CR 702.21a): Bot2 pays and
+# Shock deals its 2 damage; Bot3 does not pay and Shock is countered.
+
+[Bot1 Deck]
+Invasion of Karsus
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Jet
+Mox Pearl
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Invasion of Karsus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Karsus)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Refraction Elemental.Power = 4
+? Bot1.Battlefield.Refraction Elemental.Toughness = 4
+? Bot2.Life = 20
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot2.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 18
+? Bot3.Life = 18
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Refraction Elemental)
+Bot2.PayCost
+[T5 Bot2.Main2]
+? Bot2.Life = 16
+? Bot2.Graveyard = Shock; Island
+? Bot1.Battlefield.Refraction Elemental.Damage = 2
+[T6 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Shock.Cast(Bot1.Battlefield.Refraction Elemental)
+Bot3.Decline
+[T6 Bot3.Main2]
+
+[Expect]
+Bot3.Life = 18
+Bot3.Graveyard = Shock; Island
+Bot1.Battlefield.Refraction Elemental.Damage = 0
+Bot2.Life = 16

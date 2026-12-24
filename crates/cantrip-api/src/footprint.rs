@@ -188,7 +188,7 @@ impl Footprint {
 
 fn sets_hand_size(rule: &PlayRule) -> bool {
     match rule {
-        PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) => true,
+        PlayRule::MaximumHandSize(_) | PlayRule::MaximumHandSizeOf(..) | PlayRule::MaximumHandSizeIncreased(_) => true,
         PlayRule::While(_, rules) => rules.iter().any(sets_hand_size),
         _ => false,
     }

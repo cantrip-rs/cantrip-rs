@@ -1,0 +1,28 @@
+# Reclusive Artificer with no artifact: Black Lotus is sacrificed for mana before the Artificer is cast, so the count is 0 and the
+# only creature to target is the Artificer itself; accepting deals 0 to it.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Island
+Reclusive Artificer
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reclusive Artificer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Reclusive Artificer.Damage = 0
+Bot2.Life = 20

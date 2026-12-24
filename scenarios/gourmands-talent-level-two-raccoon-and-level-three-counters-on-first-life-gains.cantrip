@@ -1,0 +1,88 @@
+# Gourmand's Talent (G): during your turn artifacts are Foods with "{2}, {T}, Sacrifice: gain 3 life"; at level 2 the first life gain each
+# turn makes a 3/3 green Raccoon; at level 3 the same trigger puts a +1/+1 counter on each creature you control (CR 717.2a, 603.2).
+# Bot1 pays Level 2 on turn 3 with Mox Emerald and two Forests, sacrifices Mox Jet for 3 life on turn 5 (a Raccoon is made, power 3),
+# pays Level 3 on turn 7, and on turn 9 sacrifices Mox Emerald for 3 life: the turn 5 Raccoon gets its counter (power 4).
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Gourmand's Talent
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Gourmand's Talent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Gourmand's Talent.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gourmand's Talent.ClassLevel = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate(Ability: Sacrifice this artifact)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raccoon Token.Power = 3
+? Bot1.Battlefield.Raccoon Token.Colors = Green
+? Bot1.Battlefield.Raccoon Token.Toughness = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Gourmand's Talent.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gourmand's Talent.ClassLevel = 3
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Sacrifice this artifact)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 26
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 26
+Bot2.Life = 20
+Bot1.Battlefield.Gourmand's Talent.ClassLevel = 3
+Bot1.Battlefield.Raccoon Token#1.Power = 4

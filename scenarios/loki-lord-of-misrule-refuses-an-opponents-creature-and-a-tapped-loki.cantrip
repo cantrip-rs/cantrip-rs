@@ -1,0 +1,67 @@
+# Loki, Lord of Misrule chooses a creature you control: on turn 3 Bot2's Ornithopter is refused, and Loki himself is taken.
+# The ability makes Thraben Inspector and Ornithopter copies of Loki, so neither name is on Bot1's battlefield. Loki is
+# tapped then, and a second activation is refused with {U} in the pool. On turn 4 the Inspector is a 1/2 Thraben Inspector
+# again.
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Loki, Lord of Misrule
+Ornithopter
+Thraben Inspector
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loki, Lord of Misrule.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Loki, Lord of Misrule.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Loki, Lord of Misrule.Activate(Target: Bot1.Battlefield.Loki, Lord of Misrule)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Thraben Inspector = (absent)
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Loki, Lord of Misrule#2.Activate(Target: Bot1.Battlefield.Loki, Lord of Misrule#1; Cost: short)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Thraben Inspector.Power = 1
+? Bot1.Battlefield.Thraben Inspector.Toughness = 2
+[Expect]
+Bot1.Battlefield.Thraben Inspector.Power = 1
+Bot1.Battlefield.Thraben Inspector.Toughness = 2
+Bot1.Battlefield.Loki, Lord of Misrule.Tapped = true

@@ -1,0 +1,77 @@
+# Defeated by Ball Lightning, Invasion of Mercadia is cast as Kyren Flamewright, 3/3. For {2}{R}, {T} and a discarded card
+# it makes two 1/1 blue and red Elementals, then creatures Bot1 controls get +1/+0 and gain haste until end of turn (CR
+# 611.2c): the new tokens attack at once for 2 each with Bot1's Memnite, and Bot2's Ornithopter gains nothing. On the next
+# turn it is over.
+
+[Bot1 Deck]
+Invasion of Mercadia
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Jet
+Memnite
+Shock
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invasion of Mercadia.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Mercadia)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kyren Flamewright.Power = 3
+? Bot1.Battlefield.Kyren Flamewright.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kyren Flamewright.Activate
+Bot1.Choose(Shock)
+? Bot1.Mana =
+? Bot1.Battlefield.Kyren Flamewright.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token#1.Power = 2
+? Bot1.Battlefield.Elemental Token#1.Toughness = 1
+? Bot1.Battlefield.Elemental Token#1.Colors = Blue; Red
+? Bot1.Battlefield.Elemental Token#1.Keywords = Haste
+? Bot1.Battlefield.Elemental Token#3 = (absent)
+? Bot1.Battlefield.Kyren Flamewright.Power = 4
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Attack(Elemental Token#1; Elemental Token#2; Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Elemental Token#1.Power = 1
+Bot1.Battlefield.Elemental Token#1.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Shock; Ball Lightning

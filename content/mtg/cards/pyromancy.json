@@ -1,0 +1,6 @@
+{
+  "name": "Pyromancy",
+  "manaCost": "{2}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "{3}, Discard a card at random: This enchantment deals damage to any target equal to the mana value of the discarded card."
+}

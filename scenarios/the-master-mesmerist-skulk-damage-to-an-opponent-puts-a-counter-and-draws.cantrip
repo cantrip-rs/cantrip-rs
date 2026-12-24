@@ -1,0 +1,60 @@
+# The Master, Mesmerist: used in Bot2's own turn, the skulk is there in combat (CR 702.118a). On turn 5 the goaded Grizzly Bears, power 2,
+# attack Bot3, whose Leatherback Baloth, power 4, can't block them. "Whenever a creature with skulk deals combat damage to one of your
+# opponents" (CR 510.2) then puts a +1/+1 counter on The Master and Bot1 draws a card, though the creature is Bot2's.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+The Master, Mesmerist
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Leatherback Baloth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Master, Mesmerist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Leatherback Baloth.Cast
+[T5 Bot2.Main1]
+? Bot1.Hand.Count = 4
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.The Master, Mesmerist.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot3)
+[T5 Bot2.DeclareBlockers]
+! Bot3.Block(Leatherback Baloth > Grizzly Bears)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot3.Life = 18
+Bot1.Battlefield.The Master, Mesmerist.Power = 4
+Bot1.Battlefield.The Master, Mesmerist.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Count = 5

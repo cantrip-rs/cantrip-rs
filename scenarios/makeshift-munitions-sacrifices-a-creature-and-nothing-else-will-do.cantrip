@@ -1,0 +1,45 @@
+# Makeshift Munitions, "{1}, Sacrifice an artifact or creature: This enchantment deals 1 damage to any target." On turn 1
+# Bot1 controls only a Mountain and the enchantment, and the cost can't be paid (CR 118.3). On turn 3 it sacrifices a
+# creature that is no artifact, Savannah Lions, and Bot2's Yoked Ox (0/4) is dealt 1.
+
+[Bot1 Deck]
+Black Lotus
+Makeshift Munitions
+Mountain
+Mox Pearl
+Savannah Lions
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Makeshift Munitions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Makeshift Munitions.Activate(Bot2; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Makeshift Munitions.Activate(Bot2.Battlefield.Yoked Ox)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Savannah Lions)
+? Bot1.Graveyard = Savannah Lions; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 1
+Bot2.Life = 20

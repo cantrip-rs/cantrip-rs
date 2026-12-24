@@ -1,0 +1,8 @@
+{
+  "name": "Chilling Apparition",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}: Regenerate this creature.\nWhenever this creature deals combat damage to a player, that player discards a card."
+}

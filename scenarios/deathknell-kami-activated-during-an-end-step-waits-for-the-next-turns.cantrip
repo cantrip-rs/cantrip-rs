@@ -1,0 +1,45 @@
+# Deathknell Kami activated during Bot1's end step: the next end step to begin is Bot2's (CR 513.2, 603.7b). It is still there, 0/1 again,
+# in Bot2's main phase, and is sacrificed at Bot2's end step.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Deathknell Kami
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathknell Kami.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deathknell Kami.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathknell Kami.Power = 1
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Deathknell Kami.Power = 0
+? Delayed.Count = 1
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Delayed.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Black Lotus; Sol Ring; Swamp
+Bot1.Graveyard = Deathknell Kami; Black Lotus

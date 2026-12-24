@@ -1,0 +1,25 @@
+{
+  "name": "Dennick, Pious Apprentice",
+  "manaCost": "{W}{U}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\nCards in graveyards can't be the targets of spells or abilities.\nDisturb {2}{W}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "keywords": [
+    "Lifelink"
+  ],
+  "backFace": {
+    "name": "Dennick, Pious Apparition",
+    "colorIndicator": [
+      "Blue",
+      "White"
+    ],
+    "type": "Legendary Creature — Spirit Soldier",
+    "power": 3,
+    "toughness": 2,
+    "oracleText": "Flying\nWhenever one or more creature cards are put into graveyards from anywhere, investigate. This ability triggers only once each turn. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nIf Dennick would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

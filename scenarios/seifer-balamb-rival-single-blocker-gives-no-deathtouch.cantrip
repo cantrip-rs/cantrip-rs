@@ -1,0 +1,43 @@
+# Seifer, Balamb Rival: "becomes blocked by two or more creatures" (CR 509.1h): one blocker is not two or more, so the trigger does not
+# happen. On turn 5 Seifer attacks Bot2, and only one Grizzly Bears blocks it: Seifer keeps first strike alone, no trigger goes on the
+# stack, and the Bears dies to Seifer's first-strike damage while Seifer takes none.
+[Bot1 Deck]
+Black Lotus
+Seifer, Balamb Rival
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Seifer, Balamb Rival.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Seifer, Balamb Rival > Bot2)
+Bot1.Target(Grizzly Bears#2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears#1 > Seifer, Balamb Rival)
+? Stack.Count = 0
+? Bot1.Battlefield.Seifer, Balamb Rival.Keywords = FirstStrike
+[T5 Bot1.CombatDamage]
+? Bot2.Battlefield.Grizzly Bears#1 = (absent)
+? Bot1.Battlefield.Seifer, Balamb Rival.Keywords = FirstStrike
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

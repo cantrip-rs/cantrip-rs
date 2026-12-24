@@ -1,0 +1,11 @@
+{
+  "name": "Diviner of Mist",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever this creature attacks, mill four cards. You may cast an instant or sorcery spell from your graveyard with mana value 4 or less without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+  "keywords": [
+    "Flying"
+  ]
+}

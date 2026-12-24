@@ -1,0 +1,8 @@
+{
+  "name": "Gale, Waterdeep Prodigy",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.\nChoose a Background (You can have a Background as a second commander.)"
+}

@@ -1,0 +1,35 @@
+# Valakut Fireboar blocked by Ornithopter: it is 7/1 while blocked, then 1/7 again on Bot2's turn (CR 508.1, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mountain
+Valakut Fireboar
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Valakut Fireboar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Valakut Fireboar > Bot2)
+Bot2.Block(Ornithopter > Valakut Fireboar)
+? Bot1.Battlefield.Valakut Fireboar.Power = 7
+? Bot1.Battlefield.Valakut Fireboar.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Valakut Fireboar.Power = 1
+? Bot1.Battlefield.Valakut Fireboar.Toughness = 7

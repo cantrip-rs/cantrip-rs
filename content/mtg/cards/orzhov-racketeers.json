@@ -1,0 +1,8 @@
+{
+  "name": "Orzhov Racketeers",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, that player discards a card.\nAfterlife 2 (When this creature dies, create two 1/1 white and black Spirit creature tokens with flying.)"
+}

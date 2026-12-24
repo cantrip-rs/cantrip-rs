@@ -1,16 +1,13 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{discard_two_unless_discarding, statics};
+use cantrip_mechanics::{draw_then_discard_two_unless_discarding, statics};
 use cantrip_oracle as oracle;
 
 /// "Draw two cards. Then discard two cards unless you discard an artifact card." The player decides as the discard is made
 /// (CR 608.2d) between one artifact card and two cards of any kind; with no artifact card in hand the choice is not offered.
 /// Two cards are chosen freely, so an artifact card may be one of them (its ruling).
 fn enters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    g.draw(you, 2);
-    discard_two_unless_discarding(g, &[you], item.object, |chars| chars.is(CardType::Artifact))?;
-    Ok(())
+    draw_then_discard_two_unless_discarding(g, item, 2, |chars| chars.is(CardType::Artifact))
 }
 
 pub static CARD: CardDef = CardDef {

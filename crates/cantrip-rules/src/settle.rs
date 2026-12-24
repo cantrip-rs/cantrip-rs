@@ -549,7 +549,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // happens, `ops::end_lapsed_durations` as the counter comes off); this is the backstop for any other path.
     let state = cx.s();
     let applies = |e: &cantrip_state::ContinuousEffect| {
-        (live(state, e.affected) || e.kind.outlives_affected()) && !ops::source_departed(state, e) && e.duration.holds_for(state.obj(e.affected))
+        (live(state, e.affected) || e.kind.outlives(e.affected)) && !ops::source_departed(state, e) && e.duration.holds_for(state.obj(e.affected))
     };
     if state.effects.iter().any(|e| !applies(e)) {
         let alive: Vec<bool> = state.effects.iter().map(applies).collect();
@@ -637,6 +637,15 @@ fn choose_trigger_targets_after(
     // The text it is put on the stack with judges its targets: a reflexive or delayed ability's is the text that made it
     // (`PendingTrigger::words`, CR 603.12, 113.7a).
     let text = trigger.words.map(|w| (trigger.source, w));
+    // An opponent with nothing to choose, where each opponent needs a target, removes the ability before anything is asked about it
+    // (CR 603.3d, `TargetSpec::EACH_OPPONENT`). These slots are judged with no earlier choices.
+    let lacks_one = slots.iter().filter(|(_, opponent, _)| opponent.is_some()).any(|(spec, opponent, _)| {
+        let spec = spec.when_paid(kicked);
+        spec.required() && crate::targets::target_candidates_with_text(cx, &asker, &spec, &[], trigger.subject, trigger.data, *opponent, text).is_empty()
+    });
+    if lacks_one {
+        return Ok(false);
+    }
     for (spec, slot_player, at) in &slots {
         let spec = &spec.when_paid(kicked);
         let before = targets.len();
@@ -806,7 +815,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         // too few left the ability is removed. As many eligible modes as it chooses is no choice, and is not asked.
         // "Choose up to that many" (`ModalDef::COUNTED`, CR 603.12a): as many as the ability's count, read now.
         let most = modal.most(cx, &asker, trigger_counted(cx, &trigger));
-        let eligible = crate::targets::eligible_modes(cx, &asker, modal);
+        let on = crate::targets::TriggeredOn { subject: trigger.subject, data: trigger.data, text: trigger.words.map(|w| (trigger.source, w)) };
+        let eligible = crate::targets::eligible_modes_on(cx, &asker, modal, &on);
         if eligible.len() < modal.min.max(1) as usize || most == 0 {
             return Ok(None);
         }

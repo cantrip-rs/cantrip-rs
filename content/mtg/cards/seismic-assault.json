@@ -1,0 +1,6 @@
+{
+  "name": "Seismic Assault",
+  "manaCost": "{R}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Discard a land card: This enchantment deals 2 damage to any target."
+}

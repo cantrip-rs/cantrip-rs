@@ -1,0 +1,67 @@
+# The Sound of Drums: "{2}{R}: Return this card from your graveyard to your hand" (CR 113.6m, 602.2). The Aura is on Bot1's Grizzly Bears
+# from turn 5 (the goaded Bears attacks Bot2 for 4 that turn); on turn 6 Bot2 kills the Bears with Lightning Bolt, and state-based actions
+# put the Aura into the graveyard (CR 704.5m). On turn 7 Bot1 casts its own Lightning Bolt at Bot2 with its only red source, so the
+# {2}{R} return cannot be paid (the Forests and Swamps cannot pay R): it is refused. On turn 9 Bot1 pays it and the Aura returns to hand.
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+The Sound of Drums
+Forest
+Mountain
+Swamp
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Sound of Drums.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 16
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.The Sound of Drums.Activate(Mana: short)
+? Bot2.Life = 13
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.The Sound of Drums.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13

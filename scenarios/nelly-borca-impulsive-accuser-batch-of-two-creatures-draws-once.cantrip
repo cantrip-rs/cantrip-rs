@@ -1,0 +1,56 @@
+# Nelly Borca, Impulsive Accuser: "Whenever one or more creatures an opponent controls deal combat damage to one or more of your
+# opponents" is one trigger for the whole batch. On turn 5 Bot2 taps Llanowar Elves #1 for mana to cast Elves #2; on turn 8 both
+# Elves attack Bot3 and each deals combat damage. Bot1 and Bot2 each draw once, not once per Elves. Library counts: Bot1 has 16
+# after the opening hand, draws on turns 1, 4 and 7, then once for the batch (12). Bot2 has 16 after the opening hand, draws on
+# turns 2, 5 and 8, then once for the batch (12). Bot3 takes 2 and goes to 18.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Nelly Borca, Impulsive Accuser
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nelly Borca, Impulsive Accuser.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T5 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves#1 > Bot3; Llanowar Elves#2 > Bot3)
+[T8 Bot2.Main2]
+
+? Bot3.Life = 18
+? Bot1.Library.Count = 12
+? Bot2.Library.Count = 12

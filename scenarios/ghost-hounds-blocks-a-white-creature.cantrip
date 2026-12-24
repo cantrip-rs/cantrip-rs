@@ -1,0 +1,41 @@
+# Ghost Hounds blocks Bot2's Savannah Lions (white, 2/1): it gains first strike (CR 509.3a, 702.7b), kills the Lions first and
+# lives. It has only vigilance again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Ghost Hounds
+Swamp x24
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghost Hounds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Ghost Hounds > Savannah Lions)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ghost Hounds.Keywords = FirstStrike; Vigilance
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Savannah Lions
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ghost Hounds.Keywords = Vigilance

@@ -1,0 +1,58 @@
+# Hypnotic Grifter: the ability can be activated as often as it is paid for. Black Lotus and three Moxen pay {3} twice on turn
+# 1: the first connive discards an Island, a land card, so no counter (CR 701.50a); the second discards Lightning Bolt, so one
+# counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Hypnotic Grifter
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hypnotic Grifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Battlefield.Hypnotic Grifter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Hypnotic Grifter.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Lightning Bolt; Black Lotus; Island

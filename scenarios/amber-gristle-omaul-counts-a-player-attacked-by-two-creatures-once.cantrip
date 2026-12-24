@@ -1,0 +1,36 @@
+# Amber Gristle O'Maul: "a card for each player being attacked", not for each attacker. Amber and Memnite both attack Bot2, so Bot1
+# discards its four cards and draws one, the Plains on top of its library.
+
+[Bot1 Deck]
+Black Lotus
+Amber Gristle O'Maul
+Mountain
+Memnite
+Lightning Bolt
+Island
+Island
+Forest
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Amber Gristle O'Maul.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amber Gristle O'Maul > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Plains
+Bot1.Graveyard = Forest; Island; Island; Lightning Bolt; Black Lotus

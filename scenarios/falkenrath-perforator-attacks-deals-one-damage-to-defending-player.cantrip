@@ -1,0 +1,23 @@
+# "Whenever this creature attacks, it deals 1 damage to defending player": unblocked, Perforator deals its 2 combat damage and the
+# trigger's 1 to Bot2, which goes from 20 to 17 (CR 508.5, 510.2, 120.3).
+[Bot1 Deck]
+Black Lotus
+Falkenrath Perforator
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Falkenrath Perforator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Falkenrath Perforator)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

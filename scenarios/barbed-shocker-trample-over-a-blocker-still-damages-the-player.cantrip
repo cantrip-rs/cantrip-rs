@@ -1,0 +1,37 @@
+# Barbed Shocker (2/2 trample) is blocked by Memnite (1/1) on turn 3. It assigns 1 to Memnite and 1 tramples through to Bot2,
+# which is damage to a player, so Bot2 discards its 7 cards and draws 7 (CR 702.19, 120.3). Bot2 takes 1 (19 life).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Barbed Shocker
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Shocker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Barbed Shocker > Bot2)
+Bot2.Block(Memnite > Barbed Shocker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard = Island; Island; Island; Island; Island; Island; Island; Memnite
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Hand.Count = 7

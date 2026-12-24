@@ -1,0 +1,37 @@
+# Marvo attacks and Bot2 wins the clash (Shock against a land): "whenever you win a clash" is Bot1's win only, so Bot1 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Marvo, Deep Operative
+Island x4
+Plains x3
+
+[Bot2 Deck]
+Island x8
+Shock
+Swamp x3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marvo, Deep Operative.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Marvo, Deep Operative > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Decline
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library = Plains; Plains; Plains
+Bot2.Library.Top = Shock
+Bot2.Life = 19

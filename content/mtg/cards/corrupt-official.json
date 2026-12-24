@@ -1,0 +1,8 @@
+{
+  "name": "Corrupt Official",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Minion",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{2}{B}: Regenerate this creature.\nWhenever this creature becomes blocked, defending player discards a card at random."
+}

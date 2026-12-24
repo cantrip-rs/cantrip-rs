@@ -5,6 +5,7 @@
 pub mod adapt;
 pub mod affinity;
 pub mod afflict;
+pub mod afterlife;
 pub mod amass;
 pub mod assist;
 pub mod assimilate;
@@ -19,6 +20,7 @@ pub mod bestow;
 pub mod boast;
 pub mod battle_cry;
 pub mod battlefront;
+pub mod awaken;
 pub mod backup;
 pub mod beam_me_up;
 pub mod dash;
@@ -36,6 +38,7 @@ pub mod cycling;
 pub mod cost_reduction;
 pub mod channel;
 pub mod class;
+pub mod clash;
 pub mod choose;
 pub mod casualty;
 pub mod cast_from_your_graveyard;
@@ -61,6 +64,7 @@ pub mod graveyards;
 pub mod greatest_power;
 pub mod greatest_toughness;
 pub mod harness;
+pub mod haunt;
 pub mod hexproof_from;
 pub mod keep_creatures;
 pub mod job_select;
@@ -79,6 +83,7 @@ pub mod coven;
 pub mod devoid;
 pub mod double;
 pub mod devotion;
+pub mod doctors_companion;
 pub mod domain;
 pub mod dredge;
 pub mod earthbend;
@@ -106,6 +111,7 @@ pub mod foretell;
 pub mod freerunning;
 pub mod frenzy;
 pub mod kicker;
+pub mod kinship;
 pub mod learn;
 pub mod level_up;
 pub mod lore;
@@ -119,6 +125,7 @@ pub mod manifest;
 pub mod manifest_dread;
 pub mod cloak;
 pub mod disguise;
+pub mod disturb;
 pub mod megamorph;
 pub mod morph;
 pub mod madness;
@@ -130,6 +137,7 @@ pub mod mentor;
 pub mod monarch;
 pub mod mutate;
 pub mod myriad;
+pub mod exploit;
 pub mod extort;
 pub mod evolve;
 pub mod mobilize;
@@ -139,12 +147,15 @@ pub mod ninjutsu;
 pub mod offspring;
 pub mod outlaw;
 pub mod outside;
+pub mod opening_hand;
 pub mod persist;
 pub mod riot;
 pub mod rooms;
+pub mod umbra_armor;
 pub mod undaunted;
 pub mod unleash;
 pub mod embalm;
+pub mod encore;
 pub(crate) mod copy_from_graveyard;
 pub mod undying;
 pub(crate) mod returns_with_counter;
@@ -172,6 +183,7 @@ pub mod saddle;
 pub mod seek_out;
 pub mod select;
 pub mod soulbond;
+pub mod soulshift;
 pub mod replicate;
 pub mod retrace;
 pub mod reveal_cost;
@@ -216,6 +228,7 @@ pub mod ingest;
 pub mod provoke;
 pub mod flanking;
 pub mod rampage;
+pub mod bushido;
 pub mod dethrone;
 pub mod devour;
 pub mod sunburst;
@@ -223,6 +236,7 @@ pub mod spore;
 pub mod tide;
 pub mod untap;
 pub mod vanishing;
+pub mod villainous;
 pub mod vivid;
 pub mod vote;
 
@@ -243,6 +257,16 @@ pub fn creature_types_among_non_borg(q: &dyn Query, source: ObjectId, player: Pl
         .iter()
         .filter(|&&kind| creatures.iter().any(|&id| q.chars(id).has_subtype(kind)))
         .count()
+}
+
+/// "The greatest number of creatures you control that have a creature type in common" (CR 205.3m, 702.73a): each creature type is
+/// counted among the creatures `player` controls that have it as they are now, a changeling (every creature type) in each, and the
+/// largest count wins (the ruling of 2025-11-14: always the greatest number possible). A creature that shares with no other is a
+/// group of one; none means 0. White Lotus Tile and Basalt Ravager print it.
+pub fn greatest_number_sharing_a_creature_type(q: &dyn Query, player: PlayerId) -> u32 {
+    let creatures: Vec<SubtypeSet> =
+        q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).map(|id| q.chars(id).subtypes).collect();
+    Subtype::CREATURE_TYPES.iter().map(|&t| creatures.iter().filter(|s| s.has(t)).count() as u32).fold(0, u32::max)
 }
 
 /// "The total power of creatures you control" (CR 208.1, 613.4): the current, modified power of every creature `player`
@@ -332,6 +356,21 @@ pub fn exile_chosen_from_hand(g: &mut dyn Game, player: PlayerId, source: Object
     Ok(chosen)
 }
 
+/// "Each opponent exiles a card from their hand" (CR 101.4, 608.2d): each opponent of `controller` still in the game, in turn
+/// order from the active player, chooses a card of their own hand (nothing is asked of an empty hand), then every chosen card
+/// is exiled together. The cards as they are now, one a replacement sent elsewhere among them (CR 614.1a). Lightstall
+/// Inquisitor and Mindleech Ghoul print it.
+pub fn each_opponent_exiles_a_card_from_hand(g: &mut dyn Game, controller: PlayerId, source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != controller).collect();
+    let mut chosen = Vec::new();
+    players::each_in_turn(g, &opponents, |g, opponent| {
+        let hand = g.state().zone(Zone::hand(opponent)).to_vec();
+        chosen.extend(choose::card(g, opponent, source, Purpose::Exile, hand)?);
+        Ok(())
+    })?;
+    Ok(g.exile_all(&chosen))
+}
+
 /// The cards a player chooses from their own hand for a discard, without discarding them yet.
 pub fn choose_from_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: u32) -> Result<Vec<ObjectId>, Suspend> {
     let hand = g.state().zone(Zone::hand(player)).to_vec();
@@ -356,6 +395,15 @@ pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: Objec
         Ok(())
     })?;
     Ok(g.discard_together(&chosen))
+}
+
+/// "Draw N cards. Then discard two cards unless you discard [a quality of card]" (CR 121.2, 608.2d): the choice of what to discard is
+/// made with the drawn cards in hand (`discard_two_unless_discarding`, whose `labels` the card gives). Alpharael, Dreaming Acolyte
+/// and Teferi Akosa of Zhalfir print it with two cards, Thirst for Identity and Winternight Stories with three.
+pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: fn(&Chars) -> bool) -> Result<(), Suspend> {
+    g.draw(item.controller, count);
+    discard_two_unless_discarding(g, &[item.controller], item.object, qualifies)?;
+    Ok(())
 }
 
 /// "[Each of `players`] discards two cards unless they discard [a quality of card]" (CR 608.2d, 701.9, 101.4): in the order
@@ -760,7 +808,9 @@ pub fn connive(g: &mut dyn Game, creature: ObjectId, source: ObjectId) -> Result
 
 /// Connive N (CR 701.50): draw N cards, then discard N (as many as the hand holds), together, and a +1/+1 counter
 /// goes on the creature for each nonland card discarded, read where it went by its discard (`hand::discarded_nonland_card`:
-/// one put into a hidden zone unrevealed is undefined, no nonland card, CR 701.9c). Raffine, Scheming Seer connives X; Ledger Shredder, 1.
+/// one put into a hidden zone unrevealed is undefined, no nonland card, CR 701.9c). `Event::Connived` is recorded once all of
+/// that is done, even if some or all of it was impossible (CR 701.50f), naming the controller the creature had.
+/// Raffine, Scheming Seer connives X; Ledger Shredder, 1.
 pub fn connive_n(g: &mut dyn Game, creature: ObjectId, source: ObjectId, count: u32) -> Result<(), Suspend> {
     // A permanent that would connive 0 does not connive (CR 701.50e): no event, so nothing replaces it.
     if count == 0 {
@@ -775,6 +825,7 @@ pub fn connive_n(g: &mut dyn Game, creature: ObjectId, source: ObjectId, count: 
     if nonland > 0 && g.is_on_battlefield(creature) && g.obj(creature).became.is_none() {
         g.add_counters(creature, CounterKind::PlusOne, nonland);
     }
+    g.connived(creature, player);
     Ok(())
 }
 

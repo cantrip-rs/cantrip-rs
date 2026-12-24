@@ -1,0 +1,49 @@
+# With Rest in Peace on the battlefield Cry of Contrition is exiled as it resolves, never put into a graveyard (CR
+# 614.6), so haunt does not trigger. It is in exile haunting nothing: Memnite, exiled as it is killed, triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Cry of Contrition
+Memnite
+Rest in Peace
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rest in Peace.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cry of Contrition.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Stack.Count = 0
+? Bot2.Hand.Count = 5
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 5
+Bot1.Battlefield = Omniscience; Rest in Peace

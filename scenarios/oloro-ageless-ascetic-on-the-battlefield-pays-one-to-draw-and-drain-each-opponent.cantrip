@@ -1,0 +1,75 @@
+# Bot1 casts Oloro at 42 life, after the command zone's 2. Sacrificing a Swamp to Zuran Orb gains 2 (44) and Bot1
+# declines the payment: no card, no loss. In Bot1's turn-4 upkeep only the battlefield ability triggers and gains 2
+# (46). Bot1 pays {1}, draws a card, and each opponent loses 1 life.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Oloro, Ageless Ascetic
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Zuran Orb
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Command.Oloro, Ageless Ascetic.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+? Bot1.Life = 44
+? Bot1.Hand.Count = 1
+? Bot2.Life = 40
+[T4 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Life = 46
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.PayCost
+? Bot1.Hand.Count = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 46
+Bot2.Life = 39
+Bot3.Life = 39

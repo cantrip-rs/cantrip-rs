@@ -166,6 +166,17 @@ pub fn creature_defending_player_controls(q: &dyn Query, asker: &Asker, t: Targe
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == defending)
 }
 
+/// "Artifact defending player controls" for a trigger of an attacking creature (CR 508.5): the defending player is the source's
+/// (`Query::defending_player`), whether or not the event's subject is that creature, and still so once it has left combat.
+fn artifact_defending_player_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_filter(q, asker, t) && matches!(t, Target::Object(id) if q.defending_player(asker.source) == Some(q.controller(id)))
+}
+
+/// "Artifact or enchantment defending player controls", the defending player read as `artifact_defending_player_controls` reads it.
+fn artifact_or_enchantment_defending_player_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_or_enchantment_filter(q, asker, t) && matches!(t, Target::Object(id) if q.defending_player(asker.source) == Some(q.controller(id)))
+}
+
 /// "Target creature defending player controls" on a spell, which refers to no attacking creature: a creature an opponent of
 /// the active player controls, during combat. CR 506.2 has a defending player only during the combat phase, and the
 /// nonactive player is it in a two-player game whether or not they are attacked; CR 802.2 makes every opponent one in a
@@ -675,6 +686,15 @@ pub fn card_in_graveyard(q: &dyn Query, t: Target, types: &[CardType]) -> bool {
         _ => false,
     }
 }
+
+/// "Instant or sorcery card from a graveyard" (CR 115.1, 404.1): one in any player's graveyard. A slot of up to one is
+/// `up_to_one(instant_or_sorcery_in_a_graveyard_filter)` (Rise of Extus).
+pub fn instant_or_sorcery_in_a_graveyard_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery])
+}
+
+/// "Target instant or sorcery card from a graveyard" (CR 115.1, 404.1). Deathrite Shaman, Impulsivity and Quistis Trepe print it.
+pub const INSTANT_OR_SORCERY_IN_A_GRAVEYARD: TargetSpec = target(instant_or_sorcery_in_a_graveyard_filter);
 
 fn instant_or_sorcery_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery])
@@ -1230,6 +1250,14 @@ pub fn nontoken_artifact_or_creature_filter(q: &dyn Query, asker: &Asker, t: Tar
 /// "Target artifact or enchantment". Disenchant and Cathar Commando print it.
 pub const ARTIFACT_OR_ENCHANTMENT: TargetSpec = target(artifact_or_enchantment_filter);
 
+/// "Target artifact defending player controls" of an attacking creature's trigger (CR 115.1, 508.5). Goblin Vandal and Floral Spuzzem
+/// print it.
+pub const ARTIFACT_DEFENDING_PLAYER_CONTROLS: TargetSpec = target(artifact_defending_player_controls);
+
+/// "Target artifact or enchantment defending player controls" of an attacking creature's trigger (CR 115.1, 508.5). Rust Scarab and
+/// Frenzied Trapbreaker (Outland Liberator's back face) print it.
+pub const ARTIFACT_OR_ENCHANTMENT_DEFENDING_PLAYER_CONTROLS: TargetSpec = target(artifact_or_enchantment_defending_player_controls);
+
 fn other_artifact_or_enchantment_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     t != Target::Object(asker.source) && artifact_or_enchantment_filter(q, asker, t)
 }
@@ -1412,7 +1440,8 @@ fn creature_an_opponent_controls_that_dealt_damage_this_turn_filter(q: &dyn Quer
     creature_that_dealt_damage_this_turn_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
 }
 /// "Target creature an opponent controls that was dealt damage this turn" (CR 115.1, 120.2): judged as it is chosen and again as the
-/// ability resolves (CR 608.2b). Unsparing Boltcaster and Downwind Ambusher print it.
+/// ability resolves (CR 608.2b). Unsparing Boltcaster and Downwind Ambusher print it, and Covert Cutpurse with "you don't
+/// control".
 pub const CREATURE_AN_OPPONENT_CONTROLS_THAT_WAS_DEALT_DAMAGE_THIS_TURN: TargetSpec =
     target(creature_an_opponent_controls_that_was_dealt_damage_this_turn_filter);
 fn creature_an_opponent_controls_that_was_dealt_damage_this_turn_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1594,6 +1623,21 @@ fn creature_card_in_an_opponents_graveyard_filter(q: &dyn Query, asker: &Asker, 
 /// "Target creature card from an opponent's graveyard" (CR 115.1, 404.1): a creature card in the graveyard of a player other
 /// than the ability's controller. Borg Queen, Perfection Manifest and Puppeteer Clique print it.
 pub const CREATURE_CARD_IN_AN_OPPONENTS_GRAVEYARD: TargetSpec = target(creature_card_in_an_opponents_graveyard_filter);
+
+fn instant_or_sorcery_card_in_an_opponents_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_an_opponents_graveyard(q, asker, t) && card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery])
+}
+
+/// "Target instant or sorcery card from an opponent's graveyard" (CR 115.1, 404.1): one in the graveyard of a player other than
+/// the ability's controller. Chancellor of the Spires prints it.
+pub const INSTANT_OR_SORCERY_CARD_IN_AN_OPPONENTS_GRAVEYARD: TargetSpec = target(instant_or_sorcery_card_in_an_opponents_graveyard_filter);
+
+/// "Target permanent that's one or more colors" (CR 115.1, 105.2): a permanent, any controller's, whose colors, through the layers,
+/// are not none - checked as it is chosen and again as the ability resolves (CR 608.2b). A land is normally colorless. Ugin, the
+/// Ineffable, Ugin, Eye of the Storms ("up to one") and Devourer of Destiny print it.
+pub fn colored_permanent(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if permanent(q, id) && !q.chars(id).colors.is_empty())
+}
 
 fn creature_card_exiled_with_this_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if q.chars(id).is(CardType::Creature) && q.exiled_with(q.linked_to(asker)).contains(&id))
@@ -1902,12 +1946,29 @@ pub fn card_in_your_graveyard_with_mana_value_at_most(q: &dyn Query, asker: &Ask
     card_in_your_graveyard(q, asker, t, types) && matches!(t, Target::Object(id) if q.mana_value(id) <= max)
 }
 
+/// "Creature card with mana value X or less from your graveyard, where X is the amount of life you gained this turn" (CR 115.1,
+/// 202.3): the life gained is read from the history each time the target is judged, as it is chosen and again as the ability
+/// resolves (CR 608.2b); life lost takes nothing from it (Rodolf Duskbringer's ruling). Moseo, Vein's New Dean and Rodolf
+/// Duskbringer print it.
+pub fn creature_card_in_your_graveyard_up_to_life_gained_this_turn(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    let gained = q.history().life_gained(asker.controller);
+    card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], gained)
+}
+
 /// "Target creature card with mana value less than or equal to this creature's power from your graveyard" (CR 115.1, 202.3, 113.7a):
 /// the power of the creature whose ability this is, as it is now or as it last was on the battlefield once it has left
 /// (`power_or_last_known`). A power below 0 allows no card: no mana value is less than 0. Alesha, Who Laughs at Fate and
 /// Fiendish Panda print it.
 pub fn creature_card_in_your_graveyard_up_to_source_power(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     u32::try_from(power_or_last_known(q, asker.source)).is_ok_and(|power| card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Creature], power))
+}
+
+/// "Target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard" (CR 115.1, 202.3,
+/// 113.7a), the power read as `creature_card_in_your_graveyard_up_to_source_power` reads it. Dreadhorde Arcanist and Helmut Zemo,
+/// Mastermind print it.
+pub fn instant_or_sorcery_card_in_your_graveyard_up_to_source_power(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    u32::try_from(power_or_last_known(q, asker.source))
+        .is_ok_and(|power| card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Instant, CardType::Sorcery], power))
 }
 
 /// "Target creature or [subtype] card from your graveyard" (CR 115.1, 205.3g): a card in the asker's own graveyard that is a creature card or has this
@@ -2178,6 +2239,11 @@ pub mod filters {
     /// "Another creature" (CR 109.1, 701.21a): a creature other than the source of the cost. Fiend Artisan and Blood Host sacrifice one.
     pub fn another_creature(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
         id != asker.source && creature(q, asker, id)
+    }
+    /// "Another nontoken creature" (CR 109.1, 111.1, 701.21a): a creature other than the source of the cost and not a token.
+    /// The Guardian of Forever and Knight of the Last Breath sacrifice one.
+    pub fn another_nontoken_creature(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        another_creature(q, asker, id) && !q.state().obj(id).token
     }
     /// An object of a land type (a permanent, or for craft a card in the graveyard too), `TYPE` being `lands::sub(Subtype::Mountain)` and so on. The type is a word of the asking
     /// object's rules text, read through its words (CR 612.2), and a permanent has it when the layers made it that type (CR 305.6).

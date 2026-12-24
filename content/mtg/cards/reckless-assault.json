@@ -1,0 +1,6 @@
+{
+  "name": "Reckless Assault",
+  "manaCost": "{2}{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "{1}, Pay 2 life: This enchantment deals 1 damage to any target."
+}

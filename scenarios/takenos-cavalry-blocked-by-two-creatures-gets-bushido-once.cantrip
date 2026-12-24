@@ -1,0 +1,37 @@
+# Takeno's Cavalry: bushido 1 triggers once as it becomes blocked (CR 702.45a), however many creatures block it (CR 509.3c).
+# Bot1's Takeno's Cavalry (1/1) attacks on turn 3 and Bot2's two Ornithopters (0/2) both block it: one trigger, a 2/2 that
+# turn, back to 1/1 on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Takeno's Cavalry
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Takeno's Cavalry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Takeno's Cavalry > Bot2)
+Bot2.Block(Ornithopter#1 > Takeno's Cavalry; Ornithopter#2 > Takeno's Cavalry)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Takeno's Cavalry.Power = 2
+? Bot1.Battlefield.Takeno's Cavalry.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Takeno's Cavalry.Power = 1
+Bot1.Battlefield.Takeno's Cavalry.Toughness = 1

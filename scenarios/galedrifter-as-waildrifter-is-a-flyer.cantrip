@@ -1,0 +1,48 @@
+# Galedrifter disturbed for {4}{U}: its back face Waildrifter is a 2/2 flyer.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Entomb
+Lightning Bolt
+Island
+Galedrifter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Galedrifter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Graveyard.Galedrifter.Cast(Ability: Disturb)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+
+[Expect]
+Bot1.Battlefield.Waildrifter.Power = 2
+Bot1.Battlefield.Waildrifter.Toughness = 2
+Bot1.Battlefield.Waildrifter.Keywords = Flying

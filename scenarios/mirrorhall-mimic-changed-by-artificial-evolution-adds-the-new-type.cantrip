@@ -1,0 +1,65 @@
+# Artificial Evolution changes Spirit to Elf in Mirrorhall Mimic's text while it is a spell (CR 612.2): the copy of
+# Memnite it enters as is an Elf in addition to its other types, and no Spirit. That is copiable: Clone copying it is an
+# Elf too, though no text of Clone was changed.
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Mirrorhall Mimic
+Artificial Evolution
+Clone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mirrorhall Mimic.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Mirrorhall Mimic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Memnite#2.Subtypes = Construct; Elf
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite#2)
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Subtypes = Construct
+Bot1.Battlefield.Memnite#2.Subtypes = Construct; Elf
+Bot1.Battlefield.Memnite#3.Subtypes = Construct; Elf

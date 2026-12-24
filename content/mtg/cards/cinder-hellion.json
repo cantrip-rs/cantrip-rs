@@ -1,0 +1,11 @@
+{
+  "name": "Cinder Hellion",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Hellion",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature enters, it deals 2 damage to target opponent or planeswalker.",
+  "keywords": [
+    "Trample"
+  ]
+}

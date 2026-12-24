@@ -1,0 +1,42 @@
+# Bot2 has taken Seraph of the Scales with Control Magic as it dies: Bot2 creates the two Spirits (CR 603.3a, 603.10a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Seraph of the Scales
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Control Magic
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Seraph of the Scales.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Seraph of the Scales; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Seraph of the Scales; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Omniscience
+Bot2.Battlefield = Omniscience; Spirit Token; Spirit Token

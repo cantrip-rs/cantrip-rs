@@ -1,0 +1,64 @@
+# Obscura Interceptor: "return up to one target spell" (targets between 0 and 1). Bot2 casts two Lightning Bolts at Bot1 (Mountain, then
+# Mox Ruby). Bot1 flashes the Interceptor in on top of them: its connive discards Lightning Bolt (a counter: 4/2). The reflexive trigger is
+# offered both spells: the two-target choice is refused, then one is returned to hand. Both Bolts target Bot1, so whichever is returned
+# the other resolves: Bot1 takes 3 (20 to 17).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Obscura Interceptor
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Obscura Interceptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+! Bot1.Target(Stack.Lightning Bolt#1; Stack.Lightning Bolt#2)
+Bot1.Target(Stack.Lightning Bolt#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Obscura Interceptor.Power = 4

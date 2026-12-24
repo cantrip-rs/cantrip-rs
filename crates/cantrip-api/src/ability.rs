@@ -603,6 +603,7 @@ pub const fn modal_triggered(trigger: Trigger, modes: &'static ModalDef, text: &
         listens: trigger.listens,
         matches: trigger.matches,
         asked: trigger.asked,
+        functions: trigger.functions,
         dealt: trigger.dealt,
         each_counter: trigger.each_counter,
         once_per_batch: trigger.once_per_batch,
@@ -1039,6 +1040,11 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { equip: true, ..activated(self, "only an activated ability equips") })
     }
 
+    /// A class level ability (CR 717.2a). For the Class mechanics alone.
+    pub const fn class_level(self) -> AbilityDef {
+        AbilityDef::Activated(ActivatedDef { class_level: true, ..activated(self, "only an activated ability gains a Class level") })
+    }
+
     /// A cycling ability (CR 702.29a, 702.29f): its cost's discard is cycling its card (`ActivatedDef::cycling`). For the
     /// keyword's shared mechanics alone.
     pub const fn cycling(self) -> AbilityDef {
@@ -1200,6 +1206,11 @@ impl AbilityDef {
     /// A flanking ability (CR 702.25a).
     pub const fn flanking(self) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { flanking: true, ..triggered_def(self, "only a triggered ability is a flanking ability") })
+    }
+
+    /// A bushido ability (CR 702.45a) of this many points.
+    pub const fn bushido(self, points: fn(&GameState, ObjectId) -> u32) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { bushido: Some(points), ..triggered_def(self, "only a triggered ability is a bushido ability") })
     }
 }
 
@@ -1819,6 +1830,24 @@ mod tests {
         assert_eq!(c.symbols_of(Color::Black), 4);
         assert_eq!(c.symbols_among(ColorSet::of(Color::Red).with(Color::Green)), 1);
         assert_eq!(c.symbols_of(Color::Blue), 0);
+    }
+
+    /// Where a trigger functions (CR 113.6) is the trigger's, whether or not the ability it makes is modal (CR 700.2).
+    #[test]
+    fn a_modal_triggered_ability_functions_where_its_trigger_does() {
+        fn nothing(_: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+            Ok(())
+        }
+        static MODES: ModalDef = modes(&[mode(nothing, "One."), mode(nothing, "Two.")]);
+        let functions = |ability: AbilityDef| match ability {
+            AbilityDef::Triggered(def) => def.functions,
+            _ => unreachable!("both are triggered abilities"),
+        };
+        let trigger = when(EventMask::ZONE_CHANGE, crate::card::no_match);
+        let zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Exile]);
+        assert!(functions(modal_triggered(trigger, &MODES, "text")) == ON_THE_BATTLEFIELD);
+        assert!(functions(modal_triggered(trigger.functions_in(zones), &MODES, "text")) == zones);
+        assert!(functions(triggered(trigger.functions_in(zones), nothing, "text")) == zones);
     }
 
     #[test]

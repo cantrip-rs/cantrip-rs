@@ -1,0 +1,45 @@
+# "{U} for each counter": after Double Jump on turn 3 and another on turn 5 Nardole has two flying counters and taps for {U}{U}.
+
+[Bot1 Deck]
+Black Lotus
+Nardole, Resourceful Cyborg
+Mox Sapphire
+Mox Jet
+Double Jump // Flying Kick
+Double Jump // Flying Kick
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nardole, Resourceful Cyborg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Double Jump // Flying Kick.Cast(Bot1.Battlefield.Nardole, Resourceful Cyborg; Ability: Double Jump)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Double Jump // Flying Kick.Cast(Bot1.Battlefield.Nardole, Resourceful Cyborg; Ability: Double Jump)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nardole, Resourceful Cyborg.Counters.Flying = 2
+Bot1.Battlefield.Nardole, Resourceful Cyborg.Activate
+
+[Expect]
+Bot1.Mana = {U}{U} (NoncreatureSpells)

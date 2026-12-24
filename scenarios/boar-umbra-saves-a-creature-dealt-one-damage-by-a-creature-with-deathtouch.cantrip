@@ -1,0 +1,30 @@
+# Boar Umbra: Memnite, a 4/4, attacks and Typhoid Rats (1/1 deathtouch) blocks it. The 1 damage isn't lethal, but it is from a source
+# with deathtouch (CR 704.5h), which destroys Memnite: umbra armor (CR 702.89a) removes that damage and destroys the Aura instead. The
+# deathtouch damage is gone with it, so Memnite stays, a 1/1.
+[Bot1 Deck]
+Memnite
+Black Lotus
+Boar Umbra
+Forest x17
+[Bot2 Deck]
+Mox Jet
+Typhoid Rats
+Swamp x18
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boar Umbra.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Typhoid Rats > Memnite)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Graveyard = Boar Umbra; Black Lotus
+Bot2.Graveyard = Typhoid Rats

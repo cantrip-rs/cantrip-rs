@@ -1,0 +1,69 @@
+# Tegan attacks with Memnite and Elite Vanguard. Memnite (artifact) and Tegan (legendary) are attacking historic creatures; the
+# Vanguard is not historic and Ornithopter is not attacking, both refused. Memnite, 2/2 and indestructible, is blocked by a 2/2,
+# takes 2 and lives; on turn 4 it is a 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Tegan Jovanka
+Elite Vanguard
+Memnite
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tegan Jovanka.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tegan Jovanka; Memnite; Elite Vanguard)
+! Bot1.Target(Elite Vanguard)
+! Bot1.Target(Ornithopter)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Damage = 2
+? Bot2.Graveyard = Grizzly Bears; Black Lotus
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Tegan Jovanka.Power = 2

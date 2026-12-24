@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Elder",
+  "manaCost": "{W}",
+  "type": "Creature — Cat Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever an artifact enters, you may gain 1 life."
+}

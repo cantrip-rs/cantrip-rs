@@ -1,0 +1,46 @@
+# Mischievous Catgeist (front face, 1/1 for {1}{U}): "Whenever this creature deals combat damage to a player, draw a card." A blocked attack
+# deals no combat damage to a player, so Bot1 draws only in the draw step. Bot2's Memnite blocks and trades; Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Gleemox x3
+Mischievous Catgeist
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Mischievous Catgeist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Mischievous Catgeist > Bot2)
+Bot2.Block(Memnite > Mischievous Catgeist)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 19
+Bot1.Hand.Count = 3

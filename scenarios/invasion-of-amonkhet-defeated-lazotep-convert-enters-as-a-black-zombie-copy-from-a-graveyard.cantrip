@@ -1,0 +1,68 @@
+# Defeated by Ball Lightning, Invasion of Amonkhet is cast as Lazotep Convert, which may enter as a copy of any creature
+# card in a graveyard (CR 707.9b, 614.1c). A land card is refused; Bot1's Grizzly Bears was there too, but Bot1 takes Shivan
+# Dragon (5/5) from Bot2's graveyard: a 4/4 with flying, red and black, a Dragon and a Zombie. The copied card stays where
+# it is.
+
+[Bot1 Deck]
+Invasion of Amonkhet
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Sapphire
+Mox Jet
+Island
+Grizzly Bears
+Swamp
+Swamp
+Island
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Shivan Dragon
+Taiga
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Amonkhet.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Amonkhet)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot1.Accept
+! Bot1.Target(Bot2.Graveyard.Taiga)
+Bot1.Target(Bot2.Graveyard.Shivan Dragon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Shivan Dragon.Power = 4
+Bot1.Battlefield.Shivan Dragon.Toughness = 4
+Bot1.Battlefield.Shivan Dragon.Colors = Black; Red
+Bot1.Battlefield.Shivan Dragon.Subtypes = Dragon; Zombie
+Bot1.Battlefield.Shivan Dragon.Keywords = Flying
+Bot1.Battlefield.Lazotep Convert = (absent)
+Bot2.Graveyard = Memnite; Swamp; Taiga; Shivan Dragon

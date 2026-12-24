@@ -1,0 +1,52 @@
+# War Squeak is an Aura on Bot2's Memnite, and its enter trigger targets Brine Comber. An ability of an Aura is no Aura
+# spell (CR 113.1c, 303.4a), so Bot1 still has only the Spirit of Brine Comber's own entering.
+
+[Bot1 Deck]
+Gleemox x3
+Brine Comber
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+War Squeak
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Brine Comber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.War Squeak.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Brine Comber)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.War Squeak.AttachedTo = Memnite
+Bot1.Battlefield.Spirit Token#2 = (absent)

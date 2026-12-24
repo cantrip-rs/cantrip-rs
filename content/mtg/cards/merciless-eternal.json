@@ -1,0 +1,8 @@
+{
+  "name": "Merciless Eternal",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)\n{2}{B}, Discard a card: This creature gets +2/+2 until end of turn."
+}

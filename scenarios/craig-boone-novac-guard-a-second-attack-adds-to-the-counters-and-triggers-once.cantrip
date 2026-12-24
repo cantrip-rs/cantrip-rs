@@ -1,0 +1,60 @@
+# Craig Boone, Novac Guard attacks with Memnite on turn 3 (two quest counters) and again on turn 5 (four). Only the two put this
+# time count for "when you do", so the second attack has one reflexive trigger, not two, and it deals 4, all the counters on him.
+# Bot1 chooses no target the first time ("up to one") and Bot2's Ornithopter the second; Bot2 has him deal it to them instead.
+# Bot2 takes 1 + 3, then 4, 1 and 3 (20 to 8); Bot1 gains 3, 4 and 3 (20 to 30).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Craig Boone, Novac Guard
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Craig Boone, Novac Guard.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Craig Boone, Novac Guard > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Craig Boone, Novac Guard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Bot1.Battlefield.Craig Boone, Novac Guard.Counters.Quest = 4
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot2.Accept
+? Stack.Count = 0
+? Bot2.Life = 12
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 30
+Bot2.Life = 8
+Bot2.Battlefield = Ornithopter

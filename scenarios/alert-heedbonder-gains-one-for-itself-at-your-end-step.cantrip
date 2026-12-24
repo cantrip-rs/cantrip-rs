@@ -1,0 +1,33 @@
+# Alert Heedbonder (vigilance) is cast on turn 1 with Black Lotus (white for the hybrid cost). At Bot1's end step on turn 1 the one creature
+# Bot1 controls with vigilance is itself, so Bot1 gains 1 (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Alert Heedbonder
+Plains x22
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alert Heedbonder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 1
+? Bot1.Battlefield.Alert Heedbonder.Keywords = Vigilance
+[T2 Bot2.Main1]
+? Bot1.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20

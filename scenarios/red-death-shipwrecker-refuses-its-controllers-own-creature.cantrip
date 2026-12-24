@@ -1,0 +1,42 @@
+# Red Death, Shipwrecker: "Goad target creature an opponent controls" (CR 115.1, 701.15a). Bot1 cannot target a creature it controls,
+# so its activation on its own Red Death is refused; the next line, on Bot2's Grizzly Bears, is the legal alternative.
+[Bot1 Deck]
+Black Lotus
+Red Death, Shipwrecker
+Island
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Red Death, Shipwrecker.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Red Death, Shipwrecker.Activate(Target: Bot1.Battlefield.Red Death, Shipwrecker)
+Bot1.Battlefield.Red Death, Shipwrecker.Activate(Target: Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1

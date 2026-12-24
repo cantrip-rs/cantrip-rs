@@ -1,0 +1,53 @@
+# Scurrilous Sentry: Menace (CR 702.111b). Bot2's Ornithopter is its only creature, so it cannot block the Sentry alone. The Sentry
+# attacks on turn 3 after its enter connive (an Island, a land: no counter) and the attack connive (a Lightning Bolt, nonland: a counter).
+# It is 3/4 and deals 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Scurrilous Sentry
+Island
+Island
+Island
+Lightning Bolt
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scurrilous Sentry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scurrilous Sentry > Bot2)
+Bot1.Choose(Lightning Bolt)
+! Bot2.Block(Ornithopter > Scurrilous Sentry)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Scurrilous Sentry.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Scurrilous Sentry.Power = 3
+Bot1.Graveyard = Lightning Bolt; Island

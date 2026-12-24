@@ -1,0 +1,55 @@
+# Alibou, Ancient Witness: Bot1 targets Bot2's Memnite and Bot2 returns it to hand with Unsummon in response. The ability's only
+# target is illegal, so it doesn't resolve (CR 608.2b): no damage, and no scry either, so Bot1 is asked nothing and Savannah Lions
+# stays on top of the library.
+
+[Bot1 Deck]
+Mountain
+Plains
+Black Lotus
+Alibou, Ancient Witness
+Ornithopter
+Memnite
+Mountain
+Mountain
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Alibou, Ancient Witness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Top = Savannah Lions
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Top = Savannah Lions

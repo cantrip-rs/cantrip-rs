@@ -1,0 +1,62 @@
+# Invasion of Muraganda's counter is put on Memnite though there is nothing to fight. Defeated by Ball Lightning, it is cast
+# as Primordial Plasm, 4/4: at the beginning of combat on Bot1's turn another target creature, here Bot2's Ornithopter, gets
+# +2/+2 and loses all abilities until end of turn (CR 611.2a). The Plasm can't choose itself, and in Bot2's combat nothing
+# happens.
+
+[Bot1 Deck]
+Invasion of Muraganda
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Memnite
+Shock
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Invasion of Muraganda.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Muraganda)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Primordial Plasm.Power = 4
+? Bot1.Battlefield.Primordial Plasm.Toughness = 4
+[T5 Bot1.BeginCombat]
+! Bot1.Target(Bot1.Battlefield.Primordial Plasm)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot2.Battlefield.Ornithopter.Keywords = (absent)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Memnite.Power = 2

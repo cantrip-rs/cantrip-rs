@@ -1,0 +1,8 @@
+{
+  "name": "Laccolith Titan",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever this creature becomes blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn."
+}

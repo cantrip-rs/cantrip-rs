@@ -1,0 +1,28 @@
+# Bear Umbra on Bot2's Memnite: the creature has the ability, so "you" is Bot2 (the ruling). As Memnite attacks, Bot2's tapped Swamp
+# untaps and Bot1's Forest, tapped to cast the Aura, stays tapped.
+[Bot1 Deck]
+Black Lotus
+Bear Umbra
+Forest x18
+[Bot2 Deck]
+Memnite
+Swamp x19
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bear Umbra.Cast(Bot2.Battlefield.Memnite)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+? Bot2.Battlefield.Swamp.Tapped = true
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+[Expect]
+Bot2.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Life = 17

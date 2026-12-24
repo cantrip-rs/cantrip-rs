@@ -382,6 +382,15 @@ pub fn create_token_copy_of_target(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Create a tapped token that's a copy of target token" (CR 707.2, 111.1): `create_token_copy_of_target` for a token that is put onto
+/// the battlefield tapped, never untapped first (CR 614.1c). Replicator and Romana II print it.
+pub fn create_tapped_token_copy_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let values = g.copiable_values(target);
+    g.create_token_copies_tapped(values, item.controller, 1, true)?;
+    Ok(())
+}
+
 /// "Create a token that's a copy of [the target], except it has haste. Sacrifice it at the beginning of the next end step"
 /// (CR 707.2, 707.9a, 111.1, 603.7): the first target's copiable values as the ability resolves, with haste as the
 /// exception (so a copy of the token has haste too, and is not sacrificed: the rulings), for the ability's controller. The
@@ -497,6 +506,15 @@ pub fn copy_the_cast_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "You may copy that spell. You may choose new targets for the copy": `copy_the_cast_spell` if the ability's controller says so as
+/// it resolves (CR 608.2d). Chancellor of Tales and Invocation of the Founders print it.
+pub fn may_copy_the_cast_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        copy_the_cast_spell(g, item)?;
+    }
+    Ok(())
+}
+
 /// `copy_the_cast_spell` made `times` times, "copy it twice" or "copy it for each [...]" (CR 707.10, 707.10c): every copy is its own
 /// copy of the spell, not cast, with its own choice of new targets, and none is made when `times` is zero. Summon: G.F. Cerberus's
 /// chapter III (twice) and Thousand-Year Storm (once for each other instant and sorcery cast before it) print it.
@@ -530,6 +548,15 @@ pub fn copy_the_activated_ability(g: &mut dyn Game, item: &StackItem) -> Result<
 pub fn copy_target_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.copy_spell(spell, item.controller, true)?;
+    Ok(())
+}
+
+/// "Copy that spell", of the spell a triggered ability is about. The text gives no new targets, so the copy keeps the spell's
+/// (CR 707.10). It is not cast, so it sets nothing off (CR 707.10), and a copy of a permanent spell becomes a token as it
+/// resolves (CR 608.3f). Double Down, Reflections of Littjara and Case of the Shifting Visage print it.
+pub fn copy_that_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = item.subject.object() else { return Ok(()) };
+    g.copy_spell(spell, item.controller, false)?;
     Ok(())
 }
 

@@ -1,0 +1,11 @@
+{
+  "name": "Sangromancer",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever a creature an opponent controls dies, you may gain 3 life.\nWhenever an opponent discards a card, you may gain 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,53 @@
+# Shape Stealer blocks Bot2's Grizzly Bears (CR 509.3b): its base power and toughness become 2/2. Bot1's Giant Growth on it in
+# response still counts on top (CR 613.4b, 613.4c), so it is 5/5 and kills the Bears. It is 1/1 again on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Shape Stealer
+Mox Emerald
+Giant Growth
+Island x22
+
+[Bot2 Deck]
+Mox Emerald x2
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Shape Stealer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Shape Stealer > Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Shape Stealer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shape Stealer.Power = 4
+? Bot1.Battlefield.Shape Stealer.Toughness = 4
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Shape Stealer.Power = 5
+? Bot1.Battlefield.Shape Stealer.Toughness = 5
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Shape Stealer.Power = 1
+? Bot1.Battlefield.Shape Stealer.Toughness = 1
+? Bot2.Graveyard = Grizzly Bears

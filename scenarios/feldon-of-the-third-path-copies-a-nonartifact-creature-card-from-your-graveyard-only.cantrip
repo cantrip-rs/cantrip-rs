@@ -1,0 +1,75 @@
+# Feldon of the Third Path. Each player discards their hand to One with Nothing. On turn 3 Feldon's ability is refused for One
+# with Nothing, which is no creature card, and for the Memnite in Bot2's graveyard. It takes Grizzly Bears from Bot1's own
+# graveyard: the token is an artifact as well as a creature, attacks at once for 2, and is sacrificed in the end step. The card
+# stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mountain
+Feldon of the Third Path
+One with Nothing
+Grizzly Bears
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Feldon of the Third Path.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Feldon of the Third Path.Activate(Bot1.Graveyard.One with Nothing)
+! Bot1.Battlefield.Feldon of the Third Path.Activate(Bot2.Graveyard.Memnite)
+Bot1.Battlefield.Feldon of the Third Path.Activate(Bot1.Graveyard.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Types = Creature; Artifact
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Feldon of the Third Path; Mountain; Mox Jet; Mox Ruby; Mox Ruby
+Bot1.Graveyard = One with Nothing; Grizzly Bears

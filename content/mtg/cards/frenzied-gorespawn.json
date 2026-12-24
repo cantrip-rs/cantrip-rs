@@ -1,0 +1,8 @@
+{
+  "name": "Frenzied Gorespawn",
+  "manaCost": "{3}{B}{R}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, for each opponent, goad target creature that player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)\nWhenever one or more creatures attack one of your opponents, those creatures gain menace until end of turn."
+}

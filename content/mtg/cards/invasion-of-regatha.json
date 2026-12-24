@@ -1,0 +1,17 @@
+{
+  "name": "Invasion of Regatha",
+  "manaCost": "{2}{R}",
+  "type": "Battle — Siege",
+  "defense": 5,
+  "oracleText": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, it deals 4 damage to another target battle or opponent and 1 damage to up to one target creature.",
+  "backFace": {
+    "name": "Disciples of the Inferno",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Human Monk",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nIf a noncreature source you control would deal damage to a creature, battle, or opponent, it deals that much damage plus 2 instead."
+  }
+}

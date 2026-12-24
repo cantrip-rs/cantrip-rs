@@ -1,0 +1,63 @@
+# CR 111.1, "nontoken" in the cost: Aviation Pioneer ({2}{U}, a Human Artificer, not an artifact) enters on turn 5 and creates a 1/1
+# colorless Thopter artifact creature token with flying, the only artifact creature Bot1 has. On turn 7 Bot1 has four untapped
+# Islands, so the mana is payable and the refusal is about the token alone: Curie's ability is not offered (! line, Cost: short),
+# and the Thopter token stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Island
+Curie, Emergent Intelligence
+Aviation Pioneer
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Curie, Emergent Intelligence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Aviation Pioneer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Thopter Token.Token = true
+! Bot1.Battlefield.Curie, Emergent Intelligence.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Curie, Emergent Intelligence.Power = 1
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Curie, Emergent Intelligence.Power = 1
+Stack.Count = 0

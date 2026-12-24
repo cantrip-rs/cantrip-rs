@@ -1,0 +1,36 @@
+# Mindslicer, three players: Bot2 kills it with Lightning Bolt, and "each player discards their hand" empties all three
+# hands: Bot1's five Swamps, Bot2's six Islands and the seven Islands of Bot3, which had nothing to do with it.
+
+[Bot1 Deck]
+Mindslicer
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mindslicer.Cast
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 5
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mindslicer)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 7
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 7
+Bot3.Hand.Count = 0
+Bot3.Graveyard.Count = 7

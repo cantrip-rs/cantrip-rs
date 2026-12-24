@@ -1,0 +1,69 @@
+# Tanazir Quandrix attacks, and Bot1 gives it +1/+0 with Howl from Beyond in response to its ability: Tanazir is 5/4 as the ability
+# resolves, so Llanowar Elves are 5/4 and Iron Apprentice, with a +1/+1 counter on top of its base (CR 613.4b), 6/5. Bot2's
+# Ornithopter and Tanazir itself are unchanged. On the next turn all are as before.
+
+[Bot1 Deck]
+Black Lotus x2
+Forest
+Tanazir Quandrix
+Llanowar Elves
+Iron Apprentice
+Howl from Beyond
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tanazir Quandrix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Tanazir Quandrix)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tanazir Quandrix > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Howl from Beyond.Cast(Bot1.Battlefield.Tanazir Quandrix; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Tanazir Quandrix.Power = 5
+? Bot1.Battlefield.Tanazir Quandrix.Toughness = 4
+? Bot1.Battlefield.Llanowar Elves.Power = 5
+? Bot1.Battlefield.Llanowar Elves.Toughness = 4
+? Bot1.Battlefield.Iron Apprentice.Power = 6
+? Bot1.Battlefield.Iron Apprentice.Toughness = 5
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Iron Apprentice.Power = 1
+? Bot1.Battlefield.Iron Apprentice.Toughness = 1

@@ -1,0 +1,72 @@
+# Spring Cleaning can target your own enchantment: Bot1's Intangible Virtue. In a game of three Bot1 clashes with Bot3 and wins, Grizzly Bears (mana
+# value 2) against Island (0). That destroys the enchantments of both opponents, Bot2's too although it did not clash. Bot1's Honor of the
+# Pure and the opponents' Moxen stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Intangible Virtue
+Honor of the Pure
+Spring Cleaning
+Plains x2
+Grizzly Bears
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Honor of the Pure
+Plains x7
+
+[Bot3 Deck]
+Mox Pearl
+Plains
+Intangible Virtue
+Island x7
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Intangible Virtue.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Honor of the Pure.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Intangible Virtue.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Honor of the Pure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spring Cleaning.Cast(Bot1.Battlefield.Intangible Virtue)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Decline
+Bot3.Decline
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Honor of the Pure; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Spring Cleaning; Intangible Virtue
+Bot2.Battlefield = Mox Pearl; Plains
+Bot2.Graveyard = Honor of the Pure
+Bot3.Battlefield = Mox Pearl; Plains
+Bot3.Graveyard = Intangible Virtue

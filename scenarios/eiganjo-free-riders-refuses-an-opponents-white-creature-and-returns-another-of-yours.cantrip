@@ -1,0 +1,50 @@
+# Eiganjo Free-Riders returns "a white creature you control": Bot2's Elite Vanguard is refused, Bot1's own Eager Cadet is
+# returned and the Free-Riders stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Eiganjo Free-Riders
+Plains
+Eager Cadet
+Island x15
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eiganjo Free-Riders.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Elite Vanguard)
+Bot1.Choose(Eager Cadet)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Eager Cadet.Power = 1
+Bot1.Battlefield.Eiganjo Free-Riders.Power = 3
+Bot2.Battlefield.Elite Vanguard.Power = 2
