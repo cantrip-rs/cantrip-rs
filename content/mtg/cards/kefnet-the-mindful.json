@@ -1,0 +1,12 @@
+{
+  "name": "Kefnet the Mindful",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — God",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, indestructible\nKefnet can't attack or block unless you have seven or more cards in hand.\n{3}{U}: Draw a card, then you may return a land you control to its owner's hand.",
+  "keywords": [
+    "Flying",
+    "Indestructible"
+  ]
+}
