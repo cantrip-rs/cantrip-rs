@@ -1,0 +1,29 @@
+# Burning Wish with only instants outside the game: nothing is revealed or brought into hand, and Burning Wish is still exiled as
+# it resolves (the text exiles it whether or not a card is taken).
+
+[Bot1 Deck]
+Burning Wish
+Mox Ruby
+Mountain
+Island x20
+
+[Bot1 Sideboard]
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Burning Wish.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Sideboard = Lightning Bolt; Counterspell
+Exile = Burning Wish
+Stack.Count = 0
