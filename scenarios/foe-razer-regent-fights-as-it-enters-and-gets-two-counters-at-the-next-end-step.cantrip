@@ -1,0 +1,83 @@
+# Foe-Razer Regent ({5}{G}{G}, 4/5 flying): "When this creature enters, you may have it fight target creature you don't
+# control." It fights Bot2's Hill Giant (its own Memnite is refused as the target), which dies and deals it 3. "Whenever a
+# creature you control fights, put two +1/+1 counters on it at the beginning of the next end step": none yet in the second
+# main phase, two on turn 2. Hill Giant fought too, but Bot1 does not control it. On turn 5 Memnite may not block the
+# Regent, which flies.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Foe-Razer Regent
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Memnite
+Hill Giant
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Foe-Razer Regent.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Graveyard = Hill Giant; Black Lotus
+? Stack = Foe-Razer Regent
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Foe-Razer Regent.Damage = 3
+? Bot1.Battlefield.Foe-Razer Regent.Counters.PlusOnePlusOne = (absent)
+? Delayed.Count = 1
+[T3 Bot1.End]
+? Stack = Foe-Razer Regent
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Foe-Razer Regent.Counters.PlusOnePlusOne = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Foe-Razer Regent > Bot2)
+! Bot2.Block(Memnite > Foe-Razer Regent)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Foe-Razer Regent.Power = 6
+Bot1.Battlefield.Foe-Razer Regent.Toughness = 7
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
