@@ -1,0 +1,35 @@
+# Servo Schematic: "When this artifact enters or is put into a graveyard from the battlefield, create a 1/1 colorless
+# Servo artifact creature token." (CR 603.6a): it enters on turn 3 off two Islands, and the enters trigger creates one
+# Servo token under Bot1's control. Bot1 keeps the token untapped.
+
+[Bot1 Deck]
+Servo Schematic
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Servo Schematic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Servo Token.Tapped = false
+Bot1.Battlefield.Servo Schematic.Tapped = false
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Servo Token.Toughness = 1
+Bot1.Battlefield.Servo Token.Colors = (absent)
+Bot1.Battlefield.Servo Token.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token.Subtypes = Servo
+Bot1.Battlefield.Servo Token#2 = (absent)
