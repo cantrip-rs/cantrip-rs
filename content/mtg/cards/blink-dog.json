@@ -1,0 +1,11 @@
+{
+  "name": "Blink Dog",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Dog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike\nTeleport — {3}{W}: This creature phases out. (Treat it and anything attached to it as though they don't exist until your next turn.)",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
