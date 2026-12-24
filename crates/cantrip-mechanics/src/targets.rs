@@ -1076,6 +1076,14 @@ fn attacking_creature_without_flying_filter(q: &dyn Query, asker: &Asker, t: Tar
 /// "Target attacking creature without flying" (CR 115.1, 506.4, 702.9). Oteclan Landmark (Oteclan Levitator) and Pit Trap print it.
 pub const ATTACKING_CREATURE_WITHOUT_FLYING: TargetSpec = target(attacking_creature_without_flying_filter);
 
+fn another_attacking_creature_without_flying_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    another_attacking_creature_filter(q, asker, t) && creature_without_flying_filter(q, asker, t)
+}
+
+/// "Another target attacking creature without flying" (CR 115.1, 506.4, 702.9): an attacking creature other than the source
+/// that does not have flying. Phyrexian Pegasus and Appa, Aang's Companion print it.
+pub const ANOTHER_ATTACKING_CREATURE_WITHOUT_FLYING: TargetSpec = target(another_attacking_creature_without_flying_filter);
+
 fn creature_without_flying_attacking_you_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_without_flying_filter(q, asker, t)
         && matches!(t, Target::Object(id) if q.state().attackers.iter().any(|a| a.id == id && a.target == Target::Player(asker.controller)))
