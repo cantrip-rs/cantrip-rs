@@ -1,0 +1,36 @@
+# Gyrus enters with counters "equal to the amount of mana spent to cast it". Cast with X = 0 for three mana it has three.
+# Ephemerate exiles it and returns it: nothing was spent to cast the new object (CR 400.7), so it is a 0/0 with no counters and
+# dies.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Gyrus, Waker of Corpses
+Ephemerate
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gyrus, Waker of Corpses.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyrus, Waker of Corpses.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Gyrus, Waker of Corpses)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gyrus, Waker of Corpses = (absent)
+Bot1.Graveyard = Gyrus, Waker of Corpses
