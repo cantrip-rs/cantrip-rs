@@ -1,0 +1,38 @@
+# Shakedown Heavy: "defending player may have you draw a card. If they do, untap this creature and remove it from
+# combat." Bot1 attacks Bot3, so Bot3 is asked and Bot2 is not (CR 508.5a). Bot3 accepts: Bot1 draws (library 13 -> 12
+# on turn 1 -> 11 on turn 4 -> 10), Shakedown Heavy untaps and deals no damage.
+
+[Bot1 Deck]
+Black Lotus
+Shakedown Heavy
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shakedown Heavy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Shakedown Heavy > Bot3)
+? Bot1.Battlefield.Shakedown Heavy.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 10
+Bot3.Life = 20
+Bot1.Battlefield.Shakedown Heavy.Tapped = false
