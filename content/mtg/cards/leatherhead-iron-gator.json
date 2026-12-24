@@ -1,0 +1,12 @@
+{
+  "name": "Leatherhead, Iron Gator",
+  "manaCost": "{5}{G}{G}",
+  "type": "Legendary Creature — Crocodile Mutant Rogue",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample, haste\nWhenever Leatherhead attacks, put two +1/+1 counters on each creature you control.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}
