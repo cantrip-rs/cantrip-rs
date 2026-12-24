@@ -1,0 +1,11 @@
+{
+  "name": "Phalanx Vanguard",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever an artifact you control enters, this creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
