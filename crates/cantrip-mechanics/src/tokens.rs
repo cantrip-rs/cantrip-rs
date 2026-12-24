@@ -1380,6 +1380,17 @@ pub static WRAITH_3_3_BLACK_MENACE: CardDef = CardDef {
     ..token!(Wraith)
 };
 
+/// The 1/3 white Wall creature token with defender. Rampart Architect makes it.
+pub static WALL_1_3_WHITE_DEFENDER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Defender]),
+    text: "Defender",
+    ..token!(Wall)
+};
+
 /// The 0/4 colorless Wall creature token with defender. Doctor Spectrum, Super-Skrull, The Fantastic Four, Wall Off and
 /// Invisible Woman, Sue Storm make it.
 pub static WALL_0_4_DEFENDER: CardDef = CardDef {
