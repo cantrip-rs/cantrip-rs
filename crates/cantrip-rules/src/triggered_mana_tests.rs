@@ -95,9 +95,32 @@ static NOVELIST: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "{T}: Add {G}." on a land.
+static GROVE: CardDef = CardDef {
+    name: "Counted Test Grove",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Land]),
+    abilities: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}.")],
+    ..CardDef::BLANK
+};
+
+/// "Whenever you tap a land for mana, for each other land you control with the same name, add one mana of any type that land
+/// produced." (Sasaya's Essence's.)
+static COUNTER: CardDef = CardDef {
+    name: "Counted Test Essence",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        when_asked(EventMask::TAPPED, cantrip_mechanics::mana::a_land_you_control_is_tapped_for_mana),
+        cantrip_mechanics::mana::add_a_mana_that_land_produced_per_other_of_its_name,
+        "Whenever a land you control is tapped for mana, for each other land you control with the same name, add one mana of any type that land produced.",
+    )
+    .mana_ability(cantrip_mechanics::mana::A_MANA_PER_OTHER_OF_ITS_NAME)],
+    ..CardDef::BLANK
+};
+
 /// Your precombat main phase with priority and the Novelist on the battlefield.
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &PLATE, &SPENT_PLATE, &PLATE_PAID_FIRST, &COIN, &CLUE, &BEAR, &NOVELIST])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &PLATE, &SPENT_PLATE, &PLATE_PAID_FIRST, &COIN, &CLUE, &BEAR, &NOVELIST, &GROVE, &COUNTER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -235,4 +258,24 @@ fn its_own_sacrifice_triggers_beside_the_coins(def: &'static CardDef) {
     assert!(g.state.obj(coin).became.is_some() && g.state.obj(plate).became.is_some(), "both were sacrificed");
     assert_eq!((pool(&g, Mana::G), pool(&g, Mana::R)), (1, 2), "the Plate's {{G}} and one {{R}} for each of the two sacrifices");
     assert_eq!(triggers_on_the_stack(&g, novelist), 0);
+}
+
+/// The advice of what a player can pay counts what the ability would add of each tap (`TriggeredMana::CountOfProduced`): with
+/// three Groves, one untapped, that one is worth {G}{G}{G} and no more, and so many it adds.
+#[test]
+fn a_counted_yield_is_advised_as_it_is_added() {
+    let (mut g, _) = game();
+    let groves = [(); 3].map(|()| put(&mut g, &GROVE, YOU));
+    for tapped in &groves[1..] {
+        g.state.update_obj(*tapped, |o| o.tapped = true);
+    }
+    let covers = |g: &mut Game, text: &'static str| {
+        let cx = crate::Cx { g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        crate::mana::available::available(&cx, YOU).covers(&cost(text).mana)
+    };
+    assert!(covers(&mut g, "{G}") && !covers(&mut g, "{G}{G}"));
+    put(&mut g, &COUNTER, YOU);
+    assert!(covers(&mut g, "{G}{G}{G}") && !covers(&mut g, "{G}{G}{G}{G}"));
+    activate(&mut g, groves[0]);
+    assert_eq!(pool(&g, Mana::G), 3);
 }

@@ -360,6 +360,53 @@ pub fn add_one_mana_of_any_type_that_land_produced(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Whenever a land you control is tapped for mana" (CR 106.12a, 605.1b), as the matcher of the triggered mana ability whose effect
+/// is `add_a_mana_that_land_produced_per_other_of_its_name`. Sasaya's Essence prints it.
+pub fn a_land_you_control_is_tapped_for_mana(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let (land, player, produced) = land_tapped_for_mana(q, event)?;
+    if q.controller(land) != me.controller {
+        return None;
+    }
+    that_land_produced(land, player, produced)
+}
+
+/// "Each other land you control with the same name as it": the lands `you` control but `land`, which share a name with it (CR 201.2).
+/// A land its own mana ability sacrificed is read as it last existed (CR 608.2h).
+fn other_lands_you_control_with_its_name(q: &dyn Query, you: PlayerId, land: ObjectId) -> u32 {
+    let yours = |&other: &ObjectId| other != land && q.controller(other) == you && q.chars(other).is(CardType::Land);
+    q.state().battlefield().iter().copied().filter(yours).filter(|&other| crate::same_name(q, land, other)).count() as u32
+}
+
+/// "Add an additional one mana of any type that land produced for each other land you control with the same name as it" (CR 106.12a,
+/// 605.4a): the ability's controller adds it, counted as it resolves, and where the land produced more than one type chooses one for
+/// each mana, in any combination (Sasaya's ruling). Plain mana, as `add_one_mana_of_any_type_that_land_produced`'s. Sasaya's Essence
+/// prints it, with `A_MANA_PER_OTHER_OF_ITS_NAME` as what the advice counts.
+pub fn add_a_mana_that_land_produced_per_other_of_its_name(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(land) = item.subject.object() else { return Ok(()) };
+    let types: Vec<Mana> = Mana::ALL.into_iter().filter(|&m| item.data[1] & 1 << m as u32 != 0).collect();
+    let mut added = Vec::new();
+    for _ in 0..other_lands_you_control_with_its_name(g, item.controller, land) {
+        added.push(match types.as_slice() {
+            [one] => *one,
+            _ => types[crate::choose::one_of(g, item.controller, item.object, types.iter().map(|&m| Label::ManaType(m)).collect())? as usize],
+        });
+    }
+    for mana in Mana::ALL {
+        let count = added.iter().filter(|&&m| m == mana).count() as u32;
+        if count > 0 {
+            g.add_mana(item.controller, mana, count);
+        }
+    }
+    Ok(())
+}
+
+/// What `add_a_mana_that_land_produced_per_other_of_its_name` adds as `event` happens, for the advice of what a player can pay
+/// (`TriggeredMana::CountOfProduced`): nothing to a player who taps a land another controls, whose mana it is.
+pub const A_MANA_PER_OTHER_OF_ITS_NAME: TriggeredMana = TriggeredMana::CountOfProduced(|q, me, event| match event {
+    Event::TappedForMana { permanent, player, .. } if *player == me.controller => other_lands_you_control_with_its_name(q, *player, *permanent),
+    _ => 0,
+});
+
 /// "Whenever a player taps a land for mana, that player adds one mana of any type that land produced" (CR 106.12a, 605.1b):
 /// any player's land, as the triggered mana ability's matcher with `add_one_mana_of_any_type_that_land_produced`. Mana
 /// Flare, Heartbeat of Spring, Dictate of Karametra and Zhur-Taa Ancient print it.

@@ -63,6 +63,8 @@ mod first_draw_reveal_tests;
 #[cfg(test)]
 mod token_faces_tests;
 #[cfg(test)]
+mod flip_tests;
+#[cfg(test)]
 mod copied_subtypes_tests;
 #[cfg(test)]
 mod intrinsic_counters_tests;
