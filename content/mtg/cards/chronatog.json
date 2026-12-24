@@ -1,0 +1,8 @@
+{
+  "name": "Chronatog",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Atog",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{0}: This creature gets +3/+3 until end of turn. You skip your next turn. Activate only once each turn."
+}
