@@ -458,6 +458,15 @@ pub static SNAKE_DEATHTOUCH: CardDef = CardDef {
     ..token!(Snake)
 };
 
+/// The 1/1 green Snake creature token (CR 111.1). Cobra Trap and Snake Basket make it; the card files list it in their `EXTRA`.
+pub static SNAKE_1_1: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Snake)
+};
+
 /// A 1/1 blue Squid creature token with islandwalk (CR 111.4, 702.14). Chasm Skulker and Coral Barrier make it.
 pub static SQUID_ISLANDWALK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
@@ -763,6 +772,21 @@ pub static CONSTRUCT: CardDef = CardDef {
     text: "This token gets +1/+1 for each artifact you control.",
     ..token!(Construct)
 };
+
+/// The 1/1 colorless Construct artifact creature token (CR 111.4). Oni-Cult Anvil and Nimblewright Schematic make it.
+pub static CONSTRUCT_1_1: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Construct)
+};
+
+/// "Create a 1/1 colorless Construct artifact creature token." (CR 111.1) as an effect: one `CONSTRUCT_1_1` under the controller of the
+/// resolving ability or trigger, as it resolves (CR 603.3a). Oni-Cult Anvil and Nimblewright Schematic print it.
+pub fn create_a_construct_1_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &CONSTRUCT_1_1, 1)?;
+    Ok(())
+}
 
 /// The 0/0 colorless Phyrexian artifact creature an Incubator transforms into (CR 111.10i).
 pub static PHYREXIAN: CardDef = CardDef {
@@ -2949,3 +2973,21 @@ pub static SLIVER_ARMY: CardDef = CardDef {
     toughness: Some(0),
     ..token!(Sliver Army)
 };
+
+/// The 5/5 black Demon creature token with flying (CR 111.1, 111.4). Skirsdag High Priest and Bloodsoaked Altar make it.
+pub static DEMON: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(5),
+    toughness: Some(5),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Demon)
+};
+
+/// "Create a 5/5 black Demon creature token with flying." (CR 111.1, 111.2) as an effect: one `DEMON` under the controller of the
+/// resolving ability, as it resolves. Skirsdag High Priest and Bloodsoaked Altar print it.
+pub fn create_a_demon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &DEMON, 1)?;
+    Ok(())
+}

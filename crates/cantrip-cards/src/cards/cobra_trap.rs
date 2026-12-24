@@ -2,18 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{history, tokens};
 use cantrip_oracle as oracle;
 
-/// The 1/1 green Snake creature token Cobra Trap makes.
-pub static SNAKE_1_1: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    ..token!(Snake)
-};
-
 /// "Create four 1/1 green Snake creature tokens" (CR 111.1).
 fn create_four_snakes(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &SNAKE_1_1, 4)?;
+    tokens::create(g, item.controller, &tokens::SNAKE_1_1, 4)?;
     Ok(())
 }
 
@@ -36,4 +27,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::COBRA_TRAP
 };
 
-pub static EXTRA: &[&CardDef] = &[&SNAKE_1_1];
+pub static EXTRA: &[&CardDef] = &[&tokens::SNAKE_1_1];
