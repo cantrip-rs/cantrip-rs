@@ -1,0 +1,11 @@
+{
+  "name": "Glaze Fiend",
+  "manaCost": "{1}{B}",
+  "type": "Artifact Creature — Illusion",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever another artifact you control enters, this creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
