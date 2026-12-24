@@ -1,0 +1,39 @@
+# Anax, Hardened in the Forge (power 2 = devotion to red from its own RR) dies to Lightning Bolt. Its own death is "Anax or another nontoken
+# creature" (CR 700.7), and the power 2 it had is under 4, so one 1/1 red Satyr is made, not two (CR 603.10a, 608.2h, 700.5).
+[Bot1 Deck]
+Black Lotus
+Anax, Hardened in the Forge
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anax, Hardened in the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Anax, Hardened in the Forge)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Anax, Hardened in the Forge; Black Lotus
+Bot1.Battlefield.Satyr Token.Token = true
+Bot1.Battlefield.Satyr Token.Power = 1
+Bot1.Battlefield.Satyr Token.Toughness = 1
+Bot1.Battlefield.Satyr Token.Colors = Red
+Bot1.Battlefield.Satyr Token#2 = (absent)
+Bot2.Graveyard = Lightning Bolt

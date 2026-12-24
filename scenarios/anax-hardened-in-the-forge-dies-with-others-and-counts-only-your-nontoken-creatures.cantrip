@@ -1,0 +1,60 @@
+# Damnation destroys Anax, Bot1's Memnite, Bot1's two Spirit tokens and Bot2's Memnite together. Anax sees himself and the creatures
+# that die with him (CR 603.10a), but only "another nontoken creature you control": two abilities, two Satyrs.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Anax, Hardened in the Forge
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Lingering Souls
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Black Lotus
+Damnation
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Anax, Hardened in the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Damnation.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Anax, Hardened in the Forge; Anax, Hardened in the Forge)
+? Stack.Count = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Sapphire; Satyr Token; Satyr Token
+Bot2.Battlefield = Mox Jet

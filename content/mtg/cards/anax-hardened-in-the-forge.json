@@ -1,0 +1,8 @@
+{
+  "name": "Anax, Hardened in the Forge",
+  "manaCost": "{1}{R}{R}",
+  "type": "Legendary Enchantment Creature — Demigod",
+  "power": "*",
+  "toughness": 3,
+  "oracleText": "Anax's power is equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)\nWhenever Anax or another nontoken creature you control dies, create a 1/1 red Satyr creature token with \"This token can't block.\" If the creature had power 4 or greater, create two of those tokens instead."
+}
