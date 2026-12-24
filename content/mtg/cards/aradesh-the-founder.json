@@ -1,0 +1,8 @@
+{
+  "name": "Aradesh, the Founder",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Enlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\nWhenever a creature you control attacks, if it enlisted a creature this combat, the creature that attacked gains double strike until end of turn. If that creature's power is 4 or greater, draw a card."
+}

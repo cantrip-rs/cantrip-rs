@@ -1,0 +1,39 @@
+# Aradesh, the Founder: "Whenever a creature you control attacks, if it enlisted a creature this combat, the creature
+# that attacked gains double strike until end of turn. If that creature's power is 4 or greater, draw a card." Bot1 lets
+# this ability resolve before the enlist trigger: the power is still 1, so no card is drawn (library 12, CR 608.2h).
+# Double strike and the +3 from Hill Giant still make 8 damage: Bot2 20 -> 12.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Aradesh, the Founder
+Hill Giant
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aradesh, the Founder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aradesh, the Founder > Bot2)
+Bot1.Choose(Hill Giant)
+Bot1.Triggers(add its power; double strike)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Life = 12

@@ -1,0 +1,37 @@
+# Aradesh, the Founder: "Whenever a creature you control attacks, if it enlisted a creature this combat, the creature
+# that attacked gains double strike until end of turn. If that creature's power is 4 or greater, draw a card." Aradesh
+# enlists Savannah Lions (2/1): power 3 is not 4 or greater, so no card is drawn. Double strike deals 3 twice: Bot2 20
+# -> 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Aradesh, the Founder
+Savannah Lions
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aradesh, the Founder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aradesh, the Founder > Bot2)
+Bot1.Choose(Savannah Lions)
+Bot1.Triggers(double strike; add its power)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Life = 14
