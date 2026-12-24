@@ -1,0 +1,6 @@
+{
+  "name": "Repentance",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Target creature deals damage to itself equal to its power."
+}
