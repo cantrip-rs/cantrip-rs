@@ -1,0 +1,39 @@
+# Ob Nixilis, Unshackled: "Whenever an opponent searches their library" is about an opponent's own library only. On turn 1 Bot1
+# casts Ob Nixilis with six Gleemox. On turn 3 Bot1 draws Evolving Wilds, sacrifices it and searches its own library for a Forest.
+# Bot1's own search is not an opponent's: nothing is sacrificed, Bot2 keeps 20 life, and Ob stays a 4/4 with no counter.
+
+[Bot1 Deck]
+Gleemox x6
+Ob Nixilis, Unshackled
+Evolving Wilds
+Forest x8
+
+[Bot2 Deck]
+Ornithopter
+Evolving Wilds
+Forest x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ob Nixilis, Unshackled.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Search(Forest)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ob Nixilis, Unshackled.Power = 4
