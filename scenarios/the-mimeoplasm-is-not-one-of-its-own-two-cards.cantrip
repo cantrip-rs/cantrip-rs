@@ -1,0 +1,36 @@
+# Bot1 reanimates The Mimeoplasm with Hill Giant the only other creature card in a graveyard. It is not one of the two itself, so
+# there is nothing to exile: it enters as a 0/0 and dies.
+
+[Bot1 Deck]
+Black Lotus
+Entomb x2
+Reanimate
+Forest x4
+Hill Giant
+The Mimeoplasm
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(The Mimeoplasm)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.The Mimeoplasm)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Life = 15
+Exile.Count = 0
+Bot1.Graveyard = The Mimeoplasm; Reanimate; Entomb; Entomb; Hill Giant; Black Lotus

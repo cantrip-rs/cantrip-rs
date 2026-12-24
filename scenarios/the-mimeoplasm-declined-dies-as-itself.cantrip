@@ -1,0 +1,42 @@
+# Two creature cards could be exiled and Bot1 declines: The Mimeoplasm enters as a 0/0 and dies, and both cards stay in the
+# graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+The Mimeoplasm
+Buried Alive
+Forest
+Island x3
+Elvish Visionary
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elvish Visionary; Hill Giant)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Mimeoplasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Emerald
+Exile.Count = 0
+Bot1.Graveyard.Count = 6
