@@ -1,0 +1,44 @@
+# Myr Sire dies to Lightning Bolt; its dies trigger makes one 1/1 colorless Phyrexian Myr artifact creature token (CR 603.6c, 111.1).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Myr Sire
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myr Sire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Sire)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Myr Sire
+Bot1.Battlefield.Phyrexian Myr Token.Token = true
+Bot1.Battlefield.Phyrexian Myr Token.Power = 1
+Bot1.Battlefield.Phyrexian Myr Token.Toughness = 1
+Bot1.Battlefield.Phyrexian Myr Token.Types = Artifact; Creature
+Bot1.Battlefield.Phyrexian Myr Token.Colors = (absent)
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Phyrexian Myr Token.Subtypes = Myr; Phyrexian
