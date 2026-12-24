@@ -1,0 +1,55 @@
+# Whirlwind, Killer Cyclone {2}{R} (CR 508.1m, 603.2): the trigger is for creatures you control that entered this turn attacking A PLAYER. Turn 1:
+# Memnite is cast. Turn 2: Bot2 casts Ajani Resolute (Mox Pearl + Island) and Ornithopter. Turn 3: Whirlwind is cast (haste) and attacks Ajani Resolute
+# while Memnite attacks Bot2. Whirlwind attacks a planeswalker, not a player, so its trigger does not fire. Bot2's Ornithopter blocks Memnite
+# normally. An attack on a player by a creature that did not enter this turn does not trigger it either.
+
+[Bot1 Deck]
+Whirlwind, Killer Cyclone
+Mox Ruby
+Mox Pearl
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Ajani Resolute
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Whirlwind, Killer Cyclone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Whirlwind, Killer Cyclone > Ajani Resolute)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
