@@ -1,0 +1,41 @@
+# Augusta attacks with Memnite: each player exiles the one card in their graveyard, both nonland, so the reflexive ability counts
+# two and puts two +1/+1 counters on the attacker Bot1 targets (CR 701.13a, 603.12, 122.1). Augusta has flying and vigilance, so it
+# stays untapped after attacking. Augusta's own power is unchanged.
+[Bot1 Deck]
+Black Lotus
+Augusta, Order Returned
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Augusta, Order Returned.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Augusta, Order Returned > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Augusta, Order Returned.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Augusta, Order Returned.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Augusta, Order Returned.Power = 1
+Bot2.Life = 16
