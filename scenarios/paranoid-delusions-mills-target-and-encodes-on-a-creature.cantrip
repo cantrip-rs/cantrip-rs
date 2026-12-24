@@ -1,0 +1,33 @@
+# Paranoid Delusions mills the target player three cards, then is encoded on a creature the caster controls (CR 702.99a).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Llanowar Elves
+Swamp
+Paranoid Delusions
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Paranoid Delusions.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+# Bot2's one card in its graveyard came from its own turn 2 cleanup (eight cards in hand, one discarded): the mill adds three.
+Bot2.Graveyard.Count = 4
+Exile = Paranoid Delusions
+Stack.Count = 0
