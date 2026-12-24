@@ -1910,7 +1910,11 @@ pub use cantrip_api::intrinsic::ward;
 /// when they have that much life (CR 119.4; 0 life can always be paid, CR 119.4b), in one payment, and the spell or ability that
 /// targeted is countered unless they do.
 fn ward_pay_mana_and_life(g: &mut dyn Game, item: &StackItem, mana: u32, life: u32) -> Result<(), Suspend> {
-    let payer = PlayerId(item.data[0] as u8);
+    countered_unless_mana_and_life(g, item, PlayerId(item.data[0] as u8), mana, life)
+}
+
+/// `ward_pay_mana_and_life` of the payer given.
+fn countered_unless_mana_and_life(g: &mut dyn Game, item: &StackItem, payer: PlayerId, mana: u32, life: u32) -> Result<(), Suspend> {
     let paid = (life == 0 || g.state().player(payer).life >= life as i32)
         && g.may_pay_worded(g.item_asker(item, payer), ward_targeted_by(item), Cost::mana(generic(mana)).plus_life(life), crate::countered_unless_paid(item.subject))?;
     if !paid {
@@ -1923,11 +1927,19 @@ fn ward_pay_life(g: &mut dyn Game, item: &StackItem, life: u32) -> Result<(), Su
     ward_pay_mana_and_life(g, item, 0, life)
 }
 
+/// "Its controller" of the spell or ability a trigger with ward's subject and data (`ward_matches`) is about (CR 608.2h): who
+/// controls the spell as this resolves, or last controlled it if it has left the stack, whoever cast it. Nothing changes who
+/// controls an ability. Ward says "that player" instead, the one who controlled it as it targeted (CR 702.21a).
+fn its_controller(g: &dyn Game, item: &StackItem) -> PlayerId {
+    item.subject.object().map_or(PlayerId(item.data[0] as u8), |spell| g.controller(spell))
+}
+
 /// "Counter that spell or ability unless its controller pays {N}" (CR 118.12a, 701.6a) after a trigger on "becomes the target of
 /// a spell or ability an opponent controls" whose event carries what `ward_matches` does: ward's payment and counter on a card
-/// that does not print ward. Diffusion Sliver and Frost Titan print it with {2}.
+/// that does not print ward, asked of `its_controller`. Diffusion Sliver and Frost Titan print it with {2}, Unsettled Mariner with {1}.
 pub fn counter_that_spell_or_ability_unless_its_controller_pays<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    ward_pay_mana_and_life(g, item, u32::from(N), 0)
+    let payer = its_controller(&*g, item);
+    countered_unless_mana_and_life(g, item, payer, u32::from(N), 0)
 }
 
 fn ward_mana_and_life_effect<const MANA: u8, const LIFE: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -2022,12 +2034,11 @@ pub const fn ward_waterbend<const N: u8>(text: &'static str) -> AbilityDef {
 /// Collector of Tales's ruling: "something happens unless you discard" can't be paid); one who can is asked whether to, and
 /// then which card - or, `at_random`, none: the card is taken at random (CR 701.9b).
 fn ward_discard_paid(g: &mut dyn Game, item: &StackItem, by: ObjectId, at_random: bool) -> Result<bool, Suspend> {
-    discard_paid(g, item, by, at_random, if at_random { &WARD_DISCARD_AT_RANDOM } else { &WARD_DISCARD })
+    discard_paid(g, item, PlayerId(item.data[0] as u8), by, at_random, if at_random { &WARD_DISCARD_AT_RANDOM } else { &WARD_DISCARD })
 }
 
-/// `ward_discard_paid` in the words given.
-fn discard_paid(g: &mut dyn Game, item: &StackItem, by: ObjectId, at_random: bool, words: &'static WardWords) -> Result<bool, Suspend> {
-    let payer = PlayerId(item.data[0] as u8);
+/// `ward_discard_paid` of the payer and in the words given.
+fn discard_paid(g: &mut dyn Game, item: &StackItem, payer: PlayerId, by: ObjectId, at_random: bool, words: &'static WardWords) -> Result<bool, Suspend> {
     if g.state().zone(Zone::hand(payer)).is_empty() || !may_cause(&*g, item.controller, payer, CauseKind::Discard) {
         return Ok(false);
     }
@@ -2051,10 +2062,11 @@ fn ward_discard_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 }
 
 /// "counter that spell unless its controller discards a card" (CR 118.12a, 701.9a) where the ability isn't ward: the effect of a
-/// trigger with ward's subject and data (`ward_matches`), paid as ward's discard is and asked without the word ward. Reality
-/// Smasher prints it.
+/// trigger with ward's subject and data (`ward_matches`), paid as ward's discard is and asked of `its_controller`, without the
+/// word ward. Reality Smasher prints it.
 pub fn counter_unless_its_controller_discards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !discard_paid(g, item, ward_targeted_by(item), false, &DISCARD_OR_COUNTERED)? {
+    let payer = its_controller(&*g, item);
+    if !discard_paid(g, item, payer, ward_targeted_by(item), false, &DISCARD_OR_COUNTERED)? {
         ward_counter(g, item);
     }
     Ok(())

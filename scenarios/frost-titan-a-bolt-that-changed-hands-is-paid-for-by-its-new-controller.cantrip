@@ -1,0 +1,72 @@
+# "Counter that spell or ability unless its controller pays {2}" asks who controls the spell as the trigger resolves (CR
+# 608.2h). Bot2 Bolts Frost Titan, and in response Bot1's Sudden Substitution takes the Bolt for Memnite and points it at
+# Bot2: Bot1 is the one asked, pays {2}, and the Bolt deals its 3 to Bot2.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Frost Titan
+Gleemox
+Gleemox
+Memnite
+Sudden Substitution
+Gleemox
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Frost Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Gleemox#1)
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T9 Bot1.Main1]
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frost Titan)
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Sudden Substitution.Cast
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.PayCost
+
+[Expect]
+Bot2.Life = 17
