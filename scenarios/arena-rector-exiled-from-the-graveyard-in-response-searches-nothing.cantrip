@@ -1,0 +1,44 @@
+# Bot2 answers the trigger with Cling to Dust and exiles the Rector from the graveyard. Bot1 can no longer exile it, so "if you
+# do" fails (CR 608.2c, 400.7): nothing is searched or shuffled.
+
+[Bot1 Deck]
+Gleemox x4
+Arena Rector
+Murder
+Island x3
+Tamiyo, Field Researcher
+Island x10
+
+[Bot2 Deck]
+Gleemox
+Cling to Dust
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Arena Rector.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Arena Rector)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+? Stack.Count = 1
+Bot2.Hand.Cling to Dust.Cast(Bot1.Graveyard.Arena Rector)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 23
+Exile = Arena Rector
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Battlefield.Count = 4

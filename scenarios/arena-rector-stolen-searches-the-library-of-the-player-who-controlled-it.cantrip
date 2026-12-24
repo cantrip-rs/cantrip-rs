@@ -1,0 +1,50 @@
+# Bot2 takes the Rector with Control Magic and kills it. Bot2 controlled it as it died, so Bot2 may exile it from Bot1's
+# graveyard, and searches Bot2's own library (CR 603.3a, 603.10a).
+
+[Bot1 Deck]
+Gleemox x4
+Arena Rector
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Control Magic
+Murder
+Island x3
+Tamiyo, Field Researcher
+Island x10
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Arena Rector.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Arena Rector)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+[T4 Bot2.Main1]
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Arena Rector)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Accept
+Bot2.Search(Tamiyo, Field Researcher)
+
+[Expect]
+Exile = Arena Rector
+Bot2.Battlefield.Count = 5
+Bot2.Battlefield.Tamiyo, Field Researcher.Tapped = false
+Bot1.Searches = 0
+Bot2.Shuffles = 1

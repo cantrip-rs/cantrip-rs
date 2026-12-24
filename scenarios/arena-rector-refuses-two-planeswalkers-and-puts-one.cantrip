@@ -1,0 +1,54 @@
+# Arena Rector: "search your library for a planeswalker card" is one card. With Tamiyo, Field Researcher and Chandra, Acolyte of Flame
+# both in the library, Bot1 may not take both; it takes Tamiyo, which enters untapped.
+
+[Bot1 Deck]
+Arena Rector
+Murder
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Tamiyo, Field Researcher
+Chandra, Acolyte of Flame
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arena Rector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Arena Rector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Tamiyo, Field Researcher; Chandra, Acolyte of Flame)
+Bot1.Search(Tamiyo, Field Researcher)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Swamp; Tamiyo, Field Researcher
+Bot1.Battlefield.Tamiyo, Field Researcher.Tapped = false
+Exile.Count = 1
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
