@@ -1,0 +1,52 @@
+# Wrath of God destroys Mycoid Shepherd (5/4), Incurable Ogre (5/1) and Memnite (1/1) at once. The Shepherd sees its own death and the Ogre's
+# (CR 603.10a), not the Memnite's: Bot1 is asked twice and gains 10 (20 -> 30).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mycoid Shepherd
+Black Lotus
+Mox Ruby
+Incurable Ogre
+Memnite
+Wrath of God
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mycoid Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Incurable Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 30
+Bot2.Life = 20
