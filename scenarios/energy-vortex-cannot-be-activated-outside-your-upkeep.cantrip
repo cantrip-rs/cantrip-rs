@@ -1,0 +1,65 @@
+# The X ability is "Activate only during your upkeep" (CR 602.5b). In Bot1's main phase (T3), after its upkeep, Bot1 has 3 mana unspent,
+# enough for X = 1, but the activation is refused, so the two vortex counters from the upkeep activation are unchanged.
+
+[Bot1 Deck]
+Energy Vortex
+Mox Sapphire x2
+Mox Jet x2
+Island x2
+Island x10
+
+[Bot2 Deck]
+Mox Pearl x2
+Forest x5
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Energy Vortex.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.ChoosePlayer(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Energy Vortex.Activate(X: 2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Energy Vortex.Activate(X: 1)
+? Bot1.Battlefield.Energy Vortex.Counters.Vortex = 2
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

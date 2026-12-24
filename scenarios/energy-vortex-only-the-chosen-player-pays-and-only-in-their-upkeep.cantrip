@@ -1,0 +1,65 @@
+# Three players, and Bot3 is chosen. Nothing triggers in Bot2's upkeeps. In Bot3's, on turn 3 there are no counters and Bot3 pays {0}; on
+# turn 6 there is one, and Bot3 pays {1} with their only Mox. Neither time is damage dealt.
+
+[Bot1 Deck]
+Energy Vortex
+Black Lotus
+Mox Sapphire x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Energy Vortex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot3.Upkeep]
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.PayCost
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Energy Vortex.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Energy Vortex.Counters.Vortex = 1
+[T5 Bot2.Upkeep]
+? Stack.Count = 0
+[T6 Bot3.Upkeep]
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.PayCost
+? Bot3.Battlefield.Mox Pearl.Tapped = true
+? Bot3.Mana =
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
