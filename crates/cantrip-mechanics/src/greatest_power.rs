@@ -46,6 +46,17 @@ pub fn controls_a_greatest_power_creature(q: &dyn Query, player: PlayerId) -> bo
     creatures.iter().any(|&(id, power)| power == greatest && q.controller(id) == player)
 }
 
+/// "Draw a card if you control a creature with the greatest power among creatures on the battlefield" (CR 208.1, 608.2c):
+/// the condition is judged as the ability resolves, a tie counting, and `n` cards are drawn when it holds. Primal Empathy's
+/// and Triumph of Ferocity's upkeep, High Score's end step and Summon Fenrir's Ecliptic Growl print it; Thickest in the
+/// Thicket draws two.
+pub fn draw_if_you_control_a_greatest_power_creature(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
+    if controls_a_greatest_power_creature(g, item.controller) {
+        return crate::effects::draw(g, item, n);
+    }
+    Ok(())
+}
+
 /// "Each of `players` sacrifices a creature with the greatest power among creatures they control" (CR 701.21a, 208.1, 101.4):
 /// in the order given, each player still in the game picks one of their creatures tied for the greatest power as it is now (a
 /// creature that left the battlefield reads its last known power), and all the picks are sacrificed together as one action.
