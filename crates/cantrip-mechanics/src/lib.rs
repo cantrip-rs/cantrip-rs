@@ -181,6 +181,7 @@ pub mod recover;
 pub mod recruit;
 pub mod reconfigure;
 pub mod regenerate;
+pub mod renown;
 pub mod saddle;
 pub mod seek_out;
 pub mod select;
