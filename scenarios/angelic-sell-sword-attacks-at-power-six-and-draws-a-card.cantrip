@@ -1,0 +1,71 @@
+# Angelic Sell-Sword: "Whenever this creature attacks, if its power is 6 or greater, draw a card." (CR 603.4). Turn 1 it and a Mercenary
+# (token 1) come in; turn 3 Llanowar Elves enters and makes a second Mercenary (token 2). On turn 5 both tokens tap, each giving
+# +1/+0 to Angelic Sell-Sword (sorcery speed, CR 602.5d): power 4 + 2 = 6, so the attack trigger's intervening if holds and Bot1 draws
+# (library 13 -> 12 on turn 3 -> 11 on turn 5 -> 10). Bot2 takes 6 (life 14).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Island
+Angelic Sell-Sword
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angelic Sell-Sword.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mercenary Token#1.Activate(Bot1.Battlefield.Angelic Sell-Sword)
+Bot1.Battlefield.Mercenary Token#2.Activate(Bot1.Battlefield.Angelic Sell-Sword)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Angelic Sell-Sword > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Angelic Sell-Sword.Power = 6
+Bot2.Life = 14
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 10
+Bot1.Battlefield.Angelic Sell-Sword.Keywords = Flying; Vigilance

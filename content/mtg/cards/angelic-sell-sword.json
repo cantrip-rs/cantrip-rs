@@ -1,0 +1,12 @@
+{
+  "name": "Angelic Sell-Sword",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Angel Mercenary",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, vigilance\nWhenever this creature or another nontoken creature you control enters, create a 1/1 red Mercenary creature token with \"{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.\"\nWhenever this creature attacks, if its power is 6 or greater, draw a card.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
