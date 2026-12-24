@@ -1,0 +1,54 @@
+# Neurok Commando (2/1, shroud, {1}{U}{U}): "This creature can't be the target of spells or abilities" (CR 702.18a). Cast on turn 1
+# with Mox Sapphire (U), Island (U) and Mox Pearl (the generic). On turn 2 Bot2 casts Lightning Bolt at the Commando, which is
+# refused (no legal target); Bolt aimed at Bot1 is allowed, 3 damage (Bot1 at 17). On turn 3 the Commando attacks unblocked:
+# 2 damage (Bot2 at 18) and "you may draw a card" is accepted (CR 510.2, 603.2, 121.1).
+# Hand: 7 - Sapphire - Pearl - Island - Commando = 3 (Plains, Swamp, Mountain); turn-3 draw Island = 4; draw = 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Island
+Neurok Commando
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Neurok Commando.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Neurok Commando)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neurok Commando > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 18
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Neurok Commando.Toughness = 1
