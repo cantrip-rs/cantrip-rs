@@ -1,0 +1,67 @@
+# Saltwater Stalwart ({3}{U} 2/4): "Whenever this creature deals damage to an opponent, target player draws a card" (CR 120.2, 603.2,
+# 115.1, 121.1). Its damage is noncombat: Warstorm Surge (cast on turn 1 for {5}{R}: Black Lotus red, Mox Ruby, Mox Pearl and Forest,
+# the pool empty after) makes the entering Stalwart deal its power, 2, to any target (ruling 2011-09-22, CR 120.2b): Bot2 goes to 18
+# with no combat. The Stalwart's trigger targets Bot1 (CR 115.1), so Bot1 draws. Turn 5: Forest, Island, Mox Jet and Mox Sapphire pay
+# {3}{U} (pool empty after). Hand: 7 - Forest - Lotus - Ruby - Pearl - Jet - Warstorm = 1 (Stalwart); turn-3 draw Island played = 1;
+# turn-5 draw Sapphire cast = 1 (Stalwart) then Stalwart cast = 0; the target draw = 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Warstorm Surge
+Forest
+Saltwater Stalwart
+Island
+Mox Sapphire
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Warstorm Surge.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saltwater Stalwart.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Saltwater Stalwart.Damage = 0
