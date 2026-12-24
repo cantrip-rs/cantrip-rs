@@ -1,0 +1,61 @@
+# First Response ({3}{W}): "if you lost life last turn". Bot2 bolts Bot1 on turn 2: a Soldier at turn 3's upkeep, and none at turn 4's, two turns
+# after. On turn 4 Bot2 bolts itself: none at turn 5's upkeep. On turn 5 Bot1 gains 3 life: none at turn 6's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+First Response
+Healing Salve
+Forest x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.First Response.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T6 Bot2.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Soldier Token.Token = true
