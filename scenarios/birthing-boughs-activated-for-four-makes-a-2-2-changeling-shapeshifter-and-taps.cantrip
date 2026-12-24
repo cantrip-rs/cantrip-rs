@@ -1,0 +1,44 @@
+# Birthing Boughs: "{4}, {T}: Create a 2/2 colorless Shapeshifter creature token with changeling. (It is every creature type.)" (CR 111.1,
+# 702.73a). Bot1 casts the Boughs for {3} with three Moxen on turn 1, then on turn 3 pays {4} from four Moxen: exactly one token, a 2/2
+# colorless creature with changeling (not an artifact), comes to Bot1, and the Boughs are tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Birthing Boughs
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birthing Boughs.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Birthing Boughs.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Birthing Boughs.Tapped = true
+Bot1.Battlefield.Shapeshifter Token.Power = 2
+Bot1.Battlefield.Shapeshifter Token.Toughness = 2
+Bot1.Battlefield.Shapeshifter Token.Types = Creature
+Bot1.Battlefield.Shapeshifter Token.Colors = (absent)
+Bot1.Battlefield.Shapeshifter Token.Keywords = Changeling
+Bot2.Battlefield.Count = 0
