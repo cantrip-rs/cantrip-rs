@@ -1,0 +1,42 @@
+# Bot2 starts at 40 life and is hit five times, for 2, 3, 4, 5 and 6. The fourth hit puts the fourth counter and searches; at
+# the fifth it has four counters, not fewer, so nothing triggers (CR 603.4): no fifth counter and no second search. The card
+# found is not revealed.
+
+[Life]
+Bot2: 40
+
+[Bot1 Deck]
+Gleemox x2
+Ayara's Oathsworn
+Island x20
+
+[Bot2 Deck]
+Mountain x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ayara's Oathsworn.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T5 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T7 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T9 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+! Bot1.Search()
+Bot1.Search(Island)
+[T11 Bot1.Main1]
+Bot1.Attack(Ayara's Oathsworn > Bot2)
+[T11 Bot1.Main2]
+
+[Expect]
+Turn = 11
+Bot2.Life = 20
+Bot1.Battlefield.Ayara's Oathsworn.Counters.PlusOnePlusOne = 4
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
