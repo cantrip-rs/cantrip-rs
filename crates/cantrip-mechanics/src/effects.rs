@@ -3862,27 +3862,6 @@ pub fn tap_and_count(g: &mut dyn Game, permanents: &[ObjectId]) -> u32 {
     g.history().all()[before..].iter().filter(tapped).count() as u32
 }
 
-const UNTAP_THIS: Question = Question::new("Untap", "untap it?", "", "Untap", "Leave it tapped");
-
-/// "You may untap this [permanent]" (CR 608.2d, 701.26b): asked of the ability's controller as it resolves, and not at all once
-/// the permanent has left (CR 400.7). Blasting Station, Grinding Station and Salvaging Station print it.
-pub fn may_untap_self(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if is_live(g, item.object) && ask_may(g, item.controller, item.object, Purpose::Ask(&UNTAP_THIS))? {
-        g.untap(item.object);
-    }
-    Ok(())
-}
-
-/// "Tap [those permanents]" for text that goes on to speak of the number "tapped this way" (CR 701.26a): taps them together
-/// and answers how many really became tapped, read from the history, so one that was tapped already or that nothing could tap is
-/// not counted. Angel's Trumpet and Monsoon print it.
-pub fn tap_and_count(g: &mut dyn Game, permanents: &[ObjectId]) -> u32 {
-    let before = g.history().head() as usize;
-    g.tap_together(permanents);
-    let tapped = |r: &&Record| matches!(r.event, Event::Tapped { permanent, .. } if permanents.contains(&permanent));
-    g.history().all()[before..].iter().filter(tapped).count() as u32
-}
-
 /// "Untap all lands you control" (CR 701.26b): every land the ability's controller controls as it resolves, with no choice.
 /// Emrakul, the Exigent Doom's cast trigger and Zacama, Primal Calamity's enters trigger print it.
 pub fn untap_all_lands_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
