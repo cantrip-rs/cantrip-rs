@@ -1,0 +1,8 @@
+{
+  "name": "Fangren Firstborn",
+  "manaCost": "{1}{G}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, put a +1/+1 counter on each attacking creature."
+}
