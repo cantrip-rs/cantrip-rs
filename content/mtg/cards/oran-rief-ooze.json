@@ -1,0 +1,8 @@
+{
+  "name": "Oran-Rief Ooze",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Ooze",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, put a +1/+1 counter on target creature you control.\nWhenever this creature attacks, put a +1/+1 counter on each attacking creature with a +1/+1 counter on it."
+}
