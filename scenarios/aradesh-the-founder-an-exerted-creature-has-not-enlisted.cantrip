@@ -1,0 +1,38 @@
+# Aradesh, the Founder: "Whenever a creature you control attacks, if it enlisted a creature this combat, ..." Gust
+# Walker (2/2) attacks and Bot1 exerts it. Exerting is another optional cost to attack (CR 701.43d) and not enlisting
+# (CR 702.154a), so only Gust Walker's own ability is on the stack, and it deals 3 once.
+
+[Bot1 Deck]
+Black Lotus x2
+Aradesh, the Founder
+Gust Walker
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aradesh, the Founder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gust Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gust Walker > Bot2)
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gust Walker.Keywords = Flying
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Life = 17
