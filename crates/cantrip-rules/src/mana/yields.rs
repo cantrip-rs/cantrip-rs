@@ -45,12 +45,15 @@ impl Drop for ProduciblePath<'_> {
 }
 
 pub(crate) fn producible_types(cx: &Cx, land: ObjectId) -> (ColorSet, bool) {
-    if !cx.is_on_battlefield(land) || cx.g.producible_path.borrow().contains(&land) {
+    // One that has left is judged as it last existed (CR 608.2h): its abilities then, under its controller then.
+    let there = cx.is_on_battlefield(land);
+    let last_known = if there { None } else { cx.s().last_known(land).or_else(|| cx.s().phased_last_known(land)) };
+    if (!there && last_known.is_none()) || cx.g.producible_path.borrow().contains(&land) {
         return (ColorSet::NONE, false);
     }
     cx.g.producible_path.borrow_mut().push(land);
     let _path = ProduciblePath(&cx.g.producible_path);
-    let controller = cx.s().obj(land).controller;
+    let controller = last_known.map_or(cx.s().obj(land).controller, |last| last.controller);
     let mut types = 0u8;
     let replaceable = crate::replace::mana_may_be_replaced(cx);
     let chars = cx.chars(land);

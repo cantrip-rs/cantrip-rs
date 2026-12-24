@@ -13,11 +13,11 @@ fn an_opponents_land_is_tapped_for_mana(q: &dyn Query, asker: &Asker, event: &Ev
 }
 
 /// "Tap all lands that player controls that could produce any type of mana that land could produce" (CR 106.7, 701.26a): every type
-/// any mana ability of that land could make as this resolves, colorless included, not only what it was tapped for. A land that has
-/// left by then, sacrificed for its mana, could at least produce what it did (CR 608.2h).
+/// any mana ability of that land could make as this resolves, colorless included, not only what it was tapped for (the ruling).
+/// A land that has left by then is judged as it last existed, with what it did produce (CR 608.2h).
 fn tap_that_players_lands_sharing_a_mana_type(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(land) = item.subject else { return Ok(()) };
-    let types = if is_live(g, land) { types_it_could_produce(g, land) } else { item.data[1] };
+    let types = types_it_could_produce(g, land) | if is_live(g, land) { 0 } else { item.data[1] };
     let mut lands = g.permanents_of(PlayerId(item.data[0] as u8));
     lands.retain(|&id| g.chars(id).is(CardType::Land) && types_it_could_produce(g, id) & types != 0);
     g.tap_together(&lands);
