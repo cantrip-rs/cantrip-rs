@@ -909,6 +909,43 @@ pub fn is_enchanted(q: &dyn Query, id: ObjectId) -> bool {
     q.state().battlefield().iter().any(|&a| q.state().obj(a).attached_to == Some(id) && q.chars(a).has_subtype(Subtype::Aura))
 }
 
+/// "That player" of an ability linked to another one of the same object that targets a player ("when this creature enters, target
+/// player loses 3 life" - "when this creature leaves the battlefield, that player gains 3 life"): the player that ability
+/// targets, whether it has resolved, is still on the stack, or did nothing (Laquatus's Champion's ruling), and the new one if its
+/// target was changed (CR 115.7). Each player once, where the first ability triggered or was copied more than once (as CR 607.3 has it for exiled cards).
+/// Asked of the event history: a target of an ability of the source, that ability being printed with this one's text - an ability
+/// something else gave the source, on the stack or resolved, is not the linked one.
+pub fn players_its_linked_ability_targeted(q: &dyn Query, item: &StackItem) -> Vec<PlayerId> {
+    let mut targeted: Vec<(u32, PlayerId)> = Vec::new();
+    for r in q.history().select(EventQuery::kind(EventMask::BECAME_TARGET).object(item.object)) {
+        let Event::BecameTarget { target: Target::Player(player), by, ability: true, serial, .. } = r.event else { continue };
+        if by != item.object {
+            continue;
+        }
+        match targeted.iter_mut().find(|(s, _)| *s == serial) {
+            Some(slot) => slot.1 = player,
+            None => targeted.push((serial, player)),
+        }
+    }
+    let another_text = |serial: u32| {
+        let on_the_stack = q.state().stack.iter().find(|i| i.serial == serial).map(|i| i.ability);
+        let resolved = || {
+            q.history().select(EventQuery::kind(EventMask::RESOLVED).object(item.object)).find_map(|r| match r.event {
+                Event::Resolved { ability, serial: s, .. } if s == serial => Some(ability),
+                _ => None,
+            })
+        };
+        on_the_stack.or_else(resolved).is_some_and(|ability| ability.card != item.ability.card)
+    };
+    let mut players = Vec::new();
+    for (serial, player) in targeted {
+        if !players.contains(&player) && !another_text(serial) {
+            players.push(player);
+        }
+    }
+    players
+}
+
 /// The objects a spell targeted as it was cast, in the order it chose them (CR 601.2c), wherever they are now: "those
 /// permanents" of a trigger on the cast (Dack Fayden's emblem, "gain control of those permanents"; Storm, Windrider, "those
 /// creatures gain flying") are what the spell targeted when the ability triggered. A later change of targets (CR 115.7) is
