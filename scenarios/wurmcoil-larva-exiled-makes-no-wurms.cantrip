@@ -1,0 +1,40 @@
+# Swords to Plowshares exiles Wurmcoil Larva: it doesn't die (CR 700.4), so neither Wurm is made. Bot1 gains 3 life for its power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Wurmcoil Larva
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wurmcoil Larva.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Wurmcoil Larva)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Wurmcoil Larva
+Bot1.Battlefield.Phyrexian Wurm Token = (absent)
+Bot1.Life = 23

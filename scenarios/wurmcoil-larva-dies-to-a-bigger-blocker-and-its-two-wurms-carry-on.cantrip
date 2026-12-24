@@ -1,0 +1,67 @@
+# Wurmcoil Larva attacks and Symbiotic Beast, which is bigger, blocks. Deathtouch destroys the blocker though 3 damage alone would
+# not (CR 702.2b), and lifelink gains Bot1 3 life (CR 702.15b). Wurmcoil Larva dies as well and leaves one token with deathtouch and
+# one with lifelink. When both attack on turn 5 unblocked, only the lifelink one gains life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Wurmcoil Larva
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Symbiotic Beast
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wurmcoil Larva.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Symbiotic Beast.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wurmcoil Larva > Bot2)
+Bot2.Block(Symbiotic Beast > Wurmcoil Larva)
+[T3 Bot1.Main2]
+? Bot1.Life = 23
+? Bot2.Graveyard = Symbiotic Beast; Black Lotus; Black Lotus
+? Bot1.Battlefield.Phyrexian Wurm Token#3 = (absent)
+? Bot1.Battlefield.Phyrexian Wurm Token#1.Power = 1
+? Bot1.Battlefield.Phyrexian Wurm Token#1.Toughness = 2
+? Bot1.Battlefield.Phyrexian Wurm Token#1.Colors = Black
+? Bot1.Battlefield.Phyrexian Wurm Token#1.Types = Artifact; Creature
+? Bot1.Battlefield.Phyrexian Wurm Token#1.Subtypes = Phyrexian; Wurm
+? Bot1.Battlefield.Phyrexian Wurm Token#1.Keywords = Deathtouch
+? Bot1.Battlefield.Phyrexian Wurm Token#2.Power = 2
+? Bot1.Battlefield.Phyrexian Wurm Token#2.Toughness = 1
+? Bot1.Battlefield.Phyrexian Wurm Token#2.Colors = Black
+? Bot1.Battlefield.Phyrexian Wurm Token#2.Types = Artifact; Creature
+? Bot1.Battlefield.Phyrexian Wurm Token#2.Subtypes = Phyrexian; Wurm
+? Bot1.Battlefield.Phyrexian Wurm Token#2.Keywords = Lifelink
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Wurm Token#1 > Bot2; Phyrexian Wurm Token#2 > Bot2)
+Bot2.Block()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 17

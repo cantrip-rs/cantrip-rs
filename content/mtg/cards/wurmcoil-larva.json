@@ -1,0 +1,12 @@
+{
+  "name": "Wurmcoil Larva",
+  "manaCost": "{3}{B}{B}",
+  "type": "Artifact Creature — Phyrexian Wurm",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Deathtouch, lifelink\nWhen this creature dies, create a 1/2 black Phyrexian Wurm artifact creature token with deathtouch and a 2/1 black Phyrexian Wurm artifact creature token with lifelink.",
+  "keywords": [
+    "Deathtouch",
+    "Lifelink"
+  ]
+}
