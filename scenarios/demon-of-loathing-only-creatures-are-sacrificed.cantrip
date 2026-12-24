@@ -1,0 +1,48 @@
+# Bot2 discards its Forest to hand size at the end of turn 2 (the default answer), so the Forest is in its graveyard too.
+# Demon of Loathing: the player sacrifices a creature, not any permanent (CR 701.21a). Bot2 has a Mox Ruby (a noncreature artifact) and
+# a Phyrexian Walker, its only creature; the Walker is sacrificed without a choice and the Mox stays. Bot2 takes 7 (20 down to 13).
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Demon of Loathing
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Demon of Loathing.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Demon of Loathing > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot2.Battlefield = Mox Ruby
+Bot2.Graveyard = Phyrexian Walker; Forest
