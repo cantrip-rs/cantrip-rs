@@ -16,7 +16,7 @@ fn discard_unless_put_on_top_then_damage(g: &mut dyn Game, item: &StackItem) -> 
     if hand.is_empty() {
         return Ok(());
     }
-    let card = g.obj(item.object).card;
+    let card = g.card_id(&CARD);
     let ways = vec![Label::Card(card, PUT_ON_TOP), Label::Card(card, DISCARD)];
     if players::unannounced(g, |g| choose::one_of(g, player, item.object, ways))? == PUT_ON_TOP {
         let on_top = choose::select(g, player, item.object, Purpose::PutOnTop, hand, select::CARD)?;

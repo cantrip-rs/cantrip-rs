@@ -1935,10 +1935,11 @@ pub fn may_sacrifice(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule:
 /// the hand holds one (CR 400.2), so with none, discarding takes nothing and is the same as neither. Nothing is asked with
 /// neither offered. Returns whether the sacrifice or the discard
 /// actually happened, for the "if you do" or reflexive "when you do" (CR 608.2c, 603.12) that follows. The options are the
-/// card's `labels`, in the order "Sacrifice ...", "Discard ...", "Neither". Chandra, Spark Hunter, Vision of Love and Kun Lun
+/// `labels` of the card whose text this is (`StackItem::ability`; a copy's source is another card, CR 707.2), in the order "Sacrifice ...", "Discard ...", "Neither". Chandra, Spark Hunter, Vision of Love and Kun Lun
 /// Warrior (an artifact, a card), Bullseye, Death Dealer (an artifact, a nonland card) and Highway Robbery (a land, a card)
 /// print it.
-pub fn may_sacrifice_or_discard(g: &mut dyn Game, player: PlayerId, source: ObjectId, sacrifice: CardType, discard: Selection) -> Result<bool, Suspend> {
+pub fn may_sacrifice_or_discard(g: &mut dyn Game, item: &StackItem, sacrifice: CardType, discard: Selection) -> Result<bool, Suspend> {
+    let (player, source) = (item.controller, item.object);
     const SACRIFICE: u8 = 0;
     const DISCARD: u8 = 1;
     const NEITHER: u8 = 2;
@@ -1959,7 +1960,7 @@ pub fn may_sacrifice_or_discard(g: &mut dyn Game, player: PlayerId, source: Obje
         return Ok(false);
     }
     options.push(NEITHER);
-    let card = g.obj(source).card;
+    let card = item.ability.card;
     let labels = options.iter().map(|&i| Label::Card(card, i)).collect();
     Ok(match options[crate::choose::one_of(g, player, source, labels)? as usize] {
         SACRIFICE => {
@@ -1978,7 +1979,7 @@ pub fn may_sacrifice_or_discard(g: &mut dyn Game, player: PlayerId, source: Obje
 /// `may_sacrifice_or_discard` for any card, then the cards are drawn only if it happened. Chandra, Spark Hunter and Kun Lun
 /// Warrior (an artifact, one card), Vision of Love (an artifact, two) and Highway Robbery (a land, two) print it.
 pub fn may_sacrifice_or_discard_to_draw(g: &mut dyn Game, item: &StackItem, sacrifice: CardType, n: u32) -> Result<(), Suspend> {
-    if may_sacrifice_or_discard(g, item.controller, item.object, sacrifice, crate::select::CARD)? {
+    if may_sacrifice_or_discard(g, item, sacrifice, crate::select::CARD)? {
         g.draw(item.controller, n);
     }
     Ok(())
@@ -4169,7 +4170,7 @@ pub fn may_sacrifice_another_creature_when_you_do_with_its_power(g: &mut dyn Gam
 /// Stratagem print it.
 pub fn owner_puts_into_library_second_from_top_or_on_the_bottom(g: &mut dyn Game, item: &StackItem, permanent: ObjectId) -> Result<(), Suspend> {
     let owner = g.obj(permanent).owner;
-    let card = g.obj(item.object).card;
+    let card = item.ability.card;
     let second_from_top = crate::choose::one_of(g, owner, item.object, vec![Label::Card(card, 0), Label::Card(card, 1)])? == 0;
     g.put_into_library(&[permanent], if second_from_top { LibraryPlace::FromTop(1) } else { LibraryPlace::Bottom });
     Ok(())

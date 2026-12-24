@@ -405,7 +405,7 @@ pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: Objec
 /// and Teferi Akosa of Zhalfir print it with two cards, Thirst for Identity and Winternight Stories with three.
 pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackItem, count: u32, qualifies: fn(&Chars) -> bool) -> Result<(), Suspend> {
     g.draw(item.controller, count);
-    discard_two_unless_discarding(g, &[item.controller], item.object, qualifies)?;
+    discard_two_unless_discarding(g, item, &[item.controller], qualifies)?;
     Ok(())
 }
 
@@ -421,10 +421,11 @@ pub fn draw_then_discard_two_unless_discarding(g: &mut dyn Game, item: &StackIte
 /// Scholar, Thirst for Identity, Winternight Stories and Bandit's Talent print it.
 pub fn discard_two_unless_discarding(
     g: &mut dyn Game,
+    item: &StackItem,
     players: &[PlayerId],
-    source: ObjectId,
     qualifies: fn(&Chars) -> bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
+    let source = item.object;
     let (mut chosen, mut paying) = (Vec::new(), Vec::new());
     players::each_in_turn(g, players, |g, player| {
         let hand = g.state().zone(Zone::hand(player)).to_vec();
@@ -433,7 +434,7 @@ pub fn discard_two_unless_discarding(
         // none, the one card is not there to discard and the two are. Its answer is not told either, for the same reason
         // (`players::unannounced`): the cards then chosen are, face down (CR 101.4a).
         if !hand.is_empty() {
-            let card = g.obj(source).card;
+            let card = item.ability.card;
             let one = players::unannounced(g, |g| choose::one_of(g, player, source, vec![Label::Card(card, 0), Label::Card(card, 1)]))? == 0;
             if one && !qualifying.is_empty() {
                 let one = choose::cards_from(g, player, source, Purpose::Discard, hand, qualifying, 1, false)?;
