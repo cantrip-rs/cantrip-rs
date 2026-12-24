@@ -1,0 +1,72 @@
+# The Ooze's text names the Gutter Grime that made it, and a copy of the Ooze has that text with that meaning (CR 201.5a, 707.2). Bot1's
+# Clone copies the 1/1 Ooze: it is 1/1. When Ornithopter dies the second slime counter makes the Clone and both Oozes 2/2. The Clone isn't
+# a token, so when Bot2 bolts it Gutter Grime gets a third counter and makes a third Ooze.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Gutter Grime
+Clone
+Ornithopter
+Memnite
+Black Lotus
+Forest x12
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gutter Grime.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Clone.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Ooze Token)
+? Bot1.Battlefield.Ooze Token#2.Token = (absent)
+? Bot1.Battlefield.Ooze Token#2.Power = 1
+? Bot1.Battlefield.Ooze Token#2.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ooze Token#2.Power = 2
+? Bot1.Battlefield.Ooze Token#2.Toughness = 2
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ooze Token#2)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Gutter Grime.Counters.Slime = 3
+Bot1.Battlefield.Ooze Token#1.Power = 3
+Bot1.Battlefield.Ooze Token#3.Power = 3
