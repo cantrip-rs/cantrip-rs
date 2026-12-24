@@ -1,0 +1,44 @@
+# Pyroclasm kills Hallowed Spiritkeeper with Bot1's two Memnites and Bot2's Memnite. X counts the creature cards in Bot1's graveyard
+# as the ability resolves (CR 608.2h): three, without the Black Lotus there or the card in Bot2's graveyard.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Black Lotus
+Hallowed Spiritkeeper
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Pyroclasm
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hallowed Spiritkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Spirit Token; Spirit Token; Spirit Token
+Bot1.Battlefield.Spirit Token#3.Colors = White
+Bot1.Battlefield.Spirit Token#3.Subtypes = Spirit
+Bot1.Battlefield.Spirit Token#3.Keywords = Flying

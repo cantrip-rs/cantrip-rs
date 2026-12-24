@@ -1,0 +1,27 @@
+# Hallowed Spiritkeeper (3/2, {1}{W}{W}) has vigilance (CR 702.20): it attacks on turn 3 and stays untapped. Bot2 has no creature, so
+# nothing blocks and Bot2 takes 3. A creature without vigilance would be tapped by the attack.
+[Bot1 Deck]
+Black Lotus
+Plains
+Hallowed Spiritkeeper
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hallowed Spiritkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Hallowed Spiritkeeper > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Hallowed Spiritkeeper.Tapped = false

@@ -1,0 +1,11 @@
+{
+  "name": "Hallowed Spiritkeeper",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Avatar",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhen this creature dies, create X 1/1 white Spirit creature tokens with flying, where X is the number of creature cards in your graveyard.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
