@@ -1,0 +1,70 @@
+# Swampbenders: its power and toughness equal the Swamps on the battlefield, every player's (CR 613.4a), and lands Bot1 controls are
+# Swamps too (CR 205.1b). On turn 11 Bot1's six lands (two Forests, four Swamps) pay for Swampbenders. All six are Swamps now, and Bot2's
+# Swamp from turn 2 counts as well: 6 + 1 = 7.
+
+[Bot1 Deck]
+Forest x2
+Swampbenders
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Swampbenders.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swampbenders.Power = 7
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Swampbenders.Power = 7
+Bot1.Battlefield.Swampbenders.Toughness = 7

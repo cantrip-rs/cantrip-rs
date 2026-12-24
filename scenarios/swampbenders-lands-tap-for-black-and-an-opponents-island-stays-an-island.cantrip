@@ -1,0 +1,44 @@
+# Swampbenders: "Lands you control are Swamps in addition to their other types." On turn 3 Bot1's two Forests are Swamps and
+# Bot2's Island is not: 2/2. On turn 5 a Forest still taps for {G} and the other one taps for {B} (CR 305.6, 305.7).
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Mox Emerald
+Swampbenders
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Swampbenders.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swampbenders.Power = 2
+? Bot1.Battlefield.Forest#1.Subtypes = Forest; Swamp
+? Bot2.Battlefield.Island.Subtypes = Island
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate(Ability: Add {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: Add {B})
+? Bot1.Mana = {B}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Swampbenders.Toughness = 2
