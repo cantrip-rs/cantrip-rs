@@ -1,0 +1,77 @@
+# Aethertow {3}{W/U}: Bot2's Savannah Lions attacks on turn 4 and its Ornithopter does not, so the Ornithopter is no target (CR 508.1k,
+# 115.1). The Lions is put on top of its owner's library. Conspire is declined ("you may", CR 702.78a), though Bot1 has two white
+# creatures.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Aethertow
+Island
+Savannah Lions
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Aethertow.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Aethertow.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Plains; Savannah Lions; Savannah Lions
+Bot1.Graveyard = Aethertow
+Bot1.Hand = Island
+Bot1.Life = 20
+Bot2.Battlefield = Ornithopter; Plains; Plains
+Bot2.Library.Count = 14
+Bot2.Graveyard =
