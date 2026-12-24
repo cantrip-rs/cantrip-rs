@@ -1,0 +1,42 @@
+# Bot2's Memnite attacks Bot1 while Reveille Squad and Bot1's Memnite are both untapped and only Bot1's Mox Pearl, no creature, is tapped:
+# the ability triggers, but there is no creature to untap, so Bot1 is not asked (CR 701.26b).
+
+[Bot1 Deck]
+Reveille Squad
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reveille Squad.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
