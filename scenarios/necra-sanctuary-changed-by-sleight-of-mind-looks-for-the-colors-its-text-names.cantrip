@@ -1,0 +1,45 @@
+# Necra Sanctuary: "green" and "white" are words of its text, which Sleight of Mind changes (CR 612.2). Bot1 controls Savannah Lions
+# (white) and Merfolk of the Pearl Trident (blue). With "green" changed to "blue", Bot1 controls a blue permanent and a white
+# one, so on turn 4 Bot2 loses 3 (20 to 17), not the 1 of a white permanent alone.
+
+[Bot1 Deck]
+Black Lotus
+Necra Sanctuary
+Plains
+Savannah Lions
+Mox Sapphire
+Merfolk of the Pearl Trident
+Sleight of Mind
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necra Sanctuary.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Necra Sanctuary)
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T4 Bot1.Upkeep]
+Bot1.Target(Bot2)
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20
+Stack.Count = 0
