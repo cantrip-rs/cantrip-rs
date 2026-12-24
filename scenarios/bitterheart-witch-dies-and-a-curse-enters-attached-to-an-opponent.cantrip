@@ -1,0 +1,50 @@
+# Bitterheart Witch dies to its controller's Murder on turn 3 and targets Bot2. Bot1 accepts, may not find Control Magic or
+# Grievous Wound (Auras that are no Curses, though the second enchants a player) or two Curses, and puts Curse of Predation onto
+# the battlefield under its own control, attached to Bot2 (CR 701.23b, 303.4f). The search reveals nothing, and the library is
+# shuffled once.
+
+[Bot1 Deck]
+Gleemox x5
+Bitterheart Witch
+Murder
+Island x3
+Curse of Predation
+Control Magic
+Curse of Opulence
+Grievous Wound
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Bitterheart Witch.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Bitterheart Witch)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Target(Bot2)
+Bot1.Accept
+! Bot1.Search(Control Magic)
+! Bot1.Search(Grievous Wound)
+! Bot1.Search(Curse of Opulence; Curse of Predation)
+Bot1.Search(Curse of Predation)
+
+[Expect]
+Bot1.Battlefield = Curse of Predation; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox
+Bot1.Battlefield.Curse of Predation.AttachedTo = Bot2
+Attached = Curse of Predation > Bot2
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
+Bot2.Shuffles = 0
