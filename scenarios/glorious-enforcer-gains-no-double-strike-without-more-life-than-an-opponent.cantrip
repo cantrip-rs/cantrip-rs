@@ -1,0 +1,87 @@
+# Glorious Enforcer: with no opponent below Bot1's life, the condition "if you have more life than an opponent" is false (CR 603.4).
+# Three players. On turn 1 Bot1 casts Lightning Helix on itself: it takes 3 and gains 3, so it stays at 20, level with Bot2 and Bot3
+# (both 20). Glorious Enforcer enters on turn 10; at the beginning of turn 10's combat and of turn 11's combat its trigger
+# does not fire at all (CR 603.4), so no double strike is granted.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Plains
+Lightning Helix
+Glorious Enforcer
+Island
+Island x20
+[Bot2 Deck]
+Island x26
+[Bot3 Deck]
+Island x26
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T10 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glorious Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.BeginCombat]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Glorious Enforcer.Keywords = Flying; Lifelink
+[T11 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T11 Bot2.BeginCombat]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Glorious Enforcer.Keywords = Flying; Lifelink
+
+[Expect]
+Turn = 11
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield.Glorious Enforcer.Keywords = Flying; Lifelink
