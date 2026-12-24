@@ -1,0 +1,11 @@
+{
+  "name": "Mirror Wall",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Wall",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\n{W}: This creature can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}
