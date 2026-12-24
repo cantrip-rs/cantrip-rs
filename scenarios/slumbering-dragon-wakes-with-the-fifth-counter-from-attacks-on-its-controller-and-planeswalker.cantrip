@@ -1,0 +1,61 @@
+# Slumbering Dragon: turn 4, three Memnites attack Bot1 and one attacks Bot1's Chandra, Pyromaster: four counters, and the Dragon still
+# can't block. Turn 5: with four it can't attack. Turn 6: a Memnite attacks Chandra, the fifth counter comes, and it blocks.
+# Turn 7: it attacks as an 8/8, and Bot2's Memnites can't block it, for it flies.
+
+[Bot1 Deck]
+Mountain
+Slumbering Dragon
+Memnite
+Black Lotus
+Chandra, Pyromaster
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Slumbering Dragon.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chandra, Pyromaster.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1; Memnite#4 > Bot1.Battlefield.Chandra, Pyromaster)
+! Bot1.Block(Slumbering Dragon > Bot2.Battlefield.Memnite#1)
+Bot1.Block()
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Slumbering Dragon.Counters.PlusOnePlusOne = 4
+? Bot1.Life = 17
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Slumbering Dragon > Bot2)
+Bot1.Attack()
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1.Battlefield.Chandra, Pyromaster)
+Bot1.Block(Slumbering Dragon > Bot2.Battlefield.Memnite#1)
+[T6 Bot2.Main2]
+? Bot1.Battlefield.Slumbering Dragon.Counters.PlusOnePlusOne = 5
+? Bot2.Graveyard = Memnite
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Slumbering Dragon > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite#1 > Slumbering Dragon)
+Bot2.Block()
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 17
+Bot1.Battlefield.Slumbering Dragon.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Slumbering Dragon.Power = 8
