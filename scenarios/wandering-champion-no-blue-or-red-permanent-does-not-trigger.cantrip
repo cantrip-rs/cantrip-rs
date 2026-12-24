@@ -1,0 +1,42 @@
+# Wandering Champion: the discard-and-draw needs a blue or red permanent. Bot1 has Mox Pearl (white) and Mox Sapphire, which is a
+# colorless artifact, so it is not a blue permanent. The Champion hits for 3 (20 -> 17) and nothing triggers: hand 3 Islands after turn
+# 1, +1 draw step, Island played = 3; library 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Wandering Champion
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wandering Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wandering Champion > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12

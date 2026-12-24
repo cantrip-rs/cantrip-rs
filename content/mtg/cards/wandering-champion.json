@@ -1,0 +1,8 @@
+{
+  "name": "Wandering Champion",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Monk",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, if you control a blue or red permanent, you may discard a card. If you do, draw a card."
+}
