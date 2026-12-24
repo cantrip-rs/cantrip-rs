@@ -1,0 +1,41 @@
+# Traumatize's target is any player: here Bot1 targets itself. Bot1's library of 13 (20 cards less the seven in hand) loses
+# 13 / 2 = 6, rounded down, and keeps 7. Bot2's library is untouched at 13. Bot1's graveyard holds Black Lotus (sacrificed for mana),
+# the six milled cards and Traumatize: eight cards. The Moxen tap for mana and stay on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Traumatize
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Library.Count = 13
+? Bot2.Library.Count = 13
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Traumatize.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 7
+Bot1.Graveyard.Count = 8
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0
