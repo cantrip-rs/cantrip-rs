@@ -1,0 +1,45 @@
+# Kuldotha Cackler ignores the oil counter on Urabrask's Forge that Bot2 controls: X counts only permanents Bot1 controls, so Kuldotha stays 2/3 (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Kuldotha Cackler
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Urabrask's Forge
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kuldotha Cackler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Urabrask's Forge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Urabrask's Forge.Counters.Oil = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kuldotha Cackler > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Kuldotha Cackler.Power = 2
+Bot1.Battlefield.Kuldotha Cackler.Toughness = 3
+Bot1.Battlefield.Kuldotha Cackler.Keywords = Trample
