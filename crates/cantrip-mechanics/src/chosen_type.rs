@@ -43,6 +43,17 @@ pub fn creature_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectId) -
     Ok(chosen)
 }
 
+/// "Choose a planeswalker type" as a spell or ability resolves (CR 608.2d, 205.3j): `creature_type_now` for the planeswalker types, every
+/// one of them offered. Leori, Sparktouched Hunter asks it.
+pub fn planeswalker_type_now(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<Subtype, Suspend> {
+    let choices = Subtype::ALL.iter().copied().filter(|t| t.card_types().has(CardType::Planeswalker)).collect();
+    // The core holds the answer to the question: one of the types offered (`validate`).
+    let Answer::Subtype(chosen) = g.ask(player, RequestKind::ChooseSubtype { source, choices, purpose: WordUse::Chosen })? else {
+        unreachable!("the core answers a type choice with a type")
+    };
+    Ok(chosen)
+}
+
 /// `choose_creature_type` as a card's `enters`. Chronicle of Victory, Door of Destinies, Obelisk of Urd and Patchwork Banner print exactly this.
 pub fn enters_choosing_a_creature_type(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     choose_creature_type(g, entering)?;
