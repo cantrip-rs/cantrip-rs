@@ -1,0 +1,6 @@
+{
+  "name": "Inheritance",
+  "manaCost": "{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature dies, you may pay {3}. If you do, draw a card."
+}
