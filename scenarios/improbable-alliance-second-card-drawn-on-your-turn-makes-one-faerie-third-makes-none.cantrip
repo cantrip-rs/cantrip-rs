@@ -1,0 +1,38 @@
+# Improbable Alliance: "Whenever you draw your second card each turn, create a 1/1 blue Faerie creature token with flying" (CR 121.2, 603.2).
+# Bot1 pays {U}{R} on turn 1 with Mox Sapphire and Mountain. On turn 3 the draw step's card is its first; Ancestral Recall's second card
+# makes one Faerie and its third card makes none: the battlefield lists exactly one Faerie token.
+
+[Bot1 Deck]
+Mox Sapphire
+Improbable Alliance
+Ancestral Recall
+Mountain
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Improbable Alliance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mountain; Improbable Alliance; Faerie Token
+Bot1.Hand.Count = 7
