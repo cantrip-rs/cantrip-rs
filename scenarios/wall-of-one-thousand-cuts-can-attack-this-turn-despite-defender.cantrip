@@ -1,0 +1,83 @@
+# Wall of One Thousand Cuts (3/5 flying defender, {3}{W}{W}): cast on turn 1 with Black Lotus's {W}{W}{W}, Mox Sapphire and Mox Jet. Its {W} ability is
+# paid on turn 5 with Mox Pearl and the Wall attacks Bot2 for 3 (20 to 17). On turn 7 the ability has ended, so the Wall's attack is refused while
+# Ornithopter (0 power, so no damage) gives the turn a declare-attackers step.
+
+[Bot1 Deck]
+Black Lotus
+Wall of One Thousand Cuts
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of One Thousand Cuts.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Wall of One Thousand Cuts.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Wall of One Thousand Cuts > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of One Thousand Cuts > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
