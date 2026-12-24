@@ -1,0 +1,45 @@
+# Sphinx of Uthuun in a three-player game: "An opponent separates those cards into two piles" targets nobody, and Bot1
+# chooses which opponent does it (CR 608.2d): Bot3. The library has only three cards, all revealed; Bot3 puts Memnite alone
+# in the first pile and Bot1 keeps the second, so Memnite goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sphinx of Uthuun
+Island x3
+Lightning Bolt
+Counterspell
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sphinx of Uthuun.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Choose(Memnite)
+Bot1.Modes(Second pile)
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus; Black Lotus
+Bot1.Hand = Counterspell; Island; Island; Island; Lightning Bolt
+Bot1.Library.Count = 0
