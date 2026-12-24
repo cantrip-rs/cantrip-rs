@@ -1,0 +1,59 @@
+# "Without being played" (CR 305.1): a land Bot2 plays from its hand, and another it plays from the top of its library with
+# Oracle of Mul Daya, put no ability on the stack (CR 305.2), nor does the Oracle, no land. Bot2's Rampant Growth afterwards
+# does.
+
+[Bot1 Deck]
+Gleemox x2
+Deep Gnome Terramancer
+Island x4
+Island x3
+Tundra
+Plains
+Plains
+Island x12
+
+[Bot2 Deck]
+Gleemox x5
+Oracle of Mul Daya
+Forest
+Forest
+Rampant Growth
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Deep Gnome Terramancer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Oracle of Mul Daya.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Forest.Play
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Library.Forest.Play
+? Bot2.LandsPlayed = 1
+? Stack.Count = 0
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Search(Forest)
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Searches = 1
+Bot1.Battlefield.Plains.Tapped = true
