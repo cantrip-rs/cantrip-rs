@@ -1,0 +1,66 @@
+# Scab-Clan Giant ({4}{R}{G}, 4/5): "When this creature enters, it fights target creature an opponent controls chosen at
+# random." Bot2 has Hill Giant, Memnite and Ornithopter; the die picks the third, and nobody is asked for a target (CR
+# 603.3d). While the trigger is on the stack nothing has happened yet; as it resolves the two fight.
+
+[Dice]
+3
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Scab-Clan Giant
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Memnite
+Ornithopter
+Hill Giant
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scab-Clan Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Scab-Clan Giant
+? Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Main1
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Scab-Clan Giant.Damage = 3
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Memnite.Damage = 0

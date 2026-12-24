@@ -1,0 +1,8 @@
+{
+  "name": "Scab-Clan Giant",
+  "manaCost": "{4}{R}{G}",
+  "type": "Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, it fights target creature an opponent controls chosen at random."
+}
