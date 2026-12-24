@@ -1,0 +1,11 @@
+{
+  "name": "Roving Keep",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Wall",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Defender\n{7}: This creature gets +2/+0 and gains trample until end of turn. It can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}
