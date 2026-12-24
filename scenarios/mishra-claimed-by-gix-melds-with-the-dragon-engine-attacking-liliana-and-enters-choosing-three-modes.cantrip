@@ -1,0 +1,100 @@
+# Mishra, Claimed by Gix: "Whenever you attack, each opponent loses X life and you gain X life, where X is the number of
+# attacking creatures. If Mishra and a creature named Phyrexian Dragon Engine are attacking, and you both own and control them,
+# exile them, then meld them ... It enters tapped and attacking." With Memnite X is 3. All attacked Bot2, but Mishra, Lost to
+# Phyrexia attacks what Bot1 chooses (CR 508.4): Liliana of the Veil, who dies of the 9; only Memnite's 1 reaches Bot2. It was
+# never declared as an attacker, so it triggers once, for entering. Three different modes, no fewer, no more (CR 700.2d): Bot2
+# discards two, Bot1's creatures gain menace and trample, and two tapped Powerstones are created.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Phyrexian Dragon Engine
+Memnite
+Mountain
+Mishra, Claimed by Gix
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Mox Pearl
+Plains
+Glory Seeker
+Savannah Lions
+Sol Ring
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mishra, Claimed by Gix.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mishra, Claimed by Gix.Power = 3
+? Bot1.Battlefield.Mishra, Claimed by Gix.Toughness = 5
+[T5 Bot1.Main1]
+Bot1.Attack(Mishra, Claimed by Gix > Bot2; Phyrexian Dragon Engine > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Liliana of the Veil)
+? Bot1.Life = 23
+? Bot2.Life = 17
+? Exile =
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Tapped = true
+! Bot1.Modes(1; 6)
+! Bot1.Modes(1; 1; 6)
+! Bot1.Modes(1; 4; 5; 6)
+Bot1.Modes(1; 4; 6)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Glory Seeker; Plains#1)
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Power = 9
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Toughness = 9
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.ManaValue = 7
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Types = Artifact; Creature
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Subtypes = Artificer; Phyrexian
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Supertypes = Legendary
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Colors = Black; Red
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Keywords = Menace; Trample
+? Bot1.Battlefield.Memnite.Keywords = Menace; Trample
+? Bot1.Battlefield.Powerstone Token#1.Tapped = true
+? Bot1.Battlefield.Powerstone Token#2.Tapped = true
+? Bot1.Battlefield.Powerstone Token#3 = (absent)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+? Bot2.Life = 16
+? Bot2.Battlefield = Mox Pearl; Plains; Sol Ring
+
+[Expect]
+Bot1.Life = 23

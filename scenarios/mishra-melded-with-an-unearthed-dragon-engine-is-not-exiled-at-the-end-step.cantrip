@@ -1,0 +1,82 @@
+# Phyrexian Dragon Engine unearthed on turn 5 (its "you may discard your hand" declined) attacks with Mishra, Claimed by Gix.
+# Its "exile it if it would leave the battlefield" agrees with the meld's own exile, and what melds is the card in exile
+# (CR 701.42a), a new object (CR 400.7): Mishra, Lost to Phyrexia is not what unearth exiles at the next end step, and is there
+# on turn 6. "Destroy target artifact or planeswalker" destroys Karn, Scion of Urza, no artifact.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Entomb
+Sol Ring
+Mishra, Claimed by Gix
+Mountain x10
+Phyrexian Dragon Engine
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Karn, Scion of Urza
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Phyrexian Dragon Engine)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mishra, Claimed by Gix.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Phyrexian Dragon Engine.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Attack(Mishra, Claimed by Gix > Bot2; Phyrexian Dragon Engine > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Bot1.Battlefield.Mishra, Lost to Phyrexia.Tapped = true
+Bot1.Modes(3; 4; 6)
+Bot1.Target(Bot2.Battlefield.Karn, Scion of Urza)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mishra, Lost to Phyrexia.Power = 9
+Exile =
+Bot2.Life = 9
+Bot2.Graveyard = Karn, Scion of Urza; Black Lotus
