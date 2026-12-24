@@ -1,0 +1,53 @@
+# Shi'ar Soldier: "{U}, {T}: Return another target permanent you control to its owner's hand. Activate only during your turn." On
+# Bot2's turn 4 it is refused with Mox Sapphire untapped. On turn 5 Bot2's Memnite and the Soldier itself are refused, and Mox Ruby,
+# no creature, returns for exactly {U}. On turn 7 Mox Jet can't pay the {U}. The Soldier flies: Bot2's Memnite may not block it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Memnite
+Shi'ar Soldier
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shi'ar Soldier.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Shi'ar Soldier.Activate(Bot1.Battlefield.Memnite)
+? Turn = 4
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Shi'ar Soldier.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Shi'ar Soldier.Activate(Bot1.Battlefield.Shi'ar Soldier)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shi'ar Soldier.Activate(Bot1.Battlefield.Mox Ruby)
+? Bot1.Mana =
+? Bot1.Battlefield.Shi'ar Soldier.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Island; Mox Ruby
+? Bot1.Battlefield = Memnite; Mox Jet; Mox Sapphire; Shi'ar Soldier
+? Turn = 5
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Shi'ar Soldier.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Attack(Memnite > Bot2; Shi'ar Soldier > Bot2)
+! Bot2.Block(Memnite > Shi'ar Soldier)
+Bot2.Block()
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
