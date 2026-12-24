@@ -1,0 +1,47 @@
+# Draugr Thought-Thief's enters trigger targets Bot2: Bot1, the controller, looks at Bot2's top card, Grizzly Bears (Bot2's first draw took
+# the Lightning Bolt). Bot1 accepts the may, so the Bears go to Bot2's graveyard and Bot2's new top card is a Forest (CR 701.20a, 115.1).
+# The Thief costs {2}{U}, paid by Mox Sapphire, Island and Plains.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Plains
+Draugr Thought-Thief
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x7
+Lightning Bolt
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Draugr Thought-Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Result = InProgress
+Bot1.Looked = Grizzly Bears
+Bot2.Graveyard = Grizzly Bears
+Bot2.Library.Top = Forest
+Bot2.Library.Count = 20
