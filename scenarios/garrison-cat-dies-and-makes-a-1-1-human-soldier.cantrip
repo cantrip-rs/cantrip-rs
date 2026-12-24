@@ -1,0 +1,38 @@
+# Garrison Cat {W} (1/1): "When this creature dies, create a 1/1 white Human Soldier creature token." Bot1 casts it with a Plains on turn 1;
+# Bot2's Lightning Bolt kills it on turn 2. It goes to Bot1's graveyard (CR 700.4) and Bot1 controls one 1/1 white Human Soldier token
+# (CR 111.1, 111.4) and no other token.
+
+[Bot1 Deck]
+Garrison Cat
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Garrison Cat.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Garrison Cat)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Garrison Cat
+Bot1.Battlefield = Plains; Human Soldier Token
+Bot1.Battlefield.Human Soldier Token.Token = true
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Battlefield.Human Soldier Token.Toughness = 1
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Bot1.Battlefield.Human Soldier Token.Subtypes = Human; Soldier
+Bot2.Battlefield = Mountain
+Stack.Count = 0
