@@ -1,0 +1,8 @@
+{
+  "name": "Apes of Rath",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Ape",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, it doesn't untap during its controller's next untap step."
+}
