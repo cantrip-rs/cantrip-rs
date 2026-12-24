@@ -1,0 +1,43 @@
+# The first mode alone: Kird Ape's "Forest" becomes "Mountain" (CR 612.2), so with a Mountain it is 2/3. A basic land
+# type is changed for another, so "Forest" is refused as the second answer, and no color is asked for.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Kird Ape
+Spectral Shift
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kird Ape.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kird Ape.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Shift.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(1)
+Bot1.Target(Kird Ape)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+! Bot1.Modes(Forest)
+Bot1.Modes(Mountain)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Kird Ape.Power = 2
+Bot1.Battlefield.Kird Ape.Toughness = 3
