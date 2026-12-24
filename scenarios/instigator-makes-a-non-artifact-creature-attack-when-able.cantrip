@@ -1,0 +1,47 @@
+# Instigator's "Creatures target player controls attack this turn if able." Bot2's Llanowar Elves is a green creature, not an artifact. Turn 4,
+# in Bot2's upkeep, three Mox Jets pay {1}{B}{B} and the Instigator taps to target Bot2: Bot2 can't decline, so the Elves attack and Bot1 goes 20 to 19.
+
+[Bot1 Deck]
+Mox Jet x3
+Instigator
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Instigator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Instigator.Activate(Ability: {1}{B}{B}, {T}, Discard a card; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Llanowar Elves > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Instigator.Tapped = true
