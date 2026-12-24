@@ -1,0 +1,56 @@
+# The Flood of Mars attacks on turn 3 and targets Bot1's Dryad Arbor, a land that is also a creature. The first instruction makes
+# it a copy of The Flood of Mars (CR 707.2): the Arbor's name, land type and Forest subtype are replaced, so it is a creature, not a
+# land. The second instruction ("if it's a land") is judged after that, so no Island is added. The Flood's counter goes on it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+The Flood of Mars
+Dryad Arbor
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Island x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Flood of Mars.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Flood of Mars > Bot2)
+Bot1.Target(Dryad Arbor)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor = (absent)
+Bot1.Battlefield.The Flood of Mars#1.Types = Creature
+Bot1.Battlefield.The Flood of Mars#1.Subtypes = Alien; Horror; Zombie
+Bot1.Battlefield.The Flood of Mars#1.Power = 3
+Bot1.Battlefield.The Flood of Mars#1.Counters.Flood = 1
+Bot2.Life = 17

@@ -1,0 +1,70 @@
+# The Flood of Mars attacks on Bot1's turn 3. Its trigger's target is "another target creature or land": Bot2's Llanowar Elves
+# is chosen (a refused Mox Jet and the Flood itself are shown first). The Elves get a flood counter and become a copy of The
+# Flood of Mars (CR 707.2): a 3/3 with Islandwalk, a Creature Alien Zombie Horror (its printed types). With no duration (CR 611.2a) it is still
+# there on turn 5, after the turn it was made.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+The Flood of Mars
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest
+Island x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Flood of Mars.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Flood of Mars > Bot2)
+! Bot1.Target(Mox Jet)
+! Bot1.Target(Bot1.Battlefield.The Flood of Mars)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.The Flood of Mars.Power = 3
+? Bot2.Battlefield.The Flood of Mars.Counters.Flood = 1
+
+[Expect]
+Bot2.Battlefield.The Flood of Mars.Power = 3
+Bot2.Battlefield.The Flood of Mars.Toughness = 3
+Bot2.Battlefield.The Flood of Mars.Types = Creature
+Bot2.Battlefield.The Flood of Mars.Subtypes = Alien; Horror; Zombie
+Bot2.Battlefield.The Flood of Mars.Counters.Flood = 1
+Bot2.Battlefield.The Flood of Mars.Keywords = Islandwalk
+Bot1.Battlefield.The Flood of Mars.Counters.Flood = (absent)
+Bot1.Battlefield.The Flood of Mars.Power = 3
+Bot2.Life = 17
