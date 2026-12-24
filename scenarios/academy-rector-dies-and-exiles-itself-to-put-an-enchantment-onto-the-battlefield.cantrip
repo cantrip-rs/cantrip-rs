@@ -1,0 +1,54 @@
+# Academy Rector: "When this creature dies, you may exile it. If you do, search your library for an enchantment card, put that card onto
+# the battlefield, then shuffle." Cast on turn 1 with four Moxes; Bot1 kills it on turn 3 with its own Murder (Swamp B, Mox Jet B, Mox
+# Pearl generic). Bot1 accepts: the Rector is exiled from the graveyard, and Ajani's Welcome enters from the library.
+
+[Bot1 Deck]
+Academy Rector
+Murder
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Ajani's Welcome
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Academy Rector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Academy Rector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Ajani's Welcome)
+
+[Expect]
+Bot1.Battlefield = Ajani's Welcome; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Swamp
+Exile.Count = 1
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot1.Battlefield.Ajani's Welcome.Tapped = false
+Bot1.Revealed = (absent)
