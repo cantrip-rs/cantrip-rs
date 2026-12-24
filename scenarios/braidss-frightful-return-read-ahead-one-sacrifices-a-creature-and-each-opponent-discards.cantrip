@@ -1,0 +1,55 @@
+# Braids's Frightful Return (read ahead, CR 702.155) choosing chapter I: "You may sacrifice a creature. If you do, each opponent discards
+# a card." Bot1 sacrifices its Llanowar Elves, so Bot2 discards an Island from its seven; the Elves is in Bot1's graveyard.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Jet
+Mox Pearl
+Mox Ruby
+Braids's Frightful Return
+Island
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Braids's Frightful Return.Cast
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot2.Choose(Island)
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves
+Bot2.Graveyard = Island
+Bot2.Hand.Count = 6
