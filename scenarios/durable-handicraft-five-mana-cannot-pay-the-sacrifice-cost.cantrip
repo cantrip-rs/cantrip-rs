@@ -1,0 +1,49 @@
+# Durable Handicraft: "{5}{G}, Sacrifice this enchantment: Put a +1/+1 counter on each creature you control." Mana: short - Bot1 has exactly
+# five lands on turn 9 (five mana), one short of {5}{G}. The sacrifice ability is refused, so the `!` line expects that refusal.
+# A cost of {4}{G} would be payable with five mana and the refusal would not happen.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Durable Handicraft
+Forest x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Durable Handicraft.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+! Bot1.Battlefield.Durable Handicraft.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
