@@ -1704,6 +1704,10 @@ pub trait Game: Query {
     /// (CR 303.4h). The permanent, or None if it did not enter. Eagle's Rescue and Gryff's Boon return themselves so; Dragon Breath,
     /// Dragon Fangs, Dragon Scales, Dragon Shadow and Dragon Wings return to the creature that entered.
     fn put_onto_battlefield_attached(&mut self, object: ObjectId, controller: PlayerId, host: ObjectId) -> Result<Option<ObjectId>, Suspend>;
+    /// `put_onto_battlefield_attached` with a player as the host: "put it onto the battlefield attached to target player" (CR 303.4f).
+    /// An Aura that can't enchant that player (its enchant ability, protection from it, a player no longer in the game) stays where it
+    /// is (CR 303.4i). The permanent, or None if it did not enter. Bitterheart Witch puts a Curse there.
+    fn put_onto_battlefield_attached_to_player(&mut self, object: ObjectId, controller: PlayerId, player: PlayerId) -> Result<Option<ObjectId>, Suspend>;
     /// `put_onto_battlefield_attached` for several objects at once, each `(object, controller, host)`: they all enter together,
     /// one event (CR 101.4, 603.6a: a "one or more" ability sees them once), never one at a time. Each one's host is judged
     /// against the game as it is before any of them moves, so an Aura can't enchant another object entering with it, and what
