@@ -1,0 +1,37 @@
+# Atalan Jackal (2/2 trample): Memnite (1/1) blocks on turn 3. The 1 excess damage tramples to Bot2 (20 -> 19), which is combat damage
+# to a player, so the search triggers: Bot1 accepts and finds a Mountain, which enters tapped. The library goes 5 -> 4 (draw) -> 3.
+[Bot1 Deck]
+Gleemox x3
+Atalan Jackal
+Plains x4
+Mountain x2
+Island x2
+[Bot2 Deck]
+Memnite
+Forest x12
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Atalan Jackal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Atalan Jackal > Bot2)
+Bot2.Block(Memnite > Atalan Jackal)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Mountain)
+[Expect]
+Bot2.Life = 19
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
+Bot1.Battlefield.Mountain.Tapped = true
