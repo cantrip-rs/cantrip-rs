@@ -1,0 +1,53 @@
+# Surge Mare "can't be blocked by green creatures" (CR 509.1b): Bot2's Llanowar Elves (green, cast on turn 2) is refused as a blocker,
+# and the colorless Ornithopter, cast the same turn, may block. Surge Mare is pumped to 2/3 on turn 3 with {1}{U} (CR 611.2a) first;
+# the Ornithopter (0/2) dies to its 2 damage, so Bot2 stays at 20 and no combat damage reaches it, so no draw is offered.
+# Hand: 7 - Island - Mox - Surge = 4; turn-3 draw Island = 5; Island played = 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Surge Mare
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Surge Mare.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Surge Mare.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Surge Mare.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surge Mare > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Llanowar Elves > Surge Mare)
+Bot2.Block(Ornithopter > Surge Mare)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Life = 20

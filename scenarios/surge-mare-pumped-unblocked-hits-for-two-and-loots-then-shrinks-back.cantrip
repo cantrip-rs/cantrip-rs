@@ -1,0 +1,52 @@
+# Surge Mare (0/5, {U}{U}): "{1}{U}: This creature gets +2/-2 until end of turn" (CR 611.2a) and "Whenever this creature deals damage
+# to an opponent, you may draw a card. If you do, discard a card" (CR 120.2, 603.2, 118.12, 121.1, 701.9). Cast on turn 1 with Mox
+# Sapphire and an Island (the pool is empty afterwards). Turn 3: the turn-1 Island and a turn-3 Island pay {1}{U} for the pump to 2/3
+# (CR 602.2b); with no blocker it deals 2 combat damage to Bot2 (18). Bot1 accepts the draw and discards an Island. Turn 5: the +2/-2
+# has ended, so 0/5. Hand: 7 - Island - Mox - Surge = 4; turn-3 draw Island = 5; Island played = 4; accepted draw = 5; discard = 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Surge Mare
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Surge Mare.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Surge Mare.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Surge Mare.Power = 2
+? Bot1.Battlefield.Surge Mare.Toughness = 3
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Surge Mare > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Surge Mare.Power = 0
+? Bot1.Battlefield.Surge Mare.Toughness = 5
+
+[Expect]
+Bot2.Life = 18
