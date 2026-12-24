@@ -1,0 +1,11 @@
+{
+  "name": "Quicksilver Wall",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Wall",
+  "power": 1,
+  "toughness": 6,
+  "oracleText": "Defender (This creature can't attack.)\n{4}: Return this creature to its owner's hand. Any player may activate this ability.",
+  "keywords": [
+    "Defender"
+  ]
+}
