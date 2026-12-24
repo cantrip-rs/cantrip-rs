@@ -1,0 +1,58 @@
+# Hurloon Shaman, in a two-player game: Bot2 has only the Mountain it casts Lightning Bolt with, so when Bolt kills Hurloon Shaman
+# that land is sacrificed without a choice (CR 101.4, 701.21a); Bot1 still chooses one of its three Mountains. Bot2 holds eight cards
+# at the end of turn 4 and discards a Forest to hand size (CR 514.1), which is why its graveyard holds a Forest too.
+
+[Bot1 Deck]
+Mountain
+Hurloon Shaman
+Mountain
+Mountain
+Forest
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Hurloon Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hurloon Shaman)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Choose(Mountain)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Mountain; Hurloon Shaman
+Bot1.Battlefield.Count = 2
+Bot2.Graveyard = Mountain; Lightning Bolt; Forest
+Bot2.Battlefield.Count = 0
