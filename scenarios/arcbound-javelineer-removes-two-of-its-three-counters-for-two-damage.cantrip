@@ -1,0 +1,50 @@
+# With two Hardened Scales, Arcbound Javelineer enters with three +1/+1 counters: modular's static half puts counters like any other effect (CR 614.1c, 616.1). X can't be 4, more than it has
+# (CR 118.3); with X as 2 one counter stays on it and 2 damage is dealt to the blocking Steel Wall, a 0/4.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Hardened Scales x2
+Arcbound Javelineer
+Phyrexian Walker
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Steel Wall
+Swamp x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Javelineer.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Arcbound Javelineer.Counters.PlusOnePlusOne = 3
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Steel Wall > Phyrexian Walker)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Arcbound Javelineer.Activate(Bot2.Battlefield.Steel Wall; X: 2)
+! Bot1.Battlefield.Arcbound Javelineer.Activate(X: 4)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Steel Wall.Damage = 2
+Bot1.Battlefield.Arcbound Javelineer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Arcbound Javelineer.Power = 1
+Bot1.Battlefield.Arcbound Javelineer.Tapped = true
