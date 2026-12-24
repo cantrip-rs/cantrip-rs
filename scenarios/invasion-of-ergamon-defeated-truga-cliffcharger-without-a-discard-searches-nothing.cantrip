@@ -1,0 +1,51 @@
+# Truga Cliffcharger's search follows only from the discard: "you may discard a card. If you do" (CR 608.2c). Bot1 keeps the
+# hand, and the library is not searched.
+
+[Bot1 Deck]
+Invasion of Ergamon
+Ball Lightning
+Mox Ruby
+Mountain
+Mox Emerald
+Shock
+Swamp
+Mountain
+Grizzly Bears
+Taiga
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Ergamon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Ergamon)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot1.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Shock; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 22

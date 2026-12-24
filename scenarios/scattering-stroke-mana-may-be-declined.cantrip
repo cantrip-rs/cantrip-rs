@@ -1,0 +1,53 @@
+# The countered Raging Goblin has mana value 1 and the clash was won. On turn 3 Bot1 is asked and declines: "you may add an amount of {C}
+# equal to that spell's mana value" adds nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Scattering Stroke
+Island x2
+Hill Giant
+Plains x2
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Raging Goblin
+Island x5
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scattering Stroke.Cast(Stack.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Decline
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Scattering Stroke
+Bot2.Graveyard = Raging Goblin

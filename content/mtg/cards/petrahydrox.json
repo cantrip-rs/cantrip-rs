@@ -1,0 +1,8 @@
+{
+  "name": "Petrahydrox",
+  "manaCost": "{3}{U/R}",
+  "type": "Creature — Weird",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "({U/R} can be paid with either {U} or {R}.)\nWhen this creature becomes the target of a spell or ability, return this creature to its owner's hand."
+}

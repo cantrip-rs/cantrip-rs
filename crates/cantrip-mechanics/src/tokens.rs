@@ -489,6 +489,18 @@ pub static KNIGHT: CardDef = CardDef {
     ..token!(Knight)
 };
 
+/// A 2/2 white and blue Knight creature token with vigilance (CR 111.4). Invasion of Belenon and Invasion of New Phyrexia make
+/// it. It shares its name with the white [`KNIGHT`].
+pub static KNIGHT_WHITE_BLUE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Blue).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    text: "Vigilance",
+    ..token!(Knight)
+};
+
 /// A 1/1 colorless Shapeshifter creature token with changeling (CR 702.73a). Crib Swap, Personify and Stalactite Dagger make
 /// it.
 pub static SHAPESHIFTER: CardDef = CardDef {
@@ -571,12 +583,39 @@ pub static DOOMBOT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// The 2/2 colorless Robot Villain artifact creature token (CR 111.4: named for its subtypes). Ultron Drone and Ultron, Unlimited
+/// make it.
+pub static ROBOT_VILLAIN: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Robot Villain)
+};
+
 /// A colorless 3/3 Golem artifact creature token. Legion Extruder and Sandstorm Salvager make it.
 pub static GOLEM: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
     power: Some(3),
     toughness: Some(3),
     ..token!(Golem)
+};
+
+/// The 3/3 colorless Phyrexian Golem artifact creature token. Phyrexian Triniform and Splicer's Skill make it.
+pub static PHYREXIAN_GOLEM: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Phyrexian Golem)
+};
+
+/// The 4/3 blue Salamander Warrior creature token. Amphin Mutineer makes it.
+pub static SALAMANDER_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(3),
+    ..token!(Salamander Warrior)
 };
 
 /// The 1/1 colorless Gnome artifact creature token. Cosmium Kiln and The Golden-Gear Colossus make it.
@@ -1087,6 +1126,17 @@ pub static PHYREXIAN_GOBLIN: CardDef = CardDef {
     ..token!(Phyrexian Goblin)
 };
 
+/// The 1/1 red Phyrexian Goblin creature token with haste (CR 111.1, 111.4). Chancellor of the Forge makes it.
+pub static PHYREXIAN_GOBLIN_HASTE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Haste]),
+    text: "Haste",
+    ..token!(Phyrexian Goblin)
+};
+
 /// The 2/2 black Zombie creature token (CR 111.1, 111.4). Liliana, Dreadhorde General and Cryptcaller Chariot make it.
 pub static ZOMBIE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -1501,6 +1551,15 @@ pub static CAT_LIFELINK: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 3/3 green Raccoon creature token (CR 111). Gourmand's Talent's level 2 ability creates this exact token.
+pub static RACCOON: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Raccoon)
+};
+
 /// A 1/1 white Vampire creature token with lifelink (CR 111). Preacher of the Schism and Charismatic Conqueror create this exact
 /// token (Legion's Landing, Martyr of Dusk, Mavren Fein, Paladin of the Bloodstained and Squire's Devotion print it too).
 pub static VAMPIRE_LIFELINK: CardDef = CardDef {
@@ -1760,6 +1819,14 @@ pub static BAT: CardDef = CardDef {
     ..token!(Bat)
 };
 
+/// "Create `COUNT` 1/1 black Bat creature tokens with flying" (CR 111.1) for the ability's controller: the card file lists
+/// `tokens::BAT` in its `EXTRA`. Lunar Convocation, Sanguine Evangelist and Aclazotz, Deepest Betrayal (one) and Belfry Spirit
+/// (two) print it.
+pub fn create_bats<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &BAT, COUNT)?;
+    Ok(())
+}
+
 /// The 1/1 black Rat creature token (CR 111.1). Rat King, Verminister and Revenge of the Rats make it; the card file lists it
 /// in its `EXTRA`.
 pub static RAT: CardDef = CardDef {
@@ -1868,6 +1935,14 @@ pub static WHITE_BLACK_FLYING_SPIRIT: CardDef = CardDef {
     ..token!(Spirit)
 };
 
+/// "Create a 1/1 white and black Spirit creature token with flying" (CR 111.1) for the ability's controller: the card file lists
+/// `tokens::WHITE_BLACK_FLYING_SPIRIT` in its `EXTRA`. Teysa, Opulent Oligarch, Kaya, Spirits' Justice and Knight of the Last
+/// Breath print it; afterlife's are the keyword's own (`afterlife::trigger`).
+pub fn create_a_white_and_black_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WHITE_BLACK_FLYING_SPIRIT, 1)?;
+    Ok(())
+}
+
 /// The X/X blue Spirit creature token with flying, its size given as it is made (`create_sized`). Unwilling Vessel and Misty
 /// Salon make it.
 pub static BLUE_FLYING_SPIRIT: CardDef = CardDef {
@@ -1932,6 +2007,18 @@ pub static BLUE_BIRD_1_1: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Creature]),
     power: Some(1),
     toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Bird)
+};
+
+/// The 2/2 black Bird creature token with flying. Rendmaw, Creaking Nest makes it; it shares its name with the 1/1 white
+/// [`BIRD`] and the 2/2 blue [`BLUE_BIRD`].
+pub static BLACK_BIRD: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
     keywords: Keywords::of(&[Keyword::Flying]),
     text: "Flying",
     ..token!(Bird)
@@ -2002,8 +2089,8 @@ pub static FAERIE_BLUE_BLACK: CardDef = CardDef {
     ..token!(Faerie)
 };
 
-/// The 1/1 black Faerie Rogue creature token with flying (CR 111.1, 111.4). Bitterblossom, Alela, Cunning Conqueror and
-/// Violet Pall make it.
+/// The 1/1 black Faerie Rogue creature token with flying (CR 111.1, 111.4). Bitterblossom, Alela, Cunning Conqueror,
+/// Notorious Throng and Shadow Puppeteers make it.
 pub static FAERIE_ROGUE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -2013,6 +2100,13 @@ pub static FAERIE_ROGUE: CardDef = CardDef {
     text: "Flying",
     ..token!(Faerie Rogue)
 };
+
+/// "Create [COUNT] 1/1 black Faerie Rogue creature token[s] with flying" (CR 701.7a, 111.2): all of them at once, as one event,
+/// under the ability's controller. Alela, Cunning Conqueror makes one, Shadow Puppeteers two.
+pub fn create_faerie_rogues<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &FAERIE_ROGUE, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 blue Merfolk creature token. Namora, the Sea Queen, Namor, the Sub-Mariner, A Killer Among Us, Daughter of the Deep,
 /// Emperor Mihail II, Grandmother Goby and Lullmage Mentor make it.
@@ -2288,6 +2382,24 @@ pub static ELF_WARRIOR: CardDef = CardDef {
 /// Elfsworn Giant and Dwynen's Elite print it.
 pub fn create_an_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &ELF_WARRIOR, 1)?;
+    Ok(())
+}
+
+const MAY_CREATE_AN_ELF_WARRIOR: Question = Question::new(
+    "CreateToken",
+    "create a 1/1 green Elf Warrior token?",
+    "A 1/1 green Elf Warrior creature token",
+    "Create an Elf Warrior",
+    "Don't",
+);
+
+/// "You may create a 1/1 green Elf Warrior creature token" (CR 603.5, 608.2d, 111.1, 701.7a): the ability's controller chooses as it
+/// resolves. The token's colour and types come from the source's words (CR 612.4). Lys Alana Huntmaster, Flourishing Defenses and
+/// Nath of the Gilt-Leaf print it.
+pub fn may_create_an_elf_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&MAY_CREATE_AN_ELF_WARRIOR))? {
+        create_an_elf_warrior(g, item)?;
+    }
     Ok(())
 }
 

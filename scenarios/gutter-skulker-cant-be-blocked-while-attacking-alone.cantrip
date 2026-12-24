@@ -1,0 +1,58 @@
+# Gutter Skulker attacks alone and can't be blocked, for 3 (CR 506.5, 509.1b). When Memnite attacks beside it,
+# Ornithopter can block it.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Gutter Skulker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Gutter Skulker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Gutter Skulker > Bot2)
+! Bot2.Block(Memnite > Gutter Skulker)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Gutter Skulker > Bot2; Memnite > Bot2)
+Bot2.Block(Ornithopter > Gutter Skulker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Gutter Skulker.Damage = 0

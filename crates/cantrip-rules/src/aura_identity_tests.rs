@@ -332,6 +332,44 @@ fn source_enchantment_uses_the_simultaneous_departure_view() {
     assert!(row.enchanted, "a later damage snapshot retains the departed source's fact");
 }
 
+/// "A modified creature died" (CR 700.9, 608.2h) asks the last-known row: a counter, an Equipment of any player's, or an Aura its
+/// controller controlled, on it as it left - what left with it included, what had left before not.
+#[test]
+fn a_departed_permanent_was_modified_by_what_was_on_it_as_it_left() {
+    let row_of = |attached: Option<(&'static CardDef, PlayerId)>, counter: bool, removed_first: bool, together: bool| {
+        let mut g = game();
+        let h = put(&mut g, &HOST);
+        if counter {
+            Rules::add_counters(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, h, CounterKind::Charge, 1);
+        }
+        let a = attached.map(|(def, by)| {
+            let a = put(&mut g, def);
+            g.state.update_obj(a, |o| {
+                o.attached_to = Some(h);
+                o.controller = by;
+            });
+            a
+        });
+        if removed_first {
+            moved(&mut g, &[a.unwrap()], Zone::graveyard(YOU), ZoneReason::Destroy);
+        }
+        let leaving: Vec<ObjectId> = if together { vec![a.unwrap(), h] } else { vec![h] };
+        moved(&mut g, &leaving, Zone::graveyard(YOU), ZoneReason::Destroy);
+        let modified = g.state.last_known(h).unwrap().modified;
+        assert_eq!(crate::ops::last_known_of(&mut cx(&mut g), h).modified, modified, "a later snapshot keeps it");
+        modified
+    };
+    let other = PlayerId(1);
+    assert!(!row_of(None, false, false, false), "nothing on it");
+    assert!(row_of(None, true, false, false), "a counter of any kind");
+    assert!(row_of(Some((&AURA, YOU)), false, false, false), "its controller's Aura");
+    assert!(row_of(Some((&AURA, YOU)), false, false, true), "an Aura that left with it");
+    assert!(!row_of(Some((&AURA, YOU)), false, true, false), "an Aura that had left");
+    assert!(!row_of(Some((&AURA, other)), false, false, false), "another player's Aura");
+    assert!(row_of(Some((&EQUIPMENT, YOU)), false, false, false), "an Equipment");
+    assert!(row_of(Some((&EQUIPMENT, other)), false, false, false), "another player's Equipment");
+}
+
 #[test]
 fn source_enchantment_distinguishes_aura_removed_before_departure_and_equipment() {
     let (mut g, h, a) = position();

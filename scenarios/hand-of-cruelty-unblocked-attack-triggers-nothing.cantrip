@@ -1,0 +1,27 @@
+# Hand of Cruelty: bushido 1 is a triggered ability that needs a block (CR 702.45a). Bot1's Hand of Cruelty (2/2) attacks on
+# turn 3 with Bot2 holding no creatures: no bushido trigger goes on the stack, Hand of Cruelty stays 2/2, and Bot2 loses 2
+# life.
+
+[Bot1 Deck]
+Black Lotus
+Hand of Cruelty
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hand of Cruelty.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hand of Cruelty > Bot2)
+? Stack.Count = 0
+? Bot1.Battlefield.Hand of Cruelty.Power = 2
+? Bot1.Battlefield.Hand of Cruelty.Toughness = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Hand of Cruelty.Power = 2
+Bot1.Battlefield.Hand of Cruelty.Toughness = 2

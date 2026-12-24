@@ -1,0 +1,64 @@
+# "Counter target spell, activated ability, or triggered ability": Bot2's Thraben Inspector trigger is on the stack, and above it the
+# ability of Tormod's Crypt, aimed at Bot1's graveyard. Bot1 flashes in Overcharged Amalgam, exploits Ornithopter and picks the
+# Crypt's ability of the two: Ornithopter stays in the graveyard, and the Inspector's trigger still makes its Clue.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ornithopter
+Overcharged Amalgam
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Tormod's Crypt
+Thraben Inspector
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Overcharged Amalgam.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Target(Stack.Tormod's Crypt)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Tormod's Crypt
+Bot2.Battlefield = Mox Sapphire; Mox Pearl; Thraben Inspector; Clue Token
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Pearl; Island; Overcharged Amalgam

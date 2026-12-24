@@ -1,0 +1,45 @@
+# Grizzly Bears deals combat damage to Bot2 and Scathe Zombies only to the Memnite that blocks it: no player was dealt
+# combat damage by a Zombie this turn, so nothing triggers in the second main phase (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lost Monarch of Ifnir
+Scathe Zombies
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Lost Monarch of Ifnir.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scathe Zombies.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Scathe Zombies > Bot2; Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Scathe Zombies)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Show and Tell; Black Lotus
+Bot2.Graveyard = Memnite

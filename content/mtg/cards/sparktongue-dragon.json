@@ -1,0 +1,11 @@
+{
+  "name": "Sparktongue Dragon",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you may pay {2}{R}. When you do, it deals 3 damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

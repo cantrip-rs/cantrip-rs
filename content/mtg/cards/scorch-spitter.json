@@ -1,0 +1,8 @@
+{
+  "name": "Scorch Spitter",
+  "manaCost": "{R}",
+  "type": "Creature — Elemental Lizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, it deals 1 damage to the player or planeswalker it's attacking."
+}

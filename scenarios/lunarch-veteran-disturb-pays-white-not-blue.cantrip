@@ -1,0 +1,40 @@
+# Lunarch Veteran's disturb is {1}{W}: with only two blue mana (Gleemox and Island) it is refused, and it is paid once a white Gleemox
+# joins them, leaving one blue behind.
+
+[Bot1 Deck]
+Gleemox x3
+Entomb
+Island x3
+Lunarch Veteran
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lunarch Veteran)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+! Bot1.Graveyard.Lunarch Veteran.Cast(Ability: Disturb; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Graveyard.Lunarch Veteran.Cast(Ability: Disturb)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Luminous Phantom.Keywords = Flying

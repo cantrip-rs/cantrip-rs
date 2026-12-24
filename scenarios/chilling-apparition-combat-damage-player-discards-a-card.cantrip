@@ -1,0 +1,33 @@
+# Chilling Apparition (1/1) is cast on turn 1 with a Black Lotus and attacks Bot2 on turn 3. Bot2 is unblocked, so its combat
+# damage reaches Bot2, the damaged player, who discards a card of its choice (CR 510.2, 608.2c). Bot2 keeps 6 cards and is
+# at 19 life.
+
+[Bot1 Deck]
+Black Lotus
+Chilling Apparition
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Chilling Apparition.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Attack(Chilling Apparition > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Hand.Count = 6

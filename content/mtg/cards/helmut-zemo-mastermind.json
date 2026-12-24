@@ -1,0 +1,8 @@
+{
+  "name": "Helmut Zemo, Mastermind",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Noble Villain",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Helmut Zemo attacks, you may cast target instant or sorcery card with mana value less than or equal to his power from your graveyard. If that spell would be put into your graveyard, exile it instead. If you cast a spell this way, put a +1/+1 counter on Helmut Zemo."
+}

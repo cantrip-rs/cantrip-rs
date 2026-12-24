@@ -1,0 +1,53 @@
+# Psychic Pickpocket: "return up to one target nonland permanent" (targets between 0 and 1). The reflexive trigger is offered two Moxen:
+# the two-target choice is refused, then the one-target choice returns Mox Sapphire. A version allowing two targets accepts the refusal line
+# and fails. The connive discards Lightning Bolt (a counter: 4/3).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Psychic Pickpocket
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Psychic Pickpocket.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+! Bot1.Target(Mox Sapphire; Mox Jet)
+Bot1.Target(Mox Sapphire)
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Psychic Pickpocket.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Psychic Pickpocket.Power = 4
+Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Graveyard = Lightning Bolt

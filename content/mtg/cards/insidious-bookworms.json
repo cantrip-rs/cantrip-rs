@@ -1,0 +1,8 @@
+{
+  "name": "Insidious Bookworms",
+  "manaCost": "{B}",
+  "type": "Creature — Worm",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, you may pay {1}{B}. If you do, target player discards a card at random."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Vhal, Candlekeep Researcher",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Vigilance\n{T}: Add an amount of {C} equal to Vhal's toughness. This mana can't be spent to cast spells from your hand.\nChoose a Background (You can have a Background as a second commander.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}

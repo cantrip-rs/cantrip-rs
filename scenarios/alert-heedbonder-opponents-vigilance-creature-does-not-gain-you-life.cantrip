@@ -1,0 +1,31 @@
+# Bot2 casts Alert Heedbonder on turn 2 with Black Lotus. At Bot2's end step it gains Bot2 1 life (20 to 21); Bot1, whose creatures have no
+# vigilance, gains nothing when Bot3's turn 3 begins (20).
+
+[Bot1 Deck]
+Island x23
+
+[Bot2 Deck]
+Black Lotus
+Alert Heedbonder
+Plains x22
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Alert Heedbonder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 21

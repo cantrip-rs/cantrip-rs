@@ -1,0 +1,55 @@
+# Meglonoth (6/6) blocks Bot2's Memnite. With the trigger on the stack Bot2 casts Befuddle on Meglonoth (-4/-0) and Marsh Gas (all
+# creatures get -2/-0), so its power is 0 as the trigger resolves and Bot2 is dealt no damage (CR 120.8).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Meglonoth
+Island x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Befuddle
+Marsh Gas
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Meglonoth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Meglonoth > Memnite)
+? Stack.Count = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Befuddle.Cast(Bot1.Battlefield.Meglonoth)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Marsh Gas.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Meglonoth.Power = 0
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

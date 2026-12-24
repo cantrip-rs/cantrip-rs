@@ -1,0 +1,47 @@
+# Auriok Champion (WW 1/1) is cast on turn 1 with Mox Pearl and Plains: its own entering asks nothing (life 20). On turn 2 Bot2's
+# Spectral Sailor enters: "another creature", so Accept gains 1 (21). Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Auriok Champion
+Plains x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Auriok Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20

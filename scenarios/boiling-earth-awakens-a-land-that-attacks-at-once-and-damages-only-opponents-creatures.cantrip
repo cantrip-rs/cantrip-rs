@@ -1,0 +1,63 @@
+# Boiling Earth is cast for awaken 4, {6}{R}: refused with enough mana while a colored symbol is missing, then paid exactly.
+# The Forest, played this turn, gets 4 +1/+1 counters and becomes a 0/0 Elemental creature with haste that is still a land (CR
+# 702.113a), so it attacks at once for 4; it is still a creature two turns later, and the other land is not one. Bot2's Plains
+# is no land Bot1 controls. It deals 1 damage to Bot2's Grizzly Bears and none to Bot1's Ornithopter.
+
+[Bot1 Deck]
+Swamp
+Forest
+Ornithopter
+Black Lotus
+Black Lotus
+Boiling Earth
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Boiling Earth.Cast(Ability: Awaken; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boiling Earth.Cast(Ability: Awaken)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Attack(Forest)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Forest.Power = 4
+Bot1.Battlefield.Forest.Toughness = 4
+Bot1.Battlefield.Forest.Keywords = Haste
+Bot1.Battlefield.Swamp.Types = Land

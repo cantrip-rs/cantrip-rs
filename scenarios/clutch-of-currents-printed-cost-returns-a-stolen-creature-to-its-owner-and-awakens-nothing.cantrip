@@ -1,0 +1,47 @@
+# Clutch of Currents for its printed {U}, refused without blue and then paid exactly, on the Memnite that Bot2 took with
+# Control Magic: it returns to the hand of its owner, Bot1, not Bot2's. No land becomes a creature.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Forest
+Clutch of Currents
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Clutch of Currents.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clutch of Currents.Cast(Ability: #1; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot2.Hand.Count = 5
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Control Magic; Black Lotus
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Mountain.Types = Land

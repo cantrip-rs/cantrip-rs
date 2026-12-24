@@ -1,0 +1,11 @@
+{
+  "name": "Lulu, Loyal Hollyphant",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Elephant Angel",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on each tapped creature you control, then untap them.\nChoose a Background (You can have a Background as a second commander.)",
+  "keywords": [
+    "Flying"
+  ]
+}

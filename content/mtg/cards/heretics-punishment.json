@@ -1,0 +1,6 @@
+{
+  "name": "Heretic's Punishment",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment",
+  "oracleText": "{3}{R}: Choose any target, then mill three cards. This enchantment deals damage to that permanent or player equal to the greatest mana value among the milled cards."
+}

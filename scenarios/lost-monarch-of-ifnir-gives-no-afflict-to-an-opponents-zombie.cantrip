@@ -1,0 +1,39 @@
+# Bot2's Scathe Zombies attacks and is blocked: only Zombies Bot1 controls have afflict 3, so Bot1 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lost Monarch of Ifnir
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Scathe Zombies
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Scathe Zombies)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lost Monarch of Ifnir.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Attack(Scathe Zombies > Bot1)
+Bot1.Block(Ornithopter > Scathe Zombies)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Ornithopter; Show and Tell; Black Lotus

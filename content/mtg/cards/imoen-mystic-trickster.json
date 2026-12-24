@@ -1,0 +1,8 @@
+{
+  "name": "Imoen, Mystic Trickster",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Rogue Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nAt the beginning of your end step, if you have the initiative, draw a card. Draw another card if you've completed a dungeon.\nChoose a Background (You can have a Background as a second commander.)"
+}

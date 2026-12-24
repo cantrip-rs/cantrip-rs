@@ -1,0 +1,69 @@
+# Adric copies the trigger of Bot1's Thraben Inspector: both investigate. On turn 1 Ultimate Sacrifice is refused with only {U} left; on
+# turn 3 two Islands cannot pay {2}{U}; on turn 5 three do, and the fourth Clue is the copy's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Adric, Mathematical Genius
+Thraben Inspector
+Thraben Inspector
+Thraben Inspector
+Island
+Island x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Adric, Mathematical Genius.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+! Bot1.Battlefield.Adric, Mathematical Genius.Activate(Stack.Thraben Inspector; Ability: Ultimate Sacrifice; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+! Bot1.Battlefield.Adric, Mathematical Genius.Activate(Stack.Thraben Inspector; Ability: Copy; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Adric, Mathematical Genius.Activate(Stack.Thraben Inspector; Ability: Copy)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token#3.Token = true
+? Bot1.Battlefield.Clue Token#4 = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Adric, Mathematical Genius; Clue Token; Clue Token; Clue Token; Clue Token; Island; Island; Island; Mox Pearl; Thraben Inspector; Thraben Inspector; Thraben Inspector

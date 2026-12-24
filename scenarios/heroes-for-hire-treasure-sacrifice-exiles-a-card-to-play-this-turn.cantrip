@@ -1,0 +1,53 @@
+# Heroes for Hire: "When this enchantment enters, create three Treasure tokens." and "Sacrifice a Treasure: Exile the top card of your
+# library. You may play it this turn." (CR 111.10a, 118.3, 305.1). Cast on turn 1 with five mana from a Mountain and four moxen; then a
+# Treasure is sacrificed (the cost), Lightning Bolt, the card on top after the turn-3 draw step, is exiled, and it is cast this turn with the Mountain's red mana
+# (Bot2 20 to 17). Two Treasures are left.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Heroes for Hire
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Heroes for Hire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Heroes for Hire.Activate(Ability: Sacrifice a Treasure)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Count = 8

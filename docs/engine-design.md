@@ -519,7 +519,8 @@ searches only the values those players have. An activated ability's defined X is
   "protection from [color]" (`CardDef::protection`, White Knight) and a basic landwalk (`Keyword::Islandwalk` ...,
   702.14: Bog Wraith's swampwalk to Magical Hack's plainswalk); an ability another permanent grants reads the word through
   its source's text instead (Lord of Atlantis's islandwalk). Protection (702.16) is a set of qualities on `Chars`: colors,
-  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons), a least mana value
+  colorless, card types, creature types (`protection_subtypes`: Baneslayer Angel's Demons and Dragons),
+  creatures without a type (`protection_creatures_without`: Harbinger of Spring's non-Spirit creatures), a least mana value
   (`protection_mana_value`: Mistmeadow Skulk), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
   when the protection reads it) at each of those sites. Protection whose effect "doesn't remove this Aura" or "doesn't
@@ -1664,6 +1665,7 @@ A permanent conniving (CR 701.50) is an event of its own, `Proposal::Connive` (`
 before it draws; connive 0 is no event, CR 701.50e): "instead you draw a card, then that creature connives" (Leader, Super-Genius)
 leaves the event as it was and draws in its `then`, the card meeting the draw replacements, so the connive that follows draws and
 discards after it. The creature is read as it was if it has left the battlefield (CR 701.50b).
+Once it is carried out `Event::Connived` is recorded, for "whenever a creature you control connives" (CR 701.50f).
 
 A permanent exploring (CR 701.44) is the same: `Proposal::Explore` (`cantrip_mechanics::explore` asks `Game::would_explore` before it
 reveals), "if a creature you control would explore, instead you scry 1, then that creature explores" (Twists and Turns) leaves the
@@ -1923,6 +1925,9 @@ A spell cast by a permission may be paid for with life equal to its mana value r
 the cost a permission names instead may be defined the same way (`PlayGrant::x_is_mana_value`, `PlayGrant::instead_for`: Hama,
 the Bloodbender's "waterbending {X} rather than paying its mana cost, where X is its mana value"): read of the face cast as its
 total cost is determined (CR 601.2f, 709.3a, 716.3a), never of the card where it is, so a split card's half costs its own.
+A permission for a foretold card says so (`PlayGrant::foretell`, CR 702.143a) and is named as one (`AbilityRef::is_foretold`), which
+is what "if this spell was foretold" asks of the cast. Its cost is the card's own foretell cost, or the mana cost of the face
+cast reduced (`Foretell::ManaCostLess`, Ethereal Valkyrie); a card with both has a permission for each.
 A permission may give harmonize (`PlayGrant::harmonize`, CR 702.180a: Songcrafter Mage): the card's mana cost, or the one `instead` names, with
 the creature to tap for its power chosen as the cost is chosen (`pay::chosen::HARMONIZE`, as a printed harmonize way's is), and the spell
 exiled as it leaves the stack, as flashback is; it is an alternative cost, so no other goes with it.
@@ -3151,7 +3156,7 @@ Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
 (`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
-107.14) or life equal to the mana value of the face cast (Access Maze, CR 119.4), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
+107.14), life equal to the mana value of the face cast (Access Maze, CR 119.4) or an {X} that is the spell's mana value (CR 107.3c; Kentaro, the Smiling Cat), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
 option of its own (`paid_by`), and the cast goes on as that face's own with that cost as `instead`. A `flash` one's casts are
@@ -3764,7 +3769,8 @@ out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`),
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
 `LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), `XCosts` only on a cost that
-contains {X} (Rosheen Meanderer; CR 107.3), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
+contains {X} (Rosheen Meanderer; CR 107.3), `ClassLevels` only on activating a class level ability (`ActivatedDef::class_level`, CR 717.2c;
+Sorcerer Class, in a union with instant and sorcery spells), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
 per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`
@@ -4707,6 +4713,12 @@ and "loses all abilities" takes it in timestamp order), another permanent's stat
 (`static_rules::sources`), which sees a card's text and nothing granted; an ability that is about its holder alone is a
 characteristic of the holder, so a grant needs no such walk.
 
+"You may have that creature assign its combat damage as though it weren't blocked" (CR 510.1b-c, 609.4, Zilortha, Apex of
+Ikoria) is `CardDef::damage_as_though_unblocked`, which selects the creatures. `turn::attackers_as_they_assign` asks the
+controller of each blocked attacker it selects, before any damage is divided, and hands the assignment a list in which a
+creature so chosen is unblocked; the combat state keeps it blocked, so nothing else sees a change and its blockers deal it
+their damage. The question is the usual `May`. All of the damage goes one way or the other.
+
 Combat assignments themselves leave out a departed player (CR 800.4e), not merely the later damage operation.
 `turn::combat_defender_present` and `combat_assignments` exclude that defender from an unblocked or blocker-free
 trample assignment and from a trample division's options; remaining creatures still receive assignments normally.
@@ -5019,6 +5031,17 @@ revealed, `Subtype::Lesson`, which would bring it in with this same verb), and c
 Ulamog). A companion is below. The
 benchmark is unchanged within the noise (2026-10-16, alternating: 57.4 (an outlier), 12.06, 14.10 us before and 13.87,
 12.45, 11.12 us after).
+
+### Actions with an opening hand
+
+After the mulligans and before the first turn, each player in turn order takes the actions their opening hand allows (CR
+103.6; `turn::opening`). `CardDef::opening_hand` is a card that may begin the game on the battlefield (CR 103.6a: the
+Leylines, Gemstone Caverns). `CardDef::opening_reveal` is a card that may be revealed (CR 103.6b: the Chancellors, Sphinx of
+Foresight, Devourer of Destiny): each copy is asked about once, shown to every player, and stays in the hand, and the function
+it names sets up what the card says. That is a delayed triggered ability controlled by the player who revealed the card (CR
+603.7g), which doesn't look at the card again. `cantrip_mechanics::opening_hand` has the four the cards print. "When each
+opponent casts their first spell of the game" is one `DelayedWhen::WhenEvent` ability for each opponent, made about that player
+(`Delayed::watched_player`) and used up by the spell.
 
 ### Companion
 
@@ -5634,7 +5657,9 @@ The cumulative-upkeep factory tags its `TriggeredDef` with a compact
 `KeywordFamily` (Balduvian Shaman's "doesn't have cumulative upkeep"). Queries inspect current layered ability references;
 labels and callback identity are never classifiers. Shared factories also tag
 instances granted from a card's delayed list. An Oracle-consistency test holds
-all implemented printed keywords to those tags. No historical counts or
+all implemented printed keywords to those tags. Bushido's tag is its number, `TriggeredDef::bushido`, a function of the state
+and the creature: the ability's effect and what counts "each point of bushido it has" (`bushido::points`; Takeno, Samurai
+General, in layer 7c) read the one number. No historical counts or
 per-object family collections are stored.
 ### Random discard as a cost
 

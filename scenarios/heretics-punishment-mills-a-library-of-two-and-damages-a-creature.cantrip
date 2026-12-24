@@ -1,0 +1,60 @@
+# Heretic's Punishment: a player with fewer cards than told to mill mills them all (CR 701.17b). Bot1's library holds two
+# cards on turn 3, Counterspell (mana value 2) and Shock (1); the target is Bot2's Yoked Ox (0/4), which is dealt 2
+# damage. A second activation with the library empty mills nothing and deals no damage (CR 120.8).
+
+[Bot1 Deck]
+Black Lotus
+Heretic's Punishment
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mountain
+Black Lotus
+Counterspell
+Shock
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Heretic's Punishment.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Heretic's Punishment.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Yoked Ox.Damage = 2
+? Bot1.Library.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Heretic's Punishment.Activate(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot1.Library.Count = 0
+Bot1.Graveyard.Count = 4
+Bot2.Life = 20

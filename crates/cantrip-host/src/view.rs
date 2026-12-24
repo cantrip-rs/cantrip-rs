@@ -194,6 +194,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::ARTIFACT_SPELLS => ManaSpendFilterView::ArtifactSpells,
         r if r == ManaRestriction::ENCHANTMENT_SPELLS => ManaSpendFilterView::EnchantmentSpells,
         r if r == ManaRestriction::UNLOCK_DOORS => ManaSpendFilterView::UnlockingDoors,
+        r if r == ManaRestriction::CLASS_LEVELS => ManaSpendFilterView::GainingClassLevels,
         r if r == ManaRestriction::FACE_DOWN_SPELLS => ManaSpendFilterView::FaceDownSpells,
         r if r == ManaRestriction::COLORLESS_SPELLS => ManaSpendFilterView::ColorlessSpells,
         r if r == ManaRestriction::TURN_FACE_UP => ManaSpendFilterView::TurningFaceUp,
@@ -217,6 +218,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             ManaSpendFilterView::EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp
         }
         r if r == ManaRestriction::FACE_DOWN_SPELLS_OR_TURNING_CREATURES_FACE_UP => ManaSpendFilterView::FaceDownSpellsOrTurningCreaturesFaceUp,
+        r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS => ManaSpendFilterView::InstantOrSorcerySpellsOrGainingClassLevels,
         // The card goes beside it as the viewer's handle for it (`spend_card`).
         ManaRestriction::Card(_) => ManaSpendFilterView::Card,
         r => panic!("a mana restriction the wire has no word for: {}", r.name()),
@@ -1465,8 +1467,10 @@ impl<'a> Projector<'a> {
             given.protection_players = 0;
             given.protection_types = TypeSet::NONE;
             given.protection_subtypes = SubtypeSet::NONE;
+            given.protection_creatures_without = SubtypeSet::NONE;
             given.protection_mana_value = None;
             given.protection_colored_spells = false;
+            given.protection_multicolored = false;
             given.protection_everything = false;
             for e in self.game.state.effects.iter().filter(|e| e.affected == id) {
                 match e.kind {
@@ -1474,8 +1478,10 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromColorless => given.protection_colorless = true,
                     EffectKind::ProtectionFromTypes(types) => given.protection_types = TypeSet(given.protection_types.0 | types.0),
                     EffectKind::ProtectionFromSubtype(t) => given.protection_subtypes = given.protection_subtypes.with(t),
+                    EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
                     EffectKind::ProtectionFromManaValueAtLeast(least) => given.protect_from_mana_value_at_least(least),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
+                    EffectKind::ProtectionFromMulticolored => given.protection_multicolored = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
                     EffectKind::ProtectionFromPlayer(p) => given.protection_players |= 1 << p.0,
                     _ => {}
@@ -1594,6 +1600,7 @@ impl<'a> Projector<'a> {
                 text.push_str(&format!(", during any turn {who} put a {} counter on {name}", kind.name()))
             }
             Some(PlayCondition::DuringYourTurn) => text.push_str(&format!(", during {whose} turn")),
+            Some(PlayCondition::CastASpellThisTurn) => text.push_str(&format!(", if {who} cast another spell this turn")),
             None => {}
         }
         // "A card exiled with [it]" (CR 607.2a): one card of those it covers, then it is used up.
@@ -1643,6 +1650,10 @@ impl<'a> Projector<'a> {
             } else {
                 text.push_str(&format!(", a spell by waterbending {instead}"));
             }
+        }
+        // A foretell cost an effect gave the card (CR 702.143a), beside or instead of the one it prints.
+        if let Foretell::ManaCostLess(less) = grant.foretell {
+            text.push_str(&format!(", a spell for its mana cost reduced by {{{less}}}"));
         }
         if grant.lands && grant.enters_tapped && land {
             text.push_str(", a land enters tapped");
@@ -1723,7 +1734,7 @@ impl<'a> Projector<'a> {
         if let Some(p) = s.chosen_player(text) {
             choices.push(ChoiceView { key: "player".into(), value: seat(p).to_string(), ..Default::default() });
         }
-        if let Some(card) = s.chosen_card(text) {
+        for card in s.chosen_card(text).into_iter().chain(s.chosen_cards(text)) {
             choices.push(ChoiceView { key: "name".into(), value: game.cards.get(card).name.to_string(), ..Default::default() });
         }
         // One of the words its text offered to choose between as it entered (CR 607.2f), by the word: "Jeskai", "Odd" - or a card
@@ -2284,6 +2295,9 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     if c.protection_colorless {
         words.push("colorless".to_string());
     }
+    if c.protection_multicolored {
+        words.push("multicolored".to_string());
+    }
     if c.protection_colored_spells {
         words.push("colored spells".to_string());
     }
@@ -2298,6 +2312,7 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     }));
     // A creature type keeps its capital, as printed: "from Dragons", "from Elves".
     words.extend(c.protection_subtypes.iter().map(|t| crate::text::plural(t.name())));
+    words.extend(c.protection_creatures_without.iter().map(|t| format!("non-{} creatures", t.name())));
     if let Some(least) = c.protection_mana_value {
         words.push(format!("mana value {least} or greater"));
     }
@@ -3157,6 +3172,9 @@ mod tests {
         assert!(text.contains("Dragons") && text.contains("Elves") && text.ends_with("and from mana value 3 or greater"), "{text}");
         c.protection_subtypes = SubtypeSet::NONE;
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from mana value 3 or greater"));
+        c.protection_mana_value = None;
+        c.protection_creatures_without = SubtypeSet::of(&[Subtype::Spirit]);
+        assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from non-Spirit creatures"));
     }
 
     /// The creature type chosen at cast (Celestial Reunion's behold) is shown on the spell on the stack, so the opponent can

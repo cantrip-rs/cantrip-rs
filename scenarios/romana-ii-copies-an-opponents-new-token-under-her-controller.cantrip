@@ -1,0 +1,49 @@
+# "Target token" is any player's: in Bot2's turn 4 Romana copies the Clue of Bot2's Thraben Inspector, and the copy is Bot1's, tapped.
+# With vigilance she is untapped for it though she attacked on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Romana II
+Plains x16
+
+[Bot2 Deck]
+Mox Pearl
+Thraben Inspector
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Romana II.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Romana II)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Romana II.Activate(Bot2.Battlefield.Clue Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Clue Token; Mox Pearl; Romana II
+Bot1.Battlefield.Clue Token.Tapped = true
+Bot2.Battlefield = Clue Token; Mox Pearl; Thraben Inspector
+Bot2.Battlefield.Clue Token.Tapped = false

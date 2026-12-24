@@ -1,0 +1,19 @@
+{
+  "name": "Lantern Bearer",
+  "manaCost": "{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nDisturb {2}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Lanterns' Lift",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Enchantment — Aura",
+    "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 and has flying.\nIf Lanterns' Lift would be put into a graveyard from anywhere, exile it instead."
+  }
+}

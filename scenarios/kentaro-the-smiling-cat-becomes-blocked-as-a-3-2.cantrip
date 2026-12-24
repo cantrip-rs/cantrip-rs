@@ -1,0 +1,37 @@
+# Kentaro, the Smiling Cat has bushido 1 (CR 702.45a): Bot2's Memnite blocks it, it triggers once and as a 3/2 survives the
+# 1 damage. On turn 4 it is a 2/1 again.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Kentaro, the Smiling Cat
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kentaro, the Smiling Cat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kentaro, the Smiling Cat > Bot2)
+Bot2.Block(Memnite > Kentaro, the Smiling Cat)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kentaro, the Smiling Cat.Power = 3
+? Bot1.Battlefield.Kentaro, the Smiling Cat.Toughness = 2
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kentaro, the Smiling Cat.Damage = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Kentaro, the Smiling Cat.Power = 2
+Bot1.Battlefield.Kentaro, the Smiling Cat.Toughness = 1
+Bot2.Graveyard = Memnite

@@ -1,0 +1,39 @@
+# Powerful Broker, "for each kind of counter on target permanent or player": a rad counter is a counter a player has (CR 122.1i). Bot1
+# gets one from Contaminated Drink (X = 1) on turn 3, and the Broker gives it another.
+
+[Bot1 Deck]
+Gleemox
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Powerful Broker
+Contaminated Drink
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Powerful Broker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 1
+Bot1.Battlefield.Powerful Broker.Activate(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Rad = 2

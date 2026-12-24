@@ -1,0 +1,84 @@
+# Kami of Lunacy with Soulshift 5 (CR 702.46a). It dies to Murder. The Spirit ladder: Hyalopterous Lemure, Moss Kami, Accursed Spirit are in the graveyard;
+# Hyalopterous Lemure (mana value 5) is returned. Black Lotus, Wandering Ones in Bot2's graveyard, Moss Kami (mana value 6) are refused.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Buried Alive
+Sol Ring
+Mox Emerald
+Mox Pearl
+Kami of Lunacy
+Swamp
+Swamp
+Hyalopterous Lemure
+Moss Kami
+Accursed Spirit
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island
+Wandering Ones
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Hyalopterous Lemure; Moss Kami; Accursed Spirit)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Wandering Ones)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kami of Lunacy.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kami of Lunacy.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Kami of Lunacy)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Kami of Lunacy)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Wandering Ones)
+! Bot1.Target(Bot1.Graveyard.Moss Kami)
+Bot1.Target(Bot1.Graveyard.Hyalopterous Lemure)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Hand = Hyalopterous Lemure
+Bot1.Graveyard.Count = 5

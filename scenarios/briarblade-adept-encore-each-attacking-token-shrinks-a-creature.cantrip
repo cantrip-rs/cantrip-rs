@@ -1,0 +1,85 @@
+# Encore {3}{B}: with {R} four times it can't be paid, and Mox Jet makes it payable, leaving {R}. Each of the two
+# tokens attacks its opponent and triggers: one kills Bot2's Memnite (1/1), the other makes Bot3's Phyrexian Walker 2
+# tough until end of turn. Each opponent takes 3. Both tokens are sacrificed at the end step.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Jet
+Island x20
+Briarblade Adept
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Briarblade Adept)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Graveyard.Briarblade Adept.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Briarblade Adept.Activate(Ability: Encore)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Briarblade Adept > Bot2; Briarblade Adept#2 > Bot3)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Memnite
+? Bot3.Battlefield.Phyrexian Walker.Toughness = 2
+[T4 Bot1.Main2]
+[T4 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Briarblade Adept#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Briarblade Adept = (absent)
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 17
+Exile = Briarblade Adept

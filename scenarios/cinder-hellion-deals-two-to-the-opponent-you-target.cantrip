@@ -1,0 +1,47 @@
+# Cinder Hellion: "When this creature enters, it deals 2 damage to target opponent or planeswalker." Bot1 pays {4}{R} with one
+# Mountain and four Moxen on turn 1. With three players, Bot1 may not target itself (refused), and targets Bot3, not Bot2:
+# Bot3 goes from 20 to 18; Bot1 and Bot2 are untouched.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Cinder Hellion
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cinder Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 18
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby; Mox Pearl; Mox Sapphire; Cinder Hellion

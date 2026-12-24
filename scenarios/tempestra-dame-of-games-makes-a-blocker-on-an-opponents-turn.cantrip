@@ -1,0 +1,75 @@
+# Tempestra, Dame of Games may use her ability at any time she can be tapped. On Bot2's turn 4 Bot1 sacrifices Mox Sapphire and
+# copies Thalia, Guardian of Thraben. The token isn't legendary, and Thalia is. The token blocks Bot2's Grizzly Bears and kills
+# it by first strike, and is sacrificed in turn 4's own end step.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain
+Tempestra, Dame of Games
+Thalia, Guardian of Thraben
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tempestra, Dame of Games.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Tempestra, Dame of Games.Activate(Bot1.Battlefield.Thalia, Guardian of Thraben)
+Bot1.Choose(Mox Sapphire)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thalia, Guardian of Thraben#1.Supertypes = Legendary
+? Bot1.Battlefield.Thalia, Guardian of Thraben#2.Supertypes = (absent)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Thalia, Guardian of Thraben#2 > Grizzly Bears)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Thalia, Guardian of Thraben#2.Token = true
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mountain; Mountain; Mox Pearl; Mox Ruby; Tempestra, Dame of Games; Thalia, Guardian of Thraben

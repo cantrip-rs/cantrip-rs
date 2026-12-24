@@ -1,0 +1,59 @@
+# Jamie: Walking Ballista with X = 1 is an artifact spell of mana value 2 on the stack (CR 202.3e), so +2/+2; Llanowar Elves is no
+# historic spell and Bot2's Sol Ring is not Bot1's: neither gives anything. The bonus is gone on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Jamie McCrimmon
+Mox Emerald
+Forest
+Walking Ballista
+Llanowar Elves
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island
+Sol Ring
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jamie McCrimmon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Jamie McCrimmon.Power = 4
+? Bot1.Battlefield.Jamie McCrimmon.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Jamie McCrimmon.Power = 2
+
+[Expect]
+Bot1.Battlefield.Jamie McCrimmon.Toughness = 2

@@ -1,0 +1,42 @@
+# Afflict triggers when the creature becomes blocked, once however many creatures block it (CR 509.3c, 702.130a): two Memnites
+# block Khenra Eternal, one trigger is on the stack, and Bot2 loses 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Khenra Eternal
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Khenra Eternal.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Khenra Eternal > Bot2)
+Bot2.Block(Memnite#1 > Khenra Eternal; Memnite#2 > Khenra Eternal)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

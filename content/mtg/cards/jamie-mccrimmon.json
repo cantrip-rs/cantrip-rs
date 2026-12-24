@@ -1,0 +1,11 @@
+{
+  "name": "Jamie McCrimmon",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever you cast a historic spell, Jamie McCrimmon gets +X/+X until end of turn, where X is that spell's mana value. (Artifacts, legendaries, and Sagas are historic.)\nDoctor's companion (You can have two commanders if the other is the Doctor.)",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,43 @@
+# Dawnhart Geist (1/3): Bot1 casts Crusade on turn 4, an enchantment spell it cast, and Dawnhart Geist gains Bot1 2 life: 20 to 22.
+# Bot2 and Bot3 stay at 20.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Dawnhart Geist
+Crusade
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dawnhart Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Crusade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot3.Life = 20

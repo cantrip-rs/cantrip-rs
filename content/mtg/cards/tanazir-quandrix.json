@@ -1,0 +1,12 @@
+{
+  "name": "Tanazir Quandrix",
+  "manaCost": "{3}{G}{U}",
+  "type": "Legendary Creature — Elder Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, trample\nWhen Tanazir Quandrix enters, double the number of +1/+1 counters on target creature you control.\nWhenever Tanazir Quandrix attacks, you may have the base power and toughness of other creatures you control become equal to Tanazir Quandrix's power and toughness until end of turn.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

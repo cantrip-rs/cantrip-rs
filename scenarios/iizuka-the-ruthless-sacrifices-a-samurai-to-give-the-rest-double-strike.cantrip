@@ -1,0 +1,83 @@
+# Iizuka the Ruthless: "{2}{R}, Sacrifice a Samurai: Samurai creatures you control gain double strike until end of turn."
+# Memnite can't be sacrificed; Jade Avenger is. Iizuka gains double strike, not Bot1's Memnite nor Bot2's Jade Avenger. A
+# Samurai cast later that turn gains nothing (CR 611.2c). Unblocked, Iizuka deals 3 twice: Bot2 14. On turn 6 it has lost
+# it. {B}{B}{B} can't pay.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Iizuka the Ruthless
+Jade Avenger
+Memnite
+Samurai of the Pale Curtain
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Jade Avenger
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Iizuka the Ruthless.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Jade Avenger.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Jade Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Battlefield.Iizuka the Ruthless.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Iizuka the Ruthless.Activate
+! Bot1.Choose(Memnite)
+Bot1.Choose(Jade Avenger)
+? Bot1.Mana =
+? Bot1.Graveyard = Jade Avenger
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Samurai of the Pale Curtain.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Iizuka the Ruthless.Keywords = DoubleStrike
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Jade Avenger.Keywords = (absent)
+? Bot1.Battlefield.Samurai of the Pale Curtain.Keywords = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Iizuka the Ruthless > Bot2)
+Bot2.Block()
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Iizuka the Ruthless.Keywords = (absent)

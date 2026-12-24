@@ -1,0 +1,43 @@
+# Turn 1: Black Lotus pays for Alert Heedbonder (2/4, vigilance); a second Black Lotus pays for Leonin Elder (1/1, no vigilance).
+# At Bot1's end step the Heedbonder's trigger counts creatures with vigilance: only itself. It gains 1 (20 to 21), not 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Alert Heedbonder
+Leonin Elder
+Plains x22
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alert Heedbonder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Leonin Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 2
+[T2 Bot2.Main1]
+? Bot1.Life = 21
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20

@@ -1,0 +1,53 @@
+# Artificer Class at level 2 (CR 717.2a): paid by Island and a Swamp on turn 3, the level 2 trigger reveals cards from the top of the library
+# until an artifact card: Ancestral Recall (drawn on turn 3 first) is skipped, then Swamp is revealed and put on the bottom, and Sol Ring is put
+# into hand. Mox Ruby is left untapped, so Sol Ring is cast from hand with its one mana.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Artificer Class
+Swamp
+Swamp
+Swamp
+Swamp
+Ancestral Recall
+Swamp
+Sol Ring
+Lightning Bolt
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificer Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Artificer Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Artificer Class.ClassLevel = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Artificer Class.ClassLevel = 2
+Bot1.Battlefield.Count = 5

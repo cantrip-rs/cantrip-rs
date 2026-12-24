@@ -1,0 +1,8 @@
+{
+  "name": "Quicksmith Rebel",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, target artifact you control gains \"{T}: This artifact deals 2 damage to any target\" for as long as you control this creature."
+}

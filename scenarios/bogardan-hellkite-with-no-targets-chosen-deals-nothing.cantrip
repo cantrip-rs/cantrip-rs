@@ -1,0 +1,42 @@
+# Bogardan Hellkite's enter trigger says "any number of targets", so choosing zero targets is legal: Bot1 flashes the Hellkite in at
+# Bot2's end step and chooses no targets, so no damage is dealt (Bot2 stays at 20). A break that requires at least one target refuses
+# the empty choice.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Bogardan Hellkite
+Mountain
+Mountain x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bogardan Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide()
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0

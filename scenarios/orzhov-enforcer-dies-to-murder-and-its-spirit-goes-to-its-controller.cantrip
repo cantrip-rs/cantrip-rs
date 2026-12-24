@@ -1,0 +1,56 @@
+# Bot2 Murders Orzhov Enforcer on Bot2's turn: the Enforcer dies, and its afterlife (CR 702.135a) gives one Spirit to Bot1,
+# the controller, while Bot2 gets none. Bot3 is there so that the opponents' lives are checked with three players.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Orzhov Enforcer
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Murder
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot3.Choose(Memnite)
+Bot1.Hand.Orzhov Enforcer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Orzhov Enforcer; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Omniscience; Spirit Token
+Bot2.Battlefield = Omniscience
+Bot3.Battlefield = Memnite
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying

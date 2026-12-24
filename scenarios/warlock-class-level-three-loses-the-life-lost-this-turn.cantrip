@@ -1,0 +1,80 @@
+# Warlock Class at level 3 (CR 717.2a): on turn 7 Mox Ruby pays for a Bolt at Bot2 (20 to 17 with no death, so the level 1 trigger is off on
+# turn 7). Level 3 costs {6}{B} and is paid exactly by Black Lotus (three black) and four Swamps: no green source exists, so a green
+# {6}{G} cost would be refused. At Bot1's end step the level 3 ability makes Bot2 lose the 3 it lost this turn: 17 to 14.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Warlock Class
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Ancestral Recall
+Lightning Bolt
+Island
+Swamp x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Warlock Class.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Warlock Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ancestral Recall | Lightning Bolt; Island)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Warlock Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warlock Class.ClassLevel = 3
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
+Bot1.Battlefield.Warlock Class.ClassLevel = 3

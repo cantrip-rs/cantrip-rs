@@ -1,0 +1,50 @@
+# Future Sight: "You may play lands and cast spells from the top of your library." Turn 3 Bot1 casts Future Sight ({2}{U}{U}{U}) off two Islands,
+# Mox Sapphire (blue) and Mox Ruby and Mox Jet for the generic mana. The top card is Mox Emerald, an artifact spell with mana value 0, cast
+# from the top for nothing. It goes to the battlefield, and Bot1's library drops by the turn-3 draw and the cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Future Sight
+Island
+Island
+Island
+Mox Emerald
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Future Sight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Hand = Island
+Bot1.Library.Count = 11
+Bot2.Sees.Bot1.LibraryTop = Island

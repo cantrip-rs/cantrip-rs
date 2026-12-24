@@ -1,0 +1,43 @@
+# Vessel of Nascency: "Reveal the top four cards of your library. You may put an artifact, creature, enchantment, land, or planeswalker card
+# from among them into your hand. Put the rest into your graveyard." Turn 3 sacrifices the Vessel with the top four being Island (a land
+# and nothing else), then three Forests. The Island is taken.
+
+[Bot1 Deck]
+Vessel of Nascency
+Forest
+Forest
+Forest
+Forest
+Island
+Island
+Island
+Island
+Forest
+Forest
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vessel of Nascency.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Vessel of Nascency.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Forest; Forest; Forest)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 4

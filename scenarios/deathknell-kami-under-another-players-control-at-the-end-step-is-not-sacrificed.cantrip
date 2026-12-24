@@ -1,0 +1,57 @@
+# Deathknell Kami: a player sacrifices only a permanent they control (CR 701.21a). In response to Bot2's Act of Treason Bot1 activates the
+# Kami; at the end step Bot2 controls it, so Bot1's delayed trigger sacrifices nothing. On turn 3 Bot1 has it back, 0/1, and nothing waits.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Deathknell Kami
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Act of Treason
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deathknell Kami.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Deathknell Kami)
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Deathknell Kami.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Deathknell Kami.Power = 1
+Bot2.Hand.Mountain.Play
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Delayed.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Deathknell Kami.Power = 0
+Bot1.Battlefield.Deathknell Kami.Toughness = 1

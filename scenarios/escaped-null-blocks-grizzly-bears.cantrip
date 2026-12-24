@@ -1,0 +1,41 @@
+# Escaped Null blocks Grizzly Bears: it gets +5/+0 until end of turn, so it is 6/2 while blocking (CR 509.1g, 603.2, 611.2a). Its Lifelink
+# (CR 702.15b) gains Bot1 the 6 damage it deals, so Bot1 goes from 20 to 26.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Escaped Null
+Swamp x20
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Escaped Null.Cast
+Bot1.Battlefield.Swamp.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Escaped Null > Grizzly Bears)
+? Bot1.Battlefield.Escaped Null.Power = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Escaped Null.Power = 6
+? Bot1.Battlefield.Escaped Null.Toughness = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 26

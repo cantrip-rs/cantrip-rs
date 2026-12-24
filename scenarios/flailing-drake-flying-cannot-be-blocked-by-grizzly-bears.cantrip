@@ -1,0 +1,36 @@
+# Flailing Drake has flying (CR 702.9b): Grizzly Bears cannot block it, so the Drake's 2 damage goes through (Bot2 from 20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Flailing Drake
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Flailing Drake.Cast
+Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flailing Drake > Bot2)
+! Bot2.Block(Grizzly Bears > Flailing Drake)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

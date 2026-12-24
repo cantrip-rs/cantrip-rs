@@ -1,0 +1,75 @@
+# Encore {3}{R}: with {U} four times it can't be paid, and Mox Ruby makes it payable, leaving {U}. Two tokens attack,
+# one for each opponent, and each makes Bot1's instant and sorcery spells cost {1} less, so Divination ({2}{U}) is
+# cast for {U}. Both tokens are sacrificed at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Divination
+Mox Sapphire
+Island x20
+Spellbinding Soprano
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Spellbinding Soprano)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Spellbinding Soprano.Activate(Ability: Encore; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Spellbinding Soprano.Activate(Ability: Encore)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Spellbinding Soprano > Bot2; Spellbinding Soprano#2 > Bot3)
+Bot1.Triggers(Spellbinding Soprano; Spellbinding Soprano)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+? Bot1.Battlefield.Spellbinding Soprano#2.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Spellbinding Soprano = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Hand.Count = 3

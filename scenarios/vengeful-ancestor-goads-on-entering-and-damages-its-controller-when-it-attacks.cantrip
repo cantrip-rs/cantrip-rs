@@ -1,0 +1,52 @@
+# Vengeful Ancestor: "Whenever this creature enters or attacks, goad target creature" and "Whenever a goaded creature attacks, it deals 1
+# damage to its controller" (CR 701.15a, 508.1m, 120.3). Bot1 casts it on turn 3 and goads Bot2's Grizzly Bears. On turn 4 the goaded
+# Bears attacks Bot1 (its only opponent): the trigger deals 1 damage to Bot2, its controller, and the Bears deals 2 to Bot1. The goad ends
+# at the start of turn 5, so on turn 6 the same Bears attacks without a goad and the trigger does not fire.
+[Bot1 Deck]
+Black Lotus
+Vengeful Ancestor
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vengeful Ancestor.Cast
+Bot1.Target(Grizzly Bears)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.CombatDamage]
+? Bot2.Life = 19
+? Bot1.Life = 18
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.CombatDamage]
+? Bot2.Life = 19
+? Bot1.Life = 16
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 19

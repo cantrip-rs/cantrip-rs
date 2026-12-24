@@ -1,0 +1,12 @@
+{
+  "name": "Chancellor of the Tangle",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 6,
+  "toughness": 7,
+  "oracleText": "You may reveal this card from your opening hand. If you do, at the beginning of your first main phase of the game, add {G}.\nReach, vigilance",
+  "keywords": [
+    "Reach",
+    "Vigilance"
+  ]
+}

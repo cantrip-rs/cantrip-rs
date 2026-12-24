@@ -1,0 +1,68 @@
+# Spellbinding Soprano attacks, and Bot1's instant and sorcery spells cost {1} less that turn (CR 601.2f): with {U}{R}
+# floating Divination ({2}{U}) is paid with both, though the Soprano was exiled in response to its trigger. On Bot1's
+# next turn Divination takes all of {U}{R}{W} again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Spellbinding Soprano
+Mox Sapphire
+Divination
+Divination
+Storm Crow
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Mox Sapphire
+Divination
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spellbinding Soprano.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spellbinding Soprano > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Spellbinding Soprano)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Spellbinding Soprano
+Bot1.Graveyard = Divination; Divination

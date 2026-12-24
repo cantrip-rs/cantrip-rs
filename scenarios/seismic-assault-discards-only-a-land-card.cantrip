@@ -1,0 +1,44 @@
+# Seismic Assault, "Discard a land card: This enchantment deals 2 damage to any target." With Shock and Memnite in hand
+# but no land the cost can't be paid (CR 118.3). On turn 3 Bot1 has drawn an Island: Shock is refused for the discard, the
+# Island is discarded, and Bot2's Yoked Ox (0/4) is dealt 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Seismic Assault
+Shock
+Shock
+Shock
+Shock
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Seismic Assault.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Seismic Assault.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Seismic Assault.Activate(Bot2.Battlefield.Yoked Ox)
+! Bot1.Choose(Shock)
+Bot1.Choose(Island)
+? Bot1.Graveyard = Island; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot1.Hand = Shock; Shock; Shock; Shock

@@ -1,0 +1,35 @@
+# Fistful of Force targets any creature: Bot2's Memnite, while Bot1's own Ornithopter stays 0/2. Both players reveal a land (mana value 0), so nobody
+# wins (CR 701.30d) and the Memnite gets only the first +2/+2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Ornithopter
+Fistful of Force
+Plains x6
+
+[Bot2 Deck]
+Memnite
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fistful of Force.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0

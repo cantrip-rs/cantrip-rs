@@ -1,0 +1,42 @@
+# Serum Raker dies to Lightning Bolt (CR 603.10a): "each player discards a card" (CR 701.9). Bot2 is the active player, so it
+# chooses first (APNAP), then Bot1 chooses; both discard together. Bot1 paid {2}{U}{U} with Black Lotus (UUU) and an Island.
+# Bot1: 7 - Island - Lotus - Raker = 4, minus the discard = 3. Bot2: 7 + draw - Mountain - Bolt = 6, minus the discard = 5.
+
+[Bot1 Deck]
+Black Lotus
+Serum Raker
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Serum Raker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Serum Raker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+Bot1.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Island; Serum Raker; Black Lotus
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Island; Lightning Bolt

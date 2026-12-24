@@ -1,0 +1,38 @@
+# Daemogoth Woe-Eater, three players: sacrificed to its own upkeep trigger on turn 4, it makes each opponent, Bot2 and
+# Bot3, discard a card of its choice, and Bot1 draws a card (five, six, seven with its draw step) and gains 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Daemogoth Woe-Eater
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Bot3 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Daemogoth Woe-Eater.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Upkeep]
+Bot2.Choose(Island)
+Bot3.Choose(Mountain)
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 7
+Bot1.Battlefield = Forest
+Bot2.Graveyard = Island
+Bot3.Graveyard = Mountain

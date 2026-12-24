@@ -1,0 +1,75 @@
+# Hammerhead Tyrant's target is judged against the cast spell's mana value, not the Tyrant's or a fixed 0. Turn 3 Bot1 casts Pacifism
+# (mana value 2) on Bot2's Memnite, which Bot2's own Pacifism already enchants. The trigger may target Bot2's Pacifism (mana value 2) and
+# not Bot1's own Mox Jet (refused, Bot1's permanent). Bot2's Pacifism returns to Bot2's hand; Bot1's Pacifism then enchants the Memnite.
+# Mana Crypt, Island, Mox Sapphire, Mox Jet and Mox Pearl pay for Hammerhead Tyrant on turn 1; Mox Pearl and the Island pay for Pacifism on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mana Crypt
+Hammerhead Tyrant
+Island
+Pacifism
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Memnite
+Pacifism
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Hammerhead Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Pacifism = (absent)
+
+[Expect]
+Bot1.Battlefield.Pacifism.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Hammerhead Tyrant.Power = 6

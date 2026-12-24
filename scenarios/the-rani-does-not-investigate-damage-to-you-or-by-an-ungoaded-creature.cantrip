@@ -1,0 +1,42 @@
+# The Rani: "whenever a goaded creature deals combat damage to one of your opponents" (CR 510.2). On turn 3 her own attack on Bot2 is by
+# a creature that is not goaded. On turn 4 the goaded Memnite attacks Bot1, the only player to attack, who is no opponent of hers.
+# Neither makes a Clue.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+The Rani
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Rani.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Rani > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Ruby; Swamp; The Rani; Mark of the Rani

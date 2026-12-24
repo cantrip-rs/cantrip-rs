@@ -1,0 +1,57 @@
+# Dragonlord Atarka: "When Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control."
+# Bot1 casts Atarka on turn 3 for seven mana (nine available) and divides 1 to Bot2's Memnite and 4 to its Wall of Stone. A player and Atarka itself are refused.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Dragonlord Atarka
+Mountain x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragonlord Atarka.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Divide(Bot2: 5)
+! Bot1.Divide(Bot1.Battlefield.Dragonlord Atarka: 5)
+Bot1.Divide(Bot2.Battlefield.Memnite: 1; Bot2.Battlefield.Wall of Stone: 4)
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Bot2.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Wall of Stone.Damage = 4

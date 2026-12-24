@@ -1,0 +1,37 @@
+# Dread Specter blocks Aegis Turtle, a nonblack 0/5: the ability triggers for blocking too (CR 509.3a), and the Turtle,
+# still there as damage is dealt, is destroyed at end of combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Dread Specter
+Swamp x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dread Specter.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aegis Turtle > Bot1)
+Bot1.Block(Dread Specter > Aegis Turtle)
+? Stack.Count = 1
+[T4 Bot2.Damage]
+? Bot2.Battlefield.Aegis Turtle.Toughness = 5
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Aegis Turtle
+Bot1.Battlefield.Dread Specter.Damage = 0

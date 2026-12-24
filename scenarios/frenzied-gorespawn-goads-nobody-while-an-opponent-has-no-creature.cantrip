@@ -1,0 +1,43 @@
+# Frenzied Gorespawn: "When this creature enters, for each opponent, goad target creature that player controls". Each opponent needs a
+# target (CR 601.2c). In this three-player game Bot2 controls a Llanowar Elves and Bot3 no creature, so the ability has no legal choice
+# of targets and is removed from the stack (CR 603.3d). On Bot2's next turn, before a goad would end, their Elves is not goaded. The
+# ruling on Vaevictis Asmadi, the Dire (2018-07-13), whose ability has the same wording, says so of a player without permanents.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Frenzied Gorespawn
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frenzied Gorespawn.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Frenzied Gorespawn.Power = 4
+? Stack.Count = 0
+[T5 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.GoadedBy = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20

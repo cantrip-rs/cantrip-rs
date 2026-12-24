@@ -1,0 +1,51 @@
+# Alibou, Ancient Witness gives haste to other artifact creatures you control, not to himself: the turn he is cast he can't attack
+# (CR 302.6), while Ornithopter and Memnite, cast after him, can. "One or more" of them attacking triggers once. X is 2 (both are
+# tapped), so Bot2 is dealt 2 and Bot1 scries 2, then Memnite deals 1 (20 to 17).
+
+[Bot1 Deck]
+Mountain
+Plains
+Black Lotus
+Alibou, Ancient Witness
+Ornithopter
+Memnite
+Mountain
+Mountain
+Savannah Lions
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Alibou, Ancient Witness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack(Alibou, Ancient Witness > Bot2)
+Bot1.Attack(Ornithopter > Bot2; Memnite > Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Savannah Lions; Grizzly Bears)
+? Bot2.Life = 18
+? Bot1.Library.Top = Island
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

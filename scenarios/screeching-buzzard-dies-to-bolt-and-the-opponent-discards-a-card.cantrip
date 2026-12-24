@@ -1,0 +1,40 @@
+# Screeching Buzzard dies to Lightning Bolt (CR 603.10a): "each opponent discards a card" - Bot2 chooses an Island to discard.
+# Bot1 paid {3}{B} with Black Lotus (BBB) and a Swamp on turn 1: 7 - Swamp - Lotus - Buzzard = 4 cards left in hand.
+
+[Bot1 Deck]
+Black Lotus
+Screeching Buzzard
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Screeching Buzzard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Screeching Buzzard)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Swamp
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Screeching Buzzard; Black Lotus
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Island; Lightning Bolt

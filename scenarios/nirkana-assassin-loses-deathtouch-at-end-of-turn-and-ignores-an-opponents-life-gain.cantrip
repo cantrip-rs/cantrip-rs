@@ -1,0 +1,44 @@
+# Bot1 sacrifices a Swamp to Zuran Orb and gains 2 life, so Nirkana Assassin has deathtouch for the rest of turn 1. By
+# turn 2 it has worn off, and Bot2 gaining 2 life with a Zuran Orb of its own gives the Assassin nothing.
+
+[Bot1 Deck]
+Black Lotus
+Zuran Orb
+Nirkana Assassin
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Zuran Orb
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Nirkana Assassin.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Swamp)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nirkana Assassin.Keywords = Deathtouch
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Nirkana Assassin.Keywords = (absent)
+Bot2.Hand.Island.Play
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 22
+Bot1.Battlefield.Nirkana Assassin.Keywords = (absent)

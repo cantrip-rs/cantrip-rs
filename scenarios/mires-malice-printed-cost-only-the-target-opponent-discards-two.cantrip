@@ -1,0 +1,50 @@
+# Mire's Malice for its printed {3}{B}, refused without black and then paid exactly, in a three-player game: Bot1 is no
+# opponent and is refused, Bot3 is the target and discards two cards, Bot2 none. No land becomes a creature.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Mire's Malice
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Mire's Malice.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Mire's Malice.Cast(Ability: #1; Bot1)
+Bot1.Hand.Mire's Malice.Cast(Ability: #1; Bot3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Island; Island)
+
+[Expect]
+Bot3.Graveyard.Count = 2
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Mountain.Types = Land

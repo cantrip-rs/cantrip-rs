@@ -1,0 +1,101 @@
+# Zevlor, Elturel Exile: Forked Bolt with Bot2 and Bot3 as its targets is not copied, nor is Lightning Bolt at Bot1's own
+# Memnite. The next Lightning Bolt, at Bot2 alone, is copied for Bot3. That was "next": a last Lightning Bolt at Bot2 is not
+# copied. Bot2 takes 1, 3 and 3 (20 to 13), Bot3 takes 1 and 3 (20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mountain
+Zevlor, Elturel Exile
+Forked Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Memnite
+Island x24
+
+[Bot2 Deck]
+Island x25
+
+[Bot3 Deck]
+Island x25
+
+[Variant]
+Bot1: hand 13; maximum 14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zevlor, Elturel Exile.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Zevlor, Elturel Exile.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Forked Bolt.Cast
+Bot1.Divide(Bot2: 1; Bot3: 1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot3.Life = 16
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby; Mox Sapphire; Zevlor, Elturel Exile

@@ -1,0 +1,8 @@
+{
+  "name": "Barbara Wright",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "History Teacher — Sagas you control have read ahead. (As a Saga enters, choose a chapter and start with that many lore counters. Skipped chapters don't trigger.)\nDoctor's companion (You can have two commanders if the other is the Doctor.)"
+}

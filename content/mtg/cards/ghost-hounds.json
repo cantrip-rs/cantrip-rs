@@ -1,0 +1,11 @@
+{
+  "name": "Ghost Hounds",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Dog Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Vigilance\nWhenever this creature blocks or becomes blocked by a white creature, this creature gains first strike until end of turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,56 @@
+# Invasion of Karsus deals 3 damage to each creature and each planeswalker, whoever controls them (CR 120.3): Bot1's
+# Phyrexian Walker (0/3) and Bot2's Jace, the Mind Sculptor (loyalty 3) are gone, Bot2's Kraken Hatchling (0/4) lives with 3
+# damage, and no player or battle is hurt. Four mana with one red do not pay {2}{R}{R}.
+
+[Bot1 Deck]
+Invasion of Karsus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Phyrexian Walker
+Plains x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Jace, the Mind Sculptor
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 3
+! Bot1.Hand.Invasion of Karsus.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Karsus.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Phyrexian Walker
+Bot2.Graveyard = Jace, the Mind Sculptor; Black Lotus
+Bot2.Battlefield.Kraken Hatchling.Damage = 3
+Bot1.Battlefield.Invasion of Karsus.Counters.Defense = 4
+Bot1.Life = 20
+Bot2.Life = 20

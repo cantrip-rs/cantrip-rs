@@ -1,0 +1,124 @@
+# Glorious Purpose: "sacrifice it. If you do, ..." With the sixth plan counter's ability on the stack Bot2 destroys the
+# enchantment with Disenchant, so it can't be sacrificed and nothing is exiled, cast or put into Bot1's hand (CR 608.2c).
+
+[Bot1 Deck]
+Tolarian Academy
+Sol Ring
+Mox Sapphire
+Mox Jet
+Black Lotus
+Hypnotic Grifter
+Glorious Purpose
+Island x8
+Lightning Bolt
+Ornithopter
+Ancestral Recall
+Mountain
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Disenchant
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tolarian Academy.Play
+Bot1.Battlefield.Tolarian Academy.Activate
+Bot1.Hand.Hypnotic Grifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Glorious Purpose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Tolarian Academy.Activate
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Tolarian Academy.Activate
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 5
+Bot1.Battlefield.Hypnotic Grifter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glorious Purpose.Counters.Plan = 6
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Glorious Purpose)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Glorious Purpose = (absent)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile =
+Bot2.Life = 20
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 14

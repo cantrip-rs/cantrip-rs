@@ -1,0 +1,6 @@
+{
+  "name": "Circle of Protection: Shadow",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "{1}: The next time a creature of your choice with shadow would deal damage to you this turn, prevent that damage."
+}

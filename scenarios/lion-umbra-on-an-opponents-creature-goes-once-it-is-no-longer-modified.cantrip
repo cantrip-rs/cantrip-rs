@@ -1,0 +1,50 @@
+# Lion Umbra on Bot2's Memnite, modified by Bot2's Bonesplitter: once Bot1 destroys that Equipment, only an Aura Memnite's controller
+# doesn't control is left on it, so Memnite isn't modified (CR 700.9) and the Aura is put into its owner's graveyard (CR 704.5m).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Lion Umbra
+Disenchant
+Forest
+Plains
+Plains x14
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Ruby
+Bonesplitter
+Mountain x16
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lion Umbra.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 6
+? Bot1.Battlefield.Lion Umbra.AttachedTo = Memnite
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Bonesplitter)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Lion Umbra; Disenchant
+Bot2.Graveyard = Bonesplitter

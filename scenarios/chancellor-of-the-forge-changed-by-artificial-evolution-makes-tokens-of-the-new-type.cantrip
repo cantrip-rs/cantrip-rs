@@ -1,0 +1,47 @@
+# The token is what the text says (CR 612.2): Artificial Evolution changes Goblin to Elf in the text of Chancellor of the Forge while
+# it is a spell on the stack, and the token its enters ability makes is a Phyrexian Elf.
+
+[Bot1 Deck]
+Chancellor of the Forge
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chancellor of the Forge.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Chancellor of the Forge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Chancellor of the Forge; Mox Ruby; Mox Sapphire; Phyrexian Elf Token
+Bot1.Battlefield.Phyrexian Elf Token.Subtypes = Elf; Phyrexian
+Bot1.Battlefield.Phyrexian Elf Token.Keywords = Haste

@@ -1,0 +1,34 @@
+# Acquired Mutation: "defending player gets two rad counters" (CR 122.1i, 508.5). In a game of three Bot1's enchanted Ornithopter
+# attacks Bot3 on turn 4. The defending player is Bot3, so Bot3 gets two rad counters and takes the 2 damage; Bot2, the other
+# opponent, gets none.
+[Bot1 Deck]
+Black Lotus
+Acquired Mutation
+Ornithopter
+Swamp
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Acquired Mutation.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Attack(Ornithopter > Bot3)
+[T4 Bot1.DeclareBlockers]
+[T4 Bot1.CombatDamage]
+? Bot3.Rad = 2
+? Bot2.Rad = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 18

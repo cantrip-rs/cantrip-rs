@@ -1,0 +1,56 @@
+# Whirlpool Whelm on Bot2's Raging Goblin: Bot1 wins the clash (Grizzly Bears against Shock), Bot2 keeps Shock on top, and Bot1 then puts
+# the Goblin on top of Bot2's library, above Shock, instead of returning it. {W}{R} can't pay {1}{U}; {W}{U} pays it exactly. A Mox
+# is no target.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Memnite
+Mox Sapphire
+Whirlpool Whelm
+Island x3
+Grizzly Bears
+Plains
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x6
+Shock
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Whirlpool Whelm.Cast(Memnite; Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Whirlpool Whelm.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Whirlpool Whelm.Cast(Raging Goblin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Decline
+? Bot2.Battlefield.Raging Goblin.Tapped = false
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library = Raging Goblin; Shock; Swamp
+Bot2.Hand.Count = 6
+Bot1.Library = Plains; Grizzly Bears
+Bot1.Graveyard = Whirlpool Whelm

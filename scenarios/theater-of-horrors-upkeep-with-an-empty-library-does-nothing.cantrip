@@ -1,0 +1,33 @@
+# Theater of Horrors: Bot1's deck is seven cards, so its library is empty. The ability has no card to exile in the turn-3
+# upkeep, and the game goes on.
+
+[Bot1 Deck]
+Theater of Horrors
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Theater of Horrors.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Battlefield.Count = 4

@@ -12,7 +12,7 @@ use crate::cast::CastBy;
 use crate::cast::announce::x_only_zero;
 use crate::cast::as_cast::{
     AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast,
-    mutating_face_of, spell_chars, terms_announce_x,
+    back_face_of, mutating_face_of, spell_chars, terms_announce_x,
 };
 use crate::cast::cost::granted_way_cost;
 use crate::cast::payable::offer_begun;
@@ -100,12 +100,15 @@ impl Route {
     }
 
     /// A rule that lets `player` cast spells from the top of their library (CR 601.3), named by `g`: for life rather than its mana
-    /// cost (Bolas's Citadel, CR 118.9), or for its costs where the spell is one it allows (Mystic Forge). None for a rule that
-    /// lets lands alone be played.
-    fn library_top(q: &dyn Query, cards: &CardTable, player: PlayerId, g: Grant, rule: &PlayRule) -> Option<Route> {
+    /// cost (Bolas's Citadel, CR 118.9), or for its costs where the spell is one it allows (Mystic Forge), and what the
+    /// rule adds to them (Into the Pit, CR 118.8). None for a rule that lets lands alone be played.
+    fn library_top(q: &dyn Query, cards: &CardTable, player: PlayerId, g: Grant, rule: &'static PlayRule) -> Option<Route> {
         match rule {
             PlayRule::LibraryTop => Some(Route::permission(Some(g), PlayGrant { life_for_mana_value: true, ..PlayGrant::CAST })),
             PlayRule::LibraryTopSpells(f, _) => Some(Route { by: Some(g), allows: Allows::Top(play_rule_asker(q, cards, player, g), *f), ..Route::RULES }),
+            PlayRule::LibraryTopSpellsFor(f, cost) => {
+                Some(Route { by: Some(g), additional: cost, allows: Allows::Top(play_rule_asker(q, cards, player, g), *f), ..Route::RULES })
+            }
             _ => None,
         }
     }
@@ -128,7 +131,7 @@ impl Route {
     /// (CR 118.9a). Flashback a permission gives is one too, though its cost is the mana cost (CR 702.34a; Snapcaster
     /// Mage's ruling).
     pub(super) fn imposes(&self) -> bool {
-        self.terms.instead.is_some() || self.terms.life_for_mana_value || self.terms.flashback || self.terms.harmonize
+        self.terms.instead.is_some() || matches!(self.terms.foretell, Foretell::ManaCostLess(_)) || self.terms.life_for_mana_value || self.terms.flashback || self.terms.harmonize
     }
 
     /// The mana it has the face cast for, before what the cast adds: what it names instead, or the face's mana cost.
@@ -145,7 +148,16 @@ impl Route {
     /// `PlayGrant::x_is_mana_value`, Hama's), as life equal to its mana value is (`life_for_mana_value`) - an {X} the text
     /// defines (`ManaCost::x_defined`).
     pub(crate) fn instead(&self, face: &CardDef) -> Option<ManaCost> {
-        self.terms.instead_for(face.cost.mana_value())
+        self.instead_and_x_less(face).map(|(cost, _)| cost)
+    }
+
+    /// [`Route::instead`], and what a reduction of it leaves for an {X} of it once its generic mana is gone (`CastTerms::less`):
+    /// a foretell cost that is the face's own mana cost reduced (`Foretell::ManaCostLess`).
+    fn instead_and_x_less(&self, face: &CardDef) -> Option<(ManaCost, u32)> {
+        match self.terms.foretell {
+            Foretell::ManaCostLess(less) => face.has_cost.then(|| reduced_by(face.cost, u32::from(less))),
+            Foretell::No | Foretell::Printed => self.terms.instead_for(face.cost.mana_value()).map(|cost| (cost, 0)),
+        }
     }
 }
 
@@ -347,7 +359,10 @@ impl<'a> Ways<'a> {
             let face_down_face = face_down_values_of(def, (n + 1) as u8);
             let face_down = face_down_face.is_some();
             // Cast for its mutate cost, it is the mutating creature spell (CR 702.140a), which needs a creature to target.
-            let face = face_down_face.or_else(|| mutating_face_of(def, (n + 1) as u8)).unwrap_or(def);
+            // Cast for its disturb cost, it is its back face (CR 702.146a): only that face says whether and when it may be
+            // cast (CR 712.8c).
+            let back = back_face_of(def, (n + 1) as u8);
+            let face = face_down_face.or(back).or_else(|| mutating_face_of(def, (n + 1) as u8)).unwrap_or(def);
             if face_down && !matches!(route.allows, Allows::Any) && !route.allows.face(&AsFace { cx, spell: card, face: cx.card_id(face) }, card, player) {
                 continue;
             }
@@ -356,7 +371,7 @@ impl<'a> Ways<'a> {
             let on_instants = self.instant(|| {
                 if way.instant_speed {
                     !route.terms.sorcery_speed
-                } else if face_down {
+                } else if face_down || back.is_some() {
                     self.speed(card).face(face) && !route.terms.sorcery_speed
                 } else {
                     instant()
@@ -371,9 +386,10 @@ impl<'a> Ways<'a> {
             if !face_down && !self.keeps_x(def, way.cost.mana.x) {
                 continue;
             }
-            // A way of the card's own is a cost of the card (CR 118.9), but one that casts it face down casts another spell.
+            // A way of the card's own is a cost of the card (CR 118.9), but one that casts it face down or transformed casts
+            // another spell.
             let index = (n + 1) as u8;
-            out(Way { face_index: if face_down { index } else { 0 }, ..Way::new(index, face, By::Route(*route)) });
+            out(Way { face_index: if face_down || back.is_some() { index } else { 0 }, ..Way::new(index, face, By::Route(*route)) });
         }
     }
 
@@ -715,7 +731,8 @@ fn face_may_be_cast(cx: &Cx, whole: &'static CardDef, face_index: u8, asker: &As
     if face_down_values_of(whole, face_index).is_some() {
         return true;
     }
-    let face = faces_to_cast(whole).find(|&(way, _)| way == face_index).map_or(whole, |(_, face)| face);
+    // A card cast transformed is its back face alone (CR 712.8a, 712.8c), as its own disturb casts it (CR 702.146a) too.
+    let face = back_face_of(whole, face_index).or_else(|| faces_to_cast(whole).find(|&(way, _)| way == face_index).map(|(_, face)| face)).unwrap_or(whole);
     face.cast_only_if.is_none_or(|only_if| only_if(cx, asker))
 }
 
@@ -899,8 +916,10 @@ impl Way {
         debug_assert!(paid_by.is_none() || (!route.imposes() && way.is_none()), "an alternative cost beside another");
         // What it names instead, for the face cast (CR 601.2b, 601.2f): "waterbending {X} ..., where X is its mana value" is
         // that face's mana value (Hama, the Bloodbender, CR 107.3c, 709.3a).
+        let (instead, less) = if route.life() { Some((ManaCost::ZERO, 0)) } else { route.instead_and_x_less(self.face) }.unzip();
         let terms = CastTerms {
-            instead: if route.life() { Some(ManaCost::ZERO) } else { route.instead(self.face) },
+            instead,
+            less: less.unwrap_or(0),
             any_type: route.terms.any_type,
             any_color: route.terms.any_color,
             more: u32::from(route.terms.more),
@@ -920,7 +939,7 @@ impl Way {
             additional: *route.additional,
             additional_choice: route.choice(),
             life_for_mana_value: route.life() || paid_by.is_some_and(|a| a.what.cost.life()),
-            alternative: paid_by.map(|a| a.what.cost.cost()),
+            alternative: paid_by.map(|a| a.what.cost.cost_for(self.face.cost.mana_value())),
             paid_by: paid_by.map(|a| (a.grant, a.acquired)),
             flash_alternative: paid_by.filter(|a| a.what.flash).map(|a| a.grant),
             acquired: match way {
@@ -1102,7 +1121,18 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
         };
         judged.push((f, cast, targets));
     }
+    // Cast for its awaken cost it needs a land to target beside its own targets (CR 702.113b), judged by the way and not the face.
+    let printed = cx.s().obj(card).card;
+    let mut unawakened: Vec<u8> = Vec::new();
+    for way in ways.iter() {
+        if cx.cards().awakens(printed, way.index) && !awakens_as_cast(cx, card, way, player) {
+            unawakened.push(way.index);
+        }
+    }
     ways.retain(|way| {
+        if unawakened.contains(&way.index) {
+            return false;
+        }
         let &(_, cast, targets) = judged.iter().find(|&&(j, ..)| j == way.face_index).expect("each face judged");
         cast && (targets || way.index == WAY_OVERLOAD)
     });
@@ -1167,6 +1197,19 @@ fn targets_as_cast(cx: &mut Cx, card: ObjectId, way: u8, player: PlayerId) -> bo
         Some(modal) => modes_possible(cx, &asker, modal),
         None => slots_satisfiable(cx, &asker, cx.cards().spell_targets_of(face)),
     })
+}
+
+/// Whether `card` cast by `player` for its awaken cost, its way `way`, could announce its own targets and the land (CR 702.113b,
+/// 601.2c), judged where the card is and, where something reads the spell that would target, as that spell (`targets_as_cast`).
+fn awakens_as_cast(cx: &mut Cx, card: ObjectId, way: &Way, player: PlayerId) -> bool {
+    let specs = cx.cards().spell_targets_by_way(cx.s().obj(card).card, way.face, way.index);
+    let asker = Asker::spell(card, player);
+    let here = {
+        // A card exiled face down is judged as the spell it would be (CR 406.3a-b).
+        let _face_up = layers::judged_face_up(cx.s(), card);
+        slots_satisfiable(cx, &asker, specs)
+    };
+    here && (layers::targeting_readers(cx.cards(), cx.s(), &cx.g.log).is_none() || ops::as_cast(cx, card, None, None, player, |cx| slots_satisfiable(cx, &asker, specs)))
 }
 
 /// Whether `face` has the modes and targets a cast needs (CR 601.2b-c), judged where the card is (`layers::can_target`).

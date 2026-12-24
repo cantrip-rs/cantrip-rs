@@ -1,0 +1,79 @@
+# Torii Watchward with Soulshift 4 (CR 702.46a). It dies to Murder. The Spirit ladder: Accursed Spirit, Hyalopterous Lemure, Gnarled Mass are in the graveyard;
+# Accursed Spirit (mana value 4) is the target, and Bot1 declines to return it: it stays in the graveyard. Black Lotus, Wandering Ones in Bot2's graveyard, Hyalopterous Lemure (mana value 5) are refused.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Buried Alive
+Sol Ring
+Mox Emerald
+Mox Pearl
+Torii Watchward
+Forest
+Accursed Spirit
+Hyalopterous Lemure
+Gnarled Mass
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island
+Wandering Ones
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Accursed Spirit; Hyalopterous Lemure; Gnarled Mass)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Wandering Ones)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Torii Watchward.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Torii Watchward.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Torii Watchward)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Torii Watchward)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Wandering Ones)
+! Bot1.Target(Bot1.Graveyard.Hyalopterous Lemure)
+Bot1.Target(Bot1.Graveyard.Accursed Spirit)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 6

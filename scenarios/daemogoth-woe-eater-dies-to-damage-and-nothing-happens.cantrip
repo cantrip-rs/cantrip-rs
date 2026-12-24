@@ -1,0 +1,49 @@
+# Daemogoth Woe-Eater is a 7/6: two Lightning Bolts on turn 4 deal 6 and it dies. That is not a sacrifice, so its upkeep trigger
+# never happens and nothing else does: Bot2 discards nothing more and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Daemogoth Woe-Eater
+Swamp x20
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Daemogoth Woe-Eater.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Daemogoth Woe-Eater)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Daemogoth Woe-Eater)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Stack.Count = 0
+Bot1.Battlefield.Count = 2
+Bot1.Life = 20
+Bot1.Graveyard = Daemogoth Woe-Eater; Black Lotus
+Bot2.Battlefield.Count = 2

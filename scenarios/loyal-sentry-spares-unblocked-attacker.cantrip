@@ -1,0 +1,24 @@
+# Loyal Sentry stays on the battlefield when it does not block; Savannah Lions attacks on turn 4 and deals 2 damage to Bot1.
+# The Sentry's trigger only fires on a block, so an unblocked attacker takes no destroy effect (CR 509.3b).
+[Bot1 Deck]
+Plains
+Loyal Sentry
+Plains x20
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loyal Sentry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Loyal Sentry.Power = 1

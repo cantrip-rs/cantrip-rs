@@ -1,0 +1,58 @@
+# Five mana with only one blue do not pay {3}{U}{U}. Bot1 takes nothing from outside the game and searches library and
+# graveyard (CR 701.23a): Memnite is refused, Brainstorm is found, and the library is shuffled (fixed here to reverse it, so
+# Memnite is no longer on top). Shock stays outside.
+
+[Bot1 Deck]
+Invasion of Arcavios
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Memnite
+Brainstorm
+Swamp x20
+
+[Bot1 Sideboard]
+Shock
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invasion of Arcavios.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Arcavios.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Brainstorm)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Brainstorm
+Bot1.Revealed = Brainstorm
+Bot1.Library.Count = 21
+Bot1.Library.Top = Swamp
+Bot1.Sideboard = Shock
+Bot1.Battlefield.Invasion of Arcavios.Counters.Defense = 7

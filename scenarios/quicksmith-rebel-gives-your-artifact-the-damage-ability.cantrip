@@ -1,0 +1,57 @@
+# The trigger takes only an artifact Bot1 controls: Bot2's Memnite and the Rebel itself are refused. Mox Pearl gains "{T}: This artifact deals 2
+# damage to any target"; Bot1 taps it for 2 to Bot2 (20 to 18), and Mox Sapphire has no such ability.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Quicksmith Rebel
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quicksmith Rebel.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Quicksmith Rebel)
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mox Sapphire.Activate(Bot2; Ability: 2 damage)
+Bot1.Battlefield.Mox Pearl.Activate(Bot2; Ability: 2 damage)
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

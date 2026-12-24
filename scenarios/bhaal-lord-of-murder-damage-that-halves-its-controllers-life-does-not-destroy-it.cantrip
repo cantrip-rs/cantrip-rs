@@ -1,0 +1,52 @@
+# Bhaal, Lord of Murder: "As long as your life total is less than or equal to half your starting life total, Bhaal has indestructible."
+# Bot2's Earthquake for X = 4 deals 4 damage to Bhaal, which is lethal, and to Bot1, who goes from 14 to 10 life, at the same time. State-
+# based actions are checked only after that (CR 704.3), when Bot1 is at half and Bhaal is already indestructible, so it survives.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Bhaal, Lord of Murder
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Earthquake
+Mountain x20
+
+[Life]
+Bot1: 14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bhaal, Lord of Murder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bhaal, Lord of Murder.Keywords = (absent)
+? Bot1.Battlefield.Bhaal, Lord of Murder.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Earthquake.Cast(X: 4)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 16
+Bot1.Battlefield.Bhaal, Lord of Murder.Keywords = Indestructible
+Bot1.Battlefield.Bhaal, Lord of Murder.Damage = 4

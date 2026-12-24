@@ -1,0 +1,56 @@
+# Benevolent Geist protects only its controller's spells: Bot2's Sol Ring is countered by Bot1's Counterspell.
+
+[Bot1 Deck]
+Gleemox x4
+Entomb
+Counterspell
+Mind Stone
+Malevolent Hermit
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Malevolent Hermit)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Graveyard.Malevolent Hermit.Cast(Ability: Disturb)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Stack.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Sol Ring = (absent)
+Bot2.Graveyard.Sol Ring.Colors.Count = 0
+Bot1.Graveyard.Counterspell.Colors = Blue

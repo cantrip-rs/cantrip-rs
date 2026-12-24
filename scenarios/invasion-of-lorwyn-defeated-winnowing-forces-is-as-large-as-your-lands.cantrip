@@ -1,0 +1,77 @@
+# Defeated by Ball Lightning, Invasion of Lorwyn is cast as Winnowing Forces, whose power and toughness are the number of
+# lands Bot1 controls (CR 604.3, 613.4a): 2/2, then 3/3 with a third land; Moxen and Bot2's lands do not count. Under Giant
+# Growth it is 6/6; when Bot2's Dress Down takes the ability away, its own power and toughness are 0/0 (CR 613.1f) and it is
+# 3/3.
+
+[Bot1 Deck]
+Invasion of Lorwyn
+Ball Lightning
+Mox Ruby
+Mountain
+Black Lotus
+Mox Emerald
+Shock
+Mountain
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Giant Growth
+Dress Down
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Lorwyn.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ball Lightning > Bot1.Battlefield.Invasion of Lorwyn)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Winnowing Forces.Power = 2
+? Bot1.Battlefield.Winnowing Forces.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Battlefield.Winnowing Forces.Power = 3
+? Bot1.Battlefield.Winnowing Forces.Toughness = 3
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Winnowing Forces.Power = 3
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Winnowing Forces)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Winnowing Forces.Power = 6
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dress Down.Cast
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Ball Lightning; Black Lotus
+Bot1.Battlefield.Winnowing Forces.Power = 3
+Bot1.Battlefield.Winnowing Forces.Toughness = 3

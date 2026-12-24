@@ -1,0 +1,41 @@
+# Drainpipe Vermin dies to Lightning Bolt; Bot1's only land is a Swamp tapped for the Vermin on turn 1, and it has no Lotus, so it
+# cannot pay {B} (CR 118.3). Nothing is discarded. Bot1 draws on its first turn (CR 103.8a): 8 - Swamp - Vermin = 6.
+
+[Bot1 Deck]
+Drainpipe Vermin
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Drainpipe Vermin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Drainpipe Vermin)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot1.Target(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.PayCost
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 7

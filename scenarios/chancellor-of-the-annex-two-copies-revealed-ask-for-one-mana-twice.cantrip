@@ -1,0 +1,45 @@
+# Two copies revealed from one opening hand each trigger on the opponent's first spell (the ruling): Bot2 pays {1} for both, and
+# the spell resolves. Its second spell is free.
+
+[Bot1 Deck]
+Chancellor of the Annex
+Chancellor of the Annex
+Plains x20
+
+[Bot2 Deck]
+Island
+Island
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Accept
+[T1 Bot1.Main1]
+? Bot1.Revealed = Chancellor of the Annex; Chancellor of the Annex
+? Delayed = Chancellor of the Annex; Chancellor of the Annex
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Triggers(Chancellor of the Annex; Chancellor of the Annex)
+? Stack = Chancellor of the Annex; Chancellor of the Annex; Memnite
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana = {U}
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Island; Island; Memnite; Ornithopter
+Bot2.Graveyard.Count = 0

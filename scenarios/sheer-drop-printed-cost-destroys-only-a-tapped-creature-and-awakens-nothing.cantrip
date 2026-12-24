@@ -1,0 +1,49 @@
+# Sheer Drop for its printed {2}{W}, refused without white and then paid exactly, after combat on turn 3. Bot2's Ornithopter
+# is untapped and refused; Bot1's own Memnite, tapped from attacking, is a legal target and is destroyed, while Bot2's tapped
+# Raging Goblin, not targeted, lives. No land becomes a creature.
+
+[Bot1 Deck]
+Forest
+Memnite
+Mountain
+Mox Emerald
+Sheer Drop
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Memnite)
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Sheer Drop.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Sheer Drop.Cast(Ability: #1; Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Sheer Drop.Cast(Ability: #1; Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Sheer Drop; Memnite
+Bot2.Battlefield.Raging Goblin.Tapped = true
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Mountain.Types = Land

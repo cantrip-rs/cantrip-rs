@@ -1,0 +1,8 @@
+{
+  "name": "Nyx-Fleece Ram",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment Creature — Sheep",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "At the beginning of your upkeep, you gain 1 life."
+}

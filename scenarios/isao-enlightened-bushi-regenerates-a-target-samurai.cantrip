@@ -1,0 +1,38 @@
+# Isao, Enlightened Bushi: "{2}: Regenerate target Samurai." (CR 701.19a) Isao targets itself (a Samurai) with a held Black
+# Lotus for {2}; Lightning Bolt on turn 2 would destroy the 2/1, but the shield taps it instead.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Isao, Enlightened Bushi
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Isao, Enlightened Bushi.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isao, Enlightened Bushi)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Isao, Enlightened Bushi.Activate(Bot1.Battlefield.Isao, Enlightened Bushi)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isao, Enlightened Bushi.Tapped = true
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Isao, Enlightened Bushi.Power = 2
+Bot2.Graveyard = Lightning Bolt

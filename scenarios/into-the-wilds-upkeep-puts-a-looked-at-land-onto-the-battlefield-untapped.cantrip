@@ -1,0 +1,53 @@
+# Into the Wilds {3}{G}: "At the beginning of your upkeep, look at the top card of your library. If it's a land card, you may put
+# it onto the battlefield." Cast on turn 1 off four moxen (Mox Emerald pays {G}). Bot2's upkeep on turn 2 starts nothing for Bot1:
+# nothing is on the stack. On Bot1's turn-3 upkeep the top card is an Island: Bot1 says yes and it enters untapped (CR 603.1, 701.20e).
+# Putting a land onto the battlefield this way is not playing a land, so Bot1 still plays a Forest from its hand that turn, and the draw step after it draws the next card (a Forest).
+
+[Bot1 Deck]
+Into the Wilds
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Forest
+Island
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Into the Wilds.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Island.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield = Forest; Into the Wilds; Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Hand = Forest; Forest
+Bot2.Battlefield.Count = 0

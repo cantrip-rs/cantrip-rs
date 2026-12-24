@@ -1,0 +1,111 @@
+# Tawnos, Solemn Survivor. Turn 3: with one mana the {2} ability is refused. Turn 5: Bot2's Clue is refused as its target;
+# with no target, two cards are milled. Hive Stirrings makes two Sliver tokens. Turn 7: with one Clue the second ability
+# can't be paid, as the Slivers aren't artifacts. A second Thraben Inspector makes a second Clue; while Mox Ruby is on the
+# stack the ability is refused, as it is activated only as a sorcery (CR 602.5d). Then both Clues are sacrificed, the milled
+# Mox Emerald (an artifact that is no creature) is exiled from the graveyard and the token is a copy of it. The other milled
+# card, a Plains, and Hive Stirrings stay there.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Tawnos, Solemn Survivor
+Thraben Inspector
+Thraben Inspector
+Hive Stirrings
+Plains
+Plains
+Mox Emerald
+Plains
+Mox Ruby
+Plains x15
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Plains x20
+
+[Variant]
+Bot1: hand 8
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tawnos, Solemn Survivor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {2}; Bot1.Battlefield.Clue Token; Mana: short)
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {2}; Bot2.Battlefield.Clue Token)
+Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hive Stirrings.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {1}{W}{U}{B}; Cost: short)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {1}{W}{U}{B})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tawnos, Solemn Survivor.Activate(Ability: {1}{W}{U}{B})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains; Plains; Plains; Sliver Token; Sliver Token; Tawnos, Solemn Survivor; Thraben Inspector; Thraben Inspector
+Bot1.Battlefield.Mox Emerald.Token = true
+Bot1.Graveyard = Hive Stirrings; Plains
+Bot2.Battlefield = Clue Token; Plains; Thraben Inspector

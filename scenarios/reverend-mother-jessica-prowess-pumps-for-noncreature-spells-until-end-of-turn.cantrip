@@ -1,0 +1,73 @@
+# Reverend Mother Jessica, "prowess, prowess": each instance triggers separately (CR 702.108b), "whenever you cast a noncreature spell,
+# this creature gets +1/+1 until end of turn". Bot1 casts Jessica on turn 4 with Black Lotus. Ornithopter, a creature spell, does not
+# pump her. The second Black Lotus triggers both: 3/3 once the first has resolved, 4/4 after the second. On turn 5 she is 2/2 again.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Reverend Mother Jessica
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reverend Mother Jessica.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Triggers(Reverend Mother Jessica; Reverend Mother Jessica)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 4
+? Bot1.Battlefield.Reverend Mother Jessica.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+? Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Reverend Mother Jessica.Power = 2
+Bot1.Battlefield.Reverend Mother Jessica.Toughness = 2

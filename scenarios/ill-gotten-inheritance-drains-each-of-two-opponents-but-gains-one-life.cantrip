@@ -1,0 +1,30 @@
+# Ill-Gotten Inheritance, "At the beginning of your upkeep, this enchantment deals 1 damage to each opponent and you gain
+# 1 life", in a game of three: Bot2 and Bot3 are dealt 1 each and Bot1 gains 1, not 2 (CR 119.3). Nothing happens in the
+# opponents' upkeeps.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ill-Gotten Inheritance
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ill-Gotten Inheritance.Cast
+[T3 Bot3.Main1]
+? Bot1.Life = 20
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19

@@ -1,0 +1,54 @@
+# Invasion of Regatha enters with three players: 4 damage to another battle or an opponent and 1 damage to up to one
+# creature (CR 115.1, 120.3). It can't choose itself, its controller or a creature for the 4. Bot3 takes 4, Bot2's Memnite
+# can't be chosen besides Phyrexian Walker (0/3), which takes 1. Three mana without red do not pay for the Siege.
+
+[Bot1 Deck]
+Invasion of Regatha
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+! Bot1.Hand.Invasion of Regatha.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invasion of Regatha.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+! Bot1.Target(Bot1.Battlefield.Invasion of Regatha)
+! Bot1.Target(Bot1)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 16
+Bot2.Battlefield = Memnite; Phyrexian Walker
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Invasion of Regatha.Counters.Defense = 5

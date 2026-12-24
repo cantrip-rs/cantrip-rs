@@ -1,0 +1,8 @@
+{
+  "name": "Lifesmith",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an artifact spell, you may pay {1}. If you do, you gain 3 life."
+}

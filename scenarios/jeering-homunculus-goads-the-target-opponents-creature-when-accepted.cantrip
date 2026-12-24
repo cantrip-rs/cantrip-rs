@@ -1,0 +1,26 @@
+# Jeering Homunculus: "you may goad target creature" (CR 603.1, 701.15a). Bot2 casts Grizzly Bears on turn 2; on turn 3 Bot1 casts
+# the Homunculus with its Black Lotus and accepts, targeting Bot2's Grizzly Bears. The goad is Bot1's.
+[Bot1 Deck]
+Black Lotus
+Jeering Homunculus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jeering Homunculus.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1

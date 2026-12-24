@@ -1,0 +1,54 @@
+# "Artifacts you control are Foods in addition to their other types and have ..." is one effect in two layers (CR 613.6). Under
+# Humility, cast first, Opalescence makes Gourmand's Talent a creature, which so loses all its abilities in layer 6. Its effect had
+# started to apply in layer 4, so on Bot1's turn Mox Emerald is still a Food and still has the sacrifice ability: 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Humility
+Gourmand's Talent
+Opalescence
+Forest
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Humility.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gourmand's Talent.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate(Ability: Add)
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Add)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Gourmand's Talent.Activate(Ability: Level 2)
+? Bot1.Battlefield.Gourmand's Talent.Types = Enchantment; Creature
+? Bot1.Battlefield.Mox Emerald.Subtypes = Food
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate(Ability: Sacrifice this artifact)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Mox Emerald; Black Lotus

@@ -1,0 +1,58 @@
+# Gale, Waterdeep Prodigy: "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the
+# other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead."
+# Bot1 bolts Bot2 on turn 1 (the first Bolt goes to the graveyard), casts Duress on turn 3 (a sorcery, which goes to the graveyard),
+# and casts Gale on turn 5. On turn 7 the second Bolt is cast from the hand: the trigger targets Duress, the other type to an instant,
+# and Bot1 casts it during resolution, paying {B} with the Swamp. Cast that way, Duress is exiled instead of going to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Swamp
+Duress
+Gale, Waterdeep Prodigy
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gale, Waterdeep Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Duress)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Duress)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Exile = Duress
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Hand = Plains; Plains; Plains

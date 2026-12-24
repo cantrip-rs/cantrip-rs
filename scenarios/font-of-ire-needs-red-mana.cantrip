@@ -1,0 +1,33 @@
+# Font of Ire's "{3}{R}, Sacrifice this enchantment" needs red mana (CR 118.3): with Mox Ruby tapped in the upkeep, four
+# untapped sources of other colors can't pay it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Font of Ire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Font of Ire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Font of Ire.Activate(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0

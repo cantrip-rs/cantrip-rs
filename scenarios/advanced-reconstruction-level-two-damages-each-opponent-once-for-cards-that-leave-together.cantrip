@@ -1,0 +1,67 @@
+# Level 2 of Advanced Reconstruction, three players: "whenever one or more cards leave your graveyard" (CR 603.2c) it deals 2 damage
+# to each opponent. Turn 4: at level 1 the card its own ability exiles deals nothing; at level 2 Bot1's Tormod's Crypt exiles its own
+# graveyard, Tormod's Crypt itself and one more card, and each opponent is dealt 2 once. Turn 5: Bot2's graveyard leaving does
+# nothing. Turn 7: the Class's own exile is a card that leaves, and each opponent is dealt 2 again.
+
+[Dice]
+1; 1
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Advanced Reconstruction
+Tormod's Crypt
+Island x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Advanced Reconstruction.Cast
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Exile.Count = 1
+? Bot1.Graveyard.Count = 1
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Advanced Reconstruction.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T5 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+[T5 Bot2.Main2]
+? Bot2.Graveyard.Count = 0
+? Bot2.Life = 18
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 16

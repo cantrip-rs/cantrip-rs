@@ -1,0 +1,37 @@
+# Dimir Cutpurse (2/2) is cast on turn 1 with two Black Lotuses (blue and black mana) and attacks Bot2 on turn 3. Bot2 is
+# unblocked, so combat damage reaches it: Bot2, the damaged player, discards a card of its choice, and Bot1, the controller,
+# draws a card (CR 510.2, 608.2c). Bot2 keeps 6 cards and is at 18 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dimir Cutpurse
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dimir Cutpurse.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Attack(Dimir Cutpurse > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 6

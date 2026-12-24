@@ -1,0 +1,43 @@
+# Agitator Ant: "Goad each creature that had counters put on it this way." Under Solemnity ("Counters can't be put on ... creatures") no
+# creature can be chosen for the counters at Bot1's end step, so no creature gets a counter and none is goaded.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Solemnity
+Agitator Ant
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Solemnity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Agitator Ant.Cast
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Agitator Ant.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Agitator Ant.GoadedBy = (absent)
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Memnite.GoadedBy = (absent)
+? Bot2.Battlefield.Ornithopter.GoadedBy = (absent)

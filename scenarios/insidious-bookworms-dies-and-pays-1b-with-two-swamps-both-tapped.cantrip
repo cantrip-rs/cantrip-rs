@@ -1,0 +1,51 @@
+# Insidious Bookworms dies to Lightning Bolt on turn 3. Bot1 has exactly two untapped Swamps (Swamp on turn 1, Swamp on turn 3, no Lotus)
+# and pays {1}{B} with both, so both are tapped afterwards and a further Swamp activation is refused. Bot2 discards a card at random
+# (Bolt and that card in its graveyard): die face 2 takes the second card in hand order, an Island (an unanswered choice would take the Forest first). Bot1 draws on turn 3
+# (CR 103.8a): 8 - Swamp - Bookworms + draw - Swamp = 5.
+
+[Bot1 Deck]
+Insidious Bookworms
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest
+Island x20
+
+[Dice]
+2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Insidious Bookworms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Insidious Bookworms)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.PayCost
+! Bot1.Battlefield.Swamp#2.Activate
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Island; Lightning Bolt

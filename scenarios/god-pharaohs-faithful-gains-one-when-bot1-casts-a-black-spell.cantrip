@@ -1,0 +1,41 @@
+# God-Pharaoh's Faithful is on the battlefield from turn 1. On turn 4 Bot1 casts Dark Ritual (black, {B}), paid with a Swamp:
+# the cast gains Bot1 1 life, so Bot1 goes from 20 to 21.
+
+[Bot1 Deck]
+Plains
+God-Pharaoh's Faithful
+Swamp
+Dark Ritual
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.God-Pharaoh's Faithful.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21

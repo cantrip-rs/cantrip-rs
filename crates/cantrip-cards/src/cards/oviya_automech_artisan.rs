@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{hand, statics};
+use cantrip_mechanics::{combat, hand, statics};
 use cantrip_oracle as oracle;
 
 /// "Each creature that's attacking one of your opponents" (CR 506.4, 508.5): a creature, whoever controls it, attacking a
@@ -7,11 +7,7 @@ use cantrip_oracle as oracle;
 /// it is not one; neither is one attacking you. Re-asked on every pass, so a creature put onto the battlefield attacking has
 /// trample and one removed from combat loses it.
 fn creature_attacking_an_opponent_of_yours(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    let state = view.state();
-    so_far.is(CardType::Creature)
-        && state.attackers.iter().any(|a| {
-            a.id == affected && matches!(a.target, Target::Player(p) if state.opponents(state.obj(source).controller).any(|o| o == p))
-        })
+    so_far.is(CardType::Creature) && combat::attacking_one_of_your_opponents(view.state(), view.controller(source), affected)
 }
 
 /// "You may put a creature or Vehicle card from your hand onto the battlefield. If you put an artifact onto the battlefield

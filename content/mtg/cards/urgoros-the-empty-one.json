@@ -1,0 +1,11 @@
+{
+  "name": "Urgoros, the Empty One",
+  "manaCost": "{4}{B}{B}",
+  "type": "Legendary Creature — Specter",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever Urgoros deals combat damage to a player, that player discards a card at random. If the player can't, you draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

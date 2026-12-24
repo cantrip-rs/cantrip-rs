@@ -1,0 +1,61 @@
+# Liesa's trigger: Bot1's own Memnite (nontoken, another creature) dies to Lightning Bolt on turn 3, so the Memnite card is returned to its
+# owner's hand at the beginning of the next end step, which is that turn's end step. Liesa is cast for {2}{W}{W}{B} with Mox Pearl, Plains,
+# Mox Jet and Mana Crypt on turn 1; Mox Ruby pays for the Bolt on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mana Crypt
+Plains
+Memnite
+Liesa, Forgotten Archangel
+Mox Ruby
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Liesa, Forgotten Archangel.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot1.Battlefield.Liesa, Forgotten Archangel.Power = 4
+Bot1.Graveyard = Lightning Bolt

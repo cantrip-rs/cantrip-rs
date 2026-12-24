@@ -1,0 +1,35 @@
+# Call of the Wild: Bot1's deck is seven cards, so its library is empty. The ability has no card to reveal, and the game
+# goes on.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Call of the Wild
+Swamp x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Call of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Call of the Wild.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Battlefield.Count = 3

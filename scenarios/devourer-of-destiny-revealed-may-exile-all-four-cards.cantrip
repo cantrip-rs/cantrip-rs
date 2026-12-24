@@ -1,0 +1,28 @@
+# Putting a card back is a "may": Bot2 exiles all four cards and draws the fifth, Ornithopter.
+
+[Bot1 Deck]
+Plains x20
+
+[Bot2 Deck]
+Devourer of Destiny
+Island x6
+Forest
+Mountain
+Swamp
+Memnite
+Ornithopter
+Shock
+Divination
+Plains x20
+
+[Actions]
+Bot2.Accept
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange( | Forest; Mountain; Swamp; Memnite)
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Forest; Memnite; Mountain; Swamp
+Bot2.Hand = Devourer of Destiny; Island; Island; Island; Island; Island; Island; Ornithopter

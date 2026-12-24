@@ -1,20 +1,13 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects::damage_each_creature_defending_player_controls;
 use cantrip_mechanics::level_up;
 use cantrip_mechanics::statics::base_pt;
 use cantrip_mechanics::triggers::THIS_ATTACKS;
 use cantrip_oracle as oracle;
 
-/// "it deals 6 damage to each creature defending player controls" (CR 120.3): every creature the defending player controls
-/// takes 6 damage from this creature, all at once.
+/// "It deals 6 damage to each creature defending player controls" (CR 120.3).
 fn six_to_each_creature_defending_player_controls(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(defender) = g.defending_player(item.object) else { return Ok(()) };
-    let hits: Vec<(ObjectId, Target, u32)> = g
-        .permanents_of(defender)
-        .into_iter()
-        .filter(|&id| g.is_on_battlefield(id) && g.chars(id).is(CardType::Creature))
-        .map(|id| (item.object, Target::Object(id), 6))
-        .collect();
-    g.damage_together(&hits);
+    damage_each_creature_defending_player_controls(g, item, 6);
     Ok(())
 }
 

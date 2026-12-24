@@ -1,0 +1,58 @@
+# Halsin, Emerald Archdruid: the color and the creature type are words of its text (CR 612.2). Artificial Evolution changes Bear to Elf and
+# Sleight of Mind green to blue on turn 3; on turn 5 its ability makes Gold Pan's Treasure token a blue Elf creature, 4/4, in addition
+# to its other types.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Halsin, Emerald Archdruid
+Mox Sapphire
+Artificial Evolution
+Sleight of Mind
+Island
+Gold Pan
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Halsin, Emerald Archdruid.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Halsin, Emerald Archdruid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Halsin, Emerald Archdruid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gold Pan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Halsin, Emerald Archdruid.Activate(Bot1.Battlefield.Treasure Token)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Treasure Token.Power = 4
+Bot1.Battlefield.Treasure Token.Colors = Blue
+Bot1.Battlefield.Treasure Token.Subtypes = Elf; Treasure
+Bot1.Battlefield.Treasure Token.Types = Artifact; Creature

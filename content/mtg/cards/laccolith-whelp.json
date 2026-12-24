@@ -1,0 +1,8 @@
+{
+  "name": "Laccolith Whelp",
+  "manaCost": "{R}",
+  "type": "Creature — Beast",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn."
+}

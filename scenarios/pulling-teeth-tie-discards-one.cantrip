@@ -1,0 +1,47 @@
+# Bot1 reveals Island and Bot2 Plains: both mana value 0, a tie (CR 701.30d). Nobody wins, so Bot2 discards one card, the Swamp.
+# Both clashing cards go to the bottom.
+
+[Bot1 Deck]
+Mox Jet
+Pulling Teeth
+Island
+Island
+Island
+Plains
+Swamp
+Island
+Grizzly Bears
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Swamp
+Plains
+Plains
+Plains
+Shock
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pulling Teeth.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Island
+? Bot1.Sees.Bot2.LibraryTop = Plains
+Bot1.Accept
+Bot2.Accept
+Bot2.Choose(Swamp)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Swamp
+Bot2.Life = 20
+Bot1.Library = Grizzly Bears; Island
+Bot2.Library = Shock; Plains

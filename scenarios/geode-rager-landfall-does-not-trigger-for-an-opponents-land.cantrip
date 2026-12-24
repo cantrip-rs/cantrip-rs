@@ -1,0 +1,73 @@
+# Geode Rager's landfall is for a land YOU control entering. Bot1 casts Geode Rager on turn 4 and plays no land that turn, so
+# there is no landfall. On turn 5 Bot2 plays an Island: that is not a land Bot1 controls, so no trigger goads Bot2's Memnite and
+# no target is asked for. The Memnite is not goaded, so it may attack Bot1 or stay home.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Geode Rager
+Plains
+Mountain x8
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Bot3 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Geode Rager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Memnite.GoadedBy = (absent)
+Bot3.Battlefield.Ornithopter.GoadedBy = (absent)
+Bot1.Battlefield.Geode Rager.Power = 4

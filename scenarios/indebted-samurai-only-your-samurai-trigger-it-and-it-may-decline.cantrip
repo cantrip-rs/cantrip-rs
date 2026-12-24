@@ -1,0 +1,72 @@
+# Indebted Samurai: "Whenever a Samurai you control dies, you may". On turn 4 Bot2's Shocks kill its own Devoted Retainer (a
+# Samurai, not Bot1's) and Bot1's Memnite (no Samurai): each time the next Shock is alone on the stack, so nothing
+# triggered. The third kills Bot1's Devoted Retainer: it triggers, Bot1 declines, and Indebted Samurai has no counter.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Indebted Samurai
+Memnite
+Devoted Retainer
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Devoted Retainer
+Shock
+Shock
+Shock
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Indebted Samurai.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Devoted Retainer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Devoted Retainer.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Devoted Retainer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Devoted Retainer)
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Decline
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Devoted Retainer; Memnite
+Bot2.Graveyard = Shock; Shock; Devoted Retainer; Shock
+Bot1.Battlefield.Indebted Samurai.Power = 2
+Bot1.Battlefield.Indebted Samurai.Counters.PlusOnePlusOne = (absent)

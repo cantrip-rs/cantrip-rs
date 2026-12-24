@@ -1,18 +1,8 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, rampage};
 use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("Exile", "exile the blocked creature and play it from exile this turn?", "", "Exile it", "Leave it");
-
-/// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2): the creature, one of yours, is the subject; once per
-/// creature that becomes blocked, however many creatures block it.
-fn creature_you_control_becomes_blocked(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let Event::BecameBlocked { attacker } = event else { return None };
-    if q.controller(*attacker) == asker.controller && q.chars(*attacker).is(CardType::Creature) {
-        return Fired::about(Target::Object(*attacker));
-    }
-    None
-}
 
 /// "You may exile it. You may play that card from exile this turn" (CR 611.2a): asked only while it is still the creature
 /// that became blocked (CR 400.7). Exiling it removes it from combat (CR 506.4), so it deals and takes no combat damage. A token
@@ -33,7 +23,7 @@ fn exile_it_and_play_it_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<
 pub static CARD: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::CantBlock]),
     abilities: &[triggered(
-        when_asked(EventMask::BECAME_BLOCKED, creature_you_control_becomes_blocked),
+        when_asked(EventMask::BECAME_BLOCKED, rampage::creature_you_control_becomes_blocked),
         exile_it_and_play_it_this_turn,
         "Whenever a creature you control becomes blocked, you may exile it. You may play that card from exile this turn.",
     )],

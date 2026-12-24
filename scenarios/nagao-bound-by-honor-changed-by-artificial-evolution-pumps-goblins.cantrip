@@ -1,0 +1,49 @@
+# Artificial Evolution changes Samurai to Goblin in Nagao's text and type line (CR 612.1): "Goblin creatures you control".
+# Nagao, now a Goblin, is a 4/4 and Raging Goblin a 2/2 as they attack; Devoted Retainer, still a Samurai, stays 1/1.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Nagao, Bound by Honor
+Devoted Retainer
+Raging Goblin
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Nagao, Bound by Honor.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Nagao, Bound by Honor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Samurai)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Devoted Retainer.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nagao, Bound by Honor > Bot2; Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nagao, Bound by Honor.Power = 4
+? Bot1.Battlefield.Raging Goblin.Power = 2
+? Bot1.Battlefield.Devoted Retainer.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14

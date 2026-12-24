@@ -1,0 +1,36 @@
+# Bot1 declines to pay {X}{R} when the trigger resolves, so nothing is dealt by the trigger and Flameblast's 5 flying combat damage is the
+# only damage: Bot2 goes from 20 to 15 (CR 118.12, 603.5 "may").
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Flameblast Dragon
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flameblast Dragon.Cast
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Flameblast Dragon)
+Bot1.Target(Bot2)
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

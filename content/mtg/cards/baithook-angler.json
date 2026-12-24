@@ -1,0 +1,21 @@
+{
+  "name": "Baithook Angler",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Peasant",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Disturb {1}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+  "backFace": {
+    "name": "Hook-Haunt Drifter",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Spirit",
+    "power": 1,
+    "toughness": 2,
+    "oracleText": "Flying\nIf Hook-Haunt Drifter would be put into a graveyard from anywhere, exile it instead.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

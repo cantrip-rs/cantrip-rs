@@ -1,0 +1,61 @@
+# Rust Scarab becomes blocked once however many creatures block it (CR 509.3c), so it triggers once. Bot2 controls Wild
+# Growth, an enchantment, which the Scarab destroys; the creature Aegis Turtle is refused as a target, as it is neither
+# an artifact nor an enchantment.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Rust Scarab
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Wild Growth
+Aegis Turtle
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rust Scarab.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wild Growth.Cast(Forest)
+? Bot2.Mana =
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+? Bot2.Mana =
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rust Scarab > Bot2)
+Bot2.Block(Aegis Turtle > Rust Scarab; Ornithopter > Rust Scarab)
+! Bot1.Target(Bot2.Battlefield.Aegis Turtle)
+Bot1.Target(Bot2.Battlefield.Wild Growth)
+? Stack.Count = 1
+Bot1.Accept
+? Bot2.Graveyard = Wild Growth
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Mox Emerald.Types = Artifact
+Bot2.Battlefield.Forest.Tapped = false
+Bot2.Life = 20

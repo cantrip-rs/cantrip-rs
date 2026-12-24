@@ -1,0 +1,75 @@
+# Errant, Street Artist targets a spell that wasn't cast. On turn 3 Isochron Scepter makes a copy of the exiled Lightning Bolt
+# and Bot1 casts it: a copy, but one that was cast, so Errant's ability is refused with {1}{U} in the pool. Fork then copies
+# that Bolt. Fork's copy wasn't cast, and Errant copies it: three Bolts, 20 to 11.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Errant, Street Artist
+Isochron Scepter
+Lightning Bolt
+Fork
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Variant]
+Bot1: hand 14; maximum 14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Errant, Street Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+! Bot1.Battlefield.Errant, Street Artist.Activate(Stack.Lightning Bolt)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Errant, Street Artist.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 11

@@ -1,0 +1,30 @@
+# Urabrask's Anointer enters with no permanent Bot1 controls that has an oil counter: X = 0, so its ETB deals no damage and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Urabrask's Anointer
+Mountain
+Mountain
+Mox Ruby
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Urabrask's Anointer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

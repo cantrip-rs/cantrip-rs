@@ -1,0 +1,60 @@
+# Bog Hoodlums enters and clashes on turn 1: Bot1 reveals Shock (mana value 1), Bot2 Grizzly Bears (2). Bot1 loses, so the Hoodlums
+# stay a 4/1 with no counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Bog Hoodlums
+Shock
+Island
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Plains
+Swamp
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Hoodlums.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Shock
+? Bot1.Sees.Bot2.LibraryTop = Grizzly Bears
+Bot1.Decline
+Bot2.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bog Hoodlums.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bog Hoodlums.Power = 4
+Bot1.Battlefield.Bog Hoodlums.Toughness = 1
+Bot1.Library = Shock; Island
+Bot2.Library = Plains; Swamp; Grizzly Bears

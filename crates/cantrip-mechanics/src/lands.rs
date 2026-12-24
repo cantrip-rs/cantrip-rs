@@ -928,6 +928,15 @@ pub fn return_target_land_card_from_graveyard_tapped(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "Return target land card from your graveyard to the battlefield": the target at `slot`, if it is still a legal target (CR
+/// 608.2b), put onto the battlefield untapped (CR 110.5b) under the control of the ability's controller. Erinis, Gloom Stalker and
+/// Titania, Protector of Argoth print it.
+pub fn return_target_land_card_from_graveyard(g: &mut dyn Game, item: &StackItem, slot: usize) -> Result<(), Suspend> {
+    let Some(card) = crate::targets::object(g, item, slot) else { return Ok(()) };
+    g.put_onto_battlefield(card, item.controller, false)?;
+    Ok(())
+}
+
 /// "Return all land cards from your graveyard to the battlefield tapped" (Aftermath Analyst, Lumra, Bellow of the Woods,
 /// Splendid Reclamation): every land card in `player`'s graveyard as this is done, put onto the battlefield together
 /// (CR 603.6a), tapped (CR 110.5b), under that player's control (CR 110.2a). Only that player's own graveyard is looked at.

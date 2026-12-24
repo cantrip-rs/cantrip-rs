@@ -1,0 +1,60 @@
+# Sunbird's Invocation ({5}{R}, an enchantment): "Whenever you cast a spell from your hand, reveal the top X cards of your library,
+# where X is that spell's mana value. You may cast a spell with mana value X or less from among cards revealed this way without paying
+# its mana cost. Put the rest on the bottom of your library in a random order." Turn 1 Bot1 pays for the Invocation with Black Lotus
+# (RRR), Mox Ruby, Mox Pearl and Mox Emerald. Turn 3 Bot1 casts Grizzly Bears from hand (mana value 2): the top two are an Island and
+# a second Grizzly Bears; the Bears (mana value 2, at most 2) is cast free and the Island goes to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Sunbird's Invocation
+Grizzly Bears
+Mountain
+Swamp
+Island
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sunbird's Invocation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Library.Count = 11
+Bot1.Hand = Swamp
+Bot1.Revealed = Grizzly Bears; Island

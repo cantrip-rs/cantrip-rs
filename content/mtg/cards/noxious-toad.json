@@ -1,0 +1,8 @@
+{
+  "name": "Noxious Toad",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Frog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, each opponent discards a card."
+}

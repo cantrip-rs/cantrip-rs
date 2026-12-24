@@ -1,0 +1,37 @@
+# Sylvan Basilisk is blocked by Steel Wall alone; the Wall is destroyed before damage, so the Basilisk takes nothing and survives.
+# Aegis Turtle is on the battlefield but does not block, so it is not destroyed (CR 509.3d, 603.2).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sylvan Basilisk
+Forest x20
+[Bot2 Deck]
+Island
+Mox Sapphire
+Aegis Turtle
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sylvan Basilisk.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sylvan Basilisk > Bot2)
+Bot2.Block(Steel Wall > Sylvan Basilisk)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Graveyard = Steel Wall
+Bot2.Battlefield.Aegis Turtle.Damage = 0

@@ -1,0 +1,11 @@
+{
+  "name": "Shrieking Specter",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Specter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature attacks, defending player discards a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

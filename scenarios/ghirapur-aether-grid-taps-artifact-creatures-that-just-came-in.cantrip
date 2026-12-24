@@ -1,0 +1,36 @@
+# Ghirapur Aether Grid, "Tap two untapped artifacts you control": no {T} symbol, so an artifact creature that came in this
+# turn may be tapped for it (CR 302.6). Ornithopter and Memnite are tapped for 1 damage to Bot2; then only Mox Pearl is
+# untapped and one artifact isn't enough (CR 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Ghirapur Aether Grid
+Ornithopter
+Memnite
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ghirapur Aether Grid.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ghirapur Aether Grid.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ghirapur Aether Grid.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = false

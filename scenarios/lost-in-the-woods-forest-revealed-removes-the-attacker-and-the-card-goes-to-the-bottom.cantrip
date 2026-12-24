@@ -1,0 +1,46 @@
+# Lost in the Woods: Bot2's Llanowar Elves (1/1) attacks Bot1. Bot1's top card is a Forest, so the trigger removes the Elves from
+# combat and Bot1 takes no damage (20, not 19). The revealed Forest goes to the bottom of Bot1's library, so the Island beneath it
+# (position 10) is now the top card - not the Forest back on top.
+[Bot1 Deck]
+Forest
+Black Lotus
+Forest
+Lost in the Woods
+Island x4
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lost in the Woods.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot1.Library.Top = Island
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Top = Island
+Bot1.Revealed = Forest
+Bot2.Battlefield.Llanowar Elves.Tapped = true
