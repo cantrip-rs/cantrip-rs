@@ -1,0 +1,53 @@
+# Sultai Soothsayer ({2}{B}{G}{U}, paid by five moxes on turn 1, Sapphire for U, Jet for B, Emerald for G): its enters trigger looks at the
+# top four cards (Lightning Bolt, Grizzly Bears, Memnite, Ornithopter). Bot1 takes the Lightning Bolt; the other three go to the graveyard (CR 701.20e, 400.3).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Sultai Soothsayer
+Island
+Lightning Bolt
+Grizzly Bears
+Memnite
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sultai Soothsayer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Grizzly Bears; Memnite; Ornithopter)
+
+[Expect]
+Result = InProgress
+Bot1.Looked = Lightning Bolt; Grizzly Bears; Memnite; Ornithopter
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Graveyard.Count = 3
+Bot1.Library.Top = Forest
+Bot1.Library.Count = 8
+Bot1.Battlefield.Sultai Soothsayer.Power = 2
