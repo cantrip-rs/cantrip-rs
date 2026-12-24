@@ -1,0 +1,67 @@
+# Yarok, the Desecrated has Diabolic Servitude's enters ability trigger twice: Grizzly Bears and Hill Giant are both "the creature put onto
+# the battlefield with this enchantment" (CR 607.3). Bot2 destroys it with Disenchant, and both are exiled.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Yarok, the Desecrated
+Diabolic Servitude
+Grizzly Bears
+Hill Giant
+Swamp
+Forest x10
+
+[Bot2 Deck]
+Island
+Thought Scour
+Plains
+Mox Pearl
+Disenchant
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yarok, the Desecrated.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot1)
+[T2 Bot2.Main2]
+? Bot1.Graveyard = Hill Giant; Grizzly Bears; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Diabolic Servitude.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Diabolic Servitude)
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Grizzly Bears; Hill Giant
