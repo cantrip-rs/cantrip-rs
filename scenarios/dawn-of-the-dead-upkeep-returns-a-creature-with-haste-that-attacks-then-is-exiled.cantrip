@@ -1,0 +1,79 @@
+# Dawn of the Dead (CR 603.2, 603.5, 603.7, 110.2a, 702.10). Bot1 casts it on turn 1 off Black Lotus, Mox Jet and a Swamp, holding
+# Elite Vanguard. Bot2's Wheel of Fortune on turn 2 discards Bot1's hand into its graveyard. On Bot1's upkeep (turn 4) Bot1 loses
+# 1 life and, choosing to, returns Elite Vanguard - the only creature card in its graveyard - with haste: it attacks Bot2 for 2.
+# At the beginning of the next end step (Bot1's turn 4) it is exiled.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Dawn of the Dead
+Elite Vanguard
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Wheel of Fortune
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Dawn of the Dead.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wheel of Fortune.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Graveyard.Elite Vanguard.Power = 2
+[T4 Bot1.Upkeep]
+? Bot1.Battlefield.Dawn of the Dead.Types = Enchantment
+Bot1.Triggers(lose 1 life; may return)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Elite Vanguard > Bot2)
+[T4 Bot1.Main2]
+? Bot1.Life = 19
+? Bot2.Life = 18
+? Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Upkeep]
+? Bot1.Exile.Elite Vanguard.Power = 2
+? Bot1.Battlefield.Elite Vanguard = (absent)
