@@ -1,0 +1,76 @@
+# Lord Xander, the Collector: "When Lord Xander dies, target opponent sacrifices half the nonland permanents they control of their choice,
+# rounded down." Bot1 sacrifices Xander to Village Rites. Bot2 controls five nonland permanents and a land, so it sacrifices exactly two
+# (CR 107.1a, 701.21a), creatures or not, and may not give up the land. Bot3 loses nothing, and Bot1 may not target itself.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Island
+Lord Xander, the Collector
+Village Rites
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lord Xander, the Collector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Island; Island; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Village Rites.Cast
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Island)
+! Bot2.Choose(Memnite; Mox Pearl; Mox Jet)
+Bot2.Choose(Memnite; Mox Pearl)
+
+[Expect]
+Bot2.Graveyard = Mox Pearl; Memnite
+Bot2.Battlefield = Island; Mox Jet; Mox Ruby; Ornithopter
+Bot3.Battlefield = Memnite; Ornithopter
