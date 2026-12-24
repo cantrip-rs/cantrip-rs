@@ -1,0 +1,11 @@
+{
+  "name": "Anointer of Valor",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever a creature attacks, you may pay {3}. When you do, put a +1/+1 counter on that creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
