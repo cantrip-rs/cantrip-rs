@@ -1,0 +1,41 @@
+# Grixis Battlemage (2/2): "{U}, {T}: Draw a card, then discard a card." Turn 1: Mox Jet and two Mox Rubies pay for the Battlemage ({2}{B}).
+# Turn 3: Bot1 plays an Island, taps it for {U}, and loots: the hand goes from four cards to three, the Island chosen to discard goes to the
+# graveyard, and the Battlemage is tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Grixis Battlemage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Grixis Battlemage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Grixis Battlemage.Activate(Ability: Draw a card, then discard)
+Bot1.Choose(Island)
+? Bot1.Graveyard.Count = 1
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grixis Battlemage.Tapped = true
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 3
