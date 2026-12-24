@@ -1,0 +1,6 @@
+{
+  "name": "Faith of the Devoted",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cycle or discard a card, you may pay {1}. If you do, each opponent loses 2 life and you gain 2 life."
+}
