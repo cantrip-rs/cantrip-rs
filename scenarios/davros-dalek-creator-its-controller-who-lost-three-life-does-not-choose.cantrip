@@ -33,7 +33,7 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Hand.Lightning Bolt.Cast(Bot2)
 [T3 Bot1.End]
-Bot2.Decline
+Bot2.Modes(You discard a card)
 Bot2.Choose(Island)
 
 [Expect]

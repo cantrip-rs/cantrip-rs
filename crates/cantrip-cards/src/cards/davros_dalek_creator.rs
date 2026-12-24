@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, tokens, triggers};
+use cantrip_mechanics::{effects, tokens, triggers, villainous};
 use cantrip_oracle as oracle;
 
 /// The 3/3 black Dalek artifact creature token with menace (CR 111.4, 702.111).
@@ -12,16 +12,9 @@ pub static DALEK: CardDef = CardDef {
     ..token!(Dalek)
 };
 
-/// "Faces a villainous choice - You draw a card, or that player discards a card" (CR 701.55a): the player facing it chooses, yes being
-/// that Davros's controller draws and no that they discard. Both are offered always, a discard from an empty hand too (CR 701.55b).
-static VILLAINOUS: Question = Question::new(
-    "Villainous choice",
-    "you draw a card, or that player discards a card?",
-    "Davros, Dalek Creator's villainous choice",
-    "You draw a card",
-    "That player discards a card",
-)
-.no_default();
+/// The two options of the villainous choice, as the player facing it reads them (`labels`).
+const ITS_CONTROLLER_DRAWS: u8 = 0;
+const DISCARD: u8 = 1;
 
 /// "lost 3 or more life this turn" (CR 119.3, 603.4): this opponent's life lost this turn, however much it also gained.
 fn lost_three_or_more_life_this_turn(g: &dyn Query, player: PlayerId) -> bool {
@@ -39,14 +32,16 @@ fn davros_end_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &DALEK, 1)?;
     g.end_sentence();
     let facing: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller && lost_three_or_more_life_this_turn(g, p)).collect();
-    for player in facing {
-        if effects::ask_may(g, player, item.object, Purpose::Ask(&VILLAINOUS))? {
+    let card = item.ability.card;
+    let options = [Label::Card(card, ITS_CONTROLLER_DRAWS), Label::Card(card, DISCARD)];
+    villainous::each_faces_a_choice(g, item, &facing, options, |g, player, chosen| {
+        if chosen == ITS_CONTROLLER_DRAWS {
             effects::draw(g, item, 1)?;
         } else {
             cantrip_mechanics::discard_chosen(g, player, item.object, 1)?;
         }
-    }
-    Ok(())
+        Ok(())
+    })
 }
 
 pub static CARD: CardDef = CardDef {
@@ -55,6 +50,7 @@ pub static CARD: CardDef = CardDef {
         davros_end_step,
         "At the beginning of your end step, create a 3/3 black Dalek artifact creature token with menace if an opponent lost 3 or more life this turn. Then each opponent who lost 3 or more life this turn faces a villainous choice — You draw a card, or that player discards a card.",
     )],
+    labels: &["Davros's controller draws a card", "You discard a card"],
     ..oracle::DAVROS_DALEK_CREATOR
 };
 

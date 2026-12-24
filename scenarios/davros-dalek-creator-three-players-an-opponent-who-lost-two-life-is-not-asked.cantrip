@@ -36,9 +36,9 @@ Bot2.Pass
 Bot3.Pass
 Bot1.Hand.Shock.Cast(Bot3)
 [T4 Bot1.End]
-Bot2.Accept
+Bot2.Modes(Davros's controller draws a card)
 ? Stack.Count = 0
-! Bot3.Accept
+! Bot3.Modes
 
 [Expect]
 Bot1.Battlefield = Swamp; Island; Mox Jet; Davros, Dalek Creator; Dalek Token

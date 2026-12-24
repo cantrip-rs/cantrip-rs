@@ -1,4 +1,4 @@
-# Davros, Dalek Creator: the same Lightning Bolt on turn 3 puts Bot2 at the villainous choice. Bot2 accepts ("You draw a card"), so Bot1
+# Davros, Dalek Creator: the same Lightning Bolt on turn 3 puts Bot2 at the villainous choice. Bot2 chooses that Davros's controller draws, so Bot1
 # draws the next card of its deck, a Swamp, and Bot2 keeps its hand. The Dalek token is still made.
 
 [Bot1 Deck]
@@ -29,7 +29,7 @@ Bot1.Hand.Lightning Bolt.Cast(Bot2)
 Bot1.Pass
 Bot2.Pass
 [T3 Bot1.End]
-Bot2.Accept
+Bot2.Modes(Davros's controller draws a card)
 ? Bot1.Hand.Count = 4
 ? Bot2.Hand.Count = 7
 
