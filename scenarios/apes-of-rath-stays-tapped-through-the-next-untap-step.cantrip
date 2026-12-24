@@ -1,0 +1,44 @@
+# Apes of Rath's attack trigger freezes it through its controller's next untap step (CR 502.3, 611.2a): tapped on turn 5, untapped on turn 7. Five damage goes through.
+[Bot1 Deck]
+Apes of Rath
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Plains
+Plains x20
+[Bot2 Deck]
+Elvish Mystic
+Forest
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Apes of Rath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Apes of Rath > Bot2)
+? Bot1.Battlefield.Apes of Rath.Power = 5
+? Bot1.Battlefield.Apes of Rath.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Apes of Rath.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Apes of Rath.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Apes of Rath.Tapped = false
+[Expect]
+Bot2.Life = 15
