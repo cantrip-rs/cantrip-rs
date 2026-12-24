@@ -1,0 +1,11 @@
+{
+  "name": "Soratami Mirror-Mage",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Moonfolk Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\n{3}, Return three lands you control to their owner's hand: Return target creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
