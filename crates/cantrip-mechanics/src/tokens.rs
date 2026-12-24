@@ -2413,6 +2413,16 @@ pub static WARRIOR_WHITE: CardDef = CardDef {
     ..token!(Warrior)
 };
 
+/// The 2/2 black Necron Warrior artifact creature token (CR 111.1). Biotransference makes it; the card file lists it in its
+/// `EXTRA`.
+pub static NECRON_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Necron Warrior)
+};
+
 /// A 1/1 white Warrior creature token with vigilance (CR 111). Cartouche of Solidarity, Oketra the True and Oketra's
 /// Monument create this exact token.
 pub static WARRIOR_1_1_WHITE: CardDef = CardDef {
