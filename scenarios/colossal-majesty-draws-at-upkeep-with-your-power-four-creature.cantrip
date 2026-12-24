@@ -1,0 +1,48 @@
+# Colossal Majesty with Alpine Grizzly (4/2, the power-4 edge) on Bot1's side: Bot1 casts the Grizzly on turn 1 with Black Lotus,
+# then Majesty on turn 5 with three Forests. At Bot1's upkeep on turn 7 the intervening "if" holds, so Majesty's trigger draws a card.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Alpine Grizzly
+Colossal Majesty
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Colossal Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Life = 20
+Bot1.Hand.Count = 5
