@@ -1,0 +1,54 @@
+# Verity Circle (CR 605.1a, 603.2): a tap for mana is a tap, so it counts when the creature is an opponent's. On turn 4 Bot2 taps its
+# Llanowar Elves for {G} in its own main phase. The Elves are no attacker, so Verity Circle's trigger asks Bot1, which accepts:
+# Bot1's library goes from 17 to 16. Bot1's life stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Verity Circle
+Icy Manipulator
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verity Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate(Ability: Add)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Library.Count = 16
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Life = 20
+Bot2.Battlefield.Llanowar Elves.Tapped = true
