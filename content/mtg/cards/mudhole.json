@@ -1,0 +1,6 @@
+{
+  "name": "Mudhole",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Target player exiles all land cards from their graveyard."
+}

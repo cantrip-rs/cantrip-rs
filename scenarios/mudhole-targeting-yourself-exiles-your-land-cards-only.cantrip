@@ -1,0 +1,54 @@
+# Mudhole {2}{R}, instant, targeting its own caster: "Target player exiles all land cards from their graveyard." Bot1 cracks
+# its Fabled Passage on turn 1 (a land card in its graveyard) and on turn 4 sacrifices Black Lotus for {R}{R}{R} to cast Mudhole
+# at itself. Bot1's Fabled Passage is exiled; the Black Lotus it sacrifices is a nonland card and stays in its graveyard, with
+# Mudhole after it resolves. Bot2 has a Fabled Passage and a Black Lotus in its graveyard too, from turn 2: no Mudhole targets
+# Bot2, so both stay.
+[Bot1 Deck]
+Black Lotus
+Fabled Passage
+Mudhole
+Mountain x20
+
+[Bot2 Deck]
+Fabled Passage
+Black Lotus
+Mountain x20
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Fabled Passage.Play
+Bot1.Battlefield.Fabled Passage.Activate
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Fabled Passage.Play
+Bot2.Battlefield.Fabled Passage.Activate
+Bot2.Search(Mountain)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mudhole.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+
+[Expect]
+Stack.Count = 0
+Bot1.Exile.Fabled Passage.Colors.Count = 0
+Bot1.Graveyard = Mudhole; Black Lotus
+Bot2.Graveyard = Black Lotus; Fabled Passage
