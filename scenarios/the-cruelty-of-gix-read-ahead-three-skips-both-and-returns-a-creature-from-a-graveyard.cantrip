@@ -1,0 +1,61 @@
+# The Cruelty of Gix read ahead choosing chapter III: chapters I and II are skipped, so Bot2 keeps Border Guard and Bot1 keeps its
+# life. Bot2's Shock kills Bot1's Llanowar Elves on turn 2; chapter III puts it onto the battlefield under Bot1's control, its only
+# creature card in a graveyard (CR 115.1). The Saga is sacrificed after chapter III (CR 715.4).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+The Cruelty of Gix
+Island x10
+
+[Bot2 Deck]
+Mountain
+Shock
+Border Guard
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Cruelty of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = The Cruelty of Gix
+Bot1.Life = 20
+Bot2.Graveyard = Shock
+Bot2.Hand.Count = 6

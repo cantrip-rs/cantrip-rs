@@ -1,0 +1,56 @@
+# The Cruelty of Gix read ahead choosing chapter II: chapter I is skipped, so Bot2 keeps Border Guard in hand. Chapter II searches
+# Bot1's library for any card (CR 701.23), here Mox Sapphire, puts it into hand, and Bot1 loses 3 life (CR 119.3).
+
+[Bot1 Deck]
+Forest
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+The Cruelty of Gix
+Plains
+Island
+Mox Sapphire
+Island x8
+
+[Bot2 Deck]
+Shock
+Border Guard
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Cruelty of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mox Sapphire)
+
+[Expect]
+Bot1.Hand = Plains; Island; Mox Sapphire
+Bot1.Library.Count = 8
+Bot1.Life = 17
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0

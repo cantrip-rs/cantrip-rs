@@ -1,0 +1,72 @@
+# The Cruelty of Gix read ahead choosing chapter III: chapter III targets a creature card in an OPPONENT's graveyard. Bot2 kills its own
+# Llanowar Elves with Shock on turn 4, so that Elves is the only creature card in any graveyard when chapter III goes on the stack; it
+# moves to the battlefield under Bot1's control (CR 115.1), and Shock stays in Bot2's graveyard. The Saga is sacrificed after chapter III
+# (CR 715.4).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+The Cruelty of Gix
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Shock
+Mountain
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Cruelty of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Llanowar Elves; Mox Jet; Mox Pearl; Mox Ruby; Swamp; Llanowar Elves
+Bot2.Battlefield = Forest; Mountain
+Bot2.Graveyard = Shock
+Bot1.Graveyard = The Cruelty of Gix
+Bot1.Life = 20
