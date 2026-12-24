@@ -1,0 +1,61 @@
+# Bot1 casts Duress on turn 3: Bot2 discards its Shock, but Bot1 discards nothing. Living Laser attacks, and with no card Bot1
+# discarded this turn there are no tokens (CR 608.2h): the discards of an opponent do not count.
+# Bot2 draws to eight on turn 2 and discards an Island to hand size at its cleanup, so its graveyard is the Shock (on top) and that Island.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Living Laser
+Duress
+Mountain
+Island x20
+
+[Bot2 Deck]
+Shock
+Forest x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot1.Choose(Shock)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Living Laser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Living Laser > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Shock; Island
+Bot2.Life = 16
