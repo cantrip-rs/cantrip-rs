@@ -1,0 +1,35 @@
+# Sandcrafter Mage, {2}{W} 2/2: "When this creature enters, bolster 1." Black Lotus pays {2}{W} with three white mana.
+# With no other creature, the Mage is the only creature with the least toughness, so it gets the counter without a question.
+
+[Bot1 Deck]
+Black Lotus
+Sandcrafter Mage
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sandcrafter Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sandcrafter Mage.Power = 3
+Bot1.Battlefield.Sandcrafter Mage.Toughness = 3
+Bot1.Battlefield.Sandcrafter Mage.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Black Lotus
+Turn = 3
