@@ -1,0 +1,30 @@
+# Famished Foragers' enters trigger has an intervening "if": no opponent lost life this turn, so it does not trigger and no mana
+# is added (CR 603.4, 119.3). Bot2 is at 20 when Foragers enters for {3}{R} with four Gleemox.
+
+[Bot1 Deck]
+Gleemox x4
+Famished Foragers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Famished Foragers.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Famished Foragers.Power = 4
+Bot1.Battlefield.Count = 5
