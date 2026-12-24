@@ -1,0 +1,52 @@
+# Vaevictis Asmadi, the Dire: "for each player" counts the players still in the game (CR 800.4a). Bot3 concedes on turn 2, so Bot1 chooses
+# one of its own permanents and one of Bot2's, and the ability resolves for the two of them.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Vaevictis Asmadi, the Dire
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vaevictis Asmadi, the Dire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot3.Concede
+[T3 Bot1.Main1]
+Bot1.Attack(Vaevictis Asmadi, the Dire > Bot2)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Ruby; Vaevictis Asmadi, the Dire
+Bot2.Battlefield = Ornithopter

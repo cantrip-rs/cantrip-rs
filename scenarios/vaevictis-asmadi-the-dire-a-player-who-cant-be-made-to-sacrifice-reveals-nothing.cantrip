@@ -1,0 +1,60 @@
+# Vaevictis Asmadi, the Dire: "Each player who sacrificed a permanent this way". Bot2's Tamiyo, Collector of Tales says that abilities its
+# opponents control can't cause it to sacrifice permanents (CR 101.2). Its Memnite is still a legal target, but it stays, and Bot2's
+# Ornithopter stays on top of its library. Bot1 sacrifices its Mox Jet and puts its revealed Forest onto the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Vaevictis Asmadi, the Dire
+Swamp
+Swamp
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Tamiyo, Collector of Tales
+Memnite
+Island x3
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vaevictis Asmadi, the Dire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Tamiyo, Collector of Tales.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Vaevictis Asmadi, the Dire > Bot2)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Emerald; Mox Ruby; Vaevictis Asmadi, the Dire
+Bot2.Battlefield = Memnite; Mox Emerald; Tamiyo, Collector of Tales
+Bot2.Revealed = (absent)
+Bot2.Library.Count = 21
