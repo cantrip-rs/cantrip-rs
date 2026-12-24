@@ -1,0 +1,30 @@
+# Zuko, Seeking Honor: the first-strike trigger is for noncreature spells only (CR 603.2). Bot1 casts Gravecrawler, a creature,
+# on turn 1 after Zuko is on the battlefield, so Zuko keeps no first strike.
+
+[Bot1 Deck]
+Black Lotus
+Zuko, Seeking Honor
+Gravecrawler
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zuko, Seeking Honor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Zuko, Seeking Honor.Keywords = (absent)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Zuko, Seeking Honor.Keywords = (absent)
