@@ -500,6 +500,26 @@ pub static DJINN_MONK: CardDef = CardDef {
     ..token!(Djinn Monk)
 };
 
+/// The 2/2 blue Drake creature token with flying (CR 111.4, 702.9). Drake Hatcher and Drake Haven make it.
+pub static DRAKE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Drake)
+};
+
+/// The 3/3 blue Illusion Villain creature token (CR 111.4). Mysterio, Master of Illusion and Mysterio's Mirage make it.
+pub static ILLUSION_VILLAIN: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Illusion Villain)
+};
+
 /// A 2/2 white Knight creature token (CR 111.4). Battle Menu and Dion, Bahamut's Dominant make it.
 pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -577,6 +597,13 @@ pub static FIREBENDING_SOLDIER: CardDef = CardDef {
     text: "Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)",
     ..token!(Soldier)
 };
+
+/// "Create a 2/2 red Soldier creature token with firebending 1." (CR 111.1) as an effect: one `FIREBENDING_SOLDIER` under `item`'s
+/// controller, the card file listing it in its `EXTRA`. Cruel Administrator, Firebender Ascension and Fire Nation Occupation print it.
+pub fn create_a_firebending_soldier(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &FIREBENDING_SOLDIER, 1)?;
+    Ok(())
+}
 
 /// A 1/1 red Monk creature token with prowess. Crescent Island Temple and Jaya, Fiery Negotiator make it.
 pub static RED_MONK: CardDef = CardDef {
@@ -1574,6 +1601,13 @@ pub static ANGEL: CardDef = CardDef {
     ..token!(Angel)
 };
 
+/// "Create a 4/4 white Angel creature token with flying and vigilance." (CR 111.1) as an effect: one `ANGEL` under `item`'s controller, the
+/// card file listing it in its `EXTRA`. Resplendent Angel and Historian's Boon print it.
+pub fn create_an_angel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ANGEL, 1)?;
+    Ok(())
+}
+
 /// The 4/4 white Angel creature token with flying (CR 111.4), no vigilance: it shares its name with [`ANGEL`]. Ob Nixilis, the
 /// Ascended and Court of Grace make it.
 pub static WHITE_FLYING_ANGEL: CardDef = CardDef {
@@ -1584,6 +1618,13 @@ pub static WHITE_FLYING_ANGEL: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Flying]),
     ..token!(Angel)
 };
+
+/// "Create a 4/4 white Angel creature token with flying." (CR 111.1) as an effect: one `WHITE_FLYING_ANGEL` under `item`'s controller,
+/// the card file listing it in its `EXTRA`. Sigil of the Empty Throne and Angelic Accord print it.
+pub fn create_a_white_flying_angel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WHITE_FLYING_ANGEL, 1)?;
+    Ok(())
+}
 
 /// The 2/1 green Spider creature token with reach. Spiders-Man, Heroic Horde and Peter Parker make it.
 pub static SPIDER: CardDef = CardDef {
@@ -1754,6 +1795,18 @@ pub fn create_a_vampire_2_2_with_flying(g: &mut dyn Game, item: &StackItem) -> R
     create(g, item.controller, &VAMPIRE_FLYING_2_2, 1)?;
     Ok(())
 }
+
+/// The 4/3 white and black Vampire Demon creature token with flying (CR 111.4). Vito, Fanatic of Aclazotz, Canonized in Blood and
+/// Promise of Aclazotz make it.
+pub static VAMPIRE_DEMON: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Black).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Vampire Demon)
+};
 
 /// A 1/2 white Moogle creature token with lifelink (CR 111). Moogles' Valor and Mog, Moogle Warrior create this exact token.
 pub static MOOGLE_1_2_LIFELINK: CardDef = CardDef {

@@ -20,12 +20,6 @@ fn destroy_tapped_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
-/// "Create a 4/4 white Angel creature token with flying."
-fn create_angel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::WHITE_FLYING_ANGEL, 1)?;
-    Ok(())
-}
-
 pub static EXTRA: &[&CardDef] = &[&tokens::WHITE_FLYING_ANGEL];
 
 pub static CARD: CardDef = CardDef {
@@ -37,7 +31,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             EACH_END_STEP,
-            create_angel,
+            tokens::create_a_white_flying_angel,
             "At the beginning of each end step, if you gained life this turn, create a 4/4 white Angel creature token with flying.",
         )
         .condition(history::you_gained_life_this_turn),
