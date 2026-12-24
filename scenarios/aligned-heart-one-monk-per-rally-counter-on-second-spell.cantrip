@@ -1,0 +1,39 @@
+# Aligned Heart ({2}{W}): "Flurry — Whenever you cast your second spell each turn, put a rally counter on this enchantment. Then
+# create a 1/1 white Monk creature token with prowess for each rally counter on it." Bot1 casts the Heart on turn 1 with Moxen
+# (those casts are spells but the Heart is not yet out). On turn 3 Bot1 casts Mox Ruby (first spell) and Mox Emerald (second spell):
+# one rally counter, one Monk (CR 603.2, 122.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Aligned Heart
+Mox Ruby
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aligned Heart.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Bot1.Battlefield.Monk Token.Token = true
+Bot1.Battlefield.Monk Token.Power = 1
