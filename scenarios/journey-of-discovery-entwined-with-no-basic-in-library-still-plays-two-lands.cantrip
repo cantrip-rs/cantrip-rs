@@ -1,0 +1,45 @@
+# Journey of Discovery entwined, with no basic land card left in the library: the search finds nothing and does nothing (CR 701.23b), and
+# the second mode still lets Bot1 play two additional lands (CR 608.2c, 702.42b). Grizzly Bears fill the library, so no basic land can be
+# found. Black Lotus is sacrificed for mana, so the graveyard holds it and the spell: 2. Hand 4 after the cast, then two Islands played: 2
+# at the end. Library 20 -> 12.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Journey of Discovery
+Black Lotus
+Island x4
+Grizzly Bears x12
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Journey of Discovery.Cast
+Bot1.Modes(Entwine {2}{G})
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 2

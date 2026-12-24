@@ -1,0 +1,6 @@
+{
+  "name": "Journey of Discovery",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\n• You may play up to two additional lands this turn.\nEntwine {2}{G} (Choose both if you pay the entwine cost.)"
+}
