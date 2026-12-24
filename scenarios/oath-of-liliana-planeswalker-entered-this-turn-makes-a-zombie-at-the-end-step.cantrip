@@ -1,0 +1,65 @@
+# Oath of Liliana ({2}{B}): "When Oath of Liliana enters, each opponent sacrifices a creature of their choice." and "At the beginning
+# of each end step, if a planeswalker entered the battlefield under your control this turn, create a 2/2 black Zombie creature
+# token." Turn 1 Bot1 casts four Moxen (they stay out); Bot2 casts a Memnite on turn 2. On turn 3 Bot1 casts Oath of Liliana with
+# Mox Jet, Mox Ruby and Mox Emerald: Bot2's Memnite is its only creature and is sacrificed. Then Bot1 casts Gideon of the Trials
+# ({1}{W}{W}, a planeswalker) with Mox Pearl, Mox Pearl and Island. At the beginning of Bot1's turn-3 end step the condition holds
+# (a planeswalker entered under Bot1's control this turn), so Bot1 gets one 2/2 Zombie (CR 603.4, 603.6a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Pearl
+Oath of Liliana
+Gideon of the Trials
+Mox Emerald
+Island
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Oath of Liliana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gideon of the Trials.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Gideon of the Trials.Types = Planeswalker
+Bot1.Battlefield.Zombie Token.Token = true
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
