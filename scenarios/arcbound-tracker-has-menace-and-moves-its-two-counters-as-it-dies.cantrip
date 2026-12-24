@@ -1,0 +1,52 @@
+# Arcbound Tracker, a 0/0 with modular 2, attacks as a 2/2 with menace: Memnite alone can't block it, Memnite and Phyrexian Walker together can. On turn 4 Bot2's Terminate destroys it, and Bot1 puts its two
+# counters on Ornithopter, not on one of Bot2's artifact creatures.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Arcbound Tracker
+Mountain x12
+
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Memnite
+Phyrexian Walker
+Terminate
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Tracker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arcbound Tracker > Bot2)
+! Bot2.Block(Memnite > Arcbound Tracker)
+Bot2.Block(Memnite > Arcbound Tracker; Phyrexian Walker > Arcbound Tracker)
+[T4 Bot2.Main1]
+? Bot2.Life = 20
+? Bot1.Battlefield.Arcbound Tracker.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Arcbound Tracker)
+Bot1.Target(Ornithopter)
+Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Arcbound Tracker
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 2
