@@ -1,0 +1,66 @@
+# Dawnbringer Cleric's Dispel Magic mode is chosen on turn 5 with two enchantments in play (Bot1's Airbender Ascension and Bot2's): it refuses a Plains (not an enchantment), then destroys Bot2's Ascension, which goes to Bot2's graveyard (CR 701.8, 603.3d). Bot1's Ascension stays, and its quest trigger from Dawnbringer entering resolves too.
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Dawnbringer Cleric
+Airbender Ascension
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Plains
+Plains
+Airbender Ascension
+Mountain x4
+Mountain x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Airbender Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Airbender Ascension.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dawnbringer Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Airbender Ascension)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Airbender Ascension
+Bot1.Life = 20
