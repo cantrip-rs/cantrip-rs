@@ -1,0 +1,43 @@
+# Mind Grind {X}{U}{B}: "Each opponent reveals cards from the top of their library until they reveal X land cards, then puts all cards
+# revealed this way into their graveyard. X can't be 0" (CR 107.3a). X = 0 is refused with {U}{B} and more to pay it. With X = 2, Bot2
+# puts Shock, Forest, Grizzly Bears and Plains into its graveyard and keeps Swamp on top; Bot3's library holds one land, so all three of
+# its cards go. Bot1 and its library are no part of it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mind Grind
+Island x20
+
+[Bot2 Deck]
+Island x7
+Shock
+Forest
+Grizzly Bears
+Plains
+Swamp
+Island x5
+
+[Bot3 Deck]
+Island x7
+Grizzly Bears
+Mountain
+Shock
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mind Grind.Cast(X: 2)
+! Bot1.Hand.Mind Grind.Cast(X: 0)
+Bot1.Choose(Confirm X)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Plains; Forest; Grizzly Bears; Shock
+Bot2.Library.Top = Swamp
+Bot3.Graveyard = Mountain; Shock; Grizzly Bears
+Bot3.Library.Count = 0
+Bot1.Graveyard = Mind Grind; Black Lotus
+Bot1.Library.Count = 15
