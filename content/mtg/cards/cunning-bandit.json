@@ -1,0 +1,15 @@
+{
+  "name": "Cunning Bandit",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\nAt the beginning of the end step, if there are two or more ki counters on this creature, you may flip it.",
+  "flip": {
+    "name": "Azamuki, Treachery Incarnate",
+    "type": "Legendary Creature — Spirit",
+    "power": 5,
+    "toughness": 2,
+    "oracleText": "Remove a ki counter from Azamuki: Gain control of target creature until end of turn."
+  }
+}
