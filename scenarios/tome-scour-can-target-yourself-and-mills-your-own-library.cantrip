@@ -1,0 +1,30 @@
+# Tome Scour's target is any player: here Bot1 targets itself. Bot1's library of 13 loses its top five to its graveyard
+# (CR 701.17a) and leaves 8; the spell itself goes to Bot1's graveyard after it resolves. Bot2's library stays at 13.
+
+[Bot1 Deck]
+Island x2
+Tome Scour
+Island x17
+
+[Bot2 Deck]
+Island x8
+Mountain
+Swamp
+Forest
+Plains x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 6
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0

@@ -1,0 +1,30 @@
+# Tome Scour: "Target player mills five cards." Cast on Bot2 on turn 1 (Bot1 plays first and does not draw): the top five of
+# Bot2's library go to its graveyard (CR 701.17a), 13 - 5 = 8 left. Bot1's own library is untouched (20 - 7 = 13).
+
+[Bot1 Deck]
+Island x2
+Tome Scour
+Island x17
+
+[Bot2 Deck]
+Island x8
+Mountain
+Swamp
+Forest
+Plains x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Library.Count = 8
+Bot2.Graveyard.Count = 5
+Bot1.Library.Count = 13
+Bot1.Graveyard = Tome Scour
