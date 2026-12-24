@@ -1,0 +1,8 @@
+{
+  "name": "Thistledown Duo",
+  "manaCost": "{2}{W/U}",
+  "type": "Creature — Kithkin Soldier Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a white spell, this creature gets +1/+1 until end of turn.\nWhenever you cast a blue spell, this creature gains flying until end of turn."
+}

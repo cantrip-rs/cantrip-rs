@@ -1,0 +1,46 @@
+# Thistledown Duo (2/2, {2}{W/U}): "Whenever you cast a blue spell, this creature gains flying until end of turn." Turn 5: the Duo is cast
+# with Plains, Island and Forest. Turn 7: Coral Eel ({1}{U}, blue) is cast with Island and Forest; the Duo has flying and stays 2/2.
+
+[Bot1 Deck]
+Plains
+Island
+Thistledown Duo
+Forest
+Coral Eel
+Forest
+Forest
+Forest x30
+
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thistledown Duo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thistledown Duo.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Coral Eel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thistledown Duo.Power = 2
+? Bot1.Battlefield.Thistledown Duo.Keywords = Flying
+
+[Expect]
+Result = InProgress
+Turn = 7
+Bot1.Battlefield.Thistledown Duo.Keywords = Flying
