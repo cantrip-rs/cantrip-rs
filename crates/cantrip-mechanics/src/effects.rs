@@ -1807,7 +1807,8 @@ pub fn draw_for_each_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: 
 
 /// "Put a `KIND` counter on [this permanent], then draw a card for each `KIND` counter on it" (CR 122.1, 121.1, 608.2c): the counters
 /// are counted after the new one is put, so the first time draws one card. A source that has left the battlefield gets no counter
-/// and is counted as it last existed there (CR 608.2h). The One Ring (burden) and Insight Engine (charge) print it.
+/// and is counted as it last existed there (CR 608.2h). The One Ring (burden), Insight Engine (charge) and Mind
+/// Unbound (lore) print it.
 pub fn put_a_counter_on_this_then_draw_for_each<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     counters_on_self::<KIND, 1>(g, item)?;
     draw_for_each_counter_on_this::<KIND>(g, item)
