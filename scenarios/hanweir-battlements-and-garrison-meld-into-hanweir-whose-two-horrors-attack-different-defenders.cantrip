@@ -1,0 +1,87 @@
+# Hanweir Battlements: "{3}{R}{R}, {T}: If you both own and control this land and a creature named Hanweir Garrison, exile them,
+# then meld them into Hanweir, the Writhing Township." Five mana with a single red does not pay for it. The land and the
+# creature become one 7/4 legendary Eldrazi Ooze, no land (CR 713.5c), with trample and haste and mana value 3, Garrison's alone
+# (CR 202.3c). It attacks at once, and its trigger creates two 3/2 colorless Eldrazi Horrors tapped and attacking, which may
+# attack different defenders (the ruling, CR 508.4): one attacks Bot2, one Liliana of the Veil (3 loyalty), who dies. Bot2 takes
+# 7 + 3.
+
+[Bot1 Deck]
+Hanweir Battlements
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Hanweir Garrison
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Hanweir Battlements.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hanweir Battlements.Activate(Ability: Add)
+? Bot1.Mana = {R}{C}
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hanweir Garrison.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Hanweir Battlements.Activate(Ability: If you both own; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Hanweir Battlements.Activate(Ability: If you both own)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hanweir, the Writhing Township; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+? Exile =
+? Bot1.Battlefield.Hanweir, the Writhing Township.Power = 7
+? Bot1.Battlefield.Hanweir, the Writhing Township.Toughness = 4
+? Bot1.Battlefield.Hanweir, the Writhing Township.ManaValue = 3
+? Bot1.Battlefield.Hanweir, the Writhing Township.Types = Creature
+? Bot1.Battlefield.Hanweir, the Writhing Township.Subtypes = Eldrazi; Ooze
+? Bot1.Battlefield.Hanweir, the Writhing Township.Supertypes = Legendary
+? Bot1.Battlefield.Hanweir, the Writhing Township.Colors = (absent)
+? Bot1.Battlefield.Hanweir, the Writhing Township.Keywords = Haste; Trample
+? Bot1.Battlefield.Hanweir, the Writhing Township.Tapped = false
+Bot1.Attack(Hanweir, the Writhing Township > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Liliana of the Veil)
+? Bot1.Battlefield.Eldrazi Horror Token#1.Tapped = true
+? Bot1.Battlefield.Eldrazi Horror Token#2.Tapped = true
+? Bot1.Battlefield.Eldrazi Horror Token#1.Power = 3
+? Bot1.Battlefield.Eldrazi Horror Token#1.Toughness = 2
+? Bot1.Battlefield.Eldrazi Horror Token#1.Colors = (absent)
+? Bot1.Battlefield.Eldrazi Horror Token#1.Subtypes = Eldrazi; Horror
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot2.Battlefield =
+Bot2.Graveyard = Liliana of the Veil; Black Lotus
+Bot1.Battlefield.Count = 8
