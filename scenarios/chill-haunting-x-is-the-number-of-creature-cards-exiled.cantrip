@@ -1,0 +1,48 @@
+# Chill Haunting {1}{B}: "As an additional cost to cast this spell, exile X creature cards from your graveyard. Target creature gets
+# -X/-X until end of turn." Buried Alive puts three creature cards into Bot1's graveyard beside itself and Black Lotus, which are no
+# creature cards: X = 4 can't be paid with the mana for the spell there, and X = 2 can. The 0/4 Steel Wall is a -2/2, and on the next turn a 0/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Swamp
+Steel Wall
+Buried Alive
+Chill Haunting
+Grizzly Bears
+Memnite
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Steel Wall.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears; Memnite; Elite Vanguard)
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Chill Haunting.Cast(Bot1.Battlefield.Steel Wall; X: 2)
+! Bot1.Hand.Chill Haunting.Cast(Bot1.Battlefield.Steel Wall; X: 4)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Grizzly Bears; Memnite)
+[T2 Bot2.End]
+? Bot1.Battlefield.Steel Wall.Power = -2
+? Bot1.Battlefield.Steel Wall.Toughness = 2
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Power = 0
+Bot1.Battlefield.Steel Wall.Toughness = 4
+Exile = Grizzly Bears; Memnite
+Bot1.Graveyard = Chill Haunting; Buried Alive; Elite Vanguard; Black Lotus
