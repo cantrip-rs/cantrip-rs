@@ -1,0 +1,66 @@
+# Black Widow, Intel Expert (3/3 first strike): first strike (CR 702.7b) is shown here. On turn 3 Bot2 blocks with Hill Giant (3/3,
+# cast on turn 2 from Black Lotus (red) and Mountain). The Widow's 3 first-strike damage kills the Giant in the first-strike step, so the
+# Giant deals no damage back and the Widow keeps 0 damage. Damage went to a creature, not an opponent (CR 510.1c), so there is no
+# trigger: Bot2 stays at 20 and nobody draws. Bot2 ends with Lotus and Giant in the graveyard, 5 cards in hand.
+# Hand: Bot1 7 - 3 Moxen - Widow = 3, turn-3 draw Island = 4. Bot2: 7 - Lotus - Mountain - Giant + turn-2 draw = 5 (no draw on turn 3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Black Widow, Intel Expert
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Widow, Intel Expert.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Black Widow, Intel Expert > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Hill Giant > Black Widow, Intel Expert)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Hand.Count = 4
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Black Widow, Intel Expert.Damage = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2

@@ -1,0 +1,50 @@
+# Black Widow, Intel Expert ({2}{W} 3/3 first strike): "Whenever Black Widow deals combat damage to an opponent, you and that
+# player each draw two cards" (CR 510.2, 603.2, 121.1, 121.2c). Cast on turn 1 with the three Moxen (Pearl pays {W}, Ruby and Sapphire
+# the generic), attacks on turn 3 and Bot2 has no creature, so the 3 first-strike damage goes to Bot2 (CR 510.1c). Both players draw
+# two: Bot1 from 4 to 6 and Bot2 from 7 to 9 (Bot2 has 7 cards on turn 3 with nothing played). Bot2 goes 20 to 17.
+# Hand: 7 - 3 Moxen - Widow = 3 (Plains, Swamp, Mountain); turn-3 draw Island = 4; plus two = 6.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Black Widow, Intel Expert
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Widow, Intel Expert.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+? Bot2.Life = 20
+? Bot2.Hand.Count = 7
+Bot1.Attack(Black Widow, Intel Expert > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 9
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 9

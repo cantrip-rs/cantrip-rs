@@ -1,0 +1,11 @@
+{
+  "name": "Black Widow, Intel Expert",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Spy Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nWhenever Black Widow deals combat damage to an opponent, you and that player each draw two cards.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
