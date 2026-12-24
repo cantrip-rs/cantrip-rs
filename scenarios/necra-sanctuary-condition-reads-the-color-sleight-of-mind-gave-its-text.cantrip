@@ -1,0 +1,43 @@
+# Necra Sanctuary: the "if you control a green or white permanent" of a Sanctuary whose "white" Sleight of Mind changed to "blue" (CR
+# 612.2) is true for Merfolk of the Pearl Trident (blue) alone. On turn 4 it triggers and Bot2 loses 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Necra Sanctuary
+Island
+Mox Sapphire
+Merfolk of the Pearl Trident
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necra Sanctuary.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T1 Bot1.Main2]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Necra Sanctuary)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+[T4 Bot1.Upkeep]
+Bot1.Target(Bot2)
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 20
+Stack.Count = 0

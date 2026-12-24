@@ -1,0 +1,67 @@
+# Necra Sanctuary: "At the beginning of your upkeep, if you control a green or white permanent, target player loses 1 life. If you
+# control a green permanent and a white permanent, that player loses 3 life instead."
+# Bot1 plays Forest and casts Llanowar Elves (green) on turn 1, then casts Necra Sanctuary with Black Lotus (BBB, exact, empty after).
+# Turn 4 upkeep: Bot1 controls only a green permanent, so Bot2 loses 1 (20 to 19). Turn 4 Bot1 plays Plains and casts Savannah Lions (white).
+# Turn 7 upkeep: Bot1 controls a green and a white permanent, so Bot2 loses 3 (19 to 16), not 4.
+
+[Bot1 Deck]
+Forest
+Plains
+Llanowar Elves
+Savannah Lions
+Black Lotus
+Necra Sanctuary
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necra Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T4 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 16
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 20
+Stack.Count = 0
