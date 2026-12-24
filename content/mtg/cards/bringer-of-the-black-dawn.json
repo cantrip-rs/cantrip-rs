@@ -1,0 +1,11 @@
+{
+  "name": "Bringer of the Black Dawn",
+  "manaCost": "{7}{B}{B}",
+  "type": "Creature — Bringer",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost.\nTrample\nAt the beginning of your upkeep, you may pay 2 life. If you do, search your library for a card, then shuffle and put that card on top.",
+  "keywords": [
+    "Trample"
+  ]
+}

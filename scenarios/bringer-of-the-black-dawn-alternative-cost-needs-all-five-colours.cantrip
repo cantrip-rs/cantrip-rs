@@ -1,0 +1,26 @@
+# Six mana without a green one pays neither {W}{U}{B}{R}{G} nor {7}{B}{B} (CR 118.9): both casts are refused.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bringer of the Black Dawn
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+! Bot1.Hand.Bringer of the Black Dawn.Cast(Ability: {W}{U}{B}{R}{G}; Mana: short)
+! Bot1.Hand.Bringer of the Black Dawn.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Hand = Bringer of the Black Dawn
