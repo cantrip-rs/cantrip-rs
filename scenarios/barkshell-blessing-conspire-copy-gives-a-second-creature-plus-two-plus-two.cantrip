@@ -1,0 +1,74 @@
+# Barkshell Blessing {G/W} with conspire paid (CR 702.78a): Bot1 taps its two green creatures, Grizzly Bears and Balduvian Bears, which
+# share green with the spell. The original targets Grizzly Bears; the copy is made (CR 707.10c) and Bot1 retargets it to Balduvian Bears.
+# Both creatures get +2/+2 until end of turn (CR 611.2a). Both stay tapped until Bot1's next untap step, and both are 2/2 again on turn 4.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Balduvian Bears
+Barkshell Blessing
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Barkshell Blessing.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Modes(Conspire:)
+Bot1.Choose(Grizzly Bears; Balduvian Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Balduvian Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Balduvian Bears.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Balduvian Bears.Power = 4
+? Bot1.Battlefield.Balduvian Bears.Toughness = 4
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Balduvian Bears.Power = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Balduvian Bears; Forest; Grizzly Bears; Mox Emerald; Plains
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Balduvian Bears.Tapped = true
+Bot1.Battlefield.Balduvian Bears.Power = 2
+Bot1.Graveyard = Barkshell Blessing
+Bot1.Hand = Forest; Plains
+Bot2.Battlefield = Island
+Bot1.Life = 20
