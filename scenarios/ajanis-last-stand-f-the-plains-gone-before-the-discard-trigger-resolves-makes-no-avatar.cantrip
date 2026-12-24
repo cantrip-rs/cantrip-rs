@@ -1,0 +1,37 @@
+# Ajani's Last Stand: "if you control a Plains" is asked again as the trigger resolves (CR 603.4). Bot2's Duress discards it while Bot1 has
+# a Plains, so it triggers; Bot2 answers with Strip Mine on the Plains, and there is no Avatar.
+
+[Bot1 Deck]
+Plains
+Ajani's Last Stand
+Forest x18
+
+[Bot2 Deck]
+Mox Jet
+Duress
+Strip Mine
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ajani's Last Stand)
+? Stack.Count = 1
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Plains; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Plains; Ajani's Last Stand
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Count = 0
