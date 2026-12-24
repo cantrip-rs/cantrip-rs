@@ -1,0 +1,38 @@
+# Gravestorm: Bot2's graveyard is empty, so it cannot exile a card and is not asked. Bot1, the controller, is asked whether it may
+# draw a card, accepts, and draws one card on top of its draw step (CR 608.2d, 118.12).
+
+[Bot1 Deck]
+Black Lotus
+Gravestorm
+Swamp x3
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gravestorm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 7
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 7
+Bot1.Life = 20
+Bot2.Life = 20

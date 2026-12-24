@@ -1,0 +1,46 @@
+# Gravestorm: "target opponent may exile a card from their graveyard. If that player doesn't, you may draw a card." Bot2 has its
+# Lightning Bolt in its graveyard and declines to exile it, so Bot1 is asked whether it may draw, and accepts: Bot1 draws one card
+# on top of its draw step, and the Bolt stays in Bot2's graveyard (CR 608.2d, 118.12).
+
+[Bot1 Deck]
+Black Lotus
+Gravestorm
+Swamp x3
+Island x2
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gravestorm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 7
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 7
+Bot2.Graveyard = Lightning Bolt
+Bot1.Life = 17
+Bot2.Life = 20
