@@ -1,0 +1,8 @@
+{
+  "name": "Merrow Bonegnawer",
+  "manaCost": "{B}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target player exiles a card from their graveyard.\nWhenever you cast a black spell, you may untap this creature."
+}
