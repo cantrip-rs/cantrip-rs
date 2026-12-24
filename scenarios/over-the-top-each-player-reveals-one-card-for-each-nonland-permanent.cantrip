@@ -1,0 +1,60 @@
+# Over the Top {5}{R}{R}: "Each player reveals a number of cards from the top of their library equal to the number of nonland permanents
+# they control, puts all permanent cards they revealed this way onto the battlefield, and puts the rest into their graveyard." Bot1
+# controls Memnite, Ornithopter and lands, so two cards: Soul Warden and Lightning Bolt. Bot2 controls Memnite and an Island, so one:
+# Soul Warden. Bot3 controls an Island alone and reveals nothing. The two Soul Wardens enter at once, so each sees the other (CR 603.6a)
+# and Bot1 and Bot2 gain 1 life each.
+
+[Bot1 Deck]
+Over the Top
+Black Lotus x2
+Mountain x2
+Memnite
+Ornithopter
+Island x2
+Soul Warden
+Lightning Bolt
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x7
+Soul Warden
+Grizzly Bears
+Island x10
+
+[Bot3 Deck]
+Island x8
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Over the Top.Cast
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Memnite; Ornithopter; Soul Warden
+Bot1.Graveyard = Over the Top; Lightning Bolt; Black Lotus; Black Lotus
+Bot1.Library.Top = Grizzly Bears
+Bot1.Life = 21
+Bot2.Battlefield = Island; Memnite; Soul Warden
+Bot2.Graveyard.Count = 0
+Bot2.Library.Top = Grizzly Bears
+Bot2.Life = 21
+Bot3.Battlefield = Island
+Bot3.Library.Top = Grizzly Bears
