@@ -1,0 +1,44 @@
+# Burdened Aerialist: "Whenever you sacrifice a token" (CR 109.5, 701.21a). Each player controls an Aerialist and its Treasure. When Bot2
+# sacrifices its Treasure for mana on turn 4, Bot2's Aerialist gains flying and Bot1's does not.
+
+[Bot1 Deck]
+Black Lotus
+Burdened Aerialist
+Island x26
+
+[Bot2 Deck]
+Black Lotus
+Burdened Aerialist
+Island x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Burdened Aerialist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Burdened Aerialist.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Treasure Token.Activate(Color: Blue)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Burdened Aerialist.Keywords = Flying
+? Bot1.Battlefield.Burdened Aerialist.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Burdened Aerialist.Keywords = (absent)
