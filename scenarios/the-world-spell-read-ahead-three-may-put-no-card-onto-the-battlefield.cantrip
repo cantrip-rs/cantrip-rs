@@ -1,0 +1,36 @@
+# The World Spell read ahead choosing chapter III: "up to two" may be none (CR 107.1c). Bot1 keeps its Ornithopter in hand, and
+# the Saga is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+The World Spell
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The World Spell.Cast
+Bot1.Number(3)
+Bot1.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Ornithopter
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby; Mox Jet
+Bot1.Graveyard = The World Spell; Black Lotus

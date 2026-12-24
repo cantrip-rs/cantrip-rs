@@ -1,0 +1,64 @@
+# The World Spell read ahead choosing chapter I (CR 715.3b): it costs seven, paid by two Forests and five Moxen. Bot1 draws Mox
+# Sapphire on turn 3 and casts it, so the top seven of the library are Llanowar Elves, The Cruelty of Gix (a Saga, not offered)
+# and five Islands. Bot1 can't take two cards, only "a" card: it takes the Elves into hand, and the six others go to the bottom (CR 701.20a).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+The World Spell
+Mox Sapphire
+Llanowar Elves
+The Cruelty of Gix
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The World Spell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(The Cruelty of Gix)
+! Bot1.Choose(Llanowar Elves; Island)
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Bot1.Hand = Llanowar Elves
+Bot1.Library.Count = 9
+Bot1.Battlefield.The World Spell.Counters.Lore = 1
