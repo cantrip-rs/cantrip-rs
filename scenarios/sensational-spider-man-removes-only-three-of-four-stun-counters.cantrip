@@ -1,0 +1,78 @@
+# Sensational Spider-Man: "tap target creature defending player controls and put a stun counter on it. Then you may
+# remove up to three stun counters from among all permanents. Draw cards equal to the number of stun counters removed
+# this way." T'Pol puts two stun counters on Savannah Lions on turn 3, one comes off as Bot2 untaps on turn 4 (CR
+# 122.1d), a second T'Pol adds two on turn 5, and the attack a fourth. Three are removed and no fourth is offered: one
+# is left, and Bot1 draws three (library 11 -> 8).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Jet
+Sensational Spider-Man
+T'Pol, Vulcan Representative x2
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sensational Spider-Man.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.T'Pol, Vulcan Representative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Savannah Lions.Counters.Stun = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.T'Pol, Vulcan Representative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Counters.Stun = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sensational Spider-Man > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Counters.Stun = 4
+Bot1.Choose(Savannah Lions)
+Bot1.Choose(Savannah Lions)
+Bot1.Choose(Savannah Lions)
+! Bot1.Choose
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Counters.Stun = 1
+Bot1.Library.Count = 8
+Bot2.Life = 17

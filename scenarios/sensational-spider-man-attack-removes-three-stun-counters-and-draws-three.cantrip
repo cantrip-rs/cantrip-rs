@@ -1,0 +1,73 @@
+# Sensational Spider-Man {1}{W}{U} 3/3: "Whenever Sensational Spider-Man attacks, tap target creature defending player controls and put a
+# stun counter on it. Then you may remove up to three stun counters from among all permanents. Draw cards equal to the number of stun
+# counters removed this way." (CR 122.1, 608.2c). Turn 5: T'Pol, Vulcan Representative enters and puts two stun counters on Bot2's
+# Savannah Lions. Spider-Man's attack adds a third, and all three come off: Bot1 draws three (library 13 -> 12 on turn 3 -> 11 on turn 5
+# -> 8). Spider-Man deals 3 (Bot2 life 17).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Sensational Spider-Man
+T'Pol, Vulcan Representative
+Island x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sensational Spider-Man.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.T'Pol, Vulcan Representative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sensational Spider-Man > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Hand.Count = 5
+Bot2.Battlefield.Savannah Lions.Counters.Stun = (absent)
+Bot2.Life = 17
