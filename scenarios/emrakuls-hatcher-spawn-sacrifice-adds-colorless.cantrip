@@ -1,0 +1,36 @@
+# Emrakul's Hatcher's Spawns "Sacrifice this token: Add {C}." (CR 605.1a, 111.4): the first Spawn, made by the Hatcher's trigger,
+# is sacrificed for {C}, which stays in the pool until the step ends. The Hatcher's trigger made three; two remain.
+
+[Bot1 Deck]
+Gleemox x6
+Emrakul's Hatcher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Emrakul's Hatcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Eldrazi Spawn Token#1.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Eldrazi Spawn Token#2.Toughness = 1
