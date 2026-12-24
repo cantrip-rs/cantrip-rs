@@ -500,6 +500,13 @@ pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     ..token!(Knight)
 };
 
+/// "Create a 2/2 white Knight creature token with vigilance." (CR 111.1, 702.20): one `KNIGHT` under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Gallant Cavalry, Valorous Steed and Basri's Lieutenant print it.
+pub fn create_a_knight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &KNIGHT, 1)?;
+    Ok(())
+}
+
 /// A 2/2 white Knight creature token with vigilance (CR 111.4). Doom Foretold, Gallant Cavalry, Hopeful Vigil, Valorous Steed and
 /// Banish into Fable make it.
 pub static KNIGHT: CardDef = CardDef {
@@ -772,6 +779,17 @@ fn transform_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.transform_by(item.object, item)
 }
 
+/// The 6/12 colorless Construct artifact creature token with trample (CR 111.1). Ancient Stone Idol and Stone Idol Trap make it.
+pub static CONSTRUCT_6_12_TRAMPLE: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(6),
+    toughness: Some(12),
+    keywords: Keywords::of(&[Keyword::Trample]),
+    text: "Trample",
+    ..token!(Construct)
+};
+
 /// The double-faced Incubator artifact token (CR 111.10i, 701.53b): "{2}: Transform this token." Its counters are
 /// those it was created with (`incubate`). A user lists this and `PHYREXIAN` in its `EXTRA`.
 pub static INCUBATOR: CardDef = CardDef {
@@ -910,6 +928,15 @@ pub fn create_equal_to_its_power(g: &mut dyn Game, item: &StackItem, def: &'stat
     if power > 0 {
         create(g, item.controller, def, power)?;
     }
+    Ok(())
+}
+
+/// "Create a [token], a [token], and a [token]" (CR 111.1, 111.2): one of each of `defs`, all different, under `item`'s controller.
+/// One instruction makes them, so they are created together and what looks at "one or more tokens" sees one event (CR 603.2c, 614.1a).
+/// Wurmcoil Engine, Triplicate Titan and Polukranos Reborn print it with two or three.
+pub fn create_one_of_each(g: &mut dyn Game, item: &StackItem, defs: &[&'static CardDef]) -> Result<(), Suspend> {
+    let tokens: Vec<(CardId, PlayerId)> = defs.iter().map(|def| (g.card_id(def), item.controller)).collect();
+    g.create_tokens_together(&tokens)?;
     Ok(())
 }
 
@@ -1140,6 +1167,18 @@ pub static BLACK_RED_GOBLIN: CardDef = CardDef {
     ..token!(Goblin)
 };
 
+/// The 1/1 red Satyr creature token with "This token can't block." (CR 111.1, 509.1b). Satyr's Cunning and Anax, Hardened in the
+/// Forge make it.
+pub static SATYR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::CantBlock]),
+    text: "This token can't block.",
+    ..token!(Satyr)
+};
+
 /// The 1/1 red Phyrexian Goblin creature token. Charforger, Chimney Rabble and Gleeful Demolition make it.
 pub static PHYREXIAN_GOBLIN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
@@ -1199,6 +1238,15 @@ pub static ZOMBIE_ROGUE: CardDef = CardDef {
     power: Some(2),
     toughness: Some(2),
     ..token!(Zombie Rogue)
+};
+
+/// The 2/2 black Zombie Berserker creature token (CR 111.4). Rise of the Dread Marn and Deathknell Berserker make it.
+pub static ZOMBIE_BERSERKER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Zombie Berserker)
 };
 
 /// The 2/2 black Zombie Druid creature token (CR 111.1, 111.4). Essence Anchor, Adorned Crocodile, Sultai Monument, Teval's
@@ -1262,6 +1310,14 @@ pub static VILLAIN_2_1_BLACK_MENACE: CardDef = CardDef {
     ..token!(Villain)
 };
 
+/// "Create a 2/1 black Villain creature token with menace" / "create `COUNT` 2/1 black Villain creature tokens with menace" (CR 111.1):
+/// `COUNT` of `VILLAIN_2_1_BLACK_MENACE` at once under `item`'s controller, the card file listing it in its `EXTRA`. Agents of HYDRA,
+/// Madame Hydra and Minotaur, Roxxon CEO print one; Avengers Under Siege two.
+pub fn create_villains<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &VILLAIN_2_1_BLACK_MENACE, COUNT)?;
+    Ok(())
+}
+
 /// The 3/3 black Wraith creature token with menace. In the Darkness Bind Them and Lord of the Nazgûl make it.
 pub static WRAITH_3_3_BLACK_MENACE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -1294,6 +1350,24 @@ pub static SOLDIER: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Soldier)
 };
+
+/// The 1/1 white Soldier creature token with lifelink (CR 111.4, 702.15). Merry, Warden of Isengard and Haazda Marshal make it
+/// (`create_a_soldier_with_lifelink`).
+pub static SOLDIER_LIFELINK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Lifelink]),
+    text: "Lifelink",
+    ..token!(Soldier)
+};
+
+/// "Create a 1/1 white Soldier creature token with lifelink" (CR 111.1): one `SOLDIER_LIFELINK` under the ability's controller.
+/// Merry, Warden of Isengard and Haazda Marshal print it; each lists `tokens::SOLDIER_LIFELINK` in its `EXTRA`.
+pub fn create_a_soldier_with_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SOLDIER_LIFELINK, 1).map(drop)
+}
 
 /// The 1/1 colorless Soldier artifact creature token (CR 111.4). Scrapwork Cohort ("When this creature enters, create a 1/1
 /// colorless Soldier artifact creature token") and Platoon Dispenser ("{3}{W}: Create a 1/1 colorless Soldier artifact creature
@@ -1517,6 +1591,13 @@ pub static SPIDER_1_2: CardDef = CardDef {
     ..token!(Spider)
 };
 
+/// "Create a 1/2 green Spider creature token with reach." (CR 111.1, 702.17): one `SPIDER_1_2` under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Arasta of the Endless Web and Brood Weaver print it.
+pub fn create_a_1_2_spider(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SPIDER_1_2, 1)?;
+    Ok(())
+}
+
 /// The 1/1 green and white Human Citizen creature token. Silk, Web Weaver and News Helicopter make it.
 pub static HUMAN_CITIZEN: CardDef = CardDef {
     colors: Some(ColorSet(0b10001)),
@@ -1612,6 +1693,13 @@ pub static VAMPIRE_LIFELINK: CardDef = CardDef {
     ..token!(Vampire)
 };
 
+/// "Create a 1/1 white Vampire creature token with lifelink." (CR 111.1): one `VAMPIRE_LIFELINK` under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Preacher of the Schism and Martyr of Dusk print it.
+pub fn create_a_vampire_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &VAMPIRE_LIFELINK, 1)?;
+    Ok(())
+}
+
 /// A 1/1 white and black Vampire creature token with lifelink (CR 111). Edgar Markov's Coffin and Glass-Cast Heart create this
 /// exact token. It shares its name with the white-only [`VAMPIRE_LIFELINK`] but is another token definition.
 pub static VAMPIRE_WHITE_BLACK_LIFELINK: CardDef = CardDef {
@@ -1666,6 +1754,14 @@ pub static AXE: CardDef = CardDef {
     text: "Equipped creature gets +1/+0.\nEquip {2}",
     ..CardDef::BLANK
 };
+
+/// "Create a 1/1 white Human Soldier creature token" / "create `COUNT` 1/1 white Human Soldier creature tokens" (CR 111.1): `COUNT` of
+/// `HUMAN_SOLDIER` at once under `item`'s controller, the card file listing it in its `EXTRA`. Garrison Cat, Protector of Gondor and
+/// Daysquad Marshal print one; Faramir, Steward of Gondor and Cosmogrand Zenith two.
+pub fn create_human_soldiers<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &HUMAN_SOLDIER, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 white Human Soldier creature token. Cosmogrand Zenith makes it, and recruit (CR 701.70a: The Queen of Dale) does.
 pub static HUMAN_SOLDIER: CardDef = CardDef {
@@ -1850,6 +1946,21 @@ pub static CADET: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// The 0/1 white Goat creature token (CR 111.1). Woe Strider's enters ability and Trading Post's second ability make it.
+pub static GOAT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(1),
+    ..token!(Goat)
+};
+
+/// "Create a 0/1 white Goat creature token" (CR 111.1): one `GOAT` under `item`'s controller.
+pub fn create_a_goat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &GOAT, 1)?;
+    Ok(())
+}
+
 /// A 1/1 black Bat creature token with flying. Sanguine Evangelist and Aclazotz, Deepest Betrayal make it.
 pub static BAT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -2014,6 +2125,13 @@ pub static WHITE_FLYING_SPIRIT_2_2: CardDef = CardDef {
 /// Awakener and Staff of the Storyteller print it.
 pub fn create_a_white_flying_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &WHITE_FLYING_SPIRIT, 1)?;
+    Ok(())
+}
+
+/// "Create `COUNT` 1/1 white Spirit creature tokens with flying." (CR 111.1): `COUNT` of `WHITE_FLYING_SPIRIT` at once under `item`'s
+/// controller, the card file listing it in its `EXTRA`. Lingering Souls and Mausoleum Guard print two.
+pub fn create_white_flying_spirits<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WHITE_FLYING_SPIRIT, COUNT)?;
     Ok(())
 }
 
@@ -2380,6 +2498,16 @@ pub static RED_AND_GREEN_WORM: CardDef = CardDef {
     ..token!(Worm)
 };
 
+/// The 1/1 black and green Worm creature token (CR 111.1). Lluwen, Imperfect Naturalist and Wriggling Grub make it.
+pub static BLACK_AND_GREEN_WORM: CardDef = CardDef {
+    // Black (bit 2) and green (bit 4).
+    colors: Some(ColorSet(0b10100)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Worm)
+};
+
 /// The 2/2 black Romulan creature token (CR 111.1, 111.4). Cloak and Phaser and In the Pale Moonlight make it.
 pub static ROMULAN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
@@ -2399,6 +2527,25 @@ pub static BEAR: CardDef = CardDef {
     toughness: Some(2),
     ..token!(Bear)
 };
+
+/// The 2/2 green and white Elf Knight creature token with vigilance (CR 111.1, 702.20a). Assure // Assemble and Conclave Cavalier
+/// make it.
+pub static ELF_KNIGHT: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Green).0 | ColorSet::of(Color::White).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Vigilance]),
+    text: "Vigilance",
+    ..token!(Elf Knight)
+};
+
+/// "Create `COUNT` 2/2 green and white Elf Knight creature tokens with vigilance." (CR 111.1): `COUNT` of `ELF_KNIGHT` at once under
+/// `item`'s controller, the card file listing it in its `EXTRA`. Conclave Cavalier prints two, Assemble (Assure // Assemble) three.
+pub fn create_elf_knights<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELF_KNIGHT, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 green Elf creature token (CR 111.1, 111.4). Down in the Valley's Saga, Thranduil the Strategist and Thranduil,
 /// Sindarin Liege make it.

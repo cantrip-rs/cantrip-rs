@@ -13,12 +13,6 @@ fn nontoken_creature_with_a_counter_dies(q: &dyn Query, me: &Asker, event: &Even
     }
 }
 
-/// "Create a 1/1 white Human Soldier creature token" (CR 111.1, 701.7).
-fn create_a_human_soldier(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::HUMAN_SOLDIER, 1)?;
-    Ok(())
-}
-
 /// Warp is a keyword: `warp::way`, with its end-step exile and recast (CR 702.185).
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -26,7 +20,7 @@ pub static CARD: CardDef = CardDef {
             .targets(&[targets::CREATURE_YOU_CONTROL]),
         triggered(
             when_asked(EventMask::ZONE_CHANGE, nontoken_creature_with_a_counter_dies),
-            create_a_human_soldier,
+            tokens::create_human_soldiers::<1>,
             "Whenever a nontoken creature you control with a +1/+1 counter on it dies, create a 1/1 white Human Soldier creature token.",
         ),
     ],
