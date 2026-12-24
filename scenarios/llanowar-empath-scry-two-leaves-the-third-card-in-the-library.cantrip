@@ -1,0 +1,44 @@
+# Llanowar Empath's enters trigger scries exactly two cards: it sees Lightning Bolt and Forest, Bot1 keeps both on top (Bolt first),
+# and the Grizzly Bears below them is never seen, so the Arrange lists only two cards and the library keeps all three (CR 701.22a).
+# The revealed top card is Lightning Bolt, not a creature card, so nothing goes to the hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Llanowar Empath
+Plains
+Island
+Lightning Bolt
+Forest
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Llanowar Empath.Cast
+Bot1.Pass
+Bot1.Arrange(Lightning Bolt | Forest)
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot1.Battlefield = Llanowar Empath; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Island; Plains
+Bot1.Library.Count = 3
+Bot1.Library.Top = Lightning Bolt
+Bot1.Revealed = Lightning Bolt
