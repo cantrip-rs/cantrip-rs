@@ -1,0 +1,53 @@
+# Wormfang Turtle, {2}{U}, 2/4: its enters ability exiles a land its controller controls, and its leaves ability returns it (CR 603.1,
+# 607.2a). Bot1 casts it on turn 1 with a Black Lotus (blue) and exiles its Island. On turn 4 Bot2 has two Mountains and two Bolts:
+# 3 damage is not enough for 4 toughness, so the second Bolt, with 6 damage in all, kills it and the Island returns.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Wormfang Turtle
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wormfang Turtle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Stack.Count = 0
+? Exile.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wormfang Turtle)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wormfang Turtle)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Exile.Count = 0
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
+Exile.Count = 0
