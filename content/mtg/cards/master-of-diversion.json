@@ -1,0 +1,8 @@
+{
+  "name": "Master of Diversion",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, tap target creature defending player controls."
+}
