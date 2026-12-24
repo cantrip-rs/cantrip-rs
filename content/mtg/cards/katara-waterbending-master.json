@@ -1,0 +1,8 @@
+{
+  "name": "Katara, Waterbending Master",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Human Warrior Ally",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a spell during an opponent's turn, you get an experience counter.\nWhenever Katara attacks, you may draw a card for each experience counter you have. If you do, discard a card."
+}
