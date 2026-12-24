@@ -1,0 +1,52 @@
+# Biotransference: only creature spells YOU control are artifacts. Bot2's Elvish Mystic is an ordinary creature spell, so casting it
+# is not casting an artifact spell for Bot1's trigger: Bot1 keeps 20 life and makes no token. Bot2's Mystic stays a creature only.
+# Turn 1: Bot1 casts Biotransference with Black Lotus (BBB) and Swamp (B).
+# Turn 2: Bot2 plays Forest and casts Elvish Mystic ({G}).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Biotransference
+Plains x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Biotransference.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Elvish Mystic.Types = Creature
+? Bot1.Life = 20
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
