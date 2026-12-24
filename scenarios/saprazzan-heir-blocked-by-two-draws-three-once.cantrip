@@ -1,0 +1,52 @@
+# Saprazzan Heir {1}{U} 1/1: "becomes blocked" triggers once even when two creatures block it (ruling 2004-10-04). Bot2 blocks with
+# Savannah Lions and Ornithopter: Bot1 is asked once and accepts, drawing three (hand 5 -> 8, library 12 -> 9), not six.
+# Bot1 assigns its single damage to Savannah Lions (lethal to a 2/1), and the Lions' 2 damage kills the 1/1 Heir.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Saprazzan Heir
+Island x17
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saprazzan Heir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Saprazzan Heir > Bot2)
+Bot2.Block(Savannah Lions > Saprazzan Heir; Ornithopter > Saprazzan Heir)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.AssignDamage(Saprazzan Heir > Savannah Lions: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Library.Count = 9
+Bot2.Graveyard = Savannah Lions
