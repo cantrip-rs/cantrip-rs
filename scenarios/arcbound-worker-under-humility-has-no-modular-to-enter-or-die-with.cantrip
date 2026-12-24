@@ -1,0 +1,53 @@
+# A creature that has lost its abilities has no modular (CR 702.43a). Arcbound Worker enters with its counter; then Bot2's Humility makes every creature a 1/1
+# with no abilities, so the Worker with the counter is a 2/2. A second Worker cast under Humility enters with no counter (CR 614.12). When Lightning Bolt kills
+# the first, nothing triggers, though it had a counter and Memnite is an artifact creature to put it on: what it was as it died had no ability (CR 603.10a).
+
+[Bot1 Deck]
+Mox Pearl
+Arcbound Worker
+Memnite
+Arcbound Worker
+Island x12
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Ruby
+Humility
+Lightning Bolt
+Plains x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Humility.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Arcbound Worker.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Worker.Cast
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Arcbound Worker#1.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Arcbound Worker#2.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Arcbound Worker#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Arcbound Worker
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Arcbound Worker.Power = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,42 @@
+# Modular counts the +1/+1 counters the creature last had on the battlefield (CR 603.10a, 608.2h), whatever -1/-1 counters killed it. Bot2's Darkness Descends
+# puts two -1/-1 counters on each creature: Arcbound Worker has toughness -1 and dies in the same check of state-based actions that would have removed its
+# +1/+1 counter with one of them (CR 704.3, 704.5f, 704.5q), so its ability moves one counter. Phyrexian Walker, a 0/3, survives with two -1/-1 counters; the +1/+1
+# counter it gets takes one of them away.
+
+[Bot1 Deck]
+Mox Pearl
+Arcbound Worker
+Phyrexian Walker
+Island x12
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Darkness Descends
+Swamp x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Darkness Descends.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 2
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Arcbound Worker
+Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Phyrexian Walker.Toughness = 2
