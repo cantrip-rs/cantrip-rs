@@ -1,0 +1,6 @@
+{
+  "name": "Whirlermaker",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}: Create a 1/1 colorless Thopter artifact creature token with flying."
+}
