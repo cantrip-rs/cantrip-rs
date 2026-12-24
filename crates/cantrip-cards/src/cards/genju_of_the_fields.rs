@@ -17,6 +17,14 @@ fn becomes_a_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// "Its controller gains that much life" (CR 608.2h, 119.3): the creature's controller as the ability resolves, or as it last existed,
+/// not this ability's.
+fn its_controller_gains_that_much_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let player = g.controller(item.object);
+    g.gain_life(player, item.matched_damage_amount() as i32);
+    Ok(())
+}
+
 pub static CARD: CardDef = CardDef {
     enchant: Some(target(targets::permanent_of_subtype::<{ lands::sub(Subtype::Plains) }>)),
     abilities: &[
@@ -29,7 +37,7 @@ pub static CARD: CardDef = CardDef {
     ],
     delayed: &[triggered(
         when(EventMask::DAMAGE, triggers::this_deals_damage),
-        effects::gain_matched_damage_life,
+        its_controller_gains_that_much_life,
         "Whenever this creature deals damage, its controller gains that much life.",
     )
     .sums_per_subject()
