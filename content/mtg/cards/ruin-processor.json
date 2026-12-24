@@ -1,0 +1,8 @@
+{
+  "name": "Ruin Processor",
+  "manaCost": "{7}",
+  "type": "Creature — Eldrazi Processor",
+  "power": 7,
+  "toughness": 8,
+  "oracleText": "When you cast this spell, you may put a card an opponent owns from exile into that player's graveyard. If you do, you gain 5 life."
+}

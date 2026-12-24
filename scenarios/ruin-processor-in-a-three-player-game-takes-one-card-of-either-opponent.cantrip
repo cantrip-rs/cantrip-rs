@@ -1,0 +1,61 @@
+# Ruin Processor in a three-player game: the cards of both opponents may be chosen, Bot2's Ornithopter and Bot3's Memnite,
+# but only one of them. Bot1 picks Bot3's Memnite, which goes to Bot3's graveyard; Bot2's Ornithopter stays exiled and Bot1
+# gains 5 life once.
+
+[Bot1 Deck]
+Swords to Plowshares
+Swords to Plowshares
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Ruin Processor
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x21
+
+[Bot3 Deck]
+Memnite
+Island x21
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ruin Processor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Ornithopter; Memnite)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Ruin Processor.Power = 7
+Bot3.Graveyard = Memnite
+Bot2.Graveyard.Count = 0
+Exile = Ornithopter
+Bot1.Life = 25
