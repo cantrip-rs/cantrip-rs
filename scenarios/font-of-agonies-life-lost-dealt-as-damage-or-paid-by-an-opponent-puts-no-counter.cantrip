@@ -1,0 +1,47 @@
+# Only life its controller pays counts (the rulings, 2019-01-25). Night's Whisper has Bot1 lose 2 life, Bot2's Shock deals Bot1 2
+# damage, and Bot2 pays 2 life as Blood Crypt enters: Font of Agonies triggers for none of them.
+
+[Bot1 Deck]
+Font of Agonies
+Mox Jet x2
+Night's Whisper
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Blood Crypt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Font of Agonies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Blood Crypt.Play
+Bot2.Accept
+? Bot2.Life = 18
+? Stack.Count = 0
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 16
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Font of Agonies.Counters.Blood = (absent)
