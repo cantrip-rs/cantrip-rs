@@ -1,0 +1,32 @@
+# Kami of Twisted Reflection alone: the target is chosen before the sacrifice cost is paid (CR 601.2c), and the Kami is still a creature
+# you control then, so it can target itself. It is sacrificed as the cost and the ability then has no object to affect. The Kami
+# goes to the graveyard with Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Kami of Twisted Reflection
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kami of Twisted Reflection.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Kami of Twisted Reflection.Activate(Bot1.Battlefield.Kami of Twisted Reflection)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Kami of Twisted Reflection; Black Lotus
+Bot1.Battlefield = Island

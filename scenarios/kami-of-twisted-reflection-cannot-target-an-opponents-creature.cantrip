@@ -1,0 +1,31 @@
+# Kami of Twisted Reflection returns only a creature you control: on turn 3 its ability is refused when it targets Bot2's Memnite, and Kami and
+# Black Lotus stay where they are (Black Lotus in the graveyard).
+
+[Bot1 Deck]
+Black Lotus
+Kami of Twisted Reflection
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kami of Twisted Reflection.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Kami of Twisted Reflection.Activate(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Island; Kami of Twisted Reflection
