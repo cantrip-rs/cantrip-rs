@@ -1,0 +1,8 @@
+{
+  "name": "Zhuge Jin, Wu Strategist",
+  "manaCost": "{1}{U}{U}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature can't be blocked this turn. Activate only during your turn, before attackers are declared."
+}
