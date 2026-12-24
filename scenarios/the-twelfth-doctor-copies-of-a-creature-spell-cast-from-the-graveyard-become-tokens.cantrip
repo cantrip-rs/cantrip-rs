@@ -1,0 +1,97 @@
+# The Twelfth Doctor: Gravecrawler cast from the graveyard has demonstrate, and the copies of a permanent spell become tokens as
+# they resolve (CR 608.3f): Bot1 has a card and a token of it, Bot2 a token. Bot2's own Gravecrawler, cast from Bot2's graveyard on
+# turn 4, is no spell of Bot1's: no demonstrate. Fork on turn 7, Bot1's, is another way to copy a spell: a second +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+The Twelfth Doctor
+Faithless Looting
+Gravecrawler
+Diregraf Ghoul
+Mox Ruby
+Mox Jet
+Island
+Fork
+Shock
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Faithless Looting
+Gravecrawler
+Diregraf Ghoul
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gravecrawler; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Twelfth Doctor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Gravecrawler; Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diregraf Ghoul.Cast
+! Bot1.Accept
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Graveyard.Gravecrawler.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Gravecrawler.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Battlefield.The Twelfth Doctor.Power = 5
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Fork.Cast(Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; The Twelfth Doctor; Diregraf Ghoul; Gravecrawler; Gravecrawler
+Bot2.Battlefield = Mox Ruby; Mox Jet; Diregraf Ghoul; Gravecrawler; Gravecrawler
+Bot1.Battlefield.The Twelfth Doctor.Power = 6
+Bot2.Life = 16
+Stack.Count = 0

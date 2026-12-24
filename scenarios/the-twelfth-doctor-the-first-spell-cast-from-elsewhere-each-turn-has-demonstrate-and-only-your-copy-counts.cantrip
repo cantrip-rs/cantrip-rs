@@ -1,0 +1,88 @@
+# The Twelfth Doctor ({3}{U}{R}): "The first spell you cast from anywhere other than your hand each turn has demonstrate." and
+# "Whenever you copy a spell, put a +1/+1 counter on The Twelfth Doctor." On turn 5 Bot1 casts Shock from hand: no demonstrate, and
+# it is not the first from elsewhere. Lava Dart, by flashback, is (CR 702.34a, 601.2a): Bot1 copies it at Bot2 and Bot2 copies it at
+# Bot1 (CR 702.144a), each dealing 1; only Bot1's own copying is "you copy a spell", so the Doctor gets one counter. The second Lava
+# Dart that turn, by flashback too, has none.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Lava Dart
+Lava Dart
+Black Lotus
+Mox Ruby
+Mox Sapphire
+The Twelfth Doctor
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.The Twelfth Doctor.Cast(; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Twelfth Doctor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Choose(Mountain)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot2.Target(Bot1)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Twelfth Doctor.Power = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Life = 19
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 13
+Bot1.Battlefield.The Twelfth Doctor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.The Twelfth Doctor.Power = 5
+Stack.Count = 0
