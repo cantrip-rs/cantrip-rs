@@ -1,0 +1,52 @@
+# Daring Saboteur (2/1, {1}{U}): with only two mana on turn 3 (Mox Sapphire and Mox Ruby; no third source is played) the {2}{U}
+# "can't be blocked this turn" ability is refused (CR 601.2g-h, 602.2b). The Saboteur attacks as an ordinary creature and Bot2's
+# Ornithopter blocks it: the Saboteur's 2 damage kills the 0/2 Ornithopter, no combat damage reaches Bot2 (stays at 20), and no
+# loot happens, so the hand stays at 5 (Plains, Swamp, Mountain, and two Islands: the opening Island and the turn-3 draw).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Daring Saboteur
+Plains
+Swamp
+Mountain
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Daring Saboteur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Daring Saboteur.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Daring Saboteur > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Daring Saboteur)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 0

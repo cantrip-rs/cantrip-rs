@@ -1,0 +1,8 @@
+{
+  "name": "Daring Saboteur",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}{U}: This creature can't be blocked this turn.\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card."
+}
