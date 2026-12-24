@@ -1,0 +1,77 @@
+# Two Spirit spells of Bot1's put two ki counters on Budoka Pupil, and at Bot1's end step it flips into Ichiga, Who Topples Oaks, a
+# 4/3 Legendary Creature - Spirit with trample and the counters still on it (CR 710.1b). On turn 5 Ichiga removes a ki counter to
+# give Bot2's Phyrexian Walker +2/+2 until end of turn (CR 613.4c): it is 2/5 that turn and 0/3 again on turn 6, with one counter left.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Budoka Pupil
+Wandering Ones
+Will-o'-the-Wisp
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Wandering Ones
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Budoka Pupil.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Budoka Pupil.Counters.Ki = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Ichiga, Who Topples Oaks.Flipped = true
+? Bot1.Battlefield.Ichiga, Who Topples Oaks.Power = 4
+? Bot1.Battlefield.Ichiga, Who Topples Oaks.Toughness = 3
+? Bot1.Battlefield.Ichiga, Who Topples Oaks.Counters.Ki = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ichiga, Who Topples Oaks.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 5
+? Bot1.Battlefield.Ichiga, Who Topples Oaks.Counters.Ki = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Ichiga, Who Topples Oaks.Flipped = true
+Bot1.Battlefield.Ichiga, Who Topples Oaks.Counters.Ki = 1
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
