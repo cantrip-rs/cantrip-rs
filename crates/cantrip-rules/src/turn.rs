@@ -383,7 +383,7 @@ fn expire_combat_watchers(cx: &mut Cx) {
 
 /// Who takes the next turn: the most recently created extra turn first (CR 500.7), skipping a player who has left the
 /// game (CR 800.4k), else the next player in turn order.
-fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
+pub(crate) fn next_turn_taker(s: &mut GameState, after: PlayerId) -> PlayerId {
     let mut queue = s.extra_turns.clone();
     let mut taker = None;
     while let Some(t) = queue.pop() {
