@@ -1,0 +1,66 @@
+# Purgatory, "Whenever a nontoken creature is put into your graveyard from the battlefield, exile that card. At the beginning of your upkeep,
+# you may pay {4} and 2 life. If you do, return a card exiled with this enchantment to the battlefield." Bot1 casts Purgatory on turn 3
+# with Mox Pearl, Mox Jet, Plains and Swamp. On turn 4 Bot2 Shocks Bot1's Ornithopter: it goes to Bot1's graveyard from the battlefield,
+# and Purgatory exiles it. On turn 5 Bot1 pays {4} and 2 life in upkeep and gets the Ornithopter back, as a new object.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Ornithopter
+Purgatory
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Purgatory.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ornithopter
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+Bot1.Choose(Ornithopter)
+[T5 Bot1.Main1]
+? Exile.Count = 0
+? Bot1.Life = 18
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot1.Life = 18
+Exile.Count = 0
+Bot1.Battlefield.Ornithopter.Keywords = Flying

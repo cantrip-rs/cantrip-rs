@@ -1,0 +1,6 @@
+{
+  "name": "Purgatory",
+  "manaCost": "{2}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a nontoken creature is put into your graveyard from the battlefield, exile that card.\nAt the beginning of your upkeep, you may pay {4} and 2 life. If you do, return a card exiled with this enchantment to the battlefield."
+}
