@@ -1,0 +1,58 @@
+# Jokulmorder (12/12 trample) stays on the battlefield by sacrificing five Islands on turn 9 (as its sibling scenario). On turn 13 Bot1
+# plays an Island, and Jokulmorder untaps; it attacks, and Bot2's Memnite chump-blocks. Trample assigns 1 damage to the Memnite and 11 to
+# Bot2: 20 -> 9 (CR 702.19b, 701.26a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Jokulmorder
+Island x8
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Jokulmorder.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot1.Battlefield.Island#3; Bot1.Battlefield.Island#4; Bot1.Battlefield.Island#5)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jokulmorder.Tapped = false
+Bot1.Attack(Jokulmorder > Bot2)
+Bot2.Block(Memnite > Jokulmorder)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Jokulmorder.Tapped = true
+Bot2.Life = 9

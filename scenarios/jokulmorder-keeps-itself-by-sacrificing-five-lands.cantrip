@@ -1,0 +1,44 @@
+# Jokulmorder enters tapped (CR 614.1d) and its entry trigger lets its controller sacrifice exactly five lands to keep it (CR 118.12a,
+# 701.21a). Bot1 has five lands by turn 9 (one per turn) and casts Jokulmorder with two Black Lotus and the fifth Island; it then
+# sacrifices all five Islands, and Jokulmorder stays on the battlefield, tapped.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Jokulmorder
+Island x8
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Jokulmorder.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot1.Battlefield.Island#3; Bot1.Battlefield.Island#4; Bot1.Battlefield.Island#5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jokulmorder.Power = 12
+Bot1.Battlefield.Jokulmorder.Tapped = true
+Bot1.Battlefield.Island = (absent)
