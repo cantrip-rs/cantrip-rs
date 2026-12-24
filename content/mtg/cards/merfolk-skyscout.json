@@ -1,0 +1,11 @@
+{
+  "name": "Merfolk Skyscout",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Merfolk Scout",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks or blocks, untap target permanent.",
+  "keywords": [
+    "Flying"
+  ]
+}
