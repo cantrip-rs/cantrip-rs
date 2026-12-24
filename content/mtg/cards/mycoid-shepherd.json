@@ -1,0 +1,8 @@
+{
+  "name": "Mycoid Shepherd",
+  "manaCost": "{1}{G}{G}{W}",
+  "type": "Creature — Fungus",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever this creature or another creature you control with power 5 or greater dies, you may gain 5 life."
+}

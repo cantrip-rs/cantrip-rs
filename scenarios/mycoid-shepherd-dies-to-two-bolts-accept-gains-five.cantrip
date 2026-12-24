@@ -1,0 +1,56 @@
+# Mycoid Shepherd (5/4) is killed by two Lightning Bolts (3 + 3) and its own 'this creature dies' trigger is accepted, so Bot1 gains 5 (20 -> 25). Before turn 3 the Shepherd is refused for mana (Mana: short); then Forest G, Mox Emerald G, Mox Pearl W and Plains W pay {1}{G}{G}{W} exactly.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Plains
+Mycoid Shepherd
+Forest x15
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Mycoid Shepherd.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mycoid Shepherd.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mycoid Shepherd)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mycoid Shepherd)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T4 Bot2.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 20
+Bot1.Graveyard.Mycoid Shepherd.Power = 5
