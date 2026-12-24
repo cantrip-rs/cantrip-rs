@@ -1,0 +1,77 @@
+# Dawn of the Dead (CR 603.2, 603.5, 608.2d). The same board as the returning scenario: Bot1 casts Dawn of the Dead on turn 1 off Black
+# Lotus, Mox Jet and a Swamp, holding Elite Vanguard, and Bot2's Wheel of Fortune on turn 2 discards that card into Bot1's graveyard.
+# On Bot1's upkeep (turn 4) the lose-1-life trigger resolves, and the "you may" return is declined: Elite Vanguard stays in the
+# graveyard, nothing returns, and it is not exiled.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Dawn of the Dead
+Elite Vanguard
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Wheel of Fortune
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Dawn of the Dead.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wheel of Fortune.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Graveyard.Elite Vanguard.Power = 2
+[T4 Bot1.Upkeep]
+? Bot1.Battlefield.Dawn of the Dead.Types = Enchantment
+Bot1.Triggers(lose 1 life; may return)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+[T4 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Graveyard.Elite Vanguard.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Upkeep]
+? Bot1.Graveyard.Elite Vanguard.Power = 2
+? Bot1.Battlefield.Elite Vanguard = (absent)
+? Bot2.Life = 20
