@@ -1,0 +1,6 @@
+{
+  "name": "Phyrexian Tyranny",
+  "manaCost": "{U}{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player draws a card, that player loses 2 life unless they pay {2}."
+}
