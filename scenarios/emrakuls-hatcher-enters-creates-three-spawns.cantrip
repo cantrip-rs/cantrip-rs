@@ -1,0 +1,37 @@
+# Emrakul's Hatcher: "When this creature enters, create three 0/1 colorless Eldrazi Spawn creature tokens." (CR 603.6a, 111.1).
+# Bot1 casts five Gleemox (free) and taps them for {4}{R}. The Hatcher's enters trigger is put on the stack after it resolves and
+# makes three Spawns; the sixth Gleemox stays in hand. The board is five Gleemox, the Hatcher and three Spawns: nine permanents.
+
+[Bot1 Deck]
+Gleemox x6
+Emrakul's Hatcher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Emrakul's Hatcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token#3.Colors = (absent)
