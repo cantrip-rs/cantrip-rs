@@ -1,0 +1,30 @@
+# Burning Wish: Mox Ruby and a Mountain pay {1}{R}. Of the two cards outside the game only Duress is a sorcery, so it is the one
+# that comes into hand; Lightning Bolt, an instant, is not offered. Burning Wish is exiled as it resolves, and is not in the graveyard.
+
+[Bot1 Deck]
+Burning Wish
+Mox Ruby
+Mountain
+Island x20
+
+[Bot1 Sideboard]
+Lightning Bolt
+Duress
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Burning Wish.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Sideboard = Lightning Bolt
+Exile = Burning Wish
+Bot1.Graveyard.Count = 0
+Stack.Count = 0
