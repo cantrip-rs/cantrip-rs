@@ -1,0 +1,63 @@
+# Open the Graves: a nontoken creature Bot1 controls dies, so Bot1 gets a 2/2 black Zombie. Bot1 casts Open the Graves on turn 3 with
+# five mana (two black, from Mox Jet and Swamp, and three more from the other moxes). Bot2 Lightning Bolts Bot1's Llanowar Elves on turn 4.
+
+[Bot1 Deck]
+Forest
+Swamp
+Llanowar Elves
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Open the Graves
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Open the Graves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot1.Battlefield.Zombie Token.Toughness = 2
+? Bot1.Battlefield.Zombie Token.Colors = Black
+? Bot1.Battlefield = Forest; Swamp; Mox Jet; Mox Pearl; Mox Emerald; Mox Ruby; Open the Graves; Zombie Token
