@@ -1,0 +1,54 @@
+# Verity Circle (CR 508.1f, 603.2): "if it isn't being declared as an attacker". On turn 4 Bot2's Memnite attacks Bot1. Declaring it
+# taps it, and that tap is no trigger: no question is pending, so Bot1 cannot accept one (the refused line on turn 5). Bot1 takes 1
+# (19 life), and the library is only drawn from in the draw steps (18 after the opening hand, 17 after turn 3, 16 after turn 5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Verity Circle
+Icy Manipulator
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verity Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+? Bot1.Library.Count = 16
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Tapped = true

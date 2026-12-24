@@ -1,0 +1,63 @@
+# Verity Circle (CR 603.2): "Whenever a creature an opponent controls becomes tapped". Bot2's Island is not a creature, so Bot1's
+# Icy Manipulator tapping it on turn 5 asks nothing: the refused Accept follows the resolved activation. Library 18 after the
+# opening hand, 17 after turn 3's draw, 16 after turn 5's draw, and no draw from Verity Circle.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Verity Circle
+Icy Manipulator
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verity Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Icy Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Icy Manipulator.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot2.Battlefield.Island.Tapped = true
+? Bot1.Library.Count = 16
+
+[Expect]
+Bot1.Library.Count = 16
+Bot2.Battlefield.Island.Tapped = true
+Bot1.Life = 20
