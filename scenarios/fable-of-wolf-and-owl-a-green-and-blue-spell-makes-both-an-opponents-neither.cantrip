@@ -1,0 +1,62 @@
+# Fable of Wolf and Owl: Growth Spiral ({G}{U}) is a green spell and a blue spell, so both abilities trigger: a 2/2 green Wolf and a 1/1 blue Bird
+# with flying. Bot2's Ancestral Recall, blue, triggers nothing: "whenever you cast".
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Fable of Wolf and Owl
+Growth Spiral
+Swamp x14
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Fable of Wolf and Owl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Battlefield.Mox Sapphire.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Growth Spiral.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Triggers(blue; green)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Wolf Token.Colors = Green
+Bot1.Battlefield.Wolf Token.Toughness = 2
+Bot1.Battlefield.Bird Token.Colors = Blue
+Bot1.Battlefield.Bird Token.Power = 1
+Bot1.Battlefield.Bird Token.Toughness = 1
+Bot1.Battlefield.Bird Token.Keywords = Flying
