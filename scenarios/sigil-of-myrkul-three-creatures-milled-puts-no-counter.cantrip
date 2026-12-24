@@ -1,0 +1,46 @@
+# Sigil of Myrkul: the intervening "if" needs four or more creature cards in your graveyard (CR 603.4). Bot1 mills on turns 5, 7
+# and 9: three Grizzly Bears go to its graveyard, each mill a card in full, but the reflexive ability's "if" is false, so nothing
+# is put on the Ornithopter and it gets no deathtouch.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Ornithopter
+Sigil of Myrkul
+Grizzly Bears x35
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Sigil of Myrkul.Cast
+[T5 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
