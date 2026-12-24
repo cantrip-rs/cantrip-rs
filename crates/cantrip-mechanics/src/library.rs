@@ -1502,6 +1502,29 @@ pub fn reveal_top_to_hand(g: &mut dyn Game, player: PlayerId) -> Option<u32> {
     Some(value)
 }
 
+/// "Put `objects` on top of their owners' libraries" or "on the bottom of their owners' libraries" (`place` is `Top` or `Bottom`,
+/// CR 401.4): the objects go at once. Each owner orders their own, in turn order from the active player (CR 101.4), as
+/// `ask_library_order` asks, and the first of an owner's cards is the topmost for `Top`. Rebuking Ceremony and Harmonic
+/// Convergence put them on top; `put_all_creatures_on_the_bottom` puts them on the bottom.
+pub fn put_on_owners_libraries(g: &mut dyn Game, source: ObjectId, objects: &[ObjectId], place: LibraryPlace) -> Result<(), Suspend> {
+    let end = if matches!(place, LibraryPlace::Top) { DestinationKind::LibraryTop } else { DestinationKind::LibraryBottom };
+    let owners: Vec<PlayerId> = g.state().apnap().collect();
+    let mut order = Vec::new();
+    for owner in owners {
+        let theirs: Vec<ObjectId> = objects.iter().copied().filter(|&c| g.obj(c).owner == owner).collect();
+        order.extend(ask_library_order(g, owner, source, &theirs, end)?);
+    }
+    g.put_into_library(&order, place);
+    Ok(())
+}
+
+/// "Put all creatures on the bottom of their owners' libraries" (CR 401.4): every creature on the battlefield as the spell
+/// resolves, by `put_on_owners_libraries`. Terminus and Hallowed Burial print it.
+pub fn put_all_creatures_on_the_bottom(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = crate::effects::creatures_on_the_battlefield(g);
+    put_on_owners_libraries(g, item.object, &creatures, LibraryPlace::Bottom)
+}
+
 /// Whether `card` is still the card it was and in exile (CR 400.7): "if it's still exiled", after it may have been cast or
 /// played from there, or moved by a replacement effect. Beseech the Mirror, Etali, Primal Conqueror, Tersa Lightshatter and
 /// Dragonhawk, Fate's Tempest ask it.
