@@ -1,0 +1,37 @@
+# Two Memnites block Kiyomaro, a 7/7 with seven cards in Bot1's hand. The damage it deals to both is dealt at once, so "whenever Kiyomaro
+# deals damage" triggers once (CR 510.2, 603.2c): Bot1 gains 7, not 14 (20 -> 27).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Kiyomaro, First to Stand
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Kiyomaro, First to Stand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kiyomaro, First to Stand > Bot2)
+Bot2.Block(Memnite#1 > Kiyomaro, First to Stand; Memnite#2 > Kiyomaro, First to Stand)
+Bot1.AssignDamage(Kiyomaro, First to Stand > Memnite#1: 3; Kiyomaro, First to Stand > Memnite#2: 4)
+? Stack.Count = 1
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)

@@ -1,0 +1,42 @@
+# Kiyomaro, First to Stand: "As long as you have four or more cards in hand, Kiyomaro has vigilance." On turn 3 Bot1 draws to four cards
+# and plays one Plains, so its hand is three: Kiyomaro is a 3/3 with no vigilance, attacks Bot2 for 3 (20 -> 17) and stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Kiyomaro, First to Stand
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kiyomaro, First to Stand.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Kiyomaro, First to Stand.Power = 3
+? Bot1.Battlefield.Kiyomaro, First to Stand.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kiyomaro, First to Stand)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Kiyomaro, First to Stand.Tapped = true
