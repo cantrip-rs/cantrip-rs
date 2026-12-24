@@ -1,0 +1,44 @@
+# Kefnet the Mindful (5/5 flying) can't attack unless you have seven or more cards in hand. On turn 7 Bot1 holds six cards (Bot2
+# holds seven, which do not count) and Kefnet is refused while Memnite may attack. On turn 9 Bot1 holds exactly seven and Kefnet
+# attacks; Bot2's Memnite, with no flying, can't block it. Shock then takes the hand down to six and Kefnet still deals its
+# damage: 5 and 1 in combat and 2 from Shock.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Kefnet the Mindful
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kefnet the Mindful.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 7
+! Bot1.Attack(Kefnet the Mindful > Bot2)
+Bot1.Attack()
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Attack(Kefnet the Mindful > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+! Bot2.Block(Memnite > Kefnet the Mindful)
+Bot2.Block()
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
