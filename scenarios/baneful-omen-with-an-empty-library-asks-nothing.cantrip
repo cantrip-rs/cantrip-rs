@@ -1,0 +1,38 @@
+# Baneful Omen: Bot1's library has no card at its end step, so there is none to reveal and nothing is asked. The deck is eight cards:
+# seven in the opening hand and one drawn on turn 1.
+
+[Bot1 Deck]
+Baneful Omen
+Black Lotus
+Black Lotus
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Baneful Omen.Cast
+[T1 Bot1.End]
+? Bot1.Library.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Baneful Omen.Types = Enchantment
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
