@@ -1,0 +1,48 @@
+# Viridian Revel says "an artifact", not "an artifact card": Bot2's Treasure token is put into Bot2's graveyard as it is sacrificed for
+# mana, and only then ceases to exist (CR 111.7), so the ability triggers and Bot1 may draw (accept).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Forest
+Viridian Revel
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Strike It Rich
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viridian Revel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+Bot2.Battlefield.Treasure Token.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 4
+Bot2.Battlefield = Mox Ruby
+Bot2.Graveyard = Strike It Rich
