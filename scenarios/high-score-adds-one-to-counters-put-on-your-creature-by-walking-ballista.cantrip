@@ -1,0 +1,36 @@
+# High Score on Bot1's battlefield from turn 1 (Black Lotus paid for it). Walking Ballista cast for X = 1 on turn 3 enters with
+# one +1/+1 counter, which is a counter put on a creature Bot1 controls (CR 122.6, 614.1c): High Score makes that one plus one,
+# two counters, so the Ballista is a 2/2.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+High Score
+Walking Ballista
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.High Score.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Walking Ballista.Power = 2
+Bot1.Battlefield.Walking Ballista.Toughness = 2
