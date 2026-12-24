@@ -1,0 +1,62 @@
+# Standstill: two triggers from one enchantment. Bot2 casts Lightning Bolt at Bot1 on turn 4 (trigger A goes on the stack above it),
+# keeps priority and casts a second Bolt (trigger B above that). Trigger B resolves first: Bot1 sacrifices Standstill and draws three
+# (Bot1 has 8). Trigger A then finds the enchantment gone: "If you do" is false, so nothing is drawn (CR 603.2, 608.2b, 701.21a).
+# Both Bolts deal 3 to Bot1 (20 to 14).
+
+[Bot1 Deck]
+Island
+Island
+Standstill
+Island x11
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Standstill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 3
+? Bot1.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot2.Hand.Count = 5
+Bot1.Life = 14
+Bot1.Graveyard = Standstill
+Stack.Count = 0
