@@ -1,0 +1,54 @@
+# Dark Prophecy: "Whenever a creature you control dies, you draw a card and you lose 1 life." Bot1 pays {B}{B}{B} from Black Lotus,
+# casts its own Ornithopter (a 0/2 creature), and Lightning Bolts it with the Mountain. The Bolt resolves and the Ornithopter dies:
+# the trigger goes on the stack, then Bot1 draws a card and loses 1 life (20 to 19). Bot2 and Bot3 neither draw nor lose.
+
+[Bot1 Deck]
+Black Lotus
+Dark Prophecy
+Ornithopter
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Prophecy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Lightning Bolt; Black Lotus
+Bot1.Life = 19
+Bot1.Hand.Count = 4
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
