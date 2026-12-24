@@ -380,6 +380,18 @@ pub fn ask_may_search(g: &mut dyn Game, player: PlayerId, source: ObjectId, ques
     crate::effects::ask_may(g, player, source, Purpose::Ask(question))
 }
 
+/// "You may search your library for a card named [name], reveal it, put it into your hand, then shuffle" (CR 701.23): asked
+/// first with `ask`, and declining skips the search and the shuffle. `card` is the card that has the name (`g.card_id(&CARD)`).
+/// Tempest Hawk, Wretched Throng and Welkin Hawk print it, each for its own name.
+pub fn may_search_named_to_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, card: CardId, ask: &'static Question) -> Result<(), Suspend> {
+    if !ask_may_search(g, player, source, ask)? {
+        return Ok(());
+    }
+    let rule = crate::select::cards(crate::select::up_to(1)).with(crate::select::named(card));
+    find_to_hand(g, player, source, rule, true)?;
+    Ok(())
+}
+
 /// "Search [`owner`]'s graveyard, hand, and library for [`count`, or all] cards with [a name `named` accepts] and exile them. That
 /// player shuffles" (CR 701.23, 406.2): how many of the cards found reached exile from the hand, for what "for each card
 /// exiled from their hand this way" gives after the shuffle. One search of the three zones (CR 701.23a): `searcher` looks
@@ -604,10 +616,11 @@ pub enum Rest {
 }
 
 /// "Search your library for up to two [cards matching `rule`], reveal them, put one onto the battlefield tapped and the other into
-/// your hand, then shuffle" (CR 701.23, 701.20, 701.24): the player finds none, one or two. A lone card found goes onto the
-/// battlefield tapped (the ruling); of two, the player says which one does, and the other goes into the hand, revealed. The library
+/// your hand, then shuffle" (CR 701.23, 701.20, 701.24): the player finds none, one or two, or as many as `rule` allows (Boreas
+/// Charger's "put one of them onto the battlefield tapped and the rest into your hand"). A lone card found goes onto the
+/// battlefield tapped (the ruling); of more, the player says which one does, and the others go into the hand, revealed. The library
 /// is shuffled whether or not anything was found, unless the search could not be made (CR 101.2). `rule` is what the cards must be
-/// and how many (up to two). Bloomvine Regent's Claim Territory (basic Forest cards) and Troop of Ponies (basic land cards) print it.
+/// and how many. Bloomvine Regent's Claim Territory (basic Forest cards) and Troop of Ponies (basic land cards) print it.
 pub fn search_two_one_onto_battlefield_tapped_other_into_hand(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
     let you = item.controller;
     let found = search(g, you, you, item.object, SearchDestination::Found, rule)?;
