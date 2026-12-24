@@ -1,0 +1,11 @@
+{
+  "name": "Selenia, Dark Angel",
+  "manaCost": "{3}{W}{B}",
+  "type": "Legendary Creature — Phyrexian Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nPay 2 life: Return Selenia to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
