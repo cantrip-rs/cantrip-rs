@@ -1,0 +1,32 @@
+# Famished Paladin: "This creature doesn't untap during your untap step. Whenever you gain life, untap this creature." On turn 3 it attacks
+# (tapped); in the second main phase Bot1 casts Mox Ruby, a spell, without gaining life. The Paladin stays tapped (CR 603.2, 502.3).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Famished Paladin
+Lightning Helix
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Famished Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Famished Paladin > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Famished Paladin.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Famished Paladin.Tapped = true
