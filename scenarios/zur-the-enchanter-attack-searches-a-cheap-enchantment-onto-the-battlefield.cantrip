@@ -1,0 +1,47 @@
+# Zur the Enchanter: "you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield,
+# then shuffle". Bot1 accepts on attack; Aid from the Cowl (mana value 5) is refused, and Ajani's Welcome (mana value 1) enters.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Zur the Enchanter
+Island
+Island
+Island
+Aid from the Cowl
+Island x2
+Ajani's Welcome
+Island x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zur the Enchanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Zur the Enchanter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Aid from the Cowl)
+Bot1.Search(Ajani's Welcome)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Zur the Enchanter; Ajani's Welcome
+Bot1.Library.Count = 7
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)

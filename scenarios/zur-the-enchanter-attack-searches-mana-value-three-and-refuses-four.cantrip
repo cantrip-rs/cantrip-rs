@@ -1,0 +1,46 @@
+# Zur the Enchanter: "mana value 3 or less" includes exactly 3 and excludes 4. Ghostly Prison (mana value 3) is found and enters
+# untapped; Smothering Tithe (mana value 4) is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Zur the Enchanter
+Island
+Island
+Island
+Smothering Tithe
+Ghostly Prison
+Island x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zur the Enchanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Zur the Enchanter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Smothering Tithe)
+Bot1.Search(Ghostly Prison)
+
+[Expect]
+Bot1.Battlefield = Ghostly Prison; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Zur the Enchanter
+Bot1.Battlefield.Ghostly Prison.Tapped = false
+Bot1.Library.Count = 5
+Bot1.Shuffles = 1

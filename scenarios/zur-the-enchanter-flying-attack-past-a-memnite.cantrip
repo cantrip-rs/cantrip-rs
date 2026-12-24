@@ -1,0 +1,37 @@
+# Zur the Enchanter (1/4 flying): cast on turn 1 with four Moxes. On turn 3 it attacks, Memnite cannot block it, and Bot1 declines
+# Zur's search. Bot2 takes 1 (20 -> 19) and nothing is shuffled.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Zur the Enchanter
+Island x6
+[Bot2 Deck]
+Memnite
+Swamp x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zur the Enchanter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Zur the Enchanter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot2.Block(Memnite > Zur the Enchanter)
+[T4 Bot2.Main1]
+[Expect]
+Bot2.Life = 19
+Bot1.Shuffles = 0
