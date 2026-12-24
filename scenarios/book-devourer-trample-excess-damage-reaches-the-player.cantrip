@@ -1,0 +1,53 @@
+# Book Devourer (4/5 trample, {5}{R}): trample assigns Memnite (1/1) its lethal damage and sends the other 3 to Bot2 (CR 702.19b), 20 -> 17.
+# Bot1 pays {5}{R} on turn 1 with Black Lotus (red), Mox Ruby, Mox Emerald and Mox Sapphire. Bot1 declines the optional discard-and-draw.
+# Hand: 2 Islands after turn 1, +1 draw step, Island played = 2; library 13 -> 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Book Devourer
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Book Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Book Devourer > Bot2)
+Bot2.Block(Memnite > Book Devourer)
+Bot1.Decline
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12
