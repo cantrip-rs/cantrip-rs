@@ -48,6 +48,13 @@ pub fn your_creatures_with_plus_one_counters(q: &dyn LayerQuery, source: ObjectI
     your_creatures(q, source, affected, so_far) && q.state().obj(affected).counters(CounterKind::PlusOne) > 0
 }
 
+/// "Face-down creatures you control get +0/+1." (Secret Plans) and "Face-down creatures you control have ..." (Etrata, Deadly
+/// Fugitive) (CR 613.1f, 708.2a): `your_creatures` that are face down. A face-down permanent is a 2/2 colorless creature with
+/// no text (CR 708.2a), so the creature check is the one the earlier layers make, and the face-down test reads the object itself.
+pub fn face_down_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    q.state().obj(affected).face_down && your_creatures(q, source, affected, so_far)
+}
+
 /// "Equipped creatures you control" (CR 301.5a, 613.1f): `your_creatures` that an Equipment is attached to, whoever controls
 /// the Equipment, judged on what the earlier layers made it (an animated Equipment still counts, one that stopped being an
 /// Equipment does not). Firion, Wild Rose Warrior, Dalakos, Crafter of Wonders, Hexgold Hoverwings and Kemba, Kha Enduring print it.
