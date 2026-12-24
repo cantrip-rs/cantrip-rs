@@ -1,0 +1,62 @@
+# Jaya's Phoenix damages Bot2's Chandra (4 loyalty, 1 left) on turn 3, flying over two Memnites; that counts as
+# much as a player. Bot1's own Chandra then deals 4 damage to a Memnite and the copy is given the other Memnite: both die, and Chandra
+# paid three counters only once.
+
+[Bot1 Deck]
+Black Lotus x3
+Jaya's Phoenix
+Chandra, Torch of Defiance
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus x2
+Memnite x2
+Chandra, Torch of Defiance
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya's Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra, Torch of Defiance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jaya's Phoenix > Bot2.Battlefield.Chandra, Torch of Defiance)
+! Bot2.Block(Memnite#1 > Jaya's Phoenix)
+[T3 Bot1.CombatDamage]
+? Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Chandra, Torch of Defiance.Activate(Bot2.Battlefield.Memnite#1; Ability: 4 damage)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Memnite; Black Lotus; Black Lotus
+Bot2.Life = 20
+Bot1.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 1

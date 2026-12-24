@@ -1,0 +1,32 @@
+# Bot1 casts a planeswalker spell with Jaya's Phoenix in the graveyard and declines: it stays there.
+
+[Bot1 Deck]
+Black Lotus x2
+Entomb
+Ajani, Caller of the Pride
+Mountain x3
+Jaya's Phoenix
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Jaya's Phoenix)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Ajani, Caller of the Pride
+Bot1.Graveyard = Black Lotus; Entomb; Jaya's Phoenix; Black Lotus

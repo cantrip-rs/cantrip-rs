@@ -1,0 +1,52 @@
+# After Jaya's Phoenix hits on turn 1, Rod of Ruin's ability is no loyalty ability and is not copied: Bot2 loses 1. The effect
+# ends with the turn, so Ajani's ability on turn 3 is not copied either.
+
+[Bot1 Deck]
+Black Lotus x5
+Jaya's Phoenix
+Rod of Ruin
+Ajani, Caller of the Pride
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jaya's Phoenix.Cast
+Bot1.Hand.Rod of Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Jaya's Phoenix > Bot2)
+[T1 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Rod of Ruin.Activate(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Bot1.Battlefield.Jaya's Phoenix; Ability: counter on up to one)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jaya's Phoenix.Counters.PlusOnePlusOne = 1
+Bot2.Life = 16
+Delayed.Count = 0
