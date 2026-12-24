@@ -1,0 +1,48 @@
+# The intervening "if" is asked again as the ability resolves, of the Lieutenant as it last was on the battlefield (CR 603.4,
+# 608.2h): renowned. On turn 5 Bot2 kills the attacking Lieutenant with its trigger on the stack, and the Memnite still gets
+# +1/+1: Bot2 takes 2, after the 3 of turn 3.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Consul's Lieutenant
+Memnite
+Plains x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Consul's Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Consul's Lieutenant > Bot2; Memnite > Bot2)
+[T5 Bot1.Main1]
+Bot1.Attack(Consul's Lieutenant > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Consul's Lieutenant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Consul's Lieutenant
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
