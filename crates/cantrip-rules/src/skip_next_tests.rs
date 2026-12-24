@@ -1,6 +1,6 @@
 //! "[Player] skips their next combat phase" and "skips their next untap step" (CR 500.11, 614.10): each effect skips one, the
-//! next that would begin and is not skipped already (CR 614.10a), never one that has begun. Over test
-//! cards.
+//! next that would begin and is not skipped already (CR 614.10a), never one that has begun; and "an additional upkeep step after
+//! this step" (CR 500.9), from which the turn goes on where it was. Over test cards.
 
 use crate::{Game, Setup};
 use cantrip_api::*;
@@ -15,7 +15,7 @@ static BEAR: CardDef = CardDef { name: "Skip Next Test Bear", types: TypeSet::of
 fn begins<const TURN: u32, const STEP: u8>(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
     let turn = q.state().turn;
     match event {
-        Event::StepBegan { step } if *step as u8 == STEP && turn.number == TURN => Fired::PLAIN,
+        Event::StepBegan { step } if *step as u8 == STEP && turn.number == TURN && turn.upkeep_added_after.is_none() => Fired::PLAIN,
         _ => None,
     }
 }
@@ -25,10 +25,26 @@ fn the_second_player_skips_their_next_combat_phase(g: &mut dyn cantrip_api::Game
     Ok(())
 }
 
+fn additional_upkeep_steps<const N: u32>(g: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
+    for _ in 0..N {
+        g.add_upkeep_step();
+    }
+    Ok(())
+}
+
 static LATE_SKIP: CardDef = CardDef {
     name: "Skip Next Test Late Skip",
     types: TypeSet::of(&[CardType::Artifact]),
     abilities: &[triggered(when(EventMask::STEP_BEGAN, begins::<2, { Step::BeginCombat as u8 }>), the_second_player_skips_their_next_combat_phase, "Skip.")],
+    ..CardDef::BLANK
+};
+static UPKEEPS: CardDef = CardDef {
+    name: "Skip Next Test Upkeeps",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        triggered(when(EventMask::STEP_BEGAN, begins::<2, { Step::Upkeep as u8 }>), additional_upkeep_steps::<2>, "Two upkeep steps."),
+        triggered(when(EventMask::STEP_BEGAN, begins::<3, { Step::Draw as u8 }>), additional_upkeep_steps::<1>, "One upkeep step."),
+    ],
     ..CardDef::BLANK
 };
 
@@ -59,7 +75,7 @@ fn until_step(g: &mut Game, number: u32, step: Step) {
 
 /// A game of two about to begin with P0's turn 1, `held` on the battlefield under P1's control.
 fn game(held: &'static CardDef) -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP, &UPKEEPS])));
     let deck = vec![table.id_of(&FILLER); 40];
     let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     g.verify = true;
@@ -78,6 +94,11 @@ fn skip_next(g: &mut Game, player: PlayerId, part: SkippedPart) {
 /// The turns a step was begun in, by the event log.
 fn turns_with(g: &Game, wanted: Step) -> Vec<u32> {
     g.log.iter().filter(|r| matches!(r.event, Event::StepBegan { step } if step == wanted)).map(|r| r.turn).collect()
+}
+
+/// The steps begun in a turn, by the event log.
+fn steps_of(g: &Game, turn: u32) -> Vec<Step> {
+    g.log.iter().filter(|r| r.turn == turn).filter_map(|r| if let Event::StepBegan { step } = r.event { Some(step) } else { None }).collect()
 }
 
 #[test]
@@ -109,4 +130,20 @@ fn a_skip_of_the_next_untap_step_skips_one_of_that_player() {
     assert!(g.state.effects.is_empty(), "and the skip is used up");
     until_step(&mut g, 4, Step::Upkeep);
     assert!(!g.state.obj(bear).tapped);
+}
+
+#[test]
+fn additional_upkeep_steps_come_after_the_step_and_the_turn_goes_on_from_it() {
+    let (mut g, _) = game(&UPKEEPS);
+    until_step(&mut g, 2, Step::PostcombatMain);
+    let steps = steps_of(&g, 2);
+    let from = steps.iter().position(|&s| s == Step::Upkeep).unwrap();
+    assert_eq!(steps[from..from + 5], [Step::Upkeep, Step::Upkeep, Step::Upkeep, Step::Draw, Step::PrecombatMain]);
+
+    // Added in the draw step, it does not lead to a second draw step.
+    until_step(&mut g, 4, Step::Upkeep);
+    let steps = steps_of(&g, 3);
+    let from = steps.iter().position(|&s| s == Step::Draw).unwrap();
+    assert_eq!(steps[from..from + 3], [Step::Draw, Step::Upkeep, Step::PrecombatMain]);
+    assert_eq!(turns_with(&g, Step::Upkeep), vec![1, 2, 2, 2, 3, 3, 4]);
 }

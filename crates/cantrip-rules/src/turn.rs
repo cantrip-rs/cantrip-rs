@@ -223,12 +223,18 @@ fn advance(game: &mut Game) {
     // combat step had just ended: the end of combat step itself is skipped, and nothing triggers "at end of combat". The
     // next phase is the postcombat main phase, or an additional combat phase that follows this one (CR 500.8).
     let ending = if turn.combat_ending && !turn.ending { Step::EndOfCombat } else { ending };
+    // CR 500.9: an additional upkeep step comes directly after the step that ends. Once the last of them ends, the turn goes on
+    // from the step they were added after.
+    let extra_upkeep = turn.extra_upkeep_steps > 0 && !turn.ending;
+    let ending = if extra_upkeep { ending } else { turn.upkeep_added_after.unwrap_or(ending) };
     let (mut number, mut active, mut step) = if turn.number == 0 {
         (1, turn.starting, Step::Untap)
     } else if turn.ending || (ending == Step::Cleanup && turn.cleanup_again) {
         // CR 725.1d: the turn ended, so the game skips straight to the cleanup step, a new one if it was ended during
         // one; and a cleanup step in which players had priority is followed by another (CR 514.3a).
         (turn.number, turn.active, Step::Cleanup)
+    } else if extra_upkeep {
+        (turn.number, turn.active, Step::Upkeep)
     } else {
         match ending.next() {
             // With no attackers declared, the declare blockers and combat damage steps are skipped (CR 508.8): an
@@ -250,7 +256,7 @@ fn advance(game: &mut Game) {
     // and first-strike damage remain within that phase; repeat cleanup/end steps remain within the ending phase.
     let boundary = turn.phase_only_step.is_some()
         || ending.next().is_none_or(|next| next.phase() != ending.phase());
-    if turn.scheduled && !turn.ending && !turn.cleanup_again && !(ending == Step::End && turn.extra_end_steps > 0) && boundary {
+    if turn.scheduled && !turn.ending && !turn.cleanup_again && !extra_upkeep && !(ending == Step::End && turn.extra_end_steps > 0) && boundary {
         let mut schedule = s.phase_schedule.clone();
         if !schedule.is_empty() { schedule.remove(0); }
         if let Some(next) = schedule.first().copied() {
@@ -272,6 +278,13 @@ fn advance(game: &mut Game) {
     }
     let previous = turn.active;
     s.update_turn(|t| {
+        if extra_upkeep {
+            t.extra_upkeep_steps -= 1;
+            t.upkeep_added_after = t.upkeep_added_after.or(Some(ending));
+        } else {
+            t.extra_upkeep_steps = 0;
+            t.upkeep_added_after = None;
+        }
         if number != turn.number {
             t.previous = previous;
         }

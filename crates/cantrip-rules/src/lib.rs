@@ -4441,6 +4441,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.g.state.update_turn(|t| t.extra_end_steps = t.extra_end_steps + 1);
     }
 
+    fn add_upkeep_step(&mut self) {
+        self.g.state.update_turn(|t| t.extra_upkeep_steps += 1);
+    }
+
     fn end_the_turn(&mut self) -> Result<(), Suspend> {
         turn::end_the_turn(self).map_err(|_| Suspend)
     }

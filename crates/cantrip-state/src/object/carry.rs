@@ -127,10 +127,10 @@ impl Player {
 impl Turn {
     pub(crate) fn carried(from: &Turn, to: &Turn, here: &Turn) -> Turn {
         carried!(Turn, from, to, here, {
-            set: active, priority, began, starting, attacked, day_night, previous, scheduled, phase_additional, phase_only_step,
+            set: active, priority, began, starting, attacked, day_night, previous, scheduled, phase_additional, phase_only_step, upkeep_added_after,
                 rotation, ending, combat_ending, combat_began, cleanup_again;
             mark: number, step_raw, passes, damage_round, no_prevention_turn, phase_id, extra;
-            count: extra_end_steps;
+            count: extra_end_steps, extra_upkeep_steps;
         })
     }
 }

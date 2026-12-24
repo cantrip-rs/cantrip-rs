@@ -1955,6 +1955,10 @@ pub trait Game: Query {
     /// steps (such as cleanup)". Abilities that trigger "at the beginning of the end step" trigger at its beginning too, and
     /// "until end of turn" effects last until the cleanup step that follows the last of them (CR 514.2).
     fn add_end_step(&mut self);
+    /// "You get an additional upkeep step after this step" (CR 500.9): another upkeep step of the active player's follows the
+    /// step under way, before the step that would have followed it. Abilities that trigger "at the beginning of upkeep" trigger
+    /// at its beginning too. One for each time it is said (The Ninth Doctor).
+    fn add_upkeep_step(&mut self);
     /// "End the turn" (CR 725.1), from a resolving spell or ability: triggered abilities waiting to be put on the stack
     /// cease to exist (725.1a); every object on the stack is exiled, the resolving one included (725.1b), whose
     /// remaining instructions still happen after this; state-based actions are checked with no player given priority

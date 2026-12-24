@@ -5456,6 +5456,10 @@ actions; PhaseSpec::Only creates the containing phase and skips its other steps 
 beginning phase therefore neither untaps nor draws. A whole additional beginning phase does untap and draw but does
 not start another turn or reset land plays. Main phases after the first are postcombat main phases (CR 505.1a).
 
+"An additional upkeep step after this step" (The Ninth Doctor, CR 500.9) is a step of the phase the turn is in, so no part of
+that schedule: `Game::add_upkeep_step` counts them in `Turn::extra_upkeep_steps`, they follow the step that ends, and the turn
+then goes on from the step they were added after (`Turn::upkeep_added_after`).
+
 Game::add_phases accepts the current phase, a main-phase ordinal (CR 505.1b), or an individual phase identity.
 Returned identities support DelayedWhen::PhaseStep, such as World at War's "at the beginning of that combat".
 Game::add_combat_phase uses the same schedule. Combat boundaries expire combat-duration effects and mana before

@@ -4273,6 +4273,12 @@ pub struct Turn {
     /// Additional end steps still to come this turn ("there is an additional end step after this step"): each follows the
     /// end step under way, as an end step alone, with no cleanup step between them (Y'shtola Rhul's ruling).
     pub extra_end_steps: u32,
+    /// Additional upkeep steps still to come this turn ("you get an additional upkeep step after this step", CR 500.9): each
+    /// follows the step under way, before the step that would have.
+    pub extra_upkeep_steps: u32,
+    /// The step the additional upkeep step under way was added after: once the last of them ends, the turn goes on as though
+    /// that step had just ended. None in any other step.
+    pub upkeep_added_after: Option<Step>,
     /// The player whose turn in the ordinary rotation was taken last, while extra turns are being taken (CR 500.7: an
     /// extra turn is taken between turns and does not move the rotation); none while no extra turn has been taken.
     pub rotation: Option<PlayerId>,
