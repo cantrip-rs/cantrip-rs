@@ -1,0 +1,50 @@
+# Basalt Golem: "Whenever this creature becomes blocked by a creature" is about the Golem as the attacker. Here Bot2's Phyrexian
+# Walker (0/3) attacks Bot1 on turn 4 and the Golem blocks it. The Golem is the blocker, so nothing is sacrificed and Bot2 makes
+# no Wall: Bot2's battlefield is still the Walker alone, at 20 life.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Basalt Golem
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Basalt Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Basalt Golem > Phyrexian Walker)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield = Basalt Golem; Mox Jet; Sol Ring; Swamp

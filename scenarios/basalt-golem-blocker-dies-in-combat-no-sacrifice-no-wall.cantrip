@@ -1,0 +1,54 @@
+# Basalt Golem (2/4): Bot2's Llanowar Elves (1/1) blocks it on turn 5 and dies to 2 combat damage. At end of combat the Elves is no
+# longer on the battlefield, so nothing is sacrificed (CR 400.7) and "if the player does" makes no Wall (CR 608.2c). Bot2 has no
+# Wall token at the end, and the Elves is in its graveyard.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Black Lotus
+Basalt Golem
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Basalt Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Basalt Golem > Bot2)
+Bot2.Block(Llanowar Elves > Basalt Golem)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Basalt Golem; Mox Jet; Sol Ring; Swamp
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Llanowar Elves
